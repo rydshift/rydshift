@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, FormatterType, OrderingType, FmtErrorType, HashMapType, BTreeMapType, RustStringType, HasherType, RandomStateType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/map_owned_views.rs", 30, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/map_owned_views.rs", 65, 53);
 const panicSite2 = Location.at("tooling/fixtures/src/map_owned_views.rs", 85, 13);
@@ -26,12 +26,12 @@ function dropGlue1(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue2(value: Option<[Noisy, Noisy]>): void {
+function dropGlue2(value: OptionType<[Noisy, Noisy]>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: Option<Noisy>): void {
+function dropGlue3(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -41,7 +41,7 @@ function dropGlue4(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue5(value: HashMap<Noisy, Noisy, RandomState>): void {
+function dropGlue5(value: HashMapType<Noisy, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		let failure!: unknown;
 		try {
@@ -78,7 +78,7 @@ function dropGlue6(value: [Noisy, Loud]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: BTreeMap<Noisy, Loud>): void {
+function dropGlue8(value: BTreeMapType<Noisy, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure2!: unknown;
 		try {
@@ -99,7 +99,7 @@ function dropGlue8(value: BTreeMap<Noisy, Loud>): void {
 type Noisy = {
 	0: string;
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [Str.Debug]);
 }
 export function eq(self: Noisy, other: Noisy): boolean {
@@ -114,13 +114,13 @@ export function eq(self: Noisy, other: Noisy): boolean {
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
 }
-export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
 export function drop(self: Noisy): undefined {
@@ -141,7 +141,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function tree(): BTreeMap<Noisy, Noisy> {
+function tree(): BTreeMapType<Noisy, Noisy> {
 	const held: Noisy = { 0: "key-a" } satisfies Noisy;
 	let s!: Noisy;
 	let live = true;
@@ -282,6 +282,7 @@ function tree(): BTreeMap<Noisy, Noisy> {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -294,27 +295,27 @@ function firstOf<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
-	readonly next: (iterator: Items, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Items, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Items, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Items, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: Items, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Items, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: Items, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Items) => void): Option<Associated0> {
+}, drop0?: (value: Items) => void): OptionType<Associated0> {
 	{
 		let unwound = false;
 		try {
@@ -340,24 +341,24 @@ function counted<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
-	readonly next: (iterator: Items, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Items, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Items, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Items, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: Items, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Items, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: Items, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Items) => void): number | bigint {
@@ -397,14 +398,14 @@ export function main(): undefined {
 	{
 		let unwound15 = false;
 		try {
-			let tmp!: Option<[Noisy, Noisy]> | undefined;
+			let tmp!: OptionType<[Noisy, Noisy]> | undefined;
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: Option<[Noisy, Noisy]> = Iter.next(pairs);
+					const t: OptionType<[Noisy, Noisy]> = Iter.next(pairs);
 					tmp = t;
-					const args: [Option<[Noisy, Noisy]>] = [t] satisfies [Option<[Noisy, Noisy]>];
+					const args: [OptionType<[Noisy, Noisy]>] = [t] satisfies [OptionType<[Noisy, Noisy]>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Tuple.Debug<[Noisy, Noisy]>([impl0, impl0])).fmt)] satisfies Argument[];
 					v = Fmt.compose(["first pair ", "\n"], args2, [{
 						arg: 0,
@@ -474,6 +475,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -489,14 +491,14 @@ export function main(): undefined {
 				let unwound14 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
+					const args3: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					}, (crossed2) => {
 						return Option.map(crossed2, (crossed3) => {
 							return IntegerCrossing.wideHybrid(crossed3);
 						});
-					})] satisfies [[number | bigint, Option<number | bigint>]];
-					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					})] satisfies [[number | bigint, OptionType<number | bigint>]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["hint ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
@@ -512,7 +514,7 @@ export function main(): undefined {
 					live3 = false;
 					Iter.drop(hashed);
 					print(Fmt.compose(["after pairs\n"], [], []));
-					let keys: Iter<Noisy> = BTreeMap.intoKeys(tree(), {
+					let keys: IterType<Noisy> = BTreeMap.intoKeys(tree(), {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -520,14 +522,14 @@ export function main(): undefined {
 					{
 						let unwound13 = false;
 						try {
-							let tmp2!: Option<Noisy> | undefined;
+							let tmp2!: OptionType<Noisy> | undefined;
 							{
 								let unwound3 = false;
 								try {
 									let v3!: Arguments;
-									const t2: Option<Noisy> = Iter.next(keys);
+									const t2: OptionType<Noisy> = Iter.next(keys);
 									tmp2 = t2;
-									const args5: [Option<Noisy>] = [t2] satisfies [Option<Noisy>];
+									const args5: [OptionType<Noisy>] = [t2] satisfies [OptionType<Noisy>];
 									const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 									v3 = Fmt.compose(["first key ", "\n"], args6, [{
 										arg: 0,
@@ -558,14 +560,14 @@ export function main(): undefined {
 								}
 							}
 							let v4!: Arguments;
-							const args7: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(keys), (crossed4) => {
+							const args7: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(keys), (crossed4) => {
 								return IntegerCrossing.wideHybrid(crossed4);
 							}, (crossed5) => {
 								return Option.map(crossed5, (crossed6) => {
 									return IntegerCrossing.wideHybrid(crossed6);
 								});
-							})] satisfies [[number | bigint, Option<number | bigint>]];
-							const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+							})] satisfies [[number | bigint, OptionType<number | bigint>]];
+							const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 							v4 = Fmt.compose(["hint ", "\n"], args8, [{
 								arg: 0,
 								fill: " ",
@@ -581,7 +583,7 @@ export function main(): undefined {
 							live4 = false;
 							Iter.drop(keys);
 							print(Fmt.compose(["after keys\n"], [], []));
-							let values: Iter<Noisy> = BTreeMap.intoValues(tree(), {
+							let values: IterType<Noisy> = BTreeMap.intoValues(tree(), {
 								key: dropGlue0,
 								value: dropGlue0
 							});
@@ -589,14 +591,14 @@ export function main(): undefined {
 							{
 								let unwound12 = false;
 								try {
-									let tmp3!: Option<Noisy> | undefined;
+									let tmp3!: OptionType<Noisy> | undefined;
 									{
 										let unwound4 = false;
 										try {
 											let v5!: Arguments;
-											const t3: Option<Noisy> = Iter.nextBack(values);
+											const t3: OptionType<Noisy> = Iter.nextBack(values);
 											tmp3 = t3;
-											const args9: [Option<Noisy>] = [t3] satisfies [Option<Noisy>];
+											const args9: [OptionType<Noisy>] = [t3] satisfies [OptionType<Noisy>];
 											const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 											v5 = Fmt.compose(["last value ", "\n"], args10, [{
 												arg: 0,
@@ -644,19 +646,19 @@ export function main(): undefined {
 									live5 = false;
 									Iter.drop(values);
 									print(Fmt.compose(["after values\n"], [], []));
-									let tmp4!: Option<Noisy> | undefined;
+									let tmp4!: OptionType<Noisy> | undefined;
 									{
 										let unwound5 = false;
 										try {
 											let v7!: Arguments;
-											const t4: Option<Noisy> = firstOf<Iter<Noisy>, Noisy>(BTreeMap.intoKeys(tree(), {
+											const t4: OptionType<Noisy> = firstOf<IterType<Noisy>, Noisy>(BTreeMap.intoKeys(tree(), {
 												key: dropGlue0,
 												value: dropGlue0
 											}), {
-												next: (iterator: Iter<Noisy>) => {
+												next: (iterator: IterType<Noisy>) => {
 													return Iter.next(iterator);
 												},
-												sizeHint: (iterator: Iter<Noisy>) => {
+												sizeHint: (iterator: IterType<Noisy>) => {
 													return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
 														return IntegerCrossing.wideHybrid(crossed7);
 													}, (crossed8) => {
@@ -666,11 +668,11 @@ export function main(): undefined {
 													});
 												},
 												Item_drop: dropGlue0
-											}, (value: Iter<Noisy>): void => {
+											}, (value: IterType<Noisy>): void => {
 												Iter.drop(value);
 											});
 											tmp4 = t4;
-											const args13: [Option<Noisy>] = [t4] satisfies [Option<Noisy>];
+											const args13: [OptionType<Noisy>] = [t4] satisfies [OptionType<Noisy>];
 											const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 											v7 = Fmt.compose(["generic first ", "\n"], args14, [{
 												arg: 0,
@@ -705,10 +707,10 @@ export function main(): undefined {
 										key: dropGlue0,
 										value: dropGlue0
 									}), {
-										next: (iterator: Iter<Noisy>) => {
+										next: (iterator: IterType<Noisy>) => {
 											return Iter.next(iterator);
 										},
-										sizeHint: (iterator: Iter<Noisy>) => {
+										sizeHint: (iterator: IterType<Noisy>) => {
 											return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
 												return IntegerCrossing.wideHybrid(crossed10);
 											}, (crossed11) => {
@@ -718,7 +720,7 @@ export function main(): undefined {
 											});
 										},
 										Item_drop: dropGlue0
-									}, (value: Iter<Noisy>): void => {
+									}, (value: IterType<Noisy>): void => {
 										Iter.drop(value);
 									})] satisfies [number | bigint];
 									const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
@@ -748,6 +750,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::map_owned_views::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -797,7 +800,7 @@ export function main(): undefined {
 													}
 												}
 											}
-											const hashed2: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held2, s2] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
+											const hashed2: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.from([[held2, s2] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
 												...impl2,
 												isEq: true
 											}, {
@@ -811,6 +814,7 @@ export function main(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -837,6 +841,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "fixtures::map_owned_views::Noisy",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -886,7 +891,7 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const hashed3: HashMap<Noisy, Noisy, RandomState> = HashMap.from([[held3, s3] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
+															const hashed3: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.from([[held3, s3] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl6, {
 																...impl2,
 																isEq: true
 															}, {
@@ -900,6 +905,7 @@ export function main(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Noisy)",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -930,7 +936,7 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v11);
-																	const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, RustString.from("one")] satisfies [number, RustString], [2, RustString.from("three")] satisfies [number, RustString]] satisfies [number, RustString][], I32.Ord, {
+																	const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, RustString.from("one")] satisfies [number, RustStringType], [2, RustString.from("three")] satisfies [number, RustStringType]] satisfies [number, RustStringType][], I32.Ord, {
 																		...I32.PartialEq,
 																		isEq: true
 																	}, {
@@ -944,16 +950,18 @@ export function main(): undefined {
 																		},
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "(i32, alloc::string::String)",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																	})), (text: RustString): number | bigint => {
+																	})), (text: RustStringType): number | bigint => {
 																		return IntegerCrossing.wideHybrid(RustString.len(text));
 																	}), void 0, {
 																		size: 8,
 																		align: 8,
 																		copy: true,
 																		freeze: true,
+																		dropFree: true,
 																		name: "usize",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -987,6 +995,7 @@ export function main(): undefined {
 																		},
 																		copy: true,
 																		freeze: true,
+																		dropFree: true,
 																		name: "(u32, char)",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1139,7 +1148,7 @@ export function main(): undefined {
 type Loud = {
 	0: string;
 };
-export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
 }
 export function drop_2(self: Loud): undefined {
@@ -1241,7 +1250,7 @@ export function panicCaseOtherHalfPanics(): undefined {
 			}
 		}
 	}
-	const map: BTreeMap<Noisy, Loud> = BTreeMap.from([held3, s3] satisfies [Noisy, Loud][], impl5, {
+	const map: BTreeMapType<Noisy, Loud> = BTreeMap.from([held3, s3] satisfies [Noisy, Loud][], impl5, {
 		...impl2,
 		isEq: true
 	}, {
@@ -1255,6 +1264,7 @@ export function panicCaseOtherHalfPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::map_owned_views::Noisy, fixtures::map_owned_views::Loud)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1267,19 +1277,19 @@ export function panicCaseOtherHalfPanics(): undefined {
 		let unwound6 = false;
 		try {
 			live4 = false;
-			let keys: Iter<Noisy> = BTreeMap.intoKeys(map, {
+			let keys: IterType<Noisy> = BTreeMap.intoKeys(map, {
 				key: dropGlue0,
 				value: dropGlue7
 			});
 			{
 				let unwound5 = false;
 				try {
-					const first: Option<Noisy> = Iter.next(keys);
+					const first: OptionType<Noisy> = Iter.next(keys);
 					{
 						let unwound4 = false;
 						try {
 							let v!: Arguments;
-							const args: [Option<Noisy>] = [first] satisfies [Option<Noisy>];
+							const args: [OptionType<Noisy>] = [first] satisfies [OptionType<Noisy>];
 							const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 							v = Fmt.compose(["never reached ", "\n"], args2, [{
 								arg: 0,
@@ -1335,21 +1345,21 @@ export function panicCaseOtherHalfPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl6 = { hash: <__H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl8 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

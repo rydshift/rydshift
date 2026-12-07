@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Bool, RustString, Fmt, print, Io, Vec, unwinding, Discriminant, VecDeque, BinaryHeap, ExitCode, Iter, Location } from "@rydshift/mirror";
-import type { ErrorKind, IoError, Arguments, Argument } from "@rydshift/mirror";
+import type { ErrorKind, IoError, Arguments, Argument, VecDequeType, BinaryHeapType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/from_owned_witnesses.rs", 9, 5);
 function convert<
 	S,
 	T
 >(source: S, dictionary2: {
-	readonly from: (value: S, at?: Location) => T;
+	readonly from: (value: S, at?: LocationType) => T;
 }, drop0?: (value: S) => void, drop1?: (value: T) => void): T {
 	let live = true;
 	{
@@ -39,12 +39,12 @@ function convert<
 	}
 }
 export function main(): undefined {
-	const text: RustString = RustString.from("copy");
-	const copied: RustString = convert<RustString, RustString>(text, { from: (value: RustString) => {
+	const text: RustStringType = RustString.from("copy");
+	const copied: RustStringType = convert<RustStringType, RustStringType>(text, { from: (value: RustStringType) => {
 		return RustString.from(value.text);
 	} });
 	let v!: Arguments;
-	const args: [RustString, RustString] = [copied, text] satisfies [RustString, RustString];
+	const args: [RustStringType, RustStringType] = [copied, text] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -72,19 +72,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let deque: VecDeque<number> = VecDeque.new({
+	let deque: VecDequeType<number> = VecDeque.new({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies VecDeque<number>;
+	}) satisfies VecDequeType<number>;
 	VecDeque.pushBack(deque, 2);
 	VecDeque.pushFront(deque, 1);
 	VecDeque.pushBack(deque, 3);
-	const fromDeque: number[] = convert<VecDeque<number>, number[]>(deque, { from: (value: VecDeque<number>) => {
+	const fromDeque: number[] = convert<VecDequeType<number>, number[]>(deque, { from: (value: VecDequeType<number>) => {
 		return VecDeque.intoVec(value);
 	} });
 	let v2!: Arguments;
@@ -102,7 +103,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const heap: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter<number>(Vec.made([
+	const heap: BinaryHeapType<number> = Iter.collectBinaryHeap(Vec.intoIter<number>(Vec.made([
 		4,
 		9,
 		1
@@ -111,6 +112,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -119,11 +121,12 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let fromHeap: number[] = convert<BinaryHeap<number>, number[]>(heap, { from: (value: BinaryHeap<number>) => {
+	let fromHeap: number[] = convert<BinaryHeapType<number>, number[]>(heap, { from: (value: BinaryHeapType<number>) => {
 		return BinaryHeap.intoVec(value);
 	} });
 	Vec.sort(fromHeap, U32.PartialOrd, {
@@ -131,6 +134,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -152,56 +156,73 @@ export function main(): undefined {
 	print(v3);
 	const error: IoError = convert<ErrorKind, IoError>("NotFound", { from: (value: ErrorKind) => {
 		return Io.fromKind(value);
-	} });
-	let v4!: Arguments;
-	const args7: [ErrorKind, IoError] = [Io.kind(error), error] satisfies [ErrorKind, IoError];
-	const args8: Argument[] = [Fmt.arg(args7[0], Io.ErrorKindDebug.fmt), Fmt.arg(args7[1], Io.Display.fmt)] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args8, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v4);
-	const code: number = convert<number, number>(0, { from: (value: number) => {
-		return value;
-	} });
-	let v5!: Arguments;
-	const args9: [boolean] = [{
-		...ExitCode.PartialEq,
-		isEq: false
-	}.eq(code, 0)] satisfies [boolean];
-	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["", "\n"], args10, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v5);
-	return;
+	} }, void 0, (value: IoError): void => {
+		Io.dropError(value);
+	});
+	{
+		let unwound = false;
+		try {
+			let v4!: Arguments;
+			const args7: [ErrorKind, IoError] = [Io.kind(error), error] satisfies [ErrorKind, IoError];
+			const args8: Argument[] = [Fmt.arg(args7[0], Io.ErrorKindDebug.fmt), Fmt.arg(args7[1], Io.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			const code: number = convert<number, number>(0, { from: (value: number) => {
+				return value;
+			} });
+			let v5!: Arguments;
+			const args9: [boolean] = [{
+				...ExitCode.PartialEq,
+				isEq: false
+			}.eq(code, 0)] satisfies [boolean];
+			const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Io.dropError(error);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Io.dropError(error);
+			}
+		}
+	}
 }

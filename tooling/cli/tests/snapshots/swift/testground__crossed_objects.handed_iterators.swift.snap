@@ -1127,25 +1127,25 @@ extension crate.crossed_objects {
         public protocol Weighing {
             associatedtype Value
 
-            associatedtype _Associated2513_Elem
+            associatedtype _Associated2637_Elem
 
-            static func _drop_Associated2513_Elem(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2637_Elem(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> ()
 
-            static func weight(_ param0: Value, _ param1: Self._Associated2513_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32
+            static func weight(_ param0: Value, _ param1: Self._Associated2637_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32
         }
 
-        public enum Weighing__Associated2513_Elem_Glue<Witness: Weighing>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2513_Elem
+        public enum Weighing__Associated2637_Elem_Glue<Witness: Weighing>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2637_Elem
 
-            public static func drop(_ value: Witness._Associated2513_Elem) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2513_Elem(value)
+            public static func drop(_ value: Witness._Associated2637_Elem) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2637_Elem(value)
             }
         }
 
-        public protocol Object_Weighing<_Associated2513_Elem>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated2513_Elem
+        public protocol Object_Weighing<_Associated2637_Elem>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated2637_Elem
 
-            func Weighing_weight(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32
+            func Weighing_weight(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1166,9 +1166,9 @@ extension crate.crossed_objects {
                     self.glue = glue
                 }
 
-                public typealias _Associated2513_Elem = ObjectImplWitness._Associated2513_Elem
+                public typealias _Associated2637_Elem = ObjectImplWitness._Associated2637_Elem
 
-                public func Weighing_weight(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func Weighing_weight(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value, param0)
                 }
 
@@ -1194,9 +1194,9 @@ extension crate.crossed_objects {
                     self.glue = glue
                 }
 
-                public typealias _Associated2513_Elem = ObjectImplWitness._Associated2513_Elem
+                public typealias _Associated2637_Elem = ObjectImplWitness._Associated2637_Elem
 
-                public func Weighing_weight(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func Weighing_weight(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value, param0)
                 }
 
@@ -1222,9 +1222,9 @@ extension crate.crossed_objects {
                     self.glue = glue
                 }
 
-                public typealias _Associated2513_Elem = ObjectImplWitness._Associated2513_Elem
+                public typealias _Associated2637_Elem = ObjectImplWitness._Associated2637_Elem
 
-                public func Weighing_weight(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func Weighing_weight(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value, param0)
                 }
 
@@ -1240,9 +1240,9 @@ extension crate.crossed_objects {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.crossed_objects.handed_iterators.Weighing where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.crossed_objects.handed_iterators.Object_Weighing<ObjectAssociated0>
 
-                public typealias _Associated2513_Elem = ObjectAssociated0
+                public typealias _Associated2637_Elem = ObjectAssociated0
 
-                public static func _drop_Associated2513_Elem(_ param0: _Associated2513_Elem) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2637_Elem(_ param0: _Associated2637_Elem) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -1260,9 +1260,9 @@ extension crate.crossed_objects {
         public enum impl4: crate.crossed_objects.handed_iterators.Weighing {
             public typealias Value = crate.crossed_objects.handed_iterators.Labels
 
-            public typealias _Associated2513_Elem = RydshiftMirror.RustString
+            public typealias _Associated2637_Elem = RydshiftMirror.RustString
 
-            public static func _drop_Associated2513_Elem(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2637_Elem(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func weight(_ this: crate.crossed_objects.handed_iterators.Labels, _ elem: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -1308,9 +1308,9 @@ extension crate.crossed_objects {
         }
 
         public enum impl5<I, C, Witness1: RydshiftMirror.IteratorWitness, Witness5: crate.crossed_objects.handed_iterators.Weighing, DropI: RydshiftMirror.DropGlue, DropC: RydshiftMirror.DropGlue>: crate.crossed_objects.handed_iterators.Advance where Witness1.Value == I, Witness1.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness5.Value == C, DropI.Value == I, DropC.Value == C {
-            public typealias Value = crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2513_Elem>
+            public typealias Value = crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2637_Elem>
 
-            public static func advance(_ this: RydshiftMirror.MutRef<crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2513_Elem>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
+            public static func advance(_ this: RydshiftMirror.MutRef<crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2637_Elem>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
                 let value = this
                 let called_closure_0: () -> I = { () -> I in
                     return value.value._0
@@ -1320,7 +1320,7 @@ extension crate.crossed_objects {
                 }
                 let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> = .`some`(try Witness1.next(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)))
                 let `self`: C = this.value._1
-                let self_1: Witness5._Associated2513_Elem = this.value._2
+                let self_1: Witness5._Associated2637_Elem = this.value._2
                 func make() -> RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32> {
                     let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                         var live_function: Swift.Bool = true
@@ -1363,7 +1363,7 @@ extension crate.crossed_objects {
                 return try value_1.map(called_closure_2)
             }
 
-            public static func remaining(_ this: crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2513_Elem>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            public static func remaining(_ this: crate.crossed_objects.handed_iterators.Packed<I, C, Witness5._Associated2637_Elem>) throws(RydshiftMirror.Panic) -> Swift.UInt {
                 return (try Witness1.sizeHint(this._0)).0
             }
         }
@@ -1415,7 +1415,7 @@ extension crate.crossed_objects {
                         let field_5: RydshiftMirror.RustString = crossing_3._2
                         value_2.value = crate.crossed_objects.handed_iterators.Packed<RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32>, crate.crossed_objects.handed_iterators.Labels, RydshiftMirror.RustString>(field_3, field_4, field_5)
                     }
-                    let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try crate.crossed_objects.handed_iterators.advanced(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), crate.crossed_objects.handed_iterators.impl5<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, crate.crossed_objects.handed_iterators.Labels, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, crate.crossed_objects.handed_iterators.impl4, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>, RydshiftMirror.NoGlue<crate.crossed_objects.handed_iterators.Labels>>.self, crate.crossed_objects.handed_iterators.drop_glue_5<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>, crate.crossed_objects.handed_iterators.Labels, RydshiftMirror.NoGlue<crate.crossed_objects.handed_iterators.Labels>, crate.crossed_objects.handed_iterators.impl4._Associated2513_Elem, crate.crossed_objects.handed_iterators.Weighing__Associated2513_Elem_Glue<crate.crossed_objects.handed_iterators.impl4>>.self))
+                    let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.Int32>> = RydshiftMirror.Tuple1(try crate.crossed_objects.handed_iterators.advanced(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), crate.crossed_objects.handed_iterators.impl5<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, crate.crossed_objects.handed_iterators.Labels, RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>, crate.crossed_objects.handed_iterators.impl4, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>, RydshiftMirror.NoGlue<crate.crossed_objects.handed_iterators.Labels>>.self, crate.crossed_objects.handed_iterators.drop_glue_5<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.IteratedGlue<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>>, crate.crossed_objects.handed_iterators.Labels, RydshiftMirror.NoGlue<crate.crossed_objects.handed_iterators.Labels>, crate.crossed_objects.handed_iterators.impl4._Associated2637_Elem, crate.crossed_objects.handed_iterators.Weighing__Associated2637_Elem_Glue<crate.crossed_objects.handed_iterators.impl4>>.self))
                     let value_5: Swift.Optional<Swift.Int32> = args._0
                     let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Option<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_5, formatter)
@@ -1642,6 +1642,10 @@ extension crate.crossed_objects {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1651,7 +1655,7 @@ extension crate.crossed_objects {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9099045370436680592, high: 17721800597986384496)
+                return RydshiftMirror.TypeId(low: 15147565859280558382, high: 16444430340150928698)
             }
         }
 
@@ -1664,6 +1668,10 @@ extension crate.crossed_objects {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1673,7 +1681,7 @@ extension crate.crossed_objects {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17868698367390715374, high: 2411009623502321905)
+                return RydshiftMirror.TypeId(low: 14839520145476077129, high: 1183372116289920281)
             }
         }
     }

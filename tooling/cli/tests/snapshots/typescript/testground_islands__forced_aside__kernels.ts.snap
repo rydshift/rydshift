@@ -4,12 +4,14 @@ source: tooling/cli/tests/generated.rs
 import "../testground_islands.std-locations.ts";
 import { Island, Vec } from "@rydshift/mirror";
 import type { SliceMut } from "@rydshift/mirror";
+import "../crossed_errors.ts";
+import "../crossed_writers.ts";
 import { island } from "../testground_islands.island.ts";
 export function dot(left: number[] | SliceMut<number>, right: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, left);
 	Island.vec(Island.f64).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:275", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2485", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -18,7 +20,7 @@ export function scale(values: number[] | SliceMut<number>, by: number): undefine
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, Vec.toVec(values));
 	Island.f64.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:276", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2486", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f64).decode(changed));
 	});
 	Island.finish(answer);

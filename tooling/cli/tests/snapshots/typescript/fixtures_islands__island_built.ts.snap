@@ -1,0 +1,131 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { RustString, Fmt, print, Island, unwinding, Location } from "@rydshift/mirror";
+import type { FormatterType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_built.rs", 20, 31);
+export type Failure = Handle;
+export const Failure = {
+	message: function<Parameter0>(text: Parameter0, dictionary1: {
+		readonly into: (value: Parameter0, at?: LocationType) => RustStringType;
+	}, drop0?: (value: Parameter0) => void): Failure {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return failureMessage(dictionary1.into(text, panicSite0));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(text);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(text);
+						}
+					}
+				}
+			}
+		}
+	},
+	coded: function<Detail>(detail: Detail, code: number, dictionary1: {
+		"fmt"(value: Detail, formatter: FormatterType): unknown;
+	}, drop0?: (value: Detail) => void): Failure {
+		{
+			let unwound = false;
+			try {
+				let v!: RustStringType;
+				print(Fmt.compose(["detail first\n"], [], []));
+				v = RustString.toString(detail, dictionary1);
+				const s: RustStringType = v;
+				let v2!: number;
+				print(Fmt.compose(["code second\n"], [], []));
+				v2 = code;
+				return failureCoded(s, v2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(detail);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(detail);
+					}
+				}
+			}
+		}
+	},
+	missing: function<Anything>(_: Anything, drop0?: (value: Anything) => void): Failure {
+		{
+			let unwound = false;
+			try {
+				return failureMissing();
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(_);
+					}
+				}
+			}
+		}
+	},
+	describe: function(self: Failure): RustStringType {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1026", call);
+		const value = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+function failureMessage(field0: RustStringType): Failure {
+	const call = Island.begin();
+	Island.rustString.encode(call, field0);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2153", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function failureCoded(field0: RustStringType, field1: number): Failure {
+	const call = Island.begin();
+	Island.rustString.encode(call, field0);
+	Island.u32.encode(call, field1);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2154", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function failureMissing(): Failure {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2155", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1028");
+}

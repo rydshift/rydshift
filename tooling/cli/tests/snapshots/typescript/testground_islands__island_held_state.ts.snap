@@ -1,12 +1,17 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { Str, Fmt, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument, Handle } from "@rydshift/mirror";
+import type { Arguments, Argument, Handle, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-type Entry = Handle;
-type Noisy = {
+export type Tally = {
+	0: number;
+};
+export type Entry = Handle;
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -27,6 +32,26 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:421");
+export type Level = {
+	0: number;
+};
+export function clone(self: Level): Level {
+	const copy: Level = self;
+	return { 0: copy[0] } satisfies Level;
 }
+export function eq(self: Level, other: Level): boolean {
+	return self[0] === other[0];
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2741");
+}
+export const impl5 = { clone: (arg0: Level, _at?: LocationType): Level => {
+	return clone(arg0);
+} };
+export const impl6 = { clone: (value: Level): Level => {
+	const copy: Level = value;
+	return { 0: copy[0] } satisfies Level;
+} };
+export const impl8 = { eq: (arg0: Level, arg1: Level, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };

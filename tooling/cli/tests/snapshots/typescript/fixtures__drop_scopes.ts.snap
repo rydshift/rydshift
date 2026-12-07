@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Bool, Str, Fmt, print, ok, err, unwinding, continued, continueUnwinding, Result, Range, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ParseIntError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseIntErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_scopes.rs", 53, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -200,12 +200,12 @@ function looped(limit: number): number {
 	}
 	return total;
 }
-function fallible(input: string): Result<number, ParseIntError> {
+function fallible(input: string): ResultType<number, ParseIntErrorType> {
 	const guard: Noisy = { 0: "fallible" } satisfies Noisy;
 	{
 		let unwound = false;
 		try {
-			const try_: Result<number, ParseIntError> = I32.fromStr(input);
+			const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(input);
 			if (!try_.ok) {
 				return err(try_.error);
 			}

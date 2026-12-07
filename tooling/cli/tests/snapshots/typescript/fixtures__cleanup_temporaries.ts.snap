@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Cmp, some, panicArguments, unwinding, Option, RefRecord, deref, Cell, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, ArrayIter, MapIter, ScanIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, CellType, OrderingType, SliceMut, ArrayIter, MapIter, ScanIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 160, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 171, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/cleanup_temporaries.rs", 178, 66);
@@ -18,7 +18,7 @@ function dropGlue1(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue2(value: Cell<Loud>): void {
+function dropGlue2(value: CellType<Loud>): void {
 	dropGlue0(Cell.intoInner(value));
 }
 function dropGlue3(value: DroppingIter): void {
@@ -52,7 +52,7 @@ export function eq(self: Loud, other: Loud): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function drop(self: Loud): undefined {
@@ -77,7 +77,7 @@ type Values = {};
 type DroppingIter = {
 	0: number;
 };
-export function next(self: DroppingIter): Option<number> {
+export function next(self: DroppingIter): OptionType<number> {
 	const value: number = self[0];
 	const value2: number = U8.saturatingSub(self[0], 1);
 	self[0] = value2;
@@ -145,7 +145,7 @@ function libraryClosures(): undefined {
 					const capture2: Loud = capture;
 					let owned = true;
 					const closure: {
-						"call"(caller0?: Location, traitCaller?: Location): Loud;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"] = Closure.owning((): Loud => {
 						return { 0: "filled" } satisfies Loud;
 					}, (): void => {
@@ -172,7 +172,7 @@ function libraryClosures(): undefined {
 					}
 					live3 = false;
 					dropGlue1(values);
-					const cell2: Cell<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
+					const cell2: CellType<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
 					let live4 = true;
 					{
 						let unwound3 = false;
@@ -270,7 +270,7 @@ function iterators(): undefined {
 									const capture4: Loud = capture3;
 									let owned2 = true;
 									const closure: {
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"] = Closure.owning((value2: number): boolean => {
 										return value2 === 2;
 									}, (): void => {
@@ -341,6 +341,7 @@ function iterators(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::cleanup_temporaries::Loud",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -354,13 +355,13 @@ function iterators(): undefined {
 									const s4: ArrayIter<number> = s3;
 									const held: Loud[] = state;
 									let s5!: {
-										"call"(arg0: Loud[], arg1: number, caller0?: Location, traitCaller?: Location): Option<number>;
+										"call"(arg0: Loud[], arg1: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 									}["call"];
 									let live5 = true;
 									{
 										let unwound3 = false;
 										try {
-											s5 = (state2: Loud[], _: number): Option<number> => {
+											s5 = (state2: Loud[], _: number): OptionType<number> => {
 												Vec.push(state2, { 0: "state pushed" } satisfies Loud);
 												return some(1);
 											};
@@ -391,13 +392,13 @@ function iterators(): undefined {
 											const s6: ArrayIter<number> = Vec.intoIter<number>([2] satisfies number[], void 0, "positional");
 											const held2: Loud = { 0: "value state" } satisfies Loud;
 											let s7!: {
-												"call"(arg0: Loud, arg1: number, caller0?: Location, traitCaller?: Location): Option<number>;
+												"call"(arg0: Loud, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 											}["call"];
 											let live7 = true;
 											{
 												let unwound4 = false;
 												try {
-													s7 = (_2: Loud, value3: number): Option<number> => {
+													s7 = (_2: Loud, value3: number): OptionType<number> => {
 														return some(value3);
 													};
 													live7 = false;
@@ -434,7 +435,7 @@ function iterators(): undefined {
 															const keyCapture2: Loud = keyCapture;
 															let owned3 = true;
 															const closure2: {
-																"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"] = Closure.owning((value4: number): Loud => {
 																const c: boolean = value4 === 1;
 																let v6!: string;
@@ -449,7 +450,7 @@ function iterators(): undefined {
 																	dropGlue0(keyCapture2);
 																}
 															});
-															let v7!: Option<number>;
+															let v7!: OptionType<number>;
 															{
 																let unwound5 = false;
 																try {
@@ -466,9 +467,9 @@ function iterators(): undefined {
 																	}
 																}
 															}
-															const smallest: Option<number> = v7;
+															const smallest: OptionType<number> = v7;
 															let v8!: Arguments;
-															const args3: [Option<number>] = [smallest] satisfies [Option<number>];
+															const args3: [OptionType<number>] = [smallest] satisfies [OptionType<number>];
 															const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 															v8 = Fmt.compose(["smallest ", "\n"], args4, [{
 																arg: 0,
@@ -482,7 +483,7 @@ function iterators(): undefined {
 																debugHex: null
 															}]);
 															print(v8);
-															let v9!: Option<number>;
+															let v9!: OptionType<number>;
 															let tmp2!: DroppingIter | undefined;
 															{
 																let unwound6 = false;
@@ -506,9 +507,9 @@ function iterators(): undefined {
 																	}
 																}
 															}
-															const made: Option<number> = v9;
+															const made: OptionType<number> = v9;
 															let v10!: Arguments;
-															const args5: [Option<number>] = [made] satisfies [Option<number>];
+															const args5: [OptionType<number>] = [made] satisfies [OptionType<number>];
 															const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 															v10 = Fmt.compose(["made ", "\n"], args6, [{
 																arg: 0,
@@ -646,7 +647,7 @@ function arraysAndChoices(): undefined {
 			const capture2: Loud = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"] = Closure.crossed(Closure.owning((_: number | bigint): Loud => {
 				return { 0: "from fn value" } satisfies Loud;
 			}, (): void => {
@@ -708,7 +709,7 @@ function arraysAndChoices(): undefined {
 					}
 					const held2: Loud[] = [held, s] satisfies Loud[];
 					let s2!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live4 = true;
 					{
@@ -764,7 +765,7 @@ function arraysAndChoices(): undefined {
 									const held4: Loud = { 0: "left" } satisfies Loud;
 									let s4!: Loud;
 									let s5!: {
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"];
 									let live8 = true;
 									{
@@ -772,7 +773,7 @@ function arraysAndChoices(): undefined {
 										try {
 											const held3: Loud = { 0: "right" } satisfies Loud;
 											let s3!: {
-												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"];
 											let live7 = true;
 											{
@@ -825,7 +826,7 @@ function arraysAndChoices(): undefined {
 										}
 									}
 									const closure2: {
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"] = s5;
 									let v2!: Loud;
 									{
@@ -869,7 +870,7 @@ function arraysAndChoices(): undefined {
 											const held6: Loud = { 0: "max by left" } satisfies Loud;
 											let s7!: Loud;
 											let s8!: {
-												"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+												"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 											}["call"];
 											let live11 = true;
 											{
@@ -877,7 +878,7 @@ function arraysAndChoices(): undefined {
 												try {
 													const held5: Loud = { 0: "max by right" } satisfies Loud;
 													let s6!: {
-														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+														"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 													}["call"];
 													let live10 = true;
 													{
@@ -947,7 +948,7 @@ function arraysAndChoices(): undefined {
 													const held8: Loud = { 0: "min by left" } satisfies Loud;
 													let s10!: Loud;
 													let s11!: {
-														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+														"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 													}["call"];
 													let live14 = true;
 													{
@@ -955,7 +956,7 @@ function arraysAndChoices(): undefined {
 														try {
 															const held7: Loud = { 0: "min by right" } satisfies Loud;
 															let s9!: {
-																"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+																"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 															}["call"];
 															let live13 = true;
 															{
@@ -1025,7 +1026,7 @@ function arraysAndChoices(): undefined {
 															const held10: Loud = { 0: "max key left" } satisfies Loud;
 															let s13!: Loud;
 															let s14!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"];
 															let live17 = true;
 															{
@@ -1033,7 +1034,7 @@ function arraysAndChoices(): undefined {
 																try {
 																	const held9: Loud = { 0: "max key right" } satisfies Loud;
 																	let s12!: {
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 																	}["call"];
 																	let live16 = true;
 																	{
@@ -1105,12 +1106,12 @@ function arraysAndChoices(): undefined {
 																	{
 																		let unwound17 = false;
 																		try {
-																			const s15: Option<number> = some(1);
+																			const s15: OptionType<number> = some(1);
 																			live19 = false;
 																			const capture6: Loud = capture5;
 																			let owned3 = true;
 																			const closure3: {
-																				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+																				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																			}["call"] = Closure.owning((_2: number): undefined => {
 																				return;
 																			}, (): void => {
@@ -1118,7 +1119,7 @@ function arraysAndChoices(): undefined {
 																					dropGlue0(capture6);
 																				}
 																			});
-																			let v7!: Option<number>;
+																			let v7!: OptionType<number>;
 																			{
 																				let unwound14 = false;
 																				try {
@@ -1135,9 +1136,9 @@ function arraysAndChoices(): undefined {
 																					}
 																				}
 																			}
-																			const inspected: Option<number> = v7;
+																			const inspected: OptionType<number> = v7;
 																			let v8!: Arguments;
-																			const args9: [Option<number>] = [inspected] satisfies [Option<number>];
+																			const args9: [OptionType<number>] = [inspected] satisfies [OptionType<number>];
 																			const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 																			v8 = Fmt.compose(["inspected ", "\n"], args10, [{
 																				arg: 0,
@@ -1168,7 +1169,7 @@ function arraysAndChoices(): undefined {
 																					const capture8: Loud = capture7;
 																					let owned4 = true;
 																					const closure4: {
-																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																					}["call"] = Closure.owning((value4: number): number => {
 																						return value4;
 																					}, (): void => {
@@ -1185,6 +1186,7 @@ function arraysAndChoices(): undefined {
 																								align: 4,
 																								copy: true,
 																								freeze: true,
+																								dropFree: true,
 																								name: "i32",
 																								identity: "[identity]",
 																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1448,7 +1450,7 @@ export function panicCaseArrayMapCleanup(): undefined {
 				s3
 			] satisfies Loud[];
 			let s4!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live3 = true;
 			{
@@ -1531,7 +1533,7 @@ export function panicCaseChoiceKeyCleanup(): undefined {
 					const held2: Loud = { 0: "left" } satisfies Loud;
 					let s2!: Loud;
 					let s3!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live3 = true;
 					{
@@ -1539,7 +1541,7 @@ export function panicCaseChoiceKeyCleanup(): undefined {
 						try {
 							const held: Loud = { 0: "right" } satisfies Loud;
 							let s!: {
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 							}["call"];
 							let live2 = true;
 							{
@@ -1601,7 +1603,7 @@ export function panicCaseChoiceKeyCleanup(): undefined {
 						}
 					}
 					const closure: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"] = s3;
 					let v!: Loud;
 					{
@@ -1664,7 +1666,7 @@ export function panicCaseMaxByCleanup(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live2 = true;
 			{
@@ -1672,7 +1674,7 @@ export function panicCaseMaxByCleanup(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live = true;
 					{
@@ -1745,7 +1747,7 @@ export function panicCaseMinByCleanup(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live2 = true;
 			{
@@ -1753,7 +1755,7 @@ export function panicCaseMinByCleanup(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live = true;
 					{
@@ -1826,7 +1828,7 @@ export function panicCaseMaxByKeyCleanup(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live2 = true;
 			{
@@ -1834,7 +1836,7 @@ export function panicCaseMaxByKeyCleanup(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live = true;
 					{
@@ -1925,7 +1927,7 @@ export function panicCaseIteratorClosureCleanup(): undefined {
 					const capture2: Loud = capture;
 					let owned = true;
 					const closure: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"] = Closure.owning((value: number): boolean => {
 						if (value === 1) {
 							panicArguments(Fmt.compose(["iterator closure"], [], []), panicSite5);
@@ -1989,20 +1991,20 @@ export function panicCaseIteratorClosureCleanup(): undefined {
 		}
 	}
 }
-export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl1 = { cmp: (arg0: Loud, arg1: Loud) => {
+export const impl1 = { cmp: (arg0: Loud, arg1: Loud): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { next: (arg0: DroppingIter | Ref<DroppingIter>) => {
+export const impl6 = { next: (arg0: DroppingIter | Ref<DroppingIter>): OptionType<number> => {
 	return next(deref(arg0));
 } };
 export const impl8 = {
-	intoIter: (arg0: Values) => {
+	intoIter: (arg0: Values): DroppingIter => {
 		return intoIter(arg0);
 	},
 	IntoIter_drop: dropGlue3,

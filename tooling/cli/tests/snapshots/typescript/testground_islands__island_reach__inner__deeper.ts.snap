@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../testground_islands.std-locations.ts";
 import { U8, U32, Discriminant, Location } from "@rydshift/mirror";
@@ -10,17 +10,19 @@ export function width(): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function hidden(): number {
+export function hidden(): number {
 	return U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

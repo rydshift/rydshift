@@ -1,24 +1,24 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, BTreeEntry, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_keyed.rs", 27, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: BTreeEntry<Noisy, Noisy>): void {
+function dropGlue2(value: BTreeEntryType<Noisy, Noisy>): void {
 	BTreeMap.dropVacant(value, (key: Noisy): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue3(value: BTreeSet<Noisy>): void {
+function dropGlue3(value: BTreeSetType<Noisy>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
@@ -44,7 +44,7 @@ function dropGlue5(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue6(value: BTreeMap<Noisy, Noisy>): void {
+function dropGlue6(value: BTreeMapType<Noisy, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure2!: unknown;
 		try {
@@ -62,22 +62,22 @@ function dropGlue6(value: BTreeMap<Noisy, Noisy>): void {
 		}
 	});
 }
-function dropGlue7(value: Entry<Noisy, Noisy>): void {
+function dropGlue7(value: EntryType<Noisy, Noisy>): void {
 	HashMap.dropVacant(value, (key: Noisy): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue8(value: HashSet<Noisy, RandomState>): void {
+function dropGlue8(value: HashSetType<Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry);
 	}
 }
-function dropGlue9(value: Entry<Noisy, Noisy>): void {
+function dropGlue9(value: EntryType<Noisy, Noisy>): void {
 	HashMap.dropVacant(value, (key: Noisy): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue10(value: HashMap<Noisy, Noisy, RandomState>): void {
+function dropGlue10(value: HashMapType<Noisy, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		let failure!: unknown;
 		try {
@@ -100,7 +100,7 @@ type Noisy = {
 	key: number;
 	panic: boolean;
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Noisy", [
 		"name",
 		"key",
@@ -159,26 +159,26 @@ export function drop(self: Noisy): undefined {
 export function eq(self: Noisy, other: Noisy): boolean {
 	return self.key === other.key;
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return U8.Ord.cmp(self.key, other.key);
 }
-export function hash<H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self.key, state);
 	return;
 }
 function trees(): undefined {
-	let tree: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMap<Noisy, Noisy>;
+	let tree: BTreeMapType<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMapType<Noisy, Noisy>;
 	{
 		let unwound20 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Noisy, Noisy> = tree;
+					const s: BTreeMapType<Noisy, Noisy> = tree;
 					const held: Noisy = noisy("tree key", 1);
 					let s2!: Noisy;
 					let live = true;
@@ -203,7 +203,7 @@ function trees(): undefined {
 							}
 						}
 					}
-					const t: Option<Noisy> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Noisy> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -224,7 +224,7 @@ function trees(): undefined {
 					}
 				}
 			}
-			const s3: BTreeMap<Noisy, Noisy> = tree;
+			const s3: BTreeMapType<Noisy, Noisy> = tree;
 			const held2: Noisy = noisy("tree second key", 1);
 			let s4!: Noisy;
 			let live2 = true;
@@ -249,7 +249,7 @@ function trees(): undefined {
 					}
 				}
 			}
-			const replaced: Option<Noisy> = BTreeMap.insert(s3, held2, s4, {
+			const replaced: OptionType<Noisy> = BTreeMap.insert(s3, held2, s4, {
 				key: dropGlue0,
 				value: dropGlue0
 			});
@@ -276,7 +276,7 @@ function trees(): undefined {
 					print(v);
 					live3 = false;
 					dropGlue1(replaced);
-					const entry: BTreeEntry<Noisy, Noisy> = BTreeMap.entry(tree, noisy("tree entry key", 1), dropGlue0);
+					const entry: BTreeEntryType<Noisy, Noisy> = BTreeMap.entry(tree, noisy("tree entry key", 1), dropGlue0);
 					let live4 = true;
 					{
 						let unwound18 = false;
@@ -284,12 +284,12 @@ function trees(): undefined {
 							print(Fmt.compose(["tree entry made\n"], [], []));
 							live4 = false;
 							dropGlue2(entry);
-							let v2!: Option<Noisy>;
+							let v2!: OptionType<Noisy>;
 							let tmp2!: Noisy | undefined;
 							{
 								let unwound4 = false;
 								try {
-									const s5: BTreeMap<Noisy, Noisy> = tree;
+									const s5: BTreeMapType<Noisy, Noisy> = tree;
 									const t2: Noisy = noisy("tree probe", 1);
 									tmp2 = t2;
 									v2 = BTreeMap.removeBorrowed(s5, t2, { borrow: (value: Noisy) => {
@@ -314,7 +314,7 @@ function trees(): undefined {
 									}
 								}
 							}
-							const removed: Option<Noisy> = v2;
+							const removed: OptionType<Noisy> = v2;
 							let live5 = true;
 							{
 								let unwound17 = false;
@@ -338,7 +338,7 @@ function trees(): undefined {
 									print(v3);
 									live5 = false;
 									dropGlue1(removed);
-									let set: BTreeSet<Noisy> = BTreeSet.new(impl5) satisfies BTreeSet<Noisy>;
+									let set: BTreeSetType<Noisy> = BTreeSet.new(impl5) satisfies BTreeSetType<Noisy>;
 									let live6 = true;
 									{
 										let unwound16 = false;
@@ -360,7 +360,7 @@ function trees(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											const s7: BTreeSet<Noisy> = set;
+											const s7: BTreeSetType<Noisy> = set;
 											const held3: Noisy = noisy("tree set extended", 2);
 											let s6!: Noisy;
 											let live7 = true;
@@ -425,7 +425,7 @@ function trees(): undefined {
 													}
 												}
 											}
-											let other: BTreeSet<Noisy> = BTreeSet.from([held4, s8] satisfies Noisy[], impl5, impl4, {
+											let other: BTreeSetType<Noisy> = BTreeSet.from([held4, s8] satisfies Noisy[], impl5, impl4, {
 												...impl2,
 												isEq: true
 											}, {
@@ -439,6 +439,7 @@ function trees(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "fixtures::std_drop_keyed::Noisy",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -536,7 +537,7 @@ function trees(): undefined {
 															}
 														}
 													}
-													const tree2: BTreeMap<Noisy, Noisy> = BTreeMap.from([held7, s11] satisfies [Noisy, Noisy][], impl5, {
+													const tree2: BTreeMapType<Noisy, Noisy> = BTreeMap.from([held7, s11] satisfies [Noisy, Noisy][], impl5, {
 														...impl2,
 														isEq: true
 													}, {
@@ -550,6 +551,7 @@ function trees(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -576,6 +578,7 @@ function trees(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "fixtures::std_drop_keyed::Noisy",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -625,7 +628,7 @@ function trees(): undefined {
 																			}
 																		}
 																	}
-																	const tree3: BTreeMap<Noisy, Noisy> = BTreeMap.from([[held8, s12] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl5, {
+																	const tree3: BTreeMapType<Noisy, Noisy> = BTreeMap.from([[held8, s12] satisfies [Noisy, Noisy]] satisfies [Noisy, Noisy][], impl5, {
 																		...impl2,
 																		isEq: true
 																	}, {
@@ -639,6 +642,7 @@ function trees(): undefined {
 																		},
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -665,6 +669,7 @@ function trees(): undefined {
 																				},
 																				copy: false,
 																				freeze: true,
+																				dropFree: false,
 																				name: "fixtures::std_drop_keyed::Noisy",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -845,7 +850,7 @@ function trees(): undefined {
 	}
 }
 function hashed(): undefined {
-	let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl6, {
+	let map: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.new(impl6, {
 		...impl2,
 		isEq: true
 	}, {
@@ -859,18 +864,19 @@ function hashed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Noisy, Noisy, RandomStateType>;
 	{
 		let unwound11 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Noisy, Noisy, RandomState> = map;
+					const s: HashMapType<Noisy, Noisy, RandomStateType> = map;
 					const held: Noisy = noisy("map key", 1);
 					let s2!: Noisy;
 					let live = true;
@@ -895,7 +901,7 @@ function hashed(): undefined {
 							}
 						}
 					}
-					const t: Option<Noisy> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Noisy> = HashMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -916,7 +922,7 @@ function hashed(): undefined {
 					}
 				}
 			}
-			const s3: HashMap<Noisy, Noisy, RandomState> = map;
+			const s3: HashMapType<Noisy, Noisy, RandomStateType> = map;
 			const held2: Noisy = noisy("map second key", 1);
 			let s4!: Noisy;
 			let live2 = true;
@@ -941,7 +947,7 @@ function hashed(): undefined {
 					}
 				}
 			}
-			const replaced: Option<Noisy> = HashMap.insert(s3, held2, s4, {
+			const replaced: OptionType<Noisy> = HashMap.insert(s3, held2, s4, {
 				key: dropGlue0,
 				value: dropGlue0
 			});
@@ -968,7 +974,7 @@ function hashed(): undefined {
 					print(v);
 					live3 = false;
 					dropGlue1(replaced);
-					const entry: Entry<Noisy, Noisy> = HashMap.entry(map, noisy("map entry key", 1), {
+					const entry: EntryType<Noisy, Noisy> = HashMap.entry(map, noisy("map entry key", 1), {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -979,7 +985,7 @@ function hashed(): undefined {
 							print(Fmt.compose(["map entry made\n"], [], []));
 							live4 = false;
 							dropGlue7(entry);
-							const held3: Entry<Noisy, Noisy> = HashMap.entry(map, noisy("insert_entry key", 1), {
+							const held3: EntryType<Noisy, Noisy> = HashMap.entry(map, noisy("insert_entry key", 1), {
 								key: dropGlue0,
 								value: dropGlue0
 							});
@@ -1006,7 +1012,7 @@ function hashed(): undefined {
 									}
 								}
 							}
-							const entry2: Entry<Noisy, Noisy> = HashMap.insertEntry(held3, s5, dropGlue0);
+							const entry2: EntryType<Noisy, Noisy> = HashMap.insertEntry(held3, s5, dropGlue0);
 							{
 								let unwound8 = false;
 								try {
@@ -1025,12 +1031,12 @@ function hashed(): undefined {
 										debugHex: null
 									}]);
 									print(v2);
-									let v3!: Option<Noisy>;
+									let v3!: OptionType<Noisy>;
 									let tmp2!: Noisy | undefined;
 									{
 										let unwound5 = false;
 										try {
-											const s6: HashMap<Noisy, Noisy, RandomState> = map;
+											const s6: HashMapType<Noisy, Noisy, RandomStateType> = map;
 											const t2: Noisy = noisy("map probe", 1);
 											tmp2 = t2;
 											v3 = HashMap.removeBorrowed(s6, t2, { borrow: (value: Noisy) => {
@@ -1058,7 +1064,7 @@ function hashed(): undefined {
 											}
 										}
 									}
-									const removed: Option<Noisy> = v3;
+									const removed: OptionType<Noisy> = v3;
 									let live6 = true;
 									{
 										let unwound7 = false;
@@ -1082,7 +1088,7 @@ function hashed(): undefined {
 											print(v4);
 											live6 = false;
 											dropGlue1(removed);
-											let set: HashSet<Noisy, RandomState> = HashSet.new(impl6, {
+											let set: HashSetType<Noisy, RandomStateType> = HashSet.new(impl6, {
 												...impl2,
 												isEq: true
 											}, {
@@ -1096,10 +1102,11 @@ function hashed(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "fixtures::std_drop_keyed::Noisy",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+											}, HashMap.WIDE) satisfies HashSetType<Noisy, RandomStateType>;
 											let live7 = true;
 											{
 												let unwound6 = false;
@@ -1235,15 +1242,15 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseTreeInsertKeyDropPanics(): undefined {
-	let tree: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMap<Noisy, Noisy>;
+	let tree: BTreeMapType<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMapType<Noisy, Noisy>;
 	{
 		let unwound6 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Noisy, Noisy> = tree;
+					const s: BTreeMapType<Noisy, Noisy> = tree;
 					const held: Noisy = noisy("tree held key", 1);
 					let s2!: Noisy;
 					let live = true;
@@ -1268,7 +1275,7 @@ export function panicCaseTreeInsertKeyDropPanics(): undefined {
 							}
 						}
 					}
-					const t: Option<Noisy> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Noisy> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -1298,9 +1305,9 @@ export function panicCaseTreeInsertKeyDropPanics(): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const s3: BTreeMap<Noisy, Noisy> = tree;
+					const s3: BTreeMapType<Noisy, Noisy> = tree;
 					live2 = false;
-					const s4: BTreeMap<Noisy, Noisy> = s3;
+					const s4: BTreeMapType<Noisy, Noisy> = s3;
 					const held2: Noisy = second;
 					let s5!: Noisy;
 					let live3 = true;
@@ -1325,7 +1332,7 @@ export function panicCaseTreeInsertKeyDropPanics(): undefined {
 							}
 						}
 					}
-					const _replaced: Option<Noisy> = BTreeMap.insert(s4, held2, s5, {
+					const _replaced: OptionType<Noisy> = BTreeMap.insert(s4, held2, s5, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -1375,7 +1382,7 @@ export function panicCaseTreeInsertKeyDropPanics(): undefined {
 	}
 }
 export function panicCaseSetInsertDuplicateDropPanics(): undefined {
-	let set: BTreeSet<Noisy> = BTreeSet.new(impl5) satisfies BTreeSet<Noisy>;
+	let set: BTreeSetType<Noisy> = BTreeSet.new(impl5) satisfies BTreeSetType<Noisy>;
 	{
 		let unwound = false;
 		try {
@@ -1400,7 +1407,7 @@ export function panicCaseSetInsertDuplicateDropPanics(): undefined {
 	}
 }
 export function panicCaseMapInsertKeyDropPanics(): undefined {
-	let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl6, {
+	let map: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.new(impl6, {
 		...impl2,
 		isEq: true
 	}, {
@@ -1414,18 +1421,19 @@ export function panicCaseMapInsertKeyDropPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::std_drop_keyed::Noisy, fixtures::std_drop_keyed::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Noisy, Noisy, RandomStateType>;
 	{
 		let unwound6 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Noisy, Noisy, RandomState> = map;
+					const s: HashMapType<Noisy, Noisy, RandomStateType> = map;
 					const held: Noisy = noisy("map held key", 1);
 					let s2!: Noisy;
 					let live = true;
@@ -1450,7 +1458,7 @@ export function panicCaseMapInsertKeyDropPanics(): undefined {
 							}
 						}
 					}
-					const t: Option<Noisy> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Noisy> = HashMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -1480,9 +1488,9 @@ export function panicCaseMapInsertKeyDropPanics(): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const s3: HashMap<Noisy, Noisy, RandomState> = map;
+					const s3: HashMapType<Noisy, Noisy, RandomStateType> = map;
 					live2 = false;
-					const s4: HashMap<Noisy, Noisy, RandomState> = s3;
+					const s4: HashMapType<Noisy, Noisy, RandomStateType> = s3;
 					const held2: Noisy = second;
 					let s5!: Noisy;
 					let live3 = true;
@@ -1507,7 +1515,7 @@ export function panicCaseMapInsertKeyDropPanics(): undefined {
 							}
 						}
 					}
-					const _replaced: Option<Noisy> = HashMap.insert(s4, held2, s5, {
+					const _replaced: OptionType<Noisy> = HashMap.insert(s4, held2, s5, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -1556,18 +1564,18 @@ export function panicCaseMapInsertKeyDropPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };

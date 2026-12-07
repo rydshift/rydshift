@@ -75,7 +75,7 @@ function dropGlue7(value: DynType<{
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -83,16 +83,30 @@ function dropGlue7(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_80929(by);
+	return closureOf$[crate]_85975(by);
 }
-type Shelf<F> = {
+export type Shelf<F> = {
 	label: number;
 	items: F[];
 };
-type Counter<F> = {
+export type TallyRecord<
+	Self,
+	F
+> = {
+	"add"(arg0: Self | Ref<Self>, arg1: F): undefined;
+	"total"(arg0: Self, arg1: number): number;
+};
+export type TallyObjectRecord<
+	Self,
+	F
+> = {
+	"add"(arg0: Self | Ref<Self>, arg1: F): undefined;
+	"total"(arg0: Self, arg1: number): number;
+};
+export type Counter<F> = {
 	functions: F[];
 	added: number;
 };
@@ -136,7 +150,7 @@ export function total<F extends {
 		return U32.cast(function_(value, panicSite1, Location.stdAt(stdSite0)), "u8");
 	}), U32), self.added, panicSite2);
 }
-function counter<F extends {
+export function counter<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -147,7 +161,7 @@ function counter<F extends {
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -164,7 +178,7 @@ function counter<F extends {
 					"total"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -185,7 +199,7 @@ function counter<F extends {
 						start: 0n,
 						end: 9223372036854775807n
 					}
-				}, false, true, [
+				}, false, true, false, [
 					"testground::crossed_objects::placed_shelves::Counter<",
 					layout0,
 					">"
@@ -220,7 +234,49 @@ function counter<F extends {
 		}
 	}
 }
-type Plain = {
+export type StockerRecord<
+	Self,
+	F
+> = {
+	"stock"(arg0: Self, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+	"chart"(arg0: Self, arg1: HashMapType<number, F, RandomStateType>[], arg2: F, arg3: F): undefined;
+	"tally"(arg0: Self, arg1: DynType<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], arg2: F, arg3: F): undefined;
+	"first"(arg0: Self, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
+};
+export type StockerObjectRecord<
+	Self,
+	F
+> = {
+	"stock"(arg0: Self, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
+	"chart"(arg0: Self, arg1: HashMapType<number, F, RandomStateType>[], arg2: F, arg3: F): undefined;
+	"tally"(arg0: Self, arg1: DynType<{
+		"add"(arg0: unknown, arg1: F): undefined;
+		"total"(arg0: unknown, arg1: number): number;
+	} & {
+		readonly Tally: {
+			"add"(arg0: unknown, arg1: F): undefined;
+			"total"(arg0: unknown, arg1: number): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], arg2: F, arg3: F): undefined;
+	"first"(arg0: Self, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
+};
+export type Plain = {
 	0: number;
 };
 export function stock<F extends {
@@ -372,6 +428,7 @@ export function chart<F extends {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -458,7 +515,7 @@ export function tally<F extends {
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[], function_: F, more: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
@@ -479,7 +536,7 @@ export function tally<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
@@ -492,7 +549,7 @@ export function tally<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = Vec.first(tallies);
@@ -506,7 +563,7 @@ export function tally<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = first2;
@@ -520,7 +577,7 @@ export function tally<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(s);
@@ -535,7 +592,7 @@ export function tally<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>[] = tallies;
@@ -578,7 +635,7 @@ export function tally<F extends {
 								start: 0n,
 								end: 9223372036854775807n
 							}
-						}, false, true, [
+						}, false, true, false, [
 							"testground::crossed_objects::placed_shelves::Counter<",
 							layout0,
 							">"
@@ -600,7 +657,7 @@ export function tally<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
@@ -613,7 +670,7 @@ export function tally<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = Vec.last(tallies);
@@ -627,7 +684,7 @@ export function tally<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = last;
@@ -641,7 +698,7 @@ export function tally<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(s4);
@@ -699,7 +756,7 @@ export function first<F extends {
 	});
 	return Vec.first(shelves);
 }
-function shelved<F extends {
+export function shelved<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelves: Shelf<F>[] | SliceMut<Shelf<F>>, drop0?: (value: F) => void): [number, number[]][] {
 	return Iter.collectVec(Iter.map(Vec.iter(shelves), (shelf: Shelf<F>): [number, number[]] => {
@@ -710,6 +767,7 @@ function shelved<F extends {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -726,12 +784,13 @@ function shelved<F extends {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u8, alloc::vec::Vec<u8>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function charted<F extends {
+export function charted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(charts: HashMapType<number, F, RandomStateType>[] | SliceMut<HashMapType<number, F, RandomStateType>>, drop0?: (value: F) => void): [number, number][][] {
 	return Iter.collectVec(Iter.map(Vec.iter(charts), (chart2: HashMapType<number, F, RandomStateType>): [number, number][] => {
@@ -746,6 +805,7 @@ function charted<F extends {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -755,6 +815,7 @@ function charted<F extends {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -771,12 +832,13 @@ function charted<F extends {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<(u8, u8)>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function tallied<F extends {
+export function tallied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(tallies: DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -787,7 +849,7 @@ function tallied<F extends {
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[] | SliceMut<DynType<{
@@ -799,7 +861,7 @@ function tallied<F extends {
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>, drop0?: (value: F) => void): number[] {
@@ -812,7 +874,7 @@ function tallied<F extends {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>): number => {
@@ -825,7 +887,7 @@ function tallied<F extends {
 				"total"(arg0: unknown, arg1: number): number;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(tally2);
@@ -835,12 +897,13 @@ function tallied<F extends {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function stocked<F extends {
+export function stocked<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(stocker: DynType<{
 	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
@@ -854,7 +917,7 @@ function stocked<F extends {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], arg2: F, arg3: F): undefined;
@@ -872,14 +935,14 @@ function stocked<F extends {
 				"total"(arg0: unknown, arg1: number): number;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>[], arg2: F, arg3: F): undefined;
 		"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, shelves: Shelf<F>[], function_: F, more: F, last: F, drop0?: (value: F) => void): undefined {
@@ -907,7 +970,7 @@ function stocked<F extends {
 										"total"(arg0: unknown, arg1: number): number;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>[], arg2: F, arg3: F): undefined;
@@ -925,14 +988,14 @@ function stocked<F extends {
 											"total"(arg0: unknown, arg1: number): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[], arg2: F, arg3: F): undefined;
 									"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = stocker;
@@ -950,7 +1013,7 @@ function stocked<F extends {
 										"total"(arg0: unknown, arg1: number): number;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>[], arg2: F, arg3: F): undefined;
@@ -968,14 +1031,14 @@ function stocked<F extends {
 											"total"(arg0: unknown, arg1: number): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[], arg2: F, arg3: F): undefined;
 									"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = s;
@@ -994,7 +1057,7 @@ function stocked<F extends {
 										"total"(arg0: unknown, arg1: number): number;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>[], arg2: F, arg3: F): undefined;
@@ -1012,14 +1075,14 @@ function stocked<F extends {
 											"total"(arg0: unknown, arg1: number): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[], arg2: F, arg3: F): undefined;
 									"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(s3);
@@ -1037,7 +1100,7 @@ function stocked<F extends {
 										"total"(arg0: unknown, arg1: number): number;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>[], arg2: F, arg3: F): undefined;
@@ -1055,14 +1118,14 @@ function stocked<F extends {
 											"total"(arg0: unknown, arg1: number): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[], arg2: F, arg3: F): undefined;
 									"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(stocker);
@@ -1150,7 +1213,7 @@ function stocked<F extends {
 		}
 	}
 }
-function restocked<F extends {
+export function restocked<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelves: Shelf<F>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1222,7 +1285,7 @@ function restocked<F extends {
 		}
 	}
 }
-function recharted<F extends {
+export function recharted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(charts: HashMapType<number, F, RandomStateType>[], function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1243,6 +1306,7 @@ function recharted<F extends {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1297,7 +1361,7 @@ function recharted<F extends {
 		}
 	}
 }
-function retallied<F extends {
+export function retallied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(tallies: DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -1308,7 +1372,7 @@ function retallied<F extends {
 		"total"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[], function_: F, more: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
@@ -1329,7 +1393,7 @@ function retallied<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
@@ -1342,7 +1406,7 @@ function retallied<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = Vec.first(tallies);
@@ -1356,7 +1420,7 @@ function retallied<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = first2;
@@ -1370,7 +1434,7 @@ function retallied<F extends {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(s);
@@ -1385,7 +1449,7 @@ function retallied<F extends {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>[] = tallies;
@@ -1434,7 +1498,7 @@ function retallied<F extends {
 		}
 	}
 }
-function madeStocker<F extends {
+export function madeStocker<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(by: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
@@ -1448,7 +1512,7 @@ function madeStocker<F extends {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], arg2: F, arg3: F): undefined;
@@ -1466,14 +1530,14 @@ function madeStocker<F extends {
 				"total"(arg0: unknown, arg1: number): number;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>[], arg2: F, arg3: F): undefined;
 		"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -1489,7 +1553,7 @@ function madeStocker<F extends {
 				"total"(arg0: unknown, arg1: number): number;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>[], arg2: F, arg3: F): undefined;
@@ -1507,14 +1571,14 @@ function madeStocker<F extends {
 					"total"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[], arg2: F, arg3: F): undefined;
 			"first"(arg0: unknown, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1526,6 +1590,7 @@ function madeStocker<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_shelves::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1550,6 +1615,7 @@ export function placedShelves(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1569,6 +1635,7 @@ export function placedShelves(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::crossed_objects::placed_shelves::Shelf<testground::crossed_objects::placed_shelves::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1580,6 +1647,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1593,6 +1661,7 @@ export function placedShelves(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_shelves::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1626,6 +1695,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1672,6 +1742,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, testground::crossed_objects::placed_shelves::step::{{closure}})",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1688,6 +1759,7 @@ export function placedShelves(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "std::collections::hash::map::HashMap<u8, testground::crossed_objects::placed_shelves::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1699,6 +1771,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1727,6 +1800,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1770,7 +1844,7 @@ export function placedShelves(): undefined {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([counter<{
@@ -1780,6 +1854,7 @@ export function placedShelves(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1796,7 +1871,7 @@ export function placedShelves(): undefined {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -1810,6 +1885,7 @@ export function placedShelves(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn testground::crossed_objects::placed_shelves::Tally<testground::crossed_objects::placed_shelves::step::{{closure}}>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1824,6 +1900,7 @@ export function placedShelves(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1852,6 +1929,7 @@ export function placedShelves(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1869,7 +1947,7 @@ export function placedShelves(): undefined {
 					"total"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -1886,7 +1964,7 @@ export function placedShelves(): undefined {
 					"total"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Vec.last(tallies);
@@ -1904,7 +1982,7 @@ export function placedShelves(): undefined {
 						"total"(arg0: unknown, arg1: number): number;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(last);
@@ -1955,7 +2033,7 @@ export function placedShelves(): undefined {
 						"total"(arg0: unknown, arg1: number): number;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>[], arg2: {
@@ -1997,7 +2075,7 @@ export function placedShelves(): undefined {
 							"total"(arg0: unknown, arg1: number): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>[], arg2: {
@@ -2012,7 +2090,7 @@ export function placedShelves(): undefined {
 					}["call"]>>;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = madeStocker<{
@@ -2022,6 +2100,7 @@ export function placedShelves(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::placed_shelves::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2057,7 +2136,7 @@ export function placedShelves(): undefined {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>[], arg2: {
@@ -2099,7 +2178,7 @@ export function placedShelves(): undefined {
 									"total"(arg0: unknown, arg1: number): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>[], arg2: {
@@ -2114,7 +2193,7 @@ export function placedShelves(): undefined {
 							}["call"]>>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(made);
@@ -2150,7 +2229,7 @@ export function placedShelves(): undefined {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>[], arg2: {
@@ -2192,7 +2271,7 @@ export function placedShelves(): undefined {
 									"total"(arg0: unknown, arg1: number): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>[], arg2: {
@@ -2207,7 +2286,7 @@ export function placedShelves(): undefined {
 							}["call"]>>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(made);
@@ -2263,7 +2342,7 @@ export function placedShelves(): undefined {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>[], arg2: {
@@ -2305,7 +2384,7 @@ export function placedShelves(): undefined {
 									"total"(arg0: unknown, arg1: number): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>[], arg2: {
@@ -2320,7 +2399,7 @@ export function placedShelves(): undefined {
 							}["call"]>>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(made);
@@ -2370,7 +2449,7 @@ export function placedShelves(): undefined {
 								"total"(arg0: unknown, arg1: number): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>[], arg2: {
@@ -2412,7 +2491,7 @@ export function placedShelves(): undefined {
 									"total"(arg0: unknown, arg1: number): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>[], arg2: {
@@ -2427,7 +2506,7 @@ export function placedShelves(): undefined {
 							}["call"]>>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(made);
@@ -2505,7 +2584,7 @@ export function impl1<F extends {
 			"total"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], arg2: F, arg3: F): undefined;
@@ -2527,7 +2606,7 @@ export function impl1<F extends {
 				"total"(arg0: unknown, arg1: number): number;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>[], arg2: F, arg3: F): undefined => {
@@ -2539,19 +2618,19 @@ export function impl1<F extends {
 	};
 	return record2;
 }
-const closureOf$[crate]_80929 = (by2: number): {
+const closureOf$[crate]_85975 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:80929", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:85975", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:80929", Island.of<[number]>({
+Island.registerClosure("[crate]:85975", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_80929);
+}), closureOf$[crate]_85975);

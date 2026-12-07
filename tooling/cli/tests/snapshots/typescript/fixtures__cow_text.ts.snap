@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, some, panicLiteral, Option, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-function kind(text: Cow<string, RustString>): string {
+import type { OptionType, Arguments, Argument, Ref, RustStringType, CowType } from "@rydshift/mirror";
+function kind(text: CowType<string, RustStringType>): string {
 	let matched: boolean = false;
 	if (!matched && true && text.tag === "Borrowed" && true) {
 		matched = true;
@@ -16,14 +16,14 @@ function kind(text: Cow<string, RustString>): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function room(text: Cow<string, RustString>): number | bigint {
+function room(text: CowType<string, RustStringType>): number | bigint {
 	let matched: boolean = false;
 	let borrowed!: string;
 	if (!matched && true && text.tag === "Borrowed" && (borrowed = text[0], true)) {
 		matched = true;
 		return IntegerCrossing.wideHybrid(Str.len(borrowed));
 	}
-	let owned!: RustString;
+	let owned!: RustStringType;
 	if (!matched && true && text.tag === "Owned" && (owned = text[0], true)) {
 		matched = true;
 		return IntegerCrossing.wideHybrid(RustString.capacity(owned));
@@ -31,25 +31,25 @@ function room(text: Cow<string, RustString>): number | bigint {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	const clean: Cow<string, RustString> = RustString.fromUtf8Lossy([
+	const clean: CowType<string, RustStringType> = RustString.fromUtf8Lossy([
 		99,
 		108,
 		101,
 		97,
 		110
 	]);
-	const lossy: Cow<string, RustString> = RustString.fromUtf8Lossy([
+	const lossy: CowType<string, RustStringType> = RustString.fromUtf8Lossy([
 		97,
 		255,
 		98
 	] satisfies number[]);
 	let v!: Arguments;
-	const args: [string, string, Cow<string, RustString>, Cow<string, RustString>] = [
+	const args: [string, string, CowType<string, RustStringType>, CowType<string, RustStringType>] = [
 		kind(clean),
 		kind(lossy),
 		clean,
 		lossy
-	] satisfies [string, string, Cow<string, RustString>, Cow<string, RustString>];
+	] satisfies [string, string, CowType<string, RustStringType>, CowType<string, RustStringType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
 		Fmt.arg(args[1], Str.Display.fmt),
@@ -57,7 +57,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display).fmt),
@@ -65,7 +65,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display).fmt),
@@ -73,7 +73,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Debug).fmt),
@@ -81,7 +81,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Debug).fmt)
@@ -165,7 +165,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	let v3!: boolean;
-	let patternValue: Cow<string, RustString> = RustString.fromUtf8Lossy([255]);
+	let patternValue: CowType<string, RustStringType> = RustString.fromUtf8Lossy([255]);
 	let matched: boolean = false;
 	if (!matched && true && patternValue.tag === "Owned" && true) {
 		matched = true;
@@ -192,11 +192,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const variant: Cow<string, RustString> = {
+	const variant: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "abc"
 	};
-	let text: Cow<string, RustString> = variant;
+	let text: CowType<string, RustStringType> = variant;
 	let v4!: Arguments;
 	const args5: [string, number | bigint, boolean, boolean] = [
 		kind(text),
@@ -204,7 +204,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}))),
@@ -276,35 +276,35 @@ export function main(): undefined {
 		}
 	]);
 	print(v4);
-	const string_: Ref<RustString> = Cow.toMutRef(text, {
+	const string_: Ref<RustStringType> = Cow.toMutRef(text, {
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	});
 	string_.v = RustString.pushStr(string_.v, "def");
 	let v5!: Arguments;
-	const args7: [string, RustString, Cow<string, RustString>] = [
+	const args7: [string, RustStringType, CowType<string, RustStringType>] = [
 		kind(text),
 		RustString.toUppercase(Cow.deref(text, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		})),
 		text
-	] satisfies [string, RustString, Cow<string, RustString>];
+	] satisfies [string, RustStringType, CowType<string, RustStringType>];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Str.Display.fmt),
 		Fmt.arg(args7[2], Cow.DisplayText(Str.Display, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display).fmt),
@@ -351,15 +351,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v5);
-	const copied: Cow<string, RustString> = Cow.Clone({
+	const copied: CowType<string, RustStringType> = Cow.Clone({
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	}).clone(text);
-	const named: RustString = RustString.from("abcdef");
+	const named: RustStringType = RustString.from("abcdef");
 	let v6!: Arguments;
 	const args9: [string, boolean, boolean, boolean] = [
 		kind(copied),
@@ -371,14 +371,14 @@ export function main(): undefined {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			}, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			}),
@@ -452,14 +452,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v6);
-	const variant2: Cow<string, RustString> = {
+	const variant2: CowType<string, RustStringType> = {
 		tag: "Owned",
 		0: RustString.withCapacity(10)
 	};
-	const owned: Cow<string, RustString> = variant2;
+	const owned: CowType<string, RustStringType> = variant2;
 	let v7!: Arguments;
 	const s: number | bigint = room(owned);
-	const variant3: Cow<string, RustString> = {
+	const variant3: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "xyz"
 	};
@@ -491,32 +491,32 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const variant4: Cow<string, RustString> = {
+	const variant4: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "maybe"
 	};
-	const maybe: Option<Cow<string, RustString>> = some(variant4);
-	const missing: Option<Cow<string, RustString>> = null;
+	const maybe: OptionType<CowType<string, RustStringType>> = some(variant4);
+	const missing: OptionType<CowType<string, RustStringType>> = null;
 	let v8!: Arguments;
-	const args13: [Option<string>, Option<string>] = [Option.map(maybe, (held: Cow<string, RustString>) => {
+	const args13: [OptionType<string>, OptionType<string>] = [Option.map(maybe, (held: CowType<string, RustStringType>) => {
 		return Cow.deref(held, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		});
-	}), Option.map(missing, (held2: Cow<string, RustString>) => {
+	}), Option.map(missing, (held2: CowType<string, RustStringType>) => {
 		return Cow.deref(held2, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		});
-	})] satisfies [Option<string>, Option<string>];
+	})] satisfies [OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -544,20 +544,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const variant5: Cow<string, RustString> = {
+	const variant5: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "made"
 	};
-	const made: RustString = Cow.intoOwned(variant5, {
+	const made: RustStringType = Cow.intoOwned(variant5, {
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	});
 	let v9!: Arguments;
-	const args15: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(RustString.capacity(made)), made] satisfies [number | bigint, RustString];
+	const args15: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(RustString.capacity(made)), made] satisfies [number | bigint, RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[1], RustString.Display.fmt), Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -585,26 +585,26 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const from: Cow<string, RustString> = {
+	const from: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "from"
 	};
-	const fromString: Cow<string, RustString> = {
+	const fromString: CowType<string, RustStringType> = {
 		tag: "Owned",
 		0: RustString.from("string")
 	};
-	const kept: RustString = RustString.from("kept");
-	const fromBorrowed: Cow<string, RustString> = {
+	const kept: RustStringType = RustString.from("kept");
+	const fromBorrowed: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: kept.text
 	};
 	let v10!: Arguments;
-	const args17: [string, string, string, Cow<string, RustString>] = [
+	const args17: [string, string, string, CowType<string, RustStringType>] = [
 		kind(from),
 		kind(fromString),
 		kind(fromBorrowed),
 		fromBorrowed
-	] satisfies [string, string, string, Cow<string, RustString>];
+	] satisfies [string, string, string, CowType<string, RustStringType>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Str.Display.fmt),
 		Fmt.arg(args17[1], Str.Display.fmt),
@@ -613,7 +613,7 @@ export function main(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display).fmt)

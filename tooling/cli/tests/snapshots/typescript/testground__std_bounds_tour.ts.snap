@@ -33,7 +33,7 @@ function dropGlue3(value: DefaultBomb[]): void {
 		dropGlue2(element);
 	});
 }
-function shared<T>(value: T, dictionary3: {
+export function shared<T>(value: T, dictionary3: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -73,7 +73,7 @@ function shared<T>(value: T, dictionary3: {
 		}
 	}
 }
-function named<T>(value: T, dictionary1: {
+export function named<T>(value: T, dictionary1: {
 	readonly typeId: string;
 	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, dictionary2: {
@@ -116,7 +116,7 @@ function named<T>(value: T, dictionary1: {
 		}
 	}
 }
-function pinned<F>(future: F, dictionary1: {
+export function pinned<F>(future: F, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<number>;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
@@ -157,7 +157,7 @@ function pinned<F>(future: F, dictionary1: {
 		}
 	}
 }
-function length<T>(value: T, dictionary1: {
+export function length<T>(value: T, dictionary1: {
 	"asRef"(value: T): string;
 }, drop0?: (value: T) => void): number | bigint {
 	{
@@ -181,7 +181,7 @@ function length<T>(value: T, dictionary1: {
 		}
 	}
 }
-function firstByte<T>(value: T, dictionary1: {
+export function firstByte<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): OptionType<number> {
 	{
@@ -205,7 +205,7 @@ function firstByte<T>(value: T, dictionary1: {
 		}
 	}
 }
-function total<T>(values: T, dictionary1: {
+export function total<T>(values: T, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): number {
 	{
@@ -229,7 +229,7 @@ function total<T>(values: T, dictionary1: {
 		}
 	}
 }
-function isKey<K>(key: K, dictionary1: {
+export function isKey<K>(key: K, dictionary1: {
 	"borrow"(value: K): string;
 }, drop0?: (value: K) => void): boolean {
 	{
@@ -259,7 +259,7 @@ function isKey<K>(key: K, dictionary1: {
 		}
 	}
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"borrow"(value: T): RustStringType;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -299,7 +299,7 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function bump<T>(values: T, dictionary1: {
+export function bump<T>(values: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): T {
 	let live = true;
@@ -338,7 +338,7 @@ function bump<T>(values: T, dictionary1: {
 		}
 	}
 }
-function measured<T>(text2: T, dictionary1: {
+export function measured<T>(text2: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): Ref<string>;
 }, drop0?: (value: T) => void): number | bigint {
 	{
@@ -366,7 +366,7 @@ function measured<T>(text2: T, dictionary1: {
 		}
 	}
 }
-function incremented<T>(value: T, dictionary1: {
+export function incremented<T>(value: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): Ref<number>;
 }, drop0?: (value: T) => void): number {
 	{
@@ -400,7 +400,7 @@ function incremented<T>(value: T, dictionary1: {
 		}
 	}
 }
-function grow<T>(values: T, dictionary1: {
+export function grow<T>(values: T, dictionary1: {
 	"borrowMut"(value: T | Ref<T>): number[];
 }, dictionary2: {
 	"borrow"(value: T): number[];
@@ -435,7 +435,7 @@ function grow<T>(values: T, dictionary1: {
 		}
 	}
 }
-function doubled<T>(value: T, dictionary1: {
+export function doubled<T>(value: T, dictionary1: {
 	"borrowMut"(value: T | Ref<T>): Ref<number>;
 }, dictionary2: {
 	"borrow"(value: T): number;
@@ -467,7 +467,7 @@ function doubled<T>(value: T, dictionary1: {
 		}
 	}
 }
-function text<T>(value: T, dictionary1: {
+export function text<T>(value: T, dictionary1: {
 	readonly toString: (value: T) => RustStringType;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -491,7 +491,7 @@ function text<T>(value: T, dictionary1: {
 		}
 	}
 }
-function owned<
+export function owned<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: ({
@@ -505,7 +505,7 @@ function owned<
 }, drop0?: (value: T) => void): Associated0 {
 	return dictionary1.toOwned(value);
 }
-function copied<T>(value: T, dictionary1: {
+export function copied<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -514,12 +514,12 @@ function copied<T>(value: T, dictionary1: {
 }): T {
 	return dictionary1.clone(value);
 }
-function made<T>(dictionary1: {
+export function made<T>(dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.default();
 }
-function traits<T>(left: T, right: T, dictionary1: {
+export function traits<T>(left: T, right: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -535,6 +535,7 @@ function traits<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary6: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -614,7 +615,7 @@ function traits<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-type Tally = {
+export type Tally = {
 	count: number;
 };
 export function clone(self: Tally): Tally {
@@ -626,13 +627,13 @@ export function fmt(self: Tally, f: FormatterType): ResultType<undefined, FmtErr
 var DEFAULT_CALLSCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function DEFAULT_CALLS(): AtomicType<number | bigint> {
+export function DEFAULT_CALLS(): AtomicType<number | bigint> {
 	if (DEFAULT_CALLSCell === void 0) {
 		DEFAULT_CALLSCell = { v: Atomic.new(0, Usize) };
 	}
 	return DEFAULT_CALLSCell.v;
 }
-type DefaultBomb = {
+export type DefaultBomb = {
 	0: number | bigint;
 };
 export function default_(): DefaultBomb {
@@ -653,7 +654,7 @@ export function default_(): DefaultBomb {
 	}]);
 	print(v);
 	if (index === 2) {
-		Unwind.panicAny("default failed", "[identity]", {
+		return Unwind.panicAny("default failed", "[identity]", {
 			literal: "[identity]",
 			formatted: "[identity]",
 			literalLayout: {
@@ -667,6 +668,7 @@ export function default_(): DefaultBomb {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -682,6 +684,7 @@ export function default_(): DefaultBomb {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -697,6 +700,7 @@ export function default_(): DefaultBomb {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -722,7 +726,7 @@ export function drop(self: DefaultBomb): undefined {
 	print(v);
 	return;
 }
-type RangeEnd = {
+export type RangeEnd = {
 	0: number;
 };
 export function clone2(self: RangeEnd): RangeEnd {
@@ -738,7 +742,7 @@ export function eq(self: RangeEnd, other: RangeEnd): boolean {
 export function partialCmp(self: RangeEnd, other: RangeEnd): OptionType<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], other[0]);
 }
-type RangeItem = {
+export type RangeItem = {
 	0: number;
 };
 export function clone3(self: RangeItem): RangeItem {
@@ -763,7 +767,7 @@ export function eq4(self: RangeItem, other: RangeEnd): boolean {
 export function partialCmp3(self: RangeItem, other: RangeEnd): OptionType<OrderingType> {
 	return I32.PartialOrd.partialCmp(I32.cast(self[0], "i16"), other[0]);
 }
-type Window = {
+export type Window = {
 	start: number | bigint;
 	end: number | bigint;
 };
@@ -811,7 +815,7 @@ export function endBound(self: Window): BoundType<number | bigint> {
 	};
 	return variant;
 }
-type TreeWindow = {
+export type TreeWindow = {
 	start: number;
 	end: number;
 };
@@ -863,7 +867,7 @@ export function endBound2(self: TreeWindow): BoundType<number> {
 	};
 	return variant;
 }
-type TextWindow = {};
+export type TextWindow = {};
 export function startBound3(self: TextWindow): BoundType<string> {
 	const variant: BoundType<string> = {
 		tag: "Included",
@@ -878,13 +882,13 @@ export function endBound3(self: TextWindow): BoundType<string> {
 	};
 	return variant;
 }
-type Name = {
+export type Name = {
 	0: RustStringType;
 };
 export function asRef(self: Name): string {
 	return self[0].text;
 }
-function markersAndDefaults(): undefined {
+export function markersAndDefaults(): undefined {
 	let formatted: number = 255;
 	let v!: Arguments;
 	const args: [Ref<number>] = [ref(() => {
@@ -1020,6 +1024,7 @@ function markersAndDefaults(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1233,7 +1238,7 @@ function markersAndDefaults(): undefined {
 		}
 	}
 }
-function borrows(): undefined {
+export function borrows(): undefined {
 	const held: RustStringType = RustString.from("de");
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [Usize.add(Usize.add(length<string>("abc", { asRef: (value: string) => {
@@ -1280,6 +1285,7 @@ function borrows(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1348,6 +1354,7 @@ function borrows(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1451,6 +1458,7 @@ function borrows(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1465,6 +1473,7 @@ function borrows(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1557,6 +1566,7 @@ function borrows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1731,7 +1741,7 @@ function borrows(): undefined {
 	print(v8);
 	return;
 }
-function windows(): undefined {
+export function windows(): undefined {
 	let values: number[] = Vec.made([
 		0,
 		1,
@@ -1743,6 +1753,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1755,6 +1766,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1806,6 +1818,7 @@ function windows(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1843,6 +1856,7 @@ function windows(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1878,6 +1892,7 @@ function windows(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1900,6 +1915,7 @@ function windows(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1928,6 +1944,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1940,6 +1957,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2033,6 +2051,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2045,6 +2064,7 @@ function windows(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2080,7 +2100,7 @@ function windows(): undefined {
 	print(v5);
 	return;
 }
-function owners(): undefined {
+export function owners(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType, RustStringType, number[]] = [
 		text<number>(5, { toString: (value: number) => {
@@ -2338,7 +2358,7 @@ function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_255001), void 0, {
+	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_269300), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2349,6 +2369,7 @@ function owners(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2479,9 +2500,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name): string => {
 	return asRef(arg0);
 } };
-const pointed$[crate]_255001: {
+const pointed$[crate]_269300: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("[crate]:255001", pointed$[crate]_255001);
+Island.registerValue("[crate]:269300", pointed$[crate]_269300);

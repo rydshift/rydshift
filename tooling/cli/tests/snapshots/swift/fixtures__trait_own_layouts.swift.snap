@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -521,7 +521,7 @@ extension crate {
                 var value_19: RydshiftMirror.Arguments
                 let value_20 = taken.function
                 let called_closure_11: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trait_own_layouts.Logged = crate.trait_own_layouts.by_six
-                let temporary_5: RydshiftMirror.Vec<(crate.trait_own_layouts.Logged, Swift.UInt32)> = try value_20(plain, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 9540 }", []), called_closure_11))
+                let temporary_5: RydshiftMirror.Vec<(crate.trait_own_layouts.Logged, Swift.UInt32)> = try value_20(plain, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 10060 }", []), called_closure_11))
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(crate.trait_own_layouts.Logged, Swift.UInt32)>> = RydshiftMirror.Tuple1(temporary_5)
                 let value_21: RydshiftMirror.Vec<(crate.trait_own_layouts.Logged, Swift.UInt32)> = args_10._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -568,6 +568,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -588,6 +592,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -612,6 +620,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -632,6 +644,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -656,6 +672,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -676,6 +696,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -700,6 +724,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -720,6 +748,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -744,6 +776,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -764,6 +800,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -788,6 +828,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree && Part1.dropFree
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout.zero
             }
@@ -810,6 +854,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy, freeze: Part0.layout.freeze)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout.zero
             }
@@ -830,6 +878,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

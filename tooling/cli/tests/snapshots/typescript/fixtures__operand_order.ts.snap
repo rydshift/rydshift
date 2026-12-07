@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Usize, IntegerCrossing, RustString, Fmt, print, ref, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/operand_order.rs", 11, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/operand_order.rs", 16, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/operand_order.rs", 20, 5);
@@ -154,19 +154,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: RustString = RustString.from("a");
+	let text: RustStringType = RustString.from("a");
 	const s2 = IntegerCrossing.wideHybrid(RustString.len(text));
 	let v4!: number | bigint;
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	string_.v = RustString.push(string_.v, "b");
 	v4 = IntegerCrossing.wideHybrid(RustString.len(text));
 	const grown: number | bigint = lengths(s2, v4);
 	let v5!: Arguments;
-	const args5: [number | bigint, RustString] = [grown, text] satisfies [number | bigint, RustString];
+	const args5: [number | bigint, RustStringType] = [grown, text] satisfies [number | bigint, RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",

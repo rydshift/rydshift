@@ -1,19 +1,19 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, Formatter, print, ok, err, panicLiteral, Result, Unit, ref, FmtError } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 type Failing = {};
-export function fmt(self: Failing, f: Formatter): Result<undefined, FmtError> {
-	const try_: Result<undefined, FmtError> = Formatter.writeStr(f, "partial");
+export function fmt(self: Failing, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeStr(f, "partial");
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
 	return err(FmtError.error());
 }
-function failed(fails: boolean): Result<undefined, FmtError> {
+function failed(fails: boolean): ResultType<undefined, FmtErrorType> {
 	if (fails) {
 		return err(FmtError.error());
 	} else {
@@ -21,10 +21,10 @@ function failed(fails: boolean): Result<undefined, FmtError> {
 	}
 }
 export function main(): undefined {
-	let text: RustString = RustString.new();
-	const s: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.new();
+	const s: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	let v!: Arguments;
@@ -41,9 +41,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	const written: Result<undefined, FmtError> = RustString.writeString(s, v);
+	const written: ResultType<undefined, FmtErrorType> = RustString.writeString(s, v);
 	let v2!: Arguments;
-	const args3: [Result<undefined, FmtError>, RustString] = [written, text] satisfies [Result<undefined, FmtError>, RustString];
+	const args3: [ResultType<undefined, FmtErrorType>, RustStringType] = [written, text] satisfies [ResultType<undefined, FmtErrorType>, RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -72,7 +72,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<undefined, FmtError>, Result<undefined, FmtError>] = [failed(true), failed(false)] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>];
+	const args5: [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>] = [failed(true), failed(false)] satisfies [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args5[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -100,7 +100,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let patternValue: Result<undefined, FmtError> = failed(true);
+	let patternValue: ResultType<undefined, FmtErrorType> = failed(true);
 	let matched: boolean = false;
 	if (!matched && true && !patternValue.ok && true && true) {
 		matched = true;
@@ -115,7 +115,7 @@ export function main(): undefined {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseFormat(): undefined {
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Failing] = [{} satisfies Failing] satisfies [Failing];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
@@ -131,9 +131,9 @@ export function panicCaseFormat(): undefined {
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const text: RustString = v;
+	const text: RustStringType = v;
 	let v3!: Arguments;
-	const args3: [RustString] = [text] satisfies [RustString];
+	const args3: [RustStringType] = [text] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -150,9 +150,9 @@ export function panicCaseFormat(): undefined {
 	return;
 }
 export function panicCaseToString(): undefined {
-	const text: RustString = RustString.toString({} satisfies Failing, impl0);
+	const text: RustStringType = RustString.toString({} satisfies Failing, impl0);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -187,6 +187,6 @@ export function panicCasePrint(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { fmt: (arg0: Failing, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Failing, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

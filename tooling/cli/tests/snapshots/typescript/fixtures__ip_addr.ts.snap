@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Bool, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, some, panicLiteral, Option } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-function version(address: IpAddr): number {
+import type { IpAddrType, Ipv4AddrType, OptionType, Arguments, Argument } from "@rydshift/mirror";
+function version(address: IpAddrType): number {
 	let matched: boolean = false;
 	if (!matched && true && address.tag === "V4" && true) {
 		matched = true;
@@ -16,8 +16,8 @@ function version(address: IpAddr): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function fourOf(address: IpAddr): Option<Ipv4Addr> {
-	let four!: Ipv4Addr;
+function fourOf(address: IpAddrType): OptionType<Ipv4AddrType> {
+	let four!: Ipv4AddrType;
 	if (true && address.tag === "V4" && (four = address[0], true)) {
 		return some(four);
 	} else {
@@ -25,16 +25,16 @@ function fourOf(address: IpAddr): Option<Ipv4Addr> {
 	}
 }
 export function main(): undefined {
-	const variant: IpAddr = {
+	const variant: IpAddrType = {
 		tag: "V4",
 		0: Ipv4Addr.LOCALHOST
 	};
-	const four: IpAddr = variant;
-	const variant2: IpAddr = {
+	const four: IpAddrType = variant;
+	const variant2: IpAddrType = {
 		tag: "V6",
 		0: Ipv6Addr.LOCALHOST
 	};
-	const six: IpAddr = variant2;
+	const six: IpAddrType = variant2;
 	let v!: Arguments;
 	const args: [number, number] = [version({ ...four }), version({ ...six })] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];

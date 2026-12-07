@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, print, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Poll } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, PollType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_temporary_parts.rs", 19, 32);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_temporary_parts.rs", 44, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -30,7 +30,7 @@ function dropGlue2(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: [Option<Noisy>, Noisy]): void {
+function dropGlue3(value: [OptionType<Noisy>, Noisy]): void {
 	let failure2!: unknown;
 	try {
 		dropGlue1(value[0]);
@@ -46,7 +46,7 @@ function dropGlue3(value: [Option<Noisy>, Noisy]): void {
 		throw continueUnwinding(failure2);
 	}
 }
-function dropGlue4(value: Poll<[Noisy, Noisy]>): void {
+function dropGlue4(value: PollType<[Noisy, Noisy]>): void {
 	if (value.tag === "Ready") {
 		dropGlue2(value[0]);
 	}
@@ -131,8 +131,8 @@ function pair(left: number, right: number): [Noisy, Noisy] {
 	}
 	return [held, s] satisfies [Noisy, Noisy];
 }
-function maybe(value: number): [Option<Noisy>, Noisy] {
-	const held: Option<Noisy> = some({ 0: value } satisfies Noisy);
+function maybe(value: number): [OptionType<Noisy>, Noisy] {
+	const held: OptionType<Noisy> = some({ 0: value } satisfies Noisy);
 	let s!: Noisy;
 	let live = true;
 	{
@@ -156,7 +156,7 @@ function maybe(value: number): [Option<Noisy>, Noisy] {
 			}
 		}
 	}
-	return [held, s] satisfies [Option<Noisy>, Noisy];
+	return [held, s] satisfies [OptionType<Noisy>, Noisy];
 }
 export function main(): undefined {
 	let v!: Noisy;
@@ -212,7 +212,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			let temporary2!: [Option<Noisy>, Noisy];
+			let temporary2!: [OptionType<Noisy>, Noisy];
 			let live2 = false;
 			let moved2 = false;
 			{
@@ -221,7 +221,7 @@ export function main(): undefined {
 					let kept!: Noisy;
 					temporary2 = maybe(3);
 					live2 = true;
-					let patternValue: [Option<Noisy>, Noisy] = temporary2;
+					let patternValue: [OptionType<Noisy>, Noisy] = temporary2;
 					if (true && true && patternValue[0] !== null && (kept = unwrapSome<Noisy>(patternValue[0]), true) && true) {
 						{
 							let unwound2 = false;
@@ -286,7 +286,7 @@ export function main(): undefined {
 				}
 			}
 			print(Fmt.compose(["after the if\n"], [], []));
-			let temporary3!: [Option<Noisy>, Noisy];
+			let temporary3!: [OptionType<Noisy>, Noisy];
 			let live3 = false;
 			let moved3 = false;
 			let moved4 = false;
@@ -295,7 +295,7 @@ export function main(): undefined {
 				try {
 					temporary3 = maybe(5);
 					live3 = true;
-					let patternValue2: [Option<Noisy>, Noisy] = temporary3;
+					let patternValue2: [OptionType<Noisy>, Noisy] = temporary3;
 					let matched: boolean = false;
 					let left!: Noisy;
 					if (!matched && true && true && patternValue2[0] !== null && (left = unwrapSome<Noisy>(patternValue2[0]), true) && true) {
@@ -733,11 +733,11 @@ function boxes(): undefined {
 											}
 										}
 									}
-									const variant: Poll<[Noisy, Noisy]> = {
+									const variant: PollType<[Noisy, Noisy]> = {
 										tag: "Ready",
 										0: [held3, s3] satisfies [Noisy, Noisy]
 									};
-									const poll: Poll<[Noisy, Noisy]> = variant;
+									const poll: PollType<[Noisy, Noisy]> = variant;
 									let moved3 = false;
 									{
 										let unwound5 = false;

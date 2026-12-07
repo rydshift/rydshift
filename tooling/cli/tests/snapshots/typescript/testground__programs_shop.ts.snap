@@ -36,7 +36,7 @@ function dropGlue0(value: [string, {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -61,7 +61,7 @@ function dropGlue1(value: [string, {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -87,7 +87,7 @@ function dropGlue2(value: DynType<{
 		"summary"(arg0: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -100,7 +100,7 @@ function dropGlue3(value: ResultType<bigint, DynType<ErrorVtable>>): void {
 		Dyn.drop(value.error);
 	}
 }
-type Entry = {
+export type Entry = {
 	readonly tag: "Deposit";
 	cents: bigint;
 	note: RustStringType;
@@ -116,7 +116,7 @@ type Entry = {
 	readonly tag: "Fee";
 	cents: bigint;
 };
-const Entry = {
+export const Entry = {
 	signed: function(self: Entry): bigint {
 		let matched: boolean = false;
 		let cents!: bigint;
@@ -176,7 +176,7 @@ export function fmt(self: Entry, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type BankError = {
+export type BankError = {
 	readonly tag: "InvalidAmount";
 	0: bigint;
 } | {
@@ -268,12 +268,12 @@ export function fmt3(self: BankError, formatter: FormatterType): ResultType<unde
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Ledger = {
+export type Ledger = {
 	owner: RustStringType;
 	balance: bigint;
 	entries: Entry[];
 };
-const Ledger = { record: function(self: Ledger, entry: Entry): ResultType<undefined, BankError> {
+export const Ledger = { record: function(self: Ledger, entry: Entry): ResultType<undefined, BankError> {
 	const cents: bigint = Entry.signed(entry);
 	if (cents === 0n) {
 		return err(({
@@ -297,63 +297,37 @@ const Ledger = { record: function(self: Ledger, entry: Entry): ResultType<undefi
 	Vec.push(self.entries, entry);
 	return ok(void 0);
 } };
-export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
+export type AccountRecord<Self> = {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"kind"(arg0: Self): string;
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 	"summary"(arg0: Self): RustStringType;
-}, {
+};
+export type AccountObjectRecord<Self> = {
 	"ledger"(arg0: Self): Ledger;
 	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
 	"kind"(arg0: Self): string;
 	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 	"summary"(arg0: Self): RustStringType;
-}>, drop0?: (value: Self) => void): ResultType<undefined, BankError> {
+};
+export function deposit<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, AccountObjectRecord<Self>, AccountRecord<Self>>, drop0?: (value: Self) => void): ResultType<undefined, BankError> {
 	return Ledger.record(dictionary1.ledgerMut(self), ({
 		tag: "Deposit",
 		cents,
 		note: RustString.from(note)
 	} satisfies Entry) as Entry);
 }
-export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, {
-	"ledger"(arg0: Self): Ledger;
-	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
-	"kind"(arg0: Self): string;
-	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"summary"(arg0: Self): RustStringType;
-}, {
-	"ledger"(arg0: Self): Ledger;
-	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
-	"kind"(arg0: Self): string;
-	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"summary"(arg0: Self): RustStringType;
-}>, drop0?: (value: Self) => void): ResultType<undefined, BankError> {
+export function withdraw<Self>(self: Self | Ref<Self>, cents: bigint, note: string, dictionary1: DynBound<Self, AccountObjectRecord<Self>, AccountRecord<Self>>, drop0?: (value: Self) => void): ResultType<undefined, BankError> {
 	return Ledger.record(dictionary1.ledgerMut(self), ({
 		tag: "Withdrawal",
 		cents,
 		note: RustString.from(note)
 	} satisfies Entry) as Entry);
 }
-export function summary<Self>(self: Self, dictionary1: DynBound<Self, {
-	"ledger"(arg0: Self): Ledger;
-	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
-	"kind"(arg0: Self): string;
-	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"summary"(arg0: Self): RustStringType;
-}, {
-	"ledger"(arg0: Self): Ledger;
-	"ledgerMut"(arg0: Self | Ref<Self>): Ledger;
-	"kind"(arg0: Self): string;
-	"deposit"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"withdraw"(arg0: Self | Ref<Self>, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
-	"summary"(arg0: Self): RustStringType;
-}>, drop0?: (value: Self) => void): RustStringType {
+export function summary<Self>(self: Self, dictionary1: DynBound<Self, AccountObjectRecord<Self>, AccountRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, RustStringType, RustStringType] = [
@@ -409,12 +383,12 @@ export function summary<Self>(self: Self, dictionary1: DynBound<Self, {
 	v = RustString.format(v2);
 	return v;
 }
-type Checking = {
+export type Checking = {
 	ledger: Ledger;
 	free: number | bigint;
 	withdrawals: number | bigint;
 };
-const Checking = { purchase: function(self: Checking, cents: bigint, merchant: string): ResultType<undefined, BankError> {
+export const Checking = { purchase: function(self: Checking, cents: bigint, merchant: string): ResultType<undefined, BankError> {
 	const try_: ResultType<undefined, BankError> = withdraw<Checking>(self, cents, merchant, impl7);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -444,7 +418,7 @@ export function ledgerMut(self: Checking): Ledger {
 export function kind(self: Checking): string {
 	return "checking";
 }
-type Savings = {
+export type Savings = {
 	ledger: Ledger;
 	rate: number;
 };
@@ -459,7 +433,7 @@ export function ledgerMut2(self: Savings): Ledger {
 export function kind2(self: Savings): string {
 	return "savings";
 }
-function ledger3(owner: string, cents: bigint): Ledger {
+export function ledger3(owner: string, cents: bigint): Ledger {
 	return {
 		owner: RustString.from(owner),
 		balance: cents,
@@ -478,6 +452,7 @@ function ledger3(owner: string, cents: bigint): Ledger {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::programs_shop::Entry",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -501,7 +476,7 @@ function ledger3(owner: string, cents: bigint): Ledger {
 		})
 	} satisfies Ledger;
 }
-function money(cents: bigint): RustStringType {
+export function money(cents: bigint): RustStringType {
 	const c: boolean = cents < 0n;
 	let v3!: string;
 	if (c) {
@@ -567,7 +542,7 @@ function money(cents: bigint): RustStringType {
 	v5 = RustString.format(v6);
 	return v5;
 }
-type Rule = [string, {
+export type Rule = [string, {
 	"call"(arg0: DynType<{
 		"ledger"(arg0: unknown): Ledger;
 		"ledgerMut"(arg0: unknown): Ledger;
@@ -585,12 +560,12 @@ type Rule = [string, {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"]];
-function bank(): ResultType<undefined, BankError> {
+export function bank(): ResultType<undefined, BankError> {
 	let checking: Checking = {
 		ledger: ledger3("Avery", 25000n),
 		free: 1,
@@ -675,7 +650,7 @@ function bank(): ResultType<undefined, BankError> {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -691,6 +666,7 @@ function bank(): ResultType<undefined, BankError> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::programs_shop::Checking",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -717,7 +693,7 @@ function bank(): ResultType<undefined, BankError> {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -739,6 +715,7 @@ function bank(): ResultType<undefined, BankError> {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::programs_shop::Savings",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -782,7 +759,7 @@ function bank(): ResultType<undefined, BankError> {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies DynType<{
@@ -802,7 +779,7 @@ function bank(): ResultType<undefined, BankError> {
 			"summary"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -816,6 +793,7 @@ function bank(): ResultType<undefined, BankError> {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn testground::programs_shop::Account>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -841,7 +819,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -862,7 +840,7 @@ function bank(): ResultType<undefined, BankError> {
 					"summary"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>): boolean => {
@@ -883,7 +861,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(account);
@@ -906,7 +884,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -929,7 +907,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -955,7 +933,7 @@ function bank(): ResultType<undefined, BankError> {
 							"summary"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): boolean => {
@@ -976,7 +954,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account2);
@@ -999,7 +977,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1039,7 +1017,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1061,7 +1039,7 @@ function bank(): ResultType<undefined, BankError> {
 						"summary"(arg0: unknown): RustStringType;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1087,7 +1065,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
@@ -1109,7 +1087,7 @@ function bank(): ResultType<undefined, BankError> {
 									"summary"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1131,7 +1109,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = account3;
@@ -1153,7 +1131,7 @@ function bank(): ResultType<undefined, BankError> {
 									"summary"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1177,7 +1155,7 @@ function bank(): ResultType<undefined, BankError> {
 										"summary"(arg0: unknown): RustStringType;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -1196,6 +1174,7 @@ function bank(): ResultType<undefined, BankError> {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "(&str, bool)",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1218,7 +1197,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account3);
@@ -1267,7 +1246,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account3);
@@ -1363,7 +1342,7 @@ function bank(): ResultType<undefined, BankError> {
 								print(v4);
 							}
 							if (!matched) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 						}
 					}
@@ -1385,7 +1364,7 @@ function bank(): ResultType<undefined, BankError> {
 							"summary"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): bigint => {
@@ -1406,7 +1385,7 @@ function bank(): ResultType<undefined, BankError> {
 								"summary"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(account5);
@@ -1453,7 +1432,7 @@ function bank(): ResultType<undefined, BankError> {
 		}
 	}
 }
-type Product = {
+export type Product = {
 	sku: RustStringType;
 	price: bigint;
 	quantity: number;
@@ -1480,12 +1459,12 @@ export function fmt4(self: Product, f: FormatterType): ResultType<undefined, Fmt
 		U32.Debug
 	]);
 }
-type Receipt = {
+export type Receipt = {
 	number_: number;
 	lines: [RustStringType, number, bigint][];
 	total: bigint;
 };
-type InventoryError = {
+export type InventoryError = {
 	readonly tag: "Duplicate";
 	0: RustStringType;
 } | {
@@ -1633,7 +1612,7 @@ export function fmt6(self: InventoryError, formatter: FormatterType): ResultType
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type AppError = {
+export type AppError = {
 	readonly tag: "Inventory";
 	0: InventoryError;
 } | {
@@ -1717,6 +1696,7 @@ export function source(self: AppError): OptionType<DynType<ErrorVtable>> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::programs_shop::InventoryError",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([
@@ -1754,12 +1734,12 @@ export function from(error: InventoryError): AppError {
 		0: error
 	} satisfies AppError) as AppError;
 }
-type Inventory = {
+export type Inventory = {
 	products: HashMapType<RustStringType, Product, RandomStateType>;
 	orders: Receipt[];
 	sold: BTreeMapType<RustStringType, number>;
 };
-const Inventory = {
+export const Inventory = {
 	add: function(self: Inventory, product: Product): ResultType<undefined, InventoryError> {
 		if (HashMap.containsKeyBorrowed(self.products, product.sku, { borrow: (value: RustStringType) => {
 			return value;
@@ -1821,6 +1801,7 @@ const Inventory = {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(alloc::string::String, u32, u64)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1877,6 +1858,7 @@ const Inventory = {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "(alloc::string::String, u32, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1901,6 +1883,7 @@ export function default_(): Inventory {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "(alloc::string::String, testground::programs_shop::Product)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1916,6 +1899,7 @@ export function default_(): Inventory {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::programs_shop::Receipt",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1923,7 +1907,7 @@ export function default_(): Inventory {
 		sold: BTreeMap.Default<RustStringType, number>(RustString.Ord).default() satisfies BTreeMapType<RustStringType, number>
 	} satisfies Inventory;
 }
-function parseOrder(source2: string): ResultType<[RustStringType, number][], DynType<ErrorVtable>> {
+export function parseOrder(source2: string): ResultType<[RustStringType, number][], DynType<ErrorVtable>> {
 	let lines: [RustStringType, number][] = Vec.made(Vec.new(), {
 		size: 32,
 		align: 8,
@@ -1935,6 +1919,7 @@ function parseOrder(source2: string): ResultType<[RustStringType, number][], Dyn
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1967,6 +1952,7 @@ function parseOrder(source2: string): ResultType<[RustStringType, number][], Dyn
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::programs_shop::AppError",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([{
@@ -1991,9 +1977,17 @@ function parseOrder(source2: string): ResultType<[RustStringType, number][], Dyn
 		const s3: [RustStringType, number][] = lines;
 		const s2: RustStringType = RustString.from(Str.trim(sku));
 		const try_2: ResultType<number, ParseIntErrorType> = U32.fromStr(Str.trim(quantity));
-		const vt2 = { source: (value: ParseIntErrorType) => {
-			return null;
-		} };
+		const vt2 = {
+			source: (value: ParseIntErrorType) => {
+				return null;
+			},
+			description: (value: ParseIntErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: ParseIntErrorType) => {
+				return null;
+			}
+		};
 		if (!try_2.ok) {
 			return err({ from: (value: ParseIntErrorType) => {
 				return {
@@ -2009,6 +2003,7 @@ function parseOrder(source2: string): ResultType<[RustStringType, number][], Dyn
 						},
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "core::num::error::ParseIntError",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2027,13 +2022,13 @@ function parseOrder(source2: string): ResultType<[RustStringType, number][], Dyn
 	}
 	return ok(lines);
 }
-function place(inventory: Inventory, source2: string): ResultType<bigint, DynType<ErrorVtable>> {
+export function place(inventory: Inventory, source2: string): ResultType<bigint, DynType<ErrorVtable>> {
 	const try_: ResultType<[RustStringType, number][], DynType<ErrorVtable>> = parseOrder(source2);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const lines: [RustStringType, number][] = try_.value;
-	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_231219);
+	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_243395);
 	const vt = impl16;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -2050,6 +2045,7 @@ function place(inventory: Inventory, source2: string): ResultType<bigint, DynTyp
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::programs_shop::AppError",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([{
@@ -2071,7 +2067,7 @@ function place(inventory: Inventory, source2: string): ResultType<bigint, DynTyp
 	}
 	return ok(try_2.value.total);
 }
-function shop(): undefined {
+export function shop(): undefined {
 	let inventory: Inventory = impl18.default();
 	loop: for (const item of [
 		[
@@ -2139,12 +2135,20 @@ function shop(): undefined {
 			try {
 				let v2!: Arguments;
 				const args3: [ResultType<bigint, RustStringType>, OptionType<RustStringType>, string] = [
-					Result.mapErr(Result.asRef(placed), pointed$[crate]_231338),
+					Result.mapErr(Result.asRef(placed), pointed$[crate]_243514),
 					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: DynType<ErrorVtable>): OptionType<DynType<ErrorVtable>> => {
-						return { source: (value: DynType<ErrorVtable>) => {
-							return value.vtable.Error.source(value.data);
-						} }.source(error2);
-					}), pointed$[crate]_231357),
+						return {
+							source: (value: DynType<ErrorVtable>) => {
+								return value.vtable.Error.source(value.data);
+							},
+							description: (value: DynType<ErrorVtable>) => {
+								return value.vtable.Error.description(value.data);
+							},
+							cause: (value: DynType<ErrorVtable>) => {
+								return value.vtable.Error.cause(value.data);
+							}
+						}.source(error2);
+					}), pointed$[crate]_243533),
 					source2
 				] satisfies [ResultType<bigint, RustStringType>, OptionType<RustStringType>, string];
 				const args4: Argument[] = [
@@ -2224,6 +2228,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u64, &alloc::vec::Vec<(alloc::string::String, u32, u64)>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2260,6 +2265,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&testground::programs_shop::Product",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2277,6 +2283,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&testground::programs_shop::Product",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2298,6 +2305,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2319,6 +2327,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2344,6 +2353,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&testground::programs_shop::Product",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2359,6 +2369,7 @@ function shop(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&testground::programs_shop::Product",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2378,6 +2389,7 @@ function shop(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2479,7 +2491,7 @@ export function panicCaseOverdraw(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite12);
+		return panicArguments(v, panicSite12);
 	}
 }
 export const impl0 = { fmt: (arg0: Entry, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -2491,9 +2503,17 @@ export const impl2 = { fmt: (arg0: BankError, arg1: FormatterType): ResultType<u
 export const impl3 = { fmt: (arg0: BankError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl4 = { source: (value: BankError): null => {
-	return null;
-} };
+export const impl4 = {
+	source: (value: BankError): null => {
+		return null;
+	},
+	description: (value: BankError): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: BankError) => {
+		return impl4.source(value);
+	}
+};
 export const impl7 = {
 	ledger: (arg0: Checking): Ledger => {
 		return ledger(arg0);
@@ -2546,43 +2566,59 @@ export const impl11 = { fmt: (arg0: InventoryError, arg1: FormatterType): Result
 export const impl12 = { fmt: (arg0: InventoryError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl13 = { source: (value: InventoryError): null => {
-	return null;
-} };
+export const impl13 = {
+	source: (value: InventoryError): null => {
+		return null;
+	},
+	description: (value: InventoryError): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: InventoryError) => {
+		return impl13.source(value);
+	}
+};
 export const impl14 = { fmt: (arg0: AppError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
 export const impl15 = { fmt: (arg0: AppError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt8(arg0, arg1);
 } };
-export const impl16 = { source: (arg0: AppError): OptionType<DynType<ErrorVtable>> => {
-	return source(arg0);
-} };
+export const impl16 = {
+	source: (arg0: AppError): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: AppError): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: AppError) => {
+		return impl16.source(value);
+	}
+};
 export const impl17 = { from: (arg0: InventoryError, _at?: LocationType): AppError => {
 	return from(arg0);
 } };
 export const impl18 = { default: (): Inventory => {
 	return default_();
 } };
-const pointed$[crate]_231219: {
+const pointed$[crate]_243395: {
 	"call"(arg0: InventoryError, caller0?: LocationType, traitCaller?: LocationType): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:231219", pointed$[crate]_231219);
-const pointed$[crate]_231338: {
+Island.registerValue("[crate]:243395", pointed$[crate]_243395);
+const pointed$[crate]_243514: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:231338", pointed$[crate]_231338);
-const pointed$[crate]_231357: {
+Island.registerValue("[crate]:243514", pointed$[crate]_243514);
+const pointed$[crate]_243533: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:231357", pointed$[crate]_231357);
+Island.registerValue("[crate]:243533", pointed$[crate]_243533);

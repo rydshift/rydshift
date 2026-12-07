@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/testground/src/hashing.rs", 125, 31);
 function dropGlue0(value: LoudHasher): void {
 	drop(value);
 }
-type Recorder = {
+export type Recorder = {
 	0: RustStringType[];
 };
 export function default_(): Recorder {
@@ -23,6 +23,7 @@ export function default_(): Recorder {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -73,7 +74,7 @@ export function writeU32(self: Recorder, value: number): undefined {
 	Vec.push(s, v);
 	return;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 	label: string;
@@ -83,7 +84,7 @@ export function hash<__H>(self: Point, state: HasherType, drop0?: (value: Hasher
 	I8.Hash.hash(self.y, state);
 	return Str.Hash.hash(self.label, state);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Dot";
 } | {
 	readonly tag: "Line";
@@ -115,28 +116,28 @@ export function hash2<__H>(self: Shape, state: HasherType, drop0?: (value: Hashe
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function recorded<T>(value: T, dictionary1: {
+export function recorded<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): [bigint, RustStringType[]] {
 	let recorder: Recorder = impl0.default();
 	dictionary1.hash(value, Hasher.ofHybrid(recorder, impl1));
 	return [finish(recorder), recorder[0]] satisfies [bigint, RustStringType[]];
 }
-function fed<H>(hasher: HasherType, drop0?: (value: HasherType) => void): bigint {
+export function fed<H>(hasher: HasherType, drop0?: (value: HasherType) => void): bigint {
 	Hasher.writeU8(hasher, 1);
 	Hasher.writeUsize(hasher, IntegerCrossing.narrowHybrid(2));
 	Hasher.writeI32(hasher, -3);
 	U16.Hash.hash(5, hasher);
 	return Hasher.finish(hasher);
 }
-function sipped<T>(value: T, dictionary1: {
+export function sipped<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-type LoudHasher = {
+export type LoudHasher = {
 	0: string;
 };
 export function finish2(self: LoudHasher): bigint {
@@ -163,11 +164,11 @@ export function drop(self: LoudHasher): undefined {
 	print(v);
 	return;
 }
-type Maker = {};
+export type Maker = {};
 export function buildHasher(self: Maker): LoudHasher {
 	return { 0: "custom hasher" } satisfies LoudHasher;
 }
-function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
+export function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: DefaultHasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
@@ -192,7 +193,7 @@ function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): HasherType {
 	let live = true;
@@ -222,7 +223,7 @@ function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
@@ -247,7 +248,7 @@ function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function finish3<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function finish3<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): bigint {
 	{
@@ -271,7 +272,7 @@ function finish3<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function records(): undefined {
+export function records(): undefined {
 	const point: Point = {
 		x: 3,
 		y: -1,
@@ -378,6 +379,7 @@ function records(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -553,6 +555,7 @@ function records(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -561,6 +564,7 @@ function records(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -601,6 +605,7 @@ function records(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -618,6 +623,7 @@ function records(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -704,7 +710,7 @@ function records(): undefined {
 	print(v9);
 	return;
 }
-function siphash(): undefined {
+export function siphash(): undefined {
 	let v!: Arguments;
 	const args: [bigint] = [fed<DefaultHasherType>(DefaultHasher.new())] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
@@ -786,6 +792,7 @@ function siphash(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -968,6 +975,6 @@ export const impl6 = {
 		return Hasher.ofHybrid(buildHasher(arg0), impl4);
 	},
 	Hasher_drop: (value: HasherType): void => {
-		return dropGlue0(Hasher.original<LoudHasher>(value));
+		return dropGlue0?.(Hasher.original<LoudHasher>(value));
 	}
 };

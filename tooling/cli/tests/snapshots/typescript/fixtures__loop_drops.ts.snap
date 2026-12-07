@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter, TakeIter, SkipIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, ArrayIter, TakeIter, SkipIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/loop_drops.rs", 13, 35);
 const panicSite1 = Location.at("tooling/fixtures/src/loop_drops.rs", 29, 12);
 const panicSite2 = Location.at("tooling/fixtures/src/loop_drops.rs", 88, 13);
@@ -44,12 +44,13 @@ function noisy(base: number, count: number): Noisy[] {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::loop_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function firstOver(values: Noisy[], limit: number): Option<number> {
+function firstOver(values: Noisy[], limit: number): OptionType<number> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -141,6 +142,7 @@ function keepOdd(values: Noisy[]): Noisy[] {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::loop_drops::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -369,7 +371,7 @@ export function main(): undefined {
 	}
 	print(Fmt.compose(["return\n"], [], []));
 	let v3!: Arguments;
-	const args5: [Option<number>] = [firstOver(noisy(20, 4), 21)] satisfies [Option<number>];
+	const args5: [OptionType<number>] = [firstOver(noisy(20, 4), 21)] satisfies [OptionType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["found ", "\n"], args6, [{
 		arg: 0,

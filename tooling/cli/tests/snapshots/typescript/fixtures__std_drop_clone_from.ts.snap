@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, Mem, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_clone_from.rs", 23, 13);
 function dropGlue1(value: Loud): void {
 	drop(value);
@@ -183,9 +183,9 @@ export function panicCaseCloneFromKeepsCloneInstalledAsOldUnwinds(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+export const impl0 = { clone: (arg0: Loud, _at?: LocationType): Loud => {
 	return clone(arg0);
 } };
-export const impl2 = { clone: (arg0: Holder, _at?: Location) => {
+export const impl2 = { clone: (arg0: Holder, _at?: LocationType): Holder => {
 	return clone2(arg0);
 } };

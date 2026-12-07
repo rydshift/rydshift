@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -514,25 +514,25 @@ extension crate {
         public protocol Select {
             associatedtype Value
 
-            associatedtype _Associated3441_Item
+            associatedtype _Associated3571_Item
 
-            static func _drop_Associated3441_Item(_ param0: _Associated3441_Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3571_Item(_ param0: _Associated3571_Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func select(_ param0: Value, _ param1: RydshiftMirror.MutRef<Self._Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3441_Item>
+            static func select(_ param0: Value, _ param1: RydshiftMirror.MutRef<Self._Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3571_Item>
         }
 
-        public enum Select__Associated3441_Item_Glue<Witness: Select>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3441_Item
+        public enum Select__Associated3571_Item_Glue<Witness: Select>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3571_Item
 
-            public static func drop(_ value: Witness._Associated3441_Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3441_Item(value)
+            public static func drop(_ value: Witness._Associated3571_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3571_Item(value)
             }
         }
 
-        public protocol Object_Select<_Associated3441_Item>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated3441_Item
+        public protocol Object_Select<_Associated3571_Item>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated3571_Item
 
-            func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3441_Item>
+            func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3571_Item>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -553,9 +553,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3441_Item = ObjectImplWitness._Associated3441_Item
+                public typealias _Associated3571_Item = ObjectImplWitness._Associated3571_Item
 
-                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3441_Item> {
+                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3571_Item> {
                     return try ObjectImplWitness.select(self.value.value, param0)
                 }
 
@@ -581,9 +581,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3441_Item = ObjectImplWitness._Associated3441_Item
+                public typealias _Associated3571_Item = ObjectImplWitness._Associated3571_Item
 
-                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3441_Item> {
+                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3571_Item> {
                     return try ObjectImplWitness.select(self.value.value, param0)
                 }
 
@@ -609,9 +609,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3441_Item = ObjectImplWitness._Associated3441_Item
+                public typealias _Associated3571_Item = ObjectImplWitness._Associated3571_Item
 
-                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3441_Item> {
+                public func Select_select(_ param0: RydshiftMirror.MutRef<_Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3571_Item> {
                     return try ObjectImplWitness.select(self.value, param0)
                 }
 
@@ -627,9 +627,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.generic_references.Select where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.generic_references.Object_Select<ObjectAssociated0>
 
-                public typealias _Associated3441_Item = ObjectAssociated0
+                public typealias _Associated3571_Item = ObjectAssociated0
 
-                public static func _drop_Associated3441_Item(_ param0: _Associated3441_Item) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3571_Item(_ param0: _Associated3571_Item) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -647,9 +647,9 @@ extension crate {
         public enum impl7: crate.generic_references.Select {
             public typealias Value = crate.generic_references.Selected
 
-            public typealias _Associated3441_Item = RydshiftMirror.Vec<Swift.Int32>
+            public typealias _Associated3571_Item = RydshiftMirror.Vec<Swift.Int32>
 
-            public static func _drop_Associated3441_Item(_ dropped: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3571_Item(_ dropped: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func select(_ this: crate.generic_references.Selected, _ value: RydshiftMirror.Vec<Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> {
@@ -658,7 +658,7 @@ extension crate {
                 return value_1
             }
 
-            public static func select(_ param0: Value, _ param1: RydshiftMirror.MutRef<Self._Associated3441_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3441_Item> {
+            public static func select(_ param0: Value, _ param1: RydshiftMirror.MutRef<Self._Associated3571_Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3571_Item> {
                 let _lentResult: RydshiftMirror.Vec<Swift.Int32> = try Self.select(param0, param1.value)
                 let called_closure_0: () -> RydshiftMirror.Vec<Swift.Int32> = { () -> RydshiftMirror.Vec<Swift.Int32> in
                     return _lentResult
@@ -670,7 +670,7 @@ extension crate {
             }
         }
 
-        public static func replace_selected<S, Witness1: crate.generic_references.Select, DropS: RydshiftMirror.DropGlue>(_ select: S, _ value: RydshiftMirror.Vec<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated3441_Item == RydshiftMirror.Vec<Swift.Int32>, DropS.Value == S {
+        public static func replace_selected<S, Witness1: crate.generic_references.Select, DropS: RydshiftMirror.DropGlue>(_ select: S, _ value: RydshiftMirror.Vec<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated3571_Item == RydshiftMirror.Vec<Swift.Int32>, DropS.Value == S {
             do {
                 let value_1: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(7 as Swift.Int32), (8 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let value_2 = value
@@ -835,25 +835,25 @@ extension crate {
         public protocol SliceValue {
             associatedtype Value
 
-            associatedtype _Associated3455_Item
+            associatedtype _Associated3585_Item
 
-            static func _drop_Associated3455_Item(_ param0: _Associated3455_Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3585_Item(_ param0: _Associated3585_Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func value(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3455_Item>
+            static func value(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3585_Item>
         }
 
-        public enum SliceValue__Associated3455_Item_Glue<Witness: SliceValue>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3455_Item
+        public enum SliceValue__Associated3585_Item_Glue<Witness: SliceValue>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3585_Item
 
-            public static func drop(_ value: Witness._Associated3455_Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3455_Item(value)
+            public static func drop(_ value: Witness._Associated3585_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3585_Item(value)
             }
         }
 
-        public protocol Object_SliceValue<_Associated3455_Item>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated3455_Item
+        public protocol Object_SliceValue<_Associated3585_Item>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated3585_Item
 
-            func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3455_Item>
+            func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3585_Item>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -874,9 +874,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3455_Item = ObjectImplWitness._Associated3455_Item
+                public typealias _Associated3585_Item = ObjectImplWitness._Associated3585_Item
 
-                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3455_Item> {
+                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3585_Item> {
                     return try ObjectImplWitness.value(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -906,9 +906,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3455_Item = ObjectImplWitness._Associated3455_Item
+                public typealias _Associated3585_Item = ObjectImplWitness._Associated3585_Item
 
-                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3455_Item> {
+                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3585_Item> {
                     return try ObjectImplWitness.value(self.value)
                 }
 
@@ -934,9 +934,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated3455_Item = ObjectImplWitness._Associated3455_Item
+                public typealias _Associated3585_Item = ObjectImplWitness._Associated3585_Item
 
-                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3455_Item> {
+                public func SliceValue_value() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<_Associated3585_Item> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
@@ -952,9 +952,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.generic_references.SliceValue where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.generic_references.Object_SliceValue<ObjectAssociated0>
 
-                public typealias _Associated3455_Item = ObjectAssociated0
+                public typealias _Associated3585_Item = ObjectAssociated0
 
-                public static func _drop_Associated3455_Item(_ param0: _Associated3455_Item) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3585_Item(_ param0: _Associated3585_Item) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -975,9 +975,9 @@ extension crate {
         public enum impl9: crate.generic_references.SliceValue {
             public typealias Value = crate.generic_references.SliceArray
 
-            public typealias _Associated3455_Item = Swift.ArraySlice<Swift.Int32>
+            public typealias _Associated3585_Item = Swift.ArraySlice<Swift.Int32>
 
-            public static func _drop_Associated3455_Item(_ dropped: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3585_Item(_ dropped: Swift.ArraySlice<Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value(_ this: RydshiftMirror.MutRef<crate.generic_references.SliceArray>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutSlice<Swift.Int32> {
@@ -993,12 +993,12 @@ extension crate {
                 return value
             }
 
-            public static func value(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3455_Item> {
+            public static func value(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Self._Associated3585_Item> {
                 return (try Self.value(param0)).lent
             }
         }
 
-        public static func change_slice_value<V, Witness1: crate.generic_references.SliceValue, DropV: RydshiftMirror.DropGlue>(_ value: RydshiftMirror.MutRef<V>, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == V, Witness1._Associated3455_Item == Swift.ArraySlice<Swift.Int32>, DropV.Value == V {
+        public static func change_slice_value<V, Witness1: crate.generic_references.SliceValue, DropV: RydshiftMirror.DropGlue>(_ value: RydshiftMirror.MutRef<V>, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == V, Witness1._Associated3585_Item == Swift.ArraySlice<Swift.Int32>, DropV.Value == V {
             do {
                 let value_1 = RydshiftMirror.MutSlice(slice: try Witness1.value(value))
                 let value_2 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_references.rs", line: (151 as Swift.UInt32), column: (5 as Swift.UInt32)))

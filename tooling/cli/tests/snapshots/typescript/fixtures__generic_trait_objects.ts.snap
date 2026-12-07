@@ -1,24 +1,24 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 58, 27);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 71, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 93, 35);
-function dropGlue0(value: Dyn<{
-	"convert"(arg0: unknown): RustString;
-	"name"(arg0: unknown): RustString;
-	"pair"(arg0: unknown): [RustString, RustString];
+function dropGlue0(value: DynType<{
+	"convert"(arg0: unknown): RustStringType;
+	"name"(arg0: unknown): RustStringType;
+	"pair"(arg0: unknown): [RustStringType, RustStringType];
 } & {
 	readonly Convert: {
-		"convert"(arg0: unknown): RustString;
-		"name"(arg0: unknown): RustString;
-		"pair"(arg0: unknown): [RustString, RustString];
+		"convert"(arg0: unknown): RustStringType;
+		"name"(arg0: unknown): RustStringType;
+		"pair"(arg0: unknown): [RustStringType, RustStringType];
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -26,18 +26,18 @@ function dropGlue0(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue1(value: Dyn<{
+function dropGlue1(value: DynType<{
 	"convert"(arg0: unknown): bigint;
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustStringType;
 	"pair"(arg0: unknown): [bigint, bigint];
 } & {
 	readonly Convert: {
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -45,32 +45,32 @@ function dropGlue1(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
+export type ConvertRecord<
+	Self,
+	T
+> = {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustStringType;
+	"pair"(arg0: Self): [T, T];
+};
+export type ConvertObjectRecord<
+	Self,
+	T
+> = {
+	"convert"(arg0: Self): T;
+	"name"(arg0: Self): RustStringType;
+	"pair"(arg0: Self): [T, T];
+};
 export function name<
 	Self,
 	T
->(self: Self, dictionary2: DynBound<Self, {
-	"convert"(arg0: Self): T;
-	"name"(arg0: Self): RustString;
-	"pair"(arg0: Self): [T, T];
-}, {
-	"convert"(arg0: Self): T;
-	"name"(arg0: Self): RustString;
-	"pair"(arg0: Self): [T, T];
-}>, drop0?: (value: Self) => void, drop1?: (value: T) => void): RustString {
+>(self: Self, dictionary2: DynBound<Self, ConvertObjectRecord<Self, T>, ConvertRecord<Self, T>>, drop0?: (value: Self) => void, drop1?: (value: T) => void): RustStringType {
 	return RustString.from("convert");
 }
 export function pair<
 	Self,
 	T
->(self: Self, dictionary2: DynBound<Self, {
-	"convert"(arg0: Self): T;
-	"name"(arg0: Self): RustString;
-	"pair"(arg0: Self): [T, T];
-}, {
-	"convert"(arg0: Self): T;
-	"name"(arg0: Self): RustString;
-	"pair"(arg0: Self): [T, T];
-}>, drop0?: (value: Self) => void, drop1?: (value: T) => void): [T, T] {
+>(self: Self, dictionary2: DynBound<Self, ConvertObjectRecord<Self, T>, ConvertRecord<Self, T>>, drop0?: (value: Self) => void, drop1?: (value: T) => void): [T, T] {
 	const held: T = dictionary2.convert(self);
 	let s!: T;
 	let live = true;
@@ -101,6 +101,22 @@ export function pair<
 	}
 	return [held, s] satisfies [T, T];
 }
+export type KeyedRecord<
+	Self,
+	K,
+	Associated0
+> = {
+	"get"(arg0: Self, arg1: K): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type KeyedObjectRecord<
+	Self,
+	K,
+	Associated0
+> = {
+	"get"(arg0: Self, arg1: K): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
 type Seven = {};
 export function convert(self: Seven): bigint {
 	return 7n;
@@ -108,14 +124,14 @@ export function convert(self: Seven): bigint {
 export function convert2(self: Seven): number {
 	return 8;
 }
-export function name2(self: Seven): RustString {
+export function name2(self: Seven): RustStringType {
 	return RustString.from("byte");
 }
 type Label = {
 	0: string;
 };
-export function convert3(self: Label): RustString {
-	let v!: RustString;
+export function convert3(self: Label): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string] = [self[0]] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -136,8 +152,8 @@ export function convert3(self: Label): RustString {
 type Table = {
 	offset: number;
 };
-export function get(self: Table, key: number): RustString {
-	let v!: RustString;
+export function get(self: Table, key: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [U32.add(key, self.offset, panicSite0)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -155,68 +171,68 @@ export function get(self: Table, key: number): RustString {
 	v = RustString.format(v2);
 	return v;
 }
-function wide(value: Dyn<{
+function wide(value: DynType<{
 	"convert"(arg0: unknown): bigint;
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustStringType;
 	"pair"(arg0: unknown): [bigint, bigint];
 } & {
 	readonly Convert: {
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): bigint {
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	} & {
 		readonly Convert: {
 			"convert"(arg0: unknown): bigint;
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
 			"pair"(arg0: unknown): [bigint, bigint];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
 	return dyn.vtable.convert(dyn.data);
 }
-function narrow(value: Dyn<{
+function narrow(value: DynType<{
 	"convert"(arg0: unknown): number;
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustStringType;
 	"pair"(arg0: unknown): [number, number];
 } & {
 	readonly Convert: {
 		"convert"(arg0: unknown): number;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [number, number];
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	{
 		let unwound = false;
 		try {
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"convert"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [number, number];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [number, number];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(value);
@@ -236,11 +252,11 @@ function narrow(value: Dyn<{
 }
 function through<C>(value: C, dictionary1: DynBound<C, {
 	"convert"(arg0: C): bigint;
-	"name"(arg0: C): RustString;
+	"name"(arg0: C): RustStringType;
 	"pair"(arg0: C): [bigint, bigint];
 }, {
 	"convert"(arg0: C): bigint;
-	"name"(arg0: C): RustString;
+	"name"(arg0: C): RustStringType;
 	"pair"(arg0: C): [bigint, bigint];
 }>, drop0?: (value: C) => void): bigint {
 	return U64.add(dictionary1.convert(value), 1n, panicSite1);
@@ -252,16 +268,10 @@ function lookup<
 >(table: T, key: K, dictionary2: {
 	readonly clone: (value: K) => K;
 }, dictionary3: {
-	readonly clone: (value: K, at?: Location) => K;
+	readonly clone: (value: K, at?: LocationType) => K;
 } & {
-	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
-}, dictionary4: DynBound<T, {
-	"get"(arg0: T, arg1: K): Associated0;
-	readonly Value_drop?: ((value: Associated0) => void) | undefined;
-}, {
-	"get"(arg0: T, arg1: K): Associated0;
-	readonly Value_drop?: ((value: Associated0) => void) | undefined;
-}>, drop0?: (value: T) => void): Associated0 {
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
+}, dictionary4: DynBound<T, KeyedObjectRecord<T, K, Associated0>, KeyedRecord<T, K, Associated0>>, drop0?: (value: T) => void): Associated0 {
 	return dictionary4.get(table, dictionary2.clone(key));
 }
 export function main(): undefined {
@@ -275,6 +285,7 @@ export function main(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::generic_trait_objects::Seven",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -306,6 +317,7 @@ export function main(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::generic_trait_objects::Seven",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -330,18 +342,18 @@ export function main(): undefined {
 	print(v2);
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt3 = impl0;
-	const held: Dyn<{
+	const held: DynType<{
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	} & {
 		readonly Convert: {
 			"convert"(arg0: unknown): bigint;
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
 			"pair"(arg0: unknown): [bigint, bigint];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -351,6 +363,7 @@ export function main(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::generic_trait_objects::Seven",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -360,18 +373,18 @@ export function main(): undefined {
 			Convert: vt3
 		}
 	};
-	let s!: Dyn<{
+	let s!: DynType<{
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	} & {
 		readonly Convert: {
 			"convert"(arg0: unknown): bigint;
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
 			"pair"(arg0: unknown): [bigint, bigint];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -387,6 +400,7 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::generic_trait_objects::Seven",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -413,32 +427,32 @@ export function main(): undefined {
 			}
 		}
 	}
-	const objects: Dyn<{
+	const objects: DynType<{
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	} & {
 		readonly Convert: {
 			"convert"(arg0: unknown): bigint;
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
 			"pair"(arg0: unknown): [bigint, bigint];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>[] = Vec.made([held, s] satisfies Dyn<{
+	}>[] = Vec.made([held, s] satisfies DynType<{
 		"convert"(arg0: unknown): bigint;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 		"pair"(arg0: unknown): [bigint, bigint];
 	} & {
 		readonly Convert: {
 			"convert"(arg0: unknown): bigint;
-			"name"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
 			"pair"(arg0: unknown): [bigint, bigint];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -452,6 +466,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn fixtures::generic_trait_objects::Convert<u64>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -460,75 +475,75 @@ export function main(): undefined {
 		let unwound5 = false;
 		try {
 			loop: for (const item of objects) {
-				const item2: Dyn<{
+				const item2: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
 				let v3!: Arguments;
-				const dyn: Dyn<{
+				const dyn: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
-				const s3: RustString = dyn.vtable.name(dyn.data);
-				const dyn2: Dyn<{
+				const s3: RustStringType = dyn.vtable.name(dyn.data);
+				const dyn2: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
-				const s4: RustString = s3;
+				const s4: RustStringType = s3;
 				const s5: bigint = dyn2.vtable.convert(dyn2.data);
-				const dyn3: Dyn<{
+				const dyn3: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item2);
-				const args5: [RustString, bigint, [bigint, bigint]] = [
+				const args5: [RustStringType, bigint, [bigint, bigint]] = [
 					s4,
 					s5,
 					dyn3.vtable.pair(dyn3.data)
-				] satisfies [RustString, bigint, [bigint, bigint]];
+				] satisfies [RustStringType, bigint, [bigint, bigint]];
 				const args6: Argument[] = [
 					Fmt.arg(args5[0], RustString.Display.fmt),
 					Fmt.arg(args5[1], U64.Display.fmt),
@@ -577,18 +592,18 @@ export function main(): undefined {
 				print(v3);
 			}
 			const vt5 = impl1;
-			const narrowRef: Dyn<{
+			const narrowRef: DynType<{
 				"convert"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [number, number];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [number, number];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -598,6 +613,7 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::generic_trait_objects::Seven",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -608,59 +624,59 @@ export function main(): undefined {
 				}
 			};
 			let v4!: Arguments;
-			const dyn4: Dyn<{
+			const dyn4: DynType<{
 				"convert"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [number, number];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [number, number];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
-			const s6: RustString = dyn4.vtable.name(dyn4.data);
-			const dyn5: Dyn<{
+			const s6: RustStringType = dyn4.vtable.name(dyn4.data);
+			const dyn5: DynType<{
 				"convert"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [number, number];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [number, number];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
-			const s7: RustString = s6;
+			const s7: RustStringType = s6;
 			const s8: number = dyn5.vtable.convert(dyn5.data);
-			const dyn6: Dyn<{
+			const dyn6: DynType<{
 				"convert"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [number, number];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [number, number];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(narrowRef);
-			const args7: [RustString, number, [number, number]] = [
+			const args7: [RustStringType, number, [number, number]] = [
 				s7,
 				s8,
 				dyn6.vtable.pair(dyn6.data)
-			] satisfies [RustString, number, [number, number]];
+			] satisfies [RustStringType, number, [number, number]];
 			const args8: Argument[] = [
 				Fmt.arg(args7[0], RustString.Display.fmt),
 				Fmt.arg(args7[1], U8.Display.fmt),
@@ -708,84 +724,84 @@ export function main(): undefined {
 			]);
 			print(v4);
 			let v5!: Arguments;
-			const args9: [bigint] = [through<Dyn<{
+			const args9: [bigint] = [through<DynType<{
 				"convert"(arg0: unknown): bigint;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [bigint, bigint];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>>(Vec.index(objects, 0, panicSite2), {
-				convert: (arg0: Dyn<{
+				convert: (arg0: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>): bigint => {
 					return arg0.vtable.convert(arg0.data);
 				},
-				name: (arg0: Dyn<{
+				name: (arg0: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>): RustString => {
+				}>): RustStringType => {
 					return arg0.vtable.name(arg0.data);
 				},
-				pair: (arg0: Dyn<{
+				pair: (arg0: DynType<{
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				} & {
 					readonly Convert: {
 						"convert"(arg0: unknown): bigint;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 						"pair"(arg0: unknown): [bigint, bigint];
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>): [bigint, bigint] => {
 					return arg0.vtable.pair(arg0.data);
 				}
-			}, (value: Dyn<{
+			}, (value: DynType<{
 				"convert"(arg0: unknown): bigint;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 				"pair"(arg0: unknown): [bigint, bigint];
 			} & {
 				readonly Convert: {
 					"convert"(arg0: unknown): bigint;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
@@ -806,18 +822,18 @@ export function main(): undefined {
 			print(v5);
 			const s10: unknown = Vec.new() satisfies unknown;
 			const vt6 = impl2;
-			const held2: Dyn<{
-				"convert"(arg0: unknown): RustString;
-				"name"(arg0: unknown): RustString;
-				"pair"(arg0: unknown): [RustString, RustString];
+			const held2: DynType<{
+				"convert"(arg0: unknown): RustStringType;
+				"name"(arg0: unknown): RustStringType;
+				"pair"(arg0: unknown): [RustStringType, RustStringType];
 			} & {
 				readonly Convert: {
-					"convert"(arg0: unknown): RustString;
-					"name"(arg0: unknown): RustString;
-					"pair"(arg0: unknown): [RustString, RustString];
+					"convert"(arg0: unknown): RustStringType;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [RustStringType, RustStringType];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -833,6 +849,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::generic_trait_objects::Label",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -842,18 +859,18 @@ export function main(): undefined {
 					Convert: vt6
 				}
 			};
-			let s9!: Dyn<{
-				"convert"(arg0: unknown): RustString;
-				"name"(arg0: unknown): RustString;
-				"pair"(arg0: unknown): [RustString, RustString];
+			let s9!: DynType<{
+				"convert"(arg0: unknown): RustStringType;
+				"name"(arg0: unknown): RustStringType;
+				"pair"(arg0: unknown): [RustStringType, RustStringType];
 			} & {
 				readonly Convert: {
-					"convert"(arg0: unknown): RustString;
-					"name"(arg0: unknown): RustString;
-					"pair"(arg0: unknown): [RustString, RustString];
+					"convert"(arg0: unknown): RustStringType;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [RustStringType, RustStringType];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -875,6 +892,7 @@ export function main(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures::generic_trait_objects::Label",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -901,32 +919,32 @@ export function main(): undefined {
 					}
 				}
 			}
-			const labels: Dyn<{
-				"convert"(arg0: unknown): RustString;
-				"name"(arg0: unknown): RustString;
-				"pair"(arg0: unknown): [RustString, RustString];
+			const labels: DynType<{
+				"convert"(arg0: unknown): RustStringType;
+				"name"(arg0: unknown): RustStringType;
+				"pair"(arg0: unknown): [RustStringType, RustStringType];
 			} & {
 				readonly Convert: {
-					"convert"(arg0: unknown): RustString;
-					"name"(arg0: unknown): RustString;
-					"pair"(arg0: unknown): [RustString, RustString];
+					"convert"(arg0: unknown): RustStringType;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [RustStringType, RustStringType];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>[] = Vec.made([held2, s9] satisfies Dyn<{
-				"convert"(arg0: unknown): RustString;
-				"name"(arg0: unknown): RustString;
-				"pair"(arg0: unknown): [RustString, RustString];
+			}>[] = Vec.made([held2, s9] satisfies DynType<{
+				"convert"(arg0: unknown): RustStringType;
+				"name"(arg0: unknown): RustStringType;
+				"pair"(arg0: unknown): [RustStringType, RustStringType];
 			} & {
 				readonly Convert: {
-					"convert"(arg0: unknown): RustString;
-					"name"(arg0: unknown): RustString;
-					"pair"(arg0: unknown): [RustString, RustString];
+					"convert"(arg0: unknown): RustStringType;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [RustStringType, RustStringType];
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
@@ -940,6 +958,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::boxed::Box<dyn fixtures::generic_trait_objects::Convert<alloc::string::String>>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -948,61 +967,61 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					loop2: for (const item3 of labels) {
-						const label: Dyn<{
-							"convert"(arg0: unknown): RustString;
-							"name"(arg0: unknown): RustString;
-							"pair"(arg0: unknown): [RustString, RustString];
+						const label: DynType<{
+							"convert"(arg0: unknown): RustStringType;
+							"name"(arg0: unknown): RustStringType;
+							"pair"(arg0: unknown): [RustStringType, RustStringType];
 						} & {
 							readonly Convert: {
-								"convert"(arg0: unknown): RustString;
-								"name"(arg0: unknown): RustString;
-								"pair"(arg0: unknown): [RustString, RustString];
+								"convert"(arg0: unknown): RustStringType;
+								"name"(arg0: unknown): RustStringType;
+								"pair"(arg0: unknown): [RustStringType, RustStringType];
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = item3;
-						const dyn7: Dyn<{
-							"convert"(arg0: unknown): RustString;
-							"name"(arg0: unknown): RustString;
-							"pair"(arg0: unknown): [RustString, RustString];
+						const dyn7: DynType<{
+							"convert"(arg0: unknown): RustStringType;
+							"name"(arg0: unknown): RustStringType;
+							"pair"(arg0: unknown): [RustStringType, RustStringType];
 						} & {
 							readonly Convert: {
-								"convert"(arg0: unknown): RustString;
-								"name"(arg0: unknown): RustString;
-								"pair"(arg0: unknown): [RustString, RustString];
+								"convert"(arg0: unknown): RustStringType;
+								"name"(arg0: unknown): RustStringType;
+								"pair"(arg0: unknown): [RustStringType, RustStringType];
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
-						let first!: RustString;
-						let second!: RustString;
+						let first!: RustStringType;
+						let second!: RustStringType;
 						const patternValue = dyn7.vtable.pair(dyn7.data);
 						true && (first = patternValue[0], true) && (second = patternValue[1], true);
 						let v6!: Arguments;
-						const dyn8: Dyn<{
-							"convert"(arg0: unknown): RustString;
-							"name"(arg0: unknown): RustString;
-							"pair"(arg0: unknown): [RustString, RustString];
+						const dyn8: DynType<{
+							"convert"(arg0: unknown): RustStringType;
+							"name"(arg0: unknown): RustStringType;
+							"pair"(arg0: unknown): [RustStringType, RustStringType];
 						} & {
 							readonly Convert: {
-								"convert"(arg0: unknown): RustString;
-								"name"(arg0: unknown): RustString;
-								"pair"(arg0: unknown): [RustString, RustString];
+								"convert"(arg0: unknown): RustStringType;
+								"name"(arg0: unknown): RustStringType;
+								"pair"(arg0: unknown): [RustStringType, RustStringType];
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(label);
-						const args11: [RustString, RustString, RustString] = [
+						const args11: [RustStringType, RustStringType, RustStringType] = [
 							dyn8.vtable.convert(dyn8.data),
 							first,
 							second
-						] satisfies [RustString, RustString, RustString];
+						] satisfies [RustStringType, RustStringType, RustStringType];
 						const args12: Argument[] = [
 							Fmt.arg(args11[0], RustString.Display.fmt),
 							Fmt.arg(args11[1], RustString.Display.fmt),
@@ -1051,14 +1070,14 @@ export function main(): undefined {
 						print(v6);
 					}
 					const vt8 = impl3;
-					const table: Dyn<{
-						"get"(arg0: unknown, arg1: number): RustString;
+					const table: DynType<{
+						"get"(arg0: unknown, arg1: number): RustStringType;
 					} & {
 						readonly Keyed: {
-							"get"(arg0: unknown, arg1: number): RustString;
+							"get"(arg0: unknown, arg1: number): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -1068,6 +1087,7 @@ export function main(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures::generic_trait_objects::Table",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1081,18 +1101,18 @@ export function main(): undefined {
 						let unwound3 = false;
 						try {
 							let v7!: Arguments;
-							const dyn9: Dyn<{
-								"get"(arg0: unknown, arg1: number): RustString;
+							const dyn9: DynType<{
+								"get"(arg0: unknown, arg1: number): RustStringType;
 							} & {
 								readonly Keyed: {
-									"get"(arg0: unknown, arg1: number): RustString;
+									"get"(arg0: unknown, arg1: number): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(table);
-							const args13: [RustString] = [dyn9.vtable.get(dyn9.data, 1)] satisfies [RustString];
+							const args13: [RustStringType] = [dyn9.vtable.get(dyn9.data, 1)] satisfies [RustStringType];
 							const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 							v7 = Fmt.compose(["", "\n"], args14, [{
 								arg: 0,
@@ -1107,41 +1127,41 @@ export function main(): undefined {
 							}]);
 							print(v7);
 							let v8!: Arguments;
-							const args15: [RustString] = [lookup<number, Dyn<{
-								"get"(arg0: unknown, arg1: number): RustString;
+							const args15: [RustStringType] = [lookup<number, DynType<{
+								"get"(arg0: unknown, arg1: number): RustStringType;
 							} & {
 								readonly Keyed: {
-									"get"(arg0: unknown, arg1: number): RustString;
+									"get"(arg0: unknown, arg1: number): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>, RustString>(table, 5, U32.Clone, U32.Clone, { get: (arg0: Dyn<{
-								"get"(arg0: unknown, arg1: number): RustString;
+							}>, RustStringType>(table, 5, U32.Clone, U32.Clone, { get: (arg0: DynType<{
+								"get"(arg0: unknown, arg1: number): RustStringType;
 							} & {
 								readonly Keyed: {
-									"get"(arg0: unknown, arg1: number): RustString;
+									"get"(arg0: unknown, arg1: number): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>, arg1: number): RustString => {
+							}>, arg1: number): RustStringType => {
 								return arg0.vtable.get(arg0.data, arg1);
-							} }, (value: Dyn<{
-								"get"(arg0: unknown, arg1: number): RustString;
+							} }, (value: DynType<{
+								"get"(arg0: unknown, arg1: number): RustStringType;
 							} & {
 								readonly Keyed: {
-									"get"(arg0: unknown, arg1: number): RustString;
+									"get"(arg0: unknown, arg1: number): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>): void => {
 								Dyn.drop(value);
-							})] satisfies [RustString];
+							})] satisfies [RustStringType];
 							const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["", "\n"], args16, [{
 								arg: 0,
@@ -1194,38 +1214,38 @@ export function main(): undefined {
 	}
 }
 export const impl0 = {
-	convert: (arg0: Seven) => {
+	convert: (arg0: Seven): bigint => {
 		return convert(arg0);
 	},
-	name: (arg0: Seven) => {
+	name: (arg0: Seven): RustStringType => {
 		return name<Seven, bigint>(arg0, impl0);
 	},
-	pair: (arg0: Seven) => {
+	pair: (arg0: Seven): [bigint, bigint] => {
 		return pair<Seven, bigint>(arg0, impl0);
 	}
 };
 export const impl1 = {
-	convert: (arg0: Seven) => {
+	convert: (arg0: Seven): number => {
 		return convert2(arg0);
 	},
-	name: (arg0: Seven) => {
+	name: (arg0: Seven): RustStringType => {
 		return name2(arg0);
 	},
-	pair: (arg0: Seven) => {
+	pair: (arg0: Seven): [number, number] => {
 		return pair<Seven, number>(arg0, impl1);
 	}
 };
 export const impl2 = {
-	convert: (arg0: Label) => {
+	convert: (arg0: Label): RustStringType => {
 		return convert3(arg0);
 	},
-	name: (arg0: Label) => {
-		return name<Label, RustString>(arg0, impl2);
+	name: (arg0: Label): RustStringType => {
+		return name<Label, RustStringType>(arg0, impl2);
 	},
-	pair: (arg0: Label) => {
-		return pair<Label, RustString>(arg0, impl2);
+	pair: (arg0: Label): [RustStringType, RustStringType] => {
+		return pair<Label, RustStringType>(arg0, impl2);
 	}
 };
-export const impl3 = { get: (arg0: Table, arg1: number) => {
+export const impl3 = { get: (arg0: Table, arg1: number): RustStringType => {
 	return get(arg0, arg1);
 } };

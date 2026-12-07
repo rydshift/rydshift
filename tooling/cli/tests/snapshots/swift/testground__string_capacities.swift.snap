@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -32,7 +32,7 @@ extension crate {
                 do {
                     let value: RydshiftMirror.RustString = text
                     live_items = false
-                    try Witness2.extendObject(value, items, Witness1.self)
+                    try Witness2.extendObject(value, items, Witness1.self, at: RydshiftMirror.Location(file: "tooling/testground/src/string_capacities.rs", line: (21 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 }
                 let result: RydshiftMirror.RustString = text
                 if RydshiftMirror.Live.holds(live_items) {

@@ -1,0 +1,1860 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, Process, Vec, unwinding, Option, Result, Discriminant, BTreeMap, Iter, Location, Cow, OsStr, Path, ProcessCommand, ProcessStdio, ProcessExitStatus, ProcessOutput } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ProcessCommandType, ProcessStdioType, ProcessExitStatusType, ProcessOutputType, OptionType, ResultType, Arguments, Argument, BTreeMapType, RustStringType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/children.rs", 18, 67);
+const panicSite1 = Location.at("tooling/testground/src/children.rs", 34, 52);
+const panicSite2 = Location.at("tooling/testground/src/children.rs", 39, 10);
+const panicSite3 = Location.at("tooling/testground/src/children.rs", 41, 68);
+const panicSite4 = Location.at("tooling/testground/src/children.rs", 45, 10);
+const panicSite5 = Location.at("tooling/testground/src/children.rs", 67, 51);
+const panicSite6 = Location.at("tooling/testground/src/children.rs", 69, 49);
+const panicSite7 = Location.at("tooling/testground/src/children.rs", 71, 50);
+const panicSite8 = Location.at("tooling/testground/src/children.rs", 99, 10);
+const panicSite9 = Location.at("tooling/testground/src/children.rs", 101, 62);
+const panicSite10 = Location.at("tooling/testground/src/children.rs", 106, 55);
+const panicSite11 = Location.at("tooling/testground/src/children.rs", 111, 10);
+const panicSite12 = Location.at("tooling/testground/src/children.rs", 116, 38);
+const panicSite13 = Location.at("tooling/testground/src/children.rs", 136, 10);
+const panicSite14 = Location.at("tooling/testground/src/children.rs", 146, 10);
+const panicSite15 = Location.at("tooling/testground/src/children.rs", 167, 10);
+const panicSite16 = Location.at("tooling/testground/src/children.rs", 174, 57);
+const panicSite17 = Location.at("tooling/testground/src/children.rs", 176, 51);
+const panicSite18 = Location.at("tooling/testground/src/children.rs", 180, 62);
+const panicSite19 = Location.at("tooling/testground/src/children.rs", 185, 10);
+const panicSite20 = Location.at("tooling/testground/src/children.rs", 187, 56);
+function dropGlue0(value: ResultType<ProcessExitStatusType, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+export function shell(script: string): ProcessCommandType {
+	let command: ProcessCommandType = Process.commandNew(OsStr.ofText("sh"));
+	Process.commandArg(Process.commandArg(command, OsStr.ofText("-c")), OsStr.ofText(script));
+	return command;
+}
+export function outputs(): undefined {
+	const operand: ResultType<ProcessOutputType, IoError> = Process.commandOutput(shell("echo out; echo err >&2; exit 3"));
+	let v!: ProcessOutputType;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const output: ProcessOutputType = v;
+	let v2!: Arguments;
+	const args: [ProcessExitStatusType, ProcessExitStatusType] = [output.status, output.status] satisfies [ProcessExitStatusType, ProcessExitStatusType];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcessExitStatus.Display.fmt), Fmt.arg(args[1], ProcessExitStatus.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args3: [OptionType<number>, boolean, OptionType<number>] = [
+		Process.exitStatusCode(output.status),
+		Process.exitStatusSuccess(output.status),
+		Process.exitStatusSignal(output.status)
+	] satisfies [OptionType<number>, boolean, OptionType<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const args5: [number[], CowType<string, RustStringType>] = [output.stdout, RustString.fromUtf8Lossy(output.stderr)] satisfies [number[], CowType<string, RustStringType>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Cow.Debug(Str.Debug, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args7: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(output.stdout)), IntegerCrossing.wideHybrid(Vec.capacity(output.stdout))] satisfies [number | bigint, number | bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args9: [ProcessOutputType] = [output] satisfies [ProcessOutputType];
+	const args10: Argument[] = [Fmt.arg(args9[0], ProcessOutput.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const operand2: ResultType<ProcessOutputType, IoError> = Process.commandOutput(shell("printf 'a\\377b'"));
+	let v7!: ProcessOutputType;
+	{
+		let unwound2 = false;
+		try {
+			v7 = Result.unwrap(operand2, Io.Debug, panicSite1);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			}
+		}
+	}
+	const bytes: ProcessOutputType = v7;
+	let v8!: Arguments;
+	const args11: [ProcessOutputType] = [bytes] satisfies [ProcessOutputType];
+	const args12: Argument[] = [Fmt.arg(args11[0], ProcessOutput.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const operand3: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandStdout(shell("echo hidden; echo shown >&2"), Process.stdioNull()));
+	let v9!: ProcessOutputType;
+	{
+		let unwound3 = false;
+		try {
+			v9 = Result.unwrap(operand3, Io.Debug, panicSite2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			}
+		}
+	}
+	const silent: ProcessOutputType = v9;
+	let v10!: Arguments;
+	const args13: [number[], number[]] = [silent.stdout, silent.stderr] satisfies [number[], number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const operand4: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandStdin(Process.commandNew(OsStr.ofText("cat")), Process.stdioPiped()));
+	let v11!: ProcessOutputType;
+	{
+		let unwound4 = false;
+		try {
+			v11 = Result.unwrap(operand4, Io.Debug, panicSite3);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			}
+		}
+	}
+	const empty: ProcessOutputType = v11;
+	let v12!: Arguments;
+	const args15: [number[], boolean] = [empty.stdout, Process.exitStatusSuccess(empty.status)] satisfies [number[], boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args15[1], Bool.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const operand5: ResultType<ProcessOutputType, IoError> = Process.commandOutput(shell("i=0; while [ $i -lt 3000 ]; do echo line $i; i=$((i+1)); done"));
+	let v13!: ProcessOutputType;
+	{
+		let unwound5 = false;
+		try {
+			v13 = Result.unwrap(operand5, Io.Debug, panicSite4);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			}
+		}
+	}
+	const long: ProcessOutputType = v13;
+	let v14!: Arguments;
+	const args17: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(Vec.len(long.stdout)), Vec.last(long.stdout)] satisfies [number | bigint, OptionType<number>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	const copy: ProcessOutputType = ProcessOutput.Clone.clone(output);
+	let v15!: Arguments;
+	const args19: [boolean, number | bigint] = [{
+		...ProcessOutput.PartialEq,
+		isEq: true
+	}.eq(copy, output), IntegerCrossing.wideHybrid(Vec.capacity(copy.stdout))] satisfies [boolean, number | bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Usize.Display.fmt)] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v15);
+	let status!: ProcessExitStatusType;
+	let stdout!: number[];
+	const patternValue = copy;
+	true && true && (status = patternValue.status, true) && (stdout = patternValue.stdout, true);
+	let v16!: Arguments;
+	const args21: [ProcessExitStatusType, number[]] = [status, stdout] satisfies [ProcessExitStatusType, number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], ProcessExitStatus.Display.fmt), Fmt.arg(args21[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v17!: ProcessOutputType;
+	const field: number[] = Vec.made([104, 105] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const field2: ProcessOutputType = ProcessOutput.Clone.clone(output);
+	v17 = {
+		status: field2.status,
+		stdout: field,
+		stderr: field2.stderr
+	};
+	const made: ProcessOutputType = v17;
+	let v18!: Arguments;
+	const args23: [boolean, ProcessOutputType] = [{
+		...ProcessOutput.PartialEq,
+		isEq: true
+	}.eq(made, output), made] satisfies [boolean, ProcessOutputType];
+	const args24: Argument[] = [Fmt.arg(args23[1], ProcessOutput.Debug.fmt), Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	let v19!: ProcessOutputType;
+	const field3: number[] = Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+	const field4: ProcessExitStatusType = ProcessExitStatus.Default.default();
+	const field5: number[] = Vec.made(Vec.toVec([120], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	v19 = {
+		status: field4,
+		stdout: field5,
+		stderr: field3
+	};
+	const built: ProcessOutputType = v19;
+	let v20!: Arguments;
+	const args25: [ProcessOutputType] = [built] satisfies [ProcessOutputType];
+	const args26: Argument[] = [Fmt.arg(args25[0], ProcessOutput.Debug.fmt)] satisfies Argument[];
+	v20 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
+	return;
+}
+export function statuses(): undefined {
+	print(Fmt.compose(["before\n"], [], []));
+	const operand: ResultType<ProcessExitStatusType, IoError> = Process.commandStatus(shell("echo inherited"));
+	let v!: ProcessExitStatusType;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite5);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const status: ProcessExitStatusType = v;
+	let v2!: Arguments;
+	const args: [boolean, ProcessExitStatusType] = [Process.exitStatusSuccess(status), status] satisfies [boolean, ProcessExitStatusType];
+	const args2: Argument[] = [Fmt.arg(args[1], ProcessExitStatus.Display.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const operand2: ResultType<ProcessExitStatusType, IoError> = Process.commandStatus(Process.commandNew(OsStr.ofText("false")));
+	let v3!: ProcessExitStatusType;
+	{
+		let unwound2 = false;
+		try {
+			v3 = Result.unwrap(operand2, Io.Debug, panicSite6);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			}
+		}
+	}
+	const failed: ProcessExitStatusType = v3;
+	let v4!: Arguments;
+	const args3: [OptionType<number>, number, ProcessExitStatusType] = [
+		Process.exitStatusCode(failed),
+		Process.exitStatusIntoRaw(failed),
+		failed
+	] satisfies [OptionType<number>, number, ProcessExitStatusType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], ProcessExitStatus.Display.fmt),
+		Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args3[1], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const operand3: ResultType<ProcessExitStatusType, IoError> = Process.commandStatus(shell("kill -TERM $$"));
+	let v5!: ProcessExitStatusType;
+	{
+		let unwound3 = false;
+		try {
+			v5 = Result.unwrap(operand3, Io.Debug, panicSite7);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			}
+		}
+	}
+	const killed: ProcessExitStatusType = v5;
+	let v6!: Arguments;
+	const args5: [OptionType<number>, OptionType<number>, boolean, ProcessExitStatusType] = [
+		Process.exitStatusCode(killed),
+		Process.exitStatusSignal(killed),
+		Process.exitStatusCoreDumped(killed),
+		killed
+	] satisfies [OptionType<number>, OptionType<number>, boolean, ProcessExitStatusType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[3], ProcessExitStatus.Display.fmt),
+		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	loop: for (const item of [
+		0,
+		256,
+		139,
+		4991,
+		65535,
+		127,
+		-1
+	] satisfies number[]) {
+		const raw: number = item;
+		const status2: ProcessExitStatusType = Process.exitStatusFromRaw(raw);
+		let v7!: Arguments;
+		const args7: [OptionType<number>, OptionType<number>, OptionType<number>, boolean, boolean, ProcessExitStatusType] = [
+			Process.exitStatusCode(status2),
+			Process.exitStatusSignal(status2),
+			Process.exitStatusStoppedSignal(status2),
+			Process.exitStatusContinued(status2),
+			Process.exitStatusCoreDumped(status2),
+			status2
+		] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, boolean, boolean, ProcessExitStatusType];
+		const args8: Argument[] = [
+			Fmt.arg(args7[5], ProcessExitStatus.Display.fmt),
+			Fmt.arg(args7[5], ProcessExitStatus.Debug.fmt),
+			Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt),
+			Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt),
+			Fmt.arg(args7[2], Option.Debug(I32.Debug).fmt),
+			Fmt.arg(args7[3], Bool.Display.fmt),
+			Fmt.arg(args7[4], Bool.Display.fmt)
+		] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" | ",
+			" | ",
+			" ",
+			" ",
+			" ",
+			" ",
+			"\n"
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 3,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 4,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 5,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 6,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v7);
+	}
+	let v8!: Arguments;
+	const args9: [ProcessExitStatusType] = [ProcessExitStatus.Default.default()] satisfies [ProcessExitStatusType];
+	const args10: Argument[] = [Fmt.arg(args9[0], ProcessExitStatus.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export function environments(): undefined {
+	const printed: string = "printf '%s|%s|%s\\n' \"${ONLY-unset}\" \"${HOME-unset}\" \"${SECOND-unset}\"";
+	const operand: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandEnv(Process.commandEnvClear(shell(printed)), OsStr.ofText("ONLY"), OsStr.ofText("1")));
+	let v!: ProcessOutputType;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite8);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const cleared: ProcessOutputType = v;
+	let v2!: Arguments;
+	const args: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(cleared.stdout)] satisfies [CowType<string, RustStringType>];
+	const args2: Argument[] = [Fmt.arg(args[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const operand2: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandEnvRemove(shell(printed), OsStr.ofText("HOME")));
+	let v3!: ProcessOutputType;
+	{
+		let unwound2 = false;
+		try {
+			v3 = Result.unwrap(operand2, Io.Debug, panicSite9);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			}
+		}
+	}
+	const removed: ProcessOutputType = v3;
+	let v4!: Arguments;
+	const args3: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(removed.stdout)] satisfies [CowType<string, RustStringType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", ""], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let pairs: BTreeMapType<string, RustStringType> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, RustStringType>;
+	BTreeMap.insert(pairs, "ONLY", RustString.from("from a map"));
+	BTreeMap.insert(pairs, "SECOND", RustString.from("2"));
+	const iterable = {
+		intoIter: (value: BTreeMapType<string, RustStringType>) => {
+			return BTreeMap.iter(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<[string, RustStringType]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<[string, RustStringType]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	};
+	const operand3: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandEnvs(shell(printed), Iter.fromRecordHybrid(iterable.intoIter(pairs), iterable.intoIter_0), (item: [string, RustStringType]) => {
+		return [OsStr.ofText(item[0]), OsStr.ofText(item[1].text)];
+	}));
+	let v5!: ProcessOutputType;
+	{
+		let unwound3 = false;
+		try {
+			v5 = Result.unwrap(operand3, Io.Debug, panicSite10);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			}
+		}
+	}
+	const mapped: ProcessOutputType = v5;
+	let v6!: Arguments;
+	const args5: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(mapped.stdout)] satisfies [CowType<string, RustStringType>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", ""], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const iterable2 = {
+		intoIter: (value: [string, string][]) => {
+			return Vec.intoIter<[string, string]>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<[string, string]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<[string, string]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}
+	};
+	const operand4: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandEnvs(shell(printed), Iter.fromRecordHybrid(iterable2.intoIter(Vec.made([["SECOND", "listed"] satisfies [string, string]] satisfies [string, string][], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(&str, &str)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), iterable2.intoIter_0), (item2: [string, string]) => {
+		return [OsStr.ofText(item2[0]), OsStr.ofText(item2[1])];
+	}));
+	let v7!: ProcessOutputType;
+	{
+		let unwound4 = false;
+		try {
+			v7 = Result.unwrap(operand4, Io.Debug, panicSite11);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			}
+		}
+	}
+	const listed: ProcessOutputType = v7;
+	let v8!: Arguments;
+	const args7: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(listed.stdout)] satisfies [CowType<string, RustStringType>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", ""], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let command: ProcessCommandType = shell("pwd");
+	Process.commandCurrentDir(command, OsStr.ofText("/"));
+	const operand5: ResultType<ProcessOutputType, IoError> = Process.commandOutput(command);
+	let v9!: ProcessOutputType;
+	{
+		let unwound5 = false;
+		try {
+			v9 = Result.unwrap(operand5, Io.Debug, panicSite12);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			}
+		}
+	}
+	const directory: ProcessOutputType = v9;
+	let v10!: Arguments;
+	const args9: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(directory.stdout)] satisfies [CowType<string, RustStringType>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", ""], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args11: [number[], OptionType<number[]>, boolean] = [
+		Process.commandGetProgram(command),
+		Process.commandGetCurrentDir(command),
+		Process.commandGetEnvClear(command)
+	] satisfies [number[], OptionType<number[]>, boolean];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], OsStr.Debug.fmt),
+		Fmt.arg(args11[1], Option.Debug(Path.Debug).fmt),
+		Fmt.arg(args11[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	const held: ResultType<ProcessExitStatusType, IoError> = Process.commandStatus(Process.commandArg(Process.commandArg(Process.commandEnv(Process.commandNew(OsStr.ofText("sh")), OsStr.ofText("PATH"), OsStr.ofText("/nonexistent")), OsStr.ofText("-c")), OsStr.ofText("true")));
+	let s!: {
+		"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
+	}["call"];
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			s = (error: IoError): ErrorKind => {
+				{
+					let unwound6 = false;
+					try {
+						return Io.kind(error);
+					} catch (thrown6) {
+						unwound6 = true;
+						unwinding(thrown6, () => {
+							Io.dropError(error);
+						});
+						throw thrown6;
+					} finally {
+						if (!unwound6) {
+							Io.dropError(error);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const searched: ResultType<ProcessExitStatusType, ErrorKind> = Result.mapErr(held, s);
+	let v12!: Arguments;
+	const args13: [ResultType<ProcessExitStatusType, ErrorKind>] = [searched] satisfies [ResultType<ProcessExitStatusType, ErrorKind>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(ProcessExitStatus.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const iterable3 = {
+		intoIter: (value: string[]) => {
+			return Vec.intoIter<string>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
+					});
+				});
+			}
+		}
+	};
+	const operand6: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandArgs(Process.commandEnvRemove(Process.commandNew(OsStr.ofText("sh")), OsStr.ofText("PATH")), Iter.fromRecordHybrid(iterable3.intoIter(["-c", "echo found"] satisfies string[]), iterable3.intoIter_0), (item3: string) => {
+		return OsStr.ofText(item3);
+	}));
+	let v13!: ProcessOutputType;
+	{
+		let unwound8 = false;
+		try {
+			v13 = Result.unwrap(operand6, Io.Debug, panicSite13);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (!operand6.ok) {
+					Io.dropError(operand6.error);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (!operand6.ok) {
+					Io.dropError(operand6.error);
+				}
+			}
+		}
+	}
+	const defaulted: ProcessOutputType = v13;
+	let v14!: Arguments;
+	const args15: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(defaulted.stdout)] satisfies [CowType<string, RustStringType>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", ""], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	return;
+}
+export function arguments_(): undefined {
+	const iterable = {
+		intoIter: (value: string[]) => {
+			return Vec.intoIter<string>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	};
+	const iterable2 = {
+		intoIter: (value: number[][]) => {
+			return Vec.intoIter<number[]>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number[]>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number[]>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}
+	};
+	const operand: ResultType<ProcessOutputType, IoError> = Process.commandOutput(Process.commandArg(Process.commandArgs(Process.commandArgs(Process.commandNew(OsStr.ofText("echo")), Iter.fromRecordHybrid(iterable.intoIter(Vec.made(["a", "b c"] satisfies string[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), iterable.intoIter_0), (item: string) => {
+		return OsStr.ofText(item);
+	}), Iter.fromRecordHybrid(iterable2.intoIter([OsStr.toOsString(OsStr.ofText("/d"))] satisfies number[][]), iterable2.intoIter_0), (item2: number[]) => {
+		return item2;
+	}), OsStr.ofText(RustString.from("e").text)));
+	let v!: ProcessOutputType;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite14);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const echoed: ProcessOutputType = v;
+	let v2!: Arguments;
+	const args: [CowType<string, RustStringType>] = [RustString.fromUtf8Lossy(echoed.stdout)] satisfies [CowType<string, RustStringType>];
+	const args2: Argument[] = [Fmt.arg(args[0], Cow.DisplayText(Str.Display, {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}, RustString.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let command: ProcessCommandType = Process.commandNew(OsStr.ofText("echo"));
+	Process.commandStdout(Process.commandCurrentDir(Process.commandEnvRemove(Process.commandEnv(Process.commandArg(command, OsStr.ofText("a b")), OsStr.ofText("K"), OsStr.ofText("v")), OsStr.ofText("GONE")), OsStr.ofText("/tmp")), Process.stdioPiped());
+	let v3!: Arguments;
+	const args3: [ProcessCommandType] = [command] satisfies [ProcessCommandType];
+	const args4: Argument[] = [Fmt.arg(args3[0], ProcessCommand.Debug.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args5: [ProcessCommandType] = [command] satisfies [ProcessCommandType];
+	const args6: Argument[] = [Fmt.arg(args5[0], ProcessCommand.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: true,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let cleared: ProcessCommandType = Process.commandNew(OsStr.ofText("ls"));
+	Process.commandEnv(Process.commandEnvClear(cleared), OsStr.ofText("A"), OsStr.ofText("1"));
+	let v5!: Arguments;
+	const args7: [ProcessCommandType] = [cleared] satisfies [ProcessCommandType];
+	const args8: Argument[] = [Fmt.arg(args7[0], ProcessCommand.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args9: [ProcessStdioType, ProcessStdioType] = [Process.stdioInherit(), Process.stdioNull()] satisfies [ProcessStdioType, ProcessStdioType];
+	const args10: Argument[] = [Fmt.arg(args9[0], ProcessStdio.Debug.fmt), Fmt.arg(args9[1], ProcessStdio.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function refusals(): undefined {
+	const missing: IoError = Result.unwrapErr(Process.commandStatus(Process.commandNew(OsStr.ofText("rydshift-no-such-program"))), ProcessExitStatus.Debug, panicSite15);
+	{
+		let unwound6 = false;
+		try {
+			let v!: Arguments;
+			const args: [IoError, ErrorKind, OptionType<number>] = [
+				missing,
+				Io.kind(missing),
+				Io.rawOsError(missing)
+			] satisfies [IoError, ErrorKind, OptionType<number>];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Io.Display.fmt),
+				Fmt.arg(args[1], Io.ErrorKindDebug.fmt),
+				Fmt.arg(args[2], Option.Debug(I32.Debug).fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			const nul: IoError = Result.unwrapErr(Process.commandOutput(Process.commandArg(Process.commandNew(OsStr.ofText("echo")), OsStr.ofText("a\0b"))), ProcessOutput.Debug, panicSite16);
+			{
+				let unwound5 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [ErrorKind, IoError] = [Io.kind(nul), nul] satisfies [ErrorKind, IoError];
+					const args4: Argument[] = [Fmt.arg(args3[1], Io.Display.fmt), Fmt.arg(args3[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const program: IoError = Result.unwrapErr(Process.commandStatus(Process.commandNew(OsStr.ofText("ec\0ho"))), ProcessExitStatus.Debug, panicSite17);
+					{
+						let unwound4 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [IoError] = [program] satisfies [IoError];
+							const args6: Argument[] = [Fmt.arg(args5[0], Io.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const named: ProcessCommandType = Process.commandNew(OsStr.ofText("ec\0ho"));
+							let v4!: Arguments;
+							const args7: [number[]] = [Process.commandGetProgram(named)] satisfies [number[]];
+							const args8: Argument[] = [Fmt.arg(args7[0], OsStr.Debug.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							const key: IoError = Result.unwrapErr(Process.commandStatus(Process.commandEnv(Process.commandNew(OsStr.ofText("echo")), OsStr.ofText("A\0B"), OsStr.ofText("1"))), ProcessExitStatus.Debug, panicSite18);
+							{
+								let unwound3 = false;
+								try {
+									let v5!: Arguments;
+									const args9: [IoError] = [key] satisfies [IoError];
+									const args10: Argument[] = [Fmt.arg(args9[0], Io.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									const directory: IoError = Result.unwrapErr(Process.commandStatus(Process.commandCurrentDir(Process.commandNew(OsStr.ofText("true")), OsStr.ofText("/rydshift/no/such/directory"))), ProcessExitStatus.Debug, panicSite19);
+									{
+										let unwound2 = false;
+										try {
+											let v6!: Arguments;
+											const args11: [ErrorKind, OptionType<number>] = [Io.kind(directory), Io.rawOsError(directory)] satisfies [ErrorKind, OptionType<number>];
+											const args12: Argument[] = [Fmt.arg(args11[0], Io.ErrorKindDebug.fmt), Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+											v6 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											const refused: IoError = Result.unwrapErr(Process.commandStatus(Process.commandNew(OsStr.ofText("/etc/passwd"))), ProcessExitStatus.Debug, panicSite20);
+											{
+												let unwound = false;
+												try {
+													let v7!: Arguments;
+													const args13: [ErrorKind] = [Io.kind(refused)] satisfies [ErrorKind];
+													const args14: Argument[] = [Fmt.arg(args13[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+													v7 = Fmt.compose(["", "\n"], args14, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v7);
+													return;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														Io.dropError(refused);
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														Io.dropError(refused);
+													}
+												}
+											}
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												Io.dropError(directory);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												Io.dropError(directory);
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										Io.dropError(key);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										Io.dropError(key);
+									}
+								}
+							}
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								Io.dropError(program);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								Io.dropError(program);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Io.dropError(nul);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Io.dropError(nul);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Io.dropError(missing);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				Io.dropError(missing);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	outputs();
+	statuses();
+	environments();
+	arguments_();
+	refusals();
+	return;
+}

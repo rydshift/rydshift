@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, IntegerCrossing, Str, RustString, Fmt, print, Vec, Option, Range, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, RandomState } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, HashMapType, BTreeMapType, VecDequeType, RustStringType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/collection_panics.rs", 16, 26);
 const panicSite1 = Location.at("tooling/fixtures/src/collection_panics.rs", 21, 12);
 const panicSite2 = Location.at("tooling/fixtures/src/collection_panics.rs", 26, 12);
@@ -21,6 +21,7 @@ function sized(length: number | bigint): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -29,7 +30,7 @@ function sized(length: number | bigint): number[] {
 export function main(): undefined {
 	const values: number[] = sized(3);
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [Vec.get(values, IntegerCrossing.narrowHybrid(5)), Vec.first(values)] satisfies [Option<number>, Option<number>];
+	const args: [OptionType<number>, OptionType<number>] = [Vec.get(values, IntegerCrossing.narrowHybrid(5)), Vec.first(values)] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -126,11 +127,12 @@ export function panicCaseSliceRange(): undefined {
 	return;
 }
 export function panicCaseDequeIndex(): undefined {
-	const queue: VecDeque<number> = Iter.collectVecDeque(Vec.intoIter<number>(sized(2), void 0, "positional"), {
+	const queue: VecDequeType<number> = Iter.collectVecDeque(Vec.intoIter<number>(sized(2), void 0, "positional"), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -153,7 +155,7 @@ export function panicCaseDequeIndex(): undefined {
 	return;
 }
 export function panicCaseMapIndex(): undefined {
-	let map: HashMap<RustString, number, RandomState> = HashMap.new(RustString.Hash, {
+	let map: HashMapType<RustStringType, number, RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -167,10 +169,11 @@ export function panicCaseMapIndex(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number, RandomStateType>;
 	HashMap.insert(map, RustString.toString("present", Str.Display), 1);
 	let v!: Arguments;
 	const args: [number] = [HashMap.index(map, RustString.from("absent"), panicSite6)] satisfies [number];
@@ -190,7 +193,7 @@ export function panicCaseMapIndex(): undefined {
 	return;
 }
 export function panicCaseBtreeIndex(): undefined {
-	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(sized(2), void 0, "positional"), (key: number): [number, number] => {
+	const map: BTreeMapType<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(sized(2), void 0, "positional"), (key: number): [number, number] => {
 		return [key, key] satisfies [number, number];
 	}), U32.Ord, {
 		...U32.PartialEq,
@@ -200,6 +203,7 @@ export function panicCaseBtreeIndex(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

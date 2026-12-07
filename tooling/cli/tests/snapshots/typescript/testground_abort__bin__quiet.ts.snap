@@ -13,7 +13,7 @@ function dropGlue1(value: Guard[]): void {
 		dropGlue0(element);
 	});
 }
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {
@@ -50,6 +50,7 @@ function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "quiet::Guard",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

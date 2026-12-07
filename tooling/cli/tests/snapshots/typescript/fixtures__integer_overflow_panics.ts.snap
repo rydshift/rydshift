@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, Usize, IntegerCrossing, Fmt, print, Vec, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 5, 6);
 const panicSite1 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 5, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs", 10, 20);
@@ -17,9 +17,9 @@ const panicSite9 = Location.at("tooling/fixtures/src/integer_overflow_panics.rs"
 function operands<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite0)), dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(1), panicSite1))] satisfies [T, T];
 }

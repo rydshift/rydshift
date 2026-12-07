@@ -18,17 +18,19 @@ const panicSite10 = Location.at("tooling/testground/src/std_bounds_extra.rs", 10
 const panicSite11 = Location.at("tooling/testground/src/std_bounds_extra.rs", 111, 11);
 const panicSite12 = Location.at("tooling/testground/src/std_bounds_extra.rs", 115, 5);
 const panicSite13 = Location.at("tooling/testground/src/std_bounds_extra.rs", 119, 11);
-const panicSite14 = Location.at("tooling/testground/src/std_bounds_extra.rs", 155, 13);
-const panicSite15 = Location.at("tooling/testground/src/std_bounds_extra.rs", 156, 13);
-const panicSite16 = Location.at("tooling/testground/src/std_bounds_extra.rs", 227, 9);
-const panicSite17 = Location.at("tooling/testground/src/std_bounds_extra.rs", 263, 40);
-const panicSite18 = Location.at("tooling/testground/src/std_bounds_extra.rs", 289, 31);
-const panicSite19 = Location.at("tooling/testground/src/std_bounds_extra.rs", 291, 23);
-const panicSite20 = Location.at("tooling/testground/src/std_bounds_extra.rs", 296, 23);
-const panicSite21 = Location.at("tooling/testground/src/std_bounds_extra.rs", 297, 14);
-const panicSite22 = Location.at("tooling/testground/src/std_bounds_extra.rs", 305, 6);
-const panicSite23 = Location.at("tooling/testground/src/std_bounds_extra.rs", 306, 31);
-const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite14 = Location.at("tooling/testground/src/std_bounds_extra.rs", 127, 5);
+const panicSite15 = Location.at("tooling/testground/src/std_bounds_extra.rs", 155, 13);
+const panicSite16 = Location.at("tooling/testground/src/std_bounds_extra.rs", 156, 13);
+const panicSite17 = Location.at("tooling/testground/src/std_bounds_extra.rs", 227, 9);
+const panicSite18 = Location.at("tooling/testground/src/std_bounds_extra.rs", 263, 40);
+const panicSite19 = Location.at("tooling/testground/src/std_bounds_extra.rs", 289, 31);
+const panicSite20 = Location.at("tooling/testground/src/std_bounds_extra.rs", 291, 23);
+const panicSite21 = Location.at("tooling/testground/src/std_bounds_extra.rs", 296, 23);
+const panicSite22 = Location.at("tooling/testground/src/std_bounds_extra.rs", 297, 14);
+const panicSite23 = Location.at("tooling/testground/src/std_bounds_extra.rs", 305, 6);
+const panicSite24 = Location.at("tooling/testground/src/std_bounds_extra.rs", 306, 31);
+const stdSite1 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 function dropGlue0<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		{
@@ -51,7 +53,7 @@ function dropGlue2(value: DynType<ErrorVtable, RcType<unknown>>): void {
 		});
 	}
 }
-type Shown<T> = {
+export type Shown<T> = {
 	0: T;
 };
 export function deref<T>(self: Shown<T>, dictionary1: {
@@ -59,7 +61,7 @@ export function deref<T>(self: Shown<T>, dictionary1: {
 }, drop0?: (value: T) => void): T {
 	return self[0];
 }
-type Counter = {
+export type Counter = {
 	hits: number[];
 };
 export function deref2(self: Counter): number[] {
@@ -70,7 +72,7 @@ export function derefMut(self: Counter): number[] {
 	v = self.hits;
 	return v;
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -93,14 +95,14 @@ function shown<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function firstOf<T>(value: T, dictionary1: {
+export function firstOf<T>(value: T, dictionary1: {
 	"deref"(value: T): number[] | SliceMut<number>;
 } & {
-	readonly Target_drop?: ((value: number[]) => void) | undefined;
+	readonly Target_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: T) => void): OptionType<number> {
 	return Option.copied(Vec.first(dictionary1.deref(value)));
 }
-function doubled<T>(value: OptionType<T>, dictionary1: {
+export function doubled<T>(value: OptionType<T>, dictionary1: {
 	"deref"(value: T): number;
 } & {
 	readonly Target_drop?: ((value: number) => void) | undefined;
@@ -126,7 +128,7 @@ function doubled<T>(value: OptionType<T>, dictionary1: {
 		}
 	}
 }
-function bump<T>(target: T | Ref<T>, dictionary1: {
+export function bump<T>(target: T | Ref<T>, dictionary1: {
 	"derefMut"(value: T | Ref<T>): number[];
 }, dictionary2: {
 	"deref"(value: T): number[];
@@ -136,7 +138,7 @@ function bump<T>(target: T | Ref<T>, dictionary1: {
 	Vec.push(dictionary1.derefMut(target), 7);
 	return IntegerCrossing.wideHybrid(Vec.len(dictionary2.deref(mirrorDeref(target))));
 }
-function touchDeref<
+export function touchDeref<
 	T,
 	Associated0 = unknown
 >(target: T | Ref<T>, dictionary1: {
@@ -149,7 +151,7 @@ function touchDeref<
 	dictionary1.derefMut(target);
 	return;
 }
-function set<T>(target: T | Ref<T>, value: number, dictionary1: {
+export function set<T>(target: T | Ref<T>, value: number, dictionary1: {
 	"derefMut"(value: T | Ref<T>): Ref<number>;
 }, dictionary2: {
 	"deref"(value: T): number;
@@ -159,7 +161,7 @@ function set<T>(target: T | Ref<T>, value: number, dictionary1: {
 	dictionary1.derefMut(target).v = value;
 	return;
 }
-function dereferenced<T>(target: T | Ref<T>, dictionary1: {
+export function dereferenced<T>(target: T | Ref<T>, dictionary1: {
 	"derefMut"(value: T | Ref<T>): Ref<number>;
 }, dictionary2: {
 	"deref"(value: T): number;
@@ -168,7 +170,7 @@ function dereferenced<T>(target: T | Ref<T>, dictionary1: {
 }, drop0?: (value: T) => void): number {
 	return dictionary1.derefMut(target).v;
 }
-function zeroed<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
+export function zeroed<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
 	"indexMut"(left: C | Ref<C>, right: number | bigint, at?: LocationType): Ref<number>;
 }, dictionary2: {
 	readonly index: (left: C, right: number | bigint, at?: LocationType) => number;
@@ -178,7 +180,7 @@ function zeroed<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
 	dictionary1.indexMut(values, at, panicSite1).v = 0;
 	return;
 }
-function appended<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
+export function appended<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
 	"indexMut"(left: C | Ref<C>, right: number | bigint, at?: LocationType): number[];
 }, dictionary2: {
 	readonly index: (left: C, right: number | bigint, at?: LocationType) => number[];
@@ -188,7 +190,7 @@ function appended<C>(values: C | Ref<C>, at: number | bigint, dictionary1: {
 	Vec.push(dictionary1.indexMut(values, at, panicSite2), 4);
 	return;
 }
-function touchIndex<
+export function touchIndex<
 	C,
 	Associated0 = unknown
 >(values: C | Ref<C>, at: number | bigint, dictionary1: {
@@ -201,31 +203,31 @@ function touchIndex<
 	dictionary1.indexMut(values, at, panicSite3);
 	return;
 }
-function middle<C>(values: C, dictionary1: {
+export function middle<C>(values: C, dictionary1: {
 	readonly index: (left: C, right: RangeType<number | bigint>, at?: LocationType) => number[];
 } & {
-	readonly Output_drop?: ((value: number[]) => void) | undefined;
+	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: C) => void): number[] | SliceMut<number> {
 	return dictionary1.index(values, Range.new<number | bigint>(1, 3), panicSite4);
 }
-function replaceMiddle<C>(values: C | Ref<C>, dictionary1: {
+export function replaceMiddle<C>(values: C | Ref<C>, dictionary1: {
 	"indexMut"(left: C | Ref<C>, right: RangeType<number | bigint>, at?: LocationType): number[] | SliceMut<number>;
 }, dictionary2: {
 	readonly index: (left: C, right: RangeType<number | bigint>, at?: LocationType) => number[];
 } & {
-	readonly Output_drop?: ((value: number[]) => void) | undefined;
+	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: C) => void): undefined {
 	Vec.indexMut(dictionary1.indexMut(values, Range.new<number | bigint>(1, 3), panicSite6), IntegerCrossing.narrowHybrid(0), panicSite5).v = 8;
 	return;
 }
-function textMiddle<C>(value: C, dictionary1: {
+export function textMiddle<C>(value: C, dictionary1: {
 	readonly index: (left: C, right: RangeType<number | bigint>, at?: LocationType) => string;
 } & {
 	readonly Output_drop?: ((value: string) => void) | undefined;
 }, drop0?: (value: C) => void): string {
 	return dictionary1.index(value, Range.new<number | bigint>(1, 3), panicSite7);
 }
-function touchTextMiddle<C>(value: C | Ref<C>, dictionary1: {
+export function touchTextMiddle<C>(value: C | Ref<C>, dictionary1: {
 	"indexMut"(left: C | Ref<C>, right: RangeType<number | bigint>, at?: LocationType): Ref<string>;
 }, dictionary2: {
 	readonly index: (left: C, right: RangeType<number | bigint>, at?: LocationType) => string;
@@ -235,14 +237,14 @@ function touchTextMiddle<C>(value: C | Ref<C>, dictionary1: {
 	dictionary1.indexMut(value, Range.new<number | bigint>(1, 3), panicSite8);
 	return;
 }
-function mapValue<C>(values: C, key: string, dictionary1: {
+export function mapValue<C>(values: C, key: string, dictionary1: {
 	readonly index: (left: C, right: string, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: C) => void): number {
 	return dictionary1.index(values, key, panicSite9);
 }
-function narrowed<
+export function narrowed<
 	T,
 	Associated0 = unknown
 >(value: bigint, dictionary1: {
@@ -250,7 +252,7 @@ function narrowed<
 }, drop0?: (value: T) => void): ResultType<T, Associated0> {
 	return dictionary1.tryFrom(value, panicSite10);
 }
-function widened<
+export function widened<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: {
@@ -283,7 +285,7 @@ function widened<
 		}
 	}
 }
-function converted<
+export function converted<
 	Source,
 	Target
 >(value: Source, dictionary2: {
@@ -316,14 +318,14 @@ function converted<
 		}
 	}
 }
-function duplicated<T>(value: T, dictionary1: {
+export function duplicated<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite13);
 }
-function gathered<C>(count: number, dictionary1: {
+export function gathered<C>(count: number, dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -352,7 +354,7 @@ function gathered<C>(count: number, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	return dictionary1.fromIter(RangeInclusive.new<number>(1, count, U8), {
 		intoIter: (value: RangeInclusiveType<number>) => {
@@ -372,9 +374,9 @@ function gathered<C>(count: number, dictionary1: {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 }
-function built<C>(values: number[], dictionary1: {
+export function built<C>(values: number[], dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -403,7 +405,7 @@ function built<C>(values: number[], dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	return dictionary1.fromIter(values, {
 		intoIter: (value: number[]) => {
@@ -423,9 +425,9 @@ function built<C>(values: number[], dictionary1: {
 				});
 			}
 		}
-	});
+	}, panicSite14);
 }
-function optional<C>(values: OptionType<number>[], dictionary1: {
+export function optional<C>(values: OptionType<number>[], dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -454,7 +456,7 @@ function optional<C>(values: OptionType<number>[], dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: OptionType<number>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	return dictionary1.fromIter(Vec.intoIter<OptionType<number>>(values, void 0, "positional"), {
 		intoIter: (value: ArrayIter<OptionType<number>>) => {
@@ -474,9 +476,9 @@ function optional<C>(values: OptionType<number>[], dictionary1: {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 }
-function paired<C>(dictionary1: {
+export function paired<C>(dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -505,7 +507,7 @@ function paired<C>(dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	return dictionary1.fromIter(Vec.intoIter<[number, string]>([
 		[2, "b"] satisfies [number, string],
@@ -529,9 +531,9 @@ function paired<C>(dictionary1: {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 }
-type Tally = {
+export type Tally = {
 	total: number;
 	seen: number | bigint;
 };
@@ -648,8 +650,8 @@ export function extend<
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
 						const value2: number = U32.cast(value, "u8");
-						self.total = U32.add(self.total, value2, panicSite14);
-						self.seen = Usize.add(self.seen, 1, panicSite15);
+						self.total = U32.add(self.total, value2, panicSite15);
+						self.seen = Usize.add(self.seen, 1, panicSite16);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -689,7 +691,7 @@ export function extend<
 		}
 	}
 }
-type Letters = {
+export type Letters = {
 	0: RustStringType;
 };
 export function fmt2(self: Letters, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -786,7 +788,7 @@ export function extend2<
 		}
 	}
 }
-type Failure = {
+export type Failure = {
 	code: number;
 	cause: OptionType<Failure>;
 };
@@ -821,6 +823,7 @@ export function source(self: Failure): OptionType<DynType<ErrorVtable>> {
 				align: 8,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::std_bounds_extra::Failure",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -834,7 +837,7 @@ export function source(self: Failure): OptionType<DynType<ErrorVtable>> {
 		};
 	});
 }
-function failure(code: number, cause: number): Failure {
+export function failure(code: number, cause: number): Failure {
 	return {
 		code,
 		cause: some({
@@ -843,8 +846,12 @@ function failure(code: number, cause: number): Failure {
 		} satisfies Failure)
 	} satisfies Failure;
 }
-function chain<E>(error: E, dictionary1: {
+export function chain<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: E) => string;
+} & {
+	readonly cause: (value: E) => OptionType<DynType<ErrorVtable>>;
 }, dictionary2: {
 	"fmt"(value: E, formatter: FormatterType): unknown;
 }, dictionary3: {
@@ -863,6 +870,7 @@ function chain<E>(error: E, dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -874,39 +882,55 @@ function chain<E>(error: E, dictionary1: {
 			Vec.push(messages, RustString.toString(next, Dyn.Display as {
 				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 			}));
-			current = { source: (value: DynType<ErrorVtable>) => {
-				return value.vtable.Error.source(value.data);
-			} }.source(next);
+			current = {
+				source: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.source(value.data);
+				},
+				description: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.description(value.data);
+				},
+				cause: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.cause(value.data);
+				}
+			}.source(next);
 		} else {
 			break loop;
 		}
 	}
 	return messages;
 }
-type Plain = {};
+export type Plain = {};
 export function fmt5(self: Plain, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Plain");
 }
 export function fmt6(self: Plain, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "plain");
 }
-function depth(error: DynType<ErrorVtable>): number | bigint {
+export function depth(error: DynType<ErrorVtable>): number | bigint {
 	let depth2: number | bigint = 0;
 	let current: OptionType<DynType<ErrorVtable>> = some(error);
 	loop: while (true) {
 		let next!: DynType<ErrorVtable>;
 		if (true && current !== null && (next = current, true)) {
-			depth2 = Usize.add(depth2, 1, panicSite16);
-			current = { source: (value: DynType<ErrorVtable>) => {
-				return value.vtable.Error.source(value.data);
-			} }.source(next);
+			depth2 = Usize.add(depth2, 1, panicSite17);
+			current = {
+				source: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.source(value.data);
+				},
+				description: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.description(value.data);
+				},
+				cause: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.cause(value.data);
+				}
+			}.source(next);
 		} else {
 			break loop;
 		}
 	}
 	return depth2;
 }
-function derefs(): undefined {
+export function derefs(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType] = [
 		shown<DefaultHasherType>(DefaultHasher.new(), DefaultHasher.Debug),
@@ -971,6 +995,7 @@ function derefs(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1069,6 +1094,7 @@ function derefs(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1108,6 +1134,7 @@ function derefs(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1171,7 +1198,7 @@ function derefs(): undefined {
 		return mirrorDeref(value);
 	} });
 	const guardedNumber: RefCellType<number> = RefCell.new(6);
-	let guard: BorrowRefMutType<number> = RefCell.borrowMut(guardedNumber, panicSite17);
+	let guard: BorrowRefMutType<number> = RefCell.borrowMut(guardedNumber, panicSite18);
 	{
 		let unwound = false;
 		try {
@@ -1290,7 +1317,7 @@ function derefs(): undefined {
 	print(v7);
 	return;
 }
-function indexes(): undefined {
+export function indexes(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -1300,6 +1327,7 @@ function indexes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1319,6 +1347,7 @@ function indexes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1327,6 +1356,7 @@ function indexes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1341,6 +1371,7 @@ function indexes(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1376,7 +1407,7 @@ function indexes(): undefined {
 		3,
 		4
 	] satisfies number[];
-	replaceMiddle<number[] | SliceMut<number>>(Vec.indexMutRange(sliced, RangeFull.new(), panicSite18), { indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+	replaceMiddle<number[] | SliceMut<number>>(Vec.indexMutRange(sliced, RangeFull.new(), panicSite19), { indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 		return Vec.indexMutRange(mirrorDeref(left), IntegerCrossing.narrowRangeHybrid(right), at);
 	} }, { index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 		return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
@@ -1390,11 +1421,12 @@ function indexes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const before: number = VecDeque.index(deque, 1, panicSite19);
+	const before: number = VecDeque.index(deque, 1, panicSite20);
 	zeroed<VecDequeType<number>>(deque, 1, { indexMut: (left: VecDequeType<number>, right: number | bigint, at?: LocationType) => {
 		return VecDeque.indexMut(mirrorDeref(left), right, at);
 	} }, { index: (left: VecDequeType<number>, right: number | bigint, at?: LocationType) => {
@@ -1405,10 +1437,10 @@ function indexes(): undefined {
 		middle<number[]>(array, { index: (left: number[], right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		} }),
-		middle<number[] | SliceMut<number>>(Vec.indexRange(sliced, RangeFull.new(), panicSite20), { index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+		middle<number[] | SliceMut<number>>(Vec.indexRange(sliced, RangeFull.new(), panicSite21), { index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		} }),
-		VecDeque.index(deque, 1, panicSite21),
+		VecDeque.index(deque, 1, panicSite22),
 		values,
 		nested,
 		array,
@@ -1558,9 +1590,9 @@ function indexes(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	Vec.indexMut(values, 0, panicSite22).v = 4;
+	Vec.indexMut(values, 0, panicSite23).v = 4;
 	let v4!: Arguments;
-	const args7: [number, number[]] = [Vec.index(values, 2, panicSite23), values] satisfies [number, number[]];
+	const args7: [number, number[]] = [Vec.index(values, 2, panicSite24), values] satisfies [number, number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args7[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1602,6 +1634,7 @@ function indexes(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1620,6 +1653,7 @@ function indexes(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1666,7 +1700,7 @@ function indexes(): undefined {
 	print(v5);
 	return;
 }
-function conversions(): undefined {
+export function conversions(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number, TryFromIntErrorType>, boolean, ResultType<number, TryFromIntErrorType>] = [
 		narrowed<number, TryFromIntErrorType>(200n, { tryFrom: (value: bigint) => {
@@ -1858,7 +1892,7 @@ function conversions(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustStringType[]] = [duplicated<RustStringType[]>([RustString.from("left"), RustString.from("right")] satisfies RustStringType[], Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)))] satisfies [RustStringType[]];
+	const args7: [RustStringType[]] = [duplicated<RustStringType[]>([RustString.from("left"), RustString.from("right")] satisfies RustStringType[], Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite1)))] satisfies [RustStringType[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -1900,12 +1934,13 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 			size: 1,
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1939,7 +1974,7 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): BTreeSetType<number> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): BTreeSetType<number> => {
 		return Iter.collectBTreeSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, U8.PartialOrd, {
 			...U8.PartialEq,
 			isEq: true
@@ -1948,6 +1983,7 @@ function conversions(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1981,7 +2017,7 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): HashSetType<number, RandomStateType> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): HashSetType<number, RandomStateType> => {
 		return Iter.collectHashSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Hash, {
 			...U8.PartialEq,
 			isEq: true
@@ -1990,6 +2026,7 @@ function conversions(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1999,6 +2036,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2008,6 +2046,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2017,6 +2056,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2048,12 +2088,13 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): VecDequeType<number> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): VecDequeType<number> => {
 		return Iter.collectVecDeque(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), {
 			size: 1,
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2070,6 +2111,7 @@ function conversions(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2107,12 +2149,13 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: OptionType<number>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): OptionType<number[]> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): OptionType<number[]> => {
 		return Iter.collectOptionVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 			size: 1,
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2129,6 +2172,7 @@ function conversions(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2166,7 +2210,7 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: OptionType<number>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): OptionType<BTreeSetType<number>> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): OptionType<BTreeSetType<number>> => {
 		return Iter.collectOptionBTreeSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, U8.PartialOrd, {
 			...U8.PartialEq,
 			isEq: true
@@ -2175,6 +2219,7 @@ function conversions(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2280,6 +2325,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2307,6 +2353,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2328,7 +2375,7 @@ function conversions(): undefined {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 	const through: Tally = built<Tally>(Vec.made([
 		3,
 		4,
@@ -2338,6 +2385,7 @@ function conversions(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2350,7 +2398,7 @@ function conversions(): undefined {
 	true && (small = patternValue[0], true) && (large = patternValue[1], true);
 	let numbers!: Tally;
 	let letters!: Letters;
-	const patternValue2 = Iter.collectTuple<[Tally, Letters]>(Vec.intoIter<[number, string]>([
+	const patternValue2 = Iter.collectTuple<[Tally, Letters], [number, string]>(Vec.intoIter<[number, string]>([
 		[1, "a"] satisfies [number, string],
 		[2, "b"] satisfies [number, string],
 		[3, "c"] satisfies [number, string]
@@ -2384,7 +2432,7 @@ function conversions(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): BTreeMapType<number, string> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): BTreeMapType<number, string> => {
 		return Iter.collectBTreeMap(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Ord, {
 			...U8.PartialEq,
 			isEq: true
@@ -2399,6 +2447,7 @@ function conversions(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, char)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2542,13 +2591,13 @@ function conversions(): undefined {
 	print(v6);
 	return;
 }
-function errors(): undefined {
+export function errors(): undefined {
 	const chained: Failure = failure(2, 1);
 	let v!: Arguments;
 	const args: [RustStringType[], RustStringType[], OptionType<RustStringType>] = [
 		chain<Failure>(chained, impl12, impl11, impl10),
 		chain<Plain>({} satisfies Plain, impl15, impl14, impl13),
-		Option.map(source(chained), pointed$[crate]_252648)
+		Option.map(source(chained), pointed$[crate]_266947)
 	] satisfies [RustStringType[], RustStringType[], OptionType<RustStringType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt),
@@ -2605,6 +2654,7 @@ function errors(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::std_bounds_extra::Failure",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2624,6 +2674,7 @@ function errors(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::std_bounds_extra::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2664,9 +2715,17 @@ function errors(): undefined {
 	print(v2);
 	const boxedSource: Failure = failure(4, 3);
 	let v3!: Arguments;
-	const args5: [OptionType<RustStringType>] = [Option.map({ source: (value: Failure) => {
-		return impl12.source(value);
-	} }.source(boxedSource), pointed$[crate]_252734)] satisfies [OptionType<RustStringType>];
+	const args5: [OptionType<RustStringType>] = [Option.map({
+		source: (value: Failure) => {
+			return impl12.source(value);
+		},
+		description: (value: Failure) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Failure) => {
+			return impl12.cause(value);
+		}
+	}.source(boxedSource), pointed$[crate]_267033)] satisfies [OptionType<RustStringType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["forwarded ", "\n"], args6, [{
 		arg: 0,
@@ -2688,6 +2747,7 @@ function errors(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::std_bounds_extra::Failure",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2703,11 +2763,37 @@ function errors(): undefined {
 		let unwound7 = false;
 		try {
 			let v4!: Arguments;
-			const args7: [OptionType<RustStringType>] = [Option.map({ source: (value: DynType<ErrorVtable, RcType<unknown>>) => {
-				return { source: (value: DynType<ErrorVtable>) => {
-					return value.vtable.Error.source(value.data);
-				} }.source(Dyn.unwrapRc(value));
-			} }.source(sharedSource), pointed$[crate]_252772)] satisfies [OptionType<RustStringType>];
+			const args7: [OptionType<RustStringType>] = [Option.map({
+				source: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+					return {
+						source: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.source(value.data);
+						},
+						description: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.description(value.data);
+						},
+						cause: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.cause(value.data);
+						}
+					}.source(Dyn.unwrapRc(value));
+				},
+				description: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+					return Dyn.DEPRECATED_DESCRIPTION;
+				},
+				cause: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+					return {
+						source: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.source(value.data);
+						},
+						description: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.description(value.data);
+						},
+						cause: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.cause(value.data);
+						}
+					}.cause(Dyn.unwrapRc(value));
+				}
+			}.source(sharedSource), pointed$[crate]_267071)] satisfies [OptionType<RustStringType>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["shared ", "\n"], args8, [{
 				arg: 0,
@@ -2727,11 +2813,27 @@ function errors(): undefined {
 				return;
 			}
 			let v5!: Arguments;
-			const args9: [RustStringType[], boolean] = [chain<ParseIntErrorType>(parsed, { source: (value: ParseIntErrorType) => {
-				return null;
-			} }, ParseIntError.Display, ParseIntError.Debug), Option.isNone({ source: (value: ParseIntErrorType) => {
-				return null;
-			} }.source(parsed))] satisfies [RustStringType[], boolean];
+			const args9: [RustStringType[], boolean] = [chain<ParseIntErrorType>(parsed, {
+				source: (value: ParseIntErrorType) => {
+					return null;
+				},
+				description: (value: ParseIntErrorType) => {
+					return Dyn.DEPRECATED_DESCRIPTION;
+				},
+				cause: (value: ParseIntErrorType) => {
+					return null;
+				}
+			}, ParseIntError.Display, ParseIntError.Debug), Option.isNone({
+				source: (value: ParseIntErrorType) => {
+					return null;
+				},
+				description: (value: ParseIntErrorType) => {
+					return Dyn.DEPRECATED_DESCRIPTION;
+				},
+				cause: (value: ParseIntErrorType) => {
+					return null;
+				}
+			}.source(parsed))] satisfies [RustStringType[], boolean];
 			const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 			v5 = Fmt.compose([
 				"",
@@ -2759,9 +2861,17 @@ function errors(): undefined {
 				debugHex: null
 			}]);
 			print(v5);
-			const vt4 = { source: (value: ParseIntErrorType) => {
-				return null;
-			} };
+			const vt4 = {
+				source: (value: ParseIntErrorType) => {
+					return null;
+				},
+				description: (value: ParseIntErrorType) => {
+					return Dyn.DEPRECATED_DESCRIPTION;
+				},
+				cause: (value: ParseIntErrorType) => {
+					return null;
+				}
+			};
 			const error: DynType<ErrorVtable> = {
 				data: parsed,
 				layout: {
@@ -2775,6 +2885,7 @@ function errors(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "core::num::error::ParseIntError",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2835,9 +2946,17 @@ function errors(): undefined {
 			let owned!: ParseIntErrorType;
 			let patternValue2: ResultType<number, ParseIntErrorType> = U8.fromStr("x");
 			if (true && !patternValue2.ok && (owned = patternValue2.error, true)) {
-				const vt5 = { source: (value: ParseIntErrorType) => {
-					return null;
-				} };
+				const vt5 = {
+					source: (value: ParseIntErrorType) => {
+						return null;
+					},
+					description: (value: ParseIntErrorType) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: ParseIntErrorType) => {
+						return null;
+					}
+				};
 				const ownedError: DynType<ErrorVtable> = {
 					data: owned,
 					layout: {
@@ -2851,6 +2970,7 @@ function errors(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "core::num::error::ParseIntError",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2929,14 +3049,50 @@ function errors(): undefined {
 				let unwound3 = false;
 				try {
 					let v8!: Arguments;
-					const s2: RustStringType[] = chain<Plain>({} satisfies Plain, { source: (value: Plain) => {
-						return impl15.source(value);
-					} }, impl14, impl13);
+					const s2: RustStringType[] = chain<Plain>({} satisfies Plain, {
+						source: (value: Plain) => {
+							return impl15.source(value);
+						},
+						description: (value: Plain) => {
+							return Dyn.DEPRECATED_DESCRIPTION;
+						},
+						cause: (value: Plain) => {
+							return impl15.cause(value);
+						}
+					}, impl14, impl13);
 					const t: RcType<Failure> = Rc.new(chained);
 					tmp = t;
-					const args15: [RustStringType[], RustStringType[]] = [s2, chain<RcType<Failure>>(t, { source: (value: RcType<Failure>) => {
-						return impl12.source(value.value);
-					} }, Rc.Display(RustString.unspecialized(impl11)), Rc.Debug(impl10), dropGlue1)] satisfies [RustStringType[], RustStringType[]];
+					const args15: [RustStringType[], RustStringType[]] = [s2, chain<RcType<Failure>>(t, {
+						source: (value: RcType<Failure>) => {
+							return {
+								source: (value: Failure) => {
+									return impl12.source(value);
+								},
+								description: (value: Failure) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: Failure) => {
+									return impl12.cause(value);
+								}
+							}.source(value.value);
+						},
+						description: (value: RcType<Failure>) => {
+							return Dyn.DEPRECATED_DESCRIPTION;
+						},
+						cause: (value: RcType<Failure>) => {
+							return {
+								source: (value: Failure) => {
+									return impl12.source(value);
+								},
+								description: (value: Failure) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: Failure) => {
+									return impl12.cause(value);
+								}
+							}.cause(value.value);
+						}
+					}, Rc.Display(RustString.unspecialized(impl11)), Rc.Debug(impl10), dropGlue1)] satisfies [RustStringType[], RustStringType[]];
 					const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args15[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 					v8 = Fmt.compose([
 						"",
@@ -2988,6 +3144,7 @@ function errors(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::std_bounds_extra::Failure",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3010,6 +3167,7 @@ function errors(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "testground::std_bounds_extra::Plain",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3035,6 +3193,7 @@ function errors(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "alloc::string::String",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3045,22 +3204,64 @@ function errors(): undefined {
 									let v9!: Arguments;
 									const args17: [number | bigint, boolean, RustStringType[], number | bigint, boolean] = [
 										depth(boxed),
-										Option.isSome({ source: (value: DynType<ErrorVtable>) => {
-											return value.vtable.Error.source(value.data);
-										} }.source(boxed)),
-										chain<DynType<ErrorVtable, RcType<unknown>>>(counted, { source: (value: DynType<ErrorVtable, RcType<unknown>>) => {
-											return { source: (value: DynType<ErrorVtable>) => {
+										Option.isSome({
+											source: (value: DynType<ErrorVtable>) => {
 												return value.vtable.Error.source(value.data);
-											} }.source(Dyn.unwrapRc(value));
-										} }, Dyn.wrapped("Display", (inner) => {
+											},
+											description: (value: DynType<ErrorVtable>) => {
+												return value.vtable.Error.description(value.data);
+											},
+											cause: (value: DynType<ErrorVtable>) => {
+												return value.vtable.Error.cause(value.data);
+											}
+										}.source(boxed)),
+										chain<DynType<ErrorVtable, RcType<unknown>>>(counted, {
+											source: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+												return {
+													source: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.source(value.data);
+													},
+													description: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.description(value.data);
+													},
+													cause: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.cause(value.data);
+													}
+												}.source(Dyn.unwrapRc(value));
+											},
+											description: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+												return Dyn.DEPRECATED_DESCRIPTION;
+											},
+											cause: (value: DynType<ErrorVtable, RcType<unknown>>) => {
+												return {
+													source: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.source(value.data);
+													},
+													description: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.description(value.data);
+													},
+													cause: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.cause(value.data);
+													}
+												}.cause(Dyn.unwrapRc(value));
+											}
+										}, Dyn.wrapped("Display", (inner) => {
 											return Rc.Display(inner);
 										}), Dyn.wrapped("Debug", (inner2) => {
 											return Rc.Debug(inner2);
 										}), dropGlue2),
 										depth(text),
-										Option.isNone({ source: (value: DynType<ErrorVtable>) => {
-											return value.vtable.Error.source(value.data);
-										} }.source(text))
+										Option.isNone({
+											source: (value: DynType<ErrorVtable>) => {
+												return value.vtable.Error.source(value.data);
+											},
+											description: (value: DynType<ErrorVtable>) => {
+												return value.vtable.Error.description(value.data);
+											},
+											cause: (value: DynType<ErrorVtable>) => {
+												return value.vtable.Error.cause(value.data);
+											}
+										}.source(text))
 									] satisfies [number | bigint, boolean, RustStringType[], number | bigint, boolean];
 									const args18: Argument[] = [
 										Fmt.arg(args17[0], Usize.Display.fmt),
@@ -3248,7 +3449,7 @@ export const impl5 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Tally => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Tally => {
 	return fromIter(arg0, dictionary1, drop0);
 } };
 export const impl6 = { extend: <
@@ -3281,7 +3482,7 @@ export const impl6 = { extend: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: I) => void): undefined => {
 	return extend(mirrorDeref(arg0), arg1, dictionary1, drop0);
 } };
 export const impl7 = { fmt: (arg0: Letters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -3320,7 +3521,7 @@ export const impl9 = { extend: <
 } & {
 	readonly Item_drop?: ((value: string) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: I) => void): undefined => {
 	return extend2(mirrorDeref(arg0), arg1, dictionary1, drop0);
 } };
 export const impl10 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -3329,42 +3530,58 @@ export const impl10 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<un
 export const impl11 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl12 = { source: (arg0: Failure): OptionType<DynType<ErrorVtable>> => {
-	return source(arg0);
-} };
+export const impl12 = {
+	source: (arg0: Failure): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Failure): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Failure) => {
+		return impl12.source(value);
+	}
+};
 export const impl13 = { fmt: (arg0: Plain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
 export const impl14 = { fmt: (arg0: Plain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl15 = { source: (value: Plain): null => {
-	return null;
-} };
-const pointed$[crate]_252648: {
+export const impl15 = {
+	source: (value: Plain): null => {
+		return null;
+	},
+	description: (value: Plain): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Plain) => {
+		return impl15.source(value);
+	}
+};
+const pointed$[crate]_266947: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:252648", pointed$[crate]_252648);
-const pointed$[crate]_252734: {
+Island.registerValue("[crate]:266947", pointed$[crate]_266947);
+const pointed$[crate]_267033: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:252734", pointed$[crate]_252734);
-const pointed$[crate]_252772: {
+Island.registerValue("[crate]:267033", pointed$[crate]_267033);
+const pointed$[crate]_267071: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_3: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:252772", pointed$[crate]_252772);
+Island.registerValue("[crate]:267071", pointed$[crate]_267071);
 Dyn.textErrorLayout({
 	size: 24,
 	align: 8,
@@ -3376,6 +3593,7 @@ Dyn.textErrorLayout({
 	},
 	copy: false,
 	freeze: true,
+	dropFree: false,
 	name: "alloc::string::String",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

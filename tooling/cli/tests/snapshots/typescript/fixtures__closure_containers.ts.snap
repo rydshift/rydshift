@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, HashMap, VecDeque, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, RandomState, SortLayout } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, HashMapType, VecDequeType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/closure_containers.rs", 17, 41);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/closure_containers.rs", 23, 5);
@@ -19,7 +19,7 @@ function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): void {
 	for (const entry of value) {
 		{
 			const dropped = entry[1];
@@ -29,7 +29,7 @@ function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F)
 		}
 	}
 }
-function dropGlue2<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
+function dropGlue2<F>(value: VecDequeType<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
@@ -61,7 +61,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function each<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: F[], drop0?: (value: F) => void): [number, number | bigint] {
 	{
 		let unwound = false;
@@ -83,7 +83,7 @@ function each<F extends {
 	}
 }
 function boxed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -107,8 +107,8 @@ function boxed<F extends {
 	}
 }
 function keyed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: HashMap<number, F, RandomState>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -129,8 +129,8 @@ function keyed<F extends {
 	}
 }
 function queued<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: VecDeque<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: VecDequeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -151,7 +151,7 @@ function queued<F extends {
 	}
 }
 function handedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
 	let live = true;
 	{
@@ -187,18 +187,19 @@ export function main(): undefined {
 		let unwound2 = false;
 		try {
 			let functions: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][] = Vec.withCapacity(4, {
 				size: 1,
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "fixtures::closure_containers::main::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const s: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][] = functions;
 			const owned2: number = owned[0];
 			Vec.push(s, (): number => {
@@ -206,7 +207,7 @@ export function main(): undefined {
 			});
 			let v!: Arguments;
 			const args: [[number, number | bigint]] = [each<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(functions)] satisfies [[number, number | bigint]];
 			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([U8.Debug, Usize.Debug]).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
@@ -223,7 +224,7 @@ export function main(): undefined {
 			print(v);
 			let v2!: Arguments;
 			const args3: [number] = [boxed<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>((): number => {
 				return 2;
 			})] satisfies [number];
@@ -247,13 +248,13 @@ export function main(): undefined {
 					let v3!: Arguments;
 					const captured2: number = captured[0];
 					const args5: [number] = [keyed<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(HashMap.from([[1, (): number => {
 						return captured2;
 					}] satisfies [number, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]]] satisfies [number, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]][], U8.Hash, {
 						...U8.PartialEq,
 						isEq: true
@@ -262,6 +263,7 @@ export function main(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(u8, fixtures::closure_containers::main::{{closure}})",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -282,12 +284,12 @@ export function main(): undefined {
 					let counter: number = 0;
 					let v4!: Arguments;
 					const args7: [number] = [queued<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(VecDeque.from([(): number => {
 						counter = U8.add(counter, 1, panicSite5);
 						return counter;
 					}] satisfies {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][], {
 						size: 8,
 						align: 8,
@@ -299,6 +301,7 @@ export function main(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "fixtures::closure_containers::main::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -317,9 +320,9 @@ export function main(): undefined {
 					}]);
 					print(v4);
 					const back: {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][] = handedBack<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>((): number => {
 						return 7;
 					}, {
@@ -327,13 +330,14 @@ export function main(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "fixtures::closure_containers::main::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v5!: Arguments;
 					const args9: [number] = [Option.unwrapOr(Option.map(Vec.first(back), (function_: {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): number => {
 						return function_();
 					}), 0)] satisfies [number];

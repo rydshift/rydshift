@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, Str, RustString, Fmt, Closure, print, Vec, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, call } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/described.rs", 106, 16);
@@ -15,6 +15,29 @@ const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5
 const panicSite4 = Location.at("tooling/testground/src/program_values/described.rs", 118, 19);
 const panicSite5 = Location.at("tooling/testground/src/program_values/described.rs", 122, 5);
 const panicSite6 = Location.at("tooling/testground/src/program_values/described.rs", 134, 19);
+export type DescribedRecord<
+	Self,
+	Associated0
+> = {
+	"described"(arg0: Self): RustStringType;
+	"part"(arg0: Self): Associated0;
+	"bumped"(arg0: Self | Ref<Self>): undefined;
+	"doubled"(arg0: Self): Self;
+	"fresh"(): Self;
+	"labelled"(arg0: Self): RustStringType;
+	readonly KIND: () => string;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+};
 export function labelled<
 	Self,
 	Associated0 = unknown
@@ -22,45 +45,7 @@ export function labelled<
 	"fmt"(value: Self, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary2: DynBound<Self, {
-	"described"(arg0: Self): RustStringType;
-	"part"(arg0: Self): Associated0;
-	"bumped"(arg0: Self | Ref<Self>): undefined;
-	"doubled"(arg0: Self): Self;
-	"fresh"(): Self;
-	"labelled"(arg0: Self): RustStringType;
-	readonly KIND: () => string;
-	readonly Debug: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly part_0: {
-		"fmt"(value: Associated0, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, {
-	"described"(arg0: Self): RustStringType;
-	"part"(arg0: Self): Associated0;
-	"bumped"(arg0: Self | Ref<Self>): undefined;
-	"doubled"(arg0: Self): Self;
-	"fresh"(): Self;
-	"labelled"(arg0: Self): RustStringType;
-	readonly KIND: () => string;
-	readonly Debug: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly part_0: {
-		"fmt"(value: Associated0, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}>, drop0?: (value: Self) => void): RustStringType {
+}, dictionary2: DescribedRecord<Self, Associated0>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, Self] = [dictionary2.KIND(), self] satisfies [string, Self];
@@ -190,7 +175,7 @@ export function addAssign(self: Adder, step: number): undefined {
 	self.step = value;
 	return;
 }
-function combined<F extends {
+export function combined<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(first: F, second: F, dictionary2: {
 	readonly add: (left: F, right: F, at?: LocationType) => F;
@@ -277,7 +262,7 @@ function combined<F extends {
 		}
 	}
 }
-function grown<F extends {
+export function grown<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	"addAssign"(left: F | Ref<F>, right: number, at?: LocationType): undefined;
@@ -308,7 +293,7 @@ function grown<F extends {
 		}
 	}
 }
-function counted<F extends {
+export function counted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(dictionary2: {
 	readonly next: (iterator: F, caller0?: LocationType) => OptionType<number>;
@@ -374,12 +359,13 @@ function counted<F extends {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 						size: 4,
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -397,6 +383,7 @@ function counted<F extends {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -441,31 +428,12 @@ function counted<F extends {
 		}
 	}
 }
-function madeFresh<
+export function madeFresh<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
->(dictionary2: {
-	"described"(arg0: F): RustStringType;
-	"part"(arg0: F): Associated0;
-	"bumped"(arg0: F | Ref<F>): undefined;
-	"doubled"(arg0: F): F;
-	"fresh"(): F;
-	"labelled"(arg0: F): RustStringType;
-	readonly KIND: () => string;
-	readonly Debug: {
-		"fmt"(value: F, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly part_0: {
-		"fmt"(value: Associated0, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): number {
+>(dictionary2: DescribedRecord<F, Associated0>, drop0?: (value: F) => void): number {
 	let tmp!: F | undefined;
 	{
 		let unwound = false;
@@ -494,31 +462,12 @@ function madeFresh<
 		}
 	}
 }
-function describedAndApplied<
+export function describedAndApplied<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
->(function_: F, dictionary2: {
-	"described"(arg0: F): RustStringType;
-	"part"(arg0: F): Associated0;
-	"bumped"(arg0: F | Ref<F>): undefined;
-	"doubled"(arg0: F): F;
-	"fresh"(): F;
-	"labelled"(arg0: F): RustStringType;
-	readonly KIND: () => string;
-	readonly Debug: {
-		"fmt"(value: F, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly part_0: {
-		"fmt"(value: Associated0, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): [RustStringType, number, F] {
+>(function_: F, dictionary2: DescribedRecord<F, Associated0>, drop0?: (value: F) => void): [RustStringType, number, F] {
 	let live = true;
 	{
 		let unwound2 = false;

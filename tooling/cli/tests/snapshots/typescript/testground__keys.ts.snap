@@ -11,7 +11,7 @@ const panicSite3 = Location.at("tooling/testground/src/keys.rs", 155, 5);
 const panicSite4 = Location.at("tooling/testground/src/keys.rs", 188, 43);
 const panicSite5 = Location.at("tooling/testground/src/keys.rs", 189, 52);
 const panicSite6 = Location.at("tooling/testground/src/keys.rs", 206, 5);
-type Suit = "Clubs" | "Hearts";
+export type Suit = "Clubs" | "Hearts";
 export function clone(self: Suit): Suit {
 	return self;
 }
@@ -51,7 +51,7 @@ export function eq(self: Suit, other: Suit): boolean {
 export function partialCmp(self: Suit, other: Suit): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
-type Card = {
+export type Card = {
 	suit: Suit;
 	rank: number;
 };
@@ -91,7 +91,7 @@ export function eq2(self: Card, other: Card): boolean {
 export function partialCmp2(self: Card, other: Card): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
-type Name = {
+export type Name = {
 	0: RustStringType;
 };
 export function fmt3(self: Name, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -118,8 +118,8 @@ export function partialCmp3(self: Name, other: Name): OptionType<OrderingType> {
 export function borrow(self: Name): string {
 	return self[0].text;
 }
-type Stable = BuildHasherDefaultType;
-type Sided = {
+export type Stable = BuildHasherDefaultType;
+export type Sided = {
 	0: string;
 };
 export function eq4(self: Sided, other: Sided): boolean {
@@ -158,7 +158,7 @@ export function hash4<H>(self: Sided, state: HasherType, drop0?: (value: HasherT
 	U8.Hash.hash(1, state);
 	return;
 }
-function derived(): undefined {
+export function derived(): undefined {
 	let grid: HashMapType<[number, number], string, RandomStateType> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
 		...Tuple.PartialEq<[number, number]>([{
 			...I32.PartialEq,
@@ -179,6 +179,7 @@ function derived(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "((i32, i32), char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -284,6 +285,7 @@ function derived(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "((i32, alloc::string::String), i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -345,6 +347,7 @@ function derived(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -376,6 +379,7 @@ function derived(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::keys::Card",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -423,6 +427,7 @@ function derived(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::keys::Card",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -480,6 +485,7 @@ function derived(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -499,6 +505,7 @@ function derived(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -519,6 +526,7 @@ function derived(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&alloc::string::String, &usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -534,6 +542,7 @@ function derived(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&alloc::string::String, &usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -569,7 +578,7 @@ function derived(): undefined {
 	print(v5);
 	return;
 }
-function borrowed(): undefined {
+export function borrowed(): undefined {
 	let hashMap: HashMapType<Name, number, BuildHasherDefaultType> = HashMap.Default<Name, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl20, {
 		...impl23,
 		isEq: true
@@ -586,6 +595,7 @@ function borrowed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::keys::Name, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -676,6 +686,7 @@ function borrowed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::keys::Name",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -754,6 +765,7 @@ function borrowed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::keys::Name, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -821,6 +833,7 @@ function borrowed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::keys::Name",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -871,7 +884,7 @@ function borrowed(): undefined {
 	print(v8);
 	return;
 }
-function sides(): undefined {
+export function sides(): undefined {
 	let map: HashMapType<Sided, number, RandomStateType> = HashMap.new(impl28, {
 		...impl26,
 		isEq: true
@@ -886,6 +899,7 @@ function sides(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::keys::Sided, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -982,6 +996,7 @@ function sides(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::keys::Sided",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1022,7 +1037,7 @@ function sides(): undefined {
 	print(v5);
 	return;
 }
-function optionValues(): undefined {
+export function optionValues(): undefined {
 	let scores: HashMapType<string, OptionType<number>, RandomStateType> = HashMap.from([["ada", some(3)] satisfies [string, OptionType<number>], ["bob", null] satisfies [string, OptionType<number>]] satisfies [string, OptionType<number>][], Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -1040,6 +1055,7 @@ function optionValues(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, core::option::Option<u32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1157,6 +1173,7 @@ function optionValues(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<core::option::Option<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1198,7 +1215,7 @@ function optionValues(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	const units: OptionType<undefined>[] = Vec.made([
@@ -1216,6 +1233,7 @@ function optionValues(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<()>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1312,6 +1330,7 @@ function optionValues(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, core::option::Option<core::option::Option<&str>>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1358,6 +1377,7 @@ function optionValues(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<i8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1424,7 +1444,7 @@ function optionValues(): undefined {
 	print(v6);
 	return;
 }
-function added<T>(left: T, right: T, dictionary1: {
+export function added<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -1482,13 +1502,13 @@ function added<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function wrappingWitness(): number {
+export function wrappingWitness(): number {
 	return added<number>(20, 22, { add: U8.wrappingAdd });
 }
-function checkedWitness(): number {
+export function checkedWitness(): number {
 	return Iter.sum(Vec.intoIter<number>([40, 2] satisfies number[], void 0, "positional"), U8);
 }
-function operators(): undefined {
+export function operators(): undefined {
 	const hashLeft: HashSetType<number, RandomStateType> = HashSet.from([
 		1,
 		2,
@@ -1501,6 +1521,7 @@ function operators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1517,6 +1538,7 @@ function operators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1531,6 +1553,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1545,6 +1568,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1559,6 +1583,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1573,6 +1598,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1585,6 +1611,7 @@ function operators(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1594,6 +1621,7 @@ function operators(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1626,6 +1654,7 @@ function operators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1642,6 +1671,7 @@ function operators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1657,6 +1687,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1671,6 +1702,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1685,6 +1717,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1699,6 +1732,7 @@ function operators(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

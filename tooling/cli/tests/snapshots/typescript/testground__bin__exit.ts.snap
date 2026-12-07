@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./exit.std-locations.ts";
 import { I32, Fmt, print, Io, Process, unwinding, Result, Never } from "@rydshift/mirror";
@@ -47,7 +47,7 @@ function main(): undefined {
 					}
 				}
 			}
-			leave(Result.unwrapOr(I32.fromStr("258"), 0));
+			return leave(Result.unwrapOr(I32.fromStr("258"), 0));
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {

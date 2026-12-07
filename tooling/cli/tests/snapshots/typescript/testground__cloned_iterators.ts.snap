@@ -47,7 +47,7 @@ function dropGlue3(value: OptionType<Cloned>): void {
 		dropGlue2(value);
 	}
 }
-type Point = {
+export type Point = {
 	x: number;
 };
 export function clone(self: Point): Point {
@@ -57,7 +57,7 @@ export function clone(self: Point): Point {
 export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
-type Countdown = {
+export type Countdown = {
 	left: number;
 	name: string;
 };
@@ -108,7 +108,7 @@ export function drop(self: Countdown): undefined {
 	print(v);
 	return;
 }
-function halves<
+export function halves<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -179,7 +179,7 @@ function halves<
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: Associated0) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): Associated0[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): Associated0[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
 						} }, panicSite1, (value: Associated0[]): void => {
 							dropGlue0(value, dictionary1.Item_drop);
@@ -227,7 +227,7 @@ function halves<
 									};
 									readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 									readonly Item_drop?: ((value: Associated0) => void) | undefined;
-								}, dropTaken?: (value: Taken) => void): Associated0[] => {
+								}, at?: LocationType, dropTaken?: (value: Taken) => void): Associated0[] => {
 									return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
 								} }, panicSite2, (value: Associated0[]): void => {
 									dropGlue0(value, dictionary1.Item_drop);
@@ -296,7 +296,7 @@ function halves<
 		}
 	}
 }
-function cycles(): undefined {
+export function cycles(): undefined {
 	const doubled: number[] = Iter.collectVec(Iter.take(Iter.cycle(Iter.map(Vec.iter([
 		1,
 		2,
@@ -325,6 +325,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -351,6 +352,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -389,6 +391,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -423,6 +426,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Cloned",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -498,6 +502,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -583,7 +588,7 @@ function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustStringType[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustStringType[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_54071), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_58707), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -594,6 +599,7 @@ function cycles(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -609,6 +615,7 @@ function cycles(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -623,6 +630,7 @@ function cycles(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -632,6 +640,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -640,6 +649,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -657,6 +667,7 @@ function cycles(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -666,6 +677,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -675,6 +687,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -839,7 +852,7 @@ function cycles(): undefined {
 	print(v4);
 	return;
 }
-function adapters(): undefined {
+export function adapters(): undefined {
 	const values: (number | bigint)[] = [
 		1,
 		2,
@@ -877,6 +890,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -927,6 +941,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -973,6 +988,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1013,6 +1029,7 @@ function adapters(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1051,6 +1068,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1078,6 +1096,7 @@ function adapters(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1087,6 +1106,7 @@ function adapters(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1096,6 +1116,7 @@ function adapters(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1111,6 +1132,7 @@ function adapters(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1135,6 +1157,7 @@ function adapters(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1178,6 +1201,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1223,6 +1247,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1269,6 +1294,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1326,6 +1352,7 @@ function adapters(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1370,6 +1397,7 @@ function adapters(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1391,6 +1419,7 @@ function adapters(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1441,6 +1470,7 @@ function adapters(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1460,7 +1490,7 @@ function adapters(): undefined {
 	print(v13);
 	return;
 }
-function sources(): undefined {
+export function sources(): undefined {
 	const text: string = "héllo wörld";
 	let characters: TextIter<string> = Str.chars(text);
 	Iter.next(characters);
@@ -1489,6 +1519,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1554,6 +1585,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1581,6 +1613,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1630,6 +1663,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1664,6 +1698,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u32, &&str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1689,6 +1724,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1719,6 +1755,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1743,6 +1780,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1783,6 +1821,7 @@ function sources(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Cloned",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1811,6 +1850,7 @@ function sources(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1851,7 +1891,7 @@ function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite15);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_55181, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_59817, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -1869,6 +1909,7 @@ function sources(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&[i32]",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1883,6 +1924,7 @@ function sources(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(usize, &str)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1926,6 +1968,7 @@ function sources(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1942,6 +1985,7 @@ function sources(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1955,6 +1999,7 @@ function sources(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1968,6 +2013,7 @@ function sources(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1977,6 +2023,7 @@ function sources(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1986,6 +2033,7 @@ function sources(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1995,6 +2043,7 @@ function sources(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2071,6 +2120,7 @@ function sources(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2087,6 +2137,7 @@ function sources(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2104,6 +2155,7 @@ function sources(): undefined {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2119,6 +2171,7 @@ function sources(): undefined {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2134,6 +2187,7 @@ function sources(): undefined {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2149,6 +2203,7 @@ function sources(): undefined {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2247,12 +2302,13 @@ function sources(): undefined {
 		}
 	}
 }
-function ends(): undefined {
+export function ends(): undefined {
 	const points: Point[] = Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2265,6 +2321,7 @@ function ends(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::cloned_iterators::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2687,15 +2744,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_54071: {
+const pointed$[crate]_58707: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: RustStringType): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:54071", pointed$[crate]_54071);
-const pointed$[crate]_55181: {
+Island.registerValue("[crate]:58707", pointed$[crate]_58707);
+const pointed$[crate]_59817: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:55181", pointed$[crate]_55181);
+Island.registerValue("[crate]:59817", pointed$[crate]_59817);

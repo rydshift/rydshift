@@ -88,7 +88,7 @@ function dropGlue12(value: BinaryHeapType<Tagged>): void {
 		dropGlue4(element);
 	});
 }
-type Key = {
+export type Key = {
 	0: number;
 };
 export function eq(self: Key, other: Key): boolean {
@@ -121,7 +121,7 @@ export function drop(self: Key): undefined {
 	print(v);
 	return;
 }
-type Tagged = {
+export type Tagged = {
 	0: number;
 	1: number;
 };
@@ -170,8 +170,8 @@ export function drop_2(self: Tagged): undefined {
 	print(v);
 	return;
 }
-function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter<[number, number], Tagged> {
-	return Iter.map(Vec.iter(pairs), closureOf$[crate]_167889());
+export function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter<[number, number], Tagged> {
+	return Iter.map(Vec.iter(pairs), closureOf$[crate]_177026());
 }
 export function main(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
@@ -318,6 +318,7 @@ export function main(): undefined {
 								align: 1,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::lent_closures::Tagged",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -351,6 +352,7 @@ export function main(): undefined {
 										align: 1,
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::lent_closures::Tagged",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -494,7 +496,7 @@ export function panicCaseVecRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite3);
+								return panicArguments(v2, panicSite3);
 							}
 							return U8.rem(tick[0], 2, panicSite4) === 0;
 						}, (): void => {
@@ -594,7 +596,7 @@ export function panicCaseVecRetainMut(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite5);
+								return panicArguments(v2, panicSite5);
 							}
 							return U8.rem(tick[0], 2, panicSite6) === 0;
 						}, (): void => {
@@ -779,6 +781,7 @@ export function panicCaseVecDedupBy(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -830,7 +833,7 @@ export function panicCaseVecDedupBy(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite7);
+								return panicArguments(v2, panicSite7);
 							}
 							return later[0] === earlier[0];
 						}, (): void => {
@@ -930,7 +933,7 @@ export function panicCaseVecDedupByKey(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite8);
+								return panicArguments(v2, panicSite8);
 							}
 							return { 0: U8.div(tick[0], 2, panicSite9) } satisfies Key;
 						}, (): void => {
@@ -1004,6 +1007,7 @@ export function panicCaseVecResizeWith(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1030,7 +1034,7 @@ export function panicCaseVecResizeWith(): undefined {
 						return Closure.remade(Closure.owning((): Tick => {
 							made2 = U8.saturatingAdd(made2, 1);
 							if (made2 === 2) {
-								panicArguments(Fmt.compose(["resize maker"], [], []), panicSite10);
+								return panicArguments(Fmt.compose(["resize maker"], [], []), panicSite10);
 							}
 							return { 0: 105 } satisfies Tick;
 						}, (): void => {
@@ -1101,6 +1105,7 @@ export function panicCaseDequeRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1138,7 +1143,7 @@ export function panicCaseDequeRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite11);
+								return panicArguments(v2, panicSite11);
 							}
 							return U8.rem(tick[0], 2, panicSite12) === 0;
 						}, (): void => {
@@ -1214,6 +1219,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u8, testground::kit::Tick)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1251,7 +1257,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite13);
+								return panicArguments(v2, panicSite13);
 							}
 							return U8.rem(key2, 2, panicSite14) === 0;
 						}, (): void => {
@@ -1325,6 +1331,7 @@ export function panicCaseHashMapRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u8, testground::kit::Tick)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1363,7 +1370,7 @@ export function panicCaseHashMapRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite15);
+								return panicArguments(v2, panicSite15);
 							}
 							return b;
 						}, (): void => {
@@ -1442,6 +1449,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::lent_closures::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1479,7 +1487,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite16);
+								return panicArguments(v2, panicSite16);
 							}
 							return U8.rem(tagged2[0], 2, panicSite17) === 0;
 						}, (): void => {
@@ -1560,6 +1568,7 @@ export function panicCaseHashSetRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::lent_closures::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1598,7 +1607,7 @@ export function panicCaseHashSetRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite18);
+								return panicArguments(v2, panicSite18);
 							}
 							return b;
 						}, (): void => {
@@ -1674,6 +1683,7 @@ export function panicCaseHeapRetain(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::lent_closures::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1712,7 +1722,7 @@ export function panicCaseHeapRetain(): undefined {
 									precision: null,
 									debugHex: null
 								}]);
-								panicArguments(v2, panicSite19);
+								return panicArguments(v2, panicSite19);
 							}
 							return b;
 						}, (): void => {
@@ -1786,6 +1796,7 @@ export function panicCaseHashEntry(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u8, testground::kit::Tick)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1808,7 +1819,7 @@ export function panicCaseHashEntry(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((): Tick => {
-							panicArguments(Fmt.compose(["hash entry maker"], [], []), panicSite20);
+							return panicArguments(Fmt.compose(["hash entry maker"], [], []), panicSite20);
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -1905,7 +1916,7 @@ export function panicCaseBtreeEntry(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v2, panicSite21);
+							return panicArguments(v2, panicSite21);
 						}, (): void => {
 							if (owned) {
 								dropGlue7(capture2);
@@ -2007,7 +2018,7 @@ export function panicCaseMinBy(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite22);
+					return panicArguments(v, panicSite22);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			};
@@ -2086,7 +2097,7 @@ export function panicCaseMinByKey(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite23);
+					return panicArguments(v, panicSite23);
 				}
 				return { 0: tick[0] } satisfies Key;
 			};
@@ -2161,10 +2172,10 @@ export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 export const impl10 = { hash: <H>(arg0: Tagged, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$[crate]_167889 = (): {
+const closureOf$[crate]_177026 = (): {
 	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Tagged;
 }["call"] => {
-	return Island.closureMade("[crate]:167889", [], (parameter: [number, number]): Tagged => {
+	return Island.closureMade("[crate]:177026", [], (parameter: [number, number]): Tagged => {
 		let value!: number;
 		let tag!: number;
 		const patternValue = parameter;
@@ -2175,9 +2186,9 @@ const closureOf$[crate]_167889 = (): {
 		} satisfies Tagged;
 	});
 };
-Island.registerClosure("[crate]:167889", Island.of<[]>({
+Island.registerClosure("[crate]:177026", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_167889);
+}), closureOf$[crate]_177026);

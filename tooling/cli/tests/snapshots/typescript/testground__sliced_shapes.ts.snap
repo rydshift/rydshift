@@ -1,0 +1,421 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Fmt, print, Vec, unwinding, Option, Range, RangeFrom, Discriminant, RangeTo, RangeToInclusive, Iter, Location, Bound } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RangeType, RangeFromType, Ref, SliceMut, RangeToInclusiveType, RangeBoundsRecord, ArrayIter, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+const panicSite0 = Location.at("tooling/testground/src/sliced_shapes.rs", 49, 10);
+const panicSite1 = Location.at("tooling/testground/src/sliced_shapes.rs", 53, 11);
+const panicSite2 = Location.at("tooling/testground/src/sliced_shapes.rs", 70, 13);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue2(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue1(value: Tokens<Noisy>): void {
+	dropGlue2(value[0]);
+}
+function dropGlue3<T>(value: T[] | SliceMut<T>, drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+export function startsWithPair(input: number[] | SliceMut<number>): boolean {
+	return Option.isSomeAnd(Vec.getRange(input, IntegerCrossing.range(RangeTo.new(2), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})), (head: number[] | SliceMut<number>): boolean => {
+		return {
+			...Vec.PartialEq({
+				...U8.PartialEq,
+				isEq: true
+			}, Location.stdAt(stdSite0)),
+			isEq: true
+		}.eq(head, [97, 98] satisfies number[]);
+	});
+}
+export type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Tokens<T> = {
+	0: T[];
+};
+export function deref<T>(self: Tokens<T>, drop0?: (value: T) => void): T[] | SliceMut<T> {
+	return self[0];
+}
+export function firstOf<D>(tokens: D, dictionary1: {
+	"deref"(value: D): Noisy[] | SliceMut<Noisy>;
+} & {
+	readonly Target_drop?: ((value: Noisy[] | SliceMut<Noisy>) => void) | undefined;
+}, drop0?: (value: D) => void): OptionType<number> {
+	return Option.map(Vec.first(dictionary1.deref(tokens)), (token: Noisy): number => {
+		return token[0];
+	});
+}
+export function bumped<
+	T,
+	F extends {
+		"call"(arg0: T | Ref<T>, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]
+>(items: T[] | SliceMut<T>, bump: F, drop0?: (value: T) => void, drop1?: (value: F) => void): number[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: ArrayIter<Ref<T>> = Vec.iterMut(items);
+			live = false;
+			return Iter.collectVec(Iter.map<T | Ref<T>, number>(s, bump), void 0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(bump);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(bump);
+					}
+				}
+			}
+		}
+	}
+}
+export function counted<R>(range: R, values: number[] | SliceMut<number>, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filter(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(values)), (crossed) => {
+				return IntegerCrossing.pair(crossed, (crossed2) => {
+					return IntegerCrossing.wideHybrid(crossed2);
+				}, IntegerCrossing.same);
+			}), (parameter: [number | bigint, number]): boolean => {
+				let index!: number | bigint;
+				const patternValue = parameter;
+				true && (index = patternValue[0], true) && true;
+				return Bound.contains(range, dictionary1, index, Usize.PartialOrd, Usize.PartialOrd, {
+					...Usize.PartialEq,
+					isEq: true
+				}, {
+					...Usize.PartialEq,
+					isEq: true
+				});
+			}), void 0, panicSite0));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(range);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(range);
+				}
+			}
+		}
+	}
+}
+export function positionAfter(values: number[] | SliceMut<number>, start: number | bigint): OptionType<number | bigint> {
+	return Option.map(Iter.position(Vec.iter(Vec.indexRange(values, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(start, Usize.MAX)), panicSite1)), (value: number): boolean => {
+		return value > 5;
+	}), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	});
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean] = [startsWithPair([
+		97,
+		98,
+		99
+	]), startsWithPair([98, 97])] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<number | bigint>, OptionType<number | bigint>] = [positionAfter([
+		9,
+		1,
+		7,
+		2
+	] satisfies number[], 1), positionAfter([9, 1] satisfies number[], 1)] satisfies [OptionType<number | bigint>, OptionType<number | bigint>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const s2: unknown = Vec.new() satisfies unknown;
+	const held: Noisy = { 0: 1 } satisfies Noisy;
+	let s!: Noisy;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = { 0: 2 } satisfies Noisy;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const tokens: Tokens<Noisy> = { 0: Vec.made([held, s] satisfies Noisy[], {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::sliced_shapes::Noisy",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Tokens<Noisy>;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			let v3!: Arguments;
+			const args5: [OptionType<number>] = [firstOf<Tokens<Noisy>>(tokens, impl1<Noisy>(dropGlue0), dropGlue1)] satisfies [OptionType<number>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			live2 = false;
+			dropGlue1(tokens);
+			let values: number[] = [
+				1,
+				2,
+				3
+			] satisfies number[];
+			let v4!: Arguments;
+			const slice: number[] = values;
+			const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+			const args7: [number[]] = [bumped<number, {
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), (value: Ref<number>): number => {
+				value.v = U8.add(value.v, 10, panicSite2);
+				return value.v;
+			})] satisfies [number[]];
+			const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args9: [number[]] = [values] satisfies [number[]];
+			const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			const all: number[] = [
+				5,
+				6,
+				7,
+				8
+			] satisfies number[];
+			let v6!: Arguments;
+			const args11: [number | bigint, number | bigint, number | bigint] = [
+				counted<RangeType<number | bigint>>(Range.new<number | bigint>(1, 3), all, Bound.RangeRangeBounds()),
+				counted<RangeFromType<number | bigint>>(RangeFrom.new<number | bigint>(2, Usize.MAX), all, Bound.RangeRangeBounds()),
+				counted<RangeToInclusiveType<number | bigint>>(RangeToInclusive.new(0), all, Bound.RangeRangeBounds())
+			] satisfies [number | bigint, number | bigint, number | bigint];
+			const args12: Argument[] = [
+				Fmt.arg(args11[0], Usize.Display.fmt),
+				Fmt.arg(args11[1], Usize.Display.fmt),
+				Fmt.arg(args11[2], Usize.Display.fmt)
+			] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args12, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v6);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue1(tokens);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue1(tokens);
+				}
+			}
+		}
+	}
+}
+export function impl1<T>(drop0?: (value: T) => void): {
+	"deref"(value: Tokens<T>): T[] | SliceMut<T>;
+} & {
+	readonly Target_drop?: ((value: T[] | SliceMut<T>) => void) | undefined;
+} {
+	const record = {
+		deref: (arg0: Tokens<T>): T[] | SliceMut<T> => {
+			return deref<T>(arg0, drop0);
+		},
+		Target_drop: (value: T[] | SliceMut<T>): void => {
+			dropGlue3(value, drop0);
+		}
+	};
+	return record;
+}

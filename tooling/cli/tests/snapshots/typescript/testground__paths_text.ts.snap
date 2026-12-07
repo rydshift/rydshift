@@ -2,16 +2,18 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
 import type { PathComponentType, PathComponentsType, StripPrefixErrorType, OptionType, ResultType, Arguments, Argument, Ref, OrderingType, RustStringType, HasherType, DefaultHasherType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
-function hashed<T>(value: T, dictionary1: {
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite0 = Location.at("tooling/testground/src/paths_text.rs", 116, 14);
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function text(): undefined {
+export function text(): undefined {
 	let owned: number[] = OsStr.withCapacity(IntegerCrossing.narrowHybrid(4));
 	OsStr.push(owned, OsStr.ofText("ab"));
 	OsStr.push(owned, OsStr.ofText("cd"));
@@ -215,6 +217,7 @@ function text(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -310,7 +313,7 @@ function text(): undefined {
 	print(v8);
 	return;
 }
-function components(): undefined {
+export function components(): undefined {
 	const path: number[] = OsStr.ofText("/usr/./local//bin/../lib.tar.gz");
 	loop: for (const item of Path.components(path)) {
 		const component: PathComponentType = item;
@@ -400,6 +403,7 @@ function components(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&std::ffi::os_str::OsStr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -429,6 +433,7 @@ function components(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "std::path::Component<'_>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -479,6 +484,7 @@ function components(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&std::path::Path",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -726,7 +732,7 @@ function components(): undefined {
 		return;
 	}
 }
-function built(): undefined {
+export function built(): undefined {
 	let path: number[] = OsStr.toOsString(OsStr.ofText("/tmp"));
 	Path.push(path, OsStr.ofText("dir"));
 	Path.push(path, OsStr.ofText("file.txt"));
@@ -987,7 +993,7 @@ function built(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return Path.collectPaths(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -1013,7 +1019,7 @@ function built(): undefined {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 	let v13!: Arguments;
 	const args25: [number[]] = [collected] satisfies [number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Path.Debug.fmt)] satisfies Argument[];
@@ -1058,7 +1064,7 @@ function built(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return Path.extendPathsViewed(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -1080,7 +1086,7 @@ function built(): undefined {
 				});
 			}
 		}
-	});
+	}, panicSite0);
 	let v14!: Arguments;
 	const args27: [number[]] = [extended] satisfies [number[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Path.Debug.fmt)] satisfies Argument[];
@@ -1111,9 +1117,40 @@ function built(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
+	const boxed: number[] = OsStr.boxed(OsStr.ofText("a/b"));
+	const boxedText: number[] = OsStr.boxed(OsStr.ofText("os"));
+	let v16!: Arguments;
+	const args31: [number[], number[]] = [Path.Clone.clone(boxed), OsStr.Clone.clone(boxedText)] satisfies [number[], number[]];
+	const args32: Argument[] = [Fmt.arg(args31[0], Path.Debug.fmt), Fmt.arg(args31[1], OsStr.Debug.fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
 	return;
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const path: number[] = OsStr.ofText("/a/b");
 	const buffer: number[] = OsStr.toOsString(OsStr.ofText("/a/b"));
 	const text2: number[] = OsStr.ofText("/a/b");

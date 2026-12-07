@@ -1,0 +1,2488 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I32, Isize, U8, U32, Usize, Bool, Str, Fmt, Formatter, Dyn, format, print, Io, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, FromUtf8Error, Discriminant } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FromUtf8ErrorType, FormatterType, FmtErrorType, BTreeMapType, Handle, LocationType } from "@rydshift/mirror";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Failure): void {
+	Io.dropError(value.error);
+}
+function dropGlue2(value: OptionType<IoError>): void {
+	if (value !== null) {
+		Io.dropError(value);
+	}
+}
+function dropGlue3(value: [number, IoError]): void {
+	Io.dropError(value[1]);
+}
+function dropGlue5(value: Wrapped): void {
+	if (value.tag === "Io") {
+		Io.dropError(value[0]);
+	}
+}
+function dropGlue4(value: ResultType<number, Wrapped>): void {
+	if (value.ok) {} else {
+		dropGlue5(value.error);
+	}
+}
+function dropGlue6(value: Journal): void {
+	Island.release(island, "rydshift:lib:testground_islands:drop:1812", value);
+}
+const islandCodec0 = Island.lazy<Cause>(() => {
+	return Island.of<Cause>({
+		encode: (writer17, value18) => {},
+		decode: (reader17) => {
+			return {};
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Loud>(() => {
+	return Island.of<Loud>({
+		encode: (writer21, value22) => {
+			Island.string.encode(writer21, value22.name);
+			islandCodec0.encode(writer21, value22.cause);
+		},
+		decode: (reader21) => {
+			return {
+				name: Island.string.decode(reader21),
+				cause: islandCodec0.decode(reader21)
+			};
+		}
+	});
+});
+export type Cause = {};
+export function fmt(self: Cause, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Cause");
+}
+export function fmt2(self: Cause, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "the cause");
+}
+export type Loud = {
+	name: string;
+	cause: Cause;
+};
+export const Loud = { make: function(name: string): Loud {
+	return {
+		name,
+		cause: {} satisfies Cause
+	} satisfies Loud;
+} };
+export function fmt3(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Loud", ["name", "cause"], [self.name, self.cause], [Str.Debug, impl0]);
+}
+export function fmt4(self: Loud, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["loud ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return Formatter.pad(s, v);
+}
+export function source(self: Loud): OptionType<DynType<ErrorVtable>> {
+	const vt = impl2;
+	return some({
+		data: self.cause,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground_islands::crossed_errors::Cause",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropping ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Wrapped = {
+	readonly tag: "Io";
+	0: IoError;
+} | {
+	readonly tag: "Plain";
+	0: string;
+};
+export function fmt5(self: Wrapped, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: IoError;
+	if (!matched && true && self.tag === "Io" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Io", [__self0], [Io.Debug]);
+	}
+	let __self0_2!: string;
+	if (!matched && true && self.tag === "Plain" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Plain", [__self0_2], [Str.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function fmt6(self: Wrapped, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let error!: IoError;
+	if (!matched && true && self.tag === "Io" && (error = self[0], true)) {
+		matched = true;
+		const s: FormatterType = formatter;
+		let v!: Arguments;
+		const args: [IoError] = [error] satisfies [IoError];
+		const args2: Argument[] = [Fmt.arg(args[0], Io.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["wrapped io: ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s, v);
+	}
+	let text!: string;
+	if (!matched && true && self.tag === "Plain" && (text = self[0], true)) {
+		matched = true;
+		const s2: FormatterType = formatter;
+		let v2!: Arguments;
+		const args3: [string] = [text] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["wrapped ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		return Formatter.writeFmt(s2, v2);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function source2(self: Wrapped): OptionType<DynType<ErrorVtable>> {
+	let matched: boolean = false;
+	let error!: IoError;
+	if (!matched && true && self.tag === "Io" && (error = self[0], true)) {
+		matched = true;
+		const vt = {
+			source: (value: IoError) => {
+				return Io.source(value);
+			},
+			description: (value: IoError) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: IoError) => {
+				return Io.cause(value);
+			}
+		};
+		return some({
+			data: error,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "core::io::error::Error",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: Io.Debug,
+				Display: Io.Display,
+				[Dyn.PLACED]: true
+			}
+		});
+	}
+	if (!matched && true && self.tag === "Plain" && true) {
+		matched = true;
+		return null;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function wrapped(inner: boolean): ResultType<number, Wrapped> {
+	const call = Island.begin();
+	Island.bool.encode(call, inner);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1792", call);
+	const value = Island.result(Island.u8, Island.of<Wrapped>({
+		encode: (writer, value2) => {
+			if (value2.tag === "Io") {
+				Island.writeVariant(writer, 0);
+				Island.islandIoError(island).encode(writer, value2[0]);
+			} else {
+				Island.writeVariant(writer, 1);
+				Island.string.encode(writer, value2[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Wrapped>(reader, [(reader2) => {
+				return {
+					tag: "Io",
+					0: Island.islandIoError(island).decode(reader2)
+				};
+			}, (reader3) => {
+				return {
+					tag: "Plain",
+					0: Island.string.decode(reader3)
+				};
+			}]);
+		}
+	})).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function rewrapped(error: Wrapped): IoError {
+	const call = Island.begin();
+	Island.of<Wrapped>({
+		encode: (writer, value) => {
+			if (value.tag === "Io") {
+				Island.writeVariant(writer, 0);
+				Island.islandIoError(island).encode(writer, value[0]);
+			} else {
+				Island.writeVariant(writer, 1);
+				Island.string.encode(writer, value[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Wrapped>(reader, [(reader2) => {
+				return {
+					tag: "Io",
+					0: Island.islandIoError(island).decode(reader2)
+				};
+			}, (reader3) => {
+				return {
+					tag: "Plain",
+					0: Island.string.decode(reader3)
+				};
+			}]);
+		}
+	}).encode(call, error);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1793", call);
+	const value2 = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function osError(code: number): IoError {
+	const call = Island.begin();
+	Island.i32.encode(call, code);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1794", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function kindError(): IoError {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1795", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function libraryError(): IoError {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1796", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function textError(text: string): IoError {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1797", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function loudError(name: string): IoError {
+	const call = Island.begin();
+	Island.text.encode(call, name);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1798", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function described(error: IoError): string {
+	const call = Island.begin();
+	Island.islandIoError(island).encode(call, error);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1799", call);
+	const value = Island.string.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function taken(error: IoError): string {
+	const call = Island.begin();
+	Island.islandIoError(island).encode(call, error);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1800", call);
+	const value = Island.string.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function reworded(error: Ref<IoError>): undefined {
+	const call = Island.begin();
+	Island.islandIoError(island).encode(call, error.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1801", call, (changed) => {
+		error.v = Island.islandIoError(island).decode(changed);
+	});
+	Island.finish(answer);
+}
+export function passed(error: IoError): IoError {
+	const call = Island.begin();
+	Island.islandIoError(island).encode(call, error);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1802", call);
+	const value = Island.islandIoError(island).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function decoded(bytes: number[]): ResultType<string, FromUtf8ErrorType> {
+	const call = Island.begin();
+	Island.ownedVec(Island.u8).encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1803", call);
+	const value = Island.result(Island.string, Island.islandFromUtf8Error).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function undone(error: FromUtf8ErrorType): [number | bigint, OptionType<number | bigint>, number[]] {
+	const call = Island.begin();
+	Island.islandFromUtf8Error.encode(call, error);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1804", call);
+	const value = Island.of<[number | bigint, OptionType<number | bigint>, number[]]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.option(Island.usize).encode(writer, value2[1]);
+			Island.ownedVec(Island.u8).encode(writer, value2[2]);
+		},
+		decode: (reader) => {
+			return [
+				Island.usize.decode(reader),
+				Island.option(Island.usize).decode(reader),
+				Island.ownedVec(Island.u8).decode(reader)
+			];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function cause(deep: boolean): OptionType<DynType<ErrorVtable>> {
+	const call = Island.begin();
+	Island.bool.encode(call, deep);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1805", call);
+	const value = Island.option(Island.islandErrorObject(island)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type Failure = {
+	at: number;
+	error: IoError;
+};
+export function fmt7(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Failure", ["at", "error"], [self.at, self.error], [U32.Debug, Io.Debug]);
+}
+export function failed(at: number): Failure {
+	const call = Island.begin();
+	Island.u32.encode(call, at);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1809", call);
+	const value = Island.of<Failure>({
+		encode: (writer, value2) => {
+			Island.u32.encode(writer, value2.at);
+			Island.islandIoError(island).encode(writer, value2.error);
+		},
+		decode: (reader) => {
+			return {
+				at: Island.u32.decode(reader),
+				error: Island.islandIoError(island).decode(reader)
+			};
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function maybe(failing: boolean): OptionType<IoError> {
+	const call = Island.begin();
+	Island.bool.encode(call, failing);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1810", call);
+	const value = Island.option(Island.islandIoError(island)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function mapped(): BTreeMapType<number, IoError> {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1811", call);
+	const value = Island.btreeMap(Island.u8, Island.islandIoError(island), U8.Ord).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type Journal = Handle;
+export const Journal = {
+	make: function(): Journal {
+		const call = Island.begin();
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1814", call);
+		const value = Island.handle.decode(answer);
+		Island.finish(answer);
+		return value;
+	},
+	record: function(self: Journal, error: IoError): undefined {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		Island.islandIoError(island).encode(call, error);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1815", call);
+		Island.finish(answer);
+	},
+	last: function(self: Journal): OptionType<IoError> {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1816", call);
+		const value = Island.option(Island.islandIoError(island)).decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+export function shown(error: IoError): undefined {
+	let v!: Arguments;
+	const args: [IoError] = [error] satisfies [IoError];
+	const args2: Argument[] = [Fmt.arg(args[0], Io.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [IoError] = [error] satisfies [IoError];
+	const args4: Argument[] = [Fmt.arg(args3[0], Io.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [IoError] = [error] satisfies [IoError];
+	const args6: Argument[] = [Fmt.arg(args5[0], Io.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"[",
+		"] [",
+		"]\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: "left",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 14,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 0,
+		fill: " ",
+		align: "center",
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: 14,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [ErrorKind, OptionType<number>] = [Io.kind(error), Io.rawOsError(error)] satisfies [ErrorKind, OptionType<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Io.ErrorKindDebug.fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const source4: OptionType<string> = Option.map({
+		source: (value: IoError) => {
+			return Io.source(value);
+		},
+		description: (value: IoError) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: IoError) => {
+			return Io.cause(value);
+		}
+	}.source(error), (source3: DynType<ErrorVtable>): string => {
+		let v5!: string;
+		let v6!: Arguments;
+		const args9: [DynType<ErrorVtable>] = [source3] satisfies [DynType<ErrorVtable>];
+		const args10: Argument[] = [Fmt.arg(args9[0], (Dyn.Display as {
+			"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+		}).fmt), Fmt.arg(args9[0], (Dyn.Debug as {
+			"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = format(v6);
+		return v5;
+	});
+	let v7!: Arguments;
+	const args11: [OptionType<string>] = [source4] satisfies [OptionType<string>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let payload!: DynType<ErrorVtable>;
+	let patternValue: OptionType<DynType<ErrorVtable>> = Io.getRef(error);
+	if (true && patternValue !== null && (payload = patternValue, true)) {
+		let v8!: Arguments;
+		const args13: [number | bigint, number | bigint] = [Dyn.layout(payload).size, Dyn.layout(payload).align] satisfies [number | bigint, number | bigint];
+		const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+		return;
+	}
+}
+export function main(): undefined {
+	let tmp!: IoError | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: IoError = osError(2);
+			tmp = t;
+			shown(t);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					Io.dropError(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					Io.dropError(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: IoError | undefined;
+	{
+		let unwound2 = false;
+		try {
+			const t2: IoError = kindError();
+			tmp2 = t2;
+			shown(t2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					Io.dropError(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					Io.dropError(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: IoError | undefined;
+	{
+		let unwound3 = false;
+		try {
+			const t3: IoError = libraryError();
+			tmp3 = t3;
+			shown(t3);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp3 !== void 0) {
+					Io.dropError(tmp3);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp3 !== void 0) {
+					Io.dropError(tmp3);
+				}
+			}
+		}
+	}
+	let tmp4!: IoError | undefined;
+	{
+		let unwound4 = false;
+		try {
+			const t4: IoError = textError("text of the island's");
+			tmp4 = t4;
+			shown(t4);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp4 !== void 0) {
+					Io.dropError(tmp4);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp4 !== void 0) {
+					Io.dropError(tmp4);
+				}
+			}
+		}
+	}
+	const island2: IoError = loudError("island");
+	let live = true;
+	{
+		let unwound21 = false;
+		try {
+			shown(island2);
+			let v!: Arguments;
+			const args: [string] = [described(island2)] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let tmp5!: IoError | undefined;
+			{
+				let unwound5 = false;
+				try {
+					let v2!: Arguments;
+					const t5: IoError = Io.fromRawOsError(2);
+					tmp5 = t5;
+					const args3: [string] = [described(t5)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (tmp5 !== void 0) {
+							Io.dropError(tmp5);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (tmp5 !== void 0) {
+							Io.dropError(tmp5);
+						}
+					}
+				}
+			}
+			let tmp6!: IoError | undefined;
+			{
+				let unwound6 = false;
+				try {
+					let v3!: Arguments;
+					const t6: IoError = Io.fromKind("NotFound");
+					tmp6 = t6;
+					const args5: [string] = [described(t6)] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (tmp6 !== void 0) {
+							Io.dropError(tmp6);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (tmp6 !== void 0) {
+							Io.dropError(tmp6);
+						}
+					}
+				}
+			}
+			let tmp7!: IoError | undefined;
+			{
+				let unwound7 = false;
+				try {
+					let v4!: Arguments;
+					const t7: IoError = Io.other({ from: (value: string) => {
+						return Dyn.textError(value, {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						});
+					} }.from("text of the program's"));
+					tmp7 = t7;
+					const args7: [string] = [described(t7)] satisfies [string];
+					const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (tmp7 !== void 0) {
+							Io.dropError(tmp7);
+						}
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						if (tmp7 !== void 0) {
+							Io.dropError(tmp7);
+						}
+					}
+				}
+			}
+			const vt2 = impl6;
+			const program: IoError = Io.newError("Unsupported", { from: (value: Loud) => {
+				return {
+					data: value,
+					layout: {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: false,
+						name: "testground_islands::crossed_errors::Loud",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					},
+					vtable: {
+						...vt2,
+						Error: vt2,
+						Debug: impl3,
+						Display: impl5,
+						[Dyn.DROP_GLUE]: dropGlue0,
+						[Dyn.COPY_KEY]: "[crate]:25062"
+					}
+				};
+			} }.from(Loud.make("program")));
+			let live2 = true;
+			{
+				let unwound20 = false;
+				try {
+					let v5!: Arguments;
+					const args9: [string] = [described(program)] satisfies [string];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let v6!: Arguments;
+					live2 = false;
+					const args11: [string] = [taken(program)] satisfies [string];
+					const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose(["", "\n"], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					let v7!: Arguments;
+					live = false;
+					const args13: [string] = [taken(island2)] satisfies [string];
+					const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const vt4 = impl6;
+					let changed: IoError = Io.newError("BrokenPipe", { from: (value: Loud) => {
+						return {
+							data: value,
+							layout: {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								dropFree: false,
+								name: "testground_islands::crossed_errors::Loud",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							},
+							vtable: {
+								...vt4,
+								Error: vt4,
+								Debug: impl3,
+								Display: impl5,
+								[Dyn.DROP_GLUE]: dropGlue0,
+								[Dyn.COPY_KEY]: "[crate]:25144"
+							}
+						};
+					} }.from(Loud.make("changed")));
+					{
+						let unwound19 = false;
+						try {
+							reworded(ref(() => {
+								return changed;
+							}, (value7: IoError) => {
+								changed = value7;
+							}));
+							shown(changed);
+							const vt6 = impl6;
+							const back: IoError = passed(Io.newError("Other", { from: (value: Loud) => {
+								return {
+									data: value,
+									layout: {
+										size: 24,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 0n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										dropFree: false,
+										name: "testground_islands::crossed_errors::Loud",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									},
+									vtable: {
+										...vt6,
+										Error: vt6,
+										Debug: impl3,
+										Display: impl5,
+										[Dyn.DROP_GLUE]: dropGlue0,
+										[Dyn.COPY_KEY]: "[crate]:25161"
+									}
+								};
+							} }.from(Loud.make("round trip"))));
+							let live3 = true;
+							{
+								let unwound18 = false;
+								try {
+									shown(back);
+									live3 = false;
+									Io.dropError(back);
+									print(Fmt.compose(["after the round trip\n"], [], []));
+									const kept: IoError = passed(loudError("kept"));
+									let live4 = true;
+									{
+										let unwound17 = false;
+										try {
+											shown(kept);
+											live4 = false;
+											Io.dropError(kept);
+											print(Fmt.compose(["after the kept one\n"], [], []));
+											let patternValue: ResultType<string, FromUtf8ErrorType> = decoded(Vec.made([
+												111,
+												107,
+												240,
+												159
+											] satisfies number[], {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												dropFree: true,
+												name: "u8",
+												identity: "[identity]",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}));
+											let matched: boolean = false;
+											let text!: string;
+											if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+												matched = true;
+												let v8!: Arguments;
+												const args15: [string] = [text] satisfies [string];
+												const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+												v8 = Fmt.compose(["", "\n"], args16, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v8);
+											}
+											let error!: FromUtf8ErrorType;
+											if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+												matched = true;
+												let v9!: Arguments;
+												const args17: [FromUtf8ErrorType] = [error] satisfies [FromUtf8ErrorType];
+												const args18: Argument[] = [Fmt.arg(args17[0], FromUtf8Error.Display.fmt), Fmt.arg(args17[0], FromUtf8Error.Debug.fmt)] satisfies Argument[];
+												v9 = Fmt.compose([
+													"",
+													" | ",
+													"\n"
+												], args18, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}, {
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v9);
+												let v10!: Arguments;
+												const args19: [[number | bigint, OptionType<number | bigint>, number[]]] = [undone(error)] satisfies [[number | bigint, OptionType<number | bigint>, number[]]];
+												const args20: Argument[] = [Fmt.arg(args19[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>, number[]]>([
+													Usize.Debug,
+													Option.Debug(Usize.Debug),
+													Vec.Debug(U8.Debug)
+												]).fmt)] satisfies Argument[];
+												v10 = Fmt.compose(["", "\n"], args20, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v10);
+											}
+											if (!matched) {
+												return panicLiteral("internal error: entered unreachable code: no match arm matched");
+											}
+											let v11!: Arguments;
+											const args21: [ResultType<string, FromUtf8ErrorType>] = [decoded(Vec.made(Vec.toVec(Str.asBytes("fine"), U8.Clone), {
+												size: 1,
+												align: 1,
+												copy: true,
+												freeze: true,
+												dropFree: true,
+												name: "u8",
+												identity: "[identity]",
+												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+											}))] satisfies [ResultType<string, FromUtf8ErrorType>];
+											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(Str.Debug, FromUtf8Error.Debug).fmt)] satisfies Argument[];
+											v11 = Fmt.compose(["", "\n"], args22, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v11);
+											let patternValue2: OptionType<DynType<ErrorVtable>> = cause(true);
+											let matched2: boolean = false;
+											let found!: DynType<ErrorVtable>;
+											if (!matched2 && true && patternValue2 !== null && (found = patternValue2, true)) {
+												matched2 = true;
+												let v12!: Arguments;
+												const args23: [boolean, DynType<ErrorVtable>] = [Option.isNone({
+													source: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.source(value.data);
+													},
+													description: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.description(value.data);
+													},
+													cause: (value: DynType<ErrorVtable>) => {
+														return value.vtable.Error.cause(value.data);
+													}
+												}.source(found)), found] satisfies [boolean, DynType<ErrorVtable>];
+												const args24: Argument[] = [
+													Fmt.arg(args23[1], (Dyn.Display as {
+														"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+													}).fmt),
+													Fmt.arg(args23[1], (Dyn.Debug as {
+														"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+													} & {
+														readonly trustedRandomAccess?: boolean | undefined;
+													}).fmt),
+													Fmt.arg(args23[0], Bool.Debug.fmt)
+												] satisfies Argument[];
+												v12 = Fmt.compose([
+													"",
+													" ",
+													" ",
+													"\n"
+												], args24, [
+													{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													},
+													{
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													},
+													{
+														arg: 2,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}
+												]);
+												print(v12);
+											}
+											if (!matched2 && true && patternValue2 === null) {
+												matched2 = true;
+												print(Fmt.compose(["no cause\n"], [], []));
+											}
+											if (!matched2) {
+												return panicLiteral("internal error: entered unreachable code: no match arm matched");
+											}
+											let v13!: Arguments;
+											const args25: [boolean] = [Option.isNone(cause(false))] satisfies [boolean];
+											const args26: Argument[] = [Fmt.arg(args25[0], Bool.Debug.fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["", "\n"], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											const failure: Failure = failed(7);
+											let live5 = true;
+											{
+												let unwound16 = false;
+												try {
+													let v14!: Arguments;
+													const args27: [number, IoError, ErrorKind] = [
+														failure.at,
+														failure.error,
+														Io.kind(failure.error)
+													] satisfies [number, IoError, ErrorKind];
+													const args28: Argument[] = [
+														Fmt.arg(args27[0], U32.Display.fmt),
+														Fmt.arg(args27[1], Io.Display.fmt),
+														Fmt.arg(args27[2], Io.ErrorKindDebug.fmt)
+													] satisfies Argument[];
+													v14 = Fmt.compose([
+														"",
+														" ",
+														" ",
+														"\n"
+													], args28, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v14);
+													live5 = false;
+													dropGlue1(failure);
+													print(Fmt.compose(["after the failure\n"], [], []));
+													let tmp8!: OptionType<IoError> | undefined;
+													{
+														let unwound8 = false;
+														try {
+															let v15!: Arguments;
+															const t8: OptionType<IoError> = maybe(false);
+															tmp8 = t8;
+															const args29: [boolean] = [Option.isNone(t8)] satisfies [boolean];
+															const args30: Argument[] = [Fmt.arg(args29[0], Bool.Debug.fmt)] satisfies Argument[];
+															v15 = Fmt.compose(["", "\n"], args30, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v15);
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
+																if (tmp8 !== void 0) {
+																	dropGlue2(tmp8);
+																}
+															});
+															throw thrown8;
+														} finally {
+															if (!unwound8) {
+																if (tmp8 !== void 0) {
+																	dropGlue2(tmp8);
+																}
+															}
+														}
+													}
+													let error2!: IoError;
+													let patternValue3: OptionType<IoError> = maybe(true);
+													if (true && patternValue3 !== null && (error2 = patternValue3, true)) {
+														{
+															let unwound9 = false;
+															try {
+																shown(error2);
+															} catch (thrown9) {
+																unwound9 = true;
+																unwinding(thrown9, () => {
+																	Io.dropError(error2);
+																});
+																throw thrown9;
+															} finally {
+																if (!unwound9) {
+																	Io.dropError(error2);
+																}
+															}
+														}
+													}
+													print(Fmt.compose(["after maybe\n"], [], []));
+													const items: [number, IoError][] = Array.from(mapped());
+													let taken2 = 0;
+													{
+														let unwound12 = false;
+														try {
+															loop: for (const item of items) {
+																taken2 = taken2 + 1;
+																const item2: [number, IoError] = item;
+																let moved = false;
+																{
+																	let unwound11 = false;
+																	try {
+																		moved = true;
+																		let key!: number;
+																		let error3!: IoError;
+																		const patternValue4 = item2;
+																		true && (key = patternValue4[0], true) && (error3 = patternValue4[1], true);
+																		{
+																			let unwound10 = false;
+																			try {
+																				let v16!: Arguments;
+																				const args31: [ErrorKind, number, IoError] = [
+																					Io.kind(error3),
+																					key,
+																					error3
+																				] satisfies [ErrorKind, number, IoError];
+																				const args32: Argument[] = [
+																					Fmt.arg(args31[1], U8.Display.fmt),
+																					Fmt.arg(args31[2], Io.Display.fmt),
+																					Fmt.arg(args31[0], Io.ErrorKindDebug.fmt)
+																				] satisfies Argument[];
+																				v16 = Fmt.compose([
+																					"",
+																					": ",
+																					" ",
+																					"\n"
+																				], args32, [
+																					{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					},
+																					{
+																						arg: 1,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					},
+																					{
+																						arg: 2,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}
+																				]);
+																				print(v16);
+																			} catch (thrown10) {
+																				unwound10 = true;
+																				unwinding(thrown10, () => {
+																					Io.dropError(error3);
+																				});
+																				throw thrown10;
+																			} finally {
+																				if (!unwound10) {
+																					Io.dropError(error3);
+																				}
+																			}
+																		}
+																	} catch (thrown11) {
+																		unwound11 = true;
+																		unwinding(thrown11, () => {
+																			if (!moved) {
+																				Io.dropError(item2[1]);
+																			}
+																		});
+																		throw thrown11;
+																	} finally {
+																		if (!unwound11) {
+																			if (!moved) {
+																				Io.dropError(item2[1]);
+																			}
+																		}
+																	}
+																}
+															}
+														} catch (thrown12) {
+															unwound12 = true;
+															unwinding(thrown12, () => {
+																Vec.dropEach(items.slice(taken2), (rest) => {
+																	dropGlue3(rest);
+																});
+															});
+															throw thrown12;
+														} finally {
+															if (!unwound12) {
+																Vec.dropEach(items.slice(taken2), (rest) => {
+																	dropGlue3(rest);
+																});
+															}
+														}
+													}
+													print(Fmt.compose(["after the map\n"], [], []));
+													let tmp9!: ResultType<number, Wrapped> | undefined;
+													let tmp10!: ResultType<number, Wrapped> | undefined;
+													{
+														let unwound13 = false;
+														try {
+															let v17!: Arguments;
+															const t9: ResultType<number, Wrapped> = wrapped(true);
+															tmp9 = t9;
+															const s: ResultType<number, Wrapped> = t9;
+															const t10: ResultType<number, Wrapped> = wrapped(false);
+															tmp10 = t10;
+															const args33: [ResultType<number, Wrapped>, ResultType<number, Wrapped>] = [s, t10] satisfies [ResultType<number, Wrapped>, ResultType<number, Wrapped>];
+															const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(U8.Debug, impl8).fmt), Fmt.arg(args33[1], Result.Debug(U8.Debug, impl8).fmt)] satisfies Argument[];
+															v17 = Fmt.compose([
+																"",
+																" ",
+																"\n"
+															], args34, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v17);
+														} catch (thrown13) {
+															unwound13 = true;
+															unwinding(thrown13, () => {
+																let failure2!: unknown;
+																try {
+																	if (tmp10 !== void 0) {
+																		dropGlue4(tmp10);
+																	}
+																} catch (error4) {
+																	failure2 = continued(failure2, error4);
+																}
+																try {
+																	if (tmp9 !== void 0) {
+																		dropGlue4(tmp9);
+																	}
+																} catch (error5) {
+																	failure2 = continued(failure2, error5);
+																}
+																if (failure2 !== void 0) {
+																	throw continueUnwinding(failure2);
+																}
+															});
+															throw thrown13;
+														} finally {
+															if (!unwound13) {
+																let failure2!: unknown;
+																try {
+																	if (tmp10 !== void 0) {
+																		dropGlue4(tmp10);
+																	}
+																} catch (error4) {
+																	failure2 = continued(failure2, error4);
+																}
+																try {
+																	if (tmp9 !== void 0) {
+																		dropGlue4(tmp9);
+																	}
+																} catch (error5) {
+																	failure2 = continued(failure2, error5);
+																}
+																if (failure2 !== void 0) {
+																	throw continueUnwinding(failure2);
+																}
+															}
+														}
+													}
+													const rewrapped2: IoError = rewrapped(({
+														tag: "Io",
+														0: Io.other({ from: (value: string) => {
+															return Dyn.textError(value, {
+																size: 24,
+																align: 8,
+																niche: {
+																	offset: 0,
+																	bytes: 8,
+																	start: 0n,
+																	end: 9223372036854775807n
+																},
+																copy: false,
+																freeze: true,
+																dropFree: false,
+																name: "alloc::string::String",
+																identity: "[identity]",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															});
+														} }.from("the program's"))
+													} satisfies Wrapped) as Wrapped);
+													{
+														let unwound15 = false;
+														try {
+															shown(rewrapped2);
+															let v18!: Arguments;
+															const args35: [OptionType<string>] = [Option.map(Option.andThen(Io.getRef(rewrapped2), (payload: DynType<ErrorVtable>): OptionType<Wrapped> => {
+																const object_: DynType<ErrorVtable> = payload;
+																const identity = "[identity]";
+																return Dyn.holdsError<Wrapped>(object_.data, object_.layout, identity) ? some(object_.data) : null;
+															}), pointed$[crate]_25570)] satisfies [OptionType<string>];
+															const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+															v18 = Fmt.compose(["", "\n"], args36, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v18);
+															let journal: Journal = Journal.make();
+															let live6 = true;
+															{
+																let unwound14 = false;
+																try {
+																	let v19!: Arguments;
+																	const args37: [boolean] = [Option.isNone(Journal.last(journal))] satisfies [boolean];
+																	const args38: Argument[] = [Fmt.arg(args37[0], Bool.Debug.fmt)] satisfies Argument[];
+																	v19 = Fmt.compose(["", "\n"], args38, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v19);
+																	const s2: Journal = journal;
+																	const vt8 = impl6;
+																	Journal.record(s2, Io.newError("NotFound", { from: (value: Loud) => {
+																		return {
+																			data: value,
+																			layout: {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 0n,
+																					end: 9223372036854775807n
+																				},
+																				copy: false,
+																				freeze: true,
+																				dropFree: false,
+																				name: "testground_islands::crossed_errors::Loud",
+																				identity: "[identity]",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			},
+																			vtable: {
+																				...vt8,
+																				Error: vt8,
+																				Debug: impl3,
+																				Display: impl5,
+																				[Dyn.DROP_GLUE]: dropGlue0,
+																				[Dyn.COPY_KEY]: "[crate]:25629"
+																			}
+																		};
+																	} }.from(Loud.make("journaled"))));
+																	let last!: IoError;
+																	let patternValue5: OptionType<IoError> = Journal.last(journal);
+																	if (true && patternValue5 !== null && (last = patternValue5, true)) {
+																		shown(last);
+																	}
+																	const s3: Journal = journal;
+																	const vt10 = impl6;
+																	Journal.record(s3, Io.newError("Unsupported", { from: (value: Loud) => {
+																		return {
+																			data: value,
+																			layout: {
+																				size: 24,
+																				align: 8,
+																				niche: {
+																					offset: 0,
+																					bytes: 8,
+																					start: 0n,
+																					end: 9223372036854775807n
+																				},
+																				copy: false,
+																				freeze: true,
+																				dropFree: false,
+																				name: "testground_islands::crossed_errors::Loud",
+																				identity: "[identity]",
+																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																			},
+																			vtable: {
+																				...vt10,
+																				Error: vt10,
+																				Debug: impl3,
+																				Display: impl5,
+																				[Dyn.DROP_GLUE]: dropGlue0,
+																				[Dyn.COPY_KEY]: "[crate]:25650"
+																			}
+																		};
+																	} }.from(Loud.make("the program's"))));
+																	let last2!: IoError;
+																	let patternValue6: OptionType<IoError> = Journal.last(journal);
+																	if (true && patternValue6 !== null && (last2 = patternValue6, true)) {
+																		shown(last2);
+																	}
+																	live6 = false;
+																	dropGlue6(journal);
+																	print(Fmt.compose(["after the journal\n"], [], []));
+																	return;
+																} catch (thrown14) {
+																	unwound14 = true;
+																	unwinding(thrown14, () => {
+																		if (live6) {
+																			dropGlue6(journal);
+																		}
+																	});
+																	throw thrown14;
+																} finally {
+																	if (!unwound14) {
+																		if (live6) {
+																			dropGlue6(journal);
+																		}
+																	}
+																}
+															}
+														} catch (thrown15) {
+															unwound15 = true;
+															unwinding(thrown15, () => {
+																Io.dropError(rewrapped2);
+															});
+															throw thrown15;
+														} finally {
+															if (!unwound15) {
+																Io.dropError(rewrapped2);
+															}
+														}
+													}
+												} catch (thrown16) {
+													unwound16 = true;
+													unwinding(thrown16, () => {
+														if (live5) {
+															dropGlue1(failure);
+														}
+													});
+													throw thrown16;
+												} finally {
+													if (!unwound16) {
+														if (live5) {
+															dropGlue1(failure);
+														}
+													}
+												}
+											}
+										} catch (thrown17) {
+											unwound17 = true;
+											unwinding(thrown17, () => {
+												if (live4) {
+													Io.dropError(kept);
+												}
+											});
+											throw thrown17;
+										} finally {
+											if (!unwound17) {
+												if (live4) {
+													Io.dropError(kept);
+												}
+											}
+										}
+									}
+								} catch (thrown18) {
+									unwound18 = true;
+									unwinding(thrown18, () => {
+										if (live3) {
+											Io.dropError(back);
+										}
+									});
+									throw thrown18;
+								} finally {
+									if (!unwound18) {
+										if (live3) {
+											Io.dropError(back);
+										}
+									}
+								}
+							}
+						} catch (thrown19) {
+							unwound19 = true;
+							unwinding(thrown19, () => {
+								Io.dropError(changed);
+							});
+							throw thrown19;
+						} finally {
+							if (!unwound19) {
+								Io.dropError(changed);
+							}
+						}
+					}
+				} catch (thrown20) {
+					unwound20 = true;
+					unwinding(thrown20, () => {
+						if (live2) {
+							Io.dropError(program);
+						}
+					});
+					throw thrown20;
+				} finally {
+					if (!unwound20) {
+						if (live2) {
+							Io.dropError(program);
+						}
+					}
+				}
+			}
+		} catch (thrown21) {
+			unwound21 = true;
+			unwinding(thrown21, () => {
+				if (live) {
+					Io.dropError(island2);
+				}
+			});
+			throw thrown21;
+		} finally {
+			if (!unwound21) {
+				if (live) {
+					Io.dropError(island2);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Cause, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Cause, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = {
+	source: (value: Cause): null => {
+		return null;
+	},
+	description: (value: Cause): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Cause) => {
+		return impl2.source(value);
+	}
+};
+export const impl3 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl5 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl6 = {
+	source: (arg0: Loud): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Loud): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Loud) => {
+		return impl6.source(value);
+	}
+};
+export const impl8 = { fmt: (arg0: Wrapped, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt5(arg0, arg1);
+} };
+export const impl9 = { fmt: (arg0: Wrapped, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt6(arg0, arg1);
+} };
+export const impl10 = {
+	source: (arg0: Wrapped): OptionType<DynType<ErrorVtable>> => {
+		return source2(arg0);
+	},
+	description: (value: Wrapped): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Wrapped) => {
+		return impl10.source(value);
+	}
+};
+export const impl11 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt7(arg0, arg1);
+} };
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:25062", Island.of<Loud>({
+	encode: (writer, value) => {
+		Island.string.encode(writer, value.name);
+		Island.of<Cause>({
+			encode: (writer2, value2) => {},
+			decode: (reader2) => {
+				return {};
+			}
+		}).encode(writer, value.cause);
+	},
+	decode: (reader) => {
+		return {
+			name: Island.string.decode(reader),
+			cause: Island.of<Cause>({
+				encode: (writer3, value3) => {},
+				decode: (reader3) => {
+					return {};
+				}
+			}).decode(reader)
+		};
+	}
+}), () => {
+	const vt = impl6;
+	return {
+		...vt,
+		Error: vt,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:25062"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:25144", Island.of<Loud>({
+	encode: (writer4, value4) => {
+		Island.string.encode(writer4, value4.name);
+		Island.of<Cause>({
+			encode: (writer5, value5) => {},
+			decode: (reader5) => {
+				return {};
+			}
+		}).encode(writer4, value4.cause);
+	},
+	decode: (reader4) => {
+		return {
+			name: Island.string.decode(reader4),
+			cause: Island.of<Cause>({
+				encode: (writer6, value6) => {},
+				decode: (reader6) => {
+					return {};
+				}
+			}).decode(reader4)
+		};
+	}
+}), () => {
+	const vt3 = impl6;
+	return {
+		...vt3,
+		Error: vt3,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:25144"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:25161", Island.of<Loud>({
+	encode: (writer7, value8) => {
+		Island.string.encode(writer7, value8.name);
+		Island.of<Cause>({
+			encode: (writer8, value9) => {},
+			decode: (reader8) => {
+				return {};
+			}
+		}).encode(writer7, value8.cause);
+	},
+	decode: (reader7) => {
+		return {
+			name: Island.string.decode(reader7),
+			cause: Island.of<Cause>({
+				encode: (writer9, value10) => {},
+				decode: (reader9) => {
+					return {};
+				}
+			}).decode(reader7)
+		};
+	}
+}), () => {
+	const vt5 = impl6;
+	return {
+		...vt5,
+		Error: vt5,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:25161"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+const pointed$[crate]_25570: {
+	"call"(arg0: Wrapped, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_: Wrapped): string => {
+	return Fmt.display(argument0_, impl9.fmt);
+};
+Island.registerValue("[crate]:25570", pointed$[crate]_25570);
+Island.registerObject("[crate]:25629", Island.of<Loud>({
+	encode: (writer10, value11) => {
+		Island.string.encode(writer10, value11.name);
+		Island.of<Cause>({
+			encode: (writer11, value12) => {},
+			decode: (reader11) => {
+				return {};
+			}
+		}).encode(writer10, value11.cause);
+	},
+	decode: (reader10) => {
+		return {
+			name: Island.string.decode(reader10),
+			cause: Island.of<Cause>({
+				encode: (writer12, value13) => {},
+				decode: (reader12) => {
+					return {};
+				}
+			}).decode(reader10)
+		};
+	}
+}), () => {
+	const vt7 = impl6;
+	return {
+		...vt7,
+		Error: vt7,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:25629"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:25650", Island.of<Loud>({
+	encode: (writer13, value14) => {
+		Island.string.encode(writer13, value14.name);
+		Island.of<Cause>({
+			encode: (writer14, value15) => {},
+			decode: (reader14) => {
+				return {};
+			}
+		}).encode(writer13, value14.cause);
+	},
+	decode: (reader13) => {
+		return {
+			name: Island.string.decode(reader13),
+			cause: Island.of<Cause>({
+				encode: (writer15, value16) => {},
+				decode: (reader15) => {
+					return {};
+				}
+			}).decode(reader13)
+		};
+	}
+}), () => {
+	const vt9 = impl6;
+	return {
+		...vt9,
+		Error: vt9,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:25650"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:43047", Island.of<Cause>({
+	encode: (writer16, value17) => {},
+	decode: (reader16) => {
+		return {};
+	}
+}), () => {
+	const vt11 = impl2;
+	return {
+		...vt11,
+		Error: vt11,
+		Debug: impl0,
+		Display: impl1,
+		[Dyn.COPY_KEY]: "[crate]:43047"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground_islands::crossed_errors::Cause",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerPayload("[identity]", islandCodec0, () => {
+	const vt12 = impl2;
+	return {
+		...vt12,
+		Error: vt12,
+		Debug: impl0,
+		Display: impl1,
+		[Dyn.COPY_KEY]: "[crate]:43047"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground_islands::crossed_errors::Cause",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:43048", Island.of<Loud>({
+	encode: (writer18, value19) => {
+		Island.string.encode(writer18, value19.name);
+		Island.of<Cause>({
+			encode: (writer19, value20) => {},
+			decode: (reader19) => {
+				return {};
+			}
+		}).encode(writer18, value19.cause);
+	},
+	decode: (reader18) => {
+		return {
+			name: Island.string.decode(reader18),
+			cause: Island.of<Cause>({
+				encode: (writer20, value21) => {},
+				decode: (reader20) => {
+					return {};
+				}
+			}).decode(reader18)
+		};
+	}
+}), () => {
+	const vt13 = impl6;
+	return {
+		...vt13,
+		Error: vt13,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:43048"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerPayload("[identity]", islandCodec1, () => {
+	const vt14 = impl6;
+	return {
+		...vt14,
+		Error: vt14,
+		Debug: impl3,
+		Display: impl5,
+		[Dyn.DROP_GLUE]: dropGlue0,
+		[Dyn.COPY_KEY]: "[crate]:43048"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Loud",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:43049", Island.of<Wrapped>({
+	encode: (writer22, value23) => {
+		if (value23.tag === "Io") {
+			Island.writeVariant(writer22, 0);
+			Island.ioError(Island.names<ErrorKind>([
+				"NotFound",
+				"PermissionDenied",
+				"ConnectionRefused",
+				"ConnectionReset",
+				"HostUnreachable",
+				"NetworkUnreachable",
+				"ConnectionAborted",
+				"NotConnected",
+				"AddrInUse",
+				"AddrNotAvailable",
+				"NetworkDown",
+				"BrokenPipe",
+				"AlreadyExists",
+				"WouldBlock",
+				"NotADirectory",
+				"IsADirectory",
+				"DirectoryNotEmpty",
+				"ReadOnlyFilesystem",
+				"StaleNetworkFileHandle",
+				"InvalidInput",
+				"InvalidData",
+				"TimedOut",
+				"WriteZero",
+				"StorageFull",
+				"NotSeekable",
+				"QuotaExceeded",
+				"FileTooLarge",
+				"ResourceBusy",
+				"ExecutableFileBusy",
+				"Deadlock",
+				"CrossesDevices",
+				"TooManyLinks",
+				"InvalidFilename",
+				"ArgumentListTooLong",
+				"Interrupted",
+				"Unsupported",
+				"UnexpectedEof",
+				"OutOfMemory",
+				"Other"
+			])).encode(writer22, value23[0]);
+		} else {
+			Island.writeVariant(writer22, 1);
+			Island.string.encode(writer22, value23[0]);
+		}
+	},
+	decode: (reader22) => {
+		return Island.variant<Wrapped>(reader22, [(reader23) => {
+			return {
+				tag: "Io",
+				0: Island.ioError(Island.names<ErrorKind>([
+					"NotFound",
+					"PermissionDenied",
+					"ConnectionRefused",
+					"ConnectionReset",
+					"HostUnreachable",
+					"NetworkUnreachable",
+					"ConnectionAborted",
+					"NotConnected",
+					"AddrInUse",
+					"AddrNotAvailable",
+					"NetworkDown",
+					"BrokenPipe",
+					"AlreadyExists",
+					"WouldBlock",
+					"NotADirectory",
+					"IsADirectory",
+					"DirectoryNotEmpty",
+					"ReadOnlyFilesystem",
+					"StaleNetworkFileHandle",
+					"InvalidInput",
+					"InvalidData",
+					"TimedOut",
+					"WriteZero",
+					"StorageFull",
+					"NotSeekable",
+					"QuotaExceeded",
+					"FileTooLarge",
+					"ResourceBusy",
+					"ExecutableFileBusy",
+					"Deadlock",
+					"CrossesDevices",
+					"TooManyLinks",
+					"InvalidFilename",
+					"ArgumentListTooLong",
+					"Interrupted",
+					"Unsupported",
+					"UnexpectedEof",
+					"OutOfMemory",
+					"Other"
+				])).decode(reader23)
+			};
+		}, (reader24) => {
+			return {
+				tag: "Plain",
+				0: Island.string.decode(reader24)
+			};
+		}]);
+	}
+}), () => {
+	const vt15 = impl10;
+	return {
+		...vt15,
+		Error: vt15,
+		Debug: impl8,
+		Display: impl9,
+		[Dyn.DROP_GLUE]: dropGlue5,
+		[Dyn.COPY_KEY]: "[crate]:43049"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 18446744073709551615n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Wrapped",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([{
+		name: "Io",
+		value: 0
+	}, {
+		name: "Plain",
+		value: 1
+	}], Isize.Debug, Isize.Hash)
+});
+Island.registerPayload("[identity]", Island.of<Wrapped>({
+	encode: (writer23, value24) => {
+		if (value24.tag === "Io") {
+			Island.writeVariant(writer23, 0);
+			Island.islandIoError(island).encode(writer23, value24[0]);
+		} else {
+			Island.writeVariant(writer23, 1);
+			Island.string.encode(writer23, value24[0]);
+		}
+	},
+	decode: (reader25) => {
+		return Island.variant<Wrapped>(reader25, [(reader26) => {
+			return {
+				tag: "Io",
+				0: Island.islandIoError(island).decode(reader26)
+			};
+		}, (reader27) => {
+			return {
+				tag: "Plain",
+				0: Island.string.decode(reader27)
+			};
+		}]);
+	}
+}), () => {
+	const vt16 = impl10;
+	return {
+		...vt16,
+		Error: vt16,
+		Debug: impl8,
+		Display: impl9,
+		[Dyn.DROP_GLUE]: dropGlue5,
+		[Dyn.COPY_KEY]: "[crate]:43049"
+	};
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 18446744073709551615n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_errors::Wrapped",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([{
+		name: "Io",
+		value: 0
+	}, {
+		name: "Plain",
+		value: 1
+	}], Isize.Debug, Isize.Hash)
+});

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -46,7 +46,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_2)
             }
             let called_closure_2: (crate.specialized_inherent.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.specialized_inherent.Selected<Swift.UInt8>.incremented
-            let incremented: RydshiftMirror.FnPointer<(crate.specialized_inherent.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 8154 }", []), called_closure_2)
+            let incremented: RydshiftMirror.FnPointer<(crate.specialized_inherent.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 8430 }", []), called_closure_2)
             do {
                 var value_4: RydshiftMirror.Arguments
                 let value_5 = incremented.function
@@ -72,7 +72,7 @@ extension crate {
             }
             do {
                 var value_9: RydshiftMirror.Arguments
-                let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.specialized_inherent.ConstSelected._output_ConstImpl8158())
+                let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.specialized_inherent.ConstSelected._output_ConstImpl8434())
                 let value_10: Swift.UInt = args_8._0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_10, formatter_4)
@@ -83,7 +83,7 @@ extension crate {
             }
             do {
                 var value_11: RydshiftMirror.Arguments
-                let args_10: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8158)
+                let args_10: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8434)
                 let value_12: Swift.UInt = args_10._0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_12, formatter_5)
@@ -94,7 +94,7 @@ extension crate {
             }
             do {
                 var value_13: RydshiftMirror.Arguments
-                let args_12: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.specialized_inherent.ConstSelected._output_ConstImpl8161())
+                let args_12: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.specialized_inherent.ConstSelected._output_ConstImpl8437())
                 let value_14: Swift.UInt = args_12._0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_14, formatter_6)
@@ -105,7 +105,7 @@ extension crate {
             }
             do {
                 var value_15: RydshiftMirror.Arguments
-                let args_14: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8161)
+                let args_14: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8437)
                 let value_16: Swift.UInt = args_14._0
                 let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_16, formatter_7)
@@ -140,21 +140,21 @@ extension crate.specialized_inherent.Selected where T == Swift.UInt16 {
 }
 
 extension crate.specialized_inherent.ConstSelected {
-    public static func _output_ConstImpl8158() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8158
+    public static func _output_ConstImpl8434() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8434
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8158: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8434: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (10 as Swift.UInt)
     })
 }
 
 extension crate.specialized_inherent.ConstSelected {
-    public static func _output_ConstImpl8161() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8161
+    public static func _output_ConstImpl8437() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.specialized_inherent.ConstSelected._OUTPUT_ConstImpl8437
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8161: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8437: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (20 as Swift.UInt)
     })
 }

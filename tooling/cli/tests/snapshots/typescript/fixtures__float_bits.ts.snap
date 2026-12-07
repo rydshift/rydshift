@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, F32, F64, Bool, Fmt, print, Island, Vec, Ordering, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, OrderingType, LocationType } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [bigint, number] = [F64.toBits(-0), F32.toBits(0)] satisfies [bigint, number];
@@ -121,15 +121,17 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$[crate]_101017, {
+	Vec.sortBy(values, pointed$[crate]_104990, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -224,9 +226,9 @@ export function main(): undefined {
 	print(v9);
 	return;
 }
-const pointed$[crate]_101017: {
-	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
+const pointed$[crate]_104990: {
+	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:101017", pointed$[crate]_101017);
+Island.registerValue("[crate]:104990", pointed$[crate]_104990);

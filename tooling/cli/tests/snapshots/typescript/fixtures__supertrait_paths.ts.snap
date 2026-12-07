@@ -1,34 +1,36 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Bool, RustString, Fmt, print, Cmp, unwinding, Tuple, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 56, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 75, 11);
 const panicSite2 = Location.at("tooling/fixtures/src/supertrait_paths.rs", 99, 5);
-export function tag<Self>(self: Self, dictionary1: DynBound<Self, {
-	"name"(arg0: Self): RustString;
-}, {
-	"name"(arg0: Self): RustString;
-}>, dictionary2: DynBound<Self, {
-	"tag"(arg0: Self): RustString;
-	readonly named: DynBound<Self, {
-		"name"(arg0: Self): RustString;
-	}, {
-		"name"(arg0: Self): RustString;
-	}>;
-}, {
-	"tag"(arg0: Self): RustString;
-	readonly named: DynBound<Self, {
-		"name"(arg0: Self): RustString;
-	}, {
-		"name"(arg0: Self): RustString;
-	}>;
-}>, drop0?: (value: Self) => void): RustString {
-	let v!: RustString;
+export type NamedRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
+export type MeasuredRecord<Self> = {
+	"size"(arg0: Self): number;
+};
+export type MeasuredObjectRecord<Self> = {
+	"size"(arg0: Self): number;
+};
+export type TaggedRecord<Self> = {
+	"tag"(arg0: Self): RustStringType;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+};
+export type TaggedObjectRecord<Self> = {
+	"tag"(arg0: Self): RustStringType;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+};
+export function tag<Self>(self: Self, dictionary1: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>, dictionary2: DynBound<Self, TaggedObjectRecord<Self>, TaggedRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString] = [dictionary1.name(self)] satisfies [RustString];
+	const args: [RustStringType] = [dictionary1.name(self)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["#", ""], args2, [{
 		arg: 0,
@@ -44,82 +46,60 @@ export function tag<Self>(self: Self, dictionary1: DynBound<Self, {
 	v = RustString.format(v2);
 	return v;
 }
-export function describe<Self>(self: Self, dictionary1: DynBound<Self, {
-	"name"(arg0: Self): RustString;
-}, {
-	"name"(arg0: Self): RustString;
-}>, dictionary2: DynBound<Self, {
-	"size"(arg0: Self): number;
-}, {
-	"size"(arg0: Self): number;
-}>, dictionary3: {
+export type ShapeRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+	readonly measured: DynBound<Self, MeasuredObjectRecord<Self>, MeasuredRecord<Self>>;
+	readonly Copy: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
+export type ShapeObjectRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+	readonly measured: DynBound<Self, MeasuredObjectRecord<Self>, MeasuredRecord<Self>>;
+	readonly Copy: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
+export function describe<Self>(self: Self, dictionary1: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>, dictionary2: DynBound<Self, MeasuredObjectRecord<Self>, MeasuredRecord<Self>>, dictionary3: {
 	readonly clone: (value: Self) => Self;
 }, dictionary4: {
-	readonly clone: (value: Self, at?: Location) => Self;
+	readonly clone: (value: Self, at?: LocationType) => Self;
 } & {
-	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
+	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
 }, dictionary5: {
-	"fmt"(value: Self, formatter: Formatter): unknown;
+	"fmt"(value: Self, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary6: DynBound<Self, {
-	"describe"(arg0: Self): RustString;
-	readonly named: DynBound<Self, {
-		"name"(arg0: Self): RustString;
-	}, {
-		"name"(arg0: Self): RustString;
-	}>;
-	readonly measured: DynBound<Self, {
-		"size"(arg0: Self): number;
-	}, {
-		"size"(arg0: Self): number;
-	}>;
-	readonly Copy: {
-		readonly clone: (value: Self, at?: Location) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: Location) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Self, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}, {
-	"describe"(arg0: Self): RustString;
-	readonly named: DynBound<Self, {
-		"name"(arg0: Self): RustString;
-	}, {
-		"name"(arg0: Self): RustString;
-	}>;
-	readonly measured: DynBound<Self, {
-		"size"(arg0: Self): number;
-	}, {
-		"size"(arg0: Self): number;
-	}>;
-	readonly Copy: {
-		readonly clone: (value: Self, at?: Location) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: Location) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: Location): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Self, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}>): RustString {
-	let v!: RustString;
+}, dictionary6: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number] = [dictionary1.name(self), dictionary2.size(self)] satisfies [RustString, number];
+	const args: [RustStringType, number] = [dictionary1.name(self), dictionary2.size(self)] satisfies [RustStringType, number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -149,6 +129,64 @@ export function describe<Self>(self: Self, dictionary1: DynBound<Self, {
 	v = RustString.format(v2);
 	return v;
 }
+export type SolidRecord<Self> = {
+	"volume"(arg0: Self): number;
+	readonly shape: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>;
+	readonly tagged: DynBound<Self, TaggedObjectRecord<Self>, TaggedRecord<Self>>;
+};
+export type SolidObjectRecord<Self> = {
+	"volume"(arg0: Self): number;
+	readonly shape: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>;
+	readonly tagged: DynBound<Self, TaggedObjectRecord<Self>, TaggedRecord<Self>>;
+};
+export type PartsRecord<
+	Self,
+	Associated0
+> = {
+	readonly part_0: {
+		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+	};
+	readonly part_1: {
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: LocationType) => OptionType<OrderingType>;
+	};
+	readonly part_2: {
+		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+};
+export type PartsObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly part_0: {
+		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
+	};
+	readonly part_1: {
+		readonly partialCmp: (left: Associated0, right: Associated0, at?: LocationType) => OptionType<OrderingType>;
+	};
+	readonly part_2: {
+		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+};
+export type DetailedRecord<
+	Self,
+	Associated0
+> = {
+	readonly parts: DynBound<Self, PartsObjectRecord<Self, Associated0>, PartsRecord<Self, Associated0>>;
+};
+export type DetailedObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly parts: DynBound<Self, PartsObjectRecord<Self, Associated0>, PartsRecord<Self, Associated0>>;
+};
 type Cube = {
 	0: number;
 };
@@ -156,13 +194,13 @@ export function clone(self: Cube): Cube {
 	const copy: Cube = self;
 	return { 0: copy[0] } satisfies Cube;
 }
-export function fmt(self: Cube, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Cube, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Cube", [self[0]], [I32.Debug]);
 }
 export function eq(self: Cube, other: Cube): boolean {
 	return self[0] === other[0];
 }
-export function name(self: Cube): RustString {
+export function name(self: Cube): RustStringType {
 	return RustString.from("cube");
 }
 export function size(self: Cube): number {
@@ -171,134 +209,33 @@ export function size(self: Cube): number {
 export function volume(self: Cube): number {
 	return I32.mul(I32.mul(self[0], self[0], panicSite0), self[0], panicSite0);
 }
-function secondSupertrait<T>(shape: T, dictionary1: {
-	"describe"(arg0: T): RustString;
-	readonly named: {
-		"name"(arg0: T): RustString;
-	};
-	readonly measured: {
-		"size"(arg0: T): number;
-	};
-	readonly Copy: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: T, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}): number {
+function secondSupertrait<T>(shape: T, dictionary1: ShapeRecord<T>): number {
 	return dictionary1.measured.size(shape);
 }
-function firstSupertrait<T>(shape: T, dictionary1: {
-	"describe"(arg0: T): RustString;
-	readonly named: {
-		"name"(arg0: T): RustString;
-	};
-	readonly measured: {
-		"size"(arg0: T): number;
-	};
-	readonly Copy: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: T, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}): RustString {
+function firstSupertrait<T>(shape: T, dictionary1: ShapeRecord<T>): RustStringType {
 	return dictionary1.named.name(shape);
 }
 function duplicate<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite1);
 }
-function copiedThrough<T>(shape: T, dictionary1: {
-	"describe"(arg0: T): RustString;
-	readonly named: {
-		"name"(arg0: T): RustString;
-	};
-	readonly measured: {
-		"size"(arg0: T): number;
-	};
-	readonly Copy: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: T, at?: Location) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: T, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}): [T, T] {
+function copiedThrough<T>(shape: T, dictionary1: ShapeRecord<T>): [T, T] {
 	const kept: T = dictionary1.Copy.clone(shape);
 	return [dictionary1.Copy.clone(kept), duplicate<T>(shape, dictionary1.Clone)] satisfies [T, T];
 }
-function twoSteps<T>(solid: T, dictionary1: {
-	"volume"(arg0: T): number;
-	readonly shape: {
-		"describe"(arg0: T): RustString;
-		readonly named: {
-			"name"(arg0: T): RustString;
-		};
-		readonly measured: {
-			"size"(arg0: T): number;
-		};
-		readonly Copy: {
-			readonly clone: (value: T, at?: Location) => T;
-		} & {
-			"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-		};
-		readonly Clone: {
-			readonly clone: (value: T, at?: Location) => T;
-		} & {
-			"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-		};
-		readonly Debug: {
-			"fmt"(value: T, formatter: Formatter): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	};
-	readonly tagged: {
-		"tag"(arg0: T): RustString;
-		readonly named: {
-			"name"(arg0: T): RustString;
-		};
-	};
-}): RustString {
-	let v!: RustString;
+function twoSteps<T>(solid: T, dictionary1: SolidRecord<T>): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number, RustString, number, T] = [
+	const args: [RustStringType, number, RustStringType, number, T] = [
 		dictionary1.shape.named.name(solid),
 		dictionary1.shape.measured.size(solid),
 		dictionary1.tagged.tag(solid),
 		dictionary1.volume(solid),
 		solid
-	] satisfies [RustString, number, RustString, number, T];
+	] satisfies [RustStringType, number, RustStringType, number, T];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
@@ -376,22 +313,7 @@ function twoSteps<T>(solid: T, dictionary1: {
 function inheritedProjection<
 	T,
 	Associated0 = unknown
->(part: Associated0, dictionary1: {
-	readonly parts: {
-		readonly part_0: {
-			readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
-		};
-		readonly part_1: {
-			readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
-		};
-		readonly part_2: {
-			readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
-		} & {
-			readonly isEq?: boolean | undefined;
-		};
-		readonly Part_drop?: ((value: Associated0) => void) | undefined;
-	};
-}, drop0?: (value: T) => void): Associated0 {
+>(part: Associated0, dictionary1: DetailedRecord<T, Associated0>, drop0?: (value: T) => void): Associated0 {
 	let live = true;
 	{
 		let unwound = false;
@@ -422,20 +344,7 @@ function inheritedProjection<
 function inheritedOrder<
 	Container,
 	Associated0 = unknown
->(left: Associated0, right: Associated0, dictionary1: {
-	readonly part_0: {
-		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
-	};
-	readonly part_1: {
-		readonly partialCmp: (left: Associated0, right: Associated0, at?: Location) => Option<OrderingType>;
-	};
-	readonly part_2: {
-		readonly eq: (left: Associated0, right: Associated0, at?: Location) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Container) => void): boolean {
+>(left: Associated0, right: Associated0, dictionary1: PartsRecord<Container, Associated0>, drop0?: (value: Container) => void): boolean {
 	{
 		let unwound2 = false;
 		try {
@@ -479,7 +388,7 @@ function inheritedOrder<
 export function main(): undefined {
 	const cube: Cube = { 0: 3 } satisfies Cube;
 	let v!: Arguments;
-	const args: [RustString, number] = [firstSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3)), secondSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [RustString, number];
+	const args: [RustStringType, number] = [firstSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3)), secondSupertrait<Cube>(cube, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [RustStringType, number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -523,7 +432,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [twoSteps<Cube>(cube, impl10(impl9(impl6, impl7, impl2, impl1, impl3), impl8(impl6)))] satisfies [RustString];
+	const args5: [RustStringType] = [twoSteps<Cube>(cube, impl10(impl9(impl6, impl7, impl2, impl1, impl3), impl8(impl6)))] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -568,7 +477,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [describe<Cube>(cube, impl6, impl7, impl2, impl1, impl3, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [RustString];
+	const args11: [RustStringType] = [describe<Cube>(cube, impl6, impl7, impl2, impl1, impl3, impl9(impl6, impl7, impl2, impl1, impl3))] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -584,35 +493,35 @@ export function main(): undefined {
 	print(v6);
 	return;
 }
-export const impl1 = { clone: (arg0: Cube, _at?: Location) => {
+export const impl1 = { clone: (arg0: Cube, _at?: LocationType): Cube => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Cube): Cube => {
 	const copy: Cube = value;
 	return { 0: copy[0] } satisfies Cube;
 } };
-export const impl3 = { fmt: (arg0: Cube, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Cube, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl5 = { eq: (arg0: Cube, arg1: Cube, _at?: Location) => {
+export const impl5 = { eq: (arg0: Cube, arg1: Cube, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { name: (arg0: Cube) => {
+export const impl6 = { name: (arg0: Cube): RustStringType => {
 	return name(arg0);
 } };
-export const impl7 = { size: (arg0: Cube) => {
+export const impl7 = { size: (arg0: Cube): number => {
 	return size(arg0);
 } };
 export function impl8(supertrait0: {
-	"name"(arg0: Cube): RustString;
+	"name"(arg0: Cube): RustStringType;
 }): {
-	"tag"(arg0: Cube): RustString;
+	"tag"(arg0: Cube): RustStringType;
 	readonly named: {
-		"name"(arg0: Cube): RustString;
+		"name"(arg0: Cube): RustStringType;
 	};
 } {
 	const record = {
-		tag: (arg0: Cube) => {
+		tag: (arg0: Cube): RustStringType => {
 			return tag<Cube>(arg0, supertrait0, record);
 		},
 		named: supertrait0
@@ -620,47 +529,47 @@ export function impl8(supertrait0: {
 	return record;
 }
 export function impl9(supertrait0: {
-	"name"(arg0: Cube): RustString;
+	"name"(arg0: Cube): RustStringType;
 }, supertrait1: {
 	"size"(arg0: Cube): number;
 }, supertrait2: {
-	readonly clone: (value: Cube, at?: Location) => Cube;
+	readonly clone: (value: Cube, at?: LocationType) => Cube;
 } & {
-	"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+	"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 }, supertrait3: {
-	readonly clone: (value: Cube, at?: Location) => Cube;
+	readonly clone: (value: Cube, at?: LocationType) => Cube;
 } & {
-	"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+	"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 }, supertrait4: {
-	"fmt"(value: Cube, formatter: Formatter): unknown;
+	"fmt"(value: Cube, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
-	"describe"(arg0: Cube): RustString;
+	"describe"(arg0: Cube): RustStringType;
 	readonly named: {
-		"name"(arg0: Cube): RustString;
+		"name"(arg0: Cube): RustStringType;
 	};
 	readonly measured: {
 		"size"(arg0: Cube): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: Cube, at?: Location) => Cube;
+		readonly clone: (value: Cube, at?: LocationType) => Cube;
 	} & {
-		"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+		"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 	};
 	readonly Clone: {
-		readonly clone: (value: Cube, at?: Location) => Cube;
+		readonly clone: (value: Cube, at?: LocationType) => Cube;
 	} & {
-		"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+		"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 	};
 	readonly Debug: {
-		"fmt"(value: Cube, formatter: Formatter): unknown;
+		"fmt"(value: Cube, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
 	const record2 = {
-		describe: (arg0: Cube) => {
+		describe: (arg0: Cube): RustStringType => {
 			return describe<Cube>(arg0, supertrait0, supertrait1, supertrait2, supertrait3, supertrait4, record2);
 		},
 		named: supertrait0,
@@ -672,68 +581,68 @@ export function impl9(supertrait0: {
 	return record2;
 }
 export function impl10(supertrait0: {
-	"describe"(arg0: Cube): RustString;
+	"describe"(arg0: Cube): RustStringType;
 	readonly named: {
-		"name"(arg0: Cube): RustString;
+		"name"(arg0: Cube): RustStringType;
 	};
 	readonly measured: {
 		"size"(arg0: Cube): number;
 	};
 	readonly Copy: {
-		readonly clone: (value: Cube, at?: Location) => Cube;
+		readonly clone: (value: Cube, at?: LocationType) => Cube;
 	} & {
-		"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+		"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 	};
 	readonly Clone: {
-		readonly clone: (value: Cube, at?: Location) => Cube;
+		readonly clone: (value: Cube, at?: LocationType) => Cube;
 	} & {
-		"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+		"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 	};
 	readonly Debug: {
-		"fmt"(value: Cube, formatter: Formatter): unknown;
+		"fmt"(value: Cube, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }, supertrait1: {
-	"tag"(arg0: Cube): RustString;
+	"tag"(arg0: Cube): RustStringType;
 	readonly named: {
-		"name"(arg0: Cube): RustString;
+		"name"(arg0: Cube): RustStringType;
 	};
 }): {
 	"volume"(arg0: Cube): number;
 	readonly shape: {
-		"describe"(arg0: Cube): RustString;
+		"describe"(arg0: Cube): RustStringType;
 		readonly named: {
-			"name"(arg0: Cube): RustString;
+			"name"(arg0: Cube): RustStringType;
 		};
 		readonly measured: {
 			"size"(arg0: Cube): number;
 		};
 		readonly Copy: {
-			readonly clone: (value: Cube, at?: Location) => Cube;
+			readonly clone: (value: Cube, at?: LocationType) => Cube;
 		} & {
-			"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+			"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 		};
 		readonly Clone: {
-			readonly clone: (value: Cube, at?: Location) => Cube;
+			readonly clone: (value: Cube, at?: LocationType) => Cube;
 		} & {
-			"cloneFrom"?(target: Cube, source: Cube, at?: Location): undefined;
+			"cloneFrom"?(target: Cube, source: Cube, at?: LocationType): undefined;
 		};
 		readonly Debug: {
-			"fmt"(value: Cube, formatter: Formatter): unknown;
+			"fmt"(value: Cube, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	};
 	readonly tagged: {
-		"tag"(arg0: Cube): RustString;
+		"tag"(arg0: Cube): RustStringType;
 		readonly named: {
-			"name"(arg0: Cube): RustString;
+			"name"(arg0: Cube): RustStringType;
 		};
 	};
 } {
 	const record3 = {
-		volume: (arg0: Cube) => {
+		volume: (arg0: Cube): number => {
 			return volume(arg0);
 		},
 		shape: supertrait0,
@@ -742,24 +651,76 @@ export function impl10(supertrait0: {
 	return record3;
 }
 export const impl11 = {
-	part_0: {
+	part_0: ({
 		...I32.Ord,
 		PartialEq: {
 			...I32.PartialEq,
 			isEq: true
 		},
 		PartialOrd: I32.PartialOrd
+	} satisfies {
+		readonly cmp: (left: number, right: number) => OrderingType;
+	} & {
+		readonly PartialEq: {
+			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: number): undefined;
+		};
+		readonly PartialOrd: {
+			readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
+		};
+	}) as {
+		readonly cmp: (left: number, right: number) => OrderingType;
+	} & {
+		readonly PartialEq: {
+			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: number): undefined;
+		};
+		readonly PartialOrd: {
+			readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
+		};
 	},
-	part_1: {
+	part_1: ({
 		...I32.PartialOrd,
 		PartialEq: {
 			...I32.PartialEq,
 			isEq: true
 		}
+	} satisfies {
+		readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
+	} & {
+		readonly PartialEq: {
+			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: number): undefined;
+		};
+	}) as {
+		readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
+	} & {
+		readonly PartialEq: {
+			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: number): undefined;
+		};
 	},
-	part_2: {
+	part_2: ({
 		...I32.PartialEq,
 		isEq: true
+	} satisfies {
+		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
+	}) as {
+		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
 	}
 };
 export function impl12(supertrait0: {
@@ -767,12 +728,13 @@ export function impl12(supertrait0: {
 		readonly cmp: (left: number, right: number) => OrderingType;
 	};
 	readonly part_1: {
-		readonly partialCmp: (left: number, right: number, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
 	};
 	readonly part_2: {
-		readonly eq: (left: number, right: number, at?: Location) => boolean;
+		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
 	};
 	readonly Part_drop?: ((value: number) => void) | undefined;
 }): {
@@ -781,12 +743,13 @@ export function impl12(supertrait0: {
 			readonly cmp: (left: number, right: number) => OrderingType;
 		};
 		readonly part_1: {
-			readonly partialCmp: (left: number, right: number, at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
 		};
 		readonly part_2: {
-			readonly eq: (left: number, right: number, at?: Location) => boolean;
+			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: number): undefined;
 		};
 		readonly Part_drop?: ((value: number) => void) | undefined;
 	};

@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, print, Vec, some, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_protocol.rs", 15, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_protocol.rs", 33, 63);
 type Countdown = {
 	from: number;
 };
-export function next(self: Countdown): Option<number> {
+export function next(self: Countdown): OptionType<number> {
 	if (self.from === 0) {
 		return null;
 	} else {
@@ -65,7 +65,7 @@ export function main(): undefined {
 		print(v2);
 	}
 	let v3!: Arguments;
-	const args5: [Option<number>] = [next(manual)] satisfies [Option<number>];
+	const args5: [OptionType<number>] = [next(manual)] satisfies [OptionType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["still there ", "\n"], args6, [{
 		arg: 0,
@@ -88,6 +88,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -127,6 +128,6 @@ export function main(): undefined {
 	print(v5);
 	return;
 }
-export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };

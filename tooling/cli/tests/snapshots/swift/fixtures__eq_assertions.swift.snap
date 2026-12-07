@@ -1,0 +1,186 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum eq_assertions {
+        public struct Loud {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl1: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public typealias Other = crate.eq_assertions.Loud
+
+            public static func eq(_ this: crate.eq_assertions.Loud, _ other: crate.eq_assertions.Loud, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.eq_assertions.Loud, _ other: crate.eq_assertions.Loud) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this._0 == other._0
+            }
+        }
+
+        public enum impl2: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public static func fmt(_ this: crate.eq_assertions.Loud, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt8 = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Loud"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl3: RydshiftMirror.EqWitness {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public static func assertReceiverIsTotalEq(_ this: crate.eq_assertions.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt8 = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("loud "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" asserts\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public enum impl4: RydshiftMirror.PartialOrdWitness {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public typealias Other = crate.eq_assertions.Loud
+
+            public static func partialCmp(_ this: crate.eq_assertions.Loud, _ other: crate.eq_assertions.Loud, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return try Self.partialCmp(this, other)
+            }
+
+            public static func partialCmp(_ this: crate.eq_assertions.Loud, _ other: crate.eq_assertions.Loud) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return Swift.Optional<RydshiftMirror.Ordering>.`some`(try crate.eq_assertions.impl5.cmp(this, other))
+            }
+        }
+
+        public enum impl5: RydshiftMirror.OrdWitness {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public typealias Comparing = crate.eq_assertions.impl4
+
+            public static func cmp(_ this: crate.eq_assertions.Loud, _ other: crate.eq_assertions.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
+                return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(this._0, other._0)
+            }
+        }
+
+        public struct Quiet {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl7: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.eq_assertions.Quiet
+
+            public typealias Other = crate.eq_assertions.Quiet
+
+            public static func eq(_ this: crate.eq_assertions.Quiet, _ other: crate.eq_assertions.Quiet, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.eq_assertions.Quiet, _ other: crate.eq_assertions.Quiet) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this._0 == other._0
+            }
+        }
+
+        public enum impl9: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.eq_assertions.Quiet
+
+            public static func fmt(_ this: crate.eq_assertions.Quiet, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt8 = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Quiet"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public protocol Keyed {
+            associatedtype Value
+
+            associatedtype Bound2: RydshiftMirror.PartialEqWitness where Bound2.Value == Value, Bound2.Other == Value
+        }
+
+        public enum impl10: crate.eq_assertions.Keyed {
+            public typealias Value = crate.eq_assertions.Loud
+
+            public typealias Bound2 = RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>
+        }
+
+        public static func through_eq<T, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
+            try RydshiftMirror.EqPartialEq<Witness2>.assertReceiverIsTotalEq(value)
+            return
+        }
+
+        public static func through_ord<T, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness3.Other == T, DropT.Value == T {
+            try RydshiftMirror.EqPartialEq<Witness3>.assertReceiverIsTotalEq(value)
+            return
+        }
+
+        public static func through_keyed<T, Witness1: crate.eq_assertions.Keyed, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, DropT.Value == T {
+            try crate.eq_assertions.through_eq(value, RydshiftMirror.EqPartialEq<Witness1.Bound2>.self, DropT.self)
+            return
+        }
+
+        public static func forwarded<T, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
+            try crate.eq_assertions.through_eq(value, RydshiftMirror.EqPartialEq<Witness2>.self, DropT.self)
+            try crate.eq_assertions.through_eq(value, RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<T, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<Witness2>>>.self, RydshiftMirror.NoGlue<T>.self)
+            return
+        }
+
+        public static func made() throws(RydshiftMirror.Panic) -> crate.eq_assertions.Loud {
+            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made\n")))
+            return crate.eq_assertions.Loud((9 as Swift.UInt8))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.eq_assertions.impl3.assertReceiverIsTotalEq(crate.eq_assertions.Loud((1 as Swift.UInt8)))
+            try crate.eq_assertions.impl3.assertReceiverIsTotalEq(try crate.eq_assertions.made())
+            try crate.eq_assertions.through_eq(crate.eq_assertions.Loud((2 as Swift.UInt8)), RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.through_ord(crate.eq_assertions.Loud((3 as Swift.UInt8)), crate.eq_assertions.impl5.self, crate.eq_assertions.impl4.self, RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.through_keyed(crate.eq_assertions.Loud((4 as Swift.UInt8)), crate.eq_assertions.impl10.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.forwarded(crate.eq_assertions.Loud((5 as Swift.UInt8)), RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.through_eq(crate.eq_assertions.Loud((6 as Swift.UInt8)), RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<crate.eq_assertions.Loud, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>>>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.through_eq(Swift.Optional<crate.eq_assertions.Loud>.`some`(crate.eq_assertions.Loud((7 as Swift.UInt8))), RydshiftMirror.EqPartialEq<RydshiftMirror.Option<crate.eq_assertions.Loud>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>>>.self, RydshiftMirror.NoGlue<Swift.Optional<crate.eq_assertions.Loud>>.self)
+            try crate.eq_assertions.through_eq(crate.eq_assertions.Quiet((8 as Swift.UInt8)), RydshiftMirror.EqPartialEq<crate.eq_assertions.impl7>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Quiet>.self)
+            try crate.eq_assertions.through_eq((3 as Swift.UInt8), RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            try RydshiftMirror.EqPartialEq<crate.eq_assertions.impl7>.assertReceiverIsTotalEq(crate.eq_assertions.Quiet((10 as Swift.UInt8)))
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<crate.eq_assertions.Loud> = RydshiftMirror.Vec<crate.eq_assertions.Loud>(elements: [crate.eq_assertions.Loud((11 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+                let value_1: RydshiftMirror.Vec<crate.eq_assertions.Loud> = temporary
+                let temporary_1: RydshiftMirror.Vec<crate.eq_assertions.Loud> = RydshiftMirror.Vec<crate.eq_assertions.Loud>(elements: [crate.eq_assertions.Loud((11 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+                let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<crate.eq_assertions.Loud>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>>>.eq(value_1, temporary_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/eq_assertions.rs", line: (76 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                let value_2: Swift.Bool = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Debug.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

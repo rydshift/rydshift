@@ -4,12 +4,13 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I8, I32, I128, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, Result, Tuple, Range, ref, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, IterType, Ref, FormatterType, RustStringType, CowType, TextIter, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/string_capacities.rs", 64, 14);
-const panicSite1 = Location.at("tooling/testground/src/string_capacities.rs", 66, 14);
-const panicSite2 = Location.at("tooling/testground/src/string_capacities.rs", 225, 10);
-const panicSite3 = Location.at("tooling/testground/src/string_capacities.rs", 227, 24);
-const panicSite4 = Location.at("tooling/testground/src/string_capacities.rs", 229, 32);
-function shown<T>(value: T, dictionary1: {
+const panicSite0 = Location.at("tooling/testground/src/string_capacities.rs", 21, 10);
+const panicSite1 = Location.at("tooling/testground/src/string_capacities.rs", 64, 14);
+const panicSite2 = Location.at("tooling/testground/src/string_capacities.rs", 66, 14);
+const panicSite3 = Location.at("tooling/testground/src/string_capacities.rs", 225, 10);
+const panicSite4 = Location.at("tooling/testground/src/string_capacities.rs", 227, 24);
+const panicSite5 = Location.at("tooling/testground/src/string_capacities.rs", 229, 32);
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): number | bigint {
 	{
@@ -33,7 +34,7 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function extendedBy<
+export function extendedBy<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -93,9 +94,9 @@ function extendedBy<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Ref<RustStringType>, item: Associated1): undefined;
-	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Ref<RustStringType>, item: Associated1, at?: LocationType): undefined;
+	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: I) => void): RustStringType {
 	let live = true;
 	{
@@ -107,7 +108,7 @@ function extendedBy<
 				text = value;
 			});
 			live = false;
-			dictionary2.extend(s, items, dictionary1, drop0);
+			dictionary2.extend(s, items, dictionary1, panicSite0, drop0);
 			return text;
 		} catch (thrown) {
 			unwound = true;
@@ -130,7 +131,7 @@ function extendedBy<
 		}
 	}
 }
-function growth(text: string): (number | bigint)[] {
+export function growth(text: string): (number | bigint)[] {
 	let string_: RustStringType = RustString.new();
 	return Iter.collectVec(Iter.map(Str.chars(text), (character: string): number | bigint => {
 		const string_2: Ref<RustStringType> = ref(() => {
@@ -145,12 +146,13 @@ function growth(text: string): (number | bigint)[] {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function room(): undefined {
+export function room(): undefined {
 	let v!: Arguments;
 	const args: [number | bigint, (number | bigint)[]] = [IntegerCrossing.wideHybrid(RustString.capacity(RustString.new())), Vec.map([
 		0,
@@ -228,6 +230,7 @@ function room(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -278,14 +281,14 @@ function room(): undefined {
 	}, (value7: RustStringType) => {
 		reserved = value7;
 	});
-	string_7.v = RustString.insert(string_7.v, IntegerCrossing.narrowHybrid(1), "🦀", panicSite0);
+	string_7.v = RustString.insert(string_7.v, IntegerCrossing.narrowHybrid(1), "🦀", panicSite1);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
 	const string_8: Ref<RustStringType> = ref(() => {
 		return reserved;
 	}, (value8: RustStringType) => {
 		reserved = value8;
 	});
-	string_8.v = RustString.insertStr(string_8.v, IntegerCrossing.narrowHybrid(0), "€", panicSite1);
+	string_8.v = RustString.insertStr(string_8.v, IntegerCrossing.narrowHybrid(0), "€", panicSite2);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
 	const string_9: Ref<RustStringType> = ref(() => {
 		return reserved;
@@ -306,6 +309,7 @@ function room(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -386,7 +390,7 @@ function room(): undefined {
 	print(v3);
 	return;
 }
-function gathered(): undefined {
+export function gathered(): undefined {
 	const chars: RustStringType = RustString.collectChars(Iter.map(Range.new<number>(0, 7), (_: number): string => {
 		return "a";
 	}));
@@ -416,6 +420,7 @@ function gathered(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -531,7 +536,7 @@ function gathered(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			const extended5: Ref<RustStringType> = value;
 			RustString.extendChars(extended5, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
@@ -564,7 +569,7 @@ function gathered(): undefined {
 	print(v2);
 	return;
 }
-function converted(): undefined {
+export function converted(): undefined {
 	const number_: number = 5;
 	let v!: Arguments;
 	let v2!: RustStringType;
@@ -868,7 +873,7 @@ function converted(): undefined {
 	print(v14);
 	return;
 }
-function remade(): undefined {
+export function remade(): undefined {
 	const text: string = "a-b-c-d-e-f-g-h-i-j";
 	let v!: Arguments;
 	const args: [(number | bigint)[]] = [Vec.map([
@@ -1017,7 +1022,7 @@ function remade(): undefined {
 	}, (value2: RustStringType) => {
 		text6 = value2;
 	});
-	string_2.v = RustString.truncate(string_2.v, IntegerCrossing.narrowCountHybrid(10), panicSite2);
+	string_2.v = RustString.truncate(string_2.v, IntegerCrossing.narrowCountHybrid(10), panicSite3);
 	const string_3: Ref<RustStringType> = ref(() => {
 		return text6;
 	}, (value3: RustStringType) => {
@@ -1031,7 +1036,7 @@ function remade(): undefined {
 	}, (value4: RustStringType) => {
 		text6 = value4;
 	});
-	const stringMutation2: [RustStringType, string] = RustString.remove(string_4.v, IntegerCrossing.narrowHybrid(0), panicSite3);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_4.v, IntegerCrossing.narrowHybrid(0), panicSite4);
 	string_4.v = stringMutation2[0];
 	const removed: string = stringMutation2[1];
 	const string_5: Ref<RustStringType> = ref(() => {
@@ -1052,7 +1057,7 @@ function remade(): undefined {
 	});
 	const stringMutation3: [RustStringType, IterType<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(RangeTo.new(2), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
-	}), panicSite4);
+	}), panicSite5);
 	string_6.v = stringMutation3[0];
 	const drained: RustStringType = RustString.collectChars(stringMutation3[1]);
 	let v5!: Arguments;

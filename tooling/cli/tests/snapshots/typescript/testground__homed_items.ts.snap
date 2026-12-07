@@ -1,0 +1,328 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, Bool, RustString, Fmt, print, Vec, err, panicLiteral, unwinding, Iter, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
+import { Error_, drop } from "./homed_items/errors.ts";
+import { formatted } from "./homed_items/formatting.ts";
+import { written } from "./homed_items/offsets.ts";
+import { scaler } from "./homed_items/scaling.ts";
+import type { ErrorImpl } from "./homed_items/errors.ts";
+import type { OffsetFormat } from "./homed_items/offsets.ts";
+const panicSite0 = Location.at("tooling/testground/src/homed_items.rs", 118, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+function dropGlue1(value: ErrorImpl): void {
+	drop(value);
+}
+function dropGlue0(value: Error_): void {
+	dropGlue1(value.inner);
+}
+export type Version = {
+	0: number;
+};
+export const Version = { eq: function(self: Version, other: number): boolean {
+	return self[0] === other;
+} };
+export function eq(self: Version, other: Version): boolean {
+	return self[0] === other[0];
+}
+export function failed(line: number | bigint): ResultType<number, Error_> {
+	return err(Error_.at(line));
+}
+export type NamedRecord<Self> = {
+	readonly NAMES: () => string[] | SliceMut<string>;
+};
+var NAMESCell: {
+	v: string[] | SliceMut<string>;
+} | undefined;
+export function NAMES(): string[] | SliceMut<string> {
+	if (NAMESCell === void 0) {
+		NAMESCell = { v: ["byte"] satisfies string[] };
+	}
+	return NAMESCell.v;
+}
+var NAMES2Cell: {
+	v: string[] | SliceMut<string>;
+} | undefined;
+export function NAMES2(): string[] | SliceMut<string> {
+	if (NAMES2Cell === void 0) {
+		NAMES2Cell = { v: ["short", "half"] satisfies string[] };
+	}
+	return NAMES2Cell.v;
+}
+var NAMES3Cell: {
+	v: string[] | SliceMut<string>;
+} | undefined;
+export function NAMES3(): string[] | SliceMut<string> {
+	if (NAMES3Cell === void 0) {
+		NAMES3Cell = { v: [] satisfies string[] };
+	}
+	return NAMES3Cell.v;
+}
+var NAMES4Cell: {
+	v: string[] | SliceMut<string>;
+} | undefined;
+export function NAMES4(): string[] | SliceMut<string> {
+	if (NAMES4Cell === void 0) {
+		NAMES4Cell = { v: [
+			"flag",
+			"switch",
+			"bit"
+		] satisfies string[] };
+	}
+	return NAMES4Cell.v;
+}
+export function names<T>(dictionary1: NamedRecord<T>, drop0?: (value: T) => void): RustStringType {
+	return RustString.joinBorrowed(dictionary1.NAMES(), "/", { borrow: (value: string) => {
+		return value;
+	} });
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustStringType, RustStringType] = [written({ hours: 5 } satisfies OffsetFormat), formatted(-3)] satisfies [RustStringType, RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let patternValue: ResultType<number, Error_> = failed(12);
+	let matched: boolean = false;
+	let value!: number;
+	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [number] = [value] satisfies [number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["value ", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let error!: Error_;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		{
+			let unwound = false;
+			try {
+				matched = true;
+				let v3!: Arguments;
+				const args5: [number | bigint] = [Error_.line(error)] satisfies [number | bigint];
+				const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+				v3 = Fmt.compose(["failed at ", "\n"], args6, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v3);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(error);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(error);
+				}
+			}
+		}
+	}
+	if (!matched) {
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const triple: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = scaler(3);
+	let v4!: Arguments;
+	const args7: [number, number] = [triple(4, panicSite0, Location.stdAt(stdSite0)), Iter.sum(Vec.iter(Vec.map([1, 2] satisfies number[], scaler(5))), U32)] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const version: Version = { 0: 2 } satisfies Version;
+	let v5!: Arguments;
+	const args9: [boolean, boolean, boolean] = [
+		Version.eq(version, 2),
+		eq(version, { 0: 2 } satisfies Version),
+		eq(version, { 0: 3 } satisfies Version)
+	] satisfies [boolean, boolean, boolean];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Bool.Display.fmt),
+		Fmt.arg(args9[1], Bool.Display.fmt),
+		Fmt.arg(args9[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustStringType, RustStringType, RustStringType, RustStringType] = [
+		names<number>(impl3),
+		names<number>(impl4),
+		names<RustStringType>(impl5),
+		names<boolean>(impl6)
+	] satisfies [RustStringType, RustStringType, RustStringType, RustStringType];
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], RustString.Display.fmt),
+		Fmt.arg(args11[1], RustString.Display.fmt),
+		Fmt.arg(args11[2], RustString.Display.fmt),
+		Fmt.arg(args11[3], RustString.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" [",
+		"] ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	return;
+}
+export const impl1 = { eq: (arg0: Version, arg1: Version, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { NAMES };
+export const impl4 = { NAMES: NAMES2 };
+export const impl5 = { NAMES: NAMES3 };
+export const impl6 = { NAMES: NAMES4 };

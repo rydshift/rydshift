@@ -63,23 +63,17 @@ function dropGlue2<
 		throw continueUnwinding(failure);
 	}
 }
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	"describe"(arg0: Self): RustStringType;
+	readonly SIDES: () => number;
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
 export function describe<Self>(self: Self, dictionary1: {
 	"fmt"(value: Self, formatter: FormatterType): unknown;
-}, dictionary2: DynBound<Self, {
-	"area"(arg0: Self): number;
-	"describe"(arg0: Self): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	};
-}, {
-	"area"(arg0: Self): number;
-	"describe"(arg0: Self): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	};
-}>, drop0?: (value: Self) => void): RustStringType {
+}, dictionary2: ShapeRecord<Self>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, number, Self] = [
@@ -135,10 +129,10 @@ export function describe<Self>(self: Self, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Square = {
+export type Square = {
 	0: number;
 };
-type Triangle = {
+export type Triangle = {
 	0: number;
 	1: number;
 };
@@ -235,14 +229,7 @@ export function SIDES2(): number {
 	}
 	return SIDES2Cell.v;
 }
-function show<S>(shape: S, dictionary1: {
-	"area"(arg0: S): number;
-	"describe"(arg0: S): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: S, formatter: FormatterType): unknown;
-	};
-}, drop0?: (value: S) => void): RustStringType {
+export function show<S>(shape: S, dictionary1: ShapeRecord<S>, drop0?: (value: S) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, S] = [dictionary1.describe(shape), shape] satisfies [RustStringType, S];
@@ -275,7 +262,7 @@ function show<S>(shape: S, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Wrapper<T> = {
+export type Wrapper<T> = {
 	0: T;
 };
 export function fmt3<T>(self: Wrapper<T>, formatter: FormatterType, dictionary1: {
@@ -298,6 +285,12 @@ export function fmt3<T>(self: Wrapper<T>, formatter: FormatterType, dictionary1:
 	}]);
 	return Formatter.writeFmt(s, v);
 }
+export type DescribeRecord<Self> = {
+	"text"(arg0: Self): RustStringType;
+};
+export type DescribeObjectRecord<Self> = {
+	"text"(arg0: Self): RustStringType;
+};
 export function text<T>(self: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
@@ -319,7 +312,7 @@ export function text<T>(self: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Meters = {
+export type Meters = {
 	0: number;
 };
 export function fmt4(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -334,14 +327,14 @@ export function from(value: number): Meters {
 export function from2(value: string): Meters {
 	return { 0: Number(IntegerCrossing.wideHybrid(Str.len(value))) } satisfies Meters;
 }
-type Feet = {
+export type Feet = {
 	0: number;
 };
 export function eq2(self: Meters, other: Feet): boolean {
 	const difference: number = self[0] - other[0] * .3048;
 	return difference < .001 && difference > -.001;
 }
-function convert<
+export function convert<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -447,6 +440,20 @@ export function fmt6<T>(self: Holder<T>, f: FormatterType, dictionary1: {
 		Vec.Debug(impl12)
 	]);
 }
+export type ContainerRecord<
+	Self,
+	Associated0
+> = {
+	"first"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ContainerObjectRecord<
+	Self,
+	Associated0
+> = {
+	"first"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 export type Pair = {
 	0: number;
 	1: number;
@@ -457,13 +464,10 @@ export function first(self: Pair): number {
 export function first2(self: Wrapper<string>): RustStringType {
 	return RustString.toUppercase(self[0]);
 }
-function firstTwice<
+export function firstTwice<
 	C,
 	Associated0 = unknown
->(container: C, dictionary1: {
-	"first"(arg0: C): Associated0;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: C) => void): [Associated0, Associated0] {
+>(container: C, dictionary1: ContainerRecord<C, Associated0>, drop0?: (value: C) => void): [Associated0, Associated0] {
 	const held: Associated0 = dictionary1.first(container);
 	let s!: Associated0;
 	let live = true;
@@ -494,12 +498,13 @@ function firstTwice<
 	}
 	return [held, s] satisfies [Associated0, Associated0];
 }
-function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
@@ -519,26 +524,25 @@ function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	}
 	return dictionary3.clone(best);
 }
-export function doubled<Self>(self: Self, dictionary1: DynBound<Self, {
+export type WeightRecord<Self> = {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
-}, {
+};
+export type WeightObjectRecord<Self> = {
 	"weight"(arg0: Self): number;
 	"doubled"(arg0: Self): number;
-}>, drop0?: (value: Self) => void): number {
+};
+export function doubled<Self>(self: Self, dictionary1: DynBound<Self, WeightObjectRecord<Self>, WeightRecord<Self>>, drop0?: (value: Self) => void): number {
 	return I32.mul(dictionary1.weight(self), 2, panicSite5);
 }
-type Parcel = {
+export type Parcel = {
 	0: number;
 };
 export function weight(self: Parcel): number {
 	return self[0];
 }
-export function weight2<T>(self: T[], dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:131510:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+export function weight2<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): number {
+	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -546,10 +550,7 @@ export function weight2<T>(self: T[], dictionary1: {
 		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]), I32);
 }
-export function weight3<T>(self: OptionType<T>, dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
+export function weight3<T>(self: OptionType<T>, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): number {
 	let matched: boolean = false;
 	let inner!: T;
 	if (!matched && true && self !== null && (inner = unwrapSome<T>(self), true)) {
@@ -562,34 +563,19 @@ export function weight3<T>(self: OptionType<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function doubled2<T>(self: OptionType<T>, dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
+export function doubled2<T>(self: OptionType<T>, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): number {
 	return I32.mul(weight3<T>(self, dictionary1, drop0), 20, panicSite6);
 }
-export function weight4<T>(self: T, dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
+export function weight4<T>(self: T, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): number {
 	return I32.add(dictionary1.weight(self), 1, panicSite7);
 }
 export function weight5<
 	First,
 	Second
->(self: [First, Second], dictionary2: {
-	"weight"(arg0: First): number;
-	"doubled"(arg0: First): number;
-}, dictionary3: {
-	"weight"(arg0: Second): number;
-	"doubled"(arg0: Second): number;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
+>(self: [First, Second], dictionary2: WeightRecord<First>, dictionary3: WeightRecord<Second>, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
 	return I32.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite8);
 }
-function weigh<T>(value: T, dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): RustStringType {
+export function weigh<T>(value: T, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
@@ -641,7 +627,19 @@ function weigh<T>(value: T, dictionary1: {
 		}
 	}
 }
-type Celsius = {
+export type RenderRecord<
+	Self,
+	Target
+> = {
+	"render"(arg0: Self): Target;
+};
+export type RenderObjectRecord<
+	Self,
+	Target
+> = {
+	"render"(arg0: Self): Target;
+};
+export type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
@@ -666,7 +664,7 @@ export function render2(self: Celsius): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function renderBoth<T>(value: T, dictionary1: {
+export function renderBoth<T>(value: T, dictionary1: {
 	"render"(arg0: T): number;
 }, dictionary2: {
 	"render"(arg0: T): RustStringType;
@@ -705,7 +703,11 @@ function renderBoth<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Token = {
+export type MakeRecord<Self> = {
+	"make"(arg0: number): Self;
+	readonly LIMIT: () => number;
+};
+export type Token = {
 	id: number;
 };
 export function clone3(self: Token): Token {
@@ -732,21 +734,19 @@ export function LIMIT(): number {
 	}
 	return LIMITCell.v;
 }
-function makeAll<T>(dictionary1: {
-	"make"(arg0: number): T;
-	readonly LIMIT: () => number;
-}, dictionary2: {
+export function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
-	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:131738:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -827,10 +827,10 @@ function makeAll<T>(dictionary1: {
 		}
 	}
 }
-type Selected<T> = {
+export type Selected<T> = {
 	0: T;
 };
-const Selected = {
+export const Selected = {
 	take: function(self: Selected<number>): number {
 		return self[0];
 	},
@@ -1041,6 +1041,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::impl_choice::Counted",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1187,6 +1188,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::impl_choice::Parcel",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1195,6 +1197,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::impl_choice::Parcel",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1261,6 +1264,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<testground::impl_choice::Parcel>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1281,6 +1285,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<testground::impl_choice::Parcel>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1347,6 +1352,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::impl_choice::Token",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1386,7 +1392,7 @@ export function main(): undefined {
 	}["call"] = Selected.add;
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"] = pointed$[crate]_132315;
+	}["call"] = pointed$[crate]_140281;
 	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
 	let v11!: Arguments;
 	const args21: [number, number, number | bigint] = [
@@ -1401,6 +1407,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1516,9 +1523,7 @@ export function impl4<T>(dictionary1: {
 }
 export function impl5<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
-}, drop0?: (value: T) => void): {
-	"text"(arg0: T): RustStringType;
-} {
+}, drop0?: (value: T) => void): DescribeRecord<T> {
 	const record4 = { text: (arg0: T): RustStringType => {
 		return text<T>(arg0, dictionary1, drop0);
 	} };
@@ -1587,10 +1592,7 @@ export const impl18 = {
 		return doubled<Parcel>(arg0, impl18);
 	}
 };
-export function impl19<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, layout0: SortLayout, drop0?: (value: T) => void): {
+export function impl19<T>(dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): {
 	"weight"(arg0: T[]): number;
 	"doubled"(arg0: T[]): number;
 } {
@@ -1606,10 +1608,7 @@ export function impl19<T>(dictionary1: {
 	};
 	return record7;
 }
-export function impl20<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): {
+export function impl20<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: OptionType<T>): number;
 	"doubled"(arg0: OptionType<T>): number;
 } {
@@ -1623,10 +1622,7 @@ export function impl20<T>(dictionary1: {
 	};
 	return record8;
 }
-export function impl21<T>(dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, drop0?: (value: T) => void): {
+export function impl21<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 } {
@@ -1643,13 +1639,7 @@ export function impl21<T>(dictionary1: {
 export function impl22<
 	First,
 	Second
->(dictionary2: {
-	"weight"(arg0: First): number;
-	"doubled"(arg0: First): number;
-}, dictionary3: {
-	"weight"(arg0: Second): number;
-	"doubled"(arg0: Second): number;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+>(dictionary2: WeightRecord<First>, dictionary3: WeightRecord<Second>, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
 	"weight"(arg0: [First, Second]): number;
 	"doubled"(arg0: [First, Second]): number;
 } {
@@ -1689,38 +1679,38 @@ export const impl30 = {
 	},
 	LIMIT
 };
-(function<T>(self: T[], dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:131510:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): number => {
-			return dictionary1.weight(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
-})(void 0 as never, impl18, {
-	size: 4,
-	align: 4,
-	copy: false,
-	freeze: true,
-	name: "testground::impl_choice::Parcel",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<T>(self: T[], dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:131510:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): number => {
-			return dictionary1.weight(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
-})(void 0 as never, impl20<Parcel>(impl18), {
+(function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
+})<OptionType<Parcel>>(void 0 as never, impl20<Parcel>(impl18), {
 	size: 8,
 	align: 4,
 	niche: {
@@ -1731,6 +1721,7 @@ export const impl30 = {
 	},
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name: "core::option::Option<testground::impl_choice::Parcel>",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([{
@@ -1741,40 +1732,105 @@ export const impl30 = {
 		value: 1
 	}], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:[crate]:4003", function<T>(self: T[], dictionary1: {
-	"weight"(arg0: T): number;
-	"doubled"(arg0: T): number;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:131510:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): number => {
-			return dictionary1.weight(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
+(function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
+})<Parcel>(void 0 as never, impl18, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::impl_choice::Parcel",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:4436", function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
 } as never);
-(function<T>(dictionary1: {
-	"make"(arg0: number): T;
-	readonly LIMIT: () => number;
-}, dictionary2: {
+(function<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:131738:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: number): T => {
+			return dictionary1.make(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
+	}["call"], (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
 	}["call"]];
-})(impl30, impl27, {
+})<Token>(impl30, impl27, {
 	...impl29,
 	isEq: false
 }, impl26, {
@@ -1782,25 +1838,30 @@ Island.registerMaker("values:[crate]:4003", function<T>(self: T[], dictionary1: 
 	align: 4,
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name: "testground::impl_choice::Token",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4036", function<T>(dictionary1: {
-	"make"(arg0: number): T;
-	readonly LIMIT: () => number;
-}, dictionary2: {
+Island.registerMaker("values:[crate]:4469", function<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:131738:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: number): T => {
+			return dictionary1.make(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
+	}["call"], (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1808,9 +1869,9 @@ Island.registerMaker("values:[crate]:4036", function<T>(dictionary1: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
 	}["call"]];
 } as never);
-const pointed$[crate]_132315: {
+const pointed$[crate]_140281: {
 	"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("[crate]:132315", pointed$[crate]_132315);
+Island.registerValue("[crate]:140281", pointed$[crate]_140281);

@@ -13,12 +13,48 @@ const panicSite4 = Location.at("tooling/testground/src/crossed_views.rs", 56, 6)
 const panicSite5 = Location.at("tooling/testground/src/crossed_views.rs", 77, 9);
 const panicSite6 = Location.at("tooling/testground/src/crossed_views.rs", 79, 9);
 const panicSite7 = Location.at("tooling/testground/src/crossed_views.rs", 80, 9);
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_82628(base, by);
+	return closureOf$[crate]_87674(base, by);
 }
-type Holder<F> = {
+export type ViewingRecord<
+	Self,
+	F
+> = {
+	"label"(arg0: Self): number;
+	readonly AsRef: {
+		"asRef"(value: Self): F;
+	};
+	readonly PartialEq: {
+		readonly eq: (left: Self, right: F, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Self): undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export type ViewingObjectRecord<
+	Self,
+	F
+> = {
+	"label"(arg0: Self): number;
+	readonly AsRef: {
+		"asRef"(value: Self): F;
+	};
+	readonly PartialEq: {
+		readonly eq: (left: Self, right: F, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Self): undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export type Holder<F> = {
 	0: F;
 	1: number;
 };
@@ -53,7 +89,7 @@ export function label<F extends {
 }["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
 	return self[1];
 }
-function viewed<F extends {
+export function viewed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"label"(arg0: unknown): number;
@@ -68,12 +104,13 @@ function viewed<F extends {
 		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: unknown): undefined;
 	};
 	readonly Display: {
 		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, drop0?: (value: F) => void): RustStringType {
@@ -90,12 +127,13 @@ function viewed<F extends {
 			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -117,12 +155,13 @@ function viewed<F extends {
 			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -141,12 +180,13 @@ function viewed<F extends {
 			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
@@ -163,12 +203,13 @@ function viewed<F extends {
 			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>] = [
@@ -189,12 +230,13 @@ function viewed<F extends {
 			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>];
@@ -213,12 +255,13 @@ function viewed<F extends {
 					"eq"(left: unknown, right: F, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
+					"assertReceiverIsTotalEq"?(value: unknown): undefined;
 				};
 				readonly Display: {
 					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>, formatter: FormatterType): unknown;
@@ -282,7 +325,7 @@ function viewed<F extends {
 	v = RustString.format(v2);
 	return v;
 }
-function boxedViewed<F extends {
+export function boxedViewed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"label"(arg0: unknown): number;
@@ -297,12 +340,13 @@ function boxedViewed<F extends {
 		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: unknown): undefined;
 	};
 	readonly Display: {
 		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, drop0?: (value: F) => void): boolean {
@@ -325,12 +369,13 @@ function boxedViewed<F extends {
 							"eq"(left: unknown, right: F, at?: LocationType): boolean;
 						} & {
 							readonly isEq?: boolean | undefined;
+							"assertReceiverIsTotalEq"?(value: unknown): undefined;
 						};
 						readonly Display: {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
@@ -365,7 +410,7 @@ function boxedViewed<F extends {
 		}
 	}
 }
-function standard<F extends {
+export function standard<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(view: DynType<{
 	"asRef"(left: unknown): F;
@@ -374,7 +419,7 @@ function standard<F extends {
 		"asRef"(left: unknown): F;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, compared: DynType<({
@@ -388,7 +433,7 @@ function standard<F extends {
 		readonly isEq?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, drop0?: (value: F) => void): [number, boolean] {
@@ -399,7 +444,7 @@ function standard<F extends {
 			"asRef"(left: unknown): F;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -415,14 +460,14 @@ function standard<F extends {
 			readonly isEq?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
 	})).eq(compared, other)] satisfies [number, boolean];
 }
-function through<
+export function through<
 	U,
 	T
 >(value: T, dictionary2: {
@@ -462,6 +507,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -518,6 +564,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -582,12 +629,13 @@ export function main(): undefined {
 			}["call"], at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -602,6 +650,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -679,7 +728,7 @@ export function main(): undefined {
 			}["call"];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -689,6 +738,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -713,6 +763,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -764,12 +815,13 @@ export function main(): undefined {
 			}["call"], at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: unknown): undefined;
 		};
 		readonly Display: {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -779,6 +831,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_views::Holder<testground::crossed_views::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -812,7 +865,7 @@ export function main(): undefined {
 			}["call"];
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Dyn.viewed(dyn, {
@@ -838,12 +891,13 @@ export function main(): undefined {
 				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
+				"assertReceiverIsTotalEq"?(value: unknown): undefined;
 			};
 			readonly Display: {
 				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -868,12 +922,13 @@ export function main(): undefined {
 						}["call"], at?: LocationType): boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
+						"assertReceiverIsTotalEq"?(value: unknown): undefined;
 					};
 					readonly Display: {
 						"fmt"(value: unknown, formatter: FormatterType): unknown;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>) => {
@@ -894,7 +949,7 @@ export function main(): undefined {
 				}["call"];
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -919,12 +974,13 @@ export function main(): undefined {
 				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
+				"assertReceiverIsTotalEq"?(value: unknown): undefined;
 			};
 			readonly Display: {
 				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>>(object_, { asRef: (value: DynType<{
@@ -944,12 +1000,13 @@ export function main(): undefined {
 				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
+				"assertReceiverIsTotalEq"?(value: unknown): undefined;
 			};
 			readonly Display: {
 				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -971,12 +1028,13 @@ export function main(): undefined {
 				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
+				"assertReceiverIsTotalEq"?(value: unknown): undefined;
 			};
 			readonly Display: {
 				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>): void => {
@@ -1058,6 +1116,7 @@ export function impl1<F extends {
 	readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Holder<F>): undefined;
 } {
 	const record2 = { eq: (arg0: Holder<F>, arg1: F, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
@@ -1080,6 +1139,7 @@ export function impl3<F extends {
 	readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Holder<F>): undefined;
 }, supertrait2: {
 	"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 }, drop0?: (value: F) => void): {
@@ -1091,6 +1151,7 @@ export function impl3<F extends {
 		readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Holder<F>): undefined;
 	};
 	readonly Display: {
 		"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
@@ -1106,16 +1167,16 @@ export function impl3<F extends {
 	};
 	return record4;
 }
-const closureOf$[crate]_82628 = (base2: number, by2: number): {
+const closureOf$[crate]_87674 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:82628", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:87674", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:82628", Island.of<[number, number]>({
+Island.registerClosure("[crate]:87674", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1123,4 +1184,4 @@ Island.registerClosure("[crate]:82628", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_82628);
+}), closureOf$[crate]_87674);

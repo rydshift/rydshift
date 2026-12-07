@@ -4,14 +4,20 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, RangeFullType, SliceMut, RangeToType, RangeToInclusiveType, BoundType, SliceIndexRecord, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/index_bounds.rs", 21, 15);
-const panicSite1 = Location.at("tooling/testground/src/index_bounds.rs", 31, 14);
-const panicSite2 = Location.at("tooling/testground/src/index_bounds.rs", 65, 24);
-const panicSite3 = Location.at("tooling/testground/src/index_bounds.rs", 74, 37);
-function got<
+const panicSite0 = Location.at("tooling/testground/src/index_bounds.rs", 22, 15);
+const panicSite1 = Location.at("tooling/testground/src/index_bounds.rs", 32, 14);
+const panicSite2 = Location.at("tooling/testground/src/index_bounds.rs", 70, 39);
+const panicSite3 = Location.at("tooling/testground/src/index_bounds.rs", 70, 49);
+const panicSite4 = Location.at("tooling/testground/src/index_bounds.rs", 70, 62);
+const panicSite5 = Location.at("tooling/testground/src/index_bounds.rs", 97, 24);
+const panicSite6 = Location.at("tooling/testground/src/index_bounds.rs", 106, 37);
+const panicSite7 = Location.at("tooling/testground/src/index_bounds.rs", 57, 5);
+export function got<
 	I,
 	Associated0 = unknown
->(values: number[] | SliceMut<number>, index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>>, dictionary2: {
+>(values: number[] | SliceMut<number>, index2: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
 	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -22,13 +28,13 @@ function got<
 		try {
 			const s: number[] | SliceMut<number> = values;
 			live = false;
-			return dictionary1.get(s, index);
+			return dictionary1.get(s, index2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			});
@@ -37,30 +43,32 @@ function got<
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			}
 		}
 	}
 }
-function gotText<
+export function gotText<
 	I,
 	Associated0 = unknown
->(text: string, index: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>>, drop0?: (value: I) => void): OptionType<Associated0> {
+>(text: string, index2: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>> & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): OptionType<Associated0> {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			const s: string = text;
 			live = false;
-			return dictionary1.get(s, index);
+			return dictionary1.get(s, index2);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			});
@@ -69,18 +77,18 @@ function gotText<
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			}
 		}
 	}
 }
-function indexed<
+export function indexed<
 	C,
 	I,
 	Associated0 = unknown
->(container: C, index: I, dictionary2: {
+>(container: C, index2: I, dictionary2: {
 	readonly index: (left: C, right: I, at?: LocationType) => Associated0;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
@@ -91,13 +99,13 @@ function indexed<
 		try {
 			const s: C = container;
 			live = false;
-			return dictionary2.index(s, index, panicSite0);
+			return dictionary2.index(s, index2, panicSite0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop1 !== void 0) {
-						drop1(index);
+						drop1(index2);
 					}
 				}
 			});
@@ -106,14 +114,16 @@ function indexed<
 			if (!unwound) {
 				if (live) {
 					if (drop1 !== void 0) {
-						drop1(index);
+						drop1(index2);
 					}
 				}
 			}
 		}
 	}
 }
-function replaced<I>(values: number[] | SliceMut<number>, index: I, value: number, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, number, Ref<number>>, drop0?: (value: I) => void): undefined {
+export function replaced<I>(values: number[] | SliceMut<number>, index2: I, value: number, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, number, Ref<number>> & {
+	readonly Output_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: I) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -121,7 +131,7 @@ function replaced<I>(values: number[] | SliceMut<number>, index: I, value: numbe
 			let place!: Ref<number>;
 			const s: number[] | SliceMut<number> = values;
 			live = false;
-			let patternValue: OptionType<Ref<number>> = dictionary1.getMut(s, index);
+			let patternValue: OptionType<Ref<number>> = dictionary1.getMut(s, index2);
 			if (true && patternValue !== null && (place = patternValue, true)) {
 				place.v = value;
 				return;
@@ -131,7 +141,7 @@ function replaced<I>(values: number[] | SliceMut<number>, index: I, value: numbe
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			});
@@ -140,22 +150,22 @@ function replaced<I>(values: number[] | SliceMut<number>, index: I, value: numbe
 			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
-						drop0(index);
+						drop0(index2);
 					}
 				}
 			}
 		}
 	}
 }
-function filled<
+export function filled<
 	C,
 	I
->(container: C | Ref<C>, index: I, value: number, dictionary2: {
+>(container: C | Ref<C>, index2: I, value: number, dictionary2: {
 	"indexMut"(left: C | Ref<C>, right: I, at?: LocationType): number[] | SliceMut<number>;
 }, dictionary3: {
 	readonly index: (left: C, right: I, at?: LocationType) => number[];
 } & {
-	readonly Output_drop?: ((value: number[]) => void) | undefined;
+	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: C) => void, drop1?: (value: I) => void): undefined {
 	let live = true;
 	{
@@ -163,14 +173,14 @@ function filled<
 		try {
 			const s: C | Ref<C> = container;
 			live = false;
-			Vec.fill(dictionary2.indexMut(s, index, panicSite1), value, U32.Clone);
+			Vec.fill(dictionary2.indexMut(s, index2, panicSite1), value, U32.Clone);
 			return;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
 					if (drop1 !== void 0) {
-						drop1(index);
+						drop1(index2);
 					}
 				}
 			});
@@ -179,7 +189,63 @@ function filled<
 			if (!unwound) {
 				if (live) {
 					if (drop1 !== void 0) {
-						drop1(index);
+						drop1(index2);
+					}
+				}
+			}
+		}
+	}
+}
+export type ArrayRecord<
+	Self,
+	Associated0
+> = {
+	"items"(arg0: Self): Associated0[] | SliceMut<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ArrayObjectRecord<
+	Self,
+	Associated0
+> = {
+	"items"(arg0: Self): Associated0[] | SliceMut<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export function items(self: number[]): number[] | SliceMut<number> {
+	return self;
+}
+export type Tiny<A> = {
+	data: A;
+};
+export function index<
+	A,
+	I,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(self: Tiny<A>, index2: I, dictionary2: ArrayRecord<A, Associated1>, dictionary3: SliceIndexRecord<Associated1[] | SliceMut<Associated1>, Associated1[] | SliceMut<Associated1>, I, Associated0, Associated0 | Ref<Associated0>> & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, caller0: LocationType, drop0?: (value: A) => void, drop1?: (value: I) => void): Associated0 {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Associated1[] | SliceMut<Associated1> = dictionary2.items(self.data);
+			live = false;
+			return dictionary3.index(s, index2, caller0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(index2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(index2);
 					}
 				}
 			}
@@ -187,6 +253,103 @@ function filled<
 	}
 }
 export function main(): undefined {
+	const tiny: Tiny<number[]> = { data: [
+		3,
+		1,
+		4,
+		1
+	] satisfies number[] } satisfies Tiny<number[]>;
+	let v!: Arguments;
+	const args: [number, number[] | SliceMut<number>, number[] | SliceMut<number>] = [
+		index<number[], number | bigint, number, number>(tiny, 2, impl0, {
+			get: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
+				return Vec.get(left, IntegerCrossing.narrowHybrid(right));
+			},
+			getMut: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
+				return Vec.getMut(left, IntegerCrossing.narrowHybrid(right));
+			},
+			index: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
+				return Vec.index(left, right, at);
+			},
+			indexMut: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
+				return Vec.indexMut(left, right, at);
+			}
+		}, panicSite2),
+		index<number[], RangeType<number | bigint>, number[] | SliceMut<number>, number>(tiny, Range.new<number | bigint>(1, 3), impl0, {
+			get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+				return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
+			},
+			getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+				return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
+			},
+			index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+				return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+			},
+			indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+				return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+			}
+		}, panicSite3),
+		index<number[], RangeFullType, number[] | SliceMut<number>, number>(tiny, RangeFull.new(), impl0, {
+			get: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+				return Vec.getRange(left, right);
+			},
+			getMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+				return Vec.getMutRange(left, right);
+			},
+			index: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+				return Vec.indexRange(left, right, at);
+			},
+			indexMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+				return Vec.indexMutRange(left, right, at);
+			}
+		}, panicSite4)
+	] satisfies [number, number[] | SliceMut<number>, number[] | SliceMut<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args[2], Vec.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"tiny ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
 	const values: number[] = [
 		10,
 		20,
@@ -194,8 +357,8 @@ export function main(): undefined {
 		40,
 		50
 	] satisfies number[];
-	let v!: Arguments;
-	const args: [OptionType<number>, OptionType<number>] = [got<number | bigint, number>(values, 1, {
+	let v2!: Arguments;
+	const args3: [OptionType<number>, OptionType<number>] = [got<number | bigint, number>(values, 1, {
 		get: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
 			return Vec.get(left, IntegerCrossing.narrowHybrid(right));
 		},
@@ -222,62 +385,7 @@ export function main(): undefined {
 			return Vec.indexMut(left, right, at);
 		}
 	}, U32.Debug)] satisfies [OptionType<number>, OptionType<number>];
-	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v);
-	let v2!: Arguments;
-	const args3: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeType<number | bigint>, number[] | SliceMut<number>>(values, Range.new<number | bigint>(1, 3), {
-		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		}
-	}, Vec.Debug(U32.Debug)), got<RangeToType<number | bigint>, number[] | SliceMut<number>>(values, RangeTo.new(2), {
-		get: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		index: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		}
-	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args3[1], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -305,30 +413,30 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeFromType<number | bigint>, number[] | SliceMut<number>>(values, RangeFrom.new<number | bigint>(3, Usize.MAX), {
-		get: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
+	const args5: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeType<number | bigint>, number[] | SliceMut<number>>(values, Range.new<number | bigint>(1, 3), {
+		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
+		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
+		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
+		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
-	}, Vec.Debug(U32.Debug)), got<RangeToInclusiveType<number | bigint>, number[] | SliceMut<number>>(values, RangeToInclusive.new(1), {
-		get: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+	}, Vec.Debug(U32.Debug)), got<RangeToType<number | bigint>, number[] | SliceMut<number>>(values, RangeTo.new(2), {
+		get: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
 			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+		getMut: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
 			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+		index: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
 			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+		indexMut: (left: number[] | SliceMut<number>, right: RangeToType<number | bigint>, at?: LocationType) => {
 			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
 	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>];
@@ -360,31 +468,31 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeInclusiveType<number | bigint>, number[] | SliceMut<number>>(values, RangeInclusive.new<number | bigint>(1, 4, Usize), {
-		get: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+	const args7: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeFromType<number | bigint>, number[] | SliceMut<number>>(values, RangeFrom.new<number | bigint>(3, Usize.MAX), {
+		get: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
 			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+		getMut: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
 			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+		index: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
 			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+		indexMut: (left: number[] | SliceMut<number>, right: RangeFromType<number | bigint>, at?: LocationType) => {
 			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
-	}, Vec.Debug(U32.Debug)), got<RangeFullType, number[] | SliceMut<number>>(values, RangeFull.new(), {
-		get: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
-			return Vec.getRange(left, right);
+	}, Vec.Debug(U32.Debug)), got<RangeToInclusiveType<number | bigint>, number[] | SliceMut<number>>(values, RangeToInclusive.new(1), {
+		get: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
-			return Vec.getMutRange(left, right);
+		getMut: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
-			return Vec.indexRange(left, right, at);
+		index: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
-			return Vec.indexMutRange(left, right, at);
+		indexMut: (left: number[] | SliceMut<number>, right: RangeToInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
 	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args7[1], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -415,33 +523,50 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const s2: number[] | SliceMut<number> = values;
-	const variant: BoundType<number | bigint> = {
-		tag: "Excluded",
-		0: 0
-	};
-	const s: BoundType<number | bigint> = variant;
-	const variant2: BoundType<number | bigint> = {
-		tag: "Included",
-		0: 2
-	};
-	const args9: [OptionType<number[] | SliceMut<number>>] = [got<[BoundType<number | bigint>, BoundType<number | bigint>], number[] | SliceMut<number>>(s2, [s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], {
-		get: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())));
+	const args9: [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>] = [got<RangeInclusiveType<number | bigint>, number[] | SliceMut<number>>(values, RangeInclusive.new<number | bigint>(1, 4, Usize), {
+		get: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())));
+		getMut: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())), at);
+		index: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())), at);
+		indexMut: (left: number[] | SliceMut<number>, right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
-	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>];
-	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["", "\n"], args10, [{
+	}, Vec.Debug(U32.Debug)), got<RangeFullType, number[] | SliceMut<number>>(values, RangeFull.new(), {
+		get: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+			return Vec.getRange(left, right);
+		},
+		getMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+			return Vec.getMutRange(left, right);
+		},
+		index: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+			return Vec.indexRange(left, right, at);
+		},
+		indexMut: (left: number[] | SliceMut<number>, right: RangeFullType, at?: LocationType) => {
+			return Vec.indexMutRange(left, right, at);
+		}
+	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>, OptionType<number[] | SliceMut<number>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args9[1], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
 		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
 		fill: " ",
 		align: null,
 		sign: null,
@@ -453,18 +578,28 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [OptionType<number[] | SliceMut<number>>] = [got<RangeType<number | bigint>, number[] | SliceMut<number>>(values, Range.new<number | bigint>(4, 2), {
-		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
+	const s2: number[] | SliceMut<number> = values;
+	const variant: BoundType<number | bigint> = {
+		tag: "Excluded",
+		0: 0
+	};
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
+		tag: "Included",
+		0: 2
+	};
+	const args11: [OptionType<number[] | SliceMut<number>>] = [got<[BoundType<number | bigint>, BoundType<number | bigint>], number[] | SliceMut<number>>(s2, [s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], {
+		get: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())));
 		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		getMut: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())));
 		},
-		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		index: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())), at);
 		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		indexMut: (left: number[] | SliceMut<number>, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())), at);
 		}
 	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -481,7 +616,35 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [OptionType<string>, OptionType<string>] = [gotText<RangeType<number | bigint>, string>("héllo", Range.new<number | bigint>(0, 1), {
+	const args13: [OptionType<number[] | SliceMut<number>>] = [got<RangeType<number | bigint>, number[] | SliceMut<number>>(values, Range.new<number | bigint>(4, 2), {
+		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
+		},
+		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		},
+		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		}
+	}, Vec.Debug(U32.Debug))] satisfies [OptionType<number[] | SliceMut<number>>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [OptionType<string>, OptionType<string>] = [gotText<RangeType<number | bigint>, string>("héllo", Range.new<number | bigint>(0, 1), {
 		get: (left: string, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Str.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
@@ -508,12 +671,12 @@ export function main(): undefined {
 			return Str.sliceRangeMut(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
 	})] satisfies [OptionType<string>, OptionType<string>];
-	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v7 = Fmt.compose([
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args15[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args14, [{
+	], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -534,13 +697,13 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v7);
-	let v8!: Arguments;
+	print(v8);
+	let v9!: Arguments;
 	const variant3: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 1
 	};
-	const args15: [OptionType<string>] = [gotText<[BoundType<number | bigint>, BoundType<number | bigint>], string>("héllo", [variant3, { tag: "Unbounded" }] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], {
+	const args17: [OptionType<string>] = [gotText<[BoundType<number | bigint>, BoundType<number | bigint>], string>("héllo", [variant3, { tag: "Unbounded" }] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], {
 		get: (left: string, right: [BoundType<number | bigint>, BoundType<number | bigint>], at?: LocationType) => {
 			return Str.getRange(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())));
 		},
@@ -554,8 +717,8 @@ export function main(): undefined {
 			return Str.sliceRangeMut(left, IntegerCrossing.narrowRangeHybrid(Bound.range(right, Bound.PairRangeBounds())), at);
 		}
 	})] satisfies [OptionType<string>];
-	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v8 = Fmt.compose(["", "\n"], args16, [{
+	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -566,28 +729,29 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v8);
+	print(v9);
 	const vector: number[] = Vec.made(Vec.toVec(values, U32.Clone), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v9!: Arguments;
-	const args17: [number, number[] | SliceMut<number>] = [indexed<number[], number | bigint, number>(vector, 2, { index: (left: number[], right: number | bigint, at?: LocationType) => {
+	let v10!: Arguments;
+	const args19: [number, number[] | SliceMut<number>] = [indexed<number[], number | bigint, number>(vector, 2, { index: (left: number[], right: number | bigint, at?: LocationType) => {
 		return Vec.index(left, right, at);
 	} }), indexed<number[], RangeInclusiveType<number | bigint>, number[] | SliceMut<number>>(vector, RangeInclusive.new<number | bigint>(1, 2, Usize), { index: (left: number[], right: RangeInclusiveType<number | bigint>, at?: LocationType) => {
 		return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 	} })] satisfies [number, number[] | SliceMut<number>];
-	const args18: Argument[] = [Fmt.arg(args17[0], U32.Debug.fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v9 = Fmt.compose([
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Debug.fmt), Fmt.arg(args19[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args18, [{
+	], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -608,11 +772,11 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v9);
-	let v10!: Arguments;
-	const args19: [string] = [indexed<string, RangeType<number | bigint>, string>("text", Range.new<number | bigint>(1, 3), Str.Index)] satisfies [string];
-	const args20: Argument[] = [Fmt.arg(args19[0], Str.Debug.fmt)] satisfies Argument[];
-	v10 = Fmt.compose(["", "\n"], args20, [{
+	print(v10);
+	let v11!: Arguments;
+	const args21: [string] = [indexed<string, RangeType<number | bigint>, string>("text", Range.new<number | bigint>(1, 3), Str.Index)] satisfies [string];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -623,7 +787,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v10);
+	print(v11);
 	let changed: number[] = values.slice();
 	const slice: number[] = changed;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
@@ -657,10 +821,10 @@ export function main(): undefined {
 			return Vec.indexMut(left, right, at);
 		}
 	});
-	let v11!: Arguments;
-	const args21: [number[]] = [changed] satisfies [number[]];
-	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v11 = Fmt.compose(["", "\n"], args22, [{
+	let v12!: Arguments;
+	const args23: [number[]] = [changed] satisfies [number[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -671,8 +835,8 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v11);
-	filled<number[] | SliceMut<number>, RangeType<number | bigint>>(Vec.indexMutRange(changed, RangeFull.new(), panicSite2), Range.new<number | bigint>(2, 4), 0, { indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+	print(v12);
+	filled<number[] | SliceMut<number>, RangeType<number | bigint>>(Vec.indexMutRange(changed, RangeFull.new(), panicSite5), Range.new<number | bigint>(2, 4), 0, { indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 		return Vec.indexMutRange(deref(left), IntegerCrossing.narrowRangeHybrid(right), at);
 	} }, { index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
 		return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
@@ -682,6 +846,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -691,14 +856,14 @@ export function main(): undefined {
 	} }, { index: (left: number[], right: RangeToType<number | bigint>, at?: LocationType) => {
 		return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 	} });
-	let v12!: Arguments;
-	const args23: [number[], number[]] = [changed, owned] satisfies [number[], number[]];
-	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args23[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
-	v12 = Fmt.compose([
+	let v13!: Arguments;
+	const args25: [number[], number[]] = [changed, owned] satisfies [number[], number[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args25[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args24, [{
+	], args26, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -719,13 +884,13 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v12);
+	print(v13);
 	return;
 }
 export function panicCaseIndexPastEnd(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
 	let v!: Arguments;
-	const args: [number] = [indexed<number[] | SliceMut<number>, number | bigint, number>(Vec.indexRange(values, RangeFull.new(), panicSite3), 4, { index: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
+	const args: [number] = [indexed<number[] | SliceMut<number>, number | bigint, number>(Vec.indexRange(values, RangeFull.new(), panicSite6), 4, { index: (left: number[] | SliceMut<number>, right: number | bigint, at?: LocationType) => {
 		return Vec.index(left, right, at);
 	} })] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Debug.fmt)] satisfies Argument[];
@@ -749,6 +914,7 @@ export function panicCaseRangePastEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -789,4 +955,27 @@ export function panicCaseTextRangeInsideCharacter(): undefined {
 	}]);
 	print(v);
 	return;
+}
+export const impl0 = { items: (arg0: number[]): number[] | SliceMut<number> => {
+	return items(arg0);
+} };
+export function impl1<
+	A,
+	I,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(dictionary2: ArrayRecord<A, Associated1>, dictionary3: SliceIndexRecord<Associated1[] | SliceMut<Associated1>, Associated1[] | SliceMut<Associated1>, I, Associated0, Associated0 | Ref<Associated0>> & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: A) => void, drop1?: (value: I) => void): {
+	readonly index: (left: Tiny<A>, right: I, at?: LocationType) => Associated0;
+} & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+} {
+	const record = {
+		index: (arg0: Tiny<A>, arg1: I, caller0?: LocationType): Associated0 => {
+			return index(arg0, arg1, dictionary2, dictionary3, caller0 ?? panicSite7, drop0, drop1);
+		},
+		Output_drop: dictionary3.Output_drop
+	};
+	return record;
 }

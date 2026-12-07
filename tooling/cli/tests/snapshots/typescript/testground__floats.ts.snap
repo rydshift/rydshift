@@ -22,7 +22,7 @@ const panicSite14 = Location.at("tooling/testground/src/floats.rs", 250, 16);
 const panicSite15 = Location.at("tooling/testground/src/floats.rs", 251, 16);
 const panicSite16 = Location.at("tooling/testground/src/floats.rs", 251, 29);
 const panicSite17 = Location.at("tooling/testground/src/floats.rs", 252, 22);
-function bits(): undefined {
+export function bits(): undefined {
 	let v!: Arguments;
 	const args: [bigint, number] = [F64.toBits(-0), F32.toBits(0)] satisfies [bigint, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.LowerHex.fmt), Fmt.arg(args[1], U32.LowerHex.fmt)] satisfies Argument[];
@@ -139,15 +139,17 @@ function bits(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$[crate]_99594, {
+	Vec.sortBy(values, pointed$[crate]_106181, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -242,7 +244,7 @@ function bits(): undefined {
 	print(v9);
 	return;
 }
-function category(value: number): string {
+export function category(value: number): string {
 	let patternValue: string = F64.classify(value);
 	let matched: boolean = false;
 	if (!matched && true && patternValue === "Nan") {
@@ -267,7 +269,7 @@ function category(value: number): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function classification(): undefined {
+export function classification(): undefined {
 	let v!: Arguments;
 	const args: [string] = [category(Number.NaN)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -374,7 +376,7 @@ function classification(): undefined {
 	print(v6);
 	return;
 }
-function parsing(): undefined {
+export function parsing(): undefined {
 	const pastTie: string = "1.000000059604644775390625001";
 	let v!: Arguments;
 	const args: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(pastTie), pastTie] satisfies [ResultType<number, ParseFloatErrorType>, string];
@@ -510,7 +512,7 @@ function parsing(): undefined {
 	}
 	return;
 }
-type Calls = {
+export type Calls = {
 	seen: RustStringType[];
 };
 export function default_(): Calls {
@@ -525,6 +527,7 @@ export function default_(): Calls {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -572,7 +575,7 @@ export function writeChar(self: Calls, character: string): ResultType<undefined,
 	Vec.push(s, v);
 	return ok(void 0);
 }
-function calls(arguments_: Arguments): RustStringType {
+export function calls(arguments_: Arguments): RustStringType {
 	let sink: Calls = impl0.default();
 	const written: ResultType<undefined, FmtErrorType> = impl1.writeFmt(sink, arguments_);
 	let v!: RustStringType;
@@ -609,7 +612,7 @@ function calls(arguments_: Arguments): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function parts(): undefined {
+export function parts(): undefined {
 	const small: number = 123e-6;
 	const whole: number = 100;
 	const mixed: number = 12.375;
@@ -2043,7 +2046,7 @@ function parts(): undefined {
 	print(v97);
 	return;
 }
-function ties(): undefined {
+export function ties(): undefined {
 	const values: number[] = Vec.made([
 		.125,
 		.375,
@@ -2060,6 +2063,7 @@ function ties(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2182,6 +2186,7 @@ function ties(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2488,7 +2493,7 @@ function ties(): undefined {
 	print(v7);
 	return;
 }
-function singleValues(): number[] {
+export function singleValues(): number[] {
 	return Vec.made([
 		.10000000149011612,
 		.20000000298023224,
@@ -2505,12 +2510,13 @@ function singleValues(): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function single(): undefined {
+export function single(): undefined {
 	const numbers: number[] = singleValues();
 	let tenth!: number;
 	let fifth!: number;
@@ -3334,9 +3340,9 @@ export const impl1 = {
 		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
 	}
 };
-const pointed$[crate]_99594: {
+const pointed$[crate]_106181: {
 	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:99594", pointed$[crate]_99594);
+Island.registerValue("[crate]:106181", pointed$[crate]_106181);

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, VecDeque, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, RangeType, Ref, OrderingType, HashMapType, BTreeMapType, VecDequeType, RandomStateType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, InspectIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_adapter_drops.rs", 40, 12);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_adapter_drops.rs", 85, 55);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_adapter_drops.rs", 85, 74);
@@ -53,12 +53,12 @@ function dropGlue3(value: Noisy[]): void {
 function dropGlue4(value: [number, Noisy]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue5(value: BTreeMap<number, Noisy>): void {
+function dropGlue5(value: BTreeMapType<number, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue6(value: HashMap<number, Noisy, RandomState>): void {
+function dropGlue6(value: HashMapType<number, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
@@ -66,12 +66,12 @@ function dropGlue6(value: HashMap<number, Noisy, RandomState>): void {
 function dropGlue7(value: [number, Noisy]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue8(value: VecDeque<Noisy>): void {
+function dropGlue8(value: VecDequeType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue9(value: Option<Noisy>): void {
+function dropGlue9(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -97,19 +97,20 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function noisy(range: Range<number>): Noisy[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_163985), dropGlue0, {
+function noisy(range: RangeType<number>): Noisy[] {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_168124), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_adapter_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 function mapped(): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_163992)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_168131)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -145,7 +146,7 @@ function mapped(): undefined {
 	return;
 }
 function mappedUntil(stop2: number): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(10, 15), pointed$[crate]_164027)) {
+	loop: for (const item of Iter.map(Range.new<number>(10, 15), pointed$[crate]_168166)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -199,7 +200,7 @@ function mappedUntil(stop2: number): undefined {
 	return;
 }
 function filterMapped(): undefined {
-	loop: for (const item of Iter.filterMap(Range.new<number>(20, 26), (value: number): Option<Noisy> => {
+	loop: for (const item of Iter.filterMap(Range.new<number>(20, 26), (value: number): OptionType<Noisy> => {
 		if (U8.rem(value, 2, panicSite0) === 0) {
 			return some({ 0: value } satisfies Noisy);
 		} else {
@@ -241,7 +242,7 @@ function filterMapped(): undefined {
 	return;
 }
 function zipped(): undefined {
-	loop: for (const item of Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_164138), Iter.map(Range.new<number>(40, 42), pointed$[crate]_164143), dropGlue0, void 0, dropGlue0)) {
+	loop: for (const item of Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_168277), Iter.map(Range.new<number>(40, 42), pointed$[crate]_168282), dropGlue0, void 0, dropGlue0)) {
 		const item2: [Noisy, Noisy] = item;
 		let moved = false;
 		let moved2 = false;
@@ -507,13 +508,13 @@ function zippedOwned(): undefined {
 	return;
 }
 function peeked(): undefined {
-	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_164235), dropGlue0);
+	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_168374), dropGlue0);
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			let next!: Noisy;
-			let patternValue: Option<Noisy> = Iter.peek(values);
+			let patternValue: OptionType<Noisy> = Iter.peek(values);
 			if (true && patternValue !== null && (next = patternValue, true)) {
 				let v!: Arguments;
 				const args: [number] = [next[0]] satisfies [number];
@@ -603,13 +604,13 @@ function peeked(): undefined {
 	}
 }
 function peekedAndDropped(): undefined {
-	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_164310), dropGlue0);
+	let values: Peekable<Noisy> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_168449), dropGlue0);
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			let next!: Noisy;
-			let patternValue: Option<Noisy> = Iter.peek(values);
+			let patternValue: OptionType<Noisy> = Iter.peek(values);
 			if (true && patternValue !== null && (next = patternValue, true)) {
 				let v!: Arguments;
 				const args: [number] = [next[0]] satisfies [number];
@@ -680,6 +681,7 @@ function flatMapped(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures::iterator_adapter_drops::Noisy",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -754,7 +756,7 @@ function flatMapped(): undefined {
 	return;
 }
 function chained(): undefined {
-	const iterator: ChainIter<Noisy> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_164433), noisy(Range.new<number>(120, 122)), dropGlue0);
+	const iterator: ChainIter<Noisy> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_168572), noisy(Range.new<number>(120, 122)), dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -809,7 +811,7 @@ function chained(): undefined {
 	return;
 }
 function takenAndSkipped(): undefined {
-	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_164478), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_168617), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
@@ -924,6 +926,7 @@ function flattened(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<fixtures::iterator_adapter_drops::Noisy>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1146,7 +1149,7 @@ function stepped(): undefined {
 	return;
 }
 function scanned(): undefined {
-	const scanned2: ScanIter<number, number, Noisy, Ref<number>> = Iter.scanRef<number, number, Noisy>(Range.new<number>(170, 175), 0, (count: Ref<number>, value: number): Option<Noisy> => {
+	const scanned2: ScanIter<number, number, Noisy, Ref<number>> = Iter.scanRef<number, number, Noisy>(Range.new<number>(170, 175), 0, (count: Ref<number>, value: number): OptionType<Noisy> => {
 		count.v = U8.add(count.v, 1, panicSite3);
 		return Option.boolThen(count.v < 3, (): Noisy => {
 			return { 0: value } satisfies Noisy;
@@ -1190,7 +1193,7 @@ function scanned(): undefined {
 function inspected(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(180, 183)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"];
 	let live = true;
 	{
@@ -1288,7 +1291,7 @@ function inspected(): undefined {
 function takenWhile(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(190, 195)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -1369,7 +1372,7 @@ function takenWhile(): undefined {
 function skippedWhile(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(200, 206)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -1467,13 +1470,13 @@ function skippedWhile(): undefined {
 function mappedWhile(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(210, 215)), dropGlue0);
 	let s2!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Option<Noisy>;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
 	}["call"];
 	let live2 = true;
 	{
 		let unwound3 = false;
 		try {
-			s2 = (noisy2: Noisy): Option<Noisy> => {
+			s2 = (noisy2: Noisy): OptionType<Noisy> => {
 				let live = true;
 				{
 					let unwound2 = false;
@@ -1483,7 +1486,7 @@ function mappedWhile(): undefined {
 						const operand: boolean = s;
 						const operand2: Noisy = noisy2;
 						const unused: boolean = !operand;
-						let v!: Option<Noisy>;
+						let v!: OptionType<Noisy>;
 						{
 							let unwound = false;
 							try {
@@ -1721,7 +1724,7 @@ function drained(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const iterator: Iter<Noisy> = Vec.drain(values, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed) => {
+			const iterator: IterType<Noisy> = Vec.drain(values, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed) => {
 				return IntegerCrossing.narrowHybrid(crossed);
 			}), dropGlue0);
 			{
@@ -1805,11 +1808,12 @@ function drained(): undefined {
 	}
 }
 function collections(): undefined {
-	const queue: VecDeque<Noisy> = Iter.collectVecDeque(Vec.intoIter<Noisy>(noisy(Range.new<number>(240, 243)), dropGlue0), {
+	const queue: VecDequeType<Noisy> = Iter.collectVecDeque(Vec.intoIter<Noisy>(noisy(Range.new<number>(240, 243)), dropGlue0), {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_adapter_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1877,7 +1881,7 @@ function collections(): undefined {
 					}
 				}
 			}
-			const ordered: BTreeMap<number, Noisy> = Iter.collectBTreeMap(Iter.map(Range.new<number>(244, 248), (key: number): [number, Noisy] => {
+			const ordered: BTreeMapType<number, Noisy> = Iter.collectBTreeMap(Iter.map(Range.new<number>(244, 248), (key: number): [number, Noisy] => {
 				return [key, { 0: key } satisfies Noisy] satisfies [number, Noisy];
 			}), U8.Ord, {
 				...U8.PartialEq,
@@ -1887,6 +1891,7 @@ function collections(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1979,7 +1984,7 @@ function collections(): undefined {
 							}
 						}
 					}
-					const duplicated: BTreeMap<number, Noisy> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<[number, number]>([
+					const duplicated: BTreeMapType<number, Noisy> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<[number, number]>([
 						[1, 1] satisfies [number, number],
 						[2, 2] satisfies [number, number],
 						[1, 3] satisfies [number, number]
@@ -1997,6 +2002,7 @@ function collections(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2022,7 +2028,7 @@ function collections(): undefined {
 							print(v3);
 							live3 = false;
 							dropGlue5(duplicated);
-							const hashed: HashMap<number, Noisy, RandomState> = Iter.collectHashMap(Iter.map(Vec.intoIter<[number, number]>([[1, 4] satisfies [number, number], [1, 5] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): [number, Noisy] => {
+							const hashed: HashMapType<number, Noisy, RandomStateType> = Iter.collectHashMap(Iter.map(Vec.intoIter<[number, number]>([[1, 4] satisfies [number, number], [1, 5] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): [number, Noisy] => {
 								let key4!: number;
 								let value2!: number;
 								const patternValue3 = parameter2;
@@ -2036,6 +2042,7 @@ function collections(): undefined {
 								align: 1,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "(u8, fixtures::iterator_adapter_drops::Noisy)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2069,6 +2076,7 @@ function collections(): undefined {
 										align: 4,
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "(i32, fixtures::iterator_adapter_drops::Noisy)",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2329,7 +2337,7 @@ export function main(): undefined {
 }
 export function panicCaseLoopBodyPanics(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_165539)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_169678)) {
 		const noisy2: Noisy = item;
 		{
 			let unwound = false;
@@ -2367,7 +2375,7 @@ export function panicCaseLoopBodyPanics(): undefined {
 export function panicCaseAdapterClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(0, 4)), dropGlue0);
 	let s2!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): [number, Noisy];
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): [number, Noisy];
 	}["call"];
 	let live2 = true;
 	{
@@ -2547,7 +2555,7 @@ export function panicCaseAdapterClosurePanics(): undefined {
 export function panicCaseFilterClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(10, 14)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -2645,7 +2653,7 @@ export function panicCaseFilterClosurePanics(): undefined {
 export function panicCaseTakeWhileClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(20, 24)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -2743,7 +2751,7 @@ export function panicCaseTakeWhileClosurePanics(): undefined {
 export function panicCaseSkipWhileClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(30, 34)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -2841,7 +2849,7 @@ export function panicCaseSkipWhileClosurePanics(): undefined {
 export function panicCaseInspectClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(40, 44)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"];
 	let live = true;
 	{
@@ -2935,7 +2943,7 @@ export function panicCaseInspectClosurePanics(): undefined {
 	return;
 }
 export function panicCaseFindClosurePanics(): undefined {
-	let v2!: Option<Noisy>;
+	let v2!: OptionType<Noisy>;
 	let tmp!: ArrayIter<Noisy> | undefined;
 	{
 		let unwound = false;
@@ -2979,7 +2987,7 @@ export function panicCaseFindClosurePanics(): undefined {
 			}
 		}
 	}
-	const found: Option<Noisy> = v2;
+	const found: OptionType<Noisy> = v2;
 	{
 		let unwound2 = false;
 		try {
@@ -3015,7 +3023,7 @@ export function panicCaseFindClosurePanics(): undefined {
 export function panicCaseForEachClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(60, 64)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"];
 	let live = true;
 	{
@@ -3078,7 +3086,7 @@ export function panicCaseForEachClosurePanics(): undefined {
 export function panicCaseFoldClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(70, 74)), dropGlue0);
 	let s!: {
-		"call"(arg0: number, arg1: Noisy, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -3157,7 +3165,7 @@ export function panicCaseFoldClosurePanics(): undefined {
 export function panicCaseMaxByClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(80, 84)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"];
 	let live = true;
 	{
@@ -3214,7 +3222,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 			}
 		}
 	}
-	const largest: Option<Noisy> = Iter.maxBy(held, s, dropGlue0);
+	const largest: OptionType<Noisy> = Iter.maxBy(held, s, dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -3250,7 +3258,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 export function panicCaseMaxByKeyClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(90, 94)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -3293,7 +3301,7 @@ export function panicCaseMaxByKeyClosurePanics(): undefined {
 			}
 		}
 	}
-	const largest: Option<Noisy> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
+	const largest: OptionType<Noisy> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -3329,7 +3337,7 @@ export function panicCaseMaxByKeyClosurePanics(): undefined {
 export function panicCasePartitionClosurePanics(): undefined {
 	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(Range.new<number>(100, 105)), dropGlue0);
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -3379,6 +3387,7 @@ export function panicCasePartitionClosurePanics(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_adapter_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3461,7 +3470,7 @@ export function panicCaseNextIfClosurePanics(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const first: Option<Noisy> = Iter.nextIf(values, (noisy2: Noisy): boolean => {
+			const first: OptionType<Noisy> = Iter.nextIf(values, (noisy2: Noisy): boolean => {
 				return noisy2[0] === 110;
 			});
 			let live = true;
@@ -3485,7 +3494,7 @@ export function panicCaseNextIfClosurePanics(): undefined {
 					print(v);
 					live = false;
 					dropGlue9(first);
-					const second: Option<Noisy> = Iter.nextIf(values, (noisy3: Noisy): boolean => {
+					const second: OptionType<Noisy> = Iter.nextIf(values, (noisy3: Noisy): boolean => {
 						let b: boolean = noisy3[0] === 111;
 						let v2!: Arguments;
 						if (b) {
@@ -3566,63 +3575,63 @@ export function panicCaseNextIfClosurePanics(): undefined {
 		}
 	}
 }
-const pointed$[crate]_163985: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+const pointed$[crate]_168124: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:163985", pointed$[crate]_163985);
-const pointed$[crate]_163992: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168124", pointed$[crate]_168124);
+const pointed$[crate]_168131: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:163992", pointed$[crate]_163992);
-const pointed$[crate]_164027: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168131", pointed$[crate]_168131);
+const pointed$[crate]_168166: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164027", pointed$[crate]_164027);
-const pointed$[crate]_164138: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168166", pointed$[crate]_168166);
+const pointed$[crate]_168277: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164138", pointed$[crate]_164138);
-const pointed$[crate]_164143: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168277", pointed$[crate]_168277);
+const pointed$[crate]_168282: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164143", pointed$[crate]_164143);
-const pointed$[crate]_164235: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168282", pointed$[crate]_168282);
+const pointed$[crate]_168374: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164235", pointed$[crate]_164235);
-const pointed$[crate]_164310: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168374", pointed$[crate]_168374);
+const pointed$[crate]_168449: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164310", pointed$[crate]_164310);
-const pointed$[crate]_164433: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168449", pointed$[crate]_168449);
+const pointed$[crate]_168572: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164433", pointed$[crate]_164433);
-const pointed$[crate]_164478: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168572", pointed$[crate]_168572);
+const pointed$[crate]_168617: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:164478", pointed$[crate]_164478);
-const pointed$[crate]_165539: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:168617", pointed$[crate]_168617);
+const pointed$[crate]_169678: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:165539", pointed$[crate]_165539);
+Island.registerValue("[crate]:169678", pointed$[crate]_169678);

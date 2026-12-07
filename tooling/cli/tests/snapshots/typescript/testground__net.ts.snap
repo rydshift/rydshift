@@ -6,7 +6,7 @@ import { Isize, U8, U16, U32, U128, IntegerCrossing, Bool, Str, RustString, Fmt,
 import type { IpAddrType, Ipv4AddrType, Ipv6AddrType, SocketAddrType, SocketAddrV4Type, SocketAddrV6Type, AddrParseErrorType, OptionType, ResultType, Arguments, Argument, Ref, HashSetType, BTreeSetType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/net.rs", 164, 20);
 const panicSite1 = Location.at("tooling/testground/src/net.rs", 165, 43);
-function v4(): undefined {
+export function v4(): undefined {
 	const home: Ipv4AddrType = Ipv4Addr.new(127, 0, 0, 1);
 	let v!: Arguments;
 	const args: [Ipv4AddrType, Ipv4AddrType, Ipv4AddrType, Ipv4AddrType] = [
@@ -352,7 +352,7 @@ function v4(): undefined {
 			print(v7);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	const bits: number = Ipv4Addr.toBits(home);
@@ -532,6 +532,7 @@ function v4(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::Ipv4Addr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -541,6 +542,7 @@ function v4(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::Ipv4Addr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -582,6 +584,7 @@ function v4(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::Ipv4Addr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -608,7 +611,7 @@ function v4(): undefined {
 	print(v13);
 	return;
 }
-function v6(): undefined {
+export function v6(): undefined {
 	const samples: Ipv6AddrType[] = [
 		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 0),
 		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 1),
@@ -890,7 +893,7 @@ function v6(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	const bits: bigint = Ipv6Addr.toBits(Ipv6Addr.LOCALHOST);
@@ -1010,6 +1013,7 @@ function v6(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::Ipv6Addr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1031,7 +1035,7 @@ function v6(): undefined {
 	print(v9);
 	return;
 }
-function either(): undefined {
+export function either(): undefined {
 	const variant: IpAddrType = {
 		tag: "V4",
 		0: Ipv4Addr.new(192, 168, 0, 1)
@@ -1232,7 +1236,7 @@ function either(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	loop2: for (const item2 of [
@@ -1305,6 +1309,7 @@ function either(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::IpAddr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1326,6 +1331,7 @@ function either(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::ip_addr::IpAddr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1353,7 +1359,7 @@ function either(): undefined {
 	print(v9);
 	return;
 }
-function sockets(): undefined {
+export function sockets(): undefined {
 	let four: SocketAddrV4Type = SocketAddrV4.new(Ipv4Addr.new(10, 0, 0, 1), 8080);
 	let v!: Arguments;
 	const args: [Ipv4AddrType, number, SocketAddrV4Type, SocketAddrV4Type] = [
@@ -1852,7 +1858,7 @@ function sockets(): undefined {
 			print(v11);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v12!: Arguments;
@@ -1915,6 +1921,7 @@ function sockets(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::socket_addr::SocketAddr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1936,6 +1943,7 @@ function sockets(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::net::socket_addr::SocketAddr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{

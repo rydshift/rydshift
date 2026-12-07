@@ -1,22 +1,22 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 18, 5);
-const panicSite1 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 22, 5);
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 19, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 23, 5);
 const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
 const stdSite1 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
-const panicSite2 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 77, 5);
-const panicSite3 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 79, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 78, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 80, 5);
 const stdSite2 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 const stdSite3 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 type Counters = {
 	turns: number;
 	level: number;
 };
-export function fmt(self: Counters, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counters", ["turns", "level"], [self.turns, self.level], [U8.Debug, I8.Debug]);
 }
 export function clone(self: Counters): Counters {
@@ -38,7 +38,7 @@ export function eq(self: Counters, other: Counters): boolean {
 export function assertFieldsAreEq(self: Counters): undefined {
 	return;
 }
-export function partialCmp(self: Counters, other: Counters): Option<OrderingType> {
+export function partialCmp(self: Counters, other: Counters): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Counters, other: Counters): OrderingType {
@@ -55,7 +55,7 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Counters, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Counters, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self.turns, state);
 	return I8.Hash.hash(self.level, state);
 }
@@ -66,20 +66,20 @@ export function default_(): Counters {
 	} satisfies Counters;
 }
 function doubled<T>(value: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value), panicSite0);
 }
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -111,12 +111,12 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1537,7 +1537,7 @@ function formats(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<bigint>] = [some(1n)] satisfies [Option<bigint>];
+	const args9: [OptionType<bigint>] = [some(1n)] satisfies [OptionType<bigint>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1552,7 +1552,7 @@ function formats(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString, RustString] = [shown<number>(9, RustString.unspecialized(U8.Display)), shown<number>(-9, RustString.unspecialized(I8.Display))] satisfies [RustString, RustString];
+	const args11: [RustStringType, RustStringType] = [shown<number>(9, RustString.unspecialized(U8.Display)), shown<number>(-9, RustString.unspecialized(I8.Display))] satisfies [RustStringType, RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1592,6 +1592,7 @@ function values(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::wrapping::Wrapping<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1601,6 +1602,7 @@ function values(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::wrapping::Wrapping<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1704,7 +1706,7 @@ function values(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const seen: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+	const seen: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([
 		1,
 		2,
 		1
@@ -1716,6 +1718,7 @@ function values(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::wrapping::Wrapping<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1872,6 +1875,7 @@ function values(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::saturating::Saturating<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1945,12 +1949,12 @@ function values(): undefined {
 		}
 	]);
 	print(v7);
-	const optional: Option<number> = Iter.sumOptions(Vec.intoIter<Option<number>>([some(255), some(2)] satisfies Option<number>[]), {
+	const optional: OptionType<number> = Iter.sumOptions(Vec.intoIter<OptionType<number>>([some(255), some(2)] satisfies OptionType<number>[]), {
 		sumIdentity: U8.sumIdentity,
 		add: U8.wrappingAdd
 	});
 	let v8!: Arguments;
-	const args15: [Option<number>] = [optional] satisfies [Option<number>];
+	const args15: [OptionType<number>] = [optional] satisfies [OptionType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["optional ", "\n"], args16, [{
 		arg: 0,
@@ -1964,6 +1968,101 @@ function values(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
+	const made: number[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([250, 7] satisfies number[], void 0, "positional"), (value: number): number => {
+		return value;
+	}), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::num::wrapping::Wrapping<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const pinned: number[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([120, 9] satisfies number[], void 0, "positional"), (value2: number): number => {
+		return value2;
+	}), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::num::saturating::Saturating<i8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v9!: Arguments;
+	const args17: [number, number, number[], number[]] = [
+		Iter.sum(Vec.iter(made), {
+			sumIdentity: U8.sumIdentity,
+			add: U8.wrappingAdd
+		}),
+		Iter.fold(Vec.iter(pinned), 0, (total: number, value3: number): number => {
+			return { add: I8.saturatingAdd }.add(total, value3);
+		}),
+		made,
+		pinned
+	] satisfies [number, number, number[], number[]];
+	const args18: Argument[] = [
+		Fmt.arg(args17[2], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args17[0], RustString.unspecialized(U8.Display).fmt),
+		Fmt.arg(args17[3], Vec.Debug(I8.Debug).fmt),
+		Fmt.arg(args17[1], RustString.unspecialized(I8.Display).fmt)
+	] satisfies Argument[];
+	v9 = Fmt.compose([
+		"made ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v9);
 	return;
 }
 export function main(): undefined {
@@ -2062,10 +2161,10 @@ export function panicCaseSaturatingRemainderOverflows(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { fmt: (arg0: Counters, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Counters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Counters, _at?: Location) => {
+export const impl2 = { clone: (arg0: Counters, _at?: LocationType): Counters => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Counters): Counters => {
@@ -2075,18 +2174,18 @@ export const impl3 = { clone: (value: Counters): Counters => {
 		level: copy.level
 	} satisfies Counters;
 } };
-export const impl5 = { eq: (arg0: Counters, arg1: Counters, _at?: Location) => {
+export const impl5 = { eq: (arg0: Counters, arg1: Counters, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
+export const impl8 = { cmp: (arg0: Counters, arg1: Counters): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl10 = { default: () => {
+export const impl10 = { default: (): Counters => {
 	return default_();
 } };

@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
 import { I32, I64, I128, U32, U64, Fmt, print, Tuple } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-function operated(small: number, wide: bigint, widest: bigint): [number, number, bigint, bigint, bigint, bigint] {
+export function operated(small: number, wide: bigint, widest: bigint): [number, number, bigint, bigint, bigint, bigint] {
 	return [
 		small + 7,
 		Math.trunc(small * -3 / 2) % 5,
@@ -14,7 +14,7 @@ function operated(small: number, wide: bigint, widest: bigint): [number, number,
 		widest % 7n + I128.wrappingShr(widest, 2)
 	] satisfies [number, number, bigint, bigint, bigint, bigint];
 }
-function accumulated(steps: number): [number, bigint] {
+export function accumulated(steps: number): [number, bigint] {
 	let left: number = steps;
 	let total: bigint = 0n;
 	loop: while (true) {

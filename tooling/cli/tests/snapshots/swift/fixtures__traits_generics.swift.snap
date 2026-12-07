@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -726,31 +726,31 @@ extension crate {
         public protocol Sequence {
             associatedtype Value
 
-            associatedtype _Associated9654_Item
+            associatedtype _Associated10174_Item
 
-            static func _drop_Associated9654_Item(_ param0: _Associated9654_Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated10174_Item(_ param0: _Associated10174_Item) throws(RydshiftMirror.Panic) -> ()
 
             static func START() throws(RydshiftMirror.Panic) -> Swift.Int32
 
-            static func _shim_first(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated9654_Item
+            static func _shim_first(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated10174_Item
 
-            static func first(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated9654_Item
+            static func first(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated10174_Item
         }
 
-        public enum Sequence__Associated9654_Item_Glue<Witness: Sequence>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated9654_Item
+        public enum Sequence__Associated10174_Item_Glue<Witness: Sequence>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated10174_Item
 
-            public static func drop(_ value: Witness._Associated9654_Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated9654_Item(value)
+            public static func drop(_ value: Witness._Associated10174_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated10174_Item(value)
             }
         }
 
         public enum impl21: crate.traits_generics.Sequence {
             public typealias Value = crate.traits_generics.Wrapper<Swift.Int32>
 
-            public typealias _Associated9654_Item = Swift.Int32
+            public typealias _Associated10174_Item = Swift.Int32
 
-            public static func _drop_Associated9654_Item(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated10174_Item(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func START() throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -1608,6 +1608,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1628,6 +1632,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

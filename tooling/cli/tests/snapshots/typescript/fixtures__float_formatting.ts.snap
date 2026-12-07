@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, F32, F64, Bool, Fmt, print, Island, Result, Tuple, ParseFloatError } from "@rydshift/mirror";
-import type { Arguments, Argument, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseFloatErrorType, LocationType } from "@rydshift/mirror";
 export function main(): undefined {
 	const values: number[] = [
 		0,
@@ -585,7 +585,7 @@ export function main(): undefined {
 	]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [Result<number, ParseFloatError>, Result<number, ParseFloatError>] = [F64.fromStr("1e3"), F64.fromStr(".5")] satisfies [Result<number, ParseFloatError>, Result<number, ParseFloatError>];
+	const args23: [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>] = [F64.fromStr("1e3"), F64.fromStr(".5")] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt), Fmt.arg(args23[1], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",
@@ -614,11 +614,11 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean] = [
+	const args25: [ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean] = [
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), pointed$[crate]_101764),
+		Result.map(F64.fromStr("NaN"), pointed$[crate]_105737),
 		Result.isErr(F64.fromStr("1_0"))
-	] satisfies [Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
+	] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean];
 	const args26: Argument[] = [
 		Fmt.arg(args25[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
 		Fmt.arg(args25[1], Result.Debug(Bool.Debug, ParseFloatError.Debug).fmt),
@@ -667,9 +667,9 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
-const pointed$[crate]_101764: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+const pointed$[crate]_105737: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };
-Island.registerValue("[crate]:101764", pointed$[crate]_101764);
+Island.registerValue("[crate]:105737", pointed$[crate]_105737);

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/control_flow.rs", 13, 12);
 const panicSite1 = Location.at("tooling/fixtures/src/control_flow.rs", 16, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/control_flow.rs", 27, 20);
@@ -96,6 +96,7 @@ export function whileControls(limit: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -123,6 +124,7 @@ export function forControls(limit: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -145,6 +147,7 @@ export function loopControls(limit: number): [number[], number] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -171,6 +174,7 @@ export function labeledGrid(stop2: number): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -196,6 +200,7 @@ export function labeledContinue(limit: number): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -270,6 +275,7 @@ export function closureReturn(values: number[] | SliceMut<number>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -281,6 +287,7 @@ export function complexWhile(left: number, right: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -312,6 +319,7 @@ export function operandOrder(): [number, number[]] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -323,7 +331,7 @@ export function operandOrder(): [number, number[]] {
 	const total: number = I32.add(s, v, panicSite17);
 	return [total, log] satisfies [number, number[]];
 }
-export function letElse(value: Option<number>): number {
+export function letElse(value: OptionType<number>): number {
 	let number_!: number;
 	if (!(true && value !== null && (number_ = value, true))) {
 		return -1;
@@ -866,10 +874,10 @@ export function main(): undefined {
 		null,
 		some(0),
 		some(6)
-	] satisfies Option<number>[]) {
-		const value3: Option<number> = item14;
+	] satisfies OptionType<number>[]) {
+		const value3: OptionType<number> = item14;
 		let v17!: Arguments;
-		const args33: [number, Option<number>] = [letElse(value3), value3] satisfies [number, Option<number>];
+		const args33: [number, OptionType<number>] = [letElse(value3), value3] satisfies [number, OptionType<number>];
 		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
 		v17 = Fmt.compose([
 			"let_else(",

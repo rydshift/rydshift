@@ -119,7 +119,7 @@ function dropGlue1<
 		}
 	}
 }
-type Ticket = {
+export type Ticket = {
 	id: number;
 	seat: number;
 };
@@ -163,7 +163,7 @@ export function hash<__H>(self: Ticket, state: HasherType, drop0?: (value: Hashe
 	U32.Hash.hash(self.id, state);
 	return U8.Hash.hash(self.seat, state);
 }
-function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -171,6 +171,7 @@ function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
@@ -182,7 +183,7 @@ function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -222,14 +223,14 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite0);
 }
-function convertedBy<T>(value: number, dictionary1: {
+export function convertedBy<T>(value: number, dictionary1: {
 	readonly from: (value: number, at?: LocationType) => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -278,7 +279,7 @@ function convertedBy<T>(value: number, dictionary1: {
 	}
 	return v;
 }
-function intoWide<T>(value: T, dictionary1: {
+export function intoWide<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number;
 }, drop0?: (value: T) => void): number {
 	let live = true;
@@ -308,7 +309,7 @@ function intoWide<T>(value: T, dictionary1: {
 		}
 	}
 }
-function checkedBy<
+export function checkedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
@@ -362,7 +363,7 @@ function checkedBy<
 	}
 	return v;
 }
-function narrowedBy<
+export function narrowedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
@@ -416,7 +417,7 @@ function narrowedBy<
 	}
 	return v;
 }
-function parsedBy<
+export function parsedBy<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -458,14 +459,14 @@ function parsedBy<
 	}
 	return v;
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function made(): undefined {
+export function made(): undefined {
 	let v!: Arguments;
 	const args: [OptionType<number>, OptionType<number>] = [((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
@@ -697,7 +698,7 @@ function made(): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function formatted(): undefined {
+export function formatted(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite6);
@@ -1068,7 +1069,7 @@ function formatted(): undefined {
 	print(v5);
 	return;
 }
-function methods(): undefined {
+export function methods(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite10);
@@ -1727,7 +1728,7 @@ function methods(): undefined {
 	print(v10);
 	return;
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite25);
@@ -1911,6 +1912,7 @@ function compared(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::nonzero::NonZero<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1926,6 +1928,7 @@ function compared(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::nonzero::NonZero<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2031,6 +2034,7 @@ function compared(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::nonzero::Ticket",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2046,6 +2050,7 @@ function compared(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::nonzero::Ticket",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2121,7 +2126,7 @@ function compared(): undefined {
 	print(v7);
 	return;
 }
-function hashes(): undefined {
+export function hashes(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite37);
@@ -2154,6 +2159,7 @@ function hashes(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::nonzero::NonZero<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2177,6 +2183,7 @@ function hashes(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2186,6 +2193,7 @@ function hashes(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2272,7 +2280,7 @@ function hashes(): undefined {
 	print(v2);
 	return;
 }
-function options(): undefined {
+export function options(): undefined {
 	const maybe: OptionType<number> = ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3);
@@ -2426,6 +2434,7 @@ function options(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<core::num::nonzero::NonZero<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2453,7 +2462,7 @@ function options(): undefined {
 	print(v4);
 	return;
 }
-function bounds(): undefined {
+export function bounds(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number, number] = [
 		1,
@@ -2655,7 +2664,7 @@ function bounds(): undefined {
 	print(v3);
 	return;
 }
-function absolute(): undefined {
+export function absolute(): undefined {
 	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-42), panicSite42);
@@ -2836,7 +2845,7 @@ function absolute(): undefined {
 	print(v3);
 	return;
 }
-function quotients(): undefined {
+export function quotients(): undefined {
 	const three: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3), panicSite45);
@@ -3116,7 +3125,7 @@ function quotients(): undefined {
 	print(v5);
 	return;
 }
-function valuesOred(): undefined {
+export function valuesOred(): undefined {
 	const four: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(4), panicSite55);
@@ -3215,7 +3224,7 @@ function valuesOred(): undefined {
 	print(v2);
 	return;
 }
-function widths(): undefined {
+export function widths(): undefined {
 	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite60);
@@ -3378,7 +3387,7 @@ function widths(): undefined {
 		return;
 	}
 }
-function parsed(): undefined {
+export function parsed(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [ParseIntError.refusingZero(U8.FromStr).fromStr("42"), ParseIntError.refusingZero(U8.FromStr).fromStr("0")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt), Fmt.arg(args[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -3577,6 +3586,7 @@ function parsed(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::nonzero::NonZero<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3598,7 +3608,7 @@ function parsed(): undefined {
 	print(v6);
 	return;
 }
-function handed(): undefined {
+export function handed(): undefined {
 	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite65);
@@ -3848,7 +3858,7 @@ function handed(): undefined {
 	print(v5);
 	return;
 }
-function values(): undefined {
+export function values(): undefined {
 	made();
 	formatted();
 	methods();

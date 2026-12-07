@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, Unit, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/patterns.rs", 43, 34);
 const panicSite1 = Location.at("tooling/fixtures/src/patterns.rs", 44, 47);
 const panicSite2 = Location.at("tooling/fixtures/src/patterns.rs", 59, 27);
@@ -32,7 +32,7 @@ export type Shape = {
 	width: number;
 	height: number;
 };
-export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -108,19 +108,19 @@ export type Token = {
 	0: number;
 } | {
 	readonly tag: "Pair";
-	0: Option<number>;
+	0: OptionType<number>;
 	1: Token;
 } | {
 	readonly tag: "End";
 };
-export function fmt2(self: Token, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Token, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I32.Debug]);
 	}
-	let __self0_2!: Option<number>;
+	let __self0_2!: OptionType<number>;
 	let __self1!: Token;
 	if (!matched && true && self.tag === "Pair" && (__self0_2 = self[0], true) && (__self1 = self[1], true)) {
 		matched = true;
@@ -133,11 +133,11 @@ export function fmt2(self: Token, f: Formatter): Result<undefined, FmtError> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type Person = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
 	active: boolean;
 };
-export function fmt3(self: Person, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Person, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Person", [
 		"name",
 		"age",
@@ -152,8 +152,8 @@ export function fmt3(self: Person, f: Formatter): Result<undefined, FmtError> {
 		Bool.Debug
 	]);
 }
-export function optionValue(value: Option<number>): number {
-	let patternValue: Option<number> = value;
+export function optionValue(value: OptionType<number>): number {
+	let patternValue: OptionType<number> = value;
 	let matched: boolean = false;
 	if (!matched && true && patternValue === null) {
 		matched = true;
@@ -179,13 +179,14 @@ export function popAll(stack: number[]): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	loop: while (true) {
 		let value!: number;
-		let patternValue: Option<number> = Vec.pop(stack);
+		let patternValue: OptionType<number> = Vec.pop(stack);
 		if (true && patternValue !== null && (value = patternValue, true)) {
 			Vec.push(output, value);
 		} else {
@@ -213,7 +214,7 @@ export function area(shape: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function unitOption(value: Option<undefined>): string {
+export function unitOption(value: OptionType<undefined>): string {
 	let matched: boolean = false;
 	if (!matched && true && value !== null) {
 		matched = true;
@@ -296,14 +297,14 @@ export function nested(token: Token): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function personSummary(person: Person): RustString {
-	let name!: RustString;
+export function personSummary(person: Person): RustStringType {
+	let name!: RustStringType;
 	let age!: number;
 	const patternValue = person;
 	true && (name = patternValue.name, true) && (age = patternValue.age, true);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number] = [name, age] satisfies [RustString, number];
+	const args: [RustStringType, number] = [name, age] satisfies [RustStringType, number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -333,7 +334,7 @@ export function personSummary(person: Person): RustString {
 	v = RustString.format(v2);
 	return v;
 }
-export function sliceEnds(values: number[] | SliceMut<number>): Option<[number, number]> {
+export function sliceEnds(values: number[] | SliceMut<number>): OptionType<[number, number]> {
 	let matched: boolean = false;
 	let first!: number;
 	let last!: number;
@@ -359,6 +360,7 @@ export function sliceRest(values: number[] | SliceMut<number>): [number, number[
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -371,6 +373,7 @@ export function sliceRest(values: number[] | SliceMut<number>): [number, number[
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -410,7 +413,7 @@ export function guarded(value: number): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function nestedTuple(value: [Option<number>, Shape]): number {
+export function nestedTuple(value: [OptionType<number>, Shape]): number {
 	let matched: boolean = false;
 	let number_!: number;
 	let radius!: number;
@@ -440,16 +443,16 @@ export function nestedTuple(value: [Option<number>, Shape]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function ifLetElse(value: Option<number>): number {
+export function ifLetElse(value: OptionType<number>): number {
 	let number_!: number;
-	let patternValue: Option<number> = value;
+	let patternValue: OptionType<number> = value;
 	if (true && patternValue !== null && (number_ = patternValue, true) && true) {
 		return number_;
 	} else {
 		return -1;
 	}
 }
-export function letChain(value: Option<number>): boolean {
+export function letChain(value: OptionType<number>): boolean {
 	let number_!: number;
 	if (true && value !== null && (number_ = value, true) && number_ > 3) {
 		return true;
@@ -464,10 +467,10 @@ export function referencePair(parameter: [number, number]): number {
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	return I32.add(left, right, panicSite7);
 }
-export function refBindings(value: Option<RustString>): [number | bigint, RustString] {
+export function refBindings(value: OptionType<RustStringType>): [number | bigint, RustStringType] {
 	let v!: number | bigint;
 	let matched: boolean = false;
-	let text!: RustString;
+	let text!: RustStringType;
 	if (!matched && true && value !== null && (text = value, true)) {
 		matched = true;
 		v = IntegerCrossing.wideHybrid(RustString.len(text));
@@ -480,26 +483,26 @@ export function refBindings(value: Option<RustString>): [number | bigint, RustSt
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const length: number | bigint = v;
-	let text2!: Ref<RustString>;
+	let text2!: Ref<RustStringType>;
 	if (true && value !== null && (text2 = ref(() => {
-		return unwrapSome<RustString>(value);
-	}, (value2: RustString) => {
+		return unwrapSome<RustStringType>(value);
+	}, (value2: RustStringType) => {
 		return value = some(value2);
 	}), true)) {
-		const string_: Ref<RustString> = text2;
+		const string_: Ref<RustStringType> = text2;
 		string_.v = RustString.push(string_.v, "!");
 	}
-	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustString];
+	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustStringType];
 }
 export function main(): undefined {
 	loop: for (const item of [
 		null,
 		some(0),
 		some(7)
-	] satisfies Option<number>[]) {
-		const value: Option<number> = item;
+	] satisfies OptionType<number>[]) {
+		const value: OptionType<number> = item;
 		let v!: Arguments;
-		const args: [number, Option<number>] = [optionValue(value), value] satisfies [number, Option<number>];
+		const args: [number, OptionType<number>] = [optionValue(value), value] satisfies [number, OptionType<number>];
 		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"option_value(",
@@ -534,6 +537,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -543,6 +547,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -556,6 +561,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -669,10 +675,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	loop4: for (const item4 of [null, some(void 0)] satisfies Option<undefined>[]) {
-		const value2: Option<undefined> = item4;
+	loop4: for (const item4 of [null, some(void 0)] satisfies OptionType<undefined>[]) {
+		const value2: OptionType<undefined> = item4;
 		let v6!: Arguments;
-		const args11: [string, Option<undefined>] = [unitOption(value2), value2] satisfies [string, Option<undefined>];
+		const args11: [string, OptionType<undefined>] = [unitOption(value2), value2] satisfies [string, OptionType<undefined>];
 		const args12: Argument[] = [Fmt.arg(args11[1], Option.Debug(Unit.Debug).fmt), Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"unit_option(",
@@ -844,7 +850,7 @@ export function main(): undefined {
 	const args23: [number] = [nestedTuple([some(2), ({
 		tag: "Circle",
 		0: 5
-	} satisfies Shape) as Shape] satisfies [Option<number>, Shape])] satisfies [number];
+	} satisfies Shape) as Shape] satisfies [OptionType<number>, Shape])] satisfies [number];
 	const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["nested tuple = ", "\n"], args24, [{
 		arg: 0,
@@ -859,11 +865,11 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [RustString] = [personSummary({
+	const args25: [RustStringType] = [personSummary({
 		name: RustString.toString("Ada", Str.Display),
 		age: 37,
 		active: true
-	} satisfies Person)] satisfies [RustString];
+	} satisfies Person)] satisfies [RustStringType];
 	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["person_summary = ", "\n"], args26, [{
 		arg: 0,
@@ -883,6 +889,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -892,6 +899,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -901,6 +909,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -915,6 +924,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -922,7 +932,7 @@ export function main(): undefined {
 	] satisfies number[][]) {
 		const values2: number[] = item7;
 		let v14!: Arguments;
-		const args27: [Option<[number, number]>, number[]] = [sliceEnds(values2), values2] satisfies [Option<[number, number]>, number[]];
+		const args27: [OptionType<[number, number]>, number[]] = [sliceEnds(values2), values2] satisfies [OptionType<[number, number]>, number[]];
 		const args28: Argument[] = [Fmt.arg(args27[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args27[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 		v14 = Fmt.compose([
 			"slice_ends(",
@@ -957,6 +967,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -966,6 +977,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -979,6 +991,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1056,10 +1069,10 @@ export function main(): undefined {
 		null,
 		some(2),
 		some(5)
-	] satisfies Option<number>[]) {
-		const value6: Option<number> = item10;
+	] satisfies OptionType<number>[]) {
+		const value6: OptionType<number> = item10;
 		let v17!: Arguments;
-		const args33: [number, Option<number>] = [ifLetElse(value6), value6] satisfies [number, Option<number>];
+		const args33: [number, OptionType<number>] = [ifLetElse(value6), value6] satisfies [number, OptionType<number>];
 		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
 		v17 = Fmt.compose([
 			"if_let_else(",
@@ -1088,7 +1101,7 @@ export function main(): undefined {
 		}]);
 		print(v17);
 		let v18!: Arguments;
-		const args35: [boolean, Option<number>] = [letChain(value6), value6] satisfies [boolean, Option<number>];
+		const args35: [boolean, OptionType<number>] = [letChain(value6), value6] satisfies [boolean, OptionType<number>];
 		const args36: Argument[] = [Fmt.arg(args35[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args35[0], Bool.Debug.fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
 			"let_chain(",
@@ -1119,7 +1132,7 @@ export function main(): undefined {
 	}
 	let v19!: Arguments;
 	let v20!: boolean;
-	let patternValue: Option<number> = some(3);
+	let patternValue: OptionType<number> = some(3);
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && 1 <= patternValue && patternValue <= 5) {
 		matched = true;
@@ -1148,7 +1161,7 @@ export function main(): undefined {
 	print(v19);
 	let v21!: Arguments;
 	let v22!: boolean;
-	let patternValue2: Option<number> = null;
+	let patternValue2: OptionType<number> = null;
 	let matched2: boolean = false;
 	let number_!: number;
 	if (!matched2 && true && patternValue2 !== null && (number_ = patternValue2, true)) {
@@ -1194,8 +1207,8 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args43: [[number | bigint, RustString]] = [refBindings(some(RustString.toString("hi", Str.Display)))] satisfies [[number | bigint, RustString]];
-	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
+	const args43: [[number | bigint, RustStringType]] = [refBindings(some(RustString.toString("hi", Str.Display)))] satisfies [[number | bigint, RustStringType]];
+	const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number | bigint, RustStringType]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["ref_bindings some = ", "\n"], args44, [{
 		arg: 0,
 		fill: " ",
@@ -1209,8 +1222,8 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args45: [[number | bigint, RustString]] = [refBindings(null)] satisfies [[number | bigint, RustString]];
-	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
+	const args45: [[number | bigint, RustStringType]] = [refBindings(null)] satisfies [[number | bigint, RustStringType]];
+	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number | bigint, RustStringType]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["ref_bindings none = ", "\n"], args46, [{
 		arg: 0,
 		fill: " ",
@@ -1225,15 +1238,15 @@ export function main(): undefined {
 	print(v25);
 	return;
 }
-export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl2 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { fmt: (arg0: Token, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Token, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl4 = { fmt: (arg0: Person, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Person, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };

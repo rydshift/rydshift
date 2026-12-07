@@ -1,0 +1,681 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RangeFull, Discriminant, RangeTo, Iter, Location, Bound, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, RustStringType, RandomStateType, BuildHasherDefaultType, BoundType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/library/text_and_slices.rs", 32, 12);
+const panicSite1 = Location.at("tooling/testground/src/library/text_and_slices.rs", 34, 11);
+const panicSite2 = Location.at("tooling/testground/src/library/text_and_slices.rs", 36, 11);
+const panicSite3 = Location.at("tooling/testground/src/library/text_and_slices.rs", 39, 17);
+const panicSite4 = Location.at("tooling/testground/src/library/text_and_slices.rs", 41, 16);
+const panicSite5 = Location.at("tooling/testground/src/library/text_and_slices.rs", 41, 22);
+const panicSite6 = Location.at("tooling/testground/src/library/text_and_slices.rs", 43, 17);
+const panicSite7 = Location.at("tooling/testground/src/library/text_and_slices.rs", 46, 44);
+const panicSite8 = Location.at("tooling/testground/src/library/text_and_slices.rs", 46, 68);
+const panicSite9 = Location.at("tooling/testground/src/library/text_and_slices.rs", 49, 27);
+const panicSite10 = Location.at("tooling/testground/src/library/text_and_slices.rs", 55, 18);
+const panicSite11 = Location.at("tooling/testground/src/library/text_and_slices.rs", 56, 18);
+const panicSite12 = Location.at("tooling/testground/src/library/text_and_slices.rs", 57, 18);
+const panicSite13 = Location.at("tooling/testground/src/library/text_and_slices.rs", 73, 9);
+export function textAndSlices(): undefined {
+	let v!: Arguments;
+	const args: [string[], string, string, string] = [
+		Iter.collectVec(Str.splitAsciiWhitespace(" a  b	c "), void 0, {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Str.trimAscii("  x  "),
+		Str.trimAsciiStart("  x  "),
+		Str.trimAsciiEnd("  x  ")
+	] satisfies [string[], string, string, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt),
+		Fmt.arg(args[1], Str.Debug.fmt),
+		Fmt.arg(args[2], Str.Debug.fmt),
+		Fmt.arg(args[3], Str.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<string>, OptionType<string>, string, string] = [
+		Str.stripCircumfix("[x]", "[", "]"),
+		Str.stripCircumfix("x]", "[", "]"),
+		Str.trimPrefix("pre-x", "pre-"),
+		Str.trimSuffix("x.rs", ".rs")
+	] satisfies [OptionType<string>, OptionType<string>, string, string];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args3[2], Str.Debug.fmt),
+		Fmt.arg(args3[3], Str.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(Str.floorCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
+		IntegerCrossing.wideHybrid(Str.ceilCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
+		RustString.collectChars(Char.escapeDebug("\n"))
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Usize.Display.fmt),
+		Fmt.arg(args5[1], Usize.Display.fmt),
+		Fmt.arg(args5[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const _state: RandomStateType = RandomState.new();
+	const _default: BuildHasherDefaultType = BuildHasherDefault.new() satisfies BuildHasherDefaultType;
+	const repeat: number = 0;
+	let target: number[] = Array.from({ length: 3 }, () => {
+		return repeat;
+	});
+	const slice: number[] = target;
+	Vec.copyFromSlice(Vec.sliceMut(slice, 0, Vec.len(slice)), [
+		1,
+		2,
+		3
+	] satisfies number[], panicSite0);
+	let moved: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const slice2: number[] = moved;
+	Vec.copyWithin(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(0), panicSite1);
+	let v4!: Arguments;
+	const args7: [number[]] = [moved] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const slice3: number[] = moved;
+	Vec.copyWithin(Vec.sliceMut(slice3, 0, Vec.len(slice3)), IntegerCrossing.range(RangeTo.new(2), (crossed2) => {
+		return IntegerCrossing.narrowHybrid(crossed2);
+	}), IntegerCrossing.narrowHybrid(3), panicSite2);
+	let v5!: Arguments;
+	const args9: [number[]] = [moved] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let overlapping: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.copyWithin(overlapping, IntegerCrossing.range(RangeInclusive.new<number | bigint>(0, 2, Usize), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}), IntegerCrossing.narrowHybrid(2), panicSite3);
+	let v6!: Arguments;
+	const args11: [number[]] = [overlapping] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Vec.copyWithin(Vec.indexMutRange(overlapping, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite4), IntegerCrossing.range(RangeFrom.new<number | bigint>(3, Usize.MAX), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	}), IntegerCrossing.narrowHybrid(0), panicSite5);
+	let v7!: Arguments;
+	const args13: [number[]] = [overlapping] satisfies [number[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const s2: number[] | SliceMut<number> = overlapping;
+	const variant: BoundType<number | bigint> = {
+		tag: "Excluded",
+		0: 0
+	};
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
+		tag: "Included",
+		0: 2
+	};
+	Vec.copyWithin(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), IntegerCrossing.narrowHybrid(4), panicSite6);
+	let v8!: Arguments;
+	const args15: [number[]] = [overlapping] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let third!: number;
+	let middle!: number[] | SliceMut<number>;
+	let v9!: [number, number[] | SliceMut<number>];
+	v9 = [Option.unwrapUnchecked(Vec.get(moved, 2), panicSite7), Option.unwrapUnchecked(Vec.getRange(moved, Range.new<number | bigint>(1, 3)), panicSite8)] satisfies [number, number[] | SliceMut<number>];
+	let patternValue: [number, number[] | SliceMut<number>] = v9;
+	true && (third = patternValue[0], true) && (middle = patternValue[1], true);
+	let v10!: Arguments;
+	const args17: [number, number[] | SliceMut<number>] = [third, middle] satisfies [number, number[] | SliceMut<number>];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt), Fmt.arg(args17[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	Option.unwrapUnchecked(Vec.getMut(overlapping, 0), panicSite9).v = 9;
+	let v11!: Arguments;
+	const args19: [number[]] = [overlapping] satisfies [number[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const text: string = "añb✓c";
+	let head!: string;
+	let tail!: string;
+	let whole!: string;
+	let v12!: [string, string, string];
+	v12 = [
+		Option.unwrapUnchecked(Str.getRange(text, RangeTo.new(3)), panicSite10),
+		Option.unwrapUnchecked(Str.getRange(text, RangeFrom.new<number | bigint>(3, Usize.MAX)), panicSite11),
+		Option.unwrapUnchecked(Str.getRange(text, RangeFull.new()), panicSite12)
+	] satisfies [string, string, string];
+	let patternValue2: [string, string, string] = v12;
+	true && (head = patternValue2[0], true) && (tail = patternValue2[1], true) && (whole = patternValue2[2], true);
+	let v13!: Arguments;
+	const args21: [string, string, string] = [
+		head,
+		tail,
+		whole
+	] satisfies [string, string, string];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], Str.Display.fmt),
+		Fmt.arg(args21[1], Str.Display.fmt),
+		Fmt.arg(args21[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v13);
+	let left: number[] = Vec.made([1] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let right: number[] = Vec.made([2, 3] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.append(left, right);
+	let v14!: Arguments;
+	const args23: [number[], OptionType<number>, OptionType<number>, number[], number[], number[]] = [
+		Vec.made(Vec.from([4, 5] satisfies number[]), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.first(left),
+		Vec.last(left),
+		target,
+		left,
+		right
+	] satisfies [number[], OptionType<number>, OptionType<number>, number[], number[], number[]];
+	const args24: Argument[] = [
+		Fmt.arg(args23[3], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args23[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args23[4], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[5], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[1], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args23[2], Option.Debug(I32.Debug).fmt)
+	] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args24, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v14);
+	let counter: number = 0;
+	const repeat2: number = 0;
+	let filled: number[] = Array.from({ length: 4 }, () => {
+		return repeat2;
+	});
+	const slice4: number[] = filled;
+	Vec.fillWith(Vec.sliceMut(slice4, 0, Vec.len(slice4)), (): number => {
+		counter = I32.add(counter, 1, panicSite13);
+		return counter;
+	});
+	let rotated: number[] = [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[];
+	const slice5: number[] = rotated;
+	Vec.rotateRight(Vec.sliceMut(slice5, 0, Vec.len(slice5)), IntegerCrossing.narrowHybrid(1));
+	let v15!: Arguments;
+	const args25: [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]] = [
+		Vec.splitFirst(rotated),
+		Vec.splitLast(rotated),
+		filled,
+		rotated
+	] satisfies [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]];
+	const args26: Argument[] = [
+		Fmt.arg(args25[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args25[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args25[0], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt),
+		Fmt.arg(args25[1], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args26, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	return;
+}

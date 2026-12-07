@@ -1,0 +1,198 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_dependent.std-locations.ts";
+import { U8, Str, Fmt, print, Vec, some, unwinding, continued, continueUnwinding, Option, Discriminant, Iter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
+import { Report, drop } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { LIMIT } from "./deps/fixtures_dependency_constant-0.1.0-[crate]/index.ts";
+import type { ReportInner } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+function dropGlue1(value: ReportInner): void {
+	drop(value);
+}
+function dropGlue0(value: Report): void {
+	dropGlue1(value.inner);
+}
+function dropGlue2(value: Report[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue4(value: OptionType<Report>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue3(value: Outcome): void {
+	let failure!: unknown;
+	try {
+		dropGlue2(value.reports);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue4(value.last);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+export type Outcome = {
+	reports: Report[];
+	last: OptionType<Report>;
+};
+export function main(): undefined {
+	const s2: unknown = Vec.new() satisfies unknown;
+	const held: Report = Report.make("first");
+	let s!: Report;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Report.make("second");
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const held2: Report[] = Vec.made([held, s] satisfies Report[], {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "fixtures_dependency::Report",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let s3!: OptionType<Report>;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			s3 = some(Report.make("last"));
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue2(held2);
+				}
+			}
+		}
+	}
+	const outcome: Outcome = {
+		reports: held2,
+		last: s3
+	} satisfies Outcome;
+	let live3 = true;
+	{
+		let unwound3 = false;
+		try {
+			const messages: string[] = Iter.collectVec(Iter.map(Vec.iter(outcome.reports), Report.message), void 0, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v!: Arguments;
+			const args: [OptionType<string>, string[]] = [Option.map(Option.asRef(outcome.last), Report.message), messages] satisfies [OptionType<string>, string[]];
+			const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Str.Debug).fmt), Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live3 = false;
+			dropGlue3(outcome);
+			let v2!: Arguments;
+			const args3: [number] = [LIMIT()] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["limit ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live3) {
+					dropGlue3(outcome);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live3) {
+					dropGlue3(outcome);
+				}
+			}
+		}
+	}
+}

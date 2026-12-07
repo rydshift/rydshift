@@ -15,7 +15,7 @@ const panicSite7 = Location.at("tooling/testground/src/enums.rs", 387, 61);
 const panicSite8 = Location.at("tooling/testground/src/enums.rs", 418, 29);
 const panicSite9 = Location.at("tooling/testground/src/enums.rs", 420, 9);
 const panicSite10 = Location.at("tooling/testground/src/enums.rs", 422, 51);
-type Direction = "North" | "East" | "South" | "West";
+export type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -50,11 +50,11 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_2: Direction = other;
 	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-type Ship = {
+export type Ship = {
 	heading: Direction;
 	log: Direction[];
 };
-const Ship = {
+export const Ship = {
 	comeAbout: function(self: Ship): undefined {
 		Vec.push(self.log, self.heading);
 		const place: Ship = self;
@@ -79,7 +79,7 @@ const Ship = {
 export function fmt2(self: Ship, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ship", ["heading", "log"], [self.heading, self.log], [impl0, Vec.Debug(impl0)]);
 }
-function turn(direction: Ref<Direction>): undefined {
+export function turn(direction: Ref<Direction>): undefined {
 	let v!: Direction;
 	let matched: boolean = false;
 	if (!matched && direction.v === "North") {
@@ -104,19 +104,19 @@ function turn(direction: Ref<Direction>): undefined {
 	direction.v = v;
 	return;
 }
-function turnTwice(direction: Ref<Direction>): undefined {
+export function turnTwice(direction: Ref<Direction>): undefined {
 	turn(direction);
 	turn(direction);
 	return;
 }
-function set(direction: Ref<Direction>, to: Direction): Direction {
+export function set(direction: Ref<Direction>, to: Direction): Direction {
 	return Mem.replace(direction, to);
 }
-function swap(left: Ref<Direction>, right: Ref<Direction>): undefined {
+export function swap(left: Ref<Direction>, right: Ref<Direction>): undefined {
 	Mem.swap(left, right);
 	return;
 }
-function turnIfNorth(direction: Ref<Direction>): boolean {
+export function turnIfNorth(direction: Ref<Direction>): boolean {
 	if (eq(direction.v, ("North" satisfies Direction) as Direction)) {
 		const value: Direction = ("South" satisfies Direction) as Direction;
 		direction.v = value;
@@ -125,17 +125,17 @@ function turnIfNorth(direction: Ref<Direction>): boolean {
 		return false;
 	}
 }
-function turnAll(directions: Direction[] | SliceMut<Direction>): undefined {
+export function turnAll(directions: Direction[] | SliceMut<Direction>): undefined {
 	loop: for (const item of Vec.iterMut(directions)) {
 		const direction: Ref<Direction> = item;
 		turn(direction);
 	}
 	return;
 }
-function turnPresent(direction: Ref<OptionType<Direction>>): undefined {
+export function turnPresent(direction: Ref<OptionType<Direction>>): undefined {
 	let direction2!: Ref<Direction>;
 	if (true && direction.v !== null && (direction2 = ref(() => {
-		return unwrapSome<Direction>(direction.v);
+		return unwrapSome(direction.v);
 	}, (value: Direction) => {
 		return direction.v = some(value);
 	}), true)) {
@@ -143,7 +143,7 @@ function turnPresent(direction: Ref<OptionType<Direction>>): undefined {
 		return;
 	}
 }
-function references(): undefined {
+export function references(): undefined {
 	let direction: Direction = ("North" satisfies Direction) as Direction;
 	turn(ref(() => {
 		return direction;
@@ -372,6 +372,7 @@ function references(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::enums::Direction",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -468,6 +469,7 @@ function references(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::enums::Direction",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -645,7 +647,7 @@ export function eq3(self: Light, other: Light): boolean {
 	}
 	return b;
 }
-type Tracked = {
+export type Tracked = {
 	last: OptionType<Point>;
 	outcome: ResultType<Point, number>;
 };
@@ -677,7 +679,7 @@ export function clone4(self: Tracked): Tracked {
 		}).error)
 	} satisfies Tracked;
 }
-function copiedOption(): undefined {
+export function copiedOption(): undefined {
 	const first: OptionType<Point> = some({
 		x: 1,
 		y: 2
@@ -984,7 +986,7 @@ function copiedOption(): undefined {
 	print(v5);
 	return;
 }
-function straightLineMatches(): undefined {
+export function straightLineMatches(): undefined {
 	const light: Light = ({ tag: "Green" } satisfies Light) as Light;
 	let matched: boolean = false;
 	if (!matched && true && light.tag === "Red") {
@@ -1015,7 +1017,7 @@ function straightLineMatches(): undefined {
 		print(v);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let state: Light = ({ tag: "Red" } satisfies Light) as Light;
 	if (eq3(state, ({ tag: "Red" } satisfies Light) as Light)) {
@@ -1045,7 +1047,7 @@ function straightLineMatches(): undefined {
 	const missing: OptionType<Point> = null;
 	let point!: Point;
 	if (true && missing !== null && (point = function(): Point {
-		const copy2: Point = unwrapSome<Point>(missing);
+		const copy2: Point = unwrapSome(missing);
 		return {
 			x: copy2.x,
 			y: copy2.y
@@ -1110,7 +1112,7 @@ function straightLineMatches(): undefined {
 		print(v5);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const order: OrderingType = Ordering.Less;
 	if ({
@@ -1138,7 +1140,7 @@ function straightLineMatches(): undefined {
 		return;
 	}
 }
-function copies(): undefined {
+export function copies(): undefined {
 	copiedOption();
 	straightLineMatches();
 	indexedCopies();
@@ -1264,7 +1266,7 @@ export function eq4(self: Slot, other: Slot): boolean {
 	}
 	return b;
 }
-function pick<T>(items: OptionType<T>[] | SliceMut<OptionType<T>>, index: number | bigint, dictionary1: {
+export function pick<T>(items: OptionType<T>[] | SliceMut<OptionType<T>>, index: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -1306,6 +1308,7 @@ export function indexedCopies(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::enums::Slot",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -1609,10 +1612,10 @@ export function indexedCopies(): undefined {
 	print(v4);
 	return;
 }
-function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
+export function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
 	return Discriminant.fromLayout(layout0, value);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Circle";
 	0: number;
 } | {
@@ -1621,7 +1624,7 @@ type Shape = {
 } | {
 	readonly tag: "Point";
 };
-function size(shape: Shape): number {
+export function size(shape: Shape): number {
 	let matched: boolean = false;
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
@@ -1639,7 +1642,7 @@ function size(shape: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = "Low" | "Middle" | "High";
+export type Level = "Low" | "Middle" | "High";
 export function clone6(self: Level): Level {
 	return self;
 }
@@ -1679,7 +1682,7 @@ export function cmp(self: Level, other: Level): OrderingType {
 	const enum_2: Level = other;
 	return Isize.Ord.cmp(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
 }
-type Signed = "Negative" | "Next" | "Big";
+export type Signed = "Negative" | "Next" | "Big";
 export function clone7(self: Signed): Signed {
 	return self;
 }
@@ -1704,7 +1707,7 @@ export function fmt8(self: Signed, f: FormatterType): ResultType<undefined, FmtE
 	}
 	return Formatter.writeStr(s, v);
 }
-type Wide = "Small" | "Huge";
+export type Wide = "Small" | "Huge";
 export function clone8(self: Wide): Wide {
 	return self;
 }
@@ -1725,15 +1728,15 @@ export function fmt9(self: Wide, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Byte = "Top";
+export type Byte = "Top";
 export function clone9(self: Byte): Byte {
 	return self;
 }
-function number_(level: Level): number {
+export function number_(level: Level): number {
 	const enum_: Level = level;
 	return I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
 }
-function discriminants(): undefined {
+export function discriminants(): undefined {
 	let v!: Arguments;
 	const args: [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject] = [
 		genericDiscriminant<OptionType<number>>(some(3), {
@@ -1747,6 +1750,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1768,6 +1772,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1789,6 +1794,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::result::Result<u8, u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1810,6 +1816,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Ordering",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -1903,6 +1910,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1923,6 +1931,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1947,6 +1956,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1967,6 +1977,7 @@ function discriminants(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1982,6 +1993,7 @@ function discriminants(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2037,7 +2049,7 @@ function discriminants(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies OptionType<number>[]), pointed$[crate]_91494), Discriminant.Hash, {
+	] satisfies OptionType<number>[]), pointed$[crate]_97455), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2045,6 +2057,7 @@ function discriminants(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::mem::Discriminant<core::option::Option<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2154,6 +2167,7 @@ function discriminants(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::enums::Level",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -2476,7 +2490,7 @@ function discriminants(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_91885), Discriminant.Hash, {
+	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_97846), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2484,6 +2498,7 @@ function discriminants(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::mem::Discriminant<testground::enums::Shape>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2568,7 +2583,7 @@ function discriminants(): undefined {
 	print(v12);
 	return;
 }
-type Event = {
+export type Event = {
 	readonly tag: "Click";
 	tag2: number;
 	x: number;
@@ -2675,7 +2690,7 @@ export function eq6(self: Event, other: Event): boolean {
 	}
 	return b;
 }
-function tagged(event: Event): RustStringType {
+export function tagged(event: Event): RustStringType {
 	let matched: boolean = false;
 	let tag!: number;
 	let x!: number;
@@ -2740,7 +2755,7 @@ function tagged(event: Event): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function tagField(): undefined {
+export function tagField(): undefined {
 	const events: Event[] = Vec.made([
 		({
 			tag: "Click",
@@ -2763,6 +2778,7 @@ function tagField(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::enums::Event",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -3032,7 +3048,7 @@ export const impl51 = { clone: (arg0: Event, _at?: LocationType): Event => {
 export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-const pointed$[crate]_91494: {
+const pointed$[crate]_97455: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0: OptionType<number>): DiscriminantObject => {
 	return genericDiscriminant<OptionType<number>>(argument0, {
@@ -3046,6 +3062,7 @@ const pointed$[crate]_91494: {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -3057,11 +3074,11 @@ const pointed$[crate]_91494: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:91494", pointed$[crate]_91494);
-const pointed$[crate]_91885: {
+Island.registerValue("[crate]:97455", pointed$[crate]_97455);
+const pointed$[crate]_97846: {
 	"call"(arg0: Shape, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:91885", pointed$[crate]_91885);
+Island.registerValue("[crate]:97846", pointed$[crate]_97846);

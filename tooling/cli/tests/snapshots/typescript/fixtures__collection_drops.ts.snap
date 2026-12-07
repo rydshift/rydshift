@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, Mem, some, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, Rc, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Entry, BTreeEntry, Hasher, RandomState, ArrayIter, SpliceIter, FilterIter, TakeIter, SkipIter, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RcType, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, HasherType, RandomStateType, ArrayIter, SpliceIter, FilterIter, TakeIter, SkipIter, Remade, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -18,55 +18,55 @@ function dropGlue2(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue3(value: VecDeque<Noisy>): void {
+function dropGlue3(value: VecDequeType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue4(value: Entry<Noisy, Noisy>): void {
+function dropGlue4(value: EntryType<Noisy, Noisy>): void {
 	HashMap.dropVacant(value, (key: Noisy): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue5(value: BTreeEntry<Noisy, Noisy>): void {
+function dropGlue5(value: BTreeEntryType<Noisy, Noisy>): void {
 	BTreeMap.dropVacant(value, (key: Noisy): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue6(value: BinaryHeap<Noisy>): void {
+function dropGlue6(value: BinaryHeapType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue7(value: Rc<number>): void {
+function dropGlue7(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue8(value: Rc<number>[]): void {
+function dropGlue8(value: RcType<number>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue7(element);
 	});
 }
-function dropGlue9(value: BTreeSet<Noisy>): void {
+function dropGlue9(value: BTreeSetType<Noisy>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue10(value: HashSet<Noisy, RandomState>): void {
+function dropGlue10(value: HashSetType<Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry);
 	}
 }
-function dropGlue11(value: BTreeMap<Noisy, number>): void {
+function dropGlue11(value: BTreeMapType<Noisy, number>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[0]);
 	});
 }
-function dropGlue12(value: BTreeMap<string, Noisy>): void {
+function dropGlue12(value: BTreeMapType<string, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue13(value: BTreeMap<Noisy, Noisy>): void {
+function dropGlue13(value: BTreeMapType<Noisy, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
@@ -84,7 +84,7 @@ function dropGlue13(value: BTreeMap<Noisy, Noisy>): void {
 		}
 	});
 }
-function dropGlue14(value: HashMap<Noisy, Noisy, RandomState>): void {
+function dropGlue14(value: HashMapType<Noisy, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		let failure2!: unknown;
 		try {
@@ -108,13 +108,13 @@ type Noisy = {
 export function clone(self: Noisy): Noisy {
 	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Noisy;
 }
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [Str.Debug]);
 }
 export function assertFieldsAreEq(self: Noisy): undefined {
 	return;
 }
-export function hash<__H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
@@ -129,7 +129,7 @@ export function eq(self: Noisy, other: Noisy): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function drop(self: Noisy): undefined {
@@ -205,6 +205,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::collection_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -280,6 +281,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::collection_drops::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -325,6 +327,7 @@ export function main(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::collection_drops::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -340,7 +343,7 @@ export function main(): undefined {
 									const s9: Noisy[] = values3;
 									live5 = false;
 									const make = (capture2: Noisy): Remade<{
-										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> => {
 										let owned = true;
 										return Closure.remade(Closure.owning((value: Noisy): boolean => {
@@ -350,14 +353,14 @@ export function main(): undefined {
 												dropGlue0(capture2);
 											}
 										}), (): Remade<{
-											"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+											"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 										}["call"]> => {
 											const made: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
 										});
 									};
 									const closure: Remade<{
-										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> = make(capture);
 									let v!: undefined;
 									{
@@ -413,6 +416,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::collection_drops::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -428,7 +432,7 @@ export function main(): undefined {
 													const s12: Noisy[] = values4;
 													live7 = false;
 													const make2 = (capture4: Noisy): Remade<{
-														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 													}["call"]> => {
 														let owned2 = true;
 														return Closure.remade(Closure.owning((value2: Noisy): boolean => {
@@ -438,14 +442,14 @@ export function main(): undefined {
 																dropGlue0(capture4);
 															}
 														}), (): Remade<{
-															"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+															"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 														}["call"]> => {
 															const made2: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
 															return make2(made2[0]);
 														});
 													};
 													const closure2: Remade<{
-														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 													}["call"]> = make2(capture3);
 													let v2!: undefined;
 													{
@@ -531,6 +535,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "fixtures::collection_drops::Noisy",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -609,6 +614,7 @@ export function main(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "fixtures::collection_drops::Noisy",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -624,7 +630,7 @@ export function main(): undefined {
 																			const s21: Noisy[] = values6;
 																			live12 = false;
 																			const make3 = (capture6: Noisy): Remade<{
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): string;
 																			}["call"]> => {
 																				let owned3 = true;
 																				return Closure.remade(Closure.owning((value3: Noisy): string => {
@@ -634,14 +640,14 @@ export function main(): undefined {
 																						dropGlue0(capture6);
 																					}
 																				}), (): Remade<{
-																					"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
+																					"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): string;
 																				}["call"]> => {
 																					const made3: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture6]);
 																					return make3(made3[0]);
 																				});
 																			};
 																			const closure3: Remade<{
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): string;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): string;
 																			}["call"]> = make3(capture5);
 																			let v3!: undefined;
 																			{
@@ -733,6 +739,7 @@ export function main(): undefined {
 																				},
 																				copy: false,
 																				freeze: true,
+																				dropFree: false,
 																				name: "fixtures::collection_drops::Noisy",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -748,7 +755,7 @@ export function main(): undefined {
 																							const s26: Noisy[] = values7;
 																							live15 = false;
 																							const make4 = (capture8: Noisy): Remade<{
-																								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																								"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																							}["call"]> => {
 																								let owned4 = true;
 																								return Closure.remade(Closure.owning((later: Noisy, earlier: Noisy): boolean => {
@@ -764,14 +771,14 @@ export function main(): undefined {
 																										dropGlue0(capture8);
 																									}
 																								}), (): Remade<{
-																									"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																									"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																								}["call"]> => {
 																									const made4: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture8]);
 																									return make4(made4[0]);
 																								});
 																							};
 																							const closure4: Remade<{
-																								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																								"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																							}["call"]> = make4(capture7);
 																							let v4!: undefined;
 																							{
@@ -827,6 +834,7 @@ export function main(): undefined {
 																								},
 																								copy: false,
 																								freeze: true,
+																								dropFree: false,
 																								name: "fixtures::collection_drops::Noisy",
 																								identity: "[identity]",
 																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -872,6 +880,7 @@ export function main(): undefined {
 																										},
 																										copy: false,
 																										freeze: true,
+																										dropFree: false,
 																										name: "fixtures::collection_drops::Noisy",
 																										identity: "[identity]",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -888,7 +897,7 @@ export function main(): undefined {
 																													const s32 = IntegerCrossing.narrowHybrid(1);
 																													live18 = false;
 																													const make5 = (capture10: Noisy): Remade<{
-																														"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																														"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																													}["call"]> => {
 																														let owned5 = true;
 																														return Closure.remade(Closure.owning((): Noisy => {
@@ -898,14 +907,14 @@ export function main(): undefined {
 																																dropGlue0(capture10);
 																															}
 																														}), (): Remade<{
-																															"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																															"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																														}["call"]> => {
 																															const made5: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture10]);
 																															return make5(made5[0]);
 																														});
 																													};
 																													const closure5: Remade<{
-																														"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																														"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																													}["call"]> = make5(capture9);
 																													let v5!: undefined;
 																													{
@@ -991,6 +1000,7 @@ export function main(): undefined {
 																														},
 																														copy: false,
 																														freeze: true,
+																														dropFree: false,
 																														name: "fixtures::collection_drops::Noisy",
 																														identity: "[identity]",
 																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1097,6 +1107,7 @@ export function main(): undefined {
 																														},
 																														copy: false,
 																														freeze: true,
+																														dropFree: false,
 																														name: "fixtures::collection_drops::Noisy",
 																														identity: "[identity]",
 																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1104,7 +1115,7 @@ export function main(): undefined {
 																													{
 																														let unwound26 = false;
 																														try {
-																															let drain: Iter<Noisy> = Vec.drain(values11, RangeFull.new(), dropGlue0);
+																															let drain: IterType<Noisy> = Vec.drain(values11, RangeFull.new(), dropGlue0);
 																															{
 																																let unwound25 = false;
 																																try {
@@ -1159,7 +1170,7 @@ export function main(): undefined {
 																															}
 																														}
 																													}
-																													let deque: VecDeque<Noisy> = VecDeque.from([held18, s41] satisfies Noisy[], {
+																													let deque: VecDequeType<Noisy> = VecDeque.from([held18, s41] satisfies Noisy[], {
 																														size: 16,
 																														align: 8,
 																														niche: {
@@ -1170,6 +1181,7 @@ export function main(): undefined {
 																														},
 																														copy: false,
 																														freeze: true,
+																														dropFree: false,
 																														name: "fixtures::collection_drops::Noisy",
 																														identity: "[identity]",
 																														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1203,7 +1215,7 @@ export function main(): undefined {
 																																	}
 																																}
 																															}
-																															let deque2: VecDeque<Noisy> = VecDeque.from([held19, s42] satisfies Noisy[], {
+																															let deque2: VecDequeType<Noisy> = VecDeque.from([held19, s42] satisfies Noisy[], {
 																																size: 16,
 																																align: 8,
 																																niche: {
@@ -1214,6 +1226,7 @@ export function main(): undefined {
 																																},
 																																copy: false,
 																																freeze: true,
+																																dropFree: false,
 																																name: "fixtures::collection_drops::Noisy",
 																																identity: "[identity]",
 																																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1247,7 +1260,7 @@ export function main(): undefined {
 																																			}
 																																		}
 																																	}
-																																	let deque3: VecDeque<Noisy> = VecDeque.from([held20, s43] satisfies Noisy[], {
+																																	let deque3: VecDequeType<Noisy> = VecDeque.from([held20, s43] satisfies Noisy[], {
 																																		size: 16,
 																																		align: 8,
 																																		niche: {
@@ -1258,6 +1271,7 @@ export function main(): undefined {
 																																		},
 																																		copy: false,
 																																		freeze: true,
+																																		dropFree: false,
 																																		name: "fixtures::collection_drops::Noisy",
 																																		identity: "[identity]",
 																																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1270,10 +1284,10 @@ export function main(): undefined {
 																																			{
 																																				let unwound105 = false;
 																																				try {
-																																					const s44: VecDeque<Noisy> = deque3;
+																																					const s44: VecDequeType<Noisy> = deque3;
 																																					live26 = false;
 																																					const make6 = (capture12: Noisy): Remade<{
-																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																					}["call"]> => {
 																																						let owned6 = true;
 																																						return Closure.remade(Closure.owning((value4: Noisy): boolean => {
@@ -1283,14 +1297,14 @@ export function main(): undefined {
 																																								dropGlue0(capture12);
 																																							}
 																																						}), (): Remade<{
-																																							"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																							"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																						}["call"]> => {
 																																							const made6: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture12]);
 																																							return make6(made6[0]);
 																																						});
 																																					};
 																																					const closure6: Remade<{
-																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																					}["call"]> = make6(capture11);
 																																					let v6!: undefined;
 																																					{
@@ -1334,7 +1348,7 @@ export function main(): undefined {
 																																							}
 																																						}
 																																					}
-																																					let deque4: VecDeque<Noisy> = VecDeque.from([held21, s45] satisfies Noisy[], {
+																																					let deque4: VecDequeType<Noisy> = VecDeque.from([held21, s45] satisfies Noisy[], {
 																																						size: 16,
 																																						align: 8,
 																																						niche: {
@@ -1345,6 +1359,7 @@ export function main(): undefined {
 																																						},
 																																						copy: false,
 																																						freeze: true,
+																																						dropFree: false,
 																																						name: "fixtures::collection_drops::Noisy",
 																																						identity: "[identity]",
 																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1352,7 +1367,7 @@ export function main(): undefined {
 																																					{
 																																						let unwound33 = false;
 																																						try {
-																																							let drain2: Iter<Noisy> = VecDeque.drain(deque4, RangeFull.new(), dropGlue0);
+																																							let drain2: IterType<Noisy> = VecDeque.drain(deque4, RangeFull.new(), dropGlue0);
 																																							{
 																																								let unwound32 = false;
 																																								try {
@@ -1383,7 +1398,7 @@ export function main(): undefined {
 																																						}
 																																					}
 																																					marker("deque drain dropped");
-																																					let map: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl3, {
+																																					let map: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.new(impl3, {
 																																						...impl6,
 																																						isEq: true
 																																					}, {
@@ -1397,18 +1412,19 @@ export function main(): undefined {
 																																						},
 																																						copy: false,
 																																						freeze: true,
+																																						dropFree: false,
 																																						name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
 																																						identity: "[identity]",
 																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																																					}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+																																					}, HashMap.WIDE) satisfies HashMapType<Noisy, Noisy, RandomStateType>;
 																																					{
 																																						let unwound104 = false;
 																																						try {
-																																							let tmp!: Option<Noisy> | undefined;
+																																							let tmp!: OptionType<Noisy> | undefined;
 																																							{
 																																								let unwound35 = false;
 																																								try {
-																																									const s46: HashMap<Noisy, Noisy, RandomState> = map;
+																																									const s46: HashMapType<Noisy, Noisy, RandomStateType> = map;
 																																									const held22: Noisy = { 0: "hash-key" } satisfies Noisy;
 																																									let s47!: Noisy;
 																																									let live28 = true;
@@ -1433,7 +1449,7 @@ export function main(): undefined {
 																																											}
 																																										}
 																																									}
-																																									const t: Option<Noisy> = HashMap.insert(s46, held22, s47, {
+																																									const t: OptionType<Noisy> = HashMap.insert(s46, held22, s47, {
 																																										key: dropGlue0,
 																																										value: dropGlue0
 																																									});
@@ -1454,7 +1470,7 @@ export function main(): undefined {
 																																									}
 																																								}
 																																							}
-																																							const s49: HashMap<Noisy, Noisy, RandomState> = map;
+																																							const s49: HashMapType<Noisy, Noisy, RandomStateType> = map;
 																																							const held23: Noisy = { 0: "hash-key" } satisfies Noisy;
 																																							let s48!: Noisy;
 																																							let live29 = true;
@@ -1489,7 +1505,7 @@ export function main(): undefined {
 																																								value: dropGlue0
 																																							});
 																																							marker("hash clear");
-																																							let map2: HashMap<Noisy, Noisy, RandomState> = HashMap.new(impl3, {
+																																							let map2: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.new(impl3, {
 																																								...impl6,
 																																								isEq: true
 																																							}, {
@@ -1503,18 +1519,19 @@ export function main(): undefined {
 																																								},
 																																								copy: false,
 																																								freeze: true,
+																																								dropFree: false,
 																																								name: "(fixtures::collection_drops::Noisy, fixtures::collection_drops::Noisy)",
 																																								identity: "[identity]",
 																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																																							}, HashMap.WIDE) satisfies HashMap<Noisy, Noisy, RandomState>;
+																																							}, HashMap.WIDE) satisfies HashMapType<Noisy, Noisy, RandomStateType>;
 																																							{
 																																								let unwound103 = false;
 																																								try {
-																																									let tmp2!: Option<Noisy> | undefined;
+																																									let tmp2!: OptionType<Noisy> | undefined;
 																																									{
 																																										let unwound38 = false;
 																																										try {
-																																											const s50: HashMap<Noisy, Noisy, RandomState> = map2;
+																																											const s50: HashMapType<Noisy, Noisy, RandomStateType> = map2;
 																																											const held24: Noisy = { 0: "hash-retain-a" } satisfies Noisy;
 																																											let s51!: Noisy;
 																																											let live30 = true;
@@ -1539,7 +1556,7 @@ export function main(): undefined {
 																																													}
 																																												}
 																																											}
-																																											const t2: Option<Noisy> = HashMap.insert(s50, held24, s51, {
+																																											const t2: OptionType<Noisy> = HashMap.insert(s50, held24, s51, {
 																																												key: dropGlue0,
 																																												value: dropGlue0
 																																											});
@@ -1565,10 +1582,10 @@ export function main(): undefined {
 																																									{
 																																										let unwound102 = false;
 																																										try {
-																																											const s52: HashMap<Noisy, Noisy, RandomState> = map2;
+																																											const s52: HashMapType<Noisy, Noisy, RandomStateType> = map2;
 																																											live31 = false;
 																																											const make7 = (capture14: Noisy): Remade<{
-																																												"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																												"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																											}["call"]> => {
 																																												let owned7 = true;
 																																												return Closure.remade(Closure.owning((key: Noisy, _value: Noisy): boolean => {
@@ -1578,14 +1595,14 @@ export function main(): undefined {
 																																														dropGlue0(capture14);
 																																													}
 																																												}), (): Remade<{
-																																													"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																													"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																												}["call"]> => {
 																																													const made7: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture14]);
 																																													return make7(made7[0]);
 																																												});
 																																											};
 																																											const closure7: Remade<{
-																																												"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																												"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																											}["call"]> = make7(capture13);
 																																											let v7!: undefined;
 																																											{
@@ -1613,12 +1630,12 @@ export function main(): undefined {
 																																											{
 																																												let unwound101 = false;
 																																												try {
-																																													const held25: Entry<Noisy, Noisy> = HashMap.entry(map2, { 0: "hash vacant" } satisfies Noisy, {
+																																													const held25: EntryType<Noisy, Noisy> = HashMap.entry(map2, { 0: "hash vacant" } satisfies Noisy, {
 																																														key: dropGlue0,
 																																														value: dropGlue0
 																																													});
 																																													let s53!: Remade<{
-																																														"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																																														"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																													}["call"]>;
 																																													let live33 = true;
 																																													{
@@ -1626,7 +1643,7 @@ export function main(): undefined {
 																																														try {
 																																															live32 = false;
 																																															const make8 = (capture16: Noisy): Remade<{
-																																																"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																																																"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																															}["call"]> => {
 																																																let owned8 = true;
 																																																return Closure.remade(Closure.owning((): Noisy => {
@@ -1636,7 +1653,7 @@ export function main(): undefined {
 																																																		dropGlue0(capture16);
 																																																	}
 																																																}), (): Remade<{
-																																																	"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																																																	"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																																}["call"]> => {
 																																																	const made8: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture16]);
 																																																	return make8(made8[0]);
@@ -1661,7 +1678,7 @@ export function main(): undefined {
 																																														}
 																																													}
 																																													const closure8: Remade<{
-																																														"call"(caller0?: Location, traitCaller?: Location): Noisy;
+																																														"call"(caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																													}["call"]> = s53;
 																																													let v8!: Noisy;
 																																													{
@@ -1686,12 +1703,12 @@ export function main(): undefined {
 																																													{
 																																														let unwound100 = false;
 																																														try {
-																																															const held26: Entry<Noisy, Noisy> = HashMap.entry(map2, { 0: "hash vacant" } satisfies Noisy, {
+																																															const held26: EntryType<Noisy, Noisy> = HashMap.entry(map2, { 0: "hash vacant" } satisfies Noisy, {
 																																																key: dropGlue0,
 																																																value: dropGlue0
 																																															});
 																																															let s54!: Remade<{
-																																																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																																																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																																															}["call"]>;
 																																															let live35 = true;
 																																															{
@@ -1699,7 +1716,7 @@ export function main(): undefined {
 																																																try {
 																																																	live34 = false;
 																																																	const make9 = (capture18: Noisy): Remade<{
-																																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																																																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																																																	}["call"]> => {
 																																																		let owned9 = true;
 																																																		return Closure.remade(Closure.owning((value5: Noisy): undefined => {
@@ -1710,7 +1727,7 @@ export function main(): undefined {
 																																																				dropGlue0(capture18);
 																																																			}
 																																																		}), (): Remade<{
-																																																			"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																																																			"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																																																		}["call"]> => {
 																																																			const made9: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture18]);
 																																																			return make9(made9[0]);
@@ -1735,9 +1752,9 @@ export function main(): undefined {
 																																																}
 																																															}
 																																															const closure9: Remade<{
-																																																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																																																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																																															}["call"]> = s54;
-																																															let v9!: Entry<Noisy, Noisy>;
+																																															let v9!: EntryType<Noisy, Noisy>;
 																																															{
 																																																let unwound43 = false;
 																																																try {
@@ -1756,15 +1773,15 @@ export function main(): undefined {
 																																															}
 																																															dropGlue4(v9);
 																																															marker("hash and_modify");
-																																															let map3: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl4) satisfies BTreeMap<Noisy, Noisy>;
+																																															let map3: BTreeMapType<Noisy, Noisy> = BTreeMap.new(impl4) satisfies BTreeMapType<Noisy, Noisy>;
 																																															{
 																																																let unwound99 = false;
 																																																try {
-																																																	let tmp3!: Option<Noisy> | undefined;
+																																																	let tmp3!: OptionType<Noisy> | undefined;
 																																																	{
 																																																		let unwound45 = false;
 																																																		try {
-																																																			const s55: BTreeMap<Noisy, Noisy> = map3;
+																																																			const s55: BTreeMapType<Noisy, Noisy> = map3;
 																																																			const held27: Noisy = { 0: "btree-key-a" } satisfies Noisy;
 																																																			let s56!: Noisy;
 																																																			let live36 = true;
@@ -1789,7 +1806,7 @@ export function main(): undefined {
 																																																					}
 																																																				}
 																																																			}
-																																																			const t3: Option<Noisy> = BTreeMap.insert(s55, held27, s56, {
+																																																			const t3: OptionType<Noisy> = BTreeMap.insert(s55, held27, s56, {
 																																																				key: dropGlue0,
 																																																				value: dropGlue0
 																																																			});
@@ -1810,11 +1827,11 @@ export function main(): undefined {
 																																																			}
 																																																		}
 																																																	}
-																																																	let tmp4!: Option<Noisy> | undefined;
+																																																	let tmp4!: OptionType<Noisy> | undefined;
 																																																	{
 																																																		let unwound47 = false;
 																																																		try {
-																																																			const s57: BTreeMap<Noisy, Noisy> = map3;
+																																																			const s57: BTreeMapType<Noisy, Noisy> = map3;
 																																																			const held28: Noisy = { 0: "btree-key-b" } satisfies Noisy;
 																																																			let s58!: Noisy;
 																																																			let live37 = true;
@@ -1839,7 +1856,7 @@ export function main(): undefined {
 																																																					}
 																																																				}
 																																																			}
-																																																			const t4: Option<Noisy> = BTreeMap.insert(s57, held28, s58, {
+																																																			const t4: OptionType<Noisy> = BTreeMap.insert(s57, held28, s58, {
 																																																				key: dropGlue0,
 																																																				value: dropGlue0
 																																																			});
@@ -1865,10 +1882,10 @@ export function main(): undefined {
 																																																	{
 																																																		let unwound98 = false;
 																																																		try {
-																																																			const s59: BTreeMap<Noisy, Noisy> = map3;
+																																																			const s59: BTreeMapType<Noisy, Noisy> = map3;
 																																																			live38 = false;
 																																																			const make10 = (capture20: Noisy): Remade<{
-																																																				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																			}["call"]> => {
 																																																				let owned10 = true;
 																																																				return Closure.remade(Closure.owning((key2: Noisy, _value2: Noisy): boolean => {
@@ -1878,14 +1895,14 @@ export function main(): undefined {
 																																																						dropGlue0(capture20);
 																																																					}
 																																																				}), (): Remade<{
-																																																					"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																					"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																				}["call"]> => {
 																																																					const made10: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture20]);
 																																																					return make10(made10[0]);
 																																																				});
 																																																			};
 																																																			const closure10: Remade<{
-																																																				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																			}["call"]> = make10(capture19);
 																																																			let v10!: undefined;
 																																																			{
@@ -1913,9 +1930,9 @@ export function main(): undefined {
 																																																			{
 																																																				let unwound97 = false;
 																																																				try {
-																																																					const held29: BTreeEntry<Noisy, Noisy> = BTreeMap.entry(map3, { 0: "btree vacant" } satisfies Noisy, dropGlue0);
+																																																					const held29: BTreeEntryType<Noisy, Noisy> = BTreeMap.entry(map3, { 0: "btree vacant" } satisfies Noisy, dropGlue0);
 																																																					let s60!: Remade<{
-																																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																																					}["call"]>;
 																																																					let live40 = true;
 																																																					{
@@ -1923,7 +1940,7 @@ export function main(): undefined {
 																																																						try {
 																																																							live39 = false;
 																																																							const make11 = (capture22: Noisy): Remade<{
-																																																								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																																																								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																																							}["call"]> => {
 																																																								let owned11 = true;
 																																																								return Closure.remade(Closure.owning((key3: Noisy): Noisy => {
@@ -1934,7 +1951,7 @@ export function main(): undefined {
 																																																										dropGlue0(capture22);
 																																																									}
 																																																								}), (): Remade<{
-																																																									"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																																																									"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																																								}["call"]> => {
 																																																									const made11: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture22]);
 																																																									return make11(made11[0]);
@@ -1959,7 +1976,7 @@ export function main(): undefined {
 																																																						}
 																																																					}
 																																																					const closure11: Remade<{
-																																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																																																					}["call"]> = s60;
 																																																					let v11!: Noisy;
 																																																					{
@@ -1979,7 +1996,7 @@ export function main(): undefined {
 																																																						}
 																																																					}
 																																																					marker("btree or_insert_with_key");
-																																																					const s62: BTreeMap<Noisy, Noisy> = map3;
+																																																					const s62: BTreeMapType<Noisy, Noisy> = map3;
 																																																					const held30: Noisy = { 0: "btree-key-b" } satisfies Noisy;
 																																																					let s61!: Noisy;
 																																																					let live41 = true;
@@ -2009,15 +2026,15 @@ export function main(): undefined {
 																																																						value: dropGlue0
 																																																					});
 																																																					marker("btree extend");
-																																																					let other: BTreeMap<Noisy, Noisy> = BTreeMap.new(impl4) satisfies BTreeMap<Noisy, Noisy>;
+																																																					let other: BTreeMapType<Noisy, Noisy> = BTreeMap.new(impl4) satisfies BTreeMapType<Noisy, Noisy>;
 																																																					{
 																																																						let unwound96 = false;
 																																																						try {
-																																																							let tmp5!: Option<Noisy> | undefined;
+																																																							let tmp5!: OptionType<Noisy> | undefined;
 																																																							{
 																																																								let unwound53 = false;
 																																																								try {
-																																																									const s63: BTreeMap<Noisy, Noisy> = other;
+																																																									const s63: BTreeMapType<Noisy, Noisy> = other;
 																																																									const held31: Noisy = { 0: "btree-key-b" } satisfies Noisy;
 																																																									let s64!: Noisy;
 																																																									let live42 = true;
@@ -2042,7 +2059,7 @@ export function main(): undefined {
 																																																											}
 																																																										}
 																																																									}
-																																																									const t5: Option<Noisy> = BTreeMap.insert(s63, held31, s64, {
+																																																									const t5: OptionType<Noisy> = BTreeMap.insert(s63, held31, s64, {
 																																																										key: dropGlue0,
 																																																										value: dropGlue0
 																																																									});
@@ -2068,15 +2085,15 @@ export function main(): undefined {
 																																																								value: dropGlue0
 																																																							});
 																																																							marker("btree append");
-																																																							let valuesOnly: BTreeMap<string, Noisy> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, Noisy>;
+																																																							let valuesOnly: BTreeMapType<string, Noisy> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, Noisy>;
 																																																							{
 																																																								let unwound95 = false;
 																																																								try {
-																																																									let tmp6!: Option<Noisy> | undefined;
+																																																									let tmp6!: OptionType<Noisy> | undefined;
 																																																									{
 																																																										let unwound54 = false;
 																																																										try {
-																																																											const t6: Option<Noisy> = BTreeMap.insert(valuesOnly, "plain-key", { 0: "btree-value-only" } satisfies Noisy, { value: dropGlue0 });
+																																																											const t6: OptionType<Noisy> = BTreeMap.insert(valuesOnly, "plain-key", { 0: "btree-value-only" } satisfies Noisy, { value: dropGlue0 });
 																																																											tmp6 = t6;
 																																																										} catch (thrown54) {
 																																																											unwound54 = true;
@@ -2096,14 +2113,14 @@ export function main(): undefined {
 																																																									}
 																																																									BTreeMap.clear(valuesOnly, { value: dropGlue0 });
 																																																									marker("btree value glue");
-																																																									let keysOnly: BTreeMap<Noisy, number> = BTreeMap.new(impl4) satisfies BTreeMap<Noisy, number>;
+																																																									let keysOnly: BTreeMapType<Noisy, number> = BTreeMap.new(impl4) satisfies BTreeMapType<Noisy, number>;
 																																																									{
 																																																										let unwound94 = false;
 																																																										try {
 																																																											BTreeMap.insert(keysOnly, { 0: "btree-key-only" } satisfies Noisy, 1, { key: dropGlue0 });
 																																																											BTreeMap.clear(keysOnly, { key: dropGlue0 });
 																																																											marker("btree key glue");
-																																																											let hashSet: HashSet<Noisy, RandomState> = HashSet.new(impl3, {
+																																																											let hashSet: HashSetType<Noisy, RandomStateType> = HashSet.new(impl3, {
 																																																												...impl6,
 																																																												isEq: true
 																																																											}, {
@@ -2117,10 +2134,11 @@ export function main(): undefined {
 																																																												},
 																																																												copy: false,
 																																																												freeze: true,
+																																																												dropFree: false,
 																																																												name: "fixtures::collection_drops::Noisy",
 																																																												identity: "[identity]",
 																																																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																																																											}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+																																																											}, HashMap.WIDE) satisfies HashSetType<Noisy, RandomStateType>;
 																																																											{
 																																																												let unwound93 = false;
 																																																												try {
@@ -2132,10 +2150,10 @@ export function main(): undefined {
 																																																													{
 																																																														let unwound92 = false;
 																																																														try {
-																																																															const s65: HashSet<Noisy, RandomState> = hashSet;
+																																																															const s65: HashSetType<Noisy, RandomStateType> = hashSet;
 																																																															live43 = false;
 																																																															const make12 = (capture24: Noisy): Remade<{
-																																																																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																															}["call"]> => {
 																																																																let owned12 = true;
 																																																																return Closure.remade(Closure.owning((value6: Noisy): boolean => {
@@ -2145,14 +2163,14 @@ export function main(): undefined {
 																																																																		dropGlue0(capture24);
 																																																																	}
 																																																																}), (): Remade<{
-																																																																	"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																	"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																}["call"]> => {
 																																																																	const made12: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture24]);
 																																																																	return make12(made12[0]);
 																																																																});
 																																																															};
 																																																															const closure12: Remade<{
-																																																																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																															}["call"]> = make12(capture23);
 																																																															let v12!: undefined;
 																																																															{
@@ -2174,14 +2192,14 @@ export function main(): undefined {
 																																																															marker("hash set retain");
 																																																															HashSet.clear(hashSet, dropGlue0);
 																																																															marker("hash set clear");
-																																																															let set: BTreeSet<Noisy> = BTreeSet.new(impl4) satisfies BTreeSet<Noisy>;
+																																																															let set: BTreeSetType<Noisy> = BTreeSet.new(impl4) satisfies BTreeSetType<Noisy>;
 																																																															{
 																																																																let unwound91 = false;
 																																																																try {
 																																																																	BTreeSet.insert(set, { 0: "set-same" } satisfies Noisy, dropGlue0);
 																																																																	BTreeSet.insert(set, { 0: "set-same" } satisfies Noisy, dropGlue0);
 																																																																	marker("set insert");
-																																																																	const s67: BTreeSet<Noisy> = set;
+																																																																	const s67: BTreeSetType<Noisy> = set;
 																																																																	const held32: Noisy = { 0: "set-same" } satisfies Noisy;
 																																																																	let s66!: Noisy;
 																																																																	let live44 = true;
@@ -2213,10 +2231,10 @@ export function main(): undefined {
 																																																																	{
 																																																																		let unwound90 = false;
 																																																																		try {
-																																																																			const s68: BTreeSet<Noisy> = set;
+																																																																			const s68: BTreeSetType<Noisy> = set;
 																																																																			live45 = false;
 																																																																			const make13 = (capture26: Noisy): Remade<{
-																																																																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																			}["call"]> => {
 																																																																				let owned13 = true;
 																																																																				return Closure.remade(Closure.owning((value7: Noisy): boolean => {
@@ -2226,14 +2244,14 @@ export function main(): undefined {
 																																																																						dropGlue0(capture26);
 																																																																					}
 																																																																				}), (): Remade<{
-																																																																					"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																					"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																				}["call"]> => {
 																																																																					const made13: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture26]);
 																																																																					return make13(made13[0]);
 																																																																				});
 																																																																			};
 																																																																			const closure13: Remade<{
-																																																																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																			}["call"]> = make13(capture25);
 																																																																			let v13!: undefined;
 																																																																			{
@@ -2255,7 +2273,7 @@ export function main(): undefined {
 																																																																			marker("set retain");
 																																																																			BTreeSet.clear(set, dropGlue0);
 																																																																			marker("set clear");
-																																																																			let left: BTreeSet<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, {
+																																																																			let left: BTreeSetType<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, {
 																																																																				...impl6,
 																																																																				isEq: true
 																																																																			}, {
@@ -2269,6 +2287,7 @@ export function main(): undefined {
 																																																																				},
 																																																																				copy: false,
 																																																																				freeze: true,
+																																																																				dropFree: false,
 																																																																				name: "fixtures::collection_drops::Noisy",
 																																																																				identity: "[identity]",
 																																																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2276,7 +2295,7 @@ export function main(): undefined {
 																																																																			{
 																																																																				let unwound89 = false;
 																																																																				try {
-																																																																					let right: BTreeSet<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, {
+																																																																					let right: BTreeSetType<Noisy> = BTreeSet.from([{ 0: "set-append-same" } satisfies Noisy] satisfies Noisy[], impl4, impl7, {
 																																																																						...impl6,
 																																																																						isEq: true
 																																																																					}, {
@@ -2290,6 +2309,7 @@ export function main(): undefined {
 																																																																						},
 																																																																						copy: false,
 																																																																						freeze: true,
+																																																																						dropFree: false,
 																																																																						name: "fixtures::collection_drops::Noisy",
 																																																																						identity: "[identity]",
 																																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2323,7 +2343,7 @@ export function main(): undefined {
 																																																																									}
 																																																																								}
 																																																																							}
-																																																																							let heap: BinaryHeap<Noisy> = BinaryHeap.from([held33, s69] satisfies Noisy[], impl7, {
+																																																																							let heap: BinaryHeapType<Noisy> = BinaryHeap.from([held33, s69] satisfies Noisy[], impl7, {
 																																																																								size: 16,
 																																																																								align: 8,
 																																																																								niche: {
@@ -2334,6 +2354,7 @@ export function main(): undefined {
 																																																																								},
 																																																																								copy: false,
 																																																																								freeze: true,
+																																																																								dropFree: false,
 																																																																								name: "fixtures::collection_drops::Noisy",
 																																																																								identity: "[identity]",
 																																																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2346,10 +2367,10 @@ export function main(): undefined {
 																																																																									{
 																																																																										let unwound86 = false;
 																																																																										try {
-																																																																											const s70: BinaryHeap<Noisy> = heap;
+																																																																											const s70: BinaryHeapType<Noisy> = heap;
 																																																																											live47 = false;
 																																																																											const make14 = (capture28: Noisy): Remade<{
-																																																																												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																												"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																											}["call"]> => {
 																																																																												let owned14 = true;
 																																																																												return Closure.remade(Closure.owning((value8: Noisy): boolean => {
@@ -2359,14 +2380,14 @@ export function main(): undefined {
 																																																																														dropGlue0(capture28);
 																																																																													}
 																																																																												}), (): Remade<{
-																																																																													"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																													"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																												}["call"]> => {
 																																																																													const made14: [Noisy] = Tuple.Clone<[Noisy]>([impl0], [dropGlue0], Location.stdAt(stdSite0)).clone([capture28]);
 																																																																													return make14(made14[0]);
 																																																																												});
 																																																																											};
 																																																																											const closure14: Remade<{
-																																																																												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																												"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																											}["call"]> = make14(capture27);
 																																																																											let v14!: undefined;
 																																																																											{
@@ -2412,7 +2433,7 @@ export function main(): undefined {
 																																																																													}
 																																																																												}
 																																																																											}
-																																																																											let heap2: BinaryHeap<Noisy> = BinaryHeap.from([held34, s71] satisfies Noisy[], impl7, {
+																																																																											let heap2: BinaryHeapType<Noisy> = BinaryHeap.from([held34, s71] satisfies Noisy[], impl7, {
 																																																																												size: 16,
 																																																																												align: 8,
 																																																																												niche: {
@@ -2423,6 +2444,7 @@ export function main(): undefined {
 																																																																												},
 																																																																												copy: false,
 																																																																												freeze: true,
+																																																																												dropFree: false,
 																																																																												name: "fixtures::collection_drops::Noisy",
 																																																																												identity: "[identity]",
 																																																																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2430,7 +2452,7 @@ export function main(): undefined {
 																																																																											{
 																																																																												let unwound62 = false;
 																																																																												try {
-																																																																													let drain3: Iter<Noisy> = BinaryHeap.drain(heap2, dropGlue0);
+																																																																													let drain3: IterType<Noisy> = BinaryHeap.drain(heap2, dropGlue0);
 																																																																													{
 																																																																														let unwound61 = false;
 																																																																														try {
@@ -2461,32 +2483,32 @@ export function main(): undefined {
 																																																																												}
 																																																																											}
 																																																																											marker("heap drain dropped");
-																																																																											let option: Option<Noisy> = some({ 0: "option-old" } satisfies Noisy);
+																																																																											let option: OptionType<Noisy> = some({ 0: "option-old" } satisfies Noisy);
 																																																																											let live49 = true;
 																																																																											{
 																																																																												let unwound85 = false;
 																																																																												try {
 																																																																													const _held: Noisy = Option.insert(ref(() => {
 																																																																														return option;
-																																																																													}, (value9: Option<Noisy>) => {
+																																																																													}, (value9: OptionType<Noisy>) => {
 																																																																														option = value9;
 																																																																													}), { 0: "option-new" } satisfies Noisy, false, dropGlue0);
 																																																																													marker("option insert");
 																																																																													live49 = false;
 																																																																													dropGlue1(option);
-																																																																													let option2: Option<Noisy> = some({ 0: "option-replace-old" } satisfies Noisy);
+																																																																													let option2: OptionType<Noisy> = some({ 0: "option-replace-old" } satisfies Noisy);
 																																																																													{
 																																																																														let unwound84 = false;
 																																																																														try {
 																																																																															dropGlue1(Option.replace(ref(() => {
 																																																																																return option2;
-																																																																															}, (value10: Option<Noisy>) => {
+																																																																															}, (value10: OptionType<Noisy>) => {
 																																																																																option2 = value10;
 																																																																															}), { 0: "option-replace-new" } satisfies Noisy));
 																																																																															marker("option replace");
 																																																																															dropGlue1(Option.take(ref(() => {
 																																																																																return option2;
-																																																																															}, (value11: Option<Noisy>) => {
+																																																																															}, (value11: OptionType<Noisy>) => {
 																																																																																option2 = value11;
 																																																																															})));
 																																																																															marker("option take");
@@ -2567,6 +2589,7 @@ export function main(): undefined {
 																																																																																				},
 																																																																																				copy: false,
 																																																																																				freeze: true,
+																																																																																				dropFree: false,
 																																																																																				name: "fixtures::collection_drops::Noisy",
 																																																																																				identity: "[identity]",
 																																																																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2655,6 +2678,7 @@ export function main(): undefined {
 																																																																																				},
 																																																																																				copy: false,
 																																																																																				freeze: true,
+																																																																																				dropFree: false,
 																																																																																				name: "fixtures::collection_drops::Noisy",
 																																																																																				identity: "[identity]",
 																																																																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2767,12 +2791,13 @@ export function main(): undefined {
 																																																																																				},
 																																																																																				copy: false,
 																																																																																				freeze: true,
+																																																																																				dropFree: false,
 																																																																																				name: "fixtures::collection_drops::Noisy",
 																																																																																				identity: "[identity]",
 																																																																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																																																																			}), dropGlue0);
 																																																																																			let s85!: {
-																																																																																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																																																																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																																																																			}["call"];
 																																																																																			let live57 = true;
 																																																																																			{
@@ -2883,6 +2908,7 @@ export function main(): undefined {
 																																																																																				},
 																																																																																				copy: false,
 																																																																																				freeze: true,
+																																																																																				dropFree: false,
 																																																																																				name: "fixtures::collection_drops::Noisy",
 																																																																																				identity: "[identity]",
 																																																																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2929,20 +2955,20 @@ export function main(): undefined {
 																																																																																				}
 																																																																																			}
 																																																																																			marker("take dropped");
-																																																																																			const shared: Rc<number> = Rc.new(7);
+																																																																																			const shared: RcType<number> = Rc.new(7);
 																																																																																			{
 																																																																																				let unwound81 = false;
 																																																																																				try {
 																																																																																					const s94: unknown = Vec.new() satisfies unknown;
-																																																																																					const held47: Rc<number> = Rc.Clone<number>().clone(shared);
-																																																																																					let s92!: Rc<number>;
-																																																																																					let s93!: Rc<number>;
+																																																																																					const held47: RcType<number> = Rc.Clone<number>().clone(shared);
+																																																																																					let s92!: RcType<number>;
+																																																																																					let s93!: RcType<number>;
 																																																																																					let live62 = true;
 																																																																																					{
 																																																																																						let unwound79 = false;
 																																																																																						try {
-																																																																																							const held46: Rc<number> = Rc.Clone<number>().clone(shared);
-																																																																																							let s91!: Rc<number>;
+																																																																																							const held46: RcType<number> = Rc.Clone<number>().clone(shared);
+																																																																																							let s91!: RcType<number>;
 																																																																																							let live61 = true;
 																																																																																							{
 																																																																																								let unwound78 = false;
@@ -2984,11 +3010,11 @@ export function main(): undefined {
 																																																																																							}
 																																																																																						}
 																																																																																					}
-																																																																																					let counts: Rc<number>[] = Vec.made([
+																																																																																					let counts: RcType<number>[] = Vec.made([
 																																																																																						held47,
 																																																																																						s92,
 																																																																																						s93
-																																																																																					] satisfies Rc<number>[], {
+																																																																																					] satisfies RcType<number>[], {
 																																																																																						size: 8,
 																																																																																						align: 8,
 																																																																																						niche: {
@@ -2999,6 +3025,7 @@ export function main(): undefined {
 																																																																																						},
 																																																																																						copy: false,
 																																																																																						freeze: true,
+																																																																																						dropFree: false,
 																																																																																						name: "alloc::rcs::rc::Rc<i32>",
 																																																																																						identity: "[identity]",
 																																																																																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3615,21 +3642,21 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Noisy, _at?: Location) => {
+export const impl0 = { clone: (arg0: Noisy, _at?: LocationType): Noisy => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl6 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl6 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { hash: <__H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl3 = { hash: <__H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl7 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl4 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };

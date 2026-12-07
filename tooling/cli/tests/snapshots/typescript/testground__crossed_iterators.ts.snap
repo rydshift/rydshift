@@ -155,9 +155,9 @@ function dropGlue9<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_71890(base, by);
+	return closureOf$[crate]_76936(base, by);
 }
-type Named<F> = {
+export type Named<F> = {
 	0: string;
 	1: F;
 };
@@ -179,7 +179,7 @@ export function fmt<F>(self: Named<F>, formatter: FormatterType, drop0?: (value:
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-function clonedSteps<
+export function clonedSteps<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -535,7 +535,7 @@ function clonedSteps<
 		}
 	}
 }
-function backSteps<
+export function backSteps<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -707,7 +707,7 @@ function backSteps<
 		}
 	}
 }
-function shown<
+export function shown<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -916,7 +916,7 @@ function shown<
 		}
 	}
 }
-function boundedViews(): undefined {
+export function boundedViews(): undefined {
 	const base: number = 90;
 	let v!: Arguments;
 	const args: [[number, number]] = [clonedSteps<ArrayIter<{
@@ -936,6 +936,7 @@ function boundedViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -992,6 +993,7 @@ function boundedViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1069,6 +1071,7 @@ function boundedViews(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::Named<testground::crossed_iterators::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1109,7 +1112,7 @@ function boundedViews(): undefined {
 	print(v3);
 	return;
 }
-function defaulted<
+export function defaulted<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1303,7 +1306,7 @@ function defaulted<
 		}
 	}
 }
-function madeLike<
+export function madeLike<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1334,6 +1337,12 @@ function madeLike<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): I {
 	return dictionary3.default();
 }
+export type TallyRecord<Self> = {
+	"tally"(arg0: Self): number | bigint;
+	"firstValue"(arg0: Self | Ref<Self>): number;
+	"rebuilt"(arg0: Self, arg1: number | bigint): Self;
+	"emptied"(): Self;
+};
 export function tally<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, drop0?: (value: F) => void): number | bigint {
@@ -1449,7 +1458,7 @@ export function emptied<F extends {
 }["call"]>(layout0: SortLayout | undefined, drop0?: (value: F) => void): ArrayIter<F> {
 	return Vec.intoIter<F>(Vec.made(Vec.new(), layout0) satisfies F[], drop0);
 }
-function tallied<
+export function tallied<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1475,12 +1484,7 @@ function tallied<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"tally"(arg0: I): number | bigint;
-	"firstValue"(arg0: I | Ref<I>): number;
-	"rebuilt"(arg0: I, arg1: number | bigint): I;
-	"emptied"(): I;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number, number | bigint, number, number | bigint] {
+}, dictionary3: TallyRecord<I>, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number, number | bigint, number, number | bigint] {
 	let live = true;
 	{
 		let unwound7 = false;
@@ -1685,6 +1689,62 @@ function tallied<
 		}
 	}
 }
+export type CountedRecord<
+	Self,
+	Associated0
+> = {
+	"counted"(arg0: Self): number | bigint;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export type CountedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"counted"(arg0: Self): number | bigint;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
 export function counted<
 	I,
 	F extends {
@@ -1878,7 +1938,7 @@ export function counted<
 		}
 	}
 }
-function countedOf<
+export function countedOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1956,7 +2016,7 @@ function countedOf<
 		}
 	}
 }
-function madeViews(): undefined {
+export function madeViews(): undefined {
 	const base: number = 50;
 	const items: ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1969,6 +2029,7 @@ function madeViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2069,6 +2130,7 @@ function madeViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2096,6 +2158,7 @@ function madeViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2137,6 +2200,7 @@ function madeViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2157,7 +2221,11 @@ function madeViews(): undefined {
 				});
 			});
 		}
-	}, impl2({
+	}, impl2<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -2207,6 +2275,18 @@ function madeViews(): undefined {
 	print(v3);
 	return;
 }
+export type PairsRecord<
+	Self,
+	G
+> = {
+	"paired"(arg0: Self, arg1: G): [number | bigint, G];
+};
+export type PairsObjectRecord<
+	Self,
+	G
+> = {
+	"paired"(arg0: Self, arg1: G): [number | bigint, G];
+};
 export function paired<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: F, drop0?: (value: F) => void): [number | bigint, F] {
@@ -2238,7 +2318,7 @@ export function paired<F extends {
 		}
 	}
 }
-function pairedWith<
+export function pairedWith<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2264,9 +2344,7 @@ function pairedWith<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"paired"(arg0: I, arg1: F): [number | bigint, F];
-}, drop0?: (value: I) => void, drop1?: (value: F) => void): number {
+}, dictionary3: PairsRecord<I, F>, drop0?: (value: I) => void, drop1?: (value: F) => void): number {
 	let live = true;
 	let live2 = true;
 	{
@@ -2455,6 +2533,22 @@ function pairedWith<
 		}
 	}
 }
+export type HolderRecord<
+	Self,
+	Associated0
+> = {
+	"firstHeld"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	"heldBack"(arg0: Self, arg1: Associated0): Associated0;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
+export type HolderObjectRecord<
+	Self,
+	Associated0
+> = {
+	"firstHeld"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	"heldBack"(arg0: Self, arg1: Associated0): Associated0;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
 export function firstHeld<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, drop0?: (value: F) => void): OptionType<F> {
@@ -2490,7 +2584,7 @@ export function heldBack<F extends {
 		}
 	}
 }
-function heldFirst<
+export function heldFirst<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2720,6 +2814,12 @@ function heldFirst<
 		}
 	}
 }
+export type SplitRecord<Self> = {
+	"splitOff"(arg0: Self): [Self, number];
+	"kept"(arg0: Self, arg1: boolean): OptionType<Self>;
+	"checked"(arg0: Self): ResultType<Self, number | bigint>;
+	"many"(arg0: Self): Self[];
+};
 export function splitOff<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, drop0?: (value: F) => void): [ArrayIter<F>, number] {
@@ -2870,7 +2970,7 @@ export function many<F extends {
 					start: 1n,
 					end: 18446744073709551615n
 				}
-			}, false, true, [
+			}, false, true, false, [
 				"alloc::vec::into_iter::IntoIter<",
 				layout0,
 				">"
@@ -2892,7 +2992,7 @@ export function many<F extends {
 		}
 	}
 }
-function splits<
+export function splits<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2918,12 +3018,7 @@ function splits<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"splitOff"(arg0: I): [I, number];
-	"kept"(arg0: I, arg1: boolean): OptionType<I>;
-	"checked"(arg0: I): ResultType<I, number | bigint>;
-	"many"(arg0: I): I[];
-}, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, boolean, number, number | bigint] {
+}, dictionary3: SplitRecord<I>, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, boolean, number, number | bigint] {
 	let live = true;
 	{
 		let unwound14 = false;
@@ -3409,7 +3504,7 @@ export function sliced<
 		}
 	}
 }
-function marked<
+export function marked<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -3574,7 +3669,7 @@ function marked<
 		}
 	}
 }
-function converted<
+export function converted<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -3933,7 +4028,7 @@ function converted<
 		}
 	}
 }
-function owned<
+export function owned<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -4080,7 +4175,7 @@ function owned<
 	}
 	return Iter.sum(provided, I32);
 }
-function identityOf<
+export function identityOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -4113,10 +4208,10 @@ function identityOf<
 	const record = dictionary3;
 	return record.typeIdOf === void 0 ? record.typeId : record.typeIdOf(items);
 }
-function typeOf<T>(_value: T, layout0: SortLayout, drop0?: (value: T) => void): string {
+export function typeOf<T>(_value: T, layout0: SortLayout, drop0?: (value: T) => void): string {
 	return Layouts.identityOf(layout0);
 }
-function boundedMembers(): undefined {
+export function boundedMembers(): undefined {
 	const base: number = 70;
 	let v!: Arguments;
 	const args: [number] = [pairedWith<ArrayIter<{
@@ -4132,6 +4227,7 @@ function boundedMembers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4186,6 +4282,7 @@ function boundedMembers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4244,6 +4341,7 @@ function boundedMembers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4271,6 +4369,7 @@ function boundedMembers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4285,6 +4384,7 @@ function boundedMembers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4309,7 +4409,7 @@ function boundedMembers(): undefined {
 	print(v3);
 	return;
 }
-function standardBounds(): undefined {
+export function standardBounds(): undefined {
 	const base: number = 80;
 	let v!: Arguments;
 	const args: [[number, number, number | bigint]] = [sliced<ArrayIter<{
@@ -4329,6 +4429,7 @@ function standardBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4385,6 +4486,7 @@ function standardBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4429,6 +4531,7 @@ function standardBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4530,6 +4633,7 @@ function standardBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4610,6 +4714,7 @@ function standardBounds(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4848,16 +4953,16 @@ export function impl5<F extends {
 	};
 	return record6;
 }
-const closureOf$[crate]_71890 = (base2: number, by2: number): {
+const closureOf$[crate]_76936 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:71890", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:76936", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:71890", Island.of<[number, number]>({
+Island.registerClosure("[crate]:76936", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -4865,4 +4970,4 @@ Island.registerClosure("[crate]:71890", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_71890);
+}), closureOf$[crate]_76936);

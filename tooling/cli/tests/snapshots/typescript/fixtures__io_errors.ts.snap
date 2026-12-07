@@ -1,29 +1,29 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, some, ok, err, panicLiteral, unwinding, Option, Discriminant } from "@rydshift/mirror";
-import type { ErrorVtable, ErrorKind, IoError, Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
-function dropGlue0(value: Option<Dyn<ErrorVtable>>): void {
+import { U8, Bool, RustString, Fmt, Formatter, Dyn, print, Io, Island, some, ok, err, panicLiteral, unwinding, Option, Discriminant } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+function dropGlue0(value: OptionType<DynType<ErrorVtable>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
 	}
 }
 type Root = {};
-export function fmt(self: Root, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Root, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Root");
 }
-export function fmt2(self: Root, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Root, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "root");
 }
 type Outer = {};
-export function fmt3(self: Outer, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Outer, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Outer");
 }
-export function fmt4(self: Outer, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Outer, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "outer");
 }
-export function source(self: Outer): Option<Dyn<ErrorVtable>> {
+export function source(self: Outer): OptionType<DynType<ErrorVtable>> {
 	const vt = impl2;
 	return some({
 		data: {} satisfies Root,
@@ -32,6 +32,7 @@ export function source(self: Outer): Option<Dyn<ErrorVtable>> {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::io_errors::Root",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -44,11 +45,11 @@ export function source(self: Outer): Option<Dyn<ErrorVtable>> {
 		}
 	});
 }
-function kindFailure(): Result<undefined, ErrorKind> {
+function kindFailure(): ResultType<undefined, ErrorKind> {
 	return err("PermissionDenied");
 }
-function converted(): Result<undefined, IoError> {
-	const try_: Result<undefined, ErrorKind> = kindFailure();
+function converted(): ResultType<undefined, IoError> {
+	const try_: ResultType<undefined, ErrorKind> = kindFailure();
 	if (!try_.ok) {
 		return err({ from: (value: ErrorKind) => {
 			return Io.fromKind(value);
@@ -59,333 +60,425 @@ function converted(): Result<undefined, IoError> {
 }
 export function main(): undefined {
 	const kind: IoError = Io.fromKind("NotFound");
-	let v!: Arguments;
-	const args: [IoError, IoError, boolean] = [
-		kind,
-		kind,
-		{
-			...Str.PartialEq,
-			isEq: true
-		}.eq(Io.kind(kind), "NotFound")
-	] satisfies [IoError, IoError, boolean];
-	const args2: Argument[] = [
-		Fmt.arg(args[0], Io.Debug.fmt),
-		Fmt.arg(args[1], Io.Display.fmt),
-		Fmt.arg(args[2], Bool.Display.fmt)
-	] satisfies Argument[];
-	v = Fmt.compose([
-		"kind ",
-		" ",
-		" ",
-		"\n"
-	], args2, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v);
-	const other: IoError = Io.other({ from: (value: string) => {
-		return Dyn.textError(value, {
-			size: 24,
-			align: 8,
-			niche: {
-				offset: 0,
-				bytes: 8,
-				start: 0n,
-				end: 9223372036854775807n
-			},
-			copy: false,
-			freeze: true,
-			name: "alloc::string::String",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		});
-	} }.from("plain"));
-	let v2!: Arguments;
-	const args3: [IoError, IoError, Option<RustString>] = [
-		other,
-		other,
-		Option.map(Io.getRef(other), pointed$[crate]_150869)
-	] satisfies [IoError, IoError, Option<RustString>];
-	const args4: Argument[] = [
-		Fmt.arg(args3[0], Io.Debug.fmt),
-		Fmt.arg(args3[1], Io.Display.fmt),
-		Fmt.arg(args3[2], Option.Debug(RustString.Debug).fmt)
-	] satisfies Argument[];
-	v2 = Fmt.compose([
-		"other ",
-		" ",
-		" ",
-		"\n"
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v2);
-	const vt2 = impl5;
-	const custom: IoError = Io.newError("InvalidData", { from: (value: Outer) => {
-		return {
-			data: value,
-			layout: {
-				size: 0,
-				align: 1,
-				copy: false,
-				freeze: true,
-				name: "fixtures::io_errors::Outer",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			},
-			vtable: {
-				...vt2,
-				Error: vt2,
-				Debug: impl3,
-				Display: impl4,
-				[Dyn.COPY_KEY]: "[crate]:150905"
-			}
-		};
-	} }.from({} satisfies Outer));
-	let v3!: Arguments;
-	const args5: [IoError, IoError] = [custom, custom] satisfies [IoError, IoError];
-	const args6: Argument[] = [Fmt.arg(args5[0], Io.Debug.fmt), Fmt.arg(args5[1], Io.Display.fmt)] satisfies Argument[];
-	v3 = Fmt.compose([
-		"custom ",
-		" ",
-		"\n"
-	], args6, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v3);
-	let v4!: Arguments;
-	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), pointed$[crate]_150942), Option.map({ source: (value: IoError) => {
-		return Io.source(value);
-	} }.source(custom), pointed$[crate]_150952)] satisfies [Option<RustString>, Option<RustString>];
-	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
-	v4 = Fmt.compose([
-		"inner ",
-		" source ",
-		"\n"
-	], args8, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v4);
-	let v5!: Arguments;
-	const held: Option<Dyn<ErrorVtable>> = Io.intoInner(custom);
-	let s!: {
-		"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-	}["call"];
-	let live = true;
 	{
-		let unwound2 = false;
+		let unwound6 = false;
 		try {
-			s = (error: Dyn<ErrorVtable>): RustString => {
+			let v!: Arguments;
+			const args: [IoError, IoError, boolean] = [
+				kind,
+				kind,
 				{
-					let unwound = false;
-					try {
-						return RustString.toString(error, Dyn.Display as {
-							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
-						});
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							Dyn.drop(error);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							Dyn.drop(error);
+					...Io.ErrorKindPartialEq,
+					isEq: true
+				}.eq(Io.kind(kind), "NotFound")
+			] satisfies [IoError, IoError, boolean];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Io.Debug.fmt),
+				Fmt.arg(args[1], Io.Display.fmt),
+				Fmt.arg(args[2], Bool.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"kind ",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			const other: IoError = Io.other({ from: (value: string) => {
+				return Dyn.textError(value, {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			} }.from("plain"));
+			{
+				let unwound5 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [IoError, IoError, OptionType<RustStringType>] = [
+						other,
+						other,
+						Option.map(Io.getRef(other), pointed$[crate]_155008)
+					] satisfies [IoError, IoError, OptionType<RustStringType>];
+					const args4: Argument[] = [
+						Fmt.arg(args3[0], Io.Debug.fmt),
+						Fmt.arg(args3[1], Io.Display.fmt),
+						Fmt.arg(args3[2], Option.Debug(RustString.Debug).fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"other ",
+						" ",
+						" ",
+						"\n"
+					], args4, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v2);
+					const vt2 = impl5;
+					const custom: IoError = Io.newError("InvalidData", { from: (value: Outer) => {
+						return {
+							data: value,
+							layout: {
+								size: 0,
+								align: 1,
+								copy: false,
+								freeze: true,
+								dropFree: true,
+								name: "fixtures::io_errors::Outer",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							},
+							vtable: {
+								...vt2,
+								Error: vt2,
+								Debug: impl3,
+								Display: impl4,
+								[Dyn.COPY_KEY]: "[crate]:155044"
+							}
+						};
+					} }.from({} satisfies Outer));
+					let live = true;
+					{
+						let unwound4 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [IoError, IoError] = [custom, custom] satisfies [IoError, IoError];
+							const args6: Argument[] = [Fmt.arg(args5[0], Io.Debug.fmt), Fmt.arg(args5[1], Io.Display.fmt)] satisfies Argument[];
+							v3 = Fmt.compose([
+								"custom ",
+								" ",
+								"\n"
+							], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							let v4!: Arguments;
+							const args7: [OptionType<RustStringType>, OptionType<RustStringType>] = [Option.map(Io.getRef(custom), pointed$[crate]_155081), Option.map({
+								source: (value: IoError) => {
+									return Io.source(value);
+								},
+								description: (value: IoError) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: IoError) => {
+									return Io.cause(value);
+								}
+							}.source(custom), pointed$[crate]_155091)] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
+							const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+							v4 = Fmt.compose([
+								"inner ",
+								" source ",
+								"\n"
+							], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							let v5!: Arguments;
+							live = false;
+							const held: OptionType<DynType<ErrorVtable>> = Io.intoInner(custom);
+							let s!: {
+								"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+							}["call"];
+							let live2 = true;
+							{
+								let unwound2 = false;
+								try {
+									s = (error: DynType<ErrorVtable>): RustStringType => {
+										{
+											let unwound = false;
+											try {
+												return RustString.toString(error, Dyn.Display as {
+													"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+												});
+											} catch (thrown) {
+												unwound = true;
+												unwinding(thrown, () => {
+													Dyn.drop(error);
+												});
+												throw thrown;
+											} finally {
+												if (!unwound) {
+													Dyn.drop(error);
+												}
+											}
+										}
+									};
+									live2 = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live2) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live2) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							const args9: [OptionType<RustStringType>] = [Option.map(held, s)] satisfies [OptionType<RustStringType>];
+							const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["owned ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							let patternValue: ResultType<undefined, IoError> = converted();
+							let matched: boolean = false;
+							if (!matched && true && patternValue.ok) {
+								matched = true;
+								print(Fmt.compose(["converted ok\n"], [], []));
+								return;
+							}
+							let error2!: IoError;
+							if (!matched && true && !patternValue.ok && (error2 = patternValue.error, true)) {
+								{
+									let unwound3 = false;
+									try {
+										matched = true;
+										let v6!: Arguments;
+										const args11: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
+										const args12: Argument[] = [Fmt.arg(args11[0], Io.ErrorKindDebug.fmt), Fmt.arg(args11[1], Io.Display.fmt)] satisfies Argument[];
+										v6 = Fmt.compose([
+											"converted ",
+											" ",
+											"\n"
+										], args12, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v6);
+										return;
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											Io.dropError(error2);
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											Io.dropError(error2);
+										}
+									}
+								}
+							}
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live) {
+									Io.dropError(custom);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live) {
+									Io.dropError(custom);
+								}
+							}
 						}
 					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						Io.dropError(other);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						Io.dropError(other);
+					}
 				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue0(held);
-				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				Io.dropError(kind);
 			});
-			throw thrown2;
+			throw thrown6;
 		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue0(held);
-				}
+			if (!unwound6) {
+				Io.dropError(kind);
 			}
 		}
 	}
-	const args9: [Option<RustString>] = [Option.map(held, s)] satisfies [Option<RustString>];
-	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["owned ", "\n"], args10, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v5);
-	let patternValue: Result<undefined, IoError> = converted();
-	let matched: boolean = false;
-	if (!matched && true && patternValue.ok) {
-		matched = true;
-		print(Fmt.compose(["converted ok\n"], [], []));
-		return;
-	}
-	let error2!: IoError;
-	if (!matched && true && !patternValue.ok && (error2 = patternValue.error, true)) {
-		matched = true;
-		let v6!: Arguments;
-		const args11: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
-		const args12: Argument[] = [Fmt.arg(args11[0], Io.ErrorKindDebug.fmt), Fmt.arg(args11[1], Io.Display.fmt)] satisfies Argument[];
-		v6 = Fmt.compose([
-			"converted ",
-			" ",
-			"\n"
-		], args12, [{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}, {
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}]);
-		print(v6);
-		return;
-	}
-	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export const impl0 = { fmt: (arg0: Root, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Root, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Root, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Root, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { source: (value: Root) => {
-	return null;
-} };
-export const impl3 = { fmt: (arg0: Outer, arg1: Formatter) => {
+export const impl2 = {
+	source: (value: Root): null => {
+		return null;
+	},
+	description: (value: Root): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Root) => {
+		return impl2.source(value);
+	}
+};
+export const impl3 = { fmt: (arg0: Outer, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Outer, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl5 = { source: (arg0: Outer) => {
-	return source(arg0);
-} };
+export const impl5 = {
+	source: (arg0: Outer): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Outer): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Outer) => {
+		return impl5.source(value);
+	}
+};
 Dyn.textErrorLayout({
 	size: 24,
 	align: 8,
@@ -397,19 +490,20 @@ Dyn.textErrorLayout({
 	},
 	copy: false,
 	freeze: true,
+	dropFree: false,
 	name: "alloc::string::String",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_150869: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
+const pointed$[crate]_155008: {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:150869", pointed$[crate]_150869);
-Island.registerObject("[crate]:150905", Island.of<Outer>({
+Island.registerValue("[crate]:155008", pointed$[crate]_155008);
+Island.registerObject("[crate]:155044", Island.of<Outer>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return {};
@@ -421,30 +515,31 @@ Island.registerObject("[crate]:150905", Island.of<Outer>({
 		Error: vt,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:150905"
+		[Dyn.COPY_KEY]: "[crate]:155044"
 	};
 }, {
 	size: 0,
 	align: 1,
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name: "fixtures::io_errors::Outer",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_150942: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
+const pointed$[crate]_155081: {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:150942", pointed$[crate]_150942);
-const pointed$[crate]_150952: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
+Island.registerValue("[crate]:155081", pointed$[crate]_155081);
+const pointed$[crate]_155091: {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_3: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_3, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:150952", pointed$[crate]_150952);
+Island.registerValue("[crate]:155091", pointed$[crate]_155091);

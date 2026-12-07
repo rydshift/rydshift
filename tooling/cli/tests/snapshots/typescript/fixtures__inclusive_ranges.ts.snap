@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I32, I64, U8, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, RangeInclusive, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RangeInclusiveType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 4, 35);
 const panicSite1 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 13, 22);
 const panicSite2 = Location.at("tooling/fixtures/src/inclusive_ranges.rs", 24, 23);
@@ -28,6 +28,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -52,6 +53,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -77,6 +79,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -156,7 +159,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite1), 2147483647, I32), pointed$[crate]_136706), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite1), 2147483647, I32), pointed$[crate]_140845), I64);
 	let v7!: Arguments;
 	const args13: [bigint] = [wide] satisfies [bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], I64.Display.fmt)] satisfies Argument[];
@@ -172,15 +175,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let range: RangeInclusive<number> = RangeInclusive.new<number>(1, 3, I32);
+	let range: RangeInclusiveType<number> = RangeInclusive.new<number>(1, 3, I32);
 	let v8!: Arguments;
-	const args15: [Option<number>, Option<number>, Option<number>, Option<number>, RangeInclusive<number>] = [
+	const args15: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>, RangeInclusiveType<number>] = [
 		Iter.next(range),
 		Iter.nextBack(range),
 		Iter.next(range),
 		Iter.next(range),
 		range
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>, RangeInclusive<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>, RangeInclusiveType<number>];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args15[1], Option.Debug(I32.Debug).fmt),
@@ -259,6 +262,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -277,7 +281,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [RustString] = [RustString.collectChars(RangeInclusive.chars("x", "z"))] satisfies [RustString];
+	const args19: [RustStringType] = [RustString.collectChars(RangeInclusive.chars("x", "z"))] satisfies [RustStringType];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -293,9 +297,9 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-const pointed$[crate]_136706: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
+const pointed$[crate]_140845: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("[crate]:136706", pointed$[crate]_136706);
+Island.registerValue("[crate]:140845", pointed$[crate]_140845);

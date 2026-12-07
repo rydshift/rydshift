@@ -107,7 +107,7 @@ function dropGlue9(value: BTreeMapType<number, Loud>): void {
 var HELDCell: {
 	v: LocalKeyType<RefCellType<Loud>>;
 } | undefined;
-function HELD(): LocalKeyType<RefCellType<Loud>> {
+export function HELD(): LocalKeyType<RefCellType<Loud>> {
 	if (HELDCell === void 0) {
 		HELDCell = { v: LocalKey.newConstant((): RefCellType<Loud> => {
 			let v!: RefCellType<Loud>;
@@ -120,7 +120,7 @@ function HELD(): LocalKeyType<RefCellType<Loud>> {
 var COUNTCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKeyType<CellType<number>> {
+export function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
 		COUNTCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -130,7 +130,7 @@ function COUNT(): LocalKeyType<CellType<number>> {
 	}
 	return COUNTCell.v;
 }
-function entries(): undefined {
+export function entries(): undefined {
 	let tree: BTreeMapType<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMapType<number, number>;
 	const s: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 	let v!: Remade<{
@@ -462,6 +462,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -633,6 +634,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -710,6 +712,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -786,6 +789,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -862,6 +866,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -938,6 +943,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1014,6 +1020,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1087,6 +1094,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1266,7 +1274,7 @@ function entries(): undefined {
 	print(v30);
 	return;
 }
-function cellsSlicesText(): undefined {
+export function cellsSlicesText(): undefined {
 	const cell2: RefCellType<number> = RefCell.new(1);
 	const s: RefCellType<number> = cell2;
 	let v!: Remade<{
@@ -2200,6 +2208,7 @@ function cellsSlicesText(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2390,6 +2399,7 @@ function cellsSlicesText(): undefined {
 										},
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "&str",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2489,7 +2499,7 @@ function cellsSlicesText(): undefined {
 		}
 	}
 }
-function hooksAndLocals(): undefined {
+export function hooksAndLocals(): undefined {
 	const first: Loud = { 0: "first hook value" } satisfies Loud;
 	{
 		let unwound8 = false;
@@ -2804,7 +2814,7 @@ function hooksAndLocals(): undefined {
 		}
 	}
 }
-function room(): undefined {
+export function room(): undefined {
 	let map: HashMapType<number, Loud, RandomStateType> = HashMap.from([[1, { 0: "map value" } satisfies Loud] satisfies [number, Loud]] satisfies [number, Loud][], I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
@@ -2819,6 +2829,7 @@ function room(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, testground::kit::Loud)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2842,6 +2853,7 @@ function room(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Loud",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2886,6 +2898,7 @@ function room(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Loud",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2906,6 +2919,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::kit::Loud",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2921,6 +2935,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::kit::Loud",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2960,6 +2975,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::kit::Loud",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2979,6 +2995,7 @@ function room(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::kit::Loud",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2994,6 +3011,7 @@ function room(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::kit::Loud",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3119,6 +3137,7 @@ function room(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "(i32, testground::kit::Loud)",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3164,6 +3183,7 @@ function room(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3209,6 +3229,7 @@ function room(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "(i32, testground::kit::Loud)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3254,6 +3275,7 @@ function room(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "testground::kit::Loud",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3296,6 +3318,7 @@ function room(): undefined {
 																		},
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "testground::kit::Loud",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3533,7 +3556,7 @@ export function panicCaseTreeOrInsertWith(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number => {
-					panicArguments(Fmt.compose(["or_insert_with panics"], [], []), panicSite24);
+					return panicArguments(Fmt.compose(["or_insert_with panics"], [], []), panicSite24);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -3593,6 +3616,7 @@ export function panicCaseAndModify(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3612,7 +3636,7 @@ export function panicCaseAndModify(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_value: Ref<number>): undefined => {
-					panicArguments(Fmt.compose(["and_modify panics"], [], []), panicSite25);
+					return panicArguments(Fmt.compose(["and_modify panics"], [], []), panicSite25);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -3680,7 +3704,7 @@ export function panicCaseReplaceWith(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_value: Ref<number>): number => {
-					panicArguments(Fmt.compose(["replace_with panics"], [], []), panicSite26);
+					return panicArguments(Fmt.compose(["replace_with panics"], [], []), panicSite26);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -3751,7 +3775,7 @@ export function panicCaseBinarySearchBy(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_value: number): OrderingType => {
-					panicArguments(Fmt.compose(["binary_search_by panics"], [], []), panicSite28);
+					return panicArguments(Fmt.compose(["binary_search_by panics"], [], []), panicSite28);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -3823,7 +3847,7 @@ export function panicCaseFromFn(): undefined {
 				let owned = true;
 				return Closure.remade(Closure.owning((index: number | bigint): number | bigint => {
 					if (index === 1) {
-						panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite29);
+						return panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite29);
 					}
 					return index;
 				}, (): void => {
@@ -3896,7 +3920,7 @@ export function panicCaseStrSplit(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_character: string): boolean => {
-					panicArguments(Fmt.compose(["split panics"], [], []), panicSite30);
+					return panicArguments(Fmt.compose(["split panics"], [], []), panicSite30);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -3936,6 +3960,7 @@ export function panicCaseStrSplit(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3948,6 +3973,7 @@ export function panicCaseDequeRetain(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3967,7 +3993,7 @@ export function panicCaseDequeRetain(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_value: number): boolean => {
-					panicArguments(Fmt.compose(["deque retain panics"], [], []), panicSite31);
+					return panicArguments(Fmt.compose(["deque retain panics"], [], []), panicSite31);
 				}, (): void => {
 					if (owned) {
 						dropGlue1(capture2);
@@ -4018,5 +4044,5 @@ export function panicCaseDequeRetain(): undefined {
 	}
 	return;
 }
-Island.registerValue("[crate]:7513", HELD());
-Island.registerValue("[crate]:7514", COUNT());
+Island.registerValue("[crate]:8239", HELD());
+Island.registerValue("[crate]:8240", COUNT());

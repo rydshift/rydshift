@@ -1,37 +1,47 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, print } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+export type ParentRecord<Self> = {
+	"value"(arg0: Self): number;
+};
+export type ParentObjectRecord<Self> = {
+	"value"(arg0: Self): number;
+};
+export type DirectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type DirectObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type WhereRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type WhereObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type SplitRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type SplitObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
 type Value = {};
 export function value(self: Value): number {
 	return 7;
 }
-function throughParent<Parameter0>(value2: Parameter0, dictionary1: {
-	"value"(arg0: Parameter0): number;
-}, drop0?: (value: Parameter0) => void): number {
+function throughParent<Parameter0>(value2: Parameter0, dictionary1: ParentRecord<Parameter0>, drop0?: (value: Parameter0) => void): number {
 	return dictionary1.value(value2);
 }
-function direct<Parameter0>(value2: Parameter0, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Parameter0): number;
-	};
-}, drop0?: (value: Parameter0) => void): number {
+function direct<Parameter0>(value2: Parameter0, dictionary1: DirectRecord<Parameter0>, drop0?: (value: Parameter0) => void): number {
 	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
 }
-function whereBound<Parameter0>(value2: Parameter0, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Parameter0): number;
-	};
-}, drop0?: (value: Parameter0) => void): number {
+function whereBound<Parameter0>(value2: Parameter0, dictionary1: WhereRecord<Parameter0>, drop0?: (value: Parameter0) => void): number {
 	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
 }
-function split<Parameter0>(value2: Parameter0, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Parameter0): number;
-	};
-}, drop0?: (value: Parameter0) => void): number {
+function split<Parameter0>(value2: Parameter0, dictionary1: SplitRecord<Parameter0>, drop0?: (value: Parameter0) => void): number {
 	return throughParent<Parameter0>(value2, dictionary1.parent, drop0);
 }
 export function main(): undefined {
@@ -82,7 +92,7 @@ export function main(): undefined {
 	print(v3);
 	return;
 }
-export const impl0 = { value: (arg0: Value) => {
+export const impl0 = { value: (arg0: Value): number => {
 	return value(arg0);
 } };
 export function impl1(supertrait0: {

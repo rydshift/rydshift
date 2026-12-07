@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, RustString, Fmt, Formatter, print } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 type Handle = {
 	0: number;
 };
-export function fmt(self: Handle, formatter: Formatter): Result<undefined, FmtError> {
-	let v!: RustString;
+export function fmt(self: Handle, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.LowerHex.fmt)] satisfies Argument[];
@@ -24,13 +24,13 @@ export function fmt(self: Handle, formatter: Formatter): Result<undefined, FmtEr
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const text: RustString = v;
+	const text: RustStringType = v;
 	return Formatter.pad(formatter, text.text);
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [T] = [value] satisfies [T];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -95,7 +95,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [shown<Handle>(handle, impl0)] satisfies [RustString];
+	const args3: [RustStringType] = [shown<Handle>(handle, impl0)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -111,6 +111,6 @@ export function main(): undefined {
 	print(v2);
 	return;
 }
-export const impl0 = { fmt: (arg0: Handle, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Handle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

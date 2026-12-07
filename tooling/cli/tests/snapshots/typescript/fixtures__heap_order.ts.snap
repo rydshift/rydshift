@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Char, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Cell, Discriminant, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, BinaryHeapType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/heap_order.rs", 58, 17);
 const panicSite1 = Location.at("tooling/fixtures/src/heap_order.rs", 59, 28);
 const panicSite2 = Location.at("tooling/fixtures/src/heap_order.rs", 76, 25);
 const panicSite3 = Location.at("tooling/fixtures/src/heap_order.rs", 128, 13);
 const panicSite4 = Location.at("tooling/fixtures/src/heap_order.rs", 130, 25);
-function dropGlue1(value: Rc<Cell<number>>): void {
+function dropGlue1(value: RcType<CellType<number>>): void {
 	Rc.drop(value);
 }
 function dropGlue0(value: Counted): void {
@@ -28,12 +28,12 @@ function dropGlue0(value: Counted): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue2(value: Option<Counted>): void {
+function dropGlue2(value: OptionType<Counted>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue3(value: BinaryHeap<Counted>): void {
+function dropGlue3(value: BinaryHeapType<Counted>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -46,7 +46,7 @@ function dropGlue4(value: Counted[]): void {
 type Loud = {
 	0: number;
 };
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function eq(self: Loud, other: Loud): boolean {
@@ -55,7 +55,7 @@ export function eq(self: Loud, other: Loud): boolean {
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
-export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function le(self: Loud, other: Loud): boolean {
@@ -126,13 +126,13 @@ type Tagged = {
 	0: number;
 	1: string;
 };
-export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Tagged, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tagged", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
 export function eq2(self: Tagged, other: Tagged): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
+export function partialCmp2(self: Tagged, other: Tagged): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
@@ -155,13 +155,14 @@ function tagged(): Tagged[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 export function main(): undefined {
-	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.made([
+	const heap: BinaryHeapType<number> = BinaryHeap.from(Vec.made([
 		1,
 		5,
 		2,
@@ -174,6 +175,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -182,12 +184,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [BinaryHeap<number>] = [heap] satisfies [BinaryHeap<number>];
+	const args: [BinaryHeapType<number>] = [heap] satisfies [BinaryHeapType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], BinaryHeap.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -201,7 +204,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let heap2: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
+	let heap2: BinaryHeapType<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
 		7,
 		3,
 		9,
@@ -212,12 +215,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
+	const args3: [BinaryHeapType<number>] = [heap2] satisfies [BinaryHeapType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -234,7 +238,7 @@ export function main(): undefined {
 	BinaryHeap.push(heap2, 6);
 	BinaryHeap.push(heap2, 10);
 	let v3!: Arguments;
-	const args5: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
+	const args5: [BinaryHeapType<number>] = [heap2] satisfies [BinaryHeapType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -249,7 +253,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>, BinaryHeap<number>] = [BinaryHeap.pop(heap2), heap2] satisfies [Option<number>, BinaryHeap<number>];
+	const args7: [OptionType<number>, BinaryHeapType<number>] = [BinaryHeap.pop(heap2), heap2] satisfies [OptionType<number>, BinaryHeapType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args7[1], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -283,7 +287,7 @@ export function main(): undefined {
 		4
 	] satisfies number[]);
 	let v5!: Arguments;
-	const args9: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
+	const args9: [BinaryHeapType<number>] = [heap2] satisfies [BinaryHeapType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -301,7 +305,7 @@ export function main(): undefined {
 		return U32.rem(value, 2, panicSite2) === 0;
 	});
 	let v6!: Arguments;
-	const args11: [BinaryHeap<number>] = [heap2] satisfies [BinaryHeap<number>];
+	const args11: [BinaryHeapType<number>] = [heap2] satisfies [BinaryHeapType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -315,7 +319,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let other: BinaryHeap<number> = BinaryHeap.from(Vec.made([
+	let other: BinaryHeapType<number> = BinaryHeap.from(Vec.made([
 		11,
 		0,
 		13
@@ -324,6 +328,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -332,17 +337,18 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BinaryHeap.append(heap2, other);
 	let v7!: Arguments;
-	const args13: [Option<number>, BinaryHeap<number>, BinaryHeap<number>] = [
+	const args13: [OptionType<number>, BinaryHeapType<number>, BinaryHeapType<number>] = [
 		BinaryHeap.peek(heap2),
 		heap2,
 		other
-	] satisfies [Option<number>, BinaryHeap<number>, BinaryHeap<number>];
+	] satisfies [OptionType<number>, BinaryHeapType<number>, BinaryHeapType<number>];
 	const args14: Argument[] = [
 		Fmt.arg(args13[1], BinaryHeap.Debug(U32.Debug).fmt),
 		Fmt.arg(args13[2], BinaryHeap.Debug(U32.Debug).fmt),
@@ -389,7 +395,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v7);
-	const copy: BinaryHeap<number> = BinaryHeap.Clone(U32.Clone).clone(heap2);
+	const copy: BinaryHeapType<number> = BinaryHeap.Clone(U32.Clone).clone(heap2);
 	let v8!: Arguments;
 	const args15: [number[]] = [BinaryHeap.intoVec(copy)] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -420,7 +426,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const heap3: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+	const heap3: BinaryHeapType<Tagged> = BinaryHeap.from(tagged(), impl9, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -431,12 +437,13 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
-	const args19: [BinaryHeap<Tagged>] = [heap3] satisfies [BinaryHeap<Tagged>];
+	const args19: [BinaryHeapType<Tagged>] = [heap3] satisfies [BinaryHeapType<Tagged>];
 	const args20: Argument[] = [Fmt.arg(args19[0], BinaryHeap.Debug(impl6).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -465,7 +472,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let heap4: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+	let heap4: BinaryHeapType<Tagged> = BinaryHeap.from(tagged(), impl9, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -476,11 +483,12 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const popped: string[] = Iter.collectVec(Iter.map(Iter.fromFn((): Option<Tagged> => {
+	const popped: string[] = Iter.collectVec(Iter.map(Iter.fromFn((): OptionType<Tagged> => {
 		return BinaryHeap.pop(heap4);
 	}), (tagged2: Tagged): string => {
 		return tagged2[1];
@@ -495,6 +503,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -514,15 +523,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let louds: BinaryHeap<Loud> = BinaryHeap.new(impl4, {
+	let louds: BinaryHeapType<Loud> = BinaryHeap.new(impl4, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies BinaryHeap<Loud>;
+	}) satisfies BinaryHeapType<Loud>;
 	loop: for (const item of [
 		4,
 		1,
@@ -533,7 +543,7 @@ export function main(): undefined {
 		BinaryHeap.push(louds, { 0: value2 } satisfies Loud);
 	}
 	let v13!: Arguments;
-	const args25: [Option<Loud>] = [BinaryHeap.pop(louds)] satisfies [Option<Loud>];
+	const args25: [OptionType<Loud>] = [BinaryHeap.pop(louds)] satisfies [OptionType<Loud>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
@@ -548,7 +558,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [BinaryHeap<Loud>] = [louds] satisfies [BinaryHeap<Loud>];
+	const args27: [BinaryHeapType<Loud>] = [louds] satisfies [BinaryHeapType<Loud>];
 	const args28: Argument[] = [Fmt.arg(args27[0], BinaryHeap.Debug(impl0).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args28, [{
 		arg: 0,
@@ -562,7 +572,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const louds2: BinaryHeap<Loud> = BinaryHeap.from(Vec.made([
+	const louds2: BinaryHeapType<Loud> = BinaryHeap.from(Vec.made([
 		{ 0: 2 } satisfies Loud,
 		{ 0: 9 } satisfies Loud,
 		{ 0: 5 } satisfies Loud
@@ -571,6 +581,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -579,6 +590,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::heap_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -602,12 +614,12 @@ export function main(): undefined {
 }
 type Counted = {
 	value: number;
-	budget: Rc<Cell<number>>;
+	budget: RcType<CellType<number>>;
 };
 export function eq3(self: Counted, other: Counted): boolean {
 	return self.value === other.value;
 }
-export function partialCmp3(self: Counted, other: Counted): Option<OrderingType> {
+export function partialCmp3(self: Counted, other: Counted): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function cmp3(self: Counted, other: Counted): OrderingType {
@@ -636,13 +648,13 @@ export function drop(self: Counted): undefined {
 	print(v);
 	return;
 }
-function counted(values: number[] | SliceMut<number>, budget: Rc<Cell<number>>): Counted[] {
+function counted(values: number[] | SliceMut<number>, budget: RcType<CellType<number>>): Counted[] {
 	const s: ArrayIter<number> = Vec.iter(values);
-	const budget2: Rc<Cell<number>> = budget;
+	const budget2: RcType<CellType<number>> = budget;
 	return Iter.collectVec(Iter.map(s, (value: number): Counted => {
 		return {
 			value,
-			budget: Rc.Clone<Cell<number>>().clone(budget2)
+			budget: Rc.Clone<CellType<number>>().clone(budget2)
 		} satisfies Counted;
 	}), dropGlue0, {
 		size: 16,
@@ -655,17 +667,18 @@ function counted(values: number[] | SliceMut<number>, budget: Rc<Cell<number>>):
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::heap_order::Counted",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 export function panicCasePopComparisonPanics(): undefined {
-	const budget: Rc<Cell<number>> = Rc.new(Cell.new(100));
+	const budget: RcType<CellType<number>> = Rc.new(Cell.new(100));
 	{
 		let unwound3 = false;
 		try {
-			let heap: BinaryHeap<Counted> = BinaryHeap.from(counted([
+			let heap: BinaryHeapType<Counted> = BinaryHeap.from(counted([
 				3,
 				9,
 				5,
@@ -683,6 +696,7 @@ export function panicCasePopComparisonPanics(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::heap_order::Counted",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -691,11 +705,11 @@ export function panicCasePopComparisonPanics(): undefined {
 				let unwound2 = false;
 				try {
 					Cell.set(budget.value, 1);
-					let tmp!: Option<Counted> | undefined;
+					let tmp!: OptionType<Counted> | undefined;
 					{
 						let unwound = false;
 						try {
-							const t: Option<Counted> = BinaryHeap.pop(heap, dropGlue0);
+							const t: OptionType<Counted> = BinaryHeap.pop(heap, dropGlue0);
 							tmp = t;
 						} catch (thrown) {
 							unwound = true;
@@ -740,11 +754,11 @@ export function panicCasePopComparisonPanics(): undefined {
 	}
 }
 export function panicCaseBuildPanics(): undefined {
-	const budget: Rc<Cell<number>> = Rc.new(Cell.new(2));
+	const budget: RcType<CellType<number>> = Rc.new(Cell.new(2));
 	{
 		let unwound2 = false;
 		try {
-			const heap: BinaryHeap<Counted> = Iter.collectBinaryHeap(Vec.intoIter<Counted>(counted([
+			const heap: BinaryHeapType<Counted> = Iter.collectBinaryHeap(Vec.intoIter<Counted>(counted([
 				4,
 				1,
 				8,
@@ -762,6 +776,7 @@ export function panicCaseBuildPanics(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::heap_order::Counted",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -811,11 +826,11 @@ export function panicCaseBuildPanics(): undefined {
 	}
 }
 export function panicCaseIntoSortedVecPanics(): undefined {
-	const budget: Rc<Cell<number>> = Rc.new(Cell.new(100));
+	const budget: RcType<CellType<number>> = Rc.new(Cell.new(100));
 	{
 		let unwound3 = false;
 		try {
-			const heap: BinaryHeap<Counted> = BinaryHeap.from(counted([
+			const heap: BinaryHeapType<Counted> = BinaryHeap.from(counted([
 				4,
 				1,
 				8,
@@ -833,6 +848,7 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::heap_order::Counted",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -910,41 +926,41 @@ export function panicCaseIntoSortedVecPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl4 = {
-	partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp(arg0, arg1);
 	},
-	le: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	le: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 		return le(arg0, arg1);
 	}
 };
-export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
+export const impl5 = { cmp: (arg0: Loud, arg1: Loud): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Tagged, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Tagged, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl11 = { eq: (arg0: Counted, arg1: Counted, _at?: Location) => {
+export const impl11 = { eq: (arg0: Counted, arg1: Counted, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted, _at?: Location) => {
+export const impl13 = { partialCmp: (arg0: Counted, arg1: Counted, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
 } };
-export const impl14 = { cmp: (arg0: Counted, arg1: Counted) => {
+export const impl14 = { cmp: (arg0: Counted, arg1: Counted): OrderingType => {
 	return cmp3(arg0, arg1);
 } };

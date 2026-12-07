@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, unwinding, Rc, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
-function dropGlue0(value: Rc<number>): void {
+import type { DynType, Arguments, Argument, RcType, FormatterType } from "@rydshift/mirror";
+function dropGlue0(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: Dyn<unknown, Rc<unknown>>): void {
+function dropGlue1(value: DynType<unknown, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -16,14 +16,14 @@ function dropGlue1(value: Dyn<unknown, Rc<unknown>>): void {
 		});
 	}
 }
-function dropGlue3(value: Dyn<unknown, Wrapped<unknown>>): void {
+function dropGlue3(value: DynType<unknown, Wrapped<unknown>>): void {
 	Dyn.drop({
 		data: value.data[0],
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue2(value: Dyn<unknown, Rc<Wrapped<unknown>>>): void {
+function dropGlue2(value: DynType<unknown, RcType<Wrapped<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue3({
 			data: value.data.value,
@@ -32,19 +32,19 @@ function dropGlue2(value: Dyn<unknown, Rc<Wrapped<unknown>>>): void {
 		});
 	}
 }
-function dropGlue4(value: Rc<Wrapped<number>>): void {
+function dropGlue4(value: RcType<Wrapped<number>>): void {
 	Rc.drop(value);
 }
 type Wrapped<Value> = {
 	0: Value;
 };
 export function main(): undefined {
-	const original: Rc<number> = Rc.new(9);
+	const original: RcType<number> = Rc.new(9);
 	{
 		let unwound6 = false;
 		try {
 			const vt = Rc.Debug(U32.Debug);
-			const shown: Dyn<unknown> = {
+			const shown: DynType<unknown> = {
 				data: Rc.Clone<number>().clone(original),
 				layout: {
 					size: 8,
@@ -57,6 +57,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::rcs::rc::Rc<u32>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -72,9 +73,9 @@ export function main(): undefined {
 				let unwound5 = false;
 				try {
 					let v!: Arguments;
-					const args: [Dyn<unknown>] = [shown] satisfies [Dyn<unknown>];
+					const args: [DynType<unknown>] = [shown] satisfies [DynType<unknown>];
 					const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
-						"fmt"(value: unknown, formatter: Formatter): unknown;
+						"fmt"(value: unknown, formatter: FormatterType): unknown;
 					} & {
 						readonly trustedRandomAccess?: boolean | undefined;
 					}).fmt)] satisfies Argument[];
@@ -122,18 +123,19 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					const countedSource: Rc<number> = Rc.new(11);
+					const countedSource: RcType<number> = Rc.new(11);
 					{
 						let unwound4 = false;
 						try {
 							const vt2 = U32.Debug;
-							const counted: Dyn<unknown, Rc<unknown>> = {
+							const counted: DynType<unknown, RcType<unknown>> = {
 								data: Rc.Clone<number>().clone(countedSource),
 								layout: {
 									size: 4,
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -180,18 +182,19 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v5);
-									const fieldedSource: Rc<Wrapped<number>> = Rc.new({ 0: 13 } satisfies Wrapped<number>);
+									const fieldedSource: RcType<Wrapped<number>> = Rc.new({ 0: 13 } satisfies Wrapped<number>);
 									{
 										let unwound2 = false;
 										try {
 											const vt3 = U32.Debug;
-											const fielded: Dyn<unknown, Rc<Wrapped<unknown>>> = {
+											const fielded: DynType<unknown, RcType<Wrapped<unknown>>> = {
 												data: Rc.Clone<Wrapped<number>>().clone(fieldedSource),
 												layout: {
 													size: 4,
 													align: 4,
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "u32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

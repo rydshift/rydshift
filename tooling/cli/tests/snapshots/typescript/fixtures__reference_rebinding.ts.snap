@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, RangeFrom, ref, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 14, 17);
 const panicSite1 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 15, 20);
 const panicSite2 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 21, 5);
@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 34
 type Node = {
 	value: number;
 };
-export function fmt(self: Node, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Node, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Node", ["value"], [self.value], [U8.Debug]);
 }
 function pick(slot: Ref<Node>, other: Node): undefined {
@@ -257,6 +257,6 @@ export function main(): undefined {
 	print(v5);
 	return;
 }
-export const impl0 = { fmt: (arg0: Node, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Node, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

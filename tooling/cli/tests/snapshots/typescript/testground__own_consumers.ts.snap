@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, Option, ref, RefRecord, deref, Never, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, OrderingType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, ref, RefRecord, deref, Never, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/own_consumers.rs", 160, 11);
 const panicSite1 = Location.at("tooling/testground/src/own_consumers.rs", 164, 11);
 const panicSite2 = Location.at("tooling/testground/src/own_consumers.rs", 176, 11);
@@ -34,7 +34,7 @@ export function reduce<F extends {
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["reduced"], [], []), caller0);
+			return panicArguments(Fmt.compose(["reduced"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -59,7 +59,7 @@ export function all<F extends {
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["all of it"], [], []), caller0);
+			return panicArguments(Fmt.compose(["all of it"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -95,7 +95,7 @@ export function any_<F extends {
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["any of it"], [], []), caller0);
+			return panicArguments(Fmt.compose(["any of it"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -119,8 +119,7 @@ export function next3(self: Hinted): OptionType<number> {
 	return null;
 }
 export function sizeHint(self: Hinted, caller0: LocationType): [number | bigint, OptionType<number | bigint>] {
-	panicArguments(Fmt.compose(["hinted"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["hinted"], [], []), caller0);
 }
 export type Measured = {};
 export function next4(self: Measured): OptionType<number> {
@@ -133,8 +132,7 @@ export function nextBack(self: Measured): OptionType<number> {
 	return null;
 }
 export function len(self: Measured, caller0: LocationType): number | bigint {
-	panicArguments(Fmt.compose(["measured"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["measured"], [], []), caller0);
 }
 export type Finds = {
 	items: ArrayIter<Ref<number>>;
@@ -160,7 +158,7 @@ export function find<P extends {
 		let unwound = false;
 		try {
 			if (eq(self.tracked, ("Find" satisfies Tracked) as Tracked)) {
-				panicArguments(Fmt.compose(["found"], [], []), caller0);
+				return panicArguments(Fmt.compose(["found"], [], []), caller0);
 			}
 			return Iter.next(self.items);
 		} catch (thrown) {
@@ -189,7 +187,7 @@ export function rfind<P extends {
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["found from the back"], [], []), caller0);
+			return panicArguments(Fmt.compose(["found from the back"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -208,7 +206,7 @@ export function rfind<P extends {
 	}
 	return Never.unreachable();
 }
-function largest<I>(items: I, dictionary1: {
+export function largest<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -269,7 +267,7 @@ function largest<I>(items: I, dictionary1: {
 		}
 	}
 }
-function smallest<I>(items: I, dictionary1: {
+export function smallest<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -330,7 +328,7 @@ function smallest<I>(items: I, dictionary1: {
 		}
 	}
 }
-function largestBy<I>(items: I, dictionary1: {
+export function largestBy<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -351,7 +349,7 @@ function largestBy<I>(items: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): OptionType<number> {
+}, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -365,13 +363,9 @@ function largestBy<I>(items: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:196313:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-						return (argument0_: number, argument1_: number): OrderingType => {
-							return U32.Ord.cmp(argument0_, argument1_);
-						};
-					}) as unknown) as {
-						"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-					}["call"];
+					s = (argument0_: number, argument1_: number): OrderingType => {
+						return U32.Ord.cmp(argument0_, argument1_);
+					};
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -415,7 +409,7 @@ function largestBy<I>(items: I, dictionary1: {
 		}
 	}
 }
-function smallestBy<I>(items: I, dictionary1: {
+export function smallestBy<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -436,7 +430,7 @@ function smallestBy<I>(items: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): OptionType<number> {
+}, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -450,13 +444,9 @@ function smallestBy<I>(items: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:196323:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-						return (argument0_: number, argument1_: number): OrderingType => {
-							return U32.Ord.cmp(argument0_, argument1_);
-						};
-					}) as unknown) as {
-						"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-					}["call"];
+					s = (argument0_: number, argument1_: number): OrderingType => {
+						return U32.Ord.cmp(argument0_, argument1_);
+					};
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -500,7 +490,7 @@ function smallestBy<I>(items: I, dictionary1: {
 		}
 	}
 }
-function sorted<I>(items: I, dictionary1: {
+export function sorted<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -622,7 +612,7 @@ function sorted<I>(items: I, dictionary1: {
 		}
 	}
 }
-function lastPosition<I>(items: I, dictionary1: {
+export function lastPosition<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -679,7 +669,7 @@ function lastPosition<I>(items: I, dictionary1: {
 		}
 	}
 }
-function length<
+export function length<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -732,7 +722,7 @@ function length<
 		}
 	}
 }
-function empty<
+export function empty<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -793,7 +783,7 @@ function empty<
 		}
 	}
 }
-function partitioned<I>(items: I, dictionary1: {
+export function partitioned<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -915,7 +905,7 @@ function partitioned<I>(items: I, dictionary1: {
 		}
 	}
 }
-function inPlace<I>(items: I, dictionary1: {
+export function inPlace<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<Ref<number>>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Ref<number>>;
@@ -1051,39 +1041,11 @@ export function panicCaseMinReachesReduce(): undefined {
 	return;
 }
 export function panicCaseMaxByReachesReduce(): undefined {
-	const _largest: OptionType<number> = largestBy<Consumers>({ 0: some(1) } satisfies Consumers, impl0, {
-		size: 8,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1n
-		},
-		copy: false,
-		freeze: true,
-		name: "testground::own_consumers::Consumers",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
+	const _largest: OptionType<number> = largestBy<Consumers>({ 0: some(1) } satisfies Consumers, impl0);
 	return;
 }
 export function panicCaseMinByReachesReduce(): undefined {
-	const _smallest: OptionType<number> = smallestBy<Consumers>({ 0: some(1) } satisfies Consumers, impl0, {
-		size: 8,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1n
-		},
-		copy: false,
-		freeze: true,
-		name: "testground::own_consumers::Consumers",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
+	const _smallest: OptionType<number> = smallestBy<Consumers>({ 0: some(1) } satisfies Consumers, impl0);
 	return;
 }
 export function panicCaseIsSortedByReachesAll(): undefined {
@@ -1328,151 +1290,3 @@ export const impl14 = {
 		return rfind(deref(arg0), arg1, caller0 ?? panicSite12, drop0);
 	}
 };
-(function<I>(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196313:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: number, argument1_: number): OrderingType => {
-			return U32.Ord.cmp(argument0_, argument1_);
-		};
-	}) as unknown) as {
-		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-	}["call"]];
-})(void 0 as never, impl0, {
-	size: 8,
-	align: 4,
-	niche: {
-		offset: 0,
-		bytes: 4,
-		start: 0n,
-		end: 1n
-	},
-	copy: false,
-	freeze: true,
-	name: "testground::own_consumers::Consumers",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-Island.registerMaker("values:[crate]:5378", function<I>(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196313:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: number, argument1_: number): OrderingType => {
-			return U32.Ord.cmp(argument0_, argument1_);
-		};
-	}) as unknown) as {
-		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-	}["call"]];
-} as never);
-(function<I>(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196323:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: number, argument1_: number): OrderingType => {
-			return U32.Ord.cmp(argument0_, argument1_);
-		};
-	}) as unknown) as {
-		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-	}["call"]];
-})(void 0 as never, impl0, {
-	size: 8,
-	align: 4,
-	niche: {
-		offset: 0,
-		bytes: 4,
-		start: 0n,
-		end: 1n
-	},
-	copy: false,
-	freeze: true,
-	name: "testground::own_consumers::Consumers",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-Island.registerMaker("values:[crate]:5379", function<I>(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196323:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0_: number, argument1_: number): OrderingType => {
-			return U32.Ord.cmp(argument0_, argument1_);
-		};
-	}) as unknown) as {
-		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-	}["call"]];
-} as never);

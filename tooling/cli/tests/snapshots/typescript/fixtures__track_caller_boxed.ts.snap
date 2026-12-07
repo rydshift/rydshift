@@ -1,25 +1,25 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, Closure, print, unwinding, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SortLayout } from "@rydshift/mirror";
+import type { Arguments, Argument, SortLayout, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 function boxedOf<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			let v!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"];
 			live = false;
 			const boxed: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = function_;
 			let live2 = true;
 			{
@@ -67,18 +67,18 @@ function boxedOf<F extends {
 	}
 }
 function calledThrough<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
 	const object_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = function_;
 	object_(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 	return;
 }
 export function main(): undefined {
 	const tracked: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = (value: number, caller0: Location, traitCaller: Location): undefined => {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (value: number, caller0: LocationType, traitCaller: LocationType): undefined => {
 		let v!: Arguments;
 		const args: [number, number] = [Location.line(caller0), value] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -111,27 +111,28 @@ export function main(): undefined {
 		return;
 	};
 	const boxed: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = tracked;
 	{
 		let unwound3 = false;
 		try {
 			boxed(3, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 			let tmp!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] | undefined;
 			{
 				let unwound = false;
 				try {
 					const t: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = boxedOf<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>(tracked, {
 						size: 0,
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "fixtures::track_caller_boxed::main::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -155,15 +156,15 @@ export function main(): undefined {
 				}
 			}
 			let tmp2!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] | undefined;
 			{
 				let unwound2 = false;
 				try {
 					const t2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = boxedOf<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>((value2: number): undefined => {
 						let v2!: Arguments;
 						const args3: [number] = [value2] satisfies [number];
@@ -186,6 +187,7 @@ export function main(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "fixtures::track_caller_boxed::main::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -209,18 +211,19 @@ export function main(): undefined {
 				}
 			}
 			calledThrough<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>(tracked, {
 				size: 0,
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "fixtures::track_caller_boxed::main::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			calledThrough<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>((value3: number): undefined => {
 				let v3!: Arguments;
 				const args5: [number] = [value3] satisfies [number];
@@ -243,6 +246,7 @@ export function main(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "fixtures::track_caller_boxed::main::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

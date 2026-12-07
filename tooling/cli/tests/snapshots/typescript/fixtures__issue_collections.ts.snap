@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, Rc, Ordering, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_collections.rs", 16, 31);
 const panicSite1 = Location.at("tooling/fixtures/src/issue_collections.rs", 23, 35);
 const panicSite2 = Location.at("tooling/fixtures/src/issue_collections.rs", 26, 26);
@@ -15,16 +15,16 @@ const panicSite7 = Location.at("tooling/fixtures/src/issue_collections.rs", 60, 
 const panicSite8 = Location.at("tooling/fixtures/src/issue_collections.rs", 68, 40);
 const panicSite9 = Location.at("tooling/fixtures/src/issue_collections.rs", 81, 5);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-function dropGlue0(value: Rc<Greeter>): void {
+function dropGlue0(value: RcType<Greeter>): void {
 	Rc.drop(value);
 }
 type Greeter = {
-	prefix: RustString;
+	prefix: RustStringType;
 };
-const Greeter = { greetPerson: function(self: Greeter, name: string): RustString {
-	let v!: RustString;
+const Greeter = { greetPerson: function(self: Greeter, name: string): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, string] = [self.prefix, name] satisfies [RustString, string];
+	const args: [RustStringType, string] = [self.prefix, name] satisfies [RustStringType, string];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -54,7 +54,7 @@ const Greeter = { greetPerson: function(self: Greeter, name: string): RustString
 	v = RustString.format(v2);
 	return v;
 } };
-export function fmt(self: Greeter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Greeter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Greeter", ["prefix"], [self.prefix], [RustString.Debug]);
 }
 function doubleSlice(values: number[] | SliceMut<number>): number[] {
@@ -65,6 +65,7 @@ function doubleSlice(values: number[] | SliceMut<number>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -82,6 +83,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -94,6 +96,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -104,6 +107,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -197,7 +201,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [RustString.collectChars(Iter.rev(Str.chars(source)))] satisfies [RustString];
+	const args11: [RustStringType] = [RustString.collectChars(Iter.rev(Str.chars(source)))] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["chars reverse = ", "\n"], args12, [{
 		arg: 0,
@@ -227,6 +231,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -250,6 +255,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -297,7 +303,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const text: RustString = RustString.toString("  red  blue\nred ", Str.Display);
+	const text: RustStringType = RustString.toString("  red  blue\nred ", Str.Display);
 	let v11!: Arguments;
 	const args21: [string] = [Str.trim(text.text)] satisfies [string];
 	const args22: Argument[] = [Fmt.arg(args21[0], Str.Debug.fmt)] satisfies Argument[];
@@ -325,6 +331,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -358,9 +365,9 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [Option<number | bigint>] = [Option.map(Str.find(text.text, "blue"), (crossed3) => {
+	const args27: [OptionType<number | bigint>] = [Option.map(Str.find(text.text, "blue"), (crossed3) => {
 		return IntegerCrossing.wideHybrid(crossed3);
-	})] satisfies [Option<number | bigint>];
+	})] satisfies [OptionType<number | bigint>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["string find = ", "\n"], args28, [{
 		arg: 0,
@@ -375,7 +382,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [RustString] = [RustString.replace(text.text, "red", "green")] satisfies [RustString];
+	const args29: [RustStringType] = [RustString.replace(text.text, "red", "green")] satisfies [RustStringType];
 	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["string replace = ", "\n"], args30, [{
 		arg: 0,
@@ -416,6 +423,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -445,6 +453,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -463,11 +472,11 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [Result<number | bigint, number | bigint>] = [Result.mapErr(Result.map(Vec.binarySearch(values, 3, I32.Ord), (crossed4) => {
+	const args37: [ResultType<number | bigint, number | bigint>] = [Result.mapErr(Result.map(Vec.binarySearch(values, 3, I32.Ord), (crossed4) => {
 		return IntegerCrossing.wideHybrid(crossed4);
 	}), (crossed5) => {
 		return IntegerCrossing.wideHybrid(crossed5);
-	})] satisfies [Result<number | bigint, number | bigint>];
+	})] satisfies [ResultType<number | bigint, number | bigint>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Result.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["binary search = ", "\n"], args38, [{
 		arg: 0,
@@ -505,6 +514,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -523,7 +533,7 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [Option<number>, Option<number>] = [Vec.first(values), Vec.last(values)] satisfies [Option<number>, Option<number>];
+	const args43: [OptionType<number>, OptionType<number>] = [Vec.first(values), Vec.last(values)] satisfies [OptionType<number>, OptionType<number>];
 	const args44: Argument[] = [Fmt.arg(args43[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args43[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v22 = Fmt.compose([
 		"first last = ",
@@ -566,7 +576,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v23);
-	const fromMap: HashMap<string, number, RandomState> = HashMap.from([
+	const fromMap: HashMapType<string, number, RandomStateType> = HashMap.from([
 		["b", 2] satisfies [string, number],
 		["a", 1] satisfies [string, number],
 		["c", 3] satisfies [string, number]
@@ -587,11 +597,12 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const sortedMap: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, {
+	const sortedMap: BTreeMapType<string, number> = Iter.collectBTreeMap(HashMap.intoIter(fromMap), Str.Ord, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -608,12 +619,13 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v24!: Arguments;
-	const args47: [BTreeMap<string, number>] = [sortedMap] satisfies [BTreeMap<string, number>];
+	const args47: [BTreeMapType<string, number>] = [sortedMap] satisfies [BTreeMapType<string, number>];
 	const args48: Argument[] = [Fmt.arg(args47[0], BTreeMap.Debug(Str.Debug, I32.Debug).fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["hash map from sorted = ", "\n"], args48, [{
 		arg: 0,
@@ -627,7 +639,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v24);
-	let vectorMap: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, {
+	let vectorMap: HashMapType<string, number[], RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -644,26 +656,28 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(&str, alloc::vec::Vec<i32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, number[], RandomStateType>;
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(vectorMap, "items"), Vec.Default<number>({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), 3);
 	let v25!: Arguments;
-	const args49: [Option<number[]>] = [HashMap.getBorrowed(vectorMap, "items", { borrow: (value: string) => {
+	const args49: [OptionType<number[]>] = [HashMap.getBorrowed(vectorMap, "items", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<number[]>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<number[]>];
 	const args50: Argument[] = [Fmt.arg(args49[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["entry vec = ", "\n"], args50, [{
 		arg: 0,
@@ -677,7 +691,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v25);
-	let stringMap: HashMap<string, RustString, RandomState> = HashMap.new(Str.Hash, {
+	let stringMap: HashMapType<string, RustStringType, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -694,19 +708,20 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(&str, alloc::string::String)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, RustString, RandomState>;
-	const string_: Ref<RustString> = HashMap.orDefault(HashMap.entry(stringMap, "text"), RustString.Default);
+	}, HashMap.WIDE) satisfies HashMapType<string, RustStringType, RandomStateType>;
+	const string_: Ref<RustStringType> = HashMap.orDefault(HashMap.entry(stringMap, "text"), RustString.Default);
 	string_.v = RustString.pushStr(string_.v, "hello");
 	let v26!: Arguments;
-	const args51: [Option<RustString>] = [HashMap.getBorrowed(stringMap, "text", { borrow: (value: string) => {
+	const args51: [OptionType<RustStringType>] = [HashMap.getBorrowed(stringMap, "text", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<RustString>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<RustStringType>];
 	const args52: Argument[] = [Fmt.arg(args51[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["entry string = ", "\n"], args52, [{
 		arg: 0,
@@ -720,7 +735,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v26);
-	let numberMap: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, {
+	let numberMap: HashMapType<string, number, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -737,19 +752,20 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
 	const place: Ref<number> = HashMap.orDefault(HashMap.entry(numberMap, "count"), I32.Default);
 	place.v = I32.add(place.v, 2, panicSite9);
 	let v27!: Arguments;
-	const args53: [Option<number>] = [HashMap.getBorrowed(numberMap, "count", { borrow: (value: string) => {
+	const args53: [OptionType<number>] = [HashMap.getBorrowed(numberMap, "count", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<number>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<number>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["entry number = ", "\n"], args54, [{
 		arg: 0,
@@ -763,7 +779,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
-	const consumed: HashMap<string, number, RandomState> = HashMap.from([["b", 2] satisfies [string, number], ["a", 1] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
+	const consumed: HashMapType<string, number, RandomStateType> = HashMap.from([["b", 2] satisfies [string, number], ["a", 1] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -780,6 +796,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -795,6 +812,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -810,6 +828,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -835,6 +854,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -858,6 +878,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -877,7 +898,7 @@ export function main(): undefined {
 	print(v30);
 	const boxed: Greeter = { prefix: RustString.toString("boxed", Str.Display) } satisfies Greeter;
 	let v31!: Arguments;
-	const args61: [RustString] = [Greeter.greetPerson(boxed, "Ada")] satisfies [RustString];
+	const args61: [RustStringType] = [Greeter.greetPerson(boxed, "Ada")] satisfies [RustStringType];
 	const args62: Argument[] = [Fmt.arg(args61[0], RustString.Debug.fmt)] satisfies Argument[];
 	v31 = Fmt.compose(["box autoderef = ", "\n"], args62, [{
 		arg: 0,
@@ -891,12 +912,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v31);
-	const shared: Rc<Greeter> = Rc.new({ prefix: RustString.toString("shared", Str.Display) } satisfies Greeter);
+	const shared: RcType<Greeter> = Rc.new({ prefix: RustString.toString("shared", Str.Display) } satisfies Greeter);
 	{
 		let unwound = false;
 		try {
 			let v32!: Arguments;
-			const args63: [RustString] = [Greeter.greetPerson(shared.value, "Lin")] satisfies [RustString];
+			const args63: [RustStringType] = [Greeter.greetPerson(shared.value, "Lin")] satisfies [RustStringType];
 			const args64: Argument[] = [Fmt.arg(args63[0], RustString.Debug.fmt)] satisfies Argument[];
 			v32 = Fmt.compose(["rc autoderef = ", "\n"], args64, [{
 				arg: 0,
@@ -940,6 +961,6 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Greeter, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Greeter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

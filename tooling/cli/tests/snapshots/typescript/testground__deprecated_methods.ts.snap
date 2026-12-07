@@ -1,0 +1,967 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, U8, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, print, Io, Island, Vec, Cmp, some, panicArguments, unwinding, Option, Result, RefRecord, Mutex, MutexGuard, PoisonError, TryLockError, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, MutexType, MutexGuardType, PoisonErrorType, TryLockErrorType, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType, PanicHookInfo } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/deprecated_methods.rs", 90, 9);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+function dropGlue1(value: PoisonErrorType<MutexGuardType<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue0(value: TryLockErrorType<MutexGuardType<number>>): void {
+	if (value.tag === "Poisoned") {
+		dropGlue1(value[0]);
+	}
+}
+function dropGlue2(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue3(value: ResultType<never, DynType<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+export type Inner = {};
+export function fmt(self: Inner, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Inner");
+}
+export function fmt2(self: Inner, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "inner");
+}
+export type Sourced = {
+	0: Inner;
+};
+export function fmt3(self: Sourced, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Sourced", [self[0]], [impl0]);
+}
+export function fmt4(self: Sourced, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "sourced");
+}
+export function source(self: Sourced): OptionType<DynType<ErrorVtable>> {
+	const vt = impl2;
+	return some({
+		data: self[0],
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::deprecated_methods::Inner",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+export type Legacy = {
+	0: Inner;
+};
+export function fmt5(self: Legacy, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Legacy", [self[0]], [impl0]);
+}
+export function fmt6(self: Legacy, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "legacy");
+}
+export function description(self: Legacy): string {
+	return "a legacy error";
+}
+export function cause(self: Legacy): OptionType<DynType<ErrorVtable>> {
+	print(Fmt.compose(["legacy gives its cause\n"], [], []));
+	const vt = impl2;
+	return some({
+		data: self[0],
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::deprecated_methods::Inner",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+export function described<E>(label: string, error: E, dictionary1: {
+	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: E) => string;
+} & {
+	readonly cause: (value: E) => OptionType<DynType<ErrorVtable>>;
+}, dictionary2: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+}, dictionary3: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: E) => void): undefined {
+	let v!: Arguments;
+	const args: [string, OptionType<RustStringType>, OptionType<RustStringType>, string] = [
+		dictionary1.description(error),
+		Option.map(dictionary1.cause(error), (argument0_: DynType<ErrorVtable>): RustStringType => {
+			return RustString.toString(argument0_, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			});
+		}),
+		Option.map(dictionary1.source(error), (argument0_2: DynType<ErrorVtable>): RustStringType => {
+			return RustString.toString(argument0_2, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			});
+		}),
+		label
+	] satisfies [string, OptionType<RustStringType>, OptionType<RustStringType>, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], Str.Display.fmt),
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		" / ",
+		" / ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function errors(): undefined {
+	described<Inner>("inner", {} satisfies Inner, impl2, impl1, impl0);
+	described<Sourced>("sourced", { 0: {} satisfies Inner } satisfies Sourced, {
+		source: (value: Sourced) => {
+			return impl5.source(value);
+		},
+		description: (value: Sourced) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Sourced) => {
+			return impl5.cause(value);
+		}
+	}, impl4, impl3);
+	described<Legacy>("legacy", { 0: {} satisfies Inner } satisfies Legacy, {
+		source: (value: Legacy) => {
+			return impl8.source(value);
+		},
+		description: (value: Legacy) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Legacy) => {
+			return impl8.cause(value);
+		}
+	}, RustString.unspecialized(impl7), impl6);
+	const vt2 = impl8;
+	const object_: DynType<ErrorVtable> = {
+		data: { 0: {} satisfies Inner } satisfies Legacy,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::deprecated_methods::Legacy",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Error: vt2,
+			Debug: impl6,
+			Display: impl7,
+			[Dyn.COPY_KEY]: "[crate]:90011"
+		}
+	};
+	{
+		let unwound11 = false;
+		try {
+			described<DynType<ErrorVtable>>("object", object_, {
+				source: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.source(value.data);
+				},
+				description: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.description(value.data);
+				},
+				cause: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.cause(value.data);
+				}
+			}, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			}, Dyn.Debug as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, (value: DynType<ErrorVtable>): void => {
+				Dyn.drop(value);
+			});
+			let tmp!: IoError | undefined;
+			{
+				let unwound = false;
+				try {
+					const vt4 = impl8;
+					const t: IoError = Io.other({ from: (value: Legacy) => {
+						return {
+							data: value,
+							layout: {
+								size: 0,
+								align: 1,
+								copy: false,
+								freeze: true,
+								dropFree: true,
+								name: "testground::deprecated_methods::Legacy",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							},
+							vtable: {
+								...vt4,
+								Error: vt4,
+								Debug: impl6,
+								Display: impl7,
+								[Dyn.COPY_KEY]: "[crate]:90024"
+							}
+						};
+					} }.from({ 0: {} satisfies Inner } satisfies Legacy));
+					tmp = t;
+					described<IoError>("io", t, {
+						source: (value: IoError) => {
+							return Io.source(value);
+						},
+						description: (value: IoError) => {
+							return Dyn.DEPRECATED_DESCRIPTION;
+						},
+						cause: (value: IoError) => {
+							return Io.cause(value);
+						}
+					}, Io.Display, Io.Debug, (value: IoError): void => {
+						Io.dropError(value);
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Io.dropError(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Io.dropError(tmp);
+						}
+					}
+				}
+			}
+			let tmp2!: IoError | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const vt6 = impl5;
+					const t2: IoError = Io.other({ from: (value: Sourced) => {
+						return {
+							data: value,
+							layout: {
+								size: 0,
+								align: 1,
+								copy: false,
+								freeze: true,
+								dropFree: true,
+								name: "testground::deprecated_methods::Sourced",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							},
+							vtable: {
+								...vt6,
+								Error: vt6,
+								Debug: impl3,
+								Display: impl4,
+								[Dyn.COPY_KEY]: "[crate]:90035"
+							}
+						};
+					} }.from({ 0: {} satisfies Inner } satisfies Sourced));
+					tmp2 = t2;
+					described<IoError>("io sourced", t2, {
+						source: (value: IoError) => {
+							return Io.source(value);
+						},
+						description: (value: IoError) => {
+							return Dyn.DEPRECATED_DESCRIPTION;
+						},
+						cause: (value: IoError) => {
+							return Io.cause(value);
+						}
+					}, Io.Display, Io.Debug, (value: IoError): void => {
+						Io.dropError(value);
+					});
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp2 !== void 0) {
+							Io.dropError(tmp2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp2 !== void 0) {
+							Io.dropError(tmp2);
+						}
+					}
+				}
+			}
+			let tmp3!: IoError | undefined;
+			{
+				let unwound3 = false;
+				try {
+					const t3: IoError = Io.fromKind("PermissionDenied");
+					tmp3 = t3;
+					described<IoError>("io kind", t3, {
+						source: (value: IoError) => {
+							return Io.source(value);
+						},
+						description: (value: IoError) => {
+							return Dyn.DEPRECATED_DESCRIPTION;
+						},
+						cause: (value: IoError) => {
+							return Io.cause(value);
+						}
+					}, Io.Display, Io.Debug, (value: IoError): void => {
+						Io.dropError(value);
+					});
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (tmp3 !== void 0) {
+							Io.dropError(tmp3);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (tmp3 !== void 0) {
+							Io.dropError(tmp3);
+						}
+					}
+				}
+			}
+			const mutex: MutexType<number> = Mutex.new(1);
+			const _held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
+			{
+				let unwound5 = false;
+				try {
+					let error!: TryLockErrorType<MutexGuardType<number>>;
+					let patternValue: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(mutex);
+					if (true && !patternValue.ok && (error = patternValue.error, true)) {
+						{
+							let unwound4 = false;
+							try {
+								described<TryLockErrorType<MutexGuardType<number>>>("blocked", error, {
+									source: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return null;
+									},
+									description: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return Dyn.DEPRECATED_DESCRIPTION;
+									},
+									cause: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return TryLockError.cause(value, {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 8,
+												bytes: 1,
+												start: 0n,
+												end: 1n
+											},
+											copy: false,
+											freeze: true,
+											dropFree: false,
+											name: "std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<'_, i32>>",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										});
+									}
+								}, TryLockError.Display, TryLockError.Debug, dropGlue0);
+							} catch (thrown4) {
+								unwound4 = true;
+								unwinding(thrown4, () => {
+									dropGlue0(error);
+								});
+								throw thrown4;
+							} finally {
+								if (!unwound4) {
+									dropGlue0(error);
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						dropGlue2(_held);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						dropGlue2(_held);
+					}
+				}
+			}
+			const hook: {
+				"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"] = Unwind.takeHook() satisfies {
+				"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"];
+			let live = true;
+			{
+				let unwound10 = false;
+				try {
+					Unwind.setHook((_: PanicHookInfo): undefined => {
+						return;
+					});
+					const unwound7: ResultType<never, DynType<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
+						const _guard: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
+						{
+							let unwound6 = false;
+							try {
+								return panicArguments(Fmt.compose(["poisoned"], [], []), panicSite0);
+							} catch (thrown6) {
+								unwound6 = true;
+								unwinding(thrown6, () => {
+									dropGlue2(_guard);
+								});
+								throw thrown6;
+							} finally {
+								if (!unwound6) {
+									dropGlue2(_guard);
+								}
+							}
+						}
+					})[0], {
+						literal: "[identity]",
+						formatted: "[identity]",
+						literalLayout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						formattedLayout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}
+					});
+					{
+						let unwound9 = false;
+						try {
+							live = false;
+							Unwind.setHook(hook);
+							let v!: Arguments;
+							const args: [boolean] = [Result.isErr(unwound7)] satisfies [boolean];
+							const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["unwound ", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							let error2!: TryLockErrorType<MutexGuardType<number>>;
+							let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(mutex);
+							if (true && !patternValue2.ok && true && (error2 = patternValue2.error, true) && true && patternValue2.error.tag === "Poisoned" && true) {
+								{
+									let unwound8 = false;
+									try {
+										described<TryLockErrorType<MutexGuardType<number>>>("poisoned", error2, {
+											source: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return null;
+											},
+											description: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return Dyn.DEPRECATED_DESCRIPTION;
+											},
+											cause: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return TryLockError.cause(value, {
+													size: 16,
+													align: 8,
+													niche: {
+														offset: 8,
+														bytes: 1,
+														start: 0n,
+														end: 1n
+													},
+													copy: false,
+													freeze: true,
+													dropFree: false,
+													name: "std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<'_, i32>>",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												});
+											}
+										}, TryLockError.Display, TryLockError.Debug, dropGlue0);
+										return;
+									} catch (thrown7) {
+										unwound8 = true;
+										unwinding(thrown7, () => {
+											dropGlue0(error2);
+										});
+										throw thrown7;
+									} finally {
+										if (!unwound8) {
+											dropGlue0(error2);
+										}
+									}
+								}
+							}
+						} catch (thrown8) {
+							unwound9 = true;
+							unwinding(thrown8, () => {
+								dropGlue3(unwound7);
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound9) {
+								dropGlue3(unwound7);
+							}
+						}
+					}
+				} catch (thrown9) {
+					unwound10 = true;
+					unwinding(thrown9, () => {
+						if (live) {
+							Closure.drop(hook);
+						}
+					});
+					throw thrown9;
+				} finally {
+					if (!unwound10) {
+						if (live) {
+							Closure.drop(hook);
+						}
+					}
+				}
+			}
+		} catch (thrown10) {
+			unwound11 = true;
+			unwinding(thrown10, () => {
+				Dyn.drop(object_);
+			});
+			throw thrown10;
+		} finally {
+			if (!unwound11) {
+				Dyn.drop(object_);
+			}
+		}
+	}
+}
+export type Asserting = {
+	0: number;
+};
+export function eq(self: Asserting, other: Asserting): boolean {
+	return self[0] === other[0];
+}
+export function fmt7(self: Asserting, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Asserting", [self[0]], [I8.Debug]);
+}
+export function assertReceiverIsTotalEq(self: Asserting): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["asserting ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function partialCmp(self: Asserting, other: Asserting): OptionType<OrderingType> {
+	return some(cmp(self, other));
+}
+export function cmp(self: Asserting, other: Asserting): OrderingType {
+	return I8.Ord.cmp(self[0], other[0]);
+}
+export function asserted<T>(value: T, dictionary2: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): undefined {
+	Cmp.assertReceiverIsTotalEq({
+		...dictionary2,
+		isEq: true
+	}, value);
+	return;
+}
+export function ordered<T>(value: T, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): undefined {
+	Cmp.assertReceiverIsTotalEq({
+		...dictionary3,
+		isEq: true
+	}, value);
+	asserted<T>(value, {
+		...dictionary3,
+		isEq: true
+	}, drop0);
+	return;
+}
+export function assertions(): undefined {
+	assertReceiverIsTotalEq({ 0: 1 } satisfies Asserting);
+	asserted<Asserting>({ 0: 2 } satisfies Asserting, knot((knot2: {
+		readonly eq: (left: Asserting, right: Asserting, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Asserting): undefined;
+	}) => {
+		return {
+			...impl10,
+			isEq: true,
+			assertReceiverIsTotalEq: impl12.assertReceiverIsTotalEq
+		};
+	}));
+	ordered<Asserting>({ 0: 3 } satisfies Asserting, impl14, impl13, knot((knot3: {
+		readonly eq: (left: Asserting, right: Asserting, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Asserting): undefined;
+	}) => {
+		return {
+			...impl10,
+			isEq: true,
+			assertReceiverIsTotalEq: impl12.assertReceiverIsTotalEq
+		};
+	}));
+	asserted<Asserting>({ 0: 4 } satisfies Asserting, {
+		...RefRecord.sharedPartialEq(knot((knot4: {
+			readonly eq: (left: Asserting, right: Asserting, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: Asserting): undefined;
+		}) => {
+			return {
+				...impl10,
+				isEq: true,
+				assertReceiverIsTotalEq: impl12.assertReceiverIsTotalEq
+			};
+		})),
+		isEq: true
+	});
+	asserted<Asserting[]>([{ 0: 5 } satisfies Asserting] satisfies Asserting[], {
+		...Vec.PartialEq(knot((knot5: {
+			readonly eq: (left: Asserting, right: Asserting, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: Asserting): undefined;
+		}) => {
+			return {
+				...impl10,
+				isEq: true,
+				assertReceiverIsTotalEq: impl12.assertReceiverIsTotalEq
+			};
+		}), Location.stdAt(stdSite0)),
+		isEq: true
+	});
+	asserted<string>("c", {
+		...Char.PartialEq,
+		isEq: true
+	});
+	return;
+}
+export function main(): undefined {
+	errors();
+	assertions();
+	return;
+}
+export const impl0 = { fmt: (arg0: Inner, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Inner, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = {
+	source: (value: Inner): null => {
+		return null;
+	},
+	description: (value: Inner): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Inner) => {
+		return impl2.source(value);
+	}
+};
+export const impl3 = { fmt: (arg0: Sourced, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Sourced, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl5 = {
+	source: (arg0: Sourced): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Sourced): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Sourced) => {
+		return impl5.source(value);
+	}
+};
+export const impl6 = { fmt: (arg0: Legacy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt5(arg0, arg1);
+} };
+export const impl7 = { fmt: (arg0: Legacy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt6(arg0, arg1);
+} };
+export const impl8 = {
+	description: (arg0: Legacy): string => {
+		return description(arg0);
+	},
+	cause: (arg0: Legacy): OptionType<DynType<ErrorVtable>> => {
+		return cause(arg0);
+	},
+	source: (value: Legacy): null => {
+		return null;
+	}
+};
+export const impl10 = { eq: (arg0: Asserting, arg1: Asserting, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl11 = { fmt: (arg0: Asserting, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt7(arg0, arg1);
+} };
+export const impl12 = { assertReceiverIsTotalEq: (arg0: Asserting): undefined => {
+	return assertReceiverIsTotalEq(arg0);
+} };
+export const impl13 = { partialCmp: (arg0: Asserting, arg1: Asserting, _at?: LocationType): OptionType<OrderingType> => {
+	return partialCmp(arg0, arg1);
+} };
+export const impl14 = { cmp: (arg0: Asserting, arg1: Asserting): OrderingType => {
+	return cmp(arg0, arg1);
+} };
+Island.registerObject("[crate]:90011", Island.of<Legacy>({
+	encode: (writer, value) => {
+		Island.of<Inner>({
+			encode: (writer2, value2) => {},
+			decode: (reader2) => {
+				return {};
+			}
+		}).encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return { 0: Island.of<Inner>({
+			encode: (writer3, value3) => {},
+			decode: (reader3) => {
+				return {};
+			}
+		}).decode(reader) };
+	}
+}), () => {
+	const vt = impl8;
+	return {
+		...vt,
+		Error: vt,
+		Debug: impl6,
+		Display: impl7,
+		[Dyn.COPY_KEY]: "[crate]:90011"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::deprecated_methods::Legacy",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:90024", Island.of<Legacy>({
+	encode: (writer4, value4) => {
+		Island.of<Inner>({
+			encode: (writer5, value5) => {},
+			decode: (reader5) => {
+				return {};
+			}
+		}).encode(writer4, value4[0]);
+	},
+	decode: (reader4) => {
+		return { 0: Island.of<Inner>({
+			encode: (writer6, value6) => {},
+			decode: (reader6) => {
+				return {};
+			}
+		}).decode(reader4) };
+	}
+}), () => {
+	const vt3 = impl8;
+	return {
+		...vt3,
+		Error: vt3,
+		Debug: impl6,
+		Display: impl7,
+		[Dyn.COPY_KEY]: "[crate]:90024"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::deprecated_methods::Legacy",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:90035", Island.of<Sourced>({
+	encode: (writer7, value7) => {
+		Island.of<Inner>({
+			encode: (writer8, value8) => {},
+			decode: (reader8) => {
+				return {};
+			}
+		}).encode(writer7, value7[0]);
+	},
+	decode: (reader7) => {
+		return { 0: Island.of<Inner>({
+			encode: (writer9, value9) => {},
+			decode: (reader9) => {
+				return {};
+			}
+		}).decode(reader7) };
+	}
+}), () => {
+	const vt5 = impl5;
+	return {
+		...vt5,
+		Error: vt5,
+		Debug: impl3,
+		Display: impl4,
+		[Dyn.COPY_KEY]: "[crate]:90035"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::deprecated_methods::Sourced",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

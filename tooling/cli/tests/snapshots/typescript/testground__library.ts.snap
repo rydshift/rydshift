@@ -2,37 +2,39 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Layouts, Location, RandomState, BuildHasherDefault, Browser } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, BorrowErrorType, BorrowMutErrorType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, RandomStateType, BuildHasherDefaultType, SortLayout, LocationType } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Mutex, MutexGuard, PoisonError, Discriminant, Iter, IterDebug, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, BorrowErrorType, BorrowMutErrorType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 import { Loud, drop as drop_2, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
-const panicSite0 = Location.at("tooling/testground/src/library.rs", 33, 9);
-const panicSite1 = Location.at("tooling/testground/src/library.rs", 54, 39);
-const panicSite2 = Location.at("tooling/testground/src/library.rs", 61, 41);
-const panicSite3 = Location.at("tooling/testground/src/library.rs", 62, 36);
+import { textAndSlices } from "./library/text_and_slices.ts";
+const panicSite0 = Location.at("tooling/testground/src/library.rs", 36, 9);
+const panicSite1 = Location.at("tooling/testground/src/library.rs", 57, 39);
+const panicSite2 = Location.at("tooling/testground/src/library.rs", 64, 41);
+const panicSite3 = Location.at("tooling/testground/src/library.rs", 65, 36);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite4 = Location.at("tooling/testground/src/library.rs", 96, 10);
-const panicSite5 = Location.at("tooling/testground/src/library.rs", 97, 5);
-const panicSite6 = Location.at("tooling/testground/src/library.rs", 112, 14);
+const panicSite4 = Location.at("tooling/testground/src/library.rs", 99, 10);
+const panicSite5 = Location.at("tooling/testground/src/library.rs", 100, 5);
+const panicSite6 = Location.at("tooling/testground/src/library.rs", 115, 14);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite7 = Location.at("tooling/testground/src/library.rs", 112, 5);
-const panicSite8 = Location.at("tooling/testground/src/library.rs", 126, 9);
-const panicSite9 = Location.at("tooling/testground/src/library.rs", 154, 26);
-const panicSite10 = Location.at("tooling/testground/src/library.rs", 162, 9);
-const panicSite11 = Location.at("tooling/testground/src/library.rs", 171, 14);
-const panicSite12 = Location.at("tooling/testground/src/library.rs", 172, 15);
-const panicSite13 = Location.at("tooling/testground/src/library.rs", 185, 23);
-const panicSite14 = Location.at("tooling/testground/src/library.rs", 196, 38);
-const panicSite15 = Location.at("tooling/testground/src/library.rs", 197, 49);
-const panicSite16 = Location.at("tooling/testground/src/library.rs", 214, 24);
-const panicSite17 = Location.at("tooling/testground/src/library.rs", 215, 25);
-const panicSite18 = Location.at("tooling/testground/src/library.rs", 275, 9);
-const panicSite19 = Location.at("tooling/testground/src/library.rs", 278, 30);
-const panicSite20 = Location.at("tooling/testground/src/library.rs", 278, 47);
-const panicSite21 = Location.at("tooling/testground/src/library.rs", 305, 12);
-const panicSite22 = Location.at("tooling/testground/src/library.rs", 318, 9);
-const panicSite23 = Location.at("tooling/testground/src/library.rs", 341, 9);
-const panicSite24 = Location.at("tooling/testground/src/library.rs", 343, 29);
-const panicSite25 = Location.at("tooling/testground/src/library.rs", 417, 13);
+const panicSite7 = Location.at("tooling/testground/src/library.rs", 115, 5);
+const panicSite8 = Location.at("tooling/testground/src/library.rs", 129, 9);
+const panicSite9 = Location.at("tooling/testground/src/library.rs", 157, 26);
+const panicSite10 = Location.at("tooling/testground/src/library.rs", 165, 9);
+const panicSite11 = Location.at("tooling/testground/src/library.rs", 174, 14);
+const panicSite12 = Location.at("tooling/testground/src/library.rs", 175, 15);
+const panicSite13 = Location.at("tooling/testground/src/library.rs", 188, 23);
+const panicSite14 = Location.at("tooling/testground/src/library.rs", 199, 38);
+const panicSite15 = Location.at("tooling/testground/src/library.rs", 200, 49);
+const panicSite16 = Location.at("tooling/testground/src/library.rs", 217, 24);
+const panicSite17 = Location.at("tooling/testground/src/library.rs", 218, 25);
+const panicSite18 = Location.at("tooling/testground/src/library.rs", 278, 9);
+const panicSite19 = Location.at("tooling/testground/src/library.rs", 281, 30);
+const panicSite20 = Location.at("tooling/testground/src/library.rs", 281, 47);
+const panicSite21 = Location.at("tooling/testground/src/library.rs", 295, 9);
+const panicSite22 = Location.at("tooling/testground/src/library.rs", 297, 29);
+const panicSite23 = Location.at("tooling/testground/src/library.rs", 319, 19);
+const panicSite24 = Location.at("tooling/testground/src/library.rs", 401, 12);
+const panicSite25 = Location.at("tooling/testground/src/library.rs", 407, 12);
+const panicSite26 = Location.at("tooling/testground/src/library.rs", 420, 13);
 function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -293,13 +295,15 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-export function describe<Self>(self: Self, dictionary1: DynBound<Self, {
+export type AreaRecord<Self> = {
 	"area"(arg0: Self, caller0?: LocationType): number;
 	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
-}, {
+};
+export type AreaObjectRecord<Self> = {
 	"area"(arg0: Self, caller0?: LocationType): number;
 	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
-}>, drop0?: (value: Self) => void): RustStringType {
+};
+export function describe<Self>(self: Self, dictionary1: DynBound<Self, AreaObjectRecord<Self>, AreaRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [dictionary1.area(self, panicSite1)] satisfies [number];
@@ -336,11 +340,8 @@ export function area(self: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: LocationType): number;
-	"describe"(arg0: T, caller0?: LocationType): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): number {
+	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
@@ -459,14 +460,25 @@ export function visit(): number {
 		}
 	}
 }
+export type ProducerRecord<
+	Self,
+	Associated0
+> = {
+	"produce"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ProducerObjectRecord<
+	Self,
+	Associated0
+> = {
+	"produce"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+};
 export function produceAll<
 	T,
 	Associated0 = unknown
->(items: T[] | SliceMut<T>, dictionary1: {
-	"produce"(arg0: T, caller0?: LocationType): Associated0;
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:169364:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+>(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
+	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:178501:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
@@ -508,7 +520,7 @@ export function next(self: Countdown): OptionType<number> {
 	self.from = U32.sub(self.from, 1, panicSite8);
 	return some(self.from);
 }
-function sharedAndCells(): undefined {
+export function sharedAndCells(): undefined {
 	const first: RcType<RustStringType> = Rc.new(RustString.from("rc"));
 	let live = true;
 	{
@@ -1200,7 +1212,7 @@ function sharedAndCells(): undefined {
 		}
 	}
 }
-function optionsAndResults(): undefined {
+export function optionsAndResults(): undefined {
 	const some2: OptionType<number> = some(4);
 	let v!: Arguments;
 	let v2!: number;
@@ -1539,7 +1551,7 @@ function optionsAndResults(): undefined {
 	print(v12);
 	return;
 }
-function named(result: ResultType<Loud, Loud>): ResultType<string, string> {
+export function named(result: ResultType<Loud, Loud>): ResultType<string, string> {
 	let live = true;
 	{
 		let unwound5 = false;
@@ -1649,7 +1661,7 @@ function named(result: ResultType<Loud, Loud>): ResultType<string, string> {
 		}
 	}
 }
-function dropping(): undefined {
+export function dropping(): undefined {
 	let v!: Arguments;
 	const held2: OptionType<Loud> = some({ 0: "a" } satisfies Loud);
 	let s!: OptionType<Loud>;
@@ -2667,424 +2679,6 @@ function dropping(): undefined {
 		}
 	}
 }
-function textAndSlices(): undefined {
-	let v!: Arguments;
-	const args: [string[], string, string, string] = [
-		Iter.collectVec(Str.splitAsciiWhitespace(" a  b	c "), void 0, {
-			size: 16,
-			align: 8,
-			niche: {
-				offset: 0,
-				bytes: 8,
-				start: 1n,
-				end: 18446744073709551615n
-			},
-			copy: true,
-			freeze: true,
-			name: "&str",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}),
-		Str.trimAscii("  x  "),
-		Str.trimAsciiStart("  x  "),
-		Str.trimAsciiEnd("  x  ")
-	] satisfies [string[], string, string, string];
-	const args2: Argument[] = [
-		Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt),
-		Fmt.arg(args[1], Str.Debug.fmt),
-		Fmt.arg(args[2], Str.Debug.fmt),
-		Fmt.arg(args[3], Str.Debug.fmt)
-	] satisfies Argument[];
-	v = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args2, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v);
-	let v2!: Arguments;
-	const args3: [OptionType<string>, OptionType<string>, string, string] = [
-		Str.stripCircumfix("[x]", "[", "]"),
-		Str.stripCircumfix("x]", "[", "]"),
-		Str.trimPrefix("pre-x", "pre-"),
-		Str.trimSuffix("x.rs", ".rs")
-	] satisfies [OptionType<string>, OptionType<string>, string, string];
-	const args4: Argument[] = [
-		Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args3[2], Str.Debug.fmt),
-		Fmt.arg(args3[3], Str.Debug.fmt)
-	] satisfies Argument[];
-	v2 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v2);
-	let v3!: Arguments;
-	const args5: [number | bigint, number | bigint, RustStringType] = [
-		IntegerCrossing.wideHybrid(Str.floorCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
-		IntegerCrossing.wideHybrid(Str.ceilCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
-		RustString.collectChars(Char.escapeDebug("\n"))
-	] satisfies [number | bigint, number | bigint, RustStringType];
-	const args6: Argument[] = [
-		Fmt.arg(args5[0], Usize.Display.fmt),
-		Fmt.arg(args5[1], Usize.Display.fmt),
-		Fmt.arg(args5[2], RustString.Display.fmt)
-	] satisfies Argument[];
-	v3 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args6, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v3);
-	const _state: RandomStateType = RandomState.new();
-	const _default: BuildHasherDefaultType = BuildHasherDefault.new() satisfies BuildHasherDefaultType;
-	const repeat: number = 0;
-	let target: number[] = Array.from({ length: 3 }, () => {
-		return repeat;
-	});
-	const slice: number[] = target;
-	Vec.copyFromSlice(Vec.sliceMut(slice, 0, Vec.len(slice)), [
-		1,
-		2,
-		3
-	] satisfies number[], panicSite21);
-	let left: number[] = Vec.made([1] satisfies number[], {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	let right: number[] = Vec.made([2, 3] satisfies number[], {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	Vec.append(left, right);
-	let v4!: Arguments;
-	const args7: [number[], OptionType<number>, OptionType<number>, number[], number[], number[]] = [
-		Vec.made(Vec.from([4, 5] satisfies number[]), {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}),
-		Vec.first(left),
-		Vec.last(left),
-		target,
-		left,
-		right
-	] satisfies [number[], OptionType<number>, OptionType<number>, number[], number[], number[]];
-	const args8: Argument[] = [
-		Fmt.arg(args7[3], Vec.Debug(U8.Debug).fmt),
-		Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt),
-		Fmt.arg(args7[4], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args7[5], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt),
-		Fmt.arg(args7[2], Option.Debug(I32.Debug).fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args8, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v4);
-	let counter: number = 0;
-	const repeat2: number = 0;
-	let filled: number[] = Array.from({ length: 4 }, () => {
-		return repeat2;
-	});
-	const slice2: number[] = filled;
-	Vec.fillWith(Vec.sliceMut(slice2, 0, Vec.len(slice2)), (): number => {
-		counter = I32.add(counter, 1, panicSite22);
-		return counter;
-	});
-	let rotated: number[] = [
-		1,
-		2,
-		3,
-		4
-	] satisfies number[];
-	const slice3: number[] = rotated;
-	Vec.rotateRight(Vec.sliceMut(slice3, 0, Vec.len(slice3)), IntegerCrossing.narrowHybrid(1));
-	let v5!: Arguments;
-	const args9: [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]] = [
-		Vec.splitFirst(rotated),
-		Vec.splitLast(rotated),
-		filled,
-		rotated
-	] satisfies [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]];
-	const args10: Argument[] = [
-		Fmt.arg(args9[2], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args9[3], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args9[0], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt),
-		Fmt.arg(args9[1], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt)
-	] satisfies Argument[];
-	v5 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args10, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v5);
-	return;
-}
 export function main(): undefined {
 	const point: Point = Point.make(3, -4);
 	let v!: Arguments;
@@ -3107,6 +2701,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::library::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -3179,12 +2774,12 @@ export function main(): undefined {
 			let v2!: Arguments;
 			const args3: [number, string, number, number, number[]] = [
 				clampToLimit(9),
-				Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(0), panicSite23),
+				Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(0), panicSite21),
 				visit(),
 				applyTwice<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>((value: number): number => {
-					return U32.mul(value, 3, panicSite24);
+					return U32.mul(value, 3, panicSite22);
 				}, 2),
 				Iter.collectVec(Iter.fromRecordHybrid({ from: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
 					return next(iterator);
@@ -3193,6 +2788,7 @@ export function main(): undefined {
 					align: 4,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u32",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3274,6 +2870,7 @@ export function main(): undefined {
 			sharedAndCells();
 			optionsAndResults();
 			textAndSlices();
+			escapesAndViews();
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -3288,7 +2885,340 @@ export function main(): undefined {
 		}
 	}
 }
-function held(value: Brittle): OptionType<Brittle> {
+export function escapesAndViews(): undefined {
+	let escape: ArrayIter<number> = Vec.asciiEscapeDefault(10);
+	let v!: Arguments;
+	const args: [number | bigint, OptionType<number>, ArrayIter<number>] = [
+		IntegerCrossing.wideHybrid(Iter.len(escape)),
+		Iter.next(escape),
+		escape
+	] satisfies [number | bigint, OptionType<number>, ArrayIter<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args[2], IterDebug.asciiEscapeDefault.fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 6,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<number>, OptionType<number>, ArrayIter<number>] = [
+		Iter.nextBack(escape),
+		Iter.next(escape),
+		escape
+	] satisfies [OptionType<number>, OptionType<number>, ArrayIter<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const tab: ArrayIter<number> = Vec.asciiEscapeDefault(9);
+	let v3!: Arguments;
+	const args5: [number[], number | bigint] = [Iter.collectVec(Iter.cloneArray<number>().clone(tab), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(Iter.count(Iter.rev(tab), void 0, panicSite23))] satisfies [number[], number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const bytes: number[] = Iter.collectVec(Vec.asciiEscapeDefault(127), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [ArrayIter<number>, ArrayIter<number>, number[]] = [
+		Vec.asciiEscapeDefault(34),
+		Vec.asciiEscapeDefault(97),
+		bytes
+	] satisfies [ArrayIter<number>, ArrayIter<number>, number[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args7[0], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args7[1], Vec.DisplayAsciiEscape.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" [",
+		"] [",
+		"]\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[];
+	let iter: ArrayIter<number> = Vec.iter(values);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Iter.next(iter)] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[] | SliceMut<number>] = [Vec.iterAsSlice(iter)] satisfies [number[] | SliceMut<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [OptionType<number>] = [Iter.nextBack(iter)] satisfies [OptionType<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[] | SliceMut<number>, number | bigint] = [Vec.iterAsSlice(iter), IntegerCrossing.wideHybrid(Vec.len(Vec.iterAsSlice(iter)))] satisfies [number[] | SliceMut<number>, number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: string[];
+	v9 = [Char.fromU32Unchecked(65), Char.fromU32Unchecked(128512)] satisfies string[];
+	const decoded: string[] = v9;
+	let v10!: Arguments;
+	const args17: [string[]] = [decoded] satisfies [string[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+export function held(value: Brittle): OptionType<Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -3312,7 +3242,7 @@ function held(value: Brittle): OptionType<Brittle> {
 		}
 	}
 }
-function succeeded(value: Brittle): ResultType<Brittle, Brittle> {
+export function succeeded(value: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -3336,7 +3266,7 @@ function succeeded(value: Brittle): ResultType<Brittle, Brittle> {
 		}
 	}
 }
-function failed(error: Brittle): ResultType<Brittle, Brittle> {
+export function failed(error: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -4030,6 +3960,60 @@ export function panicCaseResultIsErrAndDropPanics(): undefined {
 	}
 	return;
 }
+export function panicCaseCopyWithinFromPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.copyWithin(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.range(Range.new<number | bigint>(1, 5), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(0), panicSite24);
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseCopyWithinToPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.copyWithin(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(2), panicSite25);
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
 export function panicCaseSliceFillWithPanics(): undefined {
 	const held2: Brittle = Brittle.quiet("fill old first");
 	let s!: Brittle;
@@ -4064,7 +4048,7 @@ export function panicCaseSliceFillWithPanics(): undefined {
 			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): Brittle => {
 				made = U8.saturatingAdd(made, 1);
 				if (made === 2) {
-					panicArguments(Fmt.compose(["fill maker panics"], [], []), panicSite25);
+					return panicArguments(Fmt.compose(["fill maker panics"], [], []), panicSite26);
 				}
 				return Brittle.quiet("fill new first");
 			}, dropGlue15);
@@ -4128,18 +4112,38 @@ export const impl12 = {
 export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-(function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: LocationType): number;
-	"describe"(arg0: T, caller0?: LocationType): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): number => {
-			return dictionary1.area(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
-})(void 0 as never, impl12, {
+(function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
+})<Shape>(void 0 as never, impl12, {
 	size: 8,
 	align: 4,
 	niche: {
@@ -4150,6 +4154,7 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 	},
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "testground::library::Shape",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([
@@ -4167,30 +4172,70 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:[crate]:4794", function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: LocationType): number;
-	"describe"(arg0: T, caller0?: LocationType): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): number => {
-			return dictionary1.area(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
+Island.registerMaker("values:[crate]:5313", function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:178406:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.area(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
 } as never);
-Island.registerMaker("values:[crate]:4804", function<
+Island.registerMaker("values:[crate]:5323", function<
 	T,
 	Associated0 = unknown
->(items: T[] | SliceMut<T>, dictionary1: {
-	"produce"(arg0: T, caller0?: LocationType): Associated0;
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:169364:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
-		return (argument0: T): Associated0 => {
-			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-	}["call"]];
+>(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:178501:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+			return (argument0: T): Associated0 => {
+				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+		}["call"],
+		(Island.instanceValue("[crate]:178501:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+			return (argument0: T): Associated0 => {
+				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+		}["call"],
+		(Island.instanceValue("[crate]:178501:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+			return (argument0: T): Associated0 => {
+				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+		}["call"],
+		(Island.instanceValue("[crate]:178501:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+			return (argument0: T): Associated0 => {
+				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+		}["call"]
+	];
 } as never);

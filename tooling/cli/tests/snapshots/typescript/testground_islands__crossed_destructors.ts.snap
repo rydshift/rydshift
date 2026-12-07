@@ -1,0 +1,915 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, assignInPlace, Discriminant, Iter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Held): void {
+	let failure!: unknown;
+	try {
+		drop_3(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (value.tag === "One") {
+			dropGlue0(value[0]);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3(value: OptionType<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue4(value: Pair): void {
+	let failure2!: unknown;
+	try {
+		drop_2(value);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue0(value.first);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	try {
+		dropGlue0(value.second);
+	} catch (error5) {
+		failure2 = continued(failure2, error5);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+const islandCodec0 = Island.lazy<Noisy>(() => {
+	return Island.of<Noisy>({
+		encode: (writer, value) => {
+			Island.string.encode(writer, value.name);
+			Island.u32.encode(writer, value.touched);
+		},
+		decode: (reader) => {
+			return {
+				name: Island.string.decode(reader),
+				touched: Island.u32.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Pair>(() => {
+	return Island.of<Pair>({
+		encode: (writer, value2) => {
+			islandCodec0.encode(writer, value2.first);
+			islandCodec0.encode(writer, value2.second);
+		},
+		decode: (reader) => {
+			return {
+				first: islandCodec0.decode(reader),
+				second: islandCodec0.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Held>(() => {
+	return Island.of<Held>({
+		encode: (writer, value) => {
+			if (value.tag === "Nothing") {
+				Island.writeVariant(writer, 0);
+			} else {
+				Island.writeVariant(writer, 1);
+				islandCodec0.encode(writer, value[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Held>(reader, [(reader2) => {
+				return { tag: "Nothing" };
+			}, (reader3) => {
+				return {
+					tag: "One",
+					0: islandCodec0.decode(reader3)
+				};
+			}]);
+		}
+	});
+});
+export type Noisy = {
+	name: string;
+	touched: number;
+};
+export const Noisy = { make: function(name: string): Noisy {
+	return {
+		name,
+		touched: 0
+	} satisfies Noisy;
+} };
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "touched"], [self.name, self.touched], [Str.Debug, U32.Debug]);
+}
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string, number] = [self.name, self.touched] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"dropping ",
+		" touched ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Pair = {
+	first: Noisy;
+	second: Noisy;
+};
+export function fmt2(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["first", "second"], [self.first, self.second], [impl0, impl0]);
+}
+export function drop_2(self: Pair): undefined {
+	let v!: Arguments;
+	const args: [string, string] = [self.first.name, self.second.name] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"dropping the pair of ",
+		" and ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Held = {
+	readonly tag: "Nothing";
+} | {
+	readonly tag: "One";
+	0: Noisy;
+};
+export function fmt3(self: Held, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Nothing") {
+		matched = true;
+		return Formatter.writeStr(f, "Nothing");
+	}
+	let __self0!: Noisy;
+	if (!matched && true && self.tag === "One" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "One", [__self0], [impl0]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function drop_3(self: Held): undefined {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Nothing") {
+		matched = true;
+		print(Fmt.compose(["dropping nothing held\n"], [], []));
+		return;
+	}
+	let noisy!: Noisy;
+	if (!matched && true && self.tag === "One" && (noisy = self[0], true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [string] = [noisy.name] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["dropping what holds ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function consumed(noisy: Noisy): number | bigint {
+	const call = Island.begin();
+	islandCodec0.encode(call, noisy);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1750", call);
+	const value2 = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function read(noisy: Noisy): string {
+	const call = Island.begin();
+	islandCodec0.encode(call, noisy);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1751", call);
+	const value = Island.string.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function touched(noisy: Noisy): undefined {
+	const call = Island.begin();
+	islandCodec0.encode(call, noisy);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1752", call, (changed) => {
+		assignInPlace(noisy, islandCodec0.decode(changed));
+	});
+	Island.finish(answer);
+}
+export function replaced(noisy: Noisy, name: string): undefined {
+	const call = Island.begin();
+	islandCodec0.encode(call, noisy);
+	Island.text.encode(call, name);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1753", call, (changed) => {
+		assignInPlace(noisy, islandCodec0.decode(changed));
+	});
+	Island.finish(answer);
+}
+export function made(name: string): Noisy {
+	const call = Island.begin();
+	Island.text.encode(call, name);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1754", call);
+	const value = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function passed(noisy: Noisy): Noisy {
+	const call = Island.begin();
+	islandCodec0.encode(call, noisy);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1755", call);
+	const value = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function paired(first: string, second: string): Pair {
+	const call = Island.begin();
+	Island.text.encode(call, first);
+	Island.text.encode(call, second);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1756", call);
+	const value = islandCodec1.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function split(pair: Pair): undefined {
+	const call = Island.begin();
+	islandCodec1.encode(call, pair);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1757", call);
+	Island.finish(answer);
+}
+export function counted(all: Noisy[] | SliceMut<Noisy>): number {
+	const call = Island.begin();
+	Island.vec(islandCodec0).encode(call, all);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1758", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function kept(all: Noisy[]): Noisy[] {
+	const call = Island.begin();
+	Island.ownedVec(islandCodec0).encode(call, all);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1759", call);
+	const value = Island.ownedVec(islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function holds(held: Held): boolean {
+	const call = Island.begin();
+	islandCodec2.encode(call, held);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1760", call);
+	const value2 = Island.bool.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function emptied(held: Held): Held {
+	const call = Island.begin();
+	islandCodec2.encode(call, held);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1761", call);
+	const value = islandCodec2.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function maybe(name: OptionType<string>): OptionType<Noisy> {
+	const call = Island.begin();
+	Island.option(Island.text).encode(call, name);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1762", call);
+	const value = Island.option(islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [consumed(Noisy.make("given"))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["consumed: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let lent: Noisy = Noisy.make("lent");
+	let live = true;
+	{
+		let unwound13 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [string] = [read(lent)] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["read: ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			touched(lent);
+			touched(lent);
+			let v3!: Arguments;
+			const args5: [string] = [read(lent)] satisfies [string];
+			const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["read: ", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			replaced(lent, "replacement");
+			let v4!: Arguments;
+			const args7: [string] = [read(lent)] satisfies [string];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["read: ", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			live = false;
+			dropGlue0(lent);
+			print(Fmt.compose(["the program dropped the lent one\n"], [], []));
+			const back: Noisy = made("made");
+			let live2 = true;
+			{
+				let unwound12 = false;
+				try {
+					let v5!: Arguments;
+					const args9: [Noisy] = [back] satisfies [Noisy];
+					const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["made: ", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					live2 = false;
+					const back2: Noisy = passed(back);
+					let live3 = true;
+					{
+						let unwound11 = false;
+						try {
+							let v6!: Arguments;
+							const args11: [string] = [back2.name] satisfies [string];
+							const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["passed back: ", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							live3 = false;
+							dropGlue0(back2);
+							const pair: Pair = paired("left", "right");
+							let live4 = true;
+							{
+								let unwound10 = false;
+								try {
+									let v7!: Arguments;
+									const args13: [string, string] = [pair.first.name, pair.second.name] satisfies [string, string];
+									const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+									v7 = Fmt.compose([
+										"paired: ",
+										" ",
+										"\n"
+									], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									live4 = false;
+									split(pair);
+									print(Fmt.compose(["split\n"], [], []));
+									const s4: unknown = Vec.new() satisfies unknown;
+									const held2: Noisy = Noisy.make("a");
+									let s2!: Noisy;
+									let s3!: Noisy;
+									let live6 = true;
+									{
+										let unwound2 = false;
+										try {
+											const held: Noisy = Noisy.make("b");
+											let s!: Noisy;
+											let live5 = true;
+											{
+												let unwound = false;
+												try {
+													s = Noisy.make("c");
+													live5 = false;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (live5) {
+															dropGlue0(held);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (live5) {
+															dropGlue0(held);
+														}
+													}
+												}
+											}
+											s2 = held;
+											s3 = s;
+											live6 = false;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live6) {
+													dropGlue0(held2);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (live6) {
+													dropGlue0(held2);
+												}
+											}
+										}
+									}
+									let all: Noisy[] = Vec.made([
+										held2,
+										s2,
+										s3
+									] satisfies Noisy[], {
+										size: 32,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 0n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										dropFree: false,
+										name: "testground_islands::crossed_destructors::Noisy",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									let live7 = true;
+									{
+										let unwound9 = false;
+										try {
+											let second!: Noisy;
+											let patternValue: OptionType<Noisy> = Vec.get(all, IntegerCrossing.narrowHybrid(1));
+											if (true && patternValue !== null && (second = patternValue, true)) {
+												touched(second);
+											}
+											let v8!: Arguments;
+											const args15: [number] = [counted(all)] satisfies [number];
+											const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+											v8 = Fmt.compose(["counted: ", "\n"], args16, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v8);
+											live7 = false;
+											const all2: Noisy[] = kept(all);
+											let live8 = true;
+											{
+												let unwound8 = false;
+												try {
+													let v9!: Arguments;
+													const args17: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(all2), (noisy: Noisy): string => {
+														return noisy.name;
+													}), void 0, {
+														size: 8,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: true,
+														freeze: true,
+														dropFree: true,
+														name: "&alloc::string::String",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													})] satisfies [string[]];
+													const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+													v9 = Fmt.compose(["kept: ", "\n"], args18, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v9);
+													live8 = false;
+													dropGlue1(all2);
+													const held3: Held = ({
+														tag: "One",
+														0: Noisy.make("inside")
+													} satisfies Held) as Held;
+													let live9 = true;
+													{
+														let unwound7 = false;
+														try {
+															let v10!: Arguments;
+															const args19: [boolean] = [holds(held3)] satisfies [boolean];
+															const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+															v10 = Fmt.compose(["holds: ", "\n"], args20, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v10);
+															live9 = false;
+															const held4: Held = emptied(held3);
+															let live10 = true;
+															{
+																let unwound6 = false;
+																try {
+																	let v11!: Arguments;
+																	const args21: [boolean] = [holds(held4)] satisfies [boolean];
+																	const args22: Argument[] = [Fmt.arg(args21[0], Bool.Display.fmt)] satisfies Argument[];
+																	v11 = Fmt.compose(["holds: ", "\n"], args22, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v11);
+																	live10 = false;
+																	dropGlue2(held4);
+																	let v12!: Arguments;
+																	const held5: OptionType<Noisy> = maybe(some("perhaps"));
+																	let s5!: {
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
+																	}["call"];
+																	let live11 = true;
+																	{
+																		let unwound4 = false;
+																		try {
+																			s5 = (noisy2: Noisy): number => {
+																				{
+																					let unwound3 = false;
+																					try {
+																						return noisy2.touched;
+																					} catch (thrown3) {
+																						unwound3 = true;
+																						unwinding(thrown3, () => {
+																							dropGlue0(noisy2);
+																						});
+																						throw thrown3;
+																					} finally {
+																						if (!unwound3) {
+																							dropGlue0(noisy2);
+																						}
+																					}
+																				}
+																			};
+																			live11 = false;
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				if (live11) {
+																					dropGlue3(held5);
+																				}
+																			});
+																			throw thrown4;
+																		} finally {
+																			if (!unwound4) {
+																				if (live11) {
+																					dropGlue3(held5);
+																				}
+																			}
+																		}
+																	}
+																	const args23: [OptionType<number>] = [Option.map(held5, s5)] satisfies [OptionType<number>];
+																	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+																	v12 = Fmt.compose(["maybe: ", "\n"], args24, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v12);
+																	let tmp!: OptionType<Noisy> | undefined;
+																	{
+																		let unwound5 = false;
+																		try {
+																			let v13!: Arguments;
+																			const t: OptionType<Noisy> = maybe(null);
+																			tmp = t;
+																			const args25: [boolean] = [Option.isSome(t)] satisfies [boolean];
+																			const args26: Argument[] = [Fmt.arg(args25[0], Bool.Debug.fmt)] satisfies Argument[];
+																			v13 = Fmt.compose(["maybe: ", "\n"], args26, [{
+																				arg: 0,
+																				fill: " ",
+																				align: null,
+																				sign: null,
+																				alternate: false,
+																				zeroPad: false,
+																				width: null,
+																				precision: null,
+																				debugHex: null
+																			}]);
+																			print(v13);
+																		} catch (thrown5) {
+																			unwound5 = true;
+																			unwinding(thrown5, () => {
+																				if (tmp !== void 0) {
+																					dropGlue3(tmp);
+																				}
+																			});
+																			throw thrown5;
+																		} finally {
+																			if (!unwound5) {
+																				if (tmp !== void 0) {
+																					dropGlue3(tmp);
+																				}
+																			}
+																		}
+																	}
+																	print(Fmt.compose(["done\n"], [], []));
+																	return;
+																} catch (thrown6) {
+																	unwound6 = true;
+																	unwinding(thrown6, () => {
+																		if (live10) {
+																			dropGlue2(held4);
+																		}
+																	});
+																	throw thrown6;
+																} finally {
+																	if (!unwound6) {
+																		if (live10) {
+																			dropGlue2(held4);
+																		}
+																	}
+																}
+															}
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																if (live9) {
+																	dropGlue2(held3);
+																}
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																if (live9) {
+																	dropGlue2(held3);
+																}
+															}
+														}
+													}
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live8) {
+															dropGlue1(all2);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live8) {
+															dropGlue1(all2);
+														}
+													}
+												}
+											}
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
+												if (live7) {
+													dropGlue1(all);
+												}
+											});
+											throw thrown9;
+										} finally {
+											if (!unwound9) {
+												if (live7) {
+													dropGlue1(all);
+												}
+											}
+										}
+									}
+								} catch (thrown10) {
+									unwound10 = true;
+									unwinding(thrown10, () => {
+										if (live4) {
+											dropGlue4(pair);
+										}
+									});
+									throw thrown10;
+								} finally {
+									if (!unwound10) {
+										if (live4) {
+											dropGlue4(pair);
+										}
+									}
+								}
+							}
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
+								if (live3) {
+									dropGlue0(back2);
+								}
+							});
+							throw thrown11;
+						} finally {
+							if (!unwound11) {
+								if (live3) {
+									dropGlue0(back2);
+								}
+							}
+						}
+					}
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
+						if (live2) {
+							dropGlue0(back);
+						}
+					});
+					throw thrown12;
+				} finally {
+					if (!unwound12) {
+						if (live2) {
+							dropGlue0(back);
+						}
+					}
+				}
+			}
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
+				if (live) {
+					dropGlue0(lent);
+				}
+			});
+			throw thrown13;
+		} finally {
+			if (!unwound13) {
+				if (live) {
+					dropGlue0(lent);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { fmt: (arg0: Held, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };

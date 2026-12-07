@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground_decided.std-locations.ts";
 import { F32, Fmt, print, measureInUtf16, Range } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 measureInUtf16();
-function scaled(value: number): number {
+export function scaled(value: number): number {
 	return value * 2.5 - 1.25;
 }
-function drifted(): number {
+export function drifted(): number {
 	let total: number = 0;
 	loop: for (const item of Range.new<number>(0, 10)) {
 		const _: number = item;

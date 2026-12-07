@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, ref, Never, FmtError, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, ref, FmtError, Discriminant, BTreeMap, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, BTreeMapType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/format_specs.rs", 126, 9);
 const panicSite1 = Location.at("tooling/testground/src/format_specs.rs", 127, 9);
@@ -14,14 +14,14 @@ const panicSite5 = Location.at("tooling/testground/src/format_specs.rs", 199, 5)
 const panicSite6 = Location.at("tooling/testground/src/format_specs.rs", 215, 5);
 const panicSite7 = Location.at("tooling/testground/src/format_specs.rs", 219, 5);
 const panicSite8 = Location.at("tooling/testground/src/format_specs.rs", 228, 5);
-type Child = {
+export type Child = {
 	name: RustStringType;
 	values: number[];
 };
 export function fmt(self: Child, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Child", ["name", "values"], [self.name, self.values], [RustString.Debug, Vec.Debug(I32.Debug)]);
 }
-type State = {
+export type State = {
 	readonly tag: "Ready";
 } | {
 	readonly tag: "Working";
@@ -48,7 +48,7 @@ export function fmt2(self: State, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Nested = {
+export type Nested = {
 	child: Child;
 	states: State[];
 	labels: BTreeMapType<RustStringType, number>;
@@ -72,7 +72,7 @@ export function fmt3(self: Nested, f: FormatterType): ResultType<undefined, FmtE
 		Tuple.Debug<[number, OptionType<RustStringType>]>([I32.Debug, Option.Debug(RustString.Debug)])
 	]);
 }
-type Label = {
+export type Label = {
 	0: RustStringType;
 	1: number;
 };
@@ -119,13 +119,13 @@ export function fmt4(self: Label, formatter: FormatterType): ResultType<undefine
 	try_2.value;
 	return Formatter.writeFmt(formatter, Fmt.compose(["done"], [], []));
 }
-type Padded = {
+export type Padded = {
 	0: string;
 };
 export function fmt5(self: Padded, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.pad(formatter, self[0]);
 }
-type Flags = {};
+export type Flags = {};
 export function fmt6(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = formatter;
 	let v!: Arguments;
@@ -160,7 +160,7 @@ export function fmt6(self: Flags, formatter: FormatterType): ResultType<undefine
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Failing = {};
+export type Failing = {};
 export function fmt7(self: Failing, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeStr(formatter, "partial");
 	if (!try_.ok) {
@@ -169,14 +169,14 @@ export function fmt7(self: Failing, formatter: FormatterType): ResultType<undefi
 	try_.value;
 	return err(FmtError.error());
 }
-function failed(fails: boolean): ResultType<undefined, FmtErrorType> {
+export function failed(fails: boolean): ResultType<undefined, FmtErrorType> {
 	if (fails) {
 		return err(FmtError.error());
 	} else {
 		return ok(void 0);
 	}
 }
-function specs(): undefined {
+export function specs(): undefined {
 	let v!: Arguments;
 	let v2!: RustStringType;
 	let v3!: Arguments;
@@ -1067,7 +1067,7 @@ function specs(): undefined {
 	print(v59);
 	return;
 }
-function derived(): undefined {
+export function derived(): undefined {
 	const nested: Nested = {
 		child: {
 			name: RustString.from("Ada"),
@@ -1080,6 +1080,7 @@ function derived(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1106,6 +1107,7 @@ function derived(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::format_specs::State",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -1137,6 +1139,7 @@ function derived(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "(alloc::string::String, i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1216,7 +1219,7 @@ function derived(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v4!: Arguments;
@@ -1319,6 +1322,7 @@ function derived(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1385,7 +1389,7 @@ function derived(): undefined {
 	print(v7);
 	return;
 }
-function writers(): undefined {
+export function writers(): undefined {
 	let v!: Arguments;
 	const args: [Label] = [{
 		0: RustString.from("item"),
@@ -1610,7 +1614,7 @@ function writers(): undefined {
 		print(Fmt.compose(["never printed\n"], [], []));
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	print(Fmt.compose(["print prefix "], [], []));
 	print(Fmt.compose(["then line\n"], [], []));
@@ -1620,6 +1624,7 @@ function writers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1628,6 +1633,7 @@ function writers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1645,17 +1651,18 @@ function writers(): undefined {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
 		}
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue3: [number[], number[]] = [Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1664,6 +1671,7 @@ function writers(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1681,11 +1689,11 @@ function writers(): undefined {
 			isEq: true
 		}.eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
+			return Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
 		}
 	}
 	if (!matched3) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	print(Fmt.compose(["assertions passed\n"], [], []));
 	return;
@@ -1712,8 +1720,7 @@ export function panicCaseFormattedMessage(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite6);
-	return Never.unreachable();
+	return panicArguments(v, panicSite6);
 }
 export function panicCaseAssertEqMessage(): undefined {
 	let patternValue: [number, number] = [1, 2] satisfies [number, number];
@@ -1724,11 +1731,11 @@ export function panicCaseAssertEqMessage(): undefined {
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite7);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite7);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }
@@ -1741,11 +1748,11 @@ export function panicCaseAssertNeMessage(): undefined {
 		matched = true;
 		if (leftVal === rightVal) {
 			const kind: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite8);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite8);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }

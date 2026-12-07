@@ -88,14 +88,14 @@ function dropGlue11(value: Loud[]): void {
 		dropGlue1(element);
 	});
 }
-type List = {
+export type List = {
 	readonly tag: "Cons";
 	0: number;
 	1: List;
 } | {
 	readonly tag: "Nil";
 };
-const List = { sum: function(self: List): number {
+export const List = { sum: function(self: List): number {
 	let matched: boolean = false;
 	let value!: number;
 	let rest!: List;
@@ -123,7 +123,7 @@ export function fmt(self: List, f: FormatterType): ResultType<undefined, FmtErro
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function list(values: number[] | SliceMut<number>): List {
+export function list(values: number[] | SliceMut<number>): List {
 	return Iter.fold(Iter.rev(Vec.iter(values)), ({ tag: "Nil" } satisfies List) as List, (built: List, value: number): List => {
 		return ({
 			tag: "Cons",
@@ -132,7 +132,7 @@ function list(values: number[] | SliceMut<number>): List {
 		} satisfies List) as List;
 	});
 }
-type Expression = {
+export type Expression = {
 	readonly tag: "Value";
 	0: number;
 } | {
@@ -144,7 +144,7 @@ type Expression = {
 	0: Expression;
 	1: Expression;
 };
-const Expression = { eval_: function(self: Expression): number {
+export const Expression = { eval_: function(self: Expression): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && self.tag === "Value" && (value = self[0], true)) {
@@ -186,7 +186,7 @@ export function fmt2(self: Expression, f: FormatterType): ResultType<undefined, 
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Tree = {
+export type Tree = {
 	value: number;
 	left: OptionType<Tree>;
 	right: OptionType<Tree>;
@@ -238,7 +238,7 @@ export function eq(self: Tree, other: Tree): boolean {
 		isEq: false
 	}.eq(self.right, other.right);
 }
-function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
+export function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 	let matched: boolean = false;
 	if (!matched && true && tree === null) {
 		matched = true;
@@ -275,7 +275,7 @@ function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
+export function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
 	let node!: Tree;
 	if (true && tree !== null && (node = tree, true)) {
 		inOrder(node.left, into);
@@ -284,16 +284,16 @@ function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
 		return;
 	}
 }
-type Name = {
+export type Name = {
 	0: RustStringType;
 };
 export function deref(self: Name): string {
 	return self[0].text;
 }
-type Holder = {
+export type Holder = {
 	held: Loud;
 };
-function consume(holder: Holder): undefined {
+export function consume(holder: Holder): undefined {
 	{
 		let unwound = false;
 		try {
@@ -326,7 +326,7 @@ function consume(holder: Holder): undefined {
 		}
 	}
 }
-function sharedMutation(): [number, number | bigint] {
+export function sharedMutation(): [number, number | bigint] {
 	const shared: RcType<RefCellType<number>> = Rc.new(RefCell.new(1));
 	{
 		let unwound4 = false;
@@ -409,7 +409,7 @@ function sharedMutation(): [number, number | bigint] {
 		}
 	}
 }
-function weakLifecycle(): [boolean, boolean] {
+export function weakLifecycle(): [boolean, boolean] {
 	let weak!: WeakType<number>;
 	let live = false;
 	{
@@ -503,7 +503,7 @@ function weakLifecycle(): [boolean, boolean] {
 		}
 	}
 }
-function boxes(): undefined {
+export function boxes(): undefined {
 	loop: for (const item of [
 		0,
 		3,
@@ -516,6 +516,7 @@ function boxes(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -627,6 +628,7 @@ function boxes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -681,6 +683,7 @@ function boxes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1045,7 +1048,7 @@ function boxes(): undefined {
 		}
 	}
 }
-function leaked(): undefined {
+export function leaked(): undefined {
 	const count: Ref<number> = cell(4);
 	count.v = U32.add(count.v, 1, panicSite9);
 	const again: number = count.v;
@@ -1075,6 +1078,7 @@ function leaked(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1104,6 +1108,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1113,6 +1118,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1142,6 +1148,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1151,6 +1158,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1220,13 +1228,13 @@ function leaked(): undefined {
 	print(v6);
 	return;
 }
-function calledTwice(function_: Ref<{
+export function calledTwice(function_: Ref<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number {
 	function_.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 	return function_.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 }
-function counted(): undefined {
+export function counted(): undefined {
 	loop: for (const item of Range.new<number>(0, 2)) {
 		const _: number = item;
 		let v!: Arguments;
@@ -1307,6 +1315,7 @@ function counted(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1343,6 +1352,7 @@ function counted(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1728,7 +1738,7 @@ function counted(): undefined {
 		}
 	}
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -1776,7 +1786,7 @@ export function fmt5(self: Point, formatter: FormatterType): ResultType<undefine
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Label = {
+export type Label = {
 	0: RustStringType;
 };
 export function fmt6(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1788,7 +1798,7 @@ export function eq3(self: Label, other: Label): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-type OwnedLabel = {
+export type OwnedLabel = {
 	0: Label;
 };
 export function fmt7(self: OwnedLabel, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1833,6 +1843,14 @@ export function borrow(self: OwnedLabel): Label {
 	print(v);
 	return self[0];
 }
+export type DescribedRecord<Self> = {
+	"kind"(arg0: Self): string;
+	"shown"(arg0: Self): RustStringType;
+};
+export type DescribedObjectRecord<Self> = {
+	"kind"(arg0: Self): string;
+	"shown"(arg0: Self): RustStringType;
+};
 export function kind<
 	B,
 	Associated0 = unknown
@@ -1916,7 +1934,7 @@ export function shown<
 	v = RustString.format(v2);
 	return v;
 }
-function room(text: CowType<string, RustStringType>): number | bigint {
+export function room(text: CowType<string, RustStringType>): number | bigint {
 	let matched: boolean = false;
 	let borrowed!: string;
 	if (!matched && true && text.tag === "Borrowed" && (borrowed = text[0], true)) {
@@ -1930,7 +1948,7 @@ function room(text: CowType<string, RustStringType>): number | bigint {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function cows(): undefined {
+export function cows(): undefined {
 	const listed: RustStringType[] = Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
@@ -1942,6 +1960,7 @@ function cows(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1964,6 +1983,7 @@ function cows(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2341,6 +2361,7 @@ function cows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2357,6 +2378,7 @@ function cows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2381,6 +2403,7 @@ function cows(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2705,7 +2728,7 @@ function cows(): undefined {
 		}
 	}
 }
-function cowText(): undefined {
+export function cowText(): undefined {
 	const clean: CowType<string, RustStringType> = RustString.fromUtf8Lossy([
 		99,
 		108,
@@ -3224,6 +3247,7 @@ function cowText(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -3245,6 +3269,7 @@ function cowText(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3265,6 +3290,7 @@ function cowText(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -3500,7 +3526,7 @@ export function panicCaseBoxedValueWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite17);
+				return panicArguments(v, panicSite17);
 			}
 		} catch (thrown) {
 			unwound = true;

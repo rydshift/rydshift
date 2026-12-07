@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -1096,8 +1096,11 @@ extension crate {
             }
 
             public static func `any`(_ this: inout crate.iterator_default_drops.Countdown, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own any\n")))
-                return true
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool = { (_predicate: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own any\n")))
+                    return true
+                }
+                return try withoutActuallyEscaping(_predicate, do: called_closure_0)
             }
 
             public static func all(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Countdown>, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -1105,8 +1108,11 @@ extension crate {
             }
 
             public static func all(_ this: inout crate.iterator_default_drops.Countdown, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own all\n")))
-                return false
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool = { (_predicate: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own all\n")))
+                    return false
+                }
+                return try withoutActuallyEscaping(_predicate, do: called_closure_0)
             }
 
             public static func find(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Countdown>, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
@@ -1114,8 +1120,11 @@ extension crate {
             }
 
             public static func find(_ this: inout crate.iterator_default_drops.Countdown, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own find\n")))
-                return Swift.Optional<Swift.UInt32>.`some`((41 as Swift.UInt32))
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { (_predicate: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own find\n")))
+                    return Swift.Optional<Swift.UInt32>.`some`((41 as Swift.UInt32))
+                }
+                return try withoutActuallyEscaping(_predicate, do: called_closure_0)
             }
 
             public static func position(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Countdown>, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> {
@@ -1123,8 +1132,11 @@ extension crate {
             }
 
             public static func position(_ this: inout crate.iterator_default_drops.Countdown, _ _predicate: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own position\n")))
-                return Swift.Optional<Swift.UInt>.`some`((9 as Swift.UInt))
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> = { (_predicate: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own position\n")))
+                    return Swift.Optional<Swift.UInt>.`some`((9 as Swift.UInt))
+                }
+                return try withoutActuallyEscaping(_predicate, do: called_closure_0)
             }
 
             public static func findMap<B>(_ this: RydshiftMirror.MutRef<crate.iterator_default_drops.Countdown>, _ mapper: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<B>) throws(RydshiftMirror.Panic) -> Swift.Optional<B> {
@@ -1132,9 +1144,11 @@ extension crate {
             }
 
             public static func findMap<B>(_ this: inout crate.iterator_default_drops.Countdown, _ mapper: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<B>) throws(RydshiftMirror.Panic) -> Swift.Optional<B> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own find_map\n")))
-                let value = mapper
-                return try value((100 as Swift.UInt32))
+                return try withoutActuallyEscaping(mapper, do: { (mapper: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<B>) throws(RydshiftMirror.Panic) -> Swift.Optional<B> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own find_map\n")))
+                    let value = mapper
+                    return try value((100 as Swift.UInt32))
+                })
             }
 
             public static func forEach(_ this: crate.iterator_default_drops.Countdown, _ visitor: RydshiftMirror.Owning<Swift.UInt32, ()>) throws(RydshiftMirror.Panic) -> () {
@@ -1162,14 +1176,19 @@ extension crate {
             }
 
             public static func reduce(_ this: crate.iterator_default_drops.Countdown, _ reducer: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own reduce\n")))
-                let value = reducer
-                return Swift.Optional<Swift.UInt32>.`some`(try value((2 as Swift.UInt32), (3 as Swift.UInt32)))
+                return try withoutActuallyEscaping(reducer, do: { (reducer: @escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own reduce\n")))
+                    let value = reducer
+                    return Swift.Optional<Swift.UInt32>.`some`(try value((2 as Swift.UInt32), (3 as Swift.UInt32)))
+                })
             }
 
             public static func maxBy(_ this: crate.iterator_default_drops.Countdown, _ _compare: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own max_by\n")))
-                return Swift.Optional<Swift.UInt32>.`some`((77 as Swift.UInt32))
+                let called_closure_0: (@escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { (_compare: @escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own max_by\n")))
+                    return Swift.Optional<Swift.UInt32>.`some`((77 as Swift.UInt32))
+                }
+                return try withoutActuallyEscaping(_compare, do: called_closure_0)
             }
         }
 
@@ -2225,6 +2244,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

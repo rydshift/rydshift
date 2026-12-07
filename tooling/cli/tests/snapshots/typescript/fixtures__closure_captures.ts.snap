@@ -1,18 +1,18 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, Fmt, Closure, print, Vec, unwinding, Tuple, Rc, Cell, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SortLayout, Remade } from "@rydshift/mirror";
+import type { Arguments, Argument, RcType, CellType, SortLayout, Remade, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite0 = Location.at("tooling/fixtures/src/closure_captures.rs", 32, 51);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-function dropGlue0(value: Rc<Cell<number>>): void {
+function dropGlue0(value: RcType<CellType<number>>): void {
 	Rc.drop(value);
 }
 function dropGlue2(value: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"][]): void {
 	Vec.dropEach(value, (element) => {
 		Closure.drop(element);
@@ -47,19 +47,19 @@ export function drop(self: Noisy): undefined {
 }
 type Bus = {
 	listeners: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"][];
 };
 const Bus = {
 	subscribe: function<Parameter0 extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Bus, listener: Parameter0, layout0: SortLayout, drop0?: (value: Parameter0) => void): undefined {
 		let live = true;
 		{
 			let unwound = false;
 			try {
 				const s: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"][] = self.listeners;
 				live = false;
 				Vec.push(s, listener);
@@ -88,7 +88,7 @@ const Bus = {
 	emit: function(self: Bus, value: number): undefined {
 		loop: for (const item of self.listeners) {
 			const listener: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = item;
 			listener(value, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 		}
@@ -96,7 +96,7 @@ const Bus = {
 	}
 };
 export function main(): undefined {
-	const total: Rc<Cell<number>> = Rc.new(Cell.new(0));
+	const total: RcType<CellType<number>> = Rc.new(Cell.new(0));
 	{
 		let unwound17 = false;
 		try {
@@ -111,25 +111,26 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::boxed::Box<dyn core::ops::function::Fn(i32)>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"][] } satisfies Bus;
 			let live = true;
 			{
 				let unwound16 = false;
 				try {
-					const listenerTotal: Rc<Cell<number>> = Rc.Clone<Cell<number>>().clone(total);
+					const listenerTotal: RcType<CellType<number>> = Rc.Clone<CellType<number>>().clone(total);
 					let live2 = true;
 					{
 						let unwound15 = false;
 						try {
 							const s: Bus = bus;
 							live2 = false;
-							const make = (listenerTotal2: Rc<Cell<number>>): Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+							const make = (listenerTotal2: RcType<CellType<number>>): Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: number): undefined => {
@@ -139,14 +140,14 @@ export function main(): undefined {
 										dropGlue0(listenerTotal2);
 									}
 								}), (): Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 								}["call"]> => {
-									const made: [Rc<Cell<number>>] = Tuple.Clone<[Rc<Cell<number>>]>([Rc.Clone<Cell<number>>()], [dropGlue0], Location.stdAt(stdSite1)).clone([listenerTotal2]);
+									const made: [RcType<CellType<number>>] = Tuple.Clone<[RcType<CellType<number>>]>([Rc.Clone<CellType<number>>()], [dropGlue0], Location.stdAt(stdSite1)).clone([listenerTotal2]);
 									return make(made[0]);
 								});
 							};
 							Bus.subscribe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>>(s, make(listenerTotal), {
 								size: 8,
 								align: 8,
@@ -158,11 +159,12 @@ export function main(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::closure_captures::main::{{closure}}",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, (value: Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>): void => {
 								Closure.drop(value);
 							});
@@ -173,7 +175,7 @@ export function main(): undefined {
 									const s2: Bus = bus;
 									const tag2: string = tag[0];
 									Bus.subscribe<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>(s2, (value2: number): undefined => {
 										let v!: Arguments;
 										const args: [string, number] = [tag2, value2] satisfies [string, number];
@@ -216,6 +218,7 @@ export function main(): undefined {
 										},
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "fixtures::closure_captures::main::{{closure}}",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -279,7 +282,7 @@ export function main(): undefined {
 												try {
 													const first2: string = first[0];
 													const holder: {
-														"call"(caller0?: Location, traitCaller?: Location): undefined;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"] = (): undefined => {
 														let v5!: Arguments;
 														const args9: [string] = [first2] satisfies [string];
@@ -302,7 +305,7 @@ export function main(): undefined {
 													print(Fmt.compose(["before scope end\n"], [], []));
 													const second2: string = second[0];
 													const borrowed: {
-														"call"(caller0?: Location, traitCaller?: Location): undefined;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"] = (): undefined => {
 														let v6!: Arguments;
 														const args11: [string] = [second2] satisfies [string];
@@ -331,7 +334,7 @@ export function main(): undefined {
 															const once2: Noisy = once;
 															let owned2 = true;
 															const consume: {
-																"call"(caller0?: Location, traitCaller?: Location): undefined;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 															}["call"] = Closure.owning((): undefined => {
 																owned2 = false;
 																const taken: Noisy = once2;
@@ -377,7 +380,7 @@ export function main(): undefined {
 																try {
 																	live4 = false;
 																	const once3: {
-																		"call"(caller0?: Location, traitCaller?: Location): undefined;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 																	}["call"] = consume;
 																	{
 																		let unwound2 = false;
@@ -412,7 +415,7 @@ export function main(): undefined {
 																					let owned3 = true;
 																					let owned4 = true;
 																					const finish: {
-																						"call"(caller0?: Location, traitCaller?: Location): undefined;
+																						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 																					}["call"] = Closure.owning((): undefined => {
 																						const _borrow: Noisy = kept2;
 																						owned4 = false;
@@ -434,7 +437,7 @@ export function main(): undefined {
 																							print(Fmt.compose(["before finish\n"], [], []));
 																							live7 = false;
 																							const once4: {
-																								"call"(caller0?: Location, traitCaller?: Location): undefined;
+																								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 																							}["call"] = finish;
 																							{
 																								let unwound3 = false;
@@ -454,7 +457,7 @@ export function main(): undefined {
 																							}
 																							print(Fmt.compose(["after finish\n"], [], []));
 																							let v8!: {
-																								"call"(caller0?: Location, traitCaller?: Location): number;
+																								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																							}["call"];
 																							const held: Noisy = { 0: "held" } satisfies Noisy;
 																							let live8 = true;
@@ -489,7 +492,7 @@ export function main(): undefined {
 																								}
 																							}
 																							const boxed: {
-																								"call"(caller0?: Location, traitCaller?: Location): number;
+																								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																							}["call"] = v8;
 																							let live9 = true;
 																							{
@@ -498,7 +501,7 @@ export function main(): undefined {
 																									let v9!: Arguments;
 																									live9 = false;
 																									const once5: {
-																										"call"(caller0?: Location, traitCaller?: Location): number;
+																										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																									}["call"] = boxed;
 																									let v10!: number;
 																									{

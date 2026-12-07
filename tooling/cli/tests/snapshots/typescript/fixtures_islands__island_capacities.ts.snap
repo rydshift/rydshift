@@ -1,14 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, Tuple, ref, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function roomy(): [number[], number[], undefined[], RustString] {
+function roomy(): [number[], number[], undefined[], RustStringType] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:16", call);
-	const value = Island.of<[number[], number[], undefined[], RustString]>({
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1045", call);
+	const value = Island.of<[number[], number[], undefined[], RustStringType]>({
 		encode: (writer, value2) => {
 			Island.ownedVec(Island.u32).encode(writer, value2[0]);
 			Island.ownedVec(Island.u8).encode(writer, value2[1]);
@@ -27,11 +29,11 @@ function roomy(): [number[], number[], undefined[], RustString] {
 	Island.finish(answer);
 	return value;
 }
-function capacities(words: number[], text: RustString): [bigint, bigint] {
+function capacities(words: number[], text: RustStringType): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:17", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1046", call);
 	const value = Island.of<[bigint, bigint]>({
 		encode: (writer, value2) => {
 			Island.u64.encode(writer, value2[0]);
@@ -44,11 +46,11 @@ function capacities(words: number[], text: RustString): [bigint, bigint] {
 	Island.finish(answer);
 	return value;
 }
-function grown(words: number[], text: Ref<RustString>): [bigint, bigint] {
+function grown(words: number[], text: Ref<RustStringType>): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:18", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1047", call, (changed) => {
 		Vec.adopt(words, Island.ownedVec(Island.u32).decode(changed));
 		text.v = Island.rustString.decode(changed);
 	});
@@ -68,7 +70,7 @@ export function main(): undefined {
 	let words!: number[];
 	let bytes!: number[];
 	let units!: undefined[];
-	let text!: RustString;
+	let text!: RustStringType;
 	const patternValue = roomy();
 	true && (words = patternValue[0], true) && (bytes = patternValue[1], true) && (units = patternValue[2], true) && (text = patternValue[3], true);
 	let v!: Arguments;
@@ -140,9 +142,9 @@ export function main(): undefined {
 	Vec.push(words, 12);
 	Vec.push(bytes, 6);
 	Vec.push(units, void 0);
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.push(string_.v, "!");
@@ -217,15 +219,16 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(givenWords, 1);
-	let givenText: RustString = RustString.withCapacity(19);
-	const string_2: Ref<RustString> = ref(() => {
+	let givenText: RustStringType = RustString.withCapacity(19);
+	const string_2: Ref<RustStringType> = ref(() => {
 		return givenText;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		givenText = value2;
 	});
 	string_2.v = RustString.pushStr(string_2.v, "sent");
@@ -249,31 +252,32 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(lentWords, 1);
-	let lentText: RustString = RustString.withCapacity(5);
-	const string_3: Ref<RustString> = ref(() => {
+	let lentText: RustStringType = RustString.withCapacity(5);
+	const string_3: Ref<RustStringType> = ref(() => {
 		return lentText;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		lentText = value3;
 	});
 	string_3.v = RustString.pushStr(string_3.v, "lent");
 	const before: [bigint, bigint] = grown(lentWords, ref(() => {
 		return lentText;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		lentText = value4;
 	}));
 	let v4!: Arguments;
-	const args7: [number | bigint, number | bigint, [bigint, bigint], number[], RustString] = [
+	const args7: [number | bigint, number | bigint, [bigint, bigint], number[], RustStringType] = [
 		IntegerCrossing.wideHybrid(Vec.capacity(lentWords)),
 		IntegerCrossing.wideHybrid(RustString.capacity(lentText)),
 		before,
 		lentWords,
 		lentText
-	] satisfies [number | bigint, number | bigint, [bigint, bigint], number[], RustString];
+	] satisfies [number | bigint, number | bigint, [bigint, bigint], number[], RustStringType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[2], Tuple.Debug<[bigint, bigint]>([U64.Debug, U64.Debug]).fmt),
 		Fmt.arg(args7[0], Usize.Display.fmt),

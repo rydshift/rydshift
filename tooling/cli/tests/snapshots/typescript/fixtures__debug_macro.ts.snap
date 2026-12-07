@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 export type TestStruct = {
-	fieldName: RustString;
+	fieldName: RustStringType;
 	numberValue: number;
 	isEnabled: boolean;
 };
 export const TestStruct = {
-	getFieldName: function(self: TestStruct): RustString {
+	getFieldName: function(self: TestStruct): RustStringType {
 		return RustString.Clone.clone(self.fieldName);
 	},
 	getNumber: function(self: TestStruct): number {
@@ -110,7 +110,7 @@ export function testStructFields(): undefined {
 		isEnabled: true
 	} satisfies TestStruct;
 	let v!: Arguments;
-	const args: [RustString] = [testObj.fieldName] satisfies [RustString];
+	const args: [RustStringType] = [testObj.fieldName] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Field: ", "\n"], args2, [{
 		arg: 0,
@@ -163,7 +163,7 @@ export function testMethodCalls(): undefined {
 		isEnabled: true
 	} satisfies TestStruct;
 	let v!: Arguments;
-	const args: [RustString] = [TestStruct.getFieldName(testObj)] satisfies [RustString];
+	const args: [RustStringType] = [TestStruct.getFieldName(testObj)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Name: ", "\n"], args2, [{
 		arg: 0,

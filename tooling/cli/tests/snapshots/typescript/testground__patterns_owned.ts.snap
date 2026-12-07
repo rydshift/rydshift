@@ -209,22 +209,22 @@ function dropGlue16(value: [Loud, number]): void {
 function dropGlue17(value: [number | bigint, Tick]): void {
 	dropGlue1(value[1]);
 }
-type Pair = {
+export type Pair = {
 	left: Loud;
 	right: Loud;
 };
-type Nested = {
+export type Nested = {
 	pair: Pair;
 	extra: Loud;
 };
-type Slot = {
+export type Slot = {
 	readonly tag: "Full";
 	0: Loud;
 	1: Loud;
 } | {
 	readonly tag: "Empty";
 };
-function pair(left: string, right: string): Pair {
+export function pair(left: string, right: string): Pair {
 	const held: Loud = { 0: left } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -254,7 +254,7 @@ function pair(left: string, right: string): Pair {
 		right: s
 	} satisfies Pair;
 }
-function ticked(start: number): [Tick, Tick][] {
+export function ticked(start: number): [Tick, Tick][] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 3), (step: number): [Tick, Tick] => {
 		const held: Tick = { 0: U8.add(start, U8.mul(step, 2, panicSite0), panicSite1) } satisfies Tick;
 		let s!: Tick;
@@ -286,12 +286,13 @@ function ticked(start: number): [Tick, Tick][] {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::kit::Tick, testground::kit::Tick)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function consume(value: Loud): undefined {
+export function consume(value: Loud): undefined {
 	{
 		let unwound = false;
 		try {
@@ -324,7 +325,7 @@ function consume(value: Loud): undefined {
 		}
 	}
 }
-function fields(flag: boolean): undefined {
+export function fields(flag: boolean): undefined {
 	const moved: Pair = pair("field left", "field right");
 	let moved2 = false;
 	{
@@ -826,7 +827,7 @@ function fields(flag: boolean): undefined {
 		}
 	}
 }
-function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: Slot): undefined {
+export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: Slot): undefined {
 	let moved = false;
 	let moved2 = false;
 	let moved3 = false;
@@ -880,7 +881,7 @@ function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: S
 								print(Fmt.compose(["none\n"], [], []));
 							}
 							if (!matched) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let matched2: boolean = false;
 							let value!: Loud;
@@ -923,7 +924,7 @@ function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: S
 								print(Fmt.compose(["err kept\n"], [], []));
 							}
 							if (!matched2) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let v3!: string;
 							let patternValue: Slot = full;
@@ -996,7 +997,7 @@ function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: S
 								print(Fmt.compose(["empty\n"], [], []));
 							}
 							if (!matched4) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							print(Fmt.compose(["end matches\n"], [], []));
 							return;
@@ -1075,7 +1076,7 @@ function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: S
 		}
 	}
 }
-function arrays(): undefined {
+export function arrays(): undefined {
 	let v!: Tick[];
 	let temporary!: Tick[];
 	let live2 = false;
@@ -1994,7 +1995,7 @@ function arrays(): undefined {
 														}
 													}
 													if (!matched) {
-														panicLiteral("internal error: entered unreachable code: no match arm matched");
+														return panicLiteral("internal error: entered unreachable code: no match arm matched");
 													}
 												} catch (thrown20) {
 													unwound20 = true;
@@ -2222,7 +2223,7 @@ function arrays(): undefined {
 																	print(Fmt.compose(["none\n"], [], []));
 																}
 																if (!matched2) {
-																	panicLiteral("internal error: entered unreachable code: no match arm matched");
+																	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 																}
 															} catch (thrown26) {
 																unwound26 = true;
@@ -2546,7 +2547,7 @@ function arrays(): undefined {
 		}
 	}
 }
-function loops(): OptionType<number> {
+export function loops(): OptionType<number> {
 	const items: [Tick, Tick][] = ticked(30);
 	let taken = 0;
 	{
@@ -2812,6 +2813,7 @@ function loops(): OptionType<number> {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2930,6 +2932,7 @@ function loops(): OptionType<number> {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3721,6 +3724,7 @@ function loops(): OptionType<number> {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3838,7 +3842,7 @@ function loops(): OptionType<number> {
 		}
 	}
 }
-function nothingBound(values: Tick[]): undefined {
+export function nothingBound(values: Tick[]): undefined {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -3903,7 +3907,7 @@ function nothingBound(values: Tick[]): undefined {
 		}
 	}
 }
-function questioned(floor: number): OptionType<number> {
+export function questioned(floor: number): OptionType<number> {
 	let total: number = 0;
 	const items: [Tick, Tick][] = ticked(150);
 	let taken = 0;
@@ -4045,7 +4049,7 @@ function questioned(floor: number): OptionType<number> {
 	}
 	return some(total);
 }
-function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): undefined {
+export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): undefined {
 	let moved = false;
 	let moved2 = false;
 	moved = true;
@@ -4167,7 +4171,7 @@ function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): undefine
 		}
 	}
 }
-function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
+export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
 	let moved = false;
 	moved = true;
 	let bound!: Loud;
@@ -4297,7 +4301,7 @@ function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
 		}
 	}
 }
-function both(parameter: [Loud, Loud]): undefined {
+export function both(parameter: [Loud, Loud]): undefined {
 	let moved = false;
 	let moved2 = false;
 	moved = true;
@@ -4407,7 +4411,7 @@ function both(parameter: [Loud, Loud]): undefined {
 		}
 	}
 }
-function kept(parameter: [Loud, number]): Loud {
+export function kept(parameter: [Loud, number]): Loud {
 	let moved = false;
 	moved = true;
 	let value!: Loud;
@@ -4455,7 +4459,7 @@ function kept(parameter: [Loud, number]): Loud {
 		}
 	}
 }
-function structParameter(parameter: Pair, after: Loud): string {
+export function structParameter(parameter: Pair, after: Loud): string {
 	let moved = false;
 	moved = true;
 	let left!: Loud;
@@ -4547,10 +4551,10 @@ function structParameter(parameter: Pair, after: Loud): string {
 		}
 	}
 }
-type Tally = {
+export type Tally = {
 	0: number;
 };
-const Tally = {
+export const Tally = {
 	method: function(self: Tally, parameter: [Tick, Tick], last: Tick): number {
 		let moved = false;
 		moved = true;
@@ -5241,6 +5245,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -5844,7 +5849,7 @@ export function panicCaseAfterPartialMove(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					panicArguments(Fmt.compose(["panic after partial moves"], [], []), panicSite7);
+					return panicArguments(Fmt.compose(["panic after partial moves"], [], []), panicSite7);
 				} catch (thrown5) {
 					unwound5 = true;
 					unwinding(thrown5, () => {
@@ -5871,7 +5876,7 @@ export function panicCaseAfterPartialMove(): undefined {
 	}
 	return Never.unreachable();
 }
-function checked(index: number | bigint, parameter: [Tick, Tick]): number {
+export function checked(index: number | bigint, parameter: [Tick, Tick]): number {
 	let moved = false;
 	moved = true;
 	let left!: Tick;

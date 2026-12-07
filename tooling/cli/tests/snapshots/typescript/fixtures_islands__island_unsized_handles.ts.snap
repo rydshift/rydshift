@@ -1,0 +1,166 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Usize, RustString, Fmt, print, Island, unwinding } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import { Spelled, measure, Described } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+function dropGlue0(value: Spelled): void {
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:37", value);
+}
+function dropGlue1(value: Described): void {
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:50", value);
+}
+export function main(): undefined {
+	const bytes: number[] = [
+		115,
+		112,
+		101,
+		108,
+		108,
+		101,
+		100
+	].slice();
+	const spelled: Spelled = Spelled.make(bytes);
+	const tail: Spelled = Spelled.tail(spelled, 3);
+	let v!: Arguments;
+	const args: [RustStringType, RustStringType, number | bigint] = [
+		Spelled.text(spelled),
+		Spelled.text(tail),
+		measure(tail)
+	] satisfies [RustStringType, RustStringType, number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let boxed: Spelled = Spelled.boxed("loud");
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			Spelled.shout(boxed);
+			let v2!: Arguments;
+			const args3: [RustStringType, number | bigint] = [Spelled.text(boxed), measure(boxed)] satisfies [RustStringType, number | bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			dropGlue0(boxed);
+			const described: Described = Described.boxed(7);
+			{
+				let unwound = false;
+				try {
+					let v3!: Arguments;
+					const args5: [RustStringType] = [Described.text(described)] satisfies [RustStringType];
+					const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(described);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(described);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(boxed);
+				}
+			}
+		}
+	}
+}

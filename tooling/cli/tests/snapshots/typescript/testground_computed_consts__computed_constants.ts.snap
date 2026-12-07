@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_computed_consts.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, Discriminant, Location } from "@rydshift/mirror";
@@ -11,40 +11,40 @@ const panicSite3 = Location.at("tooling/testground/computed_consts/src/computed_
 const panicSite4 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 74, 17);
 const panicSite5 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 34);
 const panicSite6 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 5);
-function dbl(value: number | bigint): number | bigint {
+export function dbl(value: number | bigint): number | bigint {
 	return Usize.mul(value, 2, panicSite0);
 }
-type Counted = {};
-const Counted = { count: function(self: Counted, N: number | bigint): number | bigint {
+export type Counted = {};
+export const Counted = { count: function(self: Counted, N: number | bigint): number | bigint {
 	return N;
 } };
-function doubled(N: number | bigint): number | bigint {
+export function doubled(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = dbl(N);
 	return Counted.count({} satisfies Counted, v);
 }
-function choose(value: number | bigint): number | bigint {
+export function choose(value: number | bigint): number | bigint {
 	if (value > 2) {
 		return value;
 	} else {
 		return 2;
 	}
 }
-function chosen(N: number | bigint): number | bigint {
+export function chosen(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = choose(N);
 	return Counted.count({} satisfies Counted, v);
 }
-function block(value: number | bigint): number | bigint {
+export function block(value: number | bigint): number | bigint {
 	const twice: number | bigint = Usize.mul(value, 2, panicSite1);
 	return Usize.add(twice, 1, panicSite2);
 }
-function blocked(N: number | bigint): number | bigint {
+export function blocked(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = block(N);
 	return Counted.count({} satisfies Counted, v);
 }
-function powered(N: number | bigint): number | bigint {
+export function powered(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = Usize.pow(N, 2);
 	const s: number | bigint = Counted.count({} satisfies Counted, v);
@@ -52,7 +52,7 @@ function powered(N: number | bigint): number | bigint {
 	v2 = Usize.saturatingSub(N, 1);
 	return Usize.add(s, Counted.count({} satisfies Counted, v2), panicSite3);
 }
-function pick(value: number | bigint): number | bigint {
+export function pick(value: number | bigint): number | bigint {
 	let matched2: boolean = false;
 	if (!matched2 && value === 0) {
 		matched2 = true;
@@ -68,28 +68,28 @@ function pick(value: number | bigint): number | bigint {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function matched(N: number | bigint): number | bigint {
+export function matched(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = pick(N);
 	return Counted.count({} satisfies Counted, v);
 }
-function nested(N: number | bigint): number | bigint {
+export function nested(N: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = Usize.add(dbl(N), 1, panicSite4);
 	return Counted.count({} satisfies Counted, v);
 }
-function sized<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+export function sized<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	let v!: number | bigint;
 	v = layout0.size;
 	return Counted.count({} satisfies Counted, v);
 }
-function buffer(N: number | bigint): number[] {
+export function buffer(N: number | bigint): number[] {
 	const repeat: number = 7;
 	return Array.from({ length: IntegerCrossing.narrowHybrid(dbl(N)) }, () => {
 		return repeat;
 	});
 }
-function outer(M: number | bigint): number | bigint {
+export function outer(M: number | bigint): number | bigint {
 	const s: number | bigint = doubled(M);
 	let v!: number | bigint;
 	v = Usize.add(M, 1, panicSite5);
@@ -228,6 +228,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +237,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

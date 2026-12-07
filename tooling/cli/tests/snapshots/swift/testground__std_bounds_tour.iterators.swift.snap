@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -207,11 +207,11 @@ extension crate.std_bounds_tour {
         }
 
         public static func summed_into<S, Witness1: RydshiftMirror.SumWitness, DropS: RydshiftMirror.DropGlue>(_ values: Swift.ArraySlice<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.A == Swift.Int32, DropS.Value == S {
-            return try Witness1.sum(RydshiftMirror.Elements(values, .coercible).copied(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.CopiedIter<Swift.Int32>>.self)
+            return try Witness1.sum(RydshiftMirror.Elements(values, .coercible).copied(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.CopiedIter<Swift.Int32>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
         }
 
         public static func multiplied<S, Witness1: RydshiftMirror.ProductWitness, DropS: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.A == Swift.Int32, DropS.Value == S {
-            return try Witness1.product(values.intoIter(.positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self)
+            return try Witness1.product(values.intoIter(.positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self, at: RydshiftMirror.StdLocations.current.iterators.productProduct)
         }
 
         public static func filled<T, Witness1: RydshiftMirror.ExtendWitness, DropT: RydshiftMirror.DropGlue>(_ target: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.A == Swift.Int32, DropT.Value == T {
@@ -224,14 +224,14 @@ extension crate.std_bounds_tour {
                 let called_closure_1: (T) -> () = { (written: T) -> () in
                     target_1 = written
                 }
-                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), [(1 as Swift.Int32), (2 as Swift.Int32)], RydshiftMirror.Arrays<Swift.Int32>.IntoIteratorCopy.self)
+                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), [(1 as Swift.Int32), (2 as Swift.Int32)], RydshiftMirror.Arrays<Swift.Int32>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (64 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 let called_closure_2: () -> T = { () -> T in
                     return target_1
                 }
                 let called_closure_3: (T) -> () = { (written_1: T) -> () in
                     target_1 = written_1
                 }
-                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy.self)
+                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), RydshiftMirror.Vec<Swift.Int32>(elements: [(3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<Swift.Int32>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (65 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 live_target_1 = false
                 let result: T = target_1
                 if RydshiftMirror.Live.holds(live_target_1) {
@@ -290,6 +290,10 @@ extension crate.std_bounds_tour {
 
             public typealias A = Swift.Int32
 
+            public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ values: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_bounds_tour.iterators.Ledger where Witness1.Value == I, Witness1.Item == Swift.Int32 {
+                return try Self.sum(values, witness1)
+            }
+
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ values: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.std_bounds_tour.iterators.Ledger where Witness1.Value == I, Witness1.Item == Swift.Int32 {
                 var live_values: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -344,6 +348,14 @@ extension crate.std_bounds_tour {
             public typealias Value = crate.std_bounds_tour.iterators.Ledger
 
             public typealias A = Swift.Int32
+
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: inout crate.std_bounds_tour.iterators.Ledger, _ values: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.Int32 {
+                return try Self.extend(&this, values, witness1)
+            }
+
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.std_bounds_tour.iterators.Ledger>, _ values: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.Int32 {
+                return try Self.extend(this, values, witness1)
+            }
 
             public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.std_bounds_tour.iterators.Ledger>, _ values: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.Int32 {
                 return try Self.extend(&this.value, values, witness1)
@@ -484,7 +496,7 @@ extension crate.std_bounds_tour {
                 value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_13)
             }
-            let summed: crate.std_bounds_tour.iterators.Ledger = try crate.std_bounds_tour.iterators.impl5.sum(RydshiftMirror.Vec<Swift.Int32>(elements: [(7 as Swift.Int32), (8 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self)
+            let summed: crate.std_bounds_tour.iterators.Ledger = try crate.std_bounds_tour.iterators.impl5.sum(RydshiftMirror.Vec<Swift.Int32>(elements: [(7 as Swift.Int32), (8 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
             do {
                 var value_22: RydshiftMirror.Arguments
                 let args_8: (Swift.Int32, crate.std_bounds_tour.iterators.Ledger, Swift.Int32, crate.std_bounds_tour.iterators.Ledger) = (try crate.std_bounds_tour.iterators.summed_into([(1 as Swift.Int32), (2 as Swift.Int32), (3 as Swift.Int32)][...], RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.Int32>.Add>.self, RydshiftMirror.NoGlue<Swift.Int32>.self), try crate.std_bounds_tour.iterators.summed_into([(4 as Swift.Int32), (5 as Swift.Int32)][...], crate.std_bounds_tour.iterators.impl5.self, RydshiftMirror.NoGlue<crate.std_bounds_tour.iterators.Ledger>.self), try crate.std_bounds_tour.iterators.multiplied(RydshiftMirror.Vec<Swift.Int32>(elements: [(2 as Swift.Int32), (3 as Swift.Int32), (4 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.NumberProduct<RydshiftMirror.Integer<Swift.Int32>.Mul>.self, RydshiftMirror.NoGlue<Swift.Int32>.self), summed)

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Never, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/temporary_drops.rs", 52, 34);
 const panicSite1 = Location.at("tooling/fixtures/src/temporary_drops.rs", 79, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/temporary_drops.rs", 89, 32);
@@ -36,7 +36,7 @@ const Noisy = {
 	name: function(self: Noisy): string {
 		return self[0];
 	},
-	checked: function(self: Noisy, present: boolean): Option<string> {
+	checked: function(self: Noisy, present: boolean): OptionType<string> {
 		let v!: Arguments;
 		const args: [string] = [self[0]] satisfies [string];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -300,7 +300,7 @@ function ifLet(present: boolean): undefined {
 			let found!: string;
 			const t: Noisy = make("found");
 			tmp = t;
-			let patternValue: Option<string> = Noisy.checked(t, present);
+			let patternValue: OptionType<string> = Noisy.checked(t, present);
 			if (true && patternValue !== null && (found = patternValue, true)) {
 				let v!: Arguments;
 				const args: [string] = [found] satisfies [string];

@@ -497,43 +497,43 @@ extension crate.associated_records {
         public protocol Sorted {
             associatedtype Value
 
-            associatedtype _Associated635_Part
+            associatedtype _Associated706_Part
 
-            associatedtype _Associated635_PartBound0: RydshiftMirror.DebugWitness where _Associated635_PartBound0.Value == Self._Associated635_Part
+            associatedtype _Associated706_PartBound0: RydshiftMirror.DebugWitness where _Associated706_PartBound0.Value == Self._Associated706_Part
 
-            associatedtype _Associated635_PartBound1: RydshiftMirror.CloneWitness where _Associated635_PartBound1.Value == Self._Associated635_Part
+            associatedtype _Associated706_PartBound1: RydshiftMirror.CloneWitness where _Associated706_PartBound1.Value == Self._Associated706_Part
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
-            static func _drop_Associated635_Part(_ param0: _Associated635_Part) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated706_Part(_ param0: _Associated706_Part) throws(RydshiftMirror.Panic) -> ()
 
-            static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated635_Part
+            static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated706_Part
 
-            static func sorted(_ param0: Value, _ param1: any crate.associated_records.nested.Object_Sorter<Self._Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            static func sorted(_ param0: Value, _ param1: any crate.associated_records.nested.Object_Sorter<Self._Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            static func sorter(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated635_Part>>
+            static func sorter(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated706_Part>>
         }
 
-        public enum Sorted__Associated635_Part_Glue<Witness: Sorted>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated635_Part
+        public enum Sorted__Associated706_Part_Glue<Witness: Sorted>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated706_Part
 
-            public static func drop(_ value: Witness._Associated635_Part) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated635_Part(value)
+            public static func drop(_ value: Witness._Associated706_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated706_Part(value)
             }
         }
 
-        public protocol Object_Sorted<_Associated635_Part>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated635_Part
+        public protocol Object_Sorted<_Associated706_Part>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated706_Part
 
-            associatedtype _Associated635_PartBound0: RydshiftMirror.DebugWitness where _Associated635_PartBound0.Value == _Associated635_Part
+            associatedtype _Associated706_PartBound0: RydshiftMirror.DebugWitness where _Associated706_PartBound0.Value == _Associated706_Part
 
-            associatedtype _Associated635_PartBound1: RydshiftMirror.CloneWitness where _Associated635_PartBound1.Value == _Associated635_Part
+            associatedtype _Associated706_PartBound1: RydshiftMirror.CloneWitness where _Associated706_PartBound1.Value == _Associated706_Part
 
-            func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated635_Part
+            func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated706_Part
 
-            func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated635_Part>>
+            func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated706_Part>>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -556,21 +556,21 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated635_Part = ObjectImplWitness._Associated635_Part
+                public typealias _Associated706_Part = ObjectImplWitness._Associated706_Part
 
-                public typealias _Associated635_PartBound0 = ObjectImplWitness._Associated635_PartBound0
+                public typealias _Associated706_PartBound0 = ObjectImplWitness._Associated706_PartBound0
 
-                public typealias _Associated635_PartBound1 = ObjectImplWitness._Associated635_PartBound1
+                public typealias _Associated706_PartBound1 = ObjectImplWitness._Associated706_PartBound1
 
-                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated635_Part {
+                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated706_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.sorted(self.value.value, param0)
                 }
 
-                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated635_Part>> {
+                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated706_Part>> {
                     return try ObjectImplWitness.sorter(self.value.value)
                 }
 
@@ -600,21 +600,21 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated635_Part = ObjectImplWitness._Associated635_Part
+                public typealias _Associated706_Part = ObjectImplWitness._Associated706_Part
 
-                public typealias _Associated635_PartBound0 = ObjectImplWitness._Associated635_PartBound0
+                public typealias _Associated706_PartBound0 = ObjectImplWitness._Associated706_PartBound0
 
-                public typealias _Associated635_PartBound1 = ObjectImplWitness._Associated635_PartBound1
+                public typealias _Associated706_PartBound1 = ObjectImplWitness._Associated706_PartBound1
 
-                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated635_Part {
+                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated706_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.sorted(self.value.value, param0)
                 }
 
-                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated635_Part>> {
+                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated706_Part>> {
                     return try ObjectImplWitness.sorter(self.value.value)
                 }
 
@@ -644,21 +644,21 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated635_Part = ObjectImplWitness._Associated635_Part
+                public typealias _Associated706_Part = ObjectImplWitness._Associated706_Part
 
-                public typealias _Associated635_PartBound0 = ObjectImplWitness._Associated635_PartBound0
+                public typealias _Associated706_PartBound0 = ObjectImplWitness._Associated706_PartBound0
 
-                public typealias _Associated635_PartBound1 = ObjectImplWitness._Associated635_PartBound1
+                public typealias _Associated706_PartBound1 = ObjectImplWitness._Associated706_PartBound1
 
-                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated635_Part {
+                public func Sorted_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated706_Part {
                     return try ObjectImplWitness.part(self.value, param0)
                 }
 
-                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Sorted_sorted(_ param0: any crate.associated_records.nested.Object_Sorter<_Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.sorted(self.value, param0)
                 }
 
-                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated635_Part>> {
+                public func Sorted_sorter() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<_Associated706_Part>> {
                     return try ObjectImplWitness.sorter(self.value)
                 }
 
@@ -678,15 +678,15 @@ extension crate.associated_records {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound0_1: RydshiftMirror.CloneWitness>: crate.associated_records.nested.Sorted where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0 {
                 public typealias Value = any crate.associated_records.nested.Object_Sorted<ObjectAssociated0>
 
-                public typealias _Associated635_Part = ObjectAssociated0
+                public typealias _Associated706_Part = ObjectAssociated0
 
-                public static func _drop_Associated635_Part(_ param0: _Associated635_Part) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated706_Part(_ param0: _Associated706_Part) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated635_PartBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated706_PartBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated635_PartBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated706_PartBound1 = ObjectAssociatedBound0_1
 
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
@@ -703,10 +703,10 @@ extension crate.associated_records {
                 }
             }
 
-            public enum Debug<_Associated635_Part>: RydshiftMirror.DebugWitness {
-                public typealias Value = any crate.associated_records.nested.Object_Sorted<_Associated635_Part>
+            public enum Debug<_Associated706_Part>: RydshiftMirror.DebugWitness {
+                public typealias Value = any crate.associated_records.nested.Object_Sorted<_Associated706_Part>
 
-                public static func fmt(_ value: any crate.associated_records.nested.Object_Sorted<_Associated635_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                public static func fmt(_ value: any crate.associated_records.nested.Object_Sorted<_Associated706_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                     return try value.Debug_fmt(formatter)
                 }
             }
@@ -715,279 +715,279 @@ extension crate.associated_records {
         public protocol Sorting {
             associatedtype Value
 
-            static func __Associated640_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated711_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
-            static func __Associated640_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.nested.Sorted.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
+            static func __Associated711_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.nested.Sorted.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
 
             static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V
         }
 
-        public enum Sorting__Associated640_Held_Glue<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Sorting__Associated711_Held_Glue<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness3.__Associated640_Held_glue(Drop_Own0.self)
+                    return Witness3.__Associated711_Held_glue(Drop_Own0.self)
             }
         }
 
-        public enum Sorting__Associated640_Held_Bound0<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.nested.Sorted where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sorting__Associated711_Held_Bound0<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.nested.Sorted where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
-            public typealias _Associated635_Part = Any
+            public typealias _Associated706_Part = Any
 
-            public typealias _Associated635_PartBound0 = Sorting__Associated640_Held_Bound0__Associated635_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated706_PartBound0 = Sorting__Associated711_Held_Bound0__Associated706_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias _Associated635_PartBound1 = Sorting__Associated640_Held_Bound0__Associated635_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated706_PartBound1 = Sorting__Associated711_Held_Bound0__Associated706_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias Bound1 = Sorting__Associated640_Held_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias Bound1 = Sorting__Associated711_Held_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public static func _drop_Associated635_Part(_ param0: _Associated635_Part) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated706_Part(_ param0: _Associated706_Part) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated635_Part((param0 as? Opened._Associated635_Part)!)
+                    return try Opened._drop_Associated706_Part((param0 as? Opened._Associated706_Part)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated635_Part {
-                func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated635_Part {
-                    let given: Opened._Associated635_Part = try Opened.part((param0 as? Opened.Value)!, param1)
+            public static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated706_Part {
+                func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated706_Part {
+                    let given: Opened._Associated706_Part = try Opened.part((param0 as? Opened.Value)!, param1)
                     return given
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func sorted(_ param0: Value, _ param1: any crate.associated_records.nested.Object_Sorter<Self._Associated635_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            public static func sorted(_ param0: Value, _ param1: any crate.associated_records.nested.Object_Sorter<Self._Associated706_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                    let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
-                            let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                            let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
                         return part.placed(called_closure_0, called_closure_1)
                     }
-                    let called_closure_1: (Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any in
+                    let called_closure_1: (Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
                     }
-                    let called_closure_2: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                    let called_closure_2: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
-                            let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                            let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
                         return part.placed(called_closure_0, called_closure_1)
                     }
-                    let called_closure_3: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                    let called_closure_3: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
-                            let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                            let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
                         return part.placed(called_closure_0, called_closure_1)
                     }
-                    let called_closure_4: (Swift.Optional<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Opened._Associated635_Part>> = { (part: Swift.Optional<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Opened._Associated635_Part>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                    let called_closure_4: (Swift.Optional<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Opened._Associated706_Part>> = { (part: Swift.Optional<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Opened._Associated706_Part>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
-                            let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
                         return part.map(called_closure_0)
                     }
-                    let called_closure_5: (RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> = { (part: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> in
-                        let called_closure_0: (crate.associated_records.nested.Shelf<Opened._Associated635_Part>) -> crate.associated_records.nested.Shelf<Any> = { (part: crate.associated_records.nested.Shelf<Opened._Associated635_Part>) -> crate.associated_records.nested.Shelf<Any> in
-                            let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                    let called_closure_5: (RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> = { (part: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> in
+                        let called_closure_0: (crate.associated_records.nested.Shelf<Opened._Associated706_Part>) -> crate.associated_records.nested.Shelf<Any> = { (part: crate.associated_records.nested.Shelf<Opened._Associated706_Part>) -> crate.associated_records.nested.Shelf<Any> in
+                            let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
-                            let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                            let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
-                            return Sorting__Associated640_Held_Bound0_place_crate_associated_records_nested_Shelf(part, called_closure_0, called_closure_1)
+                            return Sorting__Associated711_Held_Bound0_place_crate_associated_records_nested_Shelf(part, called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated635_Part> = { (part: crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated706_Part> = { (part: crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
-                            return Sorting__Associated640_Held_Bound0_recast_crate_associated_records_nested_Shelf(part, called_closure_0)
+                            return Sorting__Associated711_Held_Bound0_recast_crate_associated_records_nested_Shelf(part, called_closure_0)
                         }
                         return part.placed(called_closure_0, called_closure_1)
                     }
-                    let called_closure_6: (Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any in
+                    let called_closure_6: (Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
                     }
-                    let called_closure_7: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                    let called_closure_7: (RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                 return part
                             }
-                            let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                            let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                return (part as? Opened._Associated706_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
                         return part.placed(called_closure_0, called_closure_1)
                     }
-                    let called_closure_8: (Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated635_Part) throws(RydshiftMirror.Panic) -> Any in
+                    let called_closure_8: (Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated706_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
                     }
-                    return try Opened.sorted((param0 as? Opened.Value)!, (crate.associated_records.nested._CrossedObject0<Opened._Associated635_Part, Any>(original: param1, Sorter_nest_param0: called_closure_0, Sorter_nest_param1: called_closure_1, Sorter_doubled_param1: called_closure_2, Sorter_row_param0: called_closure_3, Sorter_row_output: called_closure_4, Sorter_shelve_param0: called_closure_5, Sorter_shelve_param1: called_closure_6, Sorter_spill_param0: called_closure_7, Sorter_spill_param1: called_closure_8) as any crate.associated_records.nested.Object_Sorter<Opened._Associated635_Part>))
+                    return try Opened.sorted((param0 as? Opened.Value)!, (crate.associated_records.nested._CrossedObject0<Opened._Associated706_Part, Any>(original: param1, Sorter_nest_param0: called_closure_0, Sorter_nest_param1: called_closure_1, Sorter_doubled_param1: called_closure_2, Sorter_row_param0: called_closure_3, Sorter_row_output: called_closure_4, Sorter_shelve_param0: called_closure_5, Sorter_shelve_param1: called_closure_6, Sorter_spill_param0: called_closure_7, Sorter_spill_param1: called_closure_8) as any crate.associated_records.nested.Object_Sorter<Opened._Associated706_Part>))
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func sorter(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated635_Part>> {
-                func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated635_Part>> {
-                    let given: RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Opened._Associated635_Part>> = try Opened.sorter((param0 as? Opened.Value)!)
-                    let called_closure_0: (any crate.associated_records.nested.Object_Sorter<Opened._Associated635_Part>) -> any crate.associated_records.nested.Object_Sorter<Any> = { (part: any crate.associated_records.nested.Object_Sorter<Opened._Associated635_Part>) -> any crate.associated_records.nested.Object_Sorter<Any> in
-                        let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+            public static func sorter(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated706_Part>> {
+                func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Self._Associated706_Part>> {
+                    let given: RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Opened._Associated706_Part>> = try Opened.sorter((param0 as? Opened.Value)!)
+                    let called_closure_0: (any crate.associated_records.nested.Object_Sorter<Opened._Associated706_Part>) -> any crate.associated_records.nested.Object_Sorter<Any> = { (part: any crate.associated_records.nested.Object_Sorter<Opened._Associated706_Part>) -> any crate.associated_records.nested.Object_Sorter<Any> in
+                        let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> in
+                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                                let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
-                                let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                                let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.placed(called_closure_0, called_closure_1)
                             }
-                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.crossed(called_closure_0)
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_1: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part in
-                            return (part as? Opened._Associated635_Part)!
+                        let called_closure_1: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part in
+                            return (part as? Opened._Associated706_Part)!
                         }
-                        let called_closure_2: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+                        let called_closure_2: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> in
+                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                                let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
-                                let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                                let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.placed(called_closure_0, called_closure_1)
                             }
-                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.crossed(called_closure_0)
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_3: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+                        let called_closure_3: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> in
+                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                                let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
-                                let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                                let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.placed(called_closure_0, called_closure_1)
                             }
-                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.crossed(called_closure_0)
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_4: (Swift.Optional<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Any>> = { (part: Swift.Optional<RydshiftMirror.Vec<Opened._Associated635_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Any>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                        let called_closure_4: (Swift.Optional<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Any>> = { (part: Swift.Optional<RydshiftMirror.Vec<Opened._Associated706_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<Any>> in
+                            let called_closure_0: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
-                                let called_closure_1: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+                                let called_closure_1: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
                                 return part.placed(called_closure_0, called_closure_1)
                             }
                             return part.map(called_closure_0)
                         }
-                        let called_closure_5: (RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated635_Part>> = { (part: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated635_Part>> in
-                            let called_closure_0: (crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated635_Part> = { (part: crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated635_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+                        let called_closure_5: (RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated706_Part>> = { (part: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Opened._Associated706_Part>> in
+                            let called_closure_0: (crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated706_Part> = { (part: crate.associated_records.nested.Shelf<Any>) -> crate.associated_records.nested.Shelf<Opened._Associated706_Part> in
+                                let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
-                                let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                                let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
-                                return Sorting__Associated640_Held_Bound0_place_crate_associated_records_nested_Shelf(part, called_closure_0, called_closure_1)
+                                return Sorting__Associated711_Held_Bound0_place_crate_associated_records_nested_Shelf(part, called_closure_0, called_closure_1)
                             }
-                            let called_closure_1: (crate.associated_records.nested.Shelf<Opened._Associated635_Part>) -> crate.associated_records.nested.Shelf<Any> = { (part: crate.associated_records.nested.Shelf<Opened._Associated635_Part>) -> crate.associated_records.nested.Shelf<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (crate.associated_records.nested.Shelf<Opened._Associated706_Part>) -> crate.associated_records.nested.Shelf<Any> = { (part: crate.associated_records.nested.Shelf<Opened._Associated706_Part>) -> crate.associated_records.nested.Shelf<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
-                                return Sorting__Associated640_Held_Bound0_recast_crate_associated_records_nested_Shelf(part, called_closure_0)
+                                return Sorting__Associated711_Held_Bound0_recast_crate_associated_records_nested_Shelf(part, called_closure_0)
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_6: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part in
-                            return (part as? Opened._Associated635_Part)!
+                        let called_closure_6: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part in
+                            return (part as? Opened._Associated706_Part)!
                         }
-                        let called_closure_7: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated635_Part>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated635_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated635_Part = { (part: Any) -> Opened._Associated635_Part in
-                                    return (part as? Opened._Associated635_Part)!
+                        let called_closure_7: (RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.Vec<Opened._Associated706_Part>> in
+                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated706_Part> in
+                                let called_closure_0: (Any) -> Opened._Associated706_Part = { (part: Any) -> Opened._Associated706_Part in
+                                    return (part as? Opened._Associated706_Part)!
                                 }
-                                let called_closure_1: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                                let called_closure_1: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.placed(called_closure_0, called_closure_1)
                             }
-                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated635_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated635_Part) -> Any = { (part: Opened._Associated635_Part) -> Any in
+                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated706_Part>) -> RydshiftMirror.Vec<Any> in
+                                let called_closure_0: (Opened._Associated706_Part) -> Any = { (part: Opened._Associated706_Part) -> Any in
                                     return part
                                 }
                                 return part.crossed(called_closure_0)
                             }
                             return part.placed(called_closure_0, called_closure_1)
                         }
-                        let called_closure_8: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated635_Part in
-                            return (part as? Opened._Associated635_Part)!
+                        let called_closure_8: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated706_Part in
+                            return (part as? Opened._Associated706_Part)!
                         }
-                        return (crate.associated_records.nested._CrossedObject0<Any, Opened._Associated635_Part>(original: part, Sorter_nest_param0: called_closure_0, Sorter_nest_param1: called_closure_1, Sorter_doubled_param1: called_closure_2, Sorter_row_param0: called_closure_3, Sorter_row_output: called_closure_4, Sorter_shelve_param0: called_closure_5, Sorter_shelve_param1: called_closure_6, Sorter_spill_param0: called_closure_7, Sorter_spill_param1: called_closure_8) as any crate.associated_records.nested.Object_Sorter<Any>)
+                        return (crate.associated_records.nested._CrossedObject0<Any, Opened._Associated706_Part>(original: part, Sorter_nest_param0: called_closure_0, Sorter_nest_param1: called_closure_1, Sorter_doubled_param1: called_closure_2, Sorter_row_param0: called_closure_3, Sorter_row_output: called_closure_4, Sorter_shelve_param0: called_closure_5, Sorter_shelve_param1: called_closure_6, Sorter_spill_param0: called_closure_7, Sorter_spill_param1: called_closure_8) as any crate.associated_records.nested.Object_Sorter<Any>)
                     }
                     return given.crossed(called_closure_0)
                 }
@@ -995,44 +995,44 @@ extension crate.associated_records {
             }
 
             public static var _erasedImpl: any crate.associated_records.nested.Sorted.Type {
-                    return Witness3.__Associated640_Held_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
+                    return Witness3.__Associated711_Held_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
             }
         }
 
-        public enum Sorting__Associated640_Held_Bound0__Associated635_PartBound0<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sorting__Associated711_Held_Bound0__Associated706_PartBound0<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
-                        return Opened._Associated635_PartBound0.self
+                        return Opened._Associated706_PartBound0.self
                     }
-                    return opened(Sorting__Associated640_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sorting__Associated711_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Sorting__Associated640_Held_Bound0__Associated635_PartBound1<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sorting__Associated711_Held_Bound0__Associated706_PartBound1<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.CloneWitness.Type {
                     func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) -> any RydshiftMirror.CloneWitness.Type {
-                        return Opened._Associated635_PartBound1.self
+                        return Opened._Associated706_PartBound1.self
                     }
-                    return opened(Sorting__Associated640_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sorting__Associated711_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Sorting__Associated640_Held_Bound0_Bound1<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sorting__Associated711_Held_Bound0_Bound1<Witness3: Sorting, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.nested.Sorted>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
                         return Opened.Bound1.self
                     }
-                    return opened(Sorting__Associated640_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sorting__Associated711_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public static func Sorting__Associated640_Held_Bound0_place_crate_associated_records_nested_Shelf<From0, To0>(_ held: crate.associated_records.nested.Shelf<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.nested.Shelf<To0> {
+        public static func Sorting__Associated711_Held_Bound0_place_crate_associated_records_nested_Shelf<From0, To0>(_ held: crate.associated_records.nested.Shelf<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.nested.Shelf<To0> {
             let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
                 return part0(part)
             }
@@ -1042,7 +1042,7 @@ extension crate.associated_records {
             return crate.associated_records.nested.Shelf<To0>(held._0.placed(called_closure_0, called_closure_1), held._1)
         }
 
-        public static func Sorting__Associated640_Held_Bound0_recast_crate_associated_records_nested_Shelf<From0, To0>(_ held: crate.associated_records.nested.Shelf<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.nested.Shelf<To0> {
+        public static func Sorting__Associated711_Held_Bound0_recast_crate_associated_records_nested_Shelf<From0, To0>(_ held: crate.associated_records.nested.Shelf<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.nested.Shelf<To0> {
             let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
                 return part0(part)
             }
@@ -1076,13 +1076,13 @@ extension crate.associated_records {
         public enum impl3<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TypeLayoutKind, DropV: RydshiftMirror.DropGlue>: crate.associated_records.nested.Sorted where Witness1.Value == V, Witness2.Value == V, DropV.Value == V {
             public typealias Value = crate.associated_records.nested.Holder<V>
 
-            public typealias _Associated635_Part = (V, Swift.UInt8)
+            public typealias _Associated706_Part = (V, Swift.UInt8)
 
-            public typealias _Associated635_PartBound0 = RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>
+            public typealias _Associated706_PartBound0 = RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>
 
-            public typealias _Associated635_PartBound1 = RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>
+            public typealias _Associated706_PartBound1 = RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>
 
-            public static func _drop_Associated635_Part(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated706_Part(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
                 try DropV.drop(dropped.0)
             }
 
@@ -1275,11 +1275,11 @@ extension crate.associated_records {
         public enum impl4: crate.associated_records.nested.Sorting {
             public typealias Value = crate.associated_records.nested.Holding
 
-            public static func __Associated640_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated711_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_records.nested.drop_glue_1<_Own0, Drop_Own0>.self
             }
 
-            public static func __Associated640_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.nested.Sorted.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+            public static func __Associated711_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.nested.Sorted.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
                 return crate.associated_records.nested.impl3<_Own0, Witness1, Witness2, Required0, Drop_Own0>.self
             }
 
@@ -1318,21 +1318,21 @@ extension crate.associated_records {
                 let value: crate.associated_records.nested.Plain = crate.associated_records.nested.Plain()
                 let value_1 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let inside: RydshiftMirror.RustString = try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.sorted(value_2, (crate.associated_records.nested.Dyn_Sorter.Lent<crate.associated_records.nested.impl1<Any, crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound0, Layout0, crate.associated_records.nested.Sorted__Associated635_Part_Glue<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>>>(value, crate.associated_records.nested._Layout1.rust, value_1) as any crate.associated_records.nested.Object_Sorter<Any>))
-                let sorter: RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Any>> = try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.sorter(held)
+                let inside: RydshiftMirror.RustString = try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.sorted(value_2, (crate.associated_records.nested.Dyn_Sorter.Lent<crate.associated_records.nested.impl1<Any, crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound0, Layout0, crate.associated_records.nested.Sorted__Associated706_Part_Glue<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>>>(value, crate.associated_records.nested._Layout1.rust, value_1) as any crate.associated_records.nested.Object_Sorter<Any>))
+                let sorter: RydshiftMirror.Box<any crate.associated_records.nested.Object_Sorter<Any>> = try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.sorter(held)
                 var live_sorter: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Vec<Any>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Vec<Any>>>>(nil)
                     var operand: Swift.Optional<RydshiftMirror.Vec<Any>> = .`some`(RydshiftMirror.Vec<Any>(growth: RydshiftMirror.VecGrowth(Layout0.self)))
                     var value_3: RydshiftMirror.Vec<Any>
                     do throws(RydshiftMirror.Panic) {
-                        value_3 = RydshiftMirror.Vec<Any>(elements: [try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (8 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(Layout0.self))
+                        value_3 = RydshiftMirror.Vec<Any>(elements: [try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (8 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(Layout0.self))
                     } catch let panic {
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if case .`some`(let dropped) = operand {
                                 operand = nil
                                 let called_closure_0: (Any) throws(RydshiftMirror.Panic) -> () = { (element: Any) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated635_Part(element)
+                                    try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated706_Part(element)
                                 }
                                 try RydshiftMirror.Panics.dropAll(dropped.elements, called_closure_0)
                             }
@@ -1343,14 +1343,14 @@ extension crate.associated_records {
                     let rows: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>(elements: [operand!, value_3], growth: RydshiftMirror.VecGrowth(crate.associated_records.nested._Composed0<Layout0>.self))
                     var live_rows: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        try sorter.value.Sorter_nest(rows, try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (9 as Swift.UInt8)))
-                        try crate.associated_records.nested.Dyn_Sorter.Witness<Any>.doubled(sorter.value, rows, crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound1.self)
+                        try sorter.value.Sorter_nest(rows, try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (9 as Swift.UInt8)))
+                        try crate.associated_records.nested.Dyn_Sorter.Witness<Any>.doubled(sorter.value, rows, crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound1.self)
                         var value_5: RydshiftMirror.RustString
                         var value_6: RydshiftMirror.Arguments
                         let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>> = RydshiftMirror.Tuple1(rows)
                         let value_7: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = args._0
                         let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound0>>.fmt(value_7, formatter)
+                            return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound0>>.fmt(value_7, formatter)
                         }
                         let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
@@ -1363,7 +1363,7 @@ extension crate.associated_records {
                                     break block_1
                                 }
                                 let row: RydshiftMirror.Vec<Any> = value_8!
-                                try row.push(try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (10 as Swift.UInt8)))
+                                try row.push(try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (10 as Swift.UInt8)))
                                 try RydshiftMirror.MutSlice(vector: row).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/nested.rs", line: (155 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 break block
                             }
@@ -1373,7 +1373,7 @@ extension crate.associated_records {
                         let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>> = RydshiftMirror.Tuple1(rows)
                         let value_11: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = args_2._0
                         let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound0>>.fmt(value_11, formatter_1)
+                            return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound0>>.fmt(value_11, formatter_1)
                         }
                         let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                         value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
@@ -1384,13 +1384,13 @@ extension crate.associated_records {
                         var operand_8: Swift.Optional<crate.associated_records.nested.Shelf<Any>> = .`some`(crate.associated_records.nested.Shelf<Any>(operand_7!, (2 as Swift.UInt8)))
                         var value_12: crate.associated_records.nested.Shelf<Any>
                         do throws(RydshiftMirror.Panic) {
-                            let operand_11: Swift.Optional<RydshiftMirror.Vec<Any>> = .`some`(RydshiftMirror.Vec<Any>(elements: [try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (11 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(Layout0.self)))
+                            let operand_11: Swift.Optional<RydshiftMirror.Vec<Any>> = .`some`(RydshiftMirror.Vec<Any>(elements: [try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (11 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(Layout0.self)))
                             value_12 = crate.associated_records.nested.Shelf<Any>(operand_11!, (3 as Swift.UInt8))
                         } catch let panic_1 {
                             let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if case .`some`(let dropped_1) = operand_8 {
                                     operand_8 = nil
-                                    try crate.associated_records.nested.Shelf<Any>._drop(dropped_1, crate.associated_records.nested.Sorted__Associated635_Part_Glue<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
+                                    try crate.associated_records.nested.Shelf<Any>._drop(dropped_1, crate.associated_records.nested.Sorted__Associated706_Part_Glue<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
                                 }
                             }
                             RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
@@ -1399,10 +1399,10 @@ extension crate.associated_records {
                         let shelves: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> = RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>(elements: [operand_8!, value_12], growth: RydshiftMirror.VecGrowth(crate.associated_records.nested._Composed4<Layout0>.self))
                         var live_shelves: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            try sorter.value.Sorter_shelve(shelves, try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (12 as Swift.UInt8)))
+                            try sorter.value.Sorter_shelve(shelves, try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (12 as Swift.UInt8)))
                             let sorter_1: any crate.associated_records.nested.Object_Sorter<Any> = sorter.value
                             let value_14 = { () throws(RydshiftMirror.Panic) -> () in
-                                try sorter_1.Sorter_spill(rows, try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (13 as Swift.UInt8)))
+                                try sorter_1.Sorter_spill(rows, try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>.part(held, (13 as Swift.UInt8)))
                                 return
                             }
                             let caught: RydshiftMirror.RustResult<(), RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(value_14)
@@ -1428,7 +1428,7 @@ extension crate.associated_records {
                                 let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
                                 let value_22: RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>> = args_4.4
                                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                    return try RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>.Debug<crate.associated_records.nested.impl0<Any, crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound0, crate.associated_records.nested.Sorted__Associated635_Part_Glue<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>>>.fmt(value_22, formatter_5)
+                                    return try RydshiftMirror.Vec<crate.associated_records.nested.Shelf<Any>>.Debug<crate.associated_records.nested.impl0<Any, crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound0, crate.associated_records.nested.Sorted__Associated706_Part_Glue<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>>>.fmt(value_22, formatter_5)
                                 }
                                 let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
                                 let value_24: Swift.Bool = args_4.0
@@ -1438,7 +1438,7 @@ extension crate.associated_records {
                                 let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
                                 let value_26: RydshiftMirror.Vec<RydshiftMirror.Vec<Any>> = args_4.5
                                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                    return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated635_PartBound0>>.fmt(value_26, formatter_7)
+                                    return try RydshiftMirror.Vec<RydshiftMirror.Vec<Any>>.Debug<RydshiftMirror.Vec<Any>.Debug<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._Associated706_PartBound0>>.fmt(value_26, formatter_7)
                                 }
                                 let args_5: Swift.Array<RydshiftMirror.Argument> = [value_19, value_21, value_23, value_25, value_27, RydshiftMirror.Argument(called_closure_9)]
                                 value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" | "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" | "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" | "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" | "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (4 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (5 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_5)
@@ -1453,7 +1453,7 @@ extension crate.associated_records {
                                 if RydshiftMirror.Live.holds(live_shelves) {
                                     live_shelves = false
                                     let called_closure_10: (crate.associated_records.nested.Shelf<Any>) throws(RydshiftMirror.Panic) -> () = { (element: crate.associated_records.nested.Shelf<Any>) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.associated_records.nested.Shelf<Any>._drop(element, crate.associated_records.nested.Sorted__Associated635_Part_Glue<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
+                                        try crate.associated_records.nested.Shelf<Any>._drop(element, crate.associated_records.nested.Sorted__Associated706_Part_Glue<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
                                     }
                                     try RydshiftMirror.Panics.dropAll(shelves.elements, called_closure_10)
                                 }
@@ -1461,7 +1461,7 @@ extension crate.associated_records {
                                     live_rows = false
                                     let called_closure_11: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> () in
                                         let called_closure_0: (Any) throws(RydshiftMirror.Panic) -> () = { (element: Any) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated635_Part(element)
+                                            try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated706_Part(element)
                                         }
                                         try RydshiftMirror.Panics.dropAll(element.elements, called_closure_0)
                                     }
@@ -1473,7 +1473,7 @@ extension crate.associated_records {
                                 }
                                 if RydshiftMirror.Live.holds(live_held) {
                                     live_held = false
-                                    try crate.associated_records.nested.Sorting__Associated640_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
+                                    try crate.associated_records.nested.Sorting__Associated711_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
                                 }
                                 return result
                             } catch let panic_2 {
@@ -1491,7 +1491,7 @@ extension crate.associated_records {
                             let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_shelves) {
                                     let called_closure_0: (crate.associated_records.nested.Shelf<Any>) throws(RydshiftMirror.Panic) -> () = { (element: crate.associated_records.nested.Shelf<Any>) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.associated_records.nested.Shelf<Any>._drop(element, crate.associated_records.nested.Sorted__Associated635_Part_Glue<crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
+                                        try crate.associated_records.nested.Shelf<Any>._drop(element, crate.associated_records.nested.Sorted__Associated706_Part_Glue<crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>>.self)
                                     }
                                     try RydshiftMirror.Panics.dropAll(shelves.elements, called_closure_0)
                                 }
@@ -1504,7 +1504,7 @@ extension crate.associated_records {
                             if RydshiftMirror.Live.holds(live_rows) {
                                 let called_closure_0: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> () in
                                     let called_closure_0: (Any) throws(RydshiftMirror.Panic) -> () = { (element: Any) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.associated_records.nested.Sorting__Associated640_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated635_Part(element)
+                                        try crate.associated_records.nested.Sorting__Associated711_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.nested._Layout2>._drop_Associated706_Part(element)
                                     }
                                     try RydshiftMirror.Panics.dropAll(element.elements, called_closure_0)
                                 }
@@ -1526,7 +1526,7 @@ extension crate.associated_records {
             } catch let panic_6 {
                 let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_held) {
-                        try crate.associated_records.nested.Sorting__Associated640_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
+                        try crate.associated_records.nested.Sorting__Associated711_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_6, called_closure_16)
@@ -1598,7 +1598,7 @@ extension crate.associated_records {
             }
 
             public func Sorter_doubled<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.Vec<RydshiftMirror.Vec<P>>, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
-                return try self.original.Sorter_doubled(try self.Sorter_doubled_param1(param1), _CrossedAdapted621_Sorter_doubled_Witness3<Witness3, Original_P>.self)
+                return try self.original.Sorter_doubled(try self.Sorter_doubled_param1(param1), _CrossedAdapted692_Sorter_doubled_Witness3<Witness3, Original_P>.self)
             }
 
             public func Sorter_row(_ param0: RydshiftMirror.Vec<RydshiftMirror.Vec<P>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<P>> {
@@ -1622,7 +1622,7 @@ extension crate.associated_records {
             }
         }
 
-        public enum _CrossedAdapted621_Sorter_doubled_Witness3<Handed: RydshiftMirror.CloneWitness, Fixed_Value>: RydshiftMirror.ErasedClone {
+        public enum _CrossedAdapted692_Sorter_doubled_Witness3<Handed: RydshiftMirror.CloneWitness, Fixed_Value>: RydshiftMirror.ErasedClone {
             public typealias Value = Fixed_Value
 
             public static var erased: any RydshiftMirror.CloneWitness.Type {
@@ -1637,6 +1637,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1661,6 +1665,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1670,7 +1678,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17008398058981474032, high: 7088050906893839030)
+                return RydshiftMirror.TypeId(low: 7128716166994745275, high: 835067516166070486)
             }
         }
 
@@ -1681,6 +1689,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1703,6 +1715,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1736,6 +1752,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree && Part1.dropFree
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout.zero
             }
@@ -1758,6 +1778,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout.zero
             }
@@ -1778,6 +1802,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

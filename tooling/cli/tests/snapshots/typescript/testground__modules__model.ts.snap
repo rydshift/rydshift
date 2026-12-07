@@ -48,6 +48,10 @@ export function fmt(self: Level, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
+export type SummaryRecord<Self> = {
+	"summary"(arg0: Self): RustStringType;
+	readonly KIND: () => string;
+};
 export type Reading = {
 	name: RustStringType;
 	value: number;

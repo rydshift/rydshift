@@ -7,8 +7,8 @@ import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceM
 const panicSite0 = Location.at("tooling/testground/src/programs_records.rs", 19, 15);
 const panicSite1 = Location.at("tooling/testground/src/programs_records.rs", 185, 33);
 const panicSite2 = Location.at("tooling/testground/src/programs_records.rs", 185, 10);
-type UserId = bigint;
-type Cents = {
+export type UserId = bigint;
+export type Cents = {
 	0: bigint;
 };
 export function clone(self: Cents): Cents {
@@ -27,7 +27,7 @@ export function eq(self: Cents, other: Cents): boolean {
 export function add(self: Cents, other: Cents): Cents {
 	return { 0: U64.add(self[0], other[0], panicSite0) } satisfies Cents;
 }
-type Tier = "Free" | "Premium" | "Business" | "Admin";
+export type Tier = "Free" | "Premium" | "Business" | "Admin";
 export function clone2(self: Tier): Tier {
 	return self;
 }
@@ -56,12 +56,12 @@ export function fmt2(self: Tier, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Preferences = {
+export type Preferences = {
 	email: boolean;
 	marketing: boolean;
 	digest: boolean;
 };
-const Preferences = {
+export const Preferences = {
 	make: function(): Preferences {
 		return {
 			email: true,
@@ -96,7 +96,7 @@ export function fmt3(self: Preferences, f: FormatterType): ResultType<undefined,
 		Bool.Debug
 	]);
 }
-type Account = {
+export type Account = {
 	id: bigint;
 	name: RustStringType;
 	phone: OptionType<RustStringType>;
@@ -105,7 +105,7 @@ type Account = {
 	preferences: Preferences;
 	settings: BTreeMapType<RustStringType, RustStringType>;
 };
-const Account = {
+export const Account = {
 	register: function(id: bigint, name: string, email: string): ResultType<Account, AppError> {
 		if (!(Str.contains(email, "@") && Str.contains(email, ".com"))) {
 			return err(({
@@ -141,6 +141,7 @@ const Account = {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(alloc::string::String, alloc::string::String)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -219,6 +220,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -244,6 +246,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -270,6 +273,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "core::option::Option<alloc::string::String>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -303,6 +307,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::programs_records::Tier",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -342,6 +347,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::programs_records::Cents",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -370,6 +376,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::programs_records::Preferences",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -400,6 +407,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -413,7 +421,7 @@ export function fmt4(self: Account, f: FormatterType): ResultType<undefined, Fmt
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "Account", names, values);
 }
-type AppError = {
+export type AppError = {
 	readonly tag: "NotFound";
 } | {
 	readonly tag: "Invalid";
@@ -557,7 +565,7 @@ export function fmt6(self: AppError, formatter: FormatterType): ResultType<undef
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Method = {
+export type Method = {
 	readonly tag: "Card";
 	number_: RustStringType;
 	holder: RustStringType;
@@ -565,7 +573,7 @@ type Method = {
 	readonly tag: "Wallet";
 	0: RustStringType;
 };
-type Event = {
+export type Event = {
 	readonly tag: "Registered";
 	account: Account;
 } | {
@@ -581,7 +589,7 @@ type Event = {
 	id: bigint;
 	message: RustStringType;
 };
-function describe(event: Event): RustStringType {
+export function describe(event: Event): RustStringType {
 	let matched: boolean = false;
 	let account!: Account;
 	if (!matched && true && event.tag === "Registered" && (account = event.account, true)) {
@@ -826,7 +834,7 @@ function describe(event: Event): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function lookup(accounts: HashMapType<bigint, Account, RandomStateType>, id: bigint): ResultType<Account, AppError> {
+export function lookup(accounts: HashMapType<bigint, Account, RandomStateType>, id: bigint): ResultType<Account, AppError> {
 	return Option.okOr(HashMap.getBorrowed(accounts, id, { borrow: (value: bigint) => {
 		return value;
 	} }, U128.Hash, {
@@ -834,7 +842,7 @@ function lookup(accounts: HashMapType<bigint, Account, RandomStateType>, id: big
 		isEq: true
 	}, RandomState.BuildHasher), ({ tag: "NotFound" } satisfies AppError) as AppError);
 }
-function records(): undefined {
+export function records(): undefined {
 	let account: Account = Result.unwrapOrElse(Account.register(7n, "john_doe", "john@example.com"), (error: AppError): never => {
 		let v!: Arguments;
 		const args: [AppError] = [error] satisfies [AppError];
@@ -850,7 +858,7 @@ function records(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite1);
+		return panicArguments(v, panicSite1);
 	}, panicSite2);
 	const copy: Cents = account.balance;
 	const value: Cents = add({ 0: copy[0] } satisfies Cents, { 0: 2500n } satisfies Cents);
@@ -1101,6 +1109,7 @@ function records(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u128, testground::programs_records::Account)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1192,6 +1201,14 @@ export const impl17 = { eq: (arg0: AppError, arg1: AppError, _at?: LocationType)
 export const impl18 = { fmt: (arg0: AppError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl19 = { source: (value: AppError): null => {
-	return null;
-} };
+export const impl19 = {
+	source: (value: AppError): null => {
+		return null;
+	},
+	description: (value: AppError): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: AppError) => {
+		return impl19.source(value);
+	}
+};

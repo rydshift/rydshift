@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -593,7 +593,7 @@ extension crate {
                 let closure: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_37: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_37, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_crossings.rs", line: (88 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 }
-                let value_39: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 52530 }", []), closure)
+                let value_39: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 53402 }", []), closure)
                 let closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_38: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_38, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/closure_crossings.rs", line: (88 as Swift.UInt32), column: (45 as Swift.UInt32)))
                 }
@@ -610,7 +610,7 @@ extension crate {
                     let crossed_1: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_42
                     return crossed_1
                 }
-                let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.closure_crossings.sum_all([value_39, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 52537 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32)))
+                let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.closure_crossings.sum_all([value_39, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(10590504734859861292), index: 53409 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32)))
                 let value_43: Swift.Int32 = args_10._0
                 let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_43, formatter_7)
@@ -2645,6 +2645,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2665,6 +2669,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2689,6 +2697,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2709,6 +2721,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2733,6 +2749,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2753,6 +2773,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

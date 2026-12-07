@@ -36,7 +36,7 @@ function dropGlue4(value: OptionType<PeekMutType<Ranked>>): void {
 var PANICKINGCell: {
 	v: LocalKeyType<CellType<OptionType<number>>>;
 } | undefined;
-function PANICKING(): LocalKeyType<CellType<OptionType<number>>> {
+export function PANICKING(): LocalKeyType<CellType<OptionType<number>>> {
 	if (PANICKINGCell === void 0) {
 		PANICKINGCell = { v: LocalKey.new((): CellType<OptionType<number>> => {
 			let v!: CellType<OptionType<number>>;
@@ -49,7 +49,7 @@ function PANICKING(): LocalKeyType<CellType<OptionType<number>>> {
 var BUDGETCell: {
 	v: LocalKeyType<CellType<OptionType<number>>>;
 } | undefined;
-function BUDGET(): LocalKeyType<CellType<OptionType<number>>> {
+export function BUDGET(): LocalKeyType<CellType<OptionType<number>>> {
 	if (BUDGETCell === void 0) {
 		BUDGETCell = { v: LocalKey.new((): CellType<OptionType<number>> => {
 			let v!: CellType<OptionType<number>>;
@@ -59,7 +59,7 @@ function BUDGET(): LocalKeyType<CellType<OptionType<number>>> {
 	}
 	return BUDGETCell.v;
 }
-type Ranked = {
+export type Ranked = {
 	0: number;
 	1: string;
 };
@@ -186,19 +186,19 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 	let left!: number;
 	let patternValue: OptionType<number> = LocalKey.get(BUDGET());
 	if (true && patternValue !== null && (left = patternValue, true)) {
 		if (left === 0) {
-			panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite1);
+			return panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite1);
 		}
 		LocalKey.setCell(BUDGET(), some(U32.sub(left, 1, panicSite2)));
 	}
 	return U32.Ord.cmp(self[0], other[0]);
 }
-type Tagged = {
+export type Tagged = {
 	0: number;
 	1: string;
 };
@@ -214,7 +214,7 @@ export function partialCmp2(self: Tagged, other: Tagged): OptionType<OrderingTyp
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
-function tagged(): Tagged[] {
+export function tagged(): Tagged[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 12), (index: number): Tagged => {
 		return {
 			0: U32.rem(index, 3, panicSite3),
@@ -231,12 +231,13 @@ function tagged(): Tagged[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::heaps::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHeapType<Ranked> {
+export function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHeapType<Ranked> {
 	return Iter.collectBinaryHeap(Iter.map(Vec.iter(ranks2), (parameter: [number, string]): Ranked => {
 		let rank!: number;
 		let name!: string;
@@ -257,12 +258,13 @@ function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHe
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::heaps::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
-function ranks(heap2: BinaryHeapType<Ranked>): number[] {
+export function ranks(heap2: BinaryHeapType<Ranked>): number[] {
 	return Iter.collectVec(Iter.map(BinaryHeap.iter(heap2), (ranked: Ranked): number => {
 		return ranked[0];
 	}), void 0, {
@@ -270,12 +272,13 @@ function ranks(heap2: BinaryHeapType<Ranked>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
+export function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 	let live = true;
 	{
 		let unwound8 = false;
@@ -297,6 +300,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::heaps::Ranked",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -458,7 +462,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 		}
 	}
 }
-function order(): undefined {
+export function order(): undefined {
 	const heap2: BinaryHeapType<number> = BinaryHeap.from(Vec.made([
 		1,
 		5,
@@ -472,6 +476,7 @@ function order(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -480,6 +485,7 @@ function order(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -495,6 +501,7 @@ function order(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -591,6 +598,7 @@ function order(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -599,6 +607,7 @@ function order(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -696,6 +705,7 @@ function order(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::heaps::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -741,6 +751,7 @@ function order(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::heaps::Tagged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -761,6 +772,7 @@ function order(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -789,6 +801,7 @@ function order(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::heaps::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -939,6 +952,7 @@ function order(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::heaps::Ranked",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -953,6 +967,7 @@ function order(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::heaps::Ranked",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1002,7 +1017,7 @@ function order(): undefined {
 		}
 	}
 }
-function guards(): undefined {
+export function guards(): undefined {
 	const s11: unknown = Vec.new() satisfies unknown;
 	const held4: Ranked = {
 		0: 5,
@@ -1144,6 +1159,7 @@ function guards(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::heaps::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1441,6 +1457,7 @@ function guards(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::heaps::Ranked",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1490,6 +1507,7 @@ function guards(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "u32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1926,5 +1944,5 @@ export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationTy
 export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-Island.registerValue("[crate]:3671", PANICKING());
-Island.registerValue("[crate]:3672", BUDGET());
+Island.registerValue("[crate]:4068", PANICKING());
+Island.registerValue("[crate]:4069", BUDGET());

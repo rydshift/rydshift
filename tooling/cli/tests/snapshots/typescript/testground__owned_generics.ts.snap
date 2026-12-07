@@ -171,7 +171,7 @@ function dropGlue14(value: [Loud, Loud]): void {
 		throw continueUnwinding(failure3);
 	}
 }
-function consume<T>(_value: T, drop0?: (value: T) => void): undefined {
+export function consume<T>(_value: T, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
 		try {
@@ -194,7 +194,7 @@ function consume<T>(_value: T, drop0?: (value: T) => void): undefined {
 		}
 	}
 }
-function keepFirst<T>(first: T, _second: T, drop0?: (value: T) => void): T {
+export function keepFirst<T>(first: T, _second: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -241,7 +241,7 @@ function keepFirst<T>(first: T, _second: T, drop0?: (value: T) => void): T {
 		}
 	}
 }
-function keepIf<T>(value: T, keep: boolean, drop0?: (value: T) => void): OptionType<T> {
+export function keepIf<T>(value: T, keep: boolean, drop0?: (value: T) => void): OptionType<T> {
 	let live = true;
 	{
 		let unwound = false;
@@ -273,7 +273,7 @@ function keepIf<T>(value: T, keep: boolean, drop0?: (value: T) => void): OptionT
 		}
 	}
 }
-function forward<T>(value: T, drop0?: (value: T) => void): undefined {
+export function forward<T>(value: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -304,12 +304,12 @@ function forward<T>(value: T, drop0?: (value: T) => void): undefined {
 		}
 	}
 }
-function clear<T>(values: T[], drop0?: (value: T) => void): number | bigint {
+export function clear<T>(values: T[], drop0?: (value: T) => void): number | bigint {
 	const count: number | bigint = IntegerCrossing.wideHybrid(Vec.len(values));
 	Vec.clear(values, drop0);
 	return count;
 }
-function overwrite<T>(slot: T, value: T, drop0?: (value: T) => void): T {
+export function overwrite<T>(slot: T, value: T, drop0?: (value: T) => void): T {
 	let live = true;
 	let live2 = true;
 	{
@@ -373,7 +373,7 @@ function overwrite<T>(slot: T, value: T, drop0?: (value: T) => void): T {
 		}
 	}
 }
-function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+export function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -406,7 +406,7 @@ function replaceWith<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void):
 		}
 	}
 }
-function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
+export function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
 	const place: [T, T] = pair.v;
 	v = ref(() => {
@@ -416,7 +416,7 @@ function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
 	});
 	return v;
 }
-function pairFirst<
+export function pairFirst<
 	A,
 	B
 >(pair: [A, B], drop0?: (value: A) => void, drop1?: (value: B) => void): A {
@@ -469,10 +469,10 @@ function pairFirst<
 		}
 	}
 }
-type Holder<T> = {
+export type Holder<T> = {
 	value: T;
 };
-const Holder = {
+export const Holder = {
 	intoValue: function<T>(self: Holder<T>, drop0?: (value: T) => void): T {
 		let moved = false;
 		{
@@ -561,7 +561,7 @@ const Holder = {
 		}
 	}
 };
-type Guard<T> = {
+export type Guard<T> = {
 	label: string;
 	held: T;
 };
@@ -583,7 +583,7 @@ export function drop<T>(self: Guard<T>, drop0?: (value: T) => void): undefined {
 	print(v);
 	return;
 }
-function guarded<T>(held: T, drop0?: (value: T) => void): undefined {
+export function guarded<T>(held: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -631,10 +631,15 @@ function guarded<T>(held: T, drop0?: (value: T) => void): undefined {
 		}
 	}
 }
-export function abandon<Self>(self: Self, dictionary1: {
+export type FinishRecord<Self> = {
 	"finish"(arg0: Self): undefined;
 	"abandon"(arg0: Self): undefined;
-}, drop0?: (value: Self) => void): undefined {
+};
+export type FinishObjectRecord<Self> = {
+	"finish"(arg0: Self): undefined;
+	"abandon"(arg0: Self): undefined;
+};
+export function abandon<Self>(self: Self, dictionary1: FinishRecord<Self>, drop0?: (value: Self) => void): undefined {
 	{
 		let unwound = false;
 		try {
@@ -709,10 +714,7 @@ export function finish2(self: Loud): undefined {
 		}
 	}
 }
-function finishThenAbandon<F>(first: F, second: F, dictionary1: {
-	"finish"(arg0: F): undefined;
-	"abandon"(arg0: F): undefined;
-}, drop0?: (value: F) => void): undefined {
+export function finishThenAbandon<F>(first: F, second: F, dictionary1: FinishRecord<F>, drop0?: (value: F) => void): undefined {
 	let live = true;
 	let live2 = true;
 	{
@@ -768,7 +770,7 @@ function finishThenAbandon<F>(first: F, second: F, dictionary1: {
 		}
 	}
 }
-function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): {
+export function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] {
 	let live = true;
@@ -781,7 +783,7 @@ function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void)
 			}["call"] => {
 				const value3: T = value2;
 				let owned = true;
-				return Island.closureMade("[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+				return Island.closureMade("[crate]:208553:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 					owned = false;
 					const _held: T = value3;
 					{
@@ -835,10 +837,7 @@ function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void)
 		}
 	}
 }
-export function acceptTwice<
-	Self,
-	U
->(self: Self, first: U, second: U, dictionary1: {
+export type SinkRecord<Self> = {
 	"accept"<U>(arg0: Self, arg1: U, drop1?: (value: U) => void): undefined;
 	"describe"<U>(arg0: Self, arg1: U, dictionary3: {
 		"fmt"(value: U, formatter: FormatterType): unknown;
@@ -846,7 +845,11 @@ export function acceptTwice<
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, drop1?: (value: U) => void): RustStringType;
 	"acceptTwice"<U>(arg0: Self, arg1: U, arg2: U, drop1?: (value: U) => void): undefined;
-}, drop0?: (value: Self) => void, drop1?: (value: U) => void): undefined {
+};
+export function acceptTwice<
+	Self,
+	U
+>(self: Self, first: U, second: U, dictionary1: SinkRecord<Self>, drop0?: (value: Self) => void, drop1?: (value: U) => void): undefined {
 	let live = true;
 	let live2 = true;
 	{
@@ -904,7 +907,7 @@ export function acceptTwice<
 		}
 	}
 }
-type Quiet = {};
+export type Quiet = {};
 export function accept<U>(self: Quiet, _value: U, drop0?: (value: U) => void): undefined {
 	{
 		let unwound = false;
@@ -970,15 +973,7 @@ export function describe<U>(self: Quiet, value: U, dictionary1: {
 		}
 	}
 }
-function feed<S>(sink: S, dictionary1: {
-	"accept"<U>(arg0: S, arg1: U, drop1?: (value: U) => void): undefined;
-	"describe"<U>(arg0: S, arg1: U, dictionary3: {
-		"fmt"(value: U, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, drop1?: (value: U) => void): RustStringType;
-	"acceptTwice"<U>(arg0: S, arg1: U, arg2: U, drop1?: (value: U) => void): undefined;
-}, drop0?: (value: S) => void): undefined {
+export function feed<S>(sink: S, dictionary1: SinkRecord<S>, drop0?: (value: S) => void): undefined {
 	dictionary1.accept(sink, { 0: "sink one" } satisfies Loud, dropGlue5);
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType] = [dictionary1.describe(sink, 7, I32.Debug), dictionary1.describe(sink, "text", Str.Debug)] satisfies [RustStringType, RustStringType];
@@ -1037,7 +1032,7 @@ function feed<S>(sink: S, dictionary1: {
 	dictionary1.acceptTwice(s, held, s2, dropGlue5);
 	return;
 }
-function apply<T>(value: T, function_: {
+export function apply<T>(value: T, function_: {
 	"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"], drop0?: (value: T) => void): undefined {
 	let live = true;
@@ -1068,7 +1063,7 @@ function apply<T>(value: T, function_: {
 		}
 	}
 }
-function applyOnce<
+export function applyOnce<
 	T,
 	F extends {
 		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -1147,7 +1142,7 @@ function applyOnce<
 		}
 	}
 }
-function applyTo<
+export function applyTo<
 	S,
 	T
 >(sink: S, value: T, function_: {
@@ -1182,23 +1177,34 @@ function applyTo<
 		}
 	}
 }
-type LoudMaker = {
+export type MakerRecord<
+	Self,
+	Associated0
+> = {
+	"make"(arg0: Self): Associated0;
+	readonly Made_drop?: ((value: Associated0) => void) | undefined;
+};
+export type MakerObjectRecord<
+	Self,
+	Associated0
+> = {
+	"make"(arg0: Self): Associated0;
+	readonly Made_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LoudMaker = {
 	0: string;
 };
 export function make(self: LoudMaker): Loud {
 	return { 0: self[0] } satisfies Loud;
 }
-type NumberMaker = {};
+export type NumberMaker = {};
 export function make2(self: NumberMaker): number {
 	return 7;
 }
-function makePair<
+export function makePair<
 	M,
 	Associated0 = unknown
->(maker: M, dictionary1: {
-	"make"(arg0: M): Associated0;
-	readonly Made_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: M) => void): Associated0 {
+>(maker: M, dictionary1: MakerRecord<M, Associated0>, drop0?: (value: M) => void): Associated0 {
 	const first: Associated0 = dictionary1.make(maker);
 	let live = true;
 	{
@@ -1244,25 +1250,33 @@ function makePair<
 		}
 	}
 }
-type LoudFactory = {};
+export type FactoryRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"line"(arg0: Self): Associated1;
+	readonly line_0: DynBound<Associated1, MakerObjectRecord<Associated1, Associated0>, MakerRecord<Associated1, Associated0>>;
+	readonly Line_drop?: ((value: Associated1) => void) | undefined;
+};
+export type FactoryObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"line"(arg0: Self): Associated1;
+	readonly line_0: DynBound<Associated1, MakerObjectRecord<Associated1, Associated0>, MakerRecord<Associated1, Associated0>>;
+	readonly Line_drop?: ((value: Associated1) => void) | undefined;
+};
+export type LoudFactory = {};
 export function line(self: LoudFactory): LoudMaker {
 	return { 0: "lined" } satisfies LoudMaker;
 }
-function throughFactory<
+export function throughFactory<
 	F,
 	Associated0 = unknown,
 	Associated1 = unknown
->(factory: F, dictionary1: {
-	"line"(arg0: F): Associated1;
-	readonly line_0: DynBound<Associated1, {
-		"make"(arg0: Associated1): Associated0;
-		readonly Made_drop?: ((value: Associated0) => void) | undefined;
-	}, {
-		"make"(arg0: Associated1): Associated0;
-		readonly Made_drop?: ((value: Associated0) => void) | undefined;
-	}>;
-	readonly Line_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: F) => void): undefined {
+>(factory: F, dictionary1: FactoryRecord<F, Associated0, Associated1>, drop0?: (value: F) => void): undefined {
 	let v!: Associated0;
 	let tmp!: Associated1 | undefined;
 	{
@@ -1314,7 +1328,7 @@ function throughFactory<
 		}
 	}
 }
-function drain<
+export function drain<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -1425,7 +1439,7 @@ function drain<
 		}
 	}
 }
-function firstItem<
+export function firstItem<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -1510,7 +1524,7 @@ function firstItem<
 		}
 	}
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<Loud> {
@@ -1529,7 +1543,7 @@ export function next(self: Countdown): OptionType<Loud> {
 	}
 	return some({ 0: v3 } satisfies Loud);
 }
-type Tag = {
+export type Tag = {
 	0: string;
 };
 export function add(self: Tag, other: Tag): Loud {
@@ -1564,7 +1578,7 @@ export function add(self: Tag, other: Tag): Loud {
 	print(v);
 	return { 0: "sum" } satisfies Loud;
 }
-function addAndDrop<
+export function addAndDrop<
 	T,
 	Associated0 = unknown
 >(left: T, right: T, dictionary1: {
@@ -1646,7 +1660,7 @@ function addAndDrop<
 		}
 	}
 }
-function runAndDrop<
+export function runAndDrop<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -1771,7 +1785,7 @@ function runAndDrop<
 		}
 	}
 }
-function countOwners<T>(shared: RcType<T>, drop0?: (value: T) => void): number | bigint {
+export function countOwners<T>(shared: RcType<T>, drop0?: (value: T) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
@@ -1789,14 +1803,14 @@ function countOwners<T>(shared: RcType<T>, drop0?: (value: T) => void): number |
 		}
 	}
 }
-function explicitlyDrop<T>(value: T, panicFirst: boolean, drop0?: (value: T) => void): undefined {
+export function explicitlyDrop<T>(value: T, panicFirst: boolean, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			print(Fmt.compose(["explicit Drop bound\n"], [], []));
 			if (panicFirst) {
-				panicArguments(Fmt.compose(["explicit Drop bound panic"], [], []), panicSite4);
+				return panicArguments(Fmt.compose(["explicit Drop bound panic"], [], []), panicSite4);
 			}
 			live = false;
 			if (drop0 !== void 0) {
@@ -2014,6 +2028,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Loud",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2430,6 +2445,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::kit::Loud",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2472,6 +2488,7 @@ export function main(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2529,13 +2546,13 @@ export function main(): undefined {
 													print(v11);
 													feed<Quiet>({} satisfies Quiet, impl4);
 													acceptTwice<Quiet, number>({} satisfies Quiet, 1, 2, impl4);
-													apply<Loud>({ 0: "pointer" } satisfies Loud, pointed$[crate]_199013, dropGlue5);
+													apply<Loud>({ 0: "pointer" } satisfies Loud, pointed$[crate]_209383, dropGlue5);
 													applyOnce<Loud, {
 														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
-													}["call"]>({ 0: "once" } satisfies Loud, pointed$[crate]_199018, dropGlue5);
+													}["call"]>({ 0: "once" } satisfies Loud, pointed$[crate]_209388, dropGlue5);
 													const named: {
 														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
-													}["call"] = pointed$[crate]_199020;
+													}["call"] = pointed$[crate]_209390;
 													named({ 0: "named" } satisfies Loud);
 													const s11: unknown = Vec.new() satisfies unknown;
 													const held8: Loud = { 0: "each one" } satisfies Loud;
@@ -2573,11 +2590,12 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::kit::Loud",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}), dropGlue5), pointed$[crate]_199037);
-													applyTo<Quiet, Loud>({} satisfies Quiet, { 0: "method pointer" } satisfies Loud, pointed$[crate]_199045, void 0, dropGlue5);
+													}), dropGlue5), pointed$[crate]_209407);
+													applyTo<Quiet, Loud>({} satisfies Quiet, { 0: "method pointer" } satisfies Loud, pointed$[crate]_209415, void 0, dropGlue5);
 													const held9: Loud = { 0: "closure" } satisfies Loud;
 													let s13!: {
 														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -2631,7 +2649,7 @@ export function main(): undefined {
 													applyOnce<Loud, {
 														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]>(held9, s13, dropGlue5);
-													apply<number>(5, pointed$[crate]_199059);
+													apply<number>(5, pointed$[crate]_209429);
 													let tmp8!: Loud | undefined;
 													{
 														let unwound19 = false;
@@ -2721,6 +2739,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::kit::Loud",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2866,6 +2885,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::kit::Loud",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3098,7 +3118,7 @@ export const impl9 = {
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("[crate]:198183:" + Browser.instanceKey(["[identity]"], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:208553:" + Browser.instanceKey(["[identity]"], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3130,7 +3150,7 @@ export const impl9 = {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:198183:" + Browser.instanceKey(["[identity]"], []), Island.of<[Loud]>({
+	return Island.registerClosure("[crate]:208553:" + Browser.instanceKey(["[identity]"], []), Island.of<[Loud]>({
 		encode: (writer, value4) => {
 			Island.of<Loud>({
 				encode: (writer2, value5) => {
@@ -3152,7 +3172,7 @@ export const impl9 = {
 			}).decode(reader)];
 		}
 	}) as never, closureOf);
-})(void 0 as never, {
+})<Loud>(void 0 as never, {
 	size: 16,
 	align: 8,
 	niche: {
@@ -3163,17 +3183,18 @@ export const impl9 = {
 	},
 	copy: false,
 	freeze: true,
+	dropFree: false,
 	name: "testground::kit::Loud",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, dropGlue5);
-Island.registerMaker("[crate]:198183", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+Island.registerMaker("[crate]:208553", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	const closureOf = (value2: T): {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:208553:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3205,41 +3226,41 @@ Island.registerMaker("[crate]:198183", function<T>(value: T, layout0: SortLayout
 			}
 		}));
 	};
-	return ["[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:208553:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
-const pointed$[crate]_199013: {
+const pointed$[crate]_209383: {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199013", pointed$[crate]_199013);
-const pointed$[crate]_199018: {
+Island.registerValue("[crate]:209383", pointed$[crate]_209383);
+const pointed$[crate]_209388: {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199018", pointed$[crate]_199018);
-const pointed$[crate]_199020: {
+Island.registerValue("[crate]:209388", pointed$[crate]_209388);
+const pointed$[crate]_209390: {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199020", pointed$[crate]_199020);
-const pointed$[crate]_199037: {
+Island.registerValue("[crate]:209390", pointed$[crate]_209390);
+const pointed$[crate]_209407: {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199037", pointed$[crate]_199037);
-const pointed$[crate]_199045: {
+Island.registerValue("[crate]:209407", pointed$[crate]_209407);
+const pointed$[crate]_209415: {
 	"call"(arg0: Quiet, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Quiet, argument1: Loud): undefined => {
 	return impl4.accept(argument0, argument1, dropGlue5);
 };
-Island.registerValue("[crate]:199045", pointed$[crate]_199045);
-const pointed$[crate]_199059: {
+Island.registerValue("[crate]:209415", pointed$[crate]_209415);
+const pointed$[crate]_209429: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: number): undefined => {
 	return consume<number>(argument0);
 };
-Island.registerValue("[crate]:199059", pointed$[crate]_199059);
+Island.registerValue("[crate]:209429", pointed$[crate]_209429);

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, Closure, print, Io, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, ref, deref, Rc, AccessError, SendError, TrySendError, RecvError, TryRecvError, RecvTimeoutError, Discriminant, VecDeque, BinaryHeap, ExitCode, Layouts, Location } from "@rydshift/mirror";
-import type { DynType, DynBound, ErrorVtable, ErrorKind, IoError, OptionType, Arguments, Argument, Ref, RcType, AccessErrorType, FormatterType, OrderingType, TypeLambda, Applied, VecDequeType, BinaryHeapType, RustStringType, SortLayout, FuseIter, LocationType } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, Arguments, Argument, Ref, RcType, AccessErrorType, FormatterType, OrderingType, TypeLambda, Applied, VecDequeType, BinaryHeapType, RustStringType, SortLayout, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/trait_corners.rs", 30, 5);
 const panicSite1 = Location.at("tooling/testground/src/trait_corners.rs", 34, 5);
 const panicSite2 = Location.at("tooling/testground/src/trait_corners.rs", 164, 16);
@@ -82,7 +82,94 @@ function dropGlue4(value: [DynType<unknown, RcType<unknown>>, DynType<unknown, R
 function dropGlue8(value: RcType<Wrapped<number>>): void {
 	Rc.drop(value);
 }
-function convert<
+function dropGlue9<
+	T,
+	U
+>(value: [T, U], drop0?: (value: T) => void, drop1?: (value: U) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue10<
+	Left,
+	Other
+>(value: [Left, Other], drop0?: (value: Left) => void, drop1?: (value: Other) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped3 = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped4 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped4);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue11<
+	Name,
+	Value
+>(value: [Name, Value], drop0?: (value: Name) => void, drop1?: (value: Value) => void): void {
+	let failure3!: unknown;
+	try {
+		{
+			const dropped5 = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped5);
+			}
+		}
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		{
+			const dropped6 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped6);
+			}
+		}
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+export function convert<
 	Source,
 	Target
 >(value3: Source, dictionary2: {
@@ -115,7 +202,7 @@ function convert<
 		}
 	}
 }
-function increment<T>(value3: T, dictionary1: {
+export function increment<T>(value3: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): Ref<number>;
 }, drop0?: (value: T) => void): T {
 	let live = true;
@@ -151,8 +238,12 @@ function increment<T>(value3: T, dictionary1: {
 		}
 	}
 }
-function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
+export function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
 	readonly source: (value: Value) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Value) => string;
+} & {
+	readonly cause: (value: Value) => OptionType<DynType<ErrorVtable>>;
 }, dictionary2: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, dictionary3: {
@@ -230,18 +321,53 @@ function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
 		}
 	}
 }
-export function value<Self>(dictionary2: DynBound<Self, {
+export type ConcreteRecord<Self> = {
 	"value"(): number;
-}, {
-	"value"(): number;
-}>, drop0?: (value: Self) => void): number {
+};
+export function value<Self>(dictionary2: ConcreteRecord<Self>, drop0?: (value: Self) => void): number {
 	return U8.Default.default();
 }
-type Made = {};
-function identity(value3: RustStringType): RustStringType {
+export type MakeRecord<
+	Self,
+	Associated0
+> = {
+	readonly item_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type MakeObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly item_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Made = {};
+export function identity(value3: RustStringType): RustStringType {
 	return RustString.Clone.clone(value3);
 }
-type Holder<Item> = {
+export type HasItemRecord<
+	Self,
+	Associated0
+> = {
+	"item"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type HasItemObjectRecord<
+	Self,
+	Associated0
+> = {
+	"item"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Holder<Item> = {
 	0: Item;
 };
 export function item<Item>(self: Holder<Item>, drop0?: (value: Item) => void): number {
@@ -262,13 +388,10 @@ export function item<Item>(self: Holder<Item>, drop0?: (value: Item) => void): n
 		}
 	}
 }
-function readItem<
+export function readItem<
 	Value,
 	Associated0 = unknown
->(value3: Value, dictionary1: {
-	"item"(arg0: Value): Associated0;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Value) => void): Associated0 {
+>(value3: Value, dictionary1: HasItemRecord<Value, Associated0>, drop0?: (value: Value) => void): Associated0 {
 	let live = true;
 	{
 		let unwound = false;
@@ -296,6 +419,20 @@ function readItem<
 		}
 	}
 }
+export type VisibleRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self): number;
+	readonly Hidden_drop?: ((value: Associated0) => void) | undefined;
+};
+export type VisibleObjectRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self): number;
+	readonly Hidden_drop?: ((value: Associated0) => void) | undefined;
+};
 export function value2(self: Holder<number>): number {
 	return self[0];
 }
@@ -305,13 +442,27 @@ export type Unbounded<
 > = {
 	inner: FuseIter<Associated0>;
 };
+export type CombinedLayoutRecord<
+	Self,
+	Associated0 extends TypeLambda
+> = {
+	"combinedLayout"<U>(arg0: Self, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: Applied<Associated0, [U]>) => void) | undefined) | undefined;
+};
 export function combinedLayout<
 	T,
 	U
 >(self: Holder<T>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): number | bigint {
 	return Layouts.tuple([layout0, layout1]).size;
 }
-type Sorter<T> = {
+export type ValuesRecord<
+	Self,
+	T
+> = {
+	"sorted"(arg0: T[]): T[];
+	"label"(): string;
+};
+export type Sorter<T> = {
 	0: undefined;
 };
 export function sorted<T>(values: T[], dictionary1: {
@@ -322,6 +473,7 @@ export function sorted<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
@@ -355,10 +507,19 @@ export function label<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): string {
 	return "sorted";
 }
-type Triple<
+export type PairingRecord<
+	Self,
+	Tag,
+	Associated0 extends TypeLambda
+> = {
+	"pairLayout"<Value>(arg0: Self, required0: SortLayout, drop2?: (value: Value) => void): number | bigint;
+	readonly Pair_drop?: (<Other>(drop0?: (value: Other) => void) => ((value: Applied<Associated0, [Other]>) => void) | undefined) | undefined;
+};
+export type Triple<
 	Left,
 	Middle,
 	Other
@@ -375,36 +536,12 @@ export function pairLayout<
 >(self: Triple<Left, Middle, Other>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void, drop3?: (value: Value) => void): number | bigint {
 	return Layouts.tuple([layout0, layout1]).size;
 }
-type Tagged<
-	Name,
-	Count
-> = {
-	0: Name;
-	1: Count;
-};
-export function tag<
-	Name,
-	Count
->(self: Tagged<Name, Count>, dictionary2: {
-	readonly clone: (value: Name, at?: LocationType) => Name;
-} & {
-	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: LocationType): undefined;
-}, dictionary3: {
-	"fmt"(value: Name, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
-	return dictionary2.clone(self[0], panicSite2);
-}
-function labelledPair(tagged: Tagged<RustStringType, number>, value3: string): [RustStringType, string] {
-	return [tag<RustStringType, number>(tagged, RustString.Clone, RustString.Debug), value3] satisfies [RustStringType, string];
-}
-function labelledSize<
-	Paired,
+export type LabelledRecord<
+	Self,
 	Tag,
-	Associated0 extends TypeLambda = TypeLambda
->(dictionary2: {
-	"tag"(arg0: Paired): Tag;
+	Associated0 extends TypeLambda
+> = {
+	"tag"(arg0: Self): Tag;
 	readonly pair_0: <Value>(dictionary1: {
 		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
@@ -431,7 +568,37 @@ function labelledSize<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: Applied<Associated0, [Value]>) => void) | undefined) | undefined;
+};
+export type Tagged<
+	Name,
+	Count
+> = {
+	0: Name;
+	1: Count;
+};
+export function tag<
+	Name,
+	Count
+>(self: Tagged<Name, Count>, dictionary2: {
+	readonly clone: (value: Name, at?: LocationType) => Name;
+} & {
+	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: LocationType): undefined;
 }, dictionary3: {
+	"fmt"(value: Name, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
+	return dictionary2.clone(self[0], panicSite2);
+}
+export function labelledPair(tagged: Tagged<RustStringType, number>, value3: string): [RustStringType, string] {
+	return [tag<RustStringType, number>(tagged, RustString.Clone, RustString.Debug), value3] satisfies [RustStringType, string];
+}
+export function labelledSize<
+	Paired,
+	Tag,
+	Associated0 extends TypeLambda = TypeLambda
+>(dictionary2: LabelledRecord<Paired, Tag, Associated0>, dictionary3: {
 	readonly clone: (value: Tag, at?: LocationType) => Tag;
 } & {
 	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: LocationType): undefined;
@@ -442,33 +609,30 @@ function labelledSize<
 }, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return layout0.size;
 }
-function pairSize<
+export function pairSize<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
->(dictionary2: {
-	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, drop2?: (value: Value) => void): number | bigint;
-}, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+>(dictionary2: PairingRecord<Paired, Tag, Associated0>, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return layout0.size;
 }
-function layoutThrough<
+export function layoutThrough<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
->(paired: Paired, dictionary2: {
-	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, drop2?: (value: Value) => void): number | bigint;
-}, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+>(paired: Paired, dictionary2: PairingRecord<Paired, Tag, Associated0>, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return dictionary2.pairLayout(paired, {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function label2<T>(dictionary1: {
+export function label2<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -476,16 +640,17 @@ function label2<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): string {
 	return label<T>(dictionary1, dictionary2, {
 		...dictionary3,
 		isEq: true
 	}, drop0);
 }
-type Wrapped<Value> = {
+export type Wrapped<Value> = {
 	0: Value;
 };
-function boxedOf<F extends {
+export function boxedOf<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -546,7 +711,7 @@ function boxedOf<F extends {
 		}
 	}
 }
-function calledThrough<F extends {
+export function calledThrough<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
 	const object_: {
@@ -555,7 +720,7 @@ function calledThrough<F extends {
 	object_(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 	return;
 }
-function witnesses(): undefined {
+export function witnesses(): undefined {
 	let pinned: number = 4;
 	const place: Ref<number> = ref(() => {
 		return pinned;
@@ -698,6 +863,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -714,6 +880,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -725,236 +892,302 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const error: IoError = convert<ErrorKind, IoError>("NotFound", { from: (value: ErrorKind) => {
 		return Io.fromKind(value);
-	} });
-	const code: number = convert<number, number>(0, { from: (value: number) => {
-		return value;
-	} });
-	let v3!: Arguments;
-	const args5: [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError] = [
-		Io.kind(error),
-		{
-			...ExitCode.PartialEq,
-			isEq: false
-		}.eq(code, 0),
-		copied,
-		original,
-		fromDeque,
-		fromHeap,
-		error
-	] satisfies [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError];
-	const args6: Argument[] = [
-		Fmt.arg(args5[2], RustString.Display.fmt),
-		Fmt.arg(args5[3], RustString.Display.fmt),
-		Fmt.arg(args5[4], Vec.Debug(U32.Debug).fmt),
-		Fmt.arg(args5[5], Vec.Debug(U32.Debug).fmt),
-		Fmt.arg(args5[0], Io.ErrorKindDebug.fmt),
-		Fmt.arg(args5[6], Io.Display.fmt),
-		Fmt.arg(args5[1], Bool.Display.fmt)
-	] satisfies Argument[];
-	v3 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args6, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 6,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+	} }, void 0, (value: IoError): void => {
+		Io.dropError(value);
+	});
+	{
+		let unwound = false;
+		try {
+			const code: number = convert<number, number>(0, { from: (value: number) => {
+				return value;
+			} });
+			let v3!: Arguments;
+			const args5: [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError] = [
+				Io.kind(error),
+				{
+					...ExitCode.PartialEq,
+					isEq: false
+				}.eq(code, 0),
+				copied,
+				original,
+				fromDeque,
+				fromHeap,
+				error
+			] satisfies [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError];
+			const args6: Argument[] = [
+				Fmt.arg(args5[2], RustString.Display.fmt),
+				Fmt.arg(args5[3], RustString.Display.fmt),
+				Fmt.arg(args5[4], Vec.Debug(U32.Debug).fmt),
+				Fmt.arg(args5[5], Vec.Debug(U32.Debug).fmt),
+				Fmt.arg(args5[0], Io.ErrorKindDebug.fmt),
+				Fmt.arg(args5[6], Io.Display.fmt),
+				Fmt.arg(args5[1], Bool.Display.fmt)
+			] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args6, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 6,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v3);
+			let v4!: Arguments;
+			const args7: [boolean, boolean, boolean, boolean, boolean, boolean] = [
+				sourceIsNone<AccessErrorType>(null, {
+					source: (value: AccessErrorType) => {
+						return null;
+					},
+					description: (value: AccessErrorType) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: AccessErrorType) => {
+						return null;
+					}
+				}, AccessError.Display, AccessError.Debug),
+				sourceIsNone<never>(null, {
+					source: (value: never) => {
+						return null;
+					},
+					description: (value: never) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: never) => {
+						return null;
+					}
+				}, SendError.Display, SendError.Debug),
+				sourceIsNone<never>(null, {
+					source: (value: never) => {
+						return null;
+					},
+					description: (value: never) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: never) => {
+						return null;
+					}
+				}, TrySendError.Display, TrySendError.Debug),
+				sourceIsNone<never>(null, {
+					source: (value: never) => {
+						return null;
+					},
+					description: (value: never) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: never) => {
+						return null;
+					}
+				}, RecvError.Display, RecvError.Debug),
+				sourceIsNone<never>(null, {
+					source: (value: never) => {
+						return null;
+					},
+					description: (value: never) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: never) => {
+						return null;
+					}
+				}, TryRecvError.Display, TryRecvError.Debug),
+				sourceIsNone<never>(null, {
+					source: (value: never) => {
+						return null;
+					},
+					description: (value: never) => {
+						return Dyn.DEPRECATED_DESCRIPTION;
+					},
+					cause: (value: never) => {
+						return null;
+					}
+				}, RecvTimeoutError.Display, RecvTimeoutError.Debug)
+			] satisfies [boolean, boolean, boolean, boolean, boolean, boolean];
+			const args8: Argument[] = [
+				Fmt.arg(args7[0], Bool.Display.fmt),
+				Fmt.arg(args7[1], Bool.Display.fmt),
+				Fmt.arg(args7[2], Bool.Display.fmt),
+				Fmt.arg(args7[3], Bool.Display.fmt),
+				Fmt.arg(args7[4], Bool.Display.fmt),
+				Fmt.arg(args7[5], Bool.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				"\n"
+			], args8, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v4);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Io.dropError(error);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Io.dropError(error);
+			}
 		}
-	]);
-	print(v3);
-	let v4!: Arguments;
-	const args7: [boolean, boolean, boolean, boolean, boolean, boolean] = [
-		sourceIsNone<AccessErrorType>(null, { source: (value: AccessErrorType) => {
-			return null;
-		} }, AccessError.Display, AccessError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, SendError.Display, SendError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, TrySendError.Display, TrySendError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, RecvError.Display, RecvError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, TryRecvError.Display, TryRecvError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, RecvTimeoutError.Display, RecvTimeoutError.Debug)
-	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean];
-	const args8: Argument[] = [
-		Fmt.arg(args7[0], Bool.Display.fmt),
-		Fmt.arg(args7[1], Bool.Display.fmt),
-		Fmt.arg(args7[2], Bool.Display.fmt),
-		Fmt.arg(args7[3], Bool.Display.fmt),
-		Fmt.arg(args7[4], Bool.Display.fmt),
-		Fmt.arg(args7[5], Bool.Display.fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args8, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v4);
-	return;
+	}
 }
-function traits(): undefined {
+export function traits(): undefined {
 	const vt = impl3;
 	const value3: DynType<{
 		"value"(arg0: unknown): number;
@@ -963,7 +1196,7 @@ function traits(): undefined {
 			"value"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -973,6 +1206,7 @@ function traits(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::trait_corners::Holder<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -994,7 +1228,7 @@ function traits(): undefined {
 			"value"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value3);
@@ -1083,6 +1317,7 @@ function traits(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1091,6 +1326,7 @@ function traits(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1123,6 +1359,7 @@ function traits(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1131,6 +1368,7 @@ function traits(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1140,6 +1378,7 @@ function traits(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1149,6 +1388,7 @@ function traits(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1157,6 +1397,7 @@ function traits(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1262,6 +1503,7 @@ function traits(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u16, u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1337,6 +1579,7 @@ function traits(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1349,6 +1592,7 @@ function traits(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1360,6 +1604,7 @@ function traits(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1409,6 +1654,7 @@ function traits(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::rcs::rc::Rc<u32>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1470,6 +1716,7 @@ function traits(): undefined {
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1496,6 +1743,7 @@ function traits(): undefined {
 													align: 4,
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "u32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1681,7 +1929,7 @@ function traits(): undefined {
 		}
 	}
 }
-function trackedObjects(): undefined {
+export function trackedObjects(): undefined {
 	const tracked: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = (value3: number, caller0: LocationType, traitCaller: LocationType): undefined => {
@@ -1738,6 +1986,7 @@ function trackedObjects(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1792,6 +2041,7 @@ function trackedObjects(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "testground::trait_corners::tracked_objects::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1821,6 +2071,7 @@ function trackedObjects(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1849,6 +2100,7 @@ function trackedObjects(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::trait_corners::tracked_objects::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1893,11 +2145,19 @@ export interface impl4_Output<T> extends TypeLambda {
 	readonly target: [T, this["arguments"][0]];
 }
 export function impl4<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint;
+	"combinedLayout"<U_>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U_) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: [T, U]) => void) | undefined) | undefined;
 } {
-	const record2 = { combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint => {
-		return combinedLayout(arg0, layout0, required0, drop0, drop1);
-	} };
+	const record2 = {
+		combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint => {
+			return combinedLayout(arg0, layout0, required0, drop0, drop1);
+		},
+		Output_drop: <U>(drop?: (value: U) => void): ((value: [T, U]) => void) | undefined => {
+			return (value: [T, U]): void => {
+				dropGlue9(value, drop0, drop);
+			};
+		}
+	};
 	return record2;
 }
 export function impl5<T>(dictionary1: {
@@ -1908,6 +2168,7 @@ export function impl5<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
 	"sorted"(arg0: T[]): T[];
 	"label"(): string;
@@ -1935,10 +2196,18 @@ export function impl6<
 	Other
 >(layout0: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void): {
 	"pairLayout"<Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, drop2?: (value: Value) => void): number | bigint;
+	readonly Pair_drop?: (<Other>(drop0?: (value: Other) => void) => ((value: [Left, Other]) => void) | undefined) | undefined;
 } {
-	const record4 = { pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, drop3?: (value: Value) => void): number | bigint => {
-		return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
-	} };
+	const record4 = {
+		pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, drop3?: (value: Value) => void): number | bigint => {
+			return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
+		},
+		Pair_drop: <Other>(drop_2?: (value: Other) => void): ((value: [Left, Other]) => void) | undefined => {
+			return (value: [Left, Other]): void => {
+				dropGlue10(value, drop0, drop_2);
+			};
+		}
+	};
 	return record4;
 }
 export interface impl7_Pair<
@@ -1986,10 +2255,16 @@ export function impl7<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: [Name, Value]) => void) | undefined) | undefined;
 } {
 	const record5 = {
 		tag: (arg0: Tagged<Name, Count>): Name => {
 			return tag<Name, Count>(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		Pair_drop: <Value>(drop_3?: (value: Value) => void): ((value: [Name, Value]) => void) | undefined => {
+			return (value: [Name, Value]): void => {
+				dropGlue11(value, drop0, drop_3);
+			};
 		},
 		pair_0: <Value>(dictionary5: {
 			readonly clone: (value: Value, at?: LocationType) => Value;

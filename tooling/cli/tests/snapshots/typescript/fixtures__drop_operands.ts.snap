@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, Result, Unit, ref, deref, Never, Location, Future } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, RustStringType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_operands.rs", 31, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_operands.rs", 36, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_operands.rs", 102, 18);
@@ -293,14 +293,14 @@ function takeBorrowed(value: Noisy, borrowed: Noisy, count2: number): undefined 
 		}
 	}
 }
-function fallible(fail: boolean): Result<number, RustString> {
+function fallible(fail: boolean): ResultType<number, RustStringType> {
 	if (fail) {
 		return err(RustString.toString("failed", Str.Display));
 	} else {
 		return ok(7);
 	}
 }
-function earlyReturn(fail: boolean): Result<number, RustString> {
+function earlyReturn(fail: boolean): ResultType<number, RustStringType> {
 	const value: Noisy = { 0: "held" } satisfies Noisy;
 	let live = true;
 	{
@@ -313,7 +313,7 @@ function earlyReturn(fail: boolean): Result<number, RustString> {
 			{
 				let unwound = false;
 				try {
-					const try_: Result<number, RustString> = fallible(fail);
+					const try_: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_.ok) {
 						return err(try_.error);
 					}
@@ -342,7 +342,7 @@ function earlyReturn(fail: boolean): Result<number, RustString> {
 			{
 				let unwound2 = false;
 				try {
-					const try_2: Result<number, RustString> = fallible(fail);
+					const try_2: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_2.ok) {
 						return err(try_2.error);
 					}
@@ -371,7 +371,7 @@ function earlyReturn(fail: boolean): Result<number, RustString> {
 			{
 				let unwound3 = false;
 				try {
-					const try_3: Result<number, RustString> = fallible(fail);
+					const try_3: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_3.ok) {
 						return err(try_3.error);
 					}
@@ -601,7 +601,7 @@ function laterOperandsComplete(): undefined {
 		}
 	}
 }
-function interleavedEarlyReturn(fail: boolean): Result<undefined, RustString> {
+function interleavedEarlyReturn(fail: boolean): ResultType<undefined, RustStringType> {
 	let tmp!: Noisy | undefined;
 	{
 		let unwound2 = false;
@@ -616,7 +616,7 @@ function interleavedEarlyReturn(fail: boolean): Result<undefined, RustString> {
 					const t: Noisy = make("interleaved temporary");
 					tmp = t;
 					const s: Noisy = t;
-					const try_: Result<number, RustString> = fallible(fail);
+					const try_: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_.ok) {
 						return err(try_.error);
 					}
@@ -658,8 +658,8 @@ function interleavedEarlyReturn(fail: boolean): Result<undefined, RustString> {
 	}
 	return ok(void 0);
 }
-function awaitedOperand(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+function awaitedOperand(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let tmp!: Noisy | undefined;
 		{
 			let unwound2 = false;
@@ -675,18 +675,18 @@ function awaitedOperand(): Future<undefined> {
 						tmp = t;
 						const s: Noisy = t;
 						let v!: number;
-						let patternValue: Future<number> = Future.ready(9);
+						let patternValue: FutureType<number> = Future.ready(9);
 						let matched: boolean = false;
-						let __awaitee!: Future<number>;
+						let __awaitee!: FutureType<number>;
 						if (!matched && (__awaitee = patternValue, true)) {
 							matched = true;
-							let polled!: Poll<number>;
+							let polled!: PollType<number>;
 							while (true) {
-								polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee;
-								}, (value: Future<number>) => {
+								}, (value: FutureType<number>) => {
 									__awaitee = value;
 								}), _taskContext, panicSite2);
 								if (polled.tag !== "Pending") {
@@ -884,10 +884,10 @@ function overwrite(value: Noisy): undefined {
 	}
 	return;
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let v!: Arguments;
-		const args: [Result<number, RustString>] = [earlyReturn(false)] satisfies [Result<number, RustString>];
+		const args: [ResultType<number, RustStringType>] = [earlyReturn(false)] satisfies [ResultType<number, RustStringType>];
 		const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v = Fmt.compose(["", "\n"], args2, [{
 			arg: 0,
@@ -902,7 +902,7 @@ export function mainFuture(): Future<undefined> {
 		}]);
 		print(v);
 		let v2!: Arguments;
-		const args3: [Result<number, RustString>] = [earlyReturn(true)] satisfies [Result<number, RustString>];
+		const args3: [ResultType<number, RustStringType>] = [earlyReturn(true)] satisfies [ResultType<number, RustStringType>];
 		const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["", "\n"], args4, [{
 			arg: 0,
@@ -917,7 +917,7 @@ export function mainFuture(): Future<undefined> {
 		}]);
 		print(v2);
 		let v3!: Arguments;
-		const args5: [Result<undefined, RustString>] = [interleavedEarlyReturn(true)] satisfies [Result<undefined, RustString>];
+		const args5: [ResultType<undefined, RustStringType>] = [interleavedEarlyReturn(true)] satisfies [ResultType<undefined, RustStringType>];
 		const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v3 = Fmt.compose(["interleaved ", "\n"], args6, [{
 			arg: 0,
@@ -932,7 +932,7 @@ export function mainFuture(): Future<undefined> {
 		}]);
 		print(v3);
 		let v4!: Arguments;
-		const args7: [Result<undefined, RustString>] = [interleavedEarlyReturn(false)] satisfies [Result<undefined, RustString>];
+		const args7: [ResultType<undefined, RustStringType>] = [interleavedEarlyReturn(false)] satisfies [ResultType<undefined, RustStringType>];
 		const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["interleaved ", "\n"], args8, [{
 			arg: 0,
@@ -947,21 +947,21 @@ export function mainFuture(): Future<undefined> {
 		}]);
 		print(v4);
 		laterOperandsComplete();
-		let patternValue: Future<undefined> = awaitedOperand();
+		let patternValue: FutureType<undefined> = awaitedOperand();
 		let matched: boolean = false;
-		let __awaitee!: Future<undefined>;
+		let __awaitee!: FutureType<undefined>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
 				let unwound = false;
 				try {
 					matched = true;
-					let polled!: Poll<undefined>;
+					let polled!: PollType<undefined>;
 					while (true) {
-						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<undefined>) => {
+						}, (value: FutureType<undefined>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite3);
 						if (polled.tag !== "Pending") {

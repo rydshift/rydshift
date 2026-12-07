@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, RustString, Fmt, print, Thread, Vec, panicArguments, panicLiteral, unwinding, Result, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, TryLockErrorType, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 40, 35);
 const panicSite1 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 65, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 86, 36);
@@ -16,43 +16,43 @@ const panicSite8 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 123, 32
 const panicSite9 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 124, 5);
 const panicSite10 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 130, 29);
 const panicSite11 = Location.at("tooling/fixtures/src/sync_poisoning.rs", 131, 5);
-function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: TryLockError<MutexGuard<number>>): void {
+function dropGlue1(value: TryLockErrorType<MutexGuardType<number>>): void {
 	if (value.tag === "Poisoned") {
 		dropGlue0(value[0]);
 	}
 }
-function dropGlue2(value: PoisonError<RwLockWriteGuard<number>>): void {
+function dropGlue2(value: PoisonErrorType<RwLockWriteGuardType<number>>): void {
 	RwLockWriteGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: PoisonError<MutexGuard<Loud>>): void {
+function dropGlue4(value: PoisonErrorType<MutexGuardType<Loud>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue3(value: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>>): void {
+function dropGlue3(value: ResultType<MutexGuardType<Loud>, PoisonErrorType<MutexGuardType<Loud>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue4(value.error);
 	}
 }
-function dropGlue5(value: PoisonError<MutexGuard<number[]>>): void {
+function dropGlue5(value: PoisonErrorType<MutexGuardType<number[]>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue6(value: TryLockError<MutexGuard<number[]>>): void {
+function dropGlue6(value: TryLockErrorType<MutexGuardType<number[]>>): void {
 	if (value.tag === "Poisoned") {
 		dropGlue5(value[0]);
 	}
 }
-function dropGlue7(value: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>): void {
+function dropGlue7(value: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue6(value.error);
 	}
 }
-function dropGlue8(value: PoisonError<RwLockReadGuard<number>>): void {
+function dropGlue8(value: PoisonErrorType<RwLockReadGuardType<number>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
 function dropGlue9(value: Witness): void {
@@ -67,9 +67,9 @@ function dropGlue11(value: Reader): void {
 function dropGlue12(value: LoudWitness): void {
 	drop_4(value);
 }
-function tryLockKind<T>(error: TryLockError<T>, drop0?: (value: T) => void): string {
+function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
 	let matched: boolean = false;
-	let poisoned!: PoisonError<T>;
+	let poisoned!: PoisonErrorType<T>;
 	if (!matched && true && error.tag === "Poisoned" && (poisoned = error[0], true)) {
 		matched = true;
 		const _held: T = PoisonError.getRef(poisoned);
@@ -82,11 +82,11 @@ function tryLockKind<T>(error: TryLockError<T>, drop0?: (value: T) => void): str
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Witness = {
-	0: Mutex<number>;
+	0: MutexType<number>;
 };
 export function drop(self: Witness): undefined {
 	let v!: Arguments;
-	const args: [boolean, Mutex<number>] = [Thread.panicking(), self[0]] satisfies [boolean, Mutex<number>];
+	const args: [boolean, MutexType<number>] = [Thread.panicking(), self[0]] satisfies [boolean, MutexType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"drop sees ",
@@ -114,9 +114,9 @@ export function drop(self: Witness): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let patternValue: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
+	let patternValue: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(self[0]);
 	let matched: boolean = false;
-	let guard!: MutexGuard<number>;
+	let guard!: MutexGuardType<number>;
 	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
 		{
 			let unwound = false;
@@ -150,14 +150,14 @@ export function drop(self: Witness): undefined {
 			}
 		}
 	}
-	let error!: PoisonError<MutexGuard<number>>;
+	let error!: PoisonErrorType<MutexGuardType<number>>;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		{
 			let unwound2 = false;
 			try {
 				matched = true;
 				let v3!: Arguments;
-				const args5: [PoisonError<MutexGuard<number>>, PoisonError<MutexGuard<number>>] = [error, error] satisfies [PoisonError<MutexGuard<number>>, PoisonError<MutexGuard<number>>];
+				const args5: [PoisonErrorType<MutexGuardType<number>>, PoisonErrorType<MutexGuardType<number>>] = [error, error] satisfies [PoisonErrorType<MutexGuardType<number>>, PoisonErrorType<MutexGuardType<number>>];
 				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[1], PoisonError.Display.fmt)] satisfies Argument[];
 				v3 = Fmt.compose([
 					"err ",
@@ -201,9 +201,9 @@ export function drop(self: Witness): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let patternValue2: Result<MutexGuard<number>, TryLockError<MutexGuard<number>>> = Mutex.tryLock(self[0]);
+	let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(self[0]);
 	let matched2: boolean = false;
-	let guard2!: MutexGuard<number>;
+	let guard2!: MutexGuardType<number>;
 	if (!matched2 && true && patternValue2.ok && (guard2 = patternValue2.value, true)) {
 		{
 			let unwound3 = false;
@@ -237,20 +237,20 @@ export function drop(self: Witness): undefined {
 			}
 		}
 	}
-	let error2!: TryLockError<MutexGuard<number>>;
+	let error2!: TryLockErrorType<MutexGuardType<number>>;
 	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
 		{
 			let unwound4 = false;
 			try {
 				matched2 = true;
 				let v5!: Arguments;
-				const args9: [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>, string] = [
+				const args9: [TryLockErrorType<MutexGuardType<number>>, TryLockErrorType<MutexGuardType<number>>, string] = [
 					error2,
 					error2,
-					tryLockKind<MutexGuard<number>>(error2, (value: MutexGuard<number>): void => {
+					tryLockKind<MutexGuardType<number>>(error2, (value: MutexGuardType<number>): void => {
 						MutexGuard.drop(value);
 					})
-				] satisfies [TryLockError<MutexGuard<number>>, TryLockError<MutexGuard<number>>, string];
+				] satisfies [TryLockErrorType<MutexGuardType<number>>, TryLockErrorType<MutexGuardType<number>>, string];
 				const args10: Argument[] = [
 					Fmt.arg(args9[0], TryLockError.Debug.fmt),
 					Fmt.arg(args9[1], TryLockError.Display.fmt),
@@ -314,7 +314,7 @@ export function drop(self: Witness): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v6!: Arguments;
-	const args11: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+	const args11: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["after ", "\n"], args12, [{
 		arg: 0,
@@ -331,11 +331,11 @@ export function drop(self: Witness): undefined {
 	return;
 }
 type Locker = {
-	0: Mutex<number>;
+	0: MutexType<number>;
 };
 export function drop_2(self: Locker): undefined {
-	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
-	let v!: MutexGuard<number>;
+	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(self[0]);
+	let v!: MutexGuardType<number>;
 	{
 		let unwound = false;
 		try {
@@ -356,7 +356,7 @@ export function drop_2(self: Locker): undefined {
 			}
 		}
 	}
-	const guard: MutexGuard<number> = v;
+	const guard: MutexGuardType<number> = v;
 	let live = true;
 	{
 		let unwound2 = false;
@@ -379,7 +379,7 @@ export function drop_2(self: Locker): undefined {
 			live = false;
 			MutexGuard.drop(guard);
 			let v3!: Arguments;
-			const args3: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+			const args3: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["locker leaves ", "\n"], args4, [{
 				arg: 0,
@@ -412,11 +412,11 @@ export function drop_2(self: Locker): undefined {
 	}
 }
 type Reader = {
-	0: RwLock<number>;
+	0: RwLockType<number>;
 };
 export function drop_3(self: Reader): undefined {
 	let v!: Arguments;
-	const args: [boolean, RwLock<number>] = [Thread.panicking(), self[0]] satisfies [boolean, RwLock<number>];
+	const args: [boolean, RwLockType<number>] = [Thread.panicking(), self[0]] satisfies [boolean, RwLockType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"reader sees ",
@@ -444,9 +444,9 @@ export function drop_3(self: Reader): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let patternValue: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(self[0]);
+	let patternValue: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(self[0]);
 	let matched: boolean = false;
-	let guard!: RwLockWriteGuard<number>;
+	let guard!: RwLockWriteGuardType<number>;
 	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
 		{
 			let unwound = false;
@@ -481,14 +481,14 @@ export function drop_3(self: Reader): undefined {
 			}
 		}
 	}
-	let error!: PoisonError<RwLockWriteGuard<number>>;
+	let error!: PoisonErrorType<RwLockWriteGuardType<number>>;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		{
 			let unwound2 = false;
 			try {
 				matched = true;
 				let v3!: Arguments;
-				const args5: [PoisonError<RwLockWriteGuard<number>>, PoisonError<RwLockWriteGuard<number>>] = [error, error] satisfies [PoisonError<RwLockWriteGuard<number>>, PoisonError<RwLockWriteGuard<number>>];
+				const args5: [PoisonErrorType<RwLockWriteGuardType<number>>, PoisonErrorType<RwLockWriteGuardType<number>>] = [error, error] satisfies [PoisonErrorType<RwLockWriteGuardType<number>>, PoisonErrorType<RwLockWriteGuardType<number>>];
 				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[1], PoisonError.Display.fmt)] satisfies Argument[];
 				v3 = Fmt.compose([
 					"write err ",
@@ -533,21 +533,21 @@ export function drop_3(self: Reader): undefined {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Loud = {};
-export function fmt(self: Loud, _formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, _formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	panicArguments(Fmt.compose(["loud"], [], []), panicSite1);
 	return Never.unreachable();
 }
 type LoudWitness = {
-	0: Mutex<Loud>;
+	0: MutexType<Loud>;
 };
 export function drop_4(self: LoudWitness): undefined {
-	let tmp!: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> | undefined;
+	let tmp!: ResultType<MutexGuardType<Loud>, PoisonErrorType<MutexGuardType<Loud>>> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> = Mutex.lock(self[0]);
+			const t: ResultType<MutexGuardType<Loud>, PoisonErrorType<MutexGuardType<Loud>>> = Mutex.lock(self[0]);
 			tmp = t;
-			let patternValue: Result<MutexGuard<Loud>, PoisonError<MutexGuard<Loud>>> = t;
+			let patternValue: ResultType<MutexGuardType<Loud>, PoisonErrorType<MutexGuardType<Loud>>> = t;
 			let matched: boolean = false;
 			if (!matched && true && patternValue.ok && true) {
 				matched = true;
@@ -593,17 +593,18 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const values: Mutex<number[]> = Mutex.new(Vec.made([1, 2] satisfies number[], {
+	const values: MutexType<number[]> = Mutex.new(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v2!: Arguments;
-	const args3: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
+	const args3: [MutexType<number[]>] = [values] satisfies [MutexType<number[]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -617,8 +618,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const operand: Result<MutexGuard<number[]>, PoisonError<MutexGuard<number[]>>> = Mutex.lock(values);
-	let v3!: MutexGuard<number[]>;
+	const operand: ResultType<MutexGuardType<number[]>, PoisonErrorType<MutexGuardType<number[]>>> = Mutex.lock(values);
+	let v3!: MutexGuardType<number[]>;
 	{
 		let unwound = false;
 		try {
@@ -639,12 +640,12 @@ export function main(): undefined {
 			}
 		}
 	}
-	const _guard: MutexGuard<number[]> = v3;
+	const _guard: MutexGuardType<number[]> = v3;
 	{
 		let unwound4 = false;
 		try {
 			let v4!: Arguments;
-			const args5: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
+			const args5: [MutexType<number[]>] = [values] satisfies [MutexType<number[]>];
 			const args6: Argument[] = [Fmt.arg(args5[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["", "\n"], args6, [{
 				arg: 0,
@@ -658,7 +659,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			let temporary!: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>;
+			let temporary!: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>>;
 			let live = false;
 			let moved = false;
 			{
@@ -666,13 +667,13 @@ export function main(): undefined {
 				try {
 					temporary = Mutex.tryLock(values);
 					live = true;
-					let patternValue: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>> = temporary;
+					let patternValue: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>> = temporary;
 					let matched: boolean = false;
 					if (!matched && true && patternValue.ok && true) {
 						matched = true;
 						print(Fmt.compose(["locked twice\n"], [], []));
 					}
-					let error!: TryLockError<MutexGuard<number[]>>;
+					let error!: TryLockErrorType<MutexGuardType<number[]>>;
 					if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 						{
 							let unwound2 = false;
@@ -680,13 +681,13 @@ export function main(): undefined {
 								matched = true;
 								moved = true;
 								let v5!: Arguments;
-								const args7: [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>, string] = [
+								const args7: [TryLockErrorType<MutexGuardType<number[]>>, TryLockErrorType<MutexGuardType<number[]>>, string] = [
 									error,
 									error,
-									tryLockKind<MutexGuard<number[]>>(error, (value: MutexGuard<number[]>): void => {
+									tryLockKind<MutexGuardType<number[]>>(error, (value: MutexGuardType<number[]>): void => {
 										MutexGuard.drop(value);
 									})
-								] satisfies [TryLockError<MutexGuard<number[]>>, TryLockError<MutexGuard<number[]>>, string];
+								] satisfies [TryLockErrorType<MutexGuardType<number[]>>, TryLockErrorType<MutexGuardType<number[]>>, string];
 								const args8: Argument[] = [
 									Fmt.arg(args7[0], TryLockError.Debug.fmt),
 									Fmt.arg(args7[1], TryLockError.Display.fmt),
@@ -790,7 +791,7 @@ export function main(): undefined {
 		}
 	}
 	let v6!: Arguments;
-	const args9: [Result<number[], PoisonError<number[]>>] = [Mutex.intoInner(values)] satisfies [Result<number[], PoisonError<number[]>>];
+	const args9: [ResultType<number[], PoisonErrorType<number[]>>] = [Mutex.intoInner(values)] satisfies [ResultType<number[], PoisonErrorType<number[]>>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Vec.Debug(I32.Debug), PoisonError.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -804,9 +805,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const lock: RwLock<number> = RwLock.new(5);
-	const operand2: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
-	let v7!: RwLockWriteGuard<number>;
+	const lock: RwLockType<number> = RwLock.new(5);
+	const operand2: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(lock);
+	let v7!: RwLockWriteGuardType<number>;
 	{
 		let unwound5 = false;
 		try {
@@ -827,12 +828,12 @@ export function main(): undefined {
 			}
 		}
 	}
-	const _writer: RwLockWriteGuard<number> = v7;
+	const _writer: RwLockWriteGuardType<number> = v7;
 	{
 		let unwound6 = false;
 		try {
 			let v8!: Arguments;
-			const args11: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args11: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 			const args12: Argument[] = [Fmt.arg(args11[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v8 = Fmt.compose(["", "\n"], args12, [{
 				arg: 0,
@@ -858,8 +859,8 @@ export function main(): undefined {
 			}
 		}
 	}
-	const operand3: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
-	let v9!: RwLockReadGuard<number>;
+	const operand3: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>> = RwLock.read(lock);
+	let v9!: RwLockReadGuardType<number>;
 	{
 		let unwound7 = false;
 		try {
@@ -880,12 +881,12 @@ export function main(): undefined {
 			}
 		}
 	}
-	const _reader: RwLockReadGuard<number> = v9;
+	const _reader: RwLockReadGuardType<number> = v9;
 	{
 		let unwound8 = false;
 		try {
 			let v10!: Arguments;
-			const args13: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args13: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 			const args14: Argument[] = [Fmt.arg(args13[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v10 = Fmt.compose(["", "\n"], args14, [{
 				arg: 0,
@@ -912,7 +913,7 @@ export function main(): undefined {
 		}
 	}
 	let v11!: Arguments;
-	const args15: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+	const args15: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -929,13 +930,13 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
-	const mutex: Mutex<number> = Mutex.new(4);
+	const mutex: MutexType<number> = Mutex.new(4);
 	const _witness: Witness = { 0: mutex } satisfies Witness;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(mutex);
-			let v!: MutexGuard<number>;
+			const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
+			let v!: MutexGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -956,7 +957,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 					}
 				}
 			}
-			const _guard: MutexGuard<number> = v;
+			const _guard: MutexGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -988,7 +989,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseGuardTakenWhileUnwinding(): undefined {
-	const mutex: Mutex<number> = Mutex.new(1);
+	const mutex: MutexType<number> = Mutex.new(1);
 	const _witness: Witness = { 0: mutex } satisfies Witness;
 	{
 		let unwound2 = false;
@@ -1025,13 +1026,13 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseRwlockPoisonedByWriter(): undefined {
-	const lock: RwLock<number> = RwLock.new(7);
+	const lock: RwLockType<number> = RwLock.new(7);
 	const _reader: Reader = { 0: lock } satisfies Reader;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
-			let v!: RwLockWriteGuard<number>;
+			const operand: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(lock);
+			let v!: RwLockWriteGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -1052,7 +1053,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 					}
 				}
 			}
-			const _writer: RwLockWriteGuard<number> = v;
+			const _writer: RwLockWriteGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -1084,13 +1085,13 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseRwlockNeverPoisonedByReader(): undefined {
-	const lock: RwLock<number> = RwLock.new(3);
+	const lock: RwLockType<number> = RwLock.new(3);
 	const _reader: Reader = { 0: lock } satisfies Reader;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
-			let v!: RwLockReadGuard<number>;
+			const operand: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>> = RwLock.read(lock);
+			let v!: RwLockReadGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -1111,7 +1112,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 					}
 				}
 			}
-			const _read: RwLockReadGuard<number> = v;
+			const _read: RwLockReadGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -1143,14 +1144,14 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseMutexPoisonedByDebug(): undefined {
-	const mutex: Mutex<Loud> = Mutex.new({} satisfies Loud);
+	const mutex: MutexType<Loud> = Mutex.new({} satisfies Loud);
 	const _witness: LoudWitness = { 0: mutex } satisfies LoudWitness;
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [Mutex<Loud>] = [mutex] satisfies [Mutex<Loud>];
+			const args: [MutexType<Loud>] = [mutex] satisfies [MutexType<Loud>];
 			const args2: Argument[] = [Fmt.arg(args[0], Mutex.Debug(impl3).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -1164,9 +1165,9 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 				debugHex: null
 			}]);
 			v = RustString.format(v2);
-			const text: RustString = v;
+			const text: RustStringType = v;
 			let v3!: Arguments;
-			const args3: [RustString] = [text] satisfies [RustString];
+			const args3: [RustStringType] = [text] satisfies [RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -1194,6 +1195,6 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 		}
 	}
 }
-export const impl3 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

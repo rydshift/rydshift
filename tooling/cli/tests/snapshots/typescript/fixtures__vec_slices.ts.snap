@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Cmp, some, unwinding, Option, Result, Range, RangeFrom, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, SpliceIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, SpliceIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/vec_slices.rs", 30, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/vec_slices.rs", 34, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/vec_slices.rs", 55, 12);
@@ -16,7 +16,7 @@ function dropGlue0(value: SearchKey): void {
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue2(value: Option<Noisy>): void {
+function dropGlue2(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
@@ -30,7 +30,7 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function clone(self: Point): Point {
@@ -75,7 +75,7 @@ export function cmp(self: SearchKey, other: SearchKey): OrderingType {
 export function eq2(self: SearchKey, other: SearchKey): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: SearchKey, other: SearchKey): Option<OrderingType> {
+export function partialCmp(self: SearchKey, other: SearchKey): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function drop_2(self: SearchKey): undefined {
@@ -115,6 +115,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::vec_slices::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -181,6 +182,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -190,6 +192,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -199,6 +202,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -214,6 +218,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -242,7 +247,7 @@ export function main(): undefined {
 	print(v4);
 	let first!: Point;
 	let rest!: Point[] | SliceMut<Point>;
-	let patternValue: Option<[Point, Point[] | SliceMut<Point>]> = Vec.splitFirstMutObjects(points);
+	let patternValue: OptionType<[Point, Point[] | SliceMut<Point>]> = Vec.splitFirstMutObjects(points);
 	if (true && patternValue !== null && true && (first = patternValue[0], true) && (rest = patternValue[1], true)) {
 		first.x = 0;
 		let v5!: Arguments;
@@ -329,7 +334,7 @@ export function main(): undefined {
 		} satisfies Point
 	] satisfies Point[], impl1, panicSite2);
 	let middle!: Point[] | SliceMut<Point>;
-	let patternValue2: Option<Point[] | SliceMut<Point>> = Vec.getMutRange(points, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed) => {
+	let patternValue2: OptionType<Point[] | SliceMut<Point>> = Vec.getMutRange(points, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
 	}));
 	if (true && patternValue2 !== null && (middle = patternValue2, true)) {
@@ -360,6 +365,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -375,6 +381,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -395,9 +402,9 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number[] | SliceMut<number>>] = [Vec.getRange(numbers, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed2) => {
+	const args21: [OptionType<number[] | SliceMut<number>>] = [Vec.getRange(numbers, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed2) => {
 		return IntegerCrossing.narrowHybrid(crossed2);
-	}))] satisfies [Option<number[] | SliceMut<number>>];
+	}))] satisfies [OptionType<number[] | SliceMut<number>>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -419,13 +426,13 @@ export function main(): undefined {
 			const s: number[] | SliceMut<number> = numbers;
 			const t: SearchKey = { 0: 7 } satisfies SearchKey;
 			tmp = t;
-			const args23: [Result<number | bigint, number | bigint>] = [Result.mapErr(Result.map(Vec.binarySearchByKey(s, t, (number_3: number): SearchKey => {
+			const args23: [ResultType<number | bigint, number | bigint>] = [Result.mapErr(Result.map(Vec.binarySearchByKey(s, t, (number_3: number): SearchKey => {
 				return { 0: number_3 } satisfies SearchKey;
 			}, impl6, dropGlue0), (crossed3) => {
 				return IntegerCrossing.wideHybrid(crossed3);
 			}), (crossed4) => {
 				return IntegerCrossing.wideHybrid(crossed4);
-			})] satisfies [Result<number | bigint, number | bigint>];
+			})] satisfies [ResultType<number | bigint, number | bigint>];
 			const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 			v12 = Fmt.compose(["", "\n"], args24, [{
 				arg: 0,
@@ -498,6 +505,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -558,6 +566,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -686,6 +695,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::vec_slices::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -751,7 +761,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v20);
-			let drained: Iter<Noisy> = Vec.drain(noisy, RangeFull.new(), dropGlue1);
+			let drained: IterType<Noisy> = Vec.drain(noisy, RangeFull.new(), dropGlue1);
 			let live4 = true;
 			{
 				let unwound9 = false;
@@ -841,6 +851,7 @@ export function main(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::vec_slices::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -931,21 +942,21 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { clone: (arg0: Point, _at?: Location) => {
+export const impl1 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl8 = { eq: (arg0: SearchKey, arg1: SearchKey, _at?: Location) => {
+export const impl8 = { eq: (arg0: SearchKey, arg1: SearchKey, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl9 = { partialCmp: (arg0: SearchKey, arg1: SearchKey, _at?: Location) => {
+export const impl9 = { partialCmp: (arg0: SearchKey, arg1: SearchKey, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl6 = { cmp: (arg0: SearchKey, arg1: SearchKey) => {
+export const impl6 = { cmp: (arg0: SearchKey, arg1: SearchKey): OrderingType => {
 	return cmp(arg0, arg1);
 } };

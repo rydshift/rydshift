@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, RefRecord, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, RefRecord, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, NulErrorType, FromVecWithNulErrorType, IntoStringErrorType, FromBytesWithNulErrorType, FromBytesUntilNulErrorType, OptionType, ResultType, Arguments, Argument, RangeFromType, Ref, RcType, Utf8ErrorType, FormatterType, OrderingType, RangeFullType, SliceMut, RustStringType, HasherType, DefaultHasherType, CowType, CStrBytes, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/c_text.rs", 51, 11);
 const panicSite1 = Location.at("tooling/testground/src/c_text.rs", 55, 11);
@@ -18,17 +18,17 @@ const panicSite10 = Location.at("tooling/testground/src/c_text.rs", 97, 11);
 const panicSite11 = Location.at("tooling/testground/src/c_text.rs", 101, 21);
 const panicSite12 = Location.at("tooling/testground/src/c_text.rs", 130, 48);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite13 = Location.at("tooling/testground/src/c_text.rs", 396, 37);
-const panicSite14 = Location.at("tooling/testground/src/c_text.rs", 396, 49);
-const panicSite15 = Location.at("tooling/testground/src/c_text.rs", 396, 61);
-const panicSite16 = Location.at("tooling/testground/src/c_text.rs", 399, 39);
-const panicSite17 = Location.at("tooling/testground/src/c_text.rs", 401, 58);
-const panicSite18 = Location.at("tooling/testground/src/c_text.rs", 414, 15);
-const panicSite19 = Location.at("tooling/testground/src/c_text.rs", 442, 17);
-const panicSite20 = Location.at("tooling/testground/src/c_text.rs", 443, 27);
-const panicSite21 = Location.at("tooling/testground/src/c_text.rs", 450, 17);
-const panicSite22 = Location.at("tooling/testground/src/c_text.rs", 457, 27);
-const panicSite23 = Location.at("tooling/testground/src/c_text.rs", 463, 27);
+const panicSite13 = Location.at("tooling/testground/src/c_text.rs", 403, 37);
+const panicSite14 = Location.at("tooling/testground/src/c_text.rs", 403, 49);
+const panicSite15 = Location.at("tooling/testground/src/c_text.rs", 403, 61);
+const panicSite16 = Location.at("tooling/testground/src/c_text.rs", 406, 39);
+const panicSite17 = Location.at("tooling/testground/src/c_text.rs", 408, 58);
+const panicSite18 = Location.at("tooling/testground/src/c_text.rs", 421, 15);
+const panicSite19 = Location.at("tooling/testground/src/c_text.rs", 449, 17);
+const panicSite20 = Location.at("tooling/testground/src/c_text.rs", 450, 27);
+const panicSite21 = Location.at("tooling/testground/src/c_text.rs", 457, 17);
+const panicSite22 = Location.at("tooling/testground/src/c_text.rs", 464, 27);
+const panicSite23 = Location.at("tooling/testground/src/c_text.rs", 470, 27);
 function dropGlue0<
 	T,
 	E
@@ -72,14 +72,14 @@ function dropGlue1<
 function dropGlue2(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -102,7 +102,7 @@ function shown<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function ordered<T>(left: T, right: T, dictionary1: {
+export function ordered<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -110,20 +110,22 @@ function ordered<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): OrderingType {
 	return dictionary1.cmp(left, right);
 }
-function equal<
+export function equal<
 	T,
 	U
 >(left: T, right: U, dictionary2: {
 	readonly eq: (left: T, right: U, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): boolean {
 	return RefRecord.sharedPartialEq(dictionary2).eq(left, right);
 }
-function viewed<T>(value: T, dictionary1: {
+export function viewed<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[];
 }, drop0?: (value: T) => void): number | bigint {
 	{
@@ -147,7 +149,7 @@ function viewed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowed<T>(value: T, dictionary1: {
+export function borrowed<T>(value: T, dictionary1: {
 	"borrow"(value: T): number[];
 }, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
@@ -168,28 +170,28 @@ function borrowed<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function dereferenced<T>(value: T, dictionary1: {
+export function dereferenced<T>(value: T, dictionary1: {
 	"deref"(value: T): number[];
 } & {
 	readonly Target_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return CStr.isEmpty(dictionary1.deref(value));
 }
-function indexed<T>(value: T, dictionary1: {
+export function indexed<T>(value: T, dictionary1: {
 	readonly index: (left: T, right: RangeFullType, at?: LocationType) => number[];
 } & {
 	readonly Output_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): number[] {
 	return dictionary1.index(value, RangeFull.new(), panicSite0);
 }
-function tail<T>(value: T, from: number | bigint, dictionary1: {
+export function tail<T>(value: T, from: number | bigint, dictionary1: {
 	readonly index: (left: T, right: RangeFromType<number | bigint>, at?: LocationType) => number[];
 } & {
 	readonly Output_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): number[] {
 	return dictionary1.index(value, RangeFrom.new<number | bigint>(from, Usize.MAX), panicSite1);
 }
-function stepped<I>(bytes: I, dictionary1: {
+export function stepped<I>(bytes: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -288,12 +290,13 @@ function stepped<I>(bytes: I, dictionary1: {
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: number) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): number[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 								size: 1,
 								align: 1,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u8",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -306,6 +309,7 @@ function stepped<I>(bytes: I, dictionary1: {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -490,7 +494,7 @@ function stepped<I>(bytes: I, dictionary1: {
 		}
 	}
 }
-function made<T>(value: T, dictionary1: {
+export function made<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number[];
 }, drop0?: (value: T) => void): ResultType<number[], NulErrorType> {
 	let live = true;
@@ -520,7 +524,7 @@ function made<T>(value: T, dictionary1: {
 		}
 	}
 }
-function defaulted<T>(dictionary1: {
+export function defaulted<T>(dictionary1: {
 	readonly default: () => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -571,7 +575,7 @@ function defaulted<T>(dictionary1: {
 	}
 	return v;
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -624,7 +628,7 @@ function cloned<T>(value: T, dictionary1: {
 	}
 	return v;
 }
-function ownedCopy<
+export function ownedCopy<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: ({
@@ -638,7 +642,7 @@ function ownedCopy<
 }, drop0?: (value: T) => void): Associated0 {
 	return dictionary1.toOwned(value);
 }
-function converted<T>(value: number[], dictionary1: {
+export function converted<T>(value: number[], dictionary1: {
 	readonly from: (value: number[], at?: LocationType) => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -689,7 +693,7 @@ function converted<T>(value: number[], dictionary1: {
 	}
 	return v;
 }
-function intoBytes<T>(value: T, dictionary1: {
+export function intoBytes<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number[];
 }, drop0?: (value: T) => void): number[] {
 	let live = true;
@@ -719,7 +723,7 @@ function intoBytes<T>(value: T, dictionary1: {
 		}
 	}
 }
-function tried<
+export function tried<
 	T,
 	E
 >(value: number[], dictionary2: {
@@ -773,7 +777,7 @@ function tried<
 	}
 	return v;
 }
-function parsed<
+export function parsed<
 	T,
 	E
 >(text: string, dictionary2: {
@@ -829,8 +833,12 @@ function parsed<
 	}
 	return v;
 }
-function reported<E>(error: E, dictionary1: {
+export function reported<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: E) => string;
+} & {
+	readonly cause: (value: E) => OptionType<DynType<ErrorVtable>>;
 }, dictionary2: {
 	"fmt"(value: E, formatter: FormatterType): unknown;
 }, dictionary3: {
@@ -889,7 +897,7 @@ function reported<E>(error: E, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function madeOfText(): undefined {
+export function madeOfText(): undefined {
 	const owned: number[] = Result.unwrapOr(CStr.newOfText("hello"), CStr.Default.default());
 	let v!: Arguments;
 	const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, number[]] = [
@@ -950,6 +958,7 @@ function madeOfText(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -989,6 +998,7 @@ function madeOfText(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1166,7 +1176,7 @@ function madeOfText(): undefined {
 		print(v9);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: ResultType<number[], NulErrorType> = CStr.newOfVec({ into: (value: number[], at?: LocationType) => {
 		return value;
@@ -1175,6 +1185,7 @@ function madeOfText(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1233,7 +1244,7 @@ function madeOfText(): undefined {
 		print(v11);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const parsed2: ResultType<number[], NulErrorType> = CStr.FromStr.fromStr("parsed");
 	let v12!: Arguments;
@@ -1251,7 +1262,7 @@ function madeOfText(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_40403), void 0, {
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_43370), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1262,6 +1273,7 @@ function madeOfText(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::num::nonzero::NonZero<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1283,7 +1295,7 @@ function madeOfText(): undefined {
 	print(v13);
 	return;
 }
-function takenApart(): undefined {
+export function takenApart(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		98,
 		121,
@@ -1539,7 +1551,7 @@ function takenApart(): undefined {
 	print(v7);
 	return;
 }
-function readAsText(): undefined {
+export function readAsText(): undefined {
 	const valid: number[] = CStr.literal([
 		116,
 		101,
@@ -1822,9 +1834,47 @@ function readAsText(): undefined {
 		}]);
 		print(v6);
 		let v7!: Arguments;
-		const args13: [Utf8ErrorType, OptionType<RustStringType>] = [CStr.utf8Error(error), Option.map({ source: (value: IntoStringErrorType) => {
-			return IntoStringError.Error.source(value);
-		} }.source(error), (source: DynType<ErrorVtable>): RustStringType => {
+		const args13: [Utf8ErrorType, OptionType<RustStringType>] = [CStr.utf8Error(error), Option.map({
+			source: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			},
+			description: (value: IntoStringErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			}
+		}.source(error), (source: DynType<ErrorVtable>): RustStringType => {
 			return RustString.toString(source, Dyn.Display as {
 				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 			});
@@ -1856,10 +1906,86 @@ function readAsText(): undefined {
 			debugHex: null
 		}]);
 		print(v7);
-		let v8!: Arguments;
-		const args15: [number[]] = [CStr.intoCString(error)] satisfies [number[]];
-		const args16: Argument[] = [Fmt.arg(args15[0], CStr.Debug.fmt)] satisfies Argument[];
-		v8 = Fmt.compose(["", "\n"], args16, [{
+		let source2!: DynType<ErrorVtable>;
+		let patternValue2: OptionType<DynType<ErrorVtable>> = {
+			source: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			},
+			description: (value: IntoStringErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			}
+		}.source(error);
+		if (true && patternValue2 !== null && (source2 = patternValue2, true)) {
+			let v8!: Arguments;
+			const s: number | bigint = Dyn.layout(source2).size;
+			const object_: DynType<ErrorVtable> = source2;
+			const identity = "[identity]";
+			const args15: [number | bigint, OptionType<Utf8ErrorType>] = [s, Dyn.holdsError<Utf8ErrorType>(object_.data, object_.layout, identity) ? some(object_.data) : null] satisfies [number | bigint, OptionType<Utf8ErrorType>];
+			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Option.Debug(Utf8Error.Debug).fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		}
+		let v9!: Arguments;
+		const args17: [number[]] = [CStr.intoCString(error)] satisfies [number[]];
+		const args18: Argument[] = [Fmt.arg(args17[0], CStr.Debug.fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["", "\n"], args18, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -1870,10 +1996,10 @@ function readAsText(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v8);
+		print(v9);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const text2: RustStringType = Result.unwrapOr(CStr.intoRustString(CStr.toOwned(CStr.literal([
 		102,
@@ -1882,23 +2008,23 @@ function readAsText(): undefined {
 		101,
 		0
 	]))), RustString.new());
-	let v9!: Arguments;
-	const args17: [number | bigint, number | bigint, RustStringType] = [
+	let v10!: Arguments;
+	const args19: [number | bigint, number | bigint, RustStringType] = [
 		IntegerCrossing.wideHybrid(RustString.len(text2)),
 		IntegerCrossing.wideHybrid(RustString.capacity(text2)),
 		text2
 	] satisfies [number | bigint, number | bigint, RustStringType];
-	const args18: Argument[] = [
-		Fmt.arg(args17[2], RustString.Display.fmt),
-		Fmt.arg(args17[0], Usize.Display.fmt),
-		Fmt.arg(args17[1], Usize.Display.fmt)
+	const args20: Argument[] = [
+		Fmt.arg(args19[2], RustString.Display.fmt),
+		Fmt.arg(args19[0], Usize.Display.fmt),
+		Fmt.arg(args19[1], Usize.Display.fmt)
 	] satisfies Argument[];
-	v9 = Fmt.compose([
+	v10 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		"\n"
-	], args18, [
+	], args20, [
 		{
 			arg: 0,
 			fill: " ",
@@ -1933,29 +2059,14 @@ function readAsText(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v9);
-	let v10!: Arguments;
-	const args19: [ResultType<RustStringType, IntoStringErrorType>] = [CStr.intoRustString(CStr.toOwned(CStr.literal([
+	print(v10);
+	let v11!: Arguments;
+	const args21: [ResultType<RustStringType, IntoStringErrorType>] = [CStr.intoRustString(CStr.toOwned(CStr.literal([
 		116,
 		114,
 		121,
 		0
 	])))] satisfies [ResultType<RustStringType, IntoStringErrorType>];
-	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(RustString.Debug, IntoStringError.Debug).fmt)] satisfies Argument[];
-	v10 = Fmt.compose(["", "\n"], args20, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v10);
-	let v11!: Arguments;
-	const args21: [ResultType<RustStringType, IntoStringErrorType>] = [CStr.intoRustString(CStr.toOwned(invalid))] satisfies [ResultType<RustStringType, IntoStringErrorType>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(RustString.Debug, IntoStringError.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -1969,9 +2080,24 @@ function readAsText(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
+	let v12!: Arguments;
+	const args23: [ResultType<RustStringType, IntoStringErrorType>] = [CStr.intoRustString(CStr.toOwned(invalid))] satisfies [ResultType<RustStringType, IntoStringErrorType>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(RustString.Debug, IntoStringError.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
 	return;
 }
-function madeOfBytes(): undefined {
+export function madeOfBytes(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number[], FromBytesWithNulErrorType<number | bigint>>] = [Result.mapErr(CStr.fromBytesWithNul([
 		111,
@@ -2230,6 +2356,7 @@ function madeOfBytes(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2274,7 +2401,7 @@ function madeOfBytes(): undefined {
 		print(v10);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	loop: for (const item of [Vec.made(Vec.toVec([
 		105,
@@ -2290,6 +2417,7 @@ function madeOfBytes(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2303,6 +2431,7 @@ function madeOfBytes(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2378,7 +2507,7 @@ function madeOfBytes(): undefined {
 	}
 	return;
 }
-function held(): undefined {
+export function held(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		104,
 		101,
@@ -2785,7 +2914,7 @@ function held(): undefined {
 		}
 	}
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		115,
 		97,
@@ -3090,7 +3219,7 @@ function compared(): undefined {
 	print(v6);
 	return;
 }
-function throughBounds(): undefined {
+export function throughBounds(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		98,
 		111,
@@ -3430,6 +3559,7 @@ function throughBounds(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3440,6 +3570,7 @@ function throughBounds(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3458,6 +3589,7 @@ function throughBounds(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3758,6 +3890,7 @@ function throughBounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3810,9 +3943,17 @@ function throughBounds(): undefined {
 	let patternValue: ResultType<number[], NulErrorType> = CStr.newOfText("x\0");
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v18!: Arguments;
-		const args35: [RustStringType] = [reported<NulErrorType>(error, { source: (value: NulErrorType) => {
-			return NulError.Error.source(value);
-		} }, NulError.Display, NulError.Debug)] satisfies [RustStringType];
+		const args35: [RustStringType] = [reported<NulErrorType>(error, {
+			source: (value: NulErrorType) => {
+				return null;
+			},
+			description: (value: NulErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: NulErrorType) => {
+				return null;
+			}
+		}, NulError.Display, NulError.Debug)] satisfies [RustStringType];
 		const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
 		v18 = Fmt.compose(["", "\n"], args36, [{
 			arg: 0,
@@ -3831,9 +3972,47 @@ function throughBounds(): undefined {
 	let patternValue2: ResultType<RustStringType, IntoStringErrorType> = CStr.intoRustString(CStr.toOwned(CStr.literal([255, 0])));
 	if (true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
 		let v19!: Arguments;
-		const args37: [RustStringType] = [reported<IntoStringErrorType>(error2, { source: (value: IntoStringErrorType) => {
-			return IntoStringError.Error.source(value);
-		} }, IntoStringError.Display, IntoStringError.Debug)] satisfies [RustStringType];
+		const args37: [RustStringType] = [reported<IntoStringErrorType>(error2, {
+			source: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			},
+			description: (value: IntoStringErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: IntoStringErrorType) => {
+				return IntoStringError.source(value, {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 8,
+						bytes: 1,
+						start: 0n,
+						end: 1n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "core::str::error::Utf8Error",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				});
+			}
+		}, IntoStringError.Display, IntoStringError.Debug)] satisfies [RustStringType];
 		const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt)] satisfies Argument[];
 		v19 = Fmt.compose(["", "\n"], args38, [{
 			arg: 0,
@@ -3856,9 +4035,17 @@ function throughBounds(): undefined {
 	});
 	if (true && !patternValue3.ok && (error3 = { ...patternValue3.error }, true)) {
 		let v20!: Arguments;
-		const args39: [RustStringType] = [reported<FromBytesWithNulErrorType<number | bigint>>(error3, { source: (value: FromBytesWithNulErrorType<number | bigint>) => {
-			return FromBytesWithNulError.Error.source(value);
-		} }, FromBytesWithNulError.Display, FromBytesWithNulError.Debug)] satisfies [RustStringType];
+		const args39: [RustStringType] = [reported<FromBytesWithNulErrorType<number | bigint>>(error3, {
+			source: (value: FromBytesWithNulErrorType<number | bigint>) => {
+				return null;
+			},
+			description: (value: FromBytesWithNulErrorType<number | bigint>) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: FromBytesWithNulErrorType<number | bigint>) => {
+				return null;
+			}
+		}, FromBytesWithNulError.Display, FromBytesWithNulError.Debug)] satisfies [RustStringType];
 		const args40: Argument[] = [Fmt.arg(args39[0], RustString.Display.fmt)] satisfies Argument[];
 		v20 = Fmt.compose(["", "\n"], args40, [{
 			arg: 0,
@@ -3877,9 +4064,17 @@ function throughBounds(): undefined {
 	let patternValue4: ResultType<number[], FromBytesUntilNulErrorType> = CStr.fromBytesUntilNul([]);
 	if (true && !patternValue4.ok && (error4 = patternValue4.error, true)) {
 		let v21!: Arguments;
-		const args41: [RustStringType] = [reported<FromBytesUntilNulErrorType>(error4, { source: (value: FromBytesUntilNulErrorType) => {
-			return FromBytesUntilNulError.Error.source(value);
-		} }, FromBytesUntilNulError.Display, FromBytesUntilNulError.Debug)] satisfies [RustStringType];
+		const args41: [RustStringType] = [reported<FromBytesUntilNulErrorType>(error4, {
+			source: (value: FromBytesUntilNulErrorType) => {
+				return null;
+			},
+			description: (value: FromBytesUntilNulErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: FromBytesUntilNulErrorType) => {
+				return null;
+			}
+		}, FromBytesUntilNulError.Display, FromBytesUntilNulError.Debug)] satisfies [RustStringType];
 		const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
 		v21 = Fmt.compose(["", "\n"], args42, [{
 			arg: 0,
@@ -3900,15 +4095,24 @@ function throughBounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
 	if (true && !patternValue5.ok && (error5 = patternValue5.error, true)) {
 		let v22!: Arguments;
-		const args43: [RustStringType] = [reported<FromVecWithNulErrorType>(error5, { source: (value: FromVecWithNulErrorType) => {
-			return FromVecWithNulError.Error.source(value);
-		} }, FromVecWithNulError.Display, FromVecWithNulError.Debug)] satisfies [RustStringType];
+		const args43: [RustStringType] = [reported<FromVecWithNulErrorType>(error5, {
+			source: (value: FromVecWithNulErrorType) => {
+				return null;
+			},
+			description: (value: FromVecWithNulErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: FromVecWithNulErrorType) => {
+				return null;
+			}
+		}, FromVecWithNulError.Display, FromVecWithNulError.Debug)] satisfies [RustStringType];
 		const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
 		v22 = Fmt.compose(["", "\n"], args44, [{
 			arg: 0,
@@ -3926,9 +4130,17 @@ function throughBounds(): undefined {
 	let error6!: NulErrorType;
 	let patternValue6: ResultType<number[], NulErrorType> = CStr.newOfText("dyn\0");
 	if (true && !patternValue6.ok && (error6 = patternValue6.error, true)) {
-		const vt = { source: (value: NulErrorType) => {
-			return NulError.Error.source(value);
-		} };
+		const vt = {
+			source: (value: NulErrorType) => {
+				return null;
+			},
+			description: (value: NulErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: NulErrorType) => {
+				return null;
+			}
+		};
 		const boxed: DynType<ErrorVtable> = {
 			data: error6,
 			layout: {
@@ -3942,6 +4154,7 @@ function throughBounds(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::ffi::c_str::NulError",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4026,6 +4239,7 @@ function throughBounds(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "core::ffi::c_str::Display<'_>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4055,7 +4269,7 @@ function throughBounds(): undefined {
 	print(v24);
 	return;
 }
-function indexedAndStepped(): undefined {
+export function indexedAndStepped(): undefined {
 	const text: number[] = CStr.literal([
 		104,
 		101,
@@ -4242,6 +4456,7 @@ function indexedAndStepped(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4442,7 +4657,7 @@ function indexedAndStepped(): undefined {
 		97,
 		112,
 		0
-	])), pointed$[crate]_43325));
+	])), pointed$[crate]_46331));
 	let v12!: Arguments;
 	const args21: [RustStringType, RustStringType] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
 		115,
@@ -4633,17 +4848,17 @@ export function panicCaseNotNulTerminated(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_40403: {
+const pointed$[crate]_43370: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 }["call"] = (argument0_: number): OptionType<number> => {
 	return ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(argument0_);
 };
-Island.registerValue("[crate]:40403", pointed$[crate]_40403);
-const pointed$[crate]_43325: {
+Island.registerValue("[crate]:43370", pointed$[crate]_43370);
+const pointed$[crate]_46331: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: number): string => {
 	return Char.fromU8(argument0_);
 };
-Island.registerValue("[crate]:43325", pointed$[crate]_43325);
+Island.registerValue("[crate]:46331", pointed$[crate]_46331);

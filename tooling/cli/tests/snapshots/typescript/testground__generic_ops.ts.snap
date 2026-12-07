@@ -46,7 +46,7 @@ const panicSite37 = Location.at("tooling/testground/src/generic_ops.rs", 431, 5)
 const panicSite38 = Location.at("tooling/testground/src/generic_ops.rs", 466, 11);
 const panicSite39 = Location.at("tooling/testground/src/generic_ops.rs", 476, 32);
 const panicSite40 = Location.at("tooling/testground/src/generic_ops.rs", 478, 30);
-type Vector = {
+export type Vector = {
 	x: number;
 	y: number;
 };
@@ -114,7 +114,7 @@ export function divAssign(self: Vector, scale: number): undefined {
 	self.y = I32.div(self.y, scale, panicSite17);
 	return;
 }
-type Flags = {
+export type Flags = {
 	0: number;
 };
 export function clone2(self: Flags): Flags {
@@ -150,7 +150,7 @@ export function bitxorAssign(self: Flags, other: Flags): undefined {
 	self[0] = U8.bitXor(self[0], value2);
 	return;
 }
-function difference<T>(left: T, right: T, dictionary1: {
+export function difference<T>(left: T, right: T, dictionary1: {
 	readonly sub: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -208,7 +208,7 @@ function difference<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function quotient<T>(left: T, right: T, dictionary1: {
+export function quotient<T>(left: T, right: T, dictionary1: {
 	readonly div: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -225,7 +225,7 @@ function quotient<T>(left: T, right: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right), panicSite21), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right), panicSite22)] satisfies [T, T];
 }
-function masked<T>(left: T, right: T, dictionary1: {
+export function masked<T>(left: T, right: T, dictionary1: {
 	readonly bitand: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -250,7 +250,7 @@ function masked<T>(left: T, right: T, dictionary1: {
 		dictionary3.bitxor(dictionary4.clone(left), dictionary4.clone(right), panicSite25)
 	] satisfies [T, T, T];
 }
-function shifted<T>(value2: T, dictionary1: {
+export function shifted<T>(value2: T, dictionary1: {
 	readonly shl: (left: T, right: number, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -267,7 +267,7 @@ function shifted<T>(value2: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.shl(dictionary3.clone(value2), 2, panicSite26), dictionary2.shr(dictionary3.clone(value2), 1, panicSite27)] satisfies [T, T];
 }
-function inverted<T>(value2: T, dictionary1: {
+export function inverted<T>(value2: T, dictionary1: {
 	readonly not: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -299,7 +299,7 @@ function inverted<T>(value2: T, dictionary1: {
 		}
 	}
 }
-function negated<T>(value2: T, dictionary1: {
+export function negated<T>(value2: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -331,7 +331,7 @@ function negated<T>(value2: T, dictionary1: {
 		}
 	}
 }
-function accumulate<T>(start: T, step: T, dictionary1: {
+export function accumulate<T>(start: T, step: T, dictionary1: {
 	"addAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
 }, dictionary2: {
 	"subAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
@@ -362,7 +362,7 @@ function accumulate<T>(start: T, step: T, dictionary1: {
 	}), dictionary4.clone(start));
 	return dictionary4.clone(total);
 }
-function operators(): undefined {
+export function operators(): undefined {
 	const first: Vector = {
 		x: 7,
 		y: -4
@@ -1004,20 +1004,22 @@ function operators(): undefined {
 	print(v6);
 	return;
 }
-export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Self, {
+export type BumpRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
 	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
-}, {
+};
+export type BumpObjectRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
 	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
-}>, drop0?: (value: Self) => void): undefined {
+};
+export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Self, BumpObjectRecord<Self>, BumpRecord<Self>>, drop0?: (value: Self) => void): undefined {
 	dictionary1.bump(self);
 	dictionary1.bump(self);
 	return;
 }
-type Counter = {
+export type Counter = {
 	count: number;
 	label: RustStringType;
 };
@@ -1056,7 +1058,7 @@ export function bump2(self: Ref<number>): undefined {
 export function level2(self: number): number {
 	return self;
 }
-function replaceWith<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): undefined {
+export function replaceWith<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -1088,20 +1090,12 @@ function replaceWith<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void)
 		}
 	}
 }
-function bumpThrough<T>(value2: T | Ref<T>, dictionary1: {
-	"bump"(arg0: T | Ref<T>): undefined;
-	"level"(arg0: T): number;
-	"bumpTwice"(arg0: T | Ref<T>): undefined;
-}, drop0?: (value: T) => void): number {
+export function bumpThrough<T>(value2: T | Ref<T>, dictionary1: BumpRecord<T>, drop0?: (value: T) => void): number {
 	dictionary1.bump(value2);
 	dictionary1.bumpTwice(value2);
 	return dictionary1.level(deref(value2));
 }
-function makeAndBump<T>(dictionary1: {
-	"bump"(arg0: T | Ref<T>): undefined;
-	"level"(arg0: T): number;
-	"bumpTwice"(arg0: T | Ref<T>): undefined;
-}, dictionary2: {
+export function makeAndBump<T>(dictionary1: BumpRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	let made: T = dictionary2.default();
@@ -1142,7 +1136,7 @@ function makeAndBump<T>(dictionary1: {
 		}
 	}
 }
-function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
+export function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
 	const place: [T, T] = pair.v;
 	v = ref(() => {
@@ -1152,7 +1146,7 @@ function firstOf<T>(pair: Ref<[T, T]>, drop0?: (value: T) => void): T | Ref<T> {
 	});
 	return v;
 }
-function pick<T>(left: T | Ref<T>, right: T | Ref<T>, first: boolean, drop0?: (value: T) => void): T | Ref<T> {
+export function pick<T>(left: T | Ref<T>, right: T | Ref<T>, first: boolean, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
 	const c: boolean = first;
 	let v4!: T | Ref<T>;
@@ -1166,11 +1160,11 @@ function pick<T>(left: T | Ref<T>, right: T | Ref<T>, first: boolean, drop0?: (v
 	v = v4;
 	return v;
 }
-function swapThem<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
+export function swapThem<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
 	Mem.swapThrough(left, right);
 	return;
 }
-function replaceIt<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): T {
+export function replaceIt<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -1199,12 +1193,12 @@ function replaceIt<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void): 
 		}
 	}
 }
-function takeIt<T>(slot: T | Ref<T>, dictionary1: {
+export function takeIt<T>(slot: T | Ref<T>, dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	return Mem.replaceThrough(slot, dictionary1.default());
 }
-function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
+export function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -1219,7 +1213,7 @@ function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
 	}
 	return;
 }
-function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => void): boolean {
+export function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => void): boolean {
 	let live = true;
 	{
 		let unwound = false;
@@ -1262,7 +1256,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => 
 		}
 	}
 }
-function twice<
+export function twice<
 	T,
 	Parameter1 extends {
 		"call"(arg0: T | Ref<T>, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -1299,13 +1293,27 @@ function twice<
 		}
 	}
 }
-type Selected = {};
+export type SelectRecord<
+	Self,
+	Associated0
+> = {
+	"select"(arg0: Self, arg1: Associated0 | Ref<Associated0>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SelectObjectRecord<
+	Self,
+	Associated0
+> = {
+	"select"(arg0: Self, arg1: Associated0 | Ref<Associated0>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Selected = {};
 export function select(self: Selected, value2: number[]): number[] {
 	let v!: number[];
 	v = value2;
 	return v;
 }
-function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
+export function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 	"select"(arg0: S, arg1: number[]): number[];
 	readonly Item_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: S) => void): undefined {
@@ -1314,6 +1322,7 @@ function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1321,18 +1330,44 @@ function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 	Mem.replaceArray(dictionary1.select(select2, value2), value3);
 	return;
 }
-type FirstSlice = {};
+export type ChangeSliceRecord<
+	Self,
+	T
+> = {
+	"change"(arg0: Self, arg1: T | Ref<T>): undefined;
+};
+export type ChangeSliceObjectRecord<
+	Self,
+	T
+> = {
+	"change"(arg0: Self, arg1: T | Ref<T>): undefined;
+};
+export type FirstSlice = {};
 export function change(self: FirstSlice, value2: number[] | SliceMut<number>): undefined {
 	Vec.indexMut(value2, IntegerCrossing.narrowHybrid(0), panicSite35).v = 9;
 	return;
 }
-function changeSlice<C>(change2: C, value2: number[] | SliceMut<number>, dictionary1: {
+export function changeSlice<C>(change2: C, value2: number[] | SliceMut<number>, dictionary1: {
 	"change"(arg0: C, arg1: number[] | SliceMut<number>): undefined;
 }, drop0?: (value: C) => void): undefined {
 	dictionary1.change(change2, value2);
 	return;
 }
-type SliceArray = {
+export type SliceValueRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SliceValueObjectRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SliceArray = {
 	0: number[];
 };
 export function value(self: SliceArray): number[] | SliceMut<number> {
@@ -1341,20 +1376,20 @@ export function value(self: SliceArray): number[] | SliceMut<number> {
 	v = Vec.sliceMut(slice, 0, Vec.len(slice));
 	return v;
 }
-function changeSliceValue<V>(value2: V | Ref<V>, dictionary1: {
+export function changeSliceValue<V>(value2: V | Ref<V>, dictionary1: {
 	"value"(arg0: V | Ref<V>): number[] | SliceMut<number>;
-	readonly Item_drop?: ((value: number[]) => void) | undefined;
+	readonly Item_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: V) => void): undefined {
 	Vec.indexMut(dictionary1.value(value2), IntegerCrossing.narrowHybrid(1), panicSite36).v = 8;
 	return;
 }
-function counter(count: number, label: string): Counter {
+export function counter(count: number, label: string): Counter {
 	return {
 		count,
 		label: RustString.from(label)
 	} satisfies Counter;
 }
-function references(): undefined {
+export function references(): undefined {
 	let number_: number = 1;
 	replaceWith<number>(ref(() => {
 		return number_;
@@ -1911,6 +1946,7 @@ function references(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::generic_ops::Counter",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1922,6 +1958,7 @@ function references(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2029,7 +2066,7 @@ function references(): undefined {
 	});
 	twice<Counter, {
 		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
-	}["call"]>(held2, pointed$[crate]_115172);
+	}["call"]>(held2, pointed$[crate]_122640);
 	let selected: number[] = Vec.made([
 		1,
 		2,
@@ -2039,6 +2076,7 @@ function references(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2266,9 +2304,9 @@ export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<nu
 export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>): number[] | SliceMut<number> => {
 	return value(deref(arg0));
 } };
-const pointed$[crate]_115172: {
+const pointed$[crate]_122640: {
 	"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl33.bump(argument0);
 };
-Island.registerValue("[crate]:115172", pointed$[crate]_115172);
+Island.registerValue("[crate]:122640", pointed$[crate]_122640);

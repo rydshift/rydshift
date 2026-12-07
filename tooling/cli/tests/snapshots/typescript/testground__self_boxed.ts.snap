@@ -1,0 +1,1855 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Char, Fmt, Dyn, print, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, deref as mirrorDeref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, Ref, FormatterType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/self_boxed.rs", 23, 9);
+const panicSite1 = Location.at("tooling/testground/src/self_boxed.rs", 31, 10);
+const panicSite2 = Location.at("tooling/testground/src/self_boxed.rs", 36, 16);
+const panicSite3 = Location.at("tooling/testground/src/self_boxed.rs", 36, 24);
+const panicSite4 = Location.at("tooling/testground/src/self_boxed.rs", 36, 9);
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite5 = Location.at("tooling/testground/src/self_boxed.rs", 79, 44);
+const panicSite6 = Location.at("tooling/testground/src/self_boxed.rs", 89, 44);
+const panicSite7 = Location.at("tooling/testground/src/self_boxed.rs", 111, 24);
+const panicSite8 = Location.at("tooling/testground/src/self_boxed.rs", 159, 14);
+const panicSite9 = Location.at("tooling/testground/src/self_boxed.rs", 159, 22);
+const panicSite10 = Location.at("tooling/testground/src/self_boxed.rs", 163, 35);
+function dropGlue0<T>(value: Scaled<T>, drop0?: (value: T) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2(value: OptionType<DynType<Odd>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+function dropGlue3(value: OptionType<DynType<Even>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+function dropGlue4(value: DynType<Shape>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+export type Shape = {
+	"area"(arg0: unknown): number;
+	"cloneBox"(arg0: unknown): DynType<Shape>;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"cloneBox"(arg0: unknown): DynType<Shape>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	"cloneBox"(arg0: Self): DynType<Shape>;
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+	"cloneBox"(arg0: Self): DynType<Shape>;
+};
+export type Square = {
+	0: number;
+};
+export function clone(self: Square): Square {
+	return { 0: U32.Clone.clone(self[0]) } satisfies Square;
+}
+export function area(self: Square): number {
+	return U32.mul(self[0], self[0], panicSite0);
+}
+export function cloneBox(self: Square): DynType<Shape> {
+	let v!: DynType<Shape>;
+	const vt = impl1;
+	v = {
+		data: impl0.clone(self),
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::self_boxed::Square",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt
+		}
+	};
+	return v;
+}
+export type Scaled<T> = {
+	0: T;
+	1: number;
+};
+export function clone2<T>(self: Scaled<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): Scaled<T> {
+	const held: T = dictionary1.clone(self[0], panicSite1);
+	let s!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = U32.Clone.clone(self[1]);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		0: held,
+		1: s
+	} satisfies Scaled<T>;
+}
+export function area2<T>(self: Scaled<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	readonly into: (value: T, at?: LocationType) => number;
+}, drop0?: (value: T) => void): number {
+	return U32.mul(dictionary2.into(dictionary1.clone(self[0], panicSite2), panicSite3), self[1], panicSite4);
+}
+export function cloneBox2<T>(self: Scaled<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	readonly into: (value: T, at?: LocationType) => number;
+}, layout0: SortLayout, drop0?: (value: T) => void): DynType<Shape> {
+	let v!: DynType<Shape>;
+	const vt = impl3<T>(dictionary1, dictionary2, layout0, drop0);
+	v = {
+		data: impl2<T>(dictionary1, drop0).clone(self),
+		layout: Layouts.structure([layout0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}], false, {
+			repr: {},
+			hidesNiche: false,
+			copy: false,
+			freeze: [layout0],
+			dropFree: [layout0],
+			name: [
+				"testground::self_boxed::Scaled<",
+				layout0,
+				">"
+			]
+		}),
+		vtable: {
+			...vt,
+			Shape: vt,
+			[Dyn.DROP_GLUE]: (value: Scaled<T>): void => {
+				dropGlue0(value, drop0);
+			}
+		}
+	};
+	return v;
+}
+export type Counted = {
+	"count"(arg0: unknown): number | bigint;
+	"again"(arg0: unknown): DynType<Counted>;
+} & {
+	readonly Counted: {
+		"count"(arg0: unknown): number | bigint;
+		"again"(arg0: unknown): DynType<Counted>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type CountedRecord<Self> = {
+	"count"(arg0: Self): number | bigint;
+	"again"(arg0: Self): DynType<Counted>;
+};
+export type CountedObjectRecord<Self> = {
+	"count"(arg0: Self): number | bigint;
+	"again"(arg0: Self): DynType<Counted>;
+};
+export function count<T>(self: T[], dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self));
+}
+export function again<T>(self: T[], dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): DynType<Counted> {
+	let v!: DynType<Counted>;
+	let doubled: T[] = Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			Vec.extend(doubled, Iter.cloned(Vec.iter(self), dictionary1));
+			live = false;
+			const vt = impl4<T>(dictionary1, dictionary2, layout0, drop0);
+			v = {
+				data: doubled,
+				layout: Layouts.laid({
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					}
+				}, false, true, false, [
+					"alloc::vec::Vec<",
+					layout0,
+					">"
+				]),
+				vtable: {
+					...vt,
+					Counted: vt,
+					[Dyn.DROP_GLUE]: (value: T[]): void => {
+						dropGlue1(value, drop0);
+					}
+				}
+			};
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(doubled, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(doubled, drop0);
+				}
+			}
+		}
+	}
+	return v;
+}
+export type Even = {
+	"value"(arg0: unknown): number;
+	"next"(arg0: unknown): OptionType<DynType<Odd>>;
+} & {
+	readonly Even: {
+		"value"(arg0: unknown): number;
+		"next"(arg0: unknown): OptionType<DynType<Odd>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type EvenRecord<Self> = {
+	"value"(arg0: Self): number;
+	"next"(arg0: Self): OptionType<DynType<Odd>>;
+};
+export type EvenObjectRecord<Self> = {
+	"value"(arg0: Self): number;
+	"next"(arg0: Self): OptionType<DynType<Odd>>;
+};
+export type Odd = {
+	"value"(arg0: unknown): number;
+	"next"(arg0: unknown): OptionType<DynType<Even>>;
+} & {
+	readonly Odd: {
+		"value"(arg0: unknown): number;
+		"next"(arg0: unknown): OptionType<DynType<Even>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type OddRecord<Self> = {
+	"value"(arg0: Self): number;
+	"next"(arg0: Self): OptionType<DynType<Even>>;
+};
+export type OddObjectRecord<Self> = {
+	"value"(arg0: Self): number;
+	"next"(arg0: Self): OptionType<DynType<Even>>;
+};
+export type Step = {
+	0: number;
+};
+export function value(self: Step): number {
+	return self[0];
+}
+export function next(self: Step): OptionType<DynType<Odd>> {
+	const s: boolean = self[0] < 5;
+	const self2: Step = self;
+	return Option.boolThen(s, (): DynType<Odd> => {
+		const vt = impl6;
+		return {
+			data: { 0: U32.add(self2[0], 1, panicSite5) } satisfies Step,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "testground::self_boxed::Step",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Odd: vt
+			}
+		};
+	});
+}
+export function value2(self: Step): number {
+	return self[0];
+}
+export function next2(self: Step): OptionType<DynType<Even>> {
+	const s: boolean = self[0] < 5;
+	const self2: Step = self;
+	return Option.boolThen(s, (): DynType<Even> => {
+		const vt = impl5;
+		return {
+			data: { 0: U32.add(self2[0], 1, panicSite6) } satisfies Step,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "testground::self_boxed::Step",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Even: vt
+			}
+		};
+	});
+}
+export type Nested<T> = {
+	"depth"(arg0: unknown): number | bigint;
+	"tagged"(arg0: unknown, arg1: T): [T, number | bigint];
+	"wrapped"(arg0: unknown): DynType<Nested<T>>;
+} & {
+	readonly Nested: {
+		"depth"(arg0: unknown): number | bigint;
+		"tagged"(arg0: unknown, arg1: T): [T, number | bigint];
+		"wrapped"(arg0: unknown): DynType<Nested<T>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type NestedRecord<
+	Self,
+	T
+> = {
+	"depth"(arg0: Self): number | bigint;
+	"tagged"(arg0: Self, arg1: T): [T, number | bigint];
+	"wrapped"(arg0: Self): DynType<Nested<T>>;
+};
+export type NestedObjectRecord<
+	Self,
+	T
+> = {
+	"depth"(arg0: Self): number | bigint;
+	"tagged"(arg0: Self, arg1: T): [T, number | bigint];
+	"wrapped"(arg0: Self): DynType<Nested<T>>;
+};
+export type Layer = {
+	0: number | bigint;
+};
+export function depth<T>(self: Layer, drop0?: (value: T) => void): number | bigint {
+	return self[0];
+}
+export function tagged<T>(self: Layer, tag: T, drop0?: (value: T) => void): [T, number | bigint] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: T = tag;
+			let s!: number | bigint;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return [held, s] satisfies [T, number | bigint];
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(tag);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(tag);
+					}
+				}
+			}
+		}
+	}
+}
+export function wrapped<T>(self: Layer, layout0: SortLayout, drop0?: (value: T) => void): DynType<Nested<T>> {
+	let v!: DynType<Nested<T>>;
+	const vt = impl7<T>(layout0, drop0);
+	v = {
+		data: { 0: Usize.add(self[0], 1, panicSite7) } satisfies Layer,
+		layout: {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::self_boxed::Layer",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Nested: vt
+		}
+	};
+	return v;
+}
+export type Source<$Associated0> = {
+	"first"<Associated0 = unknown>(arg0: unknown): $Associated0;
+	"rest"(arg0: unknown): DynType<Source<$Associated0>>;
+} & {
+	readonly Source: {
+		"first"<Associated0 = unknown>(arg0: unknown): $Associated0;
+		"rest"(arg0: unknown): DynType<Source<$Associated0>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"first"(arg0: Self): Associated0;
+	"rest"(arg0: Self): DynType<Source<Associated0>>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"first"(arg0: Self): Associated0;
+	"rest"(arg0: Self): DynType<Source<Associated0>>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Counting = {
+	0: number;
+};
+export function first(self: Counting): number {
+	return self[0];
+}
+export function rest(self: Counting): DynType<Source<number>> {
+	let v!: DynType<Source<number>>;
+	const vt = impl8;
+	v = {
+		data: { 0: U8.wrappingAdd(self[0], 1) } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::self_boxed::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Source: vt
+		}
+	};
+	return v;
+}
+export type NoDrop<T> = {
+	0: T;
+};
+export const NoDrop = { make: function<T>(value3: T, drop0?: (value: T) => void): NoDrop<T> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return { 0: value3 } satisfies NoDrop<T>;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value3);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value3);
+					}
+				}
+			}
+		}
+	}
+} };
+export function deref<T>(self: NoDrop<T>, drop0?: (value: T) => void): T {
+	return self[0];
+}
+export type Remaining = {
+	"remaining"(arg0: unknown): number | bigint;
+	"cloneBox"(arg0: unknown): DynType<Remaining, NoDrop<unknown>>;
+} & {
+	readonly Remaining: {
+		"remaining"(arg0: unknown): number | bigint;
+		"cloneBox"(arg0: unknown): DynType<Remaining, NoDrop<unknown>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export type RemainingRecord<Self> = {
+	"remaining"(arg0: Self): number | bigint;
+	"cloneBox"(arg0: Self): DynType<Remaining, NoDrop<unknown>>;
+};
+export type RemainingObjectRecord<Self> = {
+	"remaining"(arg0: Self): number | bigint;
+	"cloneBox"(arg0: Self): DynType<Remaining, NoDrop<unknown>>;
+};
+export function remaining<I>(self: I, dictionary0: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, drop0?: (value: I) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary2.clone(self, panicSite8), dictionary0, drop0), dictionary0.Item_drop, panicSite9));
+}
+export function cloneBox3<I>(self: I, dictionary0: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): DynType<Remaining, NoDrop<unknown>> {
+	let v!: DynType<Remaining, NoDrop<unknown>>;
+	const vt = impl11<I>(dictionary0, dictionary2, layout0, drop0);
+	v = {
+		data: NoDrop.make<I>(dictionary2.clone(self, panicSite10), drop0),
+		layout: layout0,
+		vtable: {
+			...vt,
+			Remaining: vt,
+			[Dyn.DROP_GLUE]: drop0
+		}
+	};
+	return v;
+}
+export function shortened(held: DynType<Remaining, NoDrop<unknown>>): DynType<Remaining, NoDrop<unknown>> {
+	let v!: DynType<Remaining, NoDrop<unknown>>;
+	v = held;
+	return v;
+}
+export function main(): undefined {
+	const s2: unknown = Vec.new() satisfies unknown;
+	const vt = impl1;
+	const held: DynType<Shape> = {
+		data: { 0: 3 } satisfies Square,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::self_boxed::Square",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt
+		}
+	};
+	let s!: DynType<Shape>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl3<number>(U8.Clone, { into: (value: number, at?: LocationType) => {
+				return U32.cast(value, "u8");
+			} }, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			s = {
+				data: {
+					0: 4,
+					1: 5
+				} satisfies Scaled<number>,
+				layout: {
+					size: 8,
+					align: 4,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "testground::self_boxed::Scaled<u8>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Shape: vt2
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held);
+				}
+			}
+		}
+	}
+	const shapes: DynType<Shape>[] = Vec.made([held, s] satisfies DynType<Shape>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::boxed::Box<dyn testground::self_boxed::Shape>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound17 = false;
+		try {
+			loop: for (const item of shapes) {
+				const shape: DynType<Shape> = item;
+				const dyn: DynType<Shape> = mirrorDeref(shape);
+				const copy: DynType<Shape> = dyn.vtable.cloneBox(dyn.data);
+				{
+					let unwound3 = false;
+					try {
+						let tmp!: DynType<Shape> | undefined;
+						{
+							let unwound2 = false;
+							try {
+								let v!: Arguments;
+								const dyn2: DynType<Shape> = mirrorDeref(shape);
+								const s3: number = dyn2.vtable.area(dyn2.data);
+								const dyn3: DynType<Shape> = mirrorDeref(copy);
+								const t: DynType<Shape> = dyn3.vtable.cloneBox(dyn3.data);
+								tmp = t;
+								const dyn4: DynType<Shape> = mirrorDeref(t);
+								const args: [number, number] = [s3, dyn4.vtable.area(dyn4.data)] satisfies [number, number];
+								const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+								v = Fmt.compose([
+									"area ",
+									" ",
+									"\n"
+								], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									if (tmp !== void 0) {
+										Dyn.drop(tmp);
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									if (tmp !== void 0) {
+										Dyn.drop(tmp);
+									}
+								}
+							}
+						}
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							Dyn.drop(copy);
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							Dyn.drop(copy);
+						}
+					}
+				}
+			}
+			const vt3 = impl4<string>(Char.Clone, Char.Debug, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const counted: DynType<Counted> = {
+				data: Vec.made(["a", "b"] satisfies string[], {
+					size: 4,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "char",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}),
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "alloc::vec::Vec<char>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Counted: vt3
+				}
+			};
+			{
+				let unwound16 = false;
+				try {
+					let tmp2!: DynType<Counted> | undefined;
+					let tmp3!: DynType<Counted> | undefined;
+					{
+						let unwound4 = false;
+						try {
+							let v2!: Arguments;
+							const dyn5: DynType<Counted> = mirrorDeref(counted);
+							const s4: number | bigint = dyn5.vtable.count(dyn5.data);
+							const dyn6: DynType<Counted> = mirrorDeref(counted);
+							const t2: DynType<Counted> = dyn6.vtable.again(dyn6.data);
+							tmp2 = t2;
+							const dyn7: DynType<Counted> = mirrorDeref(t2);
+							const t3: DynType<Counted> = dyn7.vtable.again(dyn7.data);
+							tmp3 = t3;
+							const dyn8: DynType<Counted> = mirrorDeref(t3);
+							const args3: [number | bigint, number | bigint] = [s4, dyn8.vtable.count(dyn8.data)] satisfies [number | bigint, number | bigint];
+							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"count ",
+								" ",
+								"\n"
+							], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								let failure!: unknown;
+								try {
+									if (tmp3 !== void 0) {
+										Dyn.drop(tmp3);
+									}
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									if (tmp2 !== void 0) {
+										Dyn.drop(tmp2);
+									}
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								let failure!: unknown;
+								try {
+									if (tmp3 !== void 0) {
+										Dyn.drop(tmp3);
+									}
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									if (tmp2 !== void 0) {
+										Dyn.drop(tmp2);
+									}
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							}
+						}
+					}
+					const vt4 = impl5;
+					let even: OptionType<DynType<Even>> = some({
+						data: { 0: 0 } satisfies Step,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							dropFree: true,
+							name: "testground::self_boxed::Step",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt4,
+							Even: vt4
+						}
+					});
+					let moved = false;
+					{
+						let unwound15 = false;
+						try {
+							loop2: while (true) {
+								let at!: DynType<Even>;
+								if (true && even !== null && (at = even, true)) {
+									{
+										let unwound9 = false;
+										try {
+											moved = true;
+											const dyn9: DynType<Even> = mirrorDeref(at);
+											const odd: OptionType<DynType<Odd>> = dyn9.vtable.next(dyn9.data);
+											let live2 = true;
+											{
+												let unwound8 = false;
+												try {
+													let v3!: Arguments;
+													const dyn10: DynType<Even> = mirrorDeref(at);
+													const args5: [number] = [dyn10.vtable.value(dyn10.data)] satisfies [number];
+													const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+													v3 = Fmt.compose(["", " "], args6, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v3);
+													live2 = false;
+													const held2: OptionType<DynType<Odd>> = odd;
+													let s5!: {
+														"call"(arg0: DynType<Odd>, caller0?: LocationType, traitCaller?: LocationType): OptionType<DynType<Even>>;
+													}["call"];
+													let live3 = true;
+													{
+														let unwound6 = false;
+														try {
+															s5 = (odd2: DynType<Odd>): OptionType<DynType<Even>> => {
+																{
+																	let unwound5 = false;
+																	try {
+																		let v4!: Arguments;
+																		const dyn11: DynType<Odd> = mirrorDeref(odd2);
+																		const args7: [number] = [dyn11.vtable.value(dyn11.data)] satisfies [number];
+																		const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+																		v4 = Fmt.compose(["", " "], args8, [{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}]);
+																		print(v4);
+																		const dyn12: DynType<Odd> = mirrorDeref(odd2);
+																		return dyn12.vtable.next(dyn12.data);
+																	} catch (thrown5) {
+																		unwound5 = true;
+																		unwinding(thrown5, () => {
+																			Dyn.drop(odd2);
+																		});
+																		throw thrown5;
+																	} finally {
+																		if (!unwound5) {
+																			Dyn.drop(odd2);
+																		}
+																	}
+																}
+															};
+															live3 = false;
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live3) {
+																	dropGlue2(held2);
+																}
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																if (live3) {
+																	dropGlue2(held2);
+																}
+															}
+														}
+													}
+													const old: OptionType<DynType<Even>> = even;
+													even = Option.andThen(held2, s5);
+													{
+														let unwound7 = false;
+														try {
+															if (old !== null) {
+																if (!moved) {
+																	Dyn.drop(old);
+																}
+															} else {
+																dropGlue3(old);
+															}
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
+																moved = false;
+															});
+															throw thrown7;
+														} finally {
+															if (!unwound7) {
+																moved = false;
+															}
+														}
+													}
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														if (live2) {
+															dropGlue2(odd);
+														}
+													});
+													throw thrown8;
+												} finally {
+													if (!unwound8) {
+														if (live2) {
+															dropGlue2(odd);
+														}
+													}
+												}
+											}
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
+												Dyn.drop(at);
+											});
+											throw thrown9;
+										} finally {
+											if (!unwound9) {
+												Dyn.drop(at);
+											}
+										}
+									}
+								} else {
+									break loop2;
+								}
+							}
+							print(Fmt.compose(["\n"], [], []));
+							const vt5 = impl7<number>({
+								size: 1,
+								align: 1,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "u8",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							const nested: DynType<Nested<number>> = {
+								data: { 0: 0 } satisfies Layer,
+								layout: {
+									size: 8,
+									align: 8,
+									copy: false,
+									freeze: true,
+									dropFree: true,
+									name: "testground::self_boxed::Layer",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt5,
+									Nested: vt5
+								}
+							};
+							{
+								let unwound14 = false;
+								try {
+									let tmp4!: DynType<Nested<number>> | undefined;
+									let tmp5!: DynType<Nested<number>> | undefined;
+									let tmp6!: DynType<Nested<number>> | undefined;
+									{
+										let unwound10 = false;
+										try {
+											let v5!: Arguments;
+											const dyn13: DynType<Nested<number>> = mirrorDeref(nested);
+											const t4: DynType<Nested<number>> = dyn13.vtable.wrapped(dyn13.data);
+											tmp4 = t4;
+											const dyn14: DynType<Nested<number>> = mirrorDeref(t4);
+											const t5: DynType<Nested<number>> = dyn14.vtable.wrapped(dyn14.data);
+											tmp5 = t5;
+											const dyn15: DynType<Nested<number>> = mirrorDeref(t5);
+											const s6: number | bigint = dyn15.vtable.depth(dyn15.data);
+											const dyn16: DynType<Nested<number>> = mirrorDeref(nested);
+											const t6: DynType<Nested<number>> = dyn16.vtable.wrapped(dyn16.data);
+											tmp6 = t6;
+											const dyn17: DynType<Nested<number>> = mirrorDeref(t6);
+											const args9: [number | bigint, [number, number | bigint]] = [s6, dyn17.vtable.tagged(dyn17.data, 7)] satisfies [number | bigint, [number, number | bigint]];
+											const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Tuple.Debug<[number, number | bigint]>([U8.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+											v5 = Fmt.compose([
+												"depth ",
+												" ",
+												"\n"
+											], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
+												let failure2!: unknown;
+												try {
+													if (tmp6 !== void 0) {
+														Dyn.drop(tmp6);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp5 !== void 0) {
+														Dyn.drop(tmp5);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												try {
+													if (tmp4 !== void 0) {
+														Dyn.drop(tmp4);
+													}
+												} catch (error5) {
+													failure2 = continued(failure2, error5);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											});
+											throw thrown10;
+										} finally {
+											if (!unwound10) {
+												let failure2!: unknown;
+												try {
+													if (tmp6 !== void 0) {
+														Dyn.drop(tmp6);
+													}
+												} catch (error3) {
+													failure2 = continued(failure2, error3);
+												}
+												try {
+													if (tmp5 !== void 0) {
+														Dyn.drop(tmp5);
+													}
+												} catch (error4) {
+													failure2 = continued(failure2, error4);
+												}
+												try {
+													if (tmp4 !== void 0) {
+														Dyn.drop(tmp4);
+													}
+												} catch (error5) {
+													failure2 = continued(failure2, error5);
+												}
+												if (failure2 !== void 0) {
+													throw continueUnwinding(failure2);
+												}
+											}
+										}
+									}
+									const vt6 = impl8;
+									const source: DynType<Source<number>> = {
+										data: { 0: 254 } satisfies Counting,
+										layout: {
+											size: 1,
+											align: 1,
+											copy: false,
+											freeze: true,
+											dropFree: true,
+											name: "testground::self_boxed::Counting",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt6,
+											Source: vt6
+										}
+									};
+									{
+										let unwound13 = false;
+										try {
+											const dyn18: DynType<Source<number>> = mirrorDeref(source);
+											const rest2: DynType<Source<number>> = dyn18.vtable.rest(dyn18.data);
+											{
+												let unwound12 = false;
+												try {
+													let tmp7!: DynType<Source<number>> | undefined;
+													{
+														let unwound11 = false;
+														try {
+															let v6!: Arguments;
+															const dyn19: DynType<Source<number>> = mirrorDeref(source);
+															const s7: number = dyn19.vtable.first(dyn19.data);
+															const dyn20: DynType<Source<number>> = mirrorDeref(rest2);
+															const s8: number = s7;
+															const s9: number = dyn20.vtable.first(dyn20.data);
+															const dyn21: DynType<Source<number>> = mirrorDeref(rest2);
+															const t7: DynType<Source<number>> = dyn21.vtable.rest(dyn21.data);
+															tmp7 = t7;
+															const dyn22: DynType<Source<number>> = mirrorDeref(t7);
+															const args11: [number, number, number] = [
+																s8,
+																s9,
+																dyn22.vtable.first(dyn22.data)
+															] satisfies [number, number, number];
+															const args12: Argument[] = [
+																Fmt.arg(args11[0], U8.Display.fmt),
+																Fmt.arg(args11[1], U8.Display.fmt),
+																Fmt.arg(args11[2], U8.Display.fmt)
+															] satisfies Argument[];
+															v6 = Fmt.compose([
+																"source ",
+																" ",
+																" ",
+																"\n"
+															], args12, [
+																{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 1,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																},
+																{
+																	arg: 2,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}
+															]);
+															print(v6);
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
+																if (tmp7 !== void 0) {
+																	Dyn.drop(tmp7);
+																}
+															});
+															throw thrown11;
+														} finally {
+															if (!unwound11) {
+																if (tmp7 !== void 0) {
+																	Dyn.drop(tmp7);
+																}
+															}
+														}
+													}
+													const vt7 = impl11<ArrayIter<number>>({
+														next: (iterator: ArrayIter<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: ArrayIter<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+																return IntegerCrossing.wideHybrid(crossed);
+															}, (crossed2) => {
+																return Option.map(crossed2, (crossed3) => {
+																	return IntegerCrossing.wideHybrid(crossed3);
+																});
+															});
+														}
+													}, Iter.cloneRustArray<number>(U8.Clone), {
+														size: 24,
+														align: 8,
+														copy: false,
+														freeze: true,
+														dropFree: false,
+														name: "core::array::iter::IntoIter<u8, 3>",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
+													const digits: DynType<Remaining, NoDrop<unknown>> = {
+														data: NoDrop.make<ArrayIter<number>>(Vec.intoIter<number>([
+															1,
+															2,
+															3
+														] satisfies number[], void 0, "positional")),
+														layout: {
+															size: 24,
+															align: 8,
+															copy: false,
+															freeze: true,
+															dropFree: false,
+															name: "core::array::iter::IntoIter<u8, 3>",
+															identity: "[identity]",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														},
+														vtable: {
+															...vt7,
+															Remaining: vt7
+														}
+													};
+													const held3: DynType<Remaining, NoDrop<unknown>> = digits;
+													const dyn23: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+														return {
+															data: held3.data[0],
+															layout: held3.layout,
+															vtable: held3.vtable
+														};
+													} }, (value: DynType<Remaining>): void => {
+														Dyn.drop(value);
+													}));
+													const again2: DynType<Remaining, NoDrop<unknown>> = dyn23.vtable.cloneBox(dyn23.data);
+													const vt8 = impl11<ArrayIter<number>>({
+														next: (iterator: ArrayIter<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: ArrayIter<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+																return IntegerCrossing.wideHybrid(crossed4);
+															}, (crossed5) => {
+																return Option.map(crossed5, (crossed6) => {
+																	return IntegerCrossing.wideHybrid(crossed6);
+																});
+															});
+														}
+													}, Iter.cloneVecArray<number>(U8.Clone), {
+														size: 32,
+														align: 8,
+														niche: {
+															offset: 0,
+															bytes: 8,
+															start: 1n,
+															end: 18446744073709551615n
+														},
+														copy: false,
+														freeze: true,
+														dropFree: false,
+														name: "alloc::vec::into_iter::IntoIter<u8>",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													});
+													const longer: DynType<Remaining, NoDrop<unknown>> = shortened({
+														data: NoDrop.make<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([4, 5] satisfies number[], {
+															size: 1,
+															align: 1,
+															copy: true,
+															freeze: true,
+															dropFree: true,
+															name: "u8",
+															identity: "[identity]",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														}), void 0, "positional")),
+														layout: {
+															size: 32,
+															align: 8,
+															niche: {
+																offset: 0,
+																bytes: 8,
+																start: 1n,
+																end: 18446744073709551615n
+															},
+															copy: false,
+															freeze: true,
+															dropFree: false,
+															name: "alloc::vec::into_iter::IntoIter<u8>",
+															identity: "[identity]",
+															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+														},
+														vtable: {
+															...vt8,
+															Remaining: vt8
+														}
+													});
+													let v7!: Arguments;
+													const held4: DynType<Remaining, NoDrop<unknown>> = digits;
+													const dyn24: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+														return {
+															data: held4.data[0],
+															layout: held4.layout,
+															vtable: held4.vtable
+														};
+													} }, (value: DynType<Remaining>): void => {
+														Dyn.drop(value);
+													}));
+													const s10: number | bigint = dyn24.vtable.remaining(dyn24.data);
+													const held5: DynType<Remaining, NoDrop<unknown>> = again2;
+													const dyn25: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+														return {
+															data: held5.data[0],
+															layout: held5.layout,
+															vtable: held5.vtable
+														};
+													} }, (value: DynType<Remaining>): void => {
+														Dyn.drop(value);
+													}));
+													const s11: number | bigint = s10;
+													const s12: number | bigint = dyn25.vtable.remaining(dyn25.data);
+													const held6: DynType<Remaining, NoDrop<unknown>> = longer;
+													const dyn26: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+														return {
+															data: held6.data[0],
+															layout: held6.layout,
+															vtable: held6.vtable
+														};
+													} }, (value: DynType<Remaining>): void => {
+														Dyn.drop(value);
+													}));
+													const args13: [number | bigint, number | bigint, number | bigint] = [
+														s11,
+														s12,
+														dyn26.vtable.remaining(dyn26.data)
+													] satisfies [number | bigint, number | bigint, number | bigint];
+													const args14: Argument[] = [
+														Fmt.arg(args13[0], Usize.Display.fmt),
+														Fmt.arg(args13[1], Usize.Display.fmt),
+														Fmt.arg(args13[2], Usize.Display.fmt)
+													] satisfies Argument[];
+													v7 = Fmt.compose([
+														"remaining ",
+														" ",
+														" ",
+														"\n"
+													], args14, [
+														{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 1,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														},
+														{
+															arg: 2,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}
+													]);
+													print(v7);
+													return;
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														Dyn.drop(rest2);
+													});
+													throw thrown12;
+												} finally {
+													if (!unwound12) {
+														Dyn.drop(rest2);
+													}
+												}
+											}
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												Dyn.drop(source);
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												Dyn.drop(source);
+											}
+										}
+									}
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										Dyn.drop(nested);
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										Dyn.drop(nested);
+									}
+								}
+							}
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								if (even !== null) {
+									if (!moved) {
+										Dyn.drop(even);
+									}
+								} else {
+									dropGlue3(even);
+								}
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								if (even !== null) {
+									if (!moved) {
+										Dyn.drop(even);
+									}
+								} else {
+									dropGlue3(even);
+								}
+							}
+						}
+					}
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						Dyn.drop(counted);
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						Dyn.drop(counted);
+					}
+				}
+			}
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
+				dropGlue4(shapes);
+			});
+			throw thrown17;
+		} finally {
+			if (!unwound17) {
+				dropGlue4(shapes);
+			}
+		}
+	}
+}
+export const impl0 = { clone: (arg0: Square, _at?: LocationType): Square => {
+	return clone(arg0);
+} };
+export const impl1 = {
+	area: (arg0: Square): number => {
+		return area(arg0);
+	},
+	cloneBox: (arg0: Square): DynType<Shape> => {
+		return cloneBox(arg0);
+	}
+};
+export function impl2<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Scaled<T>, at?: LocationType) => Scaled<T>;
+} & {
+	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: LocationType): undefined;
+} {
+	const record = { clone: (arg0: Scaled<T>, _at?: LocationType): Scaled<T> => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl3<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	readonly into: (value: T, at?: LocationType) => number;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"area"(arg0: Scaled<T>): number;
+	"cloneBox"(arg0: Scaled<T>): DynType<Shape>;
+} {
+	const record2 = {
+		area: (arg0: Scaled<T>): number => {
+			return area2<T>(arg0, dictionary1, dictionary2, drop0);
+		},
+		cloneBox: (arg0: Scaled<T>): DynType<Shape> => {
+			return cloneBox2<T>(arg0, dictionary1, dictionary2, layout0, drop0);
+		}
+	};
+	return record2;
+}
+export function impl4<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): {
+	"count"(arg0: T[]): number | bigint;
+	"again"(arg0: T[]): DynType<Counted>;
+} {
+	const record3 = {
+		count: (arg0: T[]): number | bigint => {
+			return count<T>(arg0, dictionary1, dictionary2, drop0);
+		},
+		again: (arg0: T[]): DynType<Counted> => {
+			return again<T>(arg0, dictionary1, dictionary2, layout0, drop0);
+		}
+	};
+	return record3;
+}
+export const impl5 = {
+	value: (arg0: Step): number => {
+		return value(arg0);
+	},
+	next: (arg0: Step): OptionType<DynType<Odd>> => {
+		return next(arg0);
+	}
+};
+export const impl6 = {
+	value: (arg0: Step): number => {
+		return value2(arg0);
+	},
+	next: (arg0: Step): OptionType<DynType<Even>> => {
+		return next2(arg0);
+	}
+};
+export function impl7<T>(layout0: SortLayout, drop0?: (value: T) => void): {
+	"depth"(arg0: Layer): number | bigint;
+	"tagged"(arg0: Layer, arg1: T): [T, number | bigint];
+	"wrapped"(arg0: Layer): DynType<Nested<T>>;
+} {
+	const record4 = {
+		depth: (arg0: Layer): number | bigint => {
+			return depth<T>(arg0, drop0);
+		},
+		tagged: (arg0: Layer, arg1: T): [T, number | bigint] => {
+			return tagged<T>(arg0, arg1, drop0);
+		},
+		wrapped: (arg0: Layer): DynType<Nested<T>> => {
+			return wrapped<T>(arg0, layout0, drop0);
+		}
+	};
+	return record4;
+}
+export const impl8 = {
+	first: (arg0: Counting): number => {
+		return first(arg0);
+	},
+	rest: (arg0: Counting): DynType<Source<number>> => {
+		return rest(arg0);
+	}
+};
+export function impl10<T>(drop0?: (value: T) => void): {
+	"deref"(value: NoDrop<T>): T;
+} & {
+	readonly Target_drop?: ((value: T) => void) | undefined;
+} {
+	const record5 = {
+		deref: (arg0: NoDrop<T>): T => {
+			return deref<T>(arg0, drop0);
+		},
+		Target_drop: drop0
+	};
+	return record5;
+}
+export function impl11<I>(dictionary0: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): RemainingRecord<I> {
+	const record6 = {
+		remaining: (arg0: I): number | bigint => {
+			return remaining(arg0, dictionary0, dictionary2, drop0);
+		},
+		cloneBox: (arg0: I): DynType<Remaining, NoDrop<unknown>> => {
+			return cloneBox3(arg0, dictionary0, dictionary2, layout0, drop0);
+		}
+	};
+	return record6;
+}

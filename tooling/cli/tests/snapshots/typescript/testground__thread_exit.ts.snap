@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_4 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -31,7 +31,7 @@ function dropGlue3(value: Late): void {
 function dropGlue4(value: Loud): void {
 	drop_4(value);
 }
-type Watcher = {
+export type Watcher = {
 	0: string;
 };
 export function drop(self: Watcher): undefined {
@@ -91,12 +91,12 @@ export function drop(self: Watcher): undefined {
 	print(v);
 	return;
 }
-type Late = {};
+export type Late = {};
 export function drop_2(self: Late): undefined {
 	print(Fmt.compose(["drop late\n"], [], []));
 	return;
 }
-type Maker = {};
+export type Maker = {};
 export function drop_3(self: Maker): undefined {
 	print(Fmt.compose(["drop maker\n"], [], []));
 	LocalKey.with(LATE(), (_: Late): undefined => {
@@ -108,7 +108,7 @@ export function drop_3(self: Maker): undefined {
 var FIRSTCell: {
 	v: LocalKeyType<RefCellType<Watcher>>;
 } | undefined;
-function FIRST(): LocalKeyType<RefCellType<Watcher>> {
+export function FIRST(): LocalKeyType<RefCellType<Watcher>> {
 	if (FIRSTCell === void 0) {
 		FIRSTCell = { v: LocalKey.new((): RefCellType<Watcher> => {
 			let v!: RefCellType<Watcher>;
@@ -121,7 +121,7 @@ function FIRST(): LocalKeyType<RefCellType<Watcher>> {
 var SECONDCell: {
 	v: LocalKeyType<RefCellType<Watcher>>;
 } | undefined;
-function SECOND(): LocalKeyType<RefCellType<Watcher>> {
+export function SECOND(): LocalKeyType<RefCellType<Watcher>> {
 	if (SECONDCell === void 0) {
 		SECONDCell = { v: LocalKey.new((): RefCellType<Watcher> => {
 			let v!: RefCellType<Watcher>;
@@ -134,7 +134,7 @@ function SECOND(): LocalKeyType<RefCellType<Watcher>> {
 var MAKERCell: {
 	v: LocalKeyType<Maker>;
 } | undefined;
-function MAKER(): LocalKeyType<Maker> {
+export function MAKER(): LocalKeyType<Maker> {
 	if (MAKERCell === void 0) {
 		MAKERCell = { v: LocalKey.new((): Maker => {
 			let v!: Maker;
@@ -147,7 +147,7 @@ function MAKER(): LocalKeyType<Maker> {
 var LATECell: {
 	v: LocalKeyType<Late>;
 } | undefined;
-function LATE(): LocalKeyType<Late> {
+export function LATE(): LocalKeyType<Late> {
 	if (LATECell === void 0) {
 		LATECell = { v: LocalKey.newConstant((): Late => {
 			let v!: Late;
@@ -160,7 +160,7 @@ function LATE(): LocalKeyType<Late> {
 var COUNTCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKeyType<CellType<number>> {
+export function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
 		COUNTCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -561,8 +561,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		}
 		return;
 	});
-	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
 }
 export function panicCaseUpdateClosure(): undefined {
 	const s: LocalKeyType<CellType<number>> = COUNT();
@@ -580,7 +579,7 @@ export function panicCaseUpdateClosure(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_count: number): number => {
-					panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
+					return panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
 				}, (): void => {
 					if (owned) {
 						dropGlue4(capture2);
@@ -647,7 +646,7 @@ export function panicCaseWithBorrowClosure(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_first: Watcher): never => {
-					panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
+					return panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
 				}, (): void => {
 					if (owned) {
 						dropGlue4(capture2);
@@ -714,7 +713,7 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_first: Watcher): never => {
-					panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
+					return panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
 				}, (): void => {
 					if (owned) {
 						dropGlue4(capture2);
@@ -765,8 +764,8 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 	}
 	return;
 }
-Island.registerValue("[crate]:7850", FIRST());
-Island.registerValue("[crate]:7851", SECOND());
-Island.registerValue("[crate]:7852", MAKER());
-Island.registerValue("[crate]:7853", LATE());
-Island.registerValue("[crate]:7854", COUNT());
+Island.registerValue("[crate]:8751", FIRST());
+Island.registerValue("[crate]:8752", SECOND());
+Island.registerValue("[crate]:8753", MAKER());
+Island.registerValue("[crate]:8754", LATE());
+Island.registerValue("[crate]:8755", COUNT());

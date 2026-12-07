@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Result, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Layouts, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, RandomState, SortLayout, FlattenIter } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, HashSetType, BTreeSetType, RustStringType, HasherType, DefaultHasherType, RandomStateType, SortLayout, FlattenIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/type_id_traits.rs", 105, 59);
 const panicSite1 = Location.at("tooling/fixtures/src/type_id_traits.rs", 115, 28);
 const panicSite2 = Location.at("tooling/fixtures/src/type_id_traits.rs", 130, 47);
 const panicSite3 = Location.at("tooling/fixtures/src/type_id_traits.rs", 131, 49);
-function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
+function dropGlue0<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as T;
@@ -18,14 +18,14 @@ function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
 		}
 	}
 }
-function dropGlue1(value: Option<Dyn<{
+function dropGlue1(value: OptionType<DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -44,27 +44,28 @@ function identityOf<T>(_value: T, dictionary1: {
 	return dictionary1.typeId;
 }
 function hashed<T>(value: T, dictionary1: {
-	"hash"(value: T, right: Hasher): undefined;
+	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
-	let hasher: DefaultHasher = DefaultHasher.new();
+	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
 function least<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-}): Option<T> {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<T> {
 	return Iter.min(Iter.copied(Vec.iter(values), (value: T): T => {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
@@ -79,7 +80,7 @@ function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 			start: 0n,
 			end: 9223372036854775807n
 		}
-	}, false, true, [
+	}, false, true, false, [
 		"alloc::vec::Vec<",
 		layout0,
 		">"
@@ -89,17 +90,18 @@ function bareIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): strin
 	return Layouts.identityOf(layout0);
 }
 function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
-	return vectorIdentity<Option<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
+	return vectorIdentity<OptionType<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
 		repr: {},
 		hidesNiche: false,
 		copy: [layout0],
 		freeze: [layout0],
+		dropFree: [layout0],
 		name: [
 			"core::option::Option<",
 			layout0,
 			">"
 		]
-	}), "[identity]", [layout0]), (value: Option<T>): void => {
+	}), "[identity]", [layout0]), (value: OptionType<T>): void => {
 		dropGlue0(value, drop0);
 	});
 }
@@ -112,6 +114,7 @@ function pairIdentity<
 		hidesNiche: false,
 		copy: [layout1],
 		freeze: [layout1],
+		dropFree: [layout1],
 		name: [
 			"core::option::Option<",
 			layout1,
@@ -119,25 +122,25 @@ function pairIdentity<
 		]
 	})]), "[identity]", [layout0, layout1]));
 }
-function holdsBoxed<T>(value: Dyn<{
+function holdsBoxed<T>(value: DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, layout0: SortLayout, drop0?: (value: T) => void): boolean {
-	const object_: Dyn<{
+	const object_: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = value;
@@ -150,7 +153,7 @@ function holdsBoxed<T>(value: Dyn<{
 			start: 1n,
 			end: 18446744073709551615n
 		}
-	}, false, true, [
+	}, false, true, false, [
 		"alloc::boxed::Box<",
 		layout0,
 		">"
@@ -168,6 +171,7 @@ function generic(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -180,6 +184,7 @@ function generic(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -198,6 +203,7 @@ function generic(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -210,6 +216,7 @@ function generic(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -217,11 +224,12 @@ function generic(): undefined {
 		{
 			...TypeId.PartialEq,
 			isEq: true
-		}.eq(pairIdentity<number, RustString>({
+		}.eq(pairIdentity<number, RustStringType>({
 			size: 1,
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +244,7 @@ function generic(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -314,7 +323,7 @@ function generic(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [vectorIdentity<RustString>({
+	const args3: [string] = [vectorIdentity<RustStringType>({
 		size: 24,
 		align: 8,
 		niche: {
@@ -325,6 +334,7 @@ function generic(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -348,6 +358,7 @@ function generic(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -366,14 +377,14 @@ function generic(): undefined {
 	}]);
 	print(v3);
 	const vt = { typeId: "[identity]" };
-	const boxed: Dyn<{
+	const boxed: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -389,6 +400,7 @@ function generic(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::boxed::Box<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -408,6 +420,7 @@ function generic(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -416,6 +429,7 @@ function generic(): undefined {
 				align: 2,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -577,7 +591,7 @@ export function main(): undefined {
 	loop2: for (const item2 of own) {
 		const identity2: string = item2;
 		let v4!: Arguments;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args7: [string] = [identity2] satisfies [string];
 		const args8: Argument[] = [Fmt.arg(args7[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -661,6 +675,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::any::TypeId",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -670,6 +685,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::any::TypeId",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -698,7 +714,7 @@ export function main(): undefined {
 		let second!: string;
 		if (true && pair.length === 2 && (first = Vec.index(pair, 0), true) && (second = Vec.index(pair, 1), true)) {
 			let v8!: Arguments;
-			const args13: [OrderingType, Option<OrderingType>] = [TypeId.Ord.cmp(first, second), TypeId.PartialOrd.partialCmp(first, second)] satisfies [OrderingType, Option<OrderingType>];
+			const args13: [OrderingType, OptionType<OrderingType>] = [TypeId.Ord.cmp(first, second), TypeId.PartialOrd.partialCmp(first, second)] satisfies [OrderingType, OptionType<OrderingType>];
 			const args14: Argument[] = [Fmt.arg(args13[0], Ordering.Debug.fmt), Fmt.arg(args13[1], Option.Debug(Ordering.Debug).fmt)] satisfies Argument[];
 			v8 = Fmt.compose([
 				"",
@@ -729,10 +745,10 @@ export function main(): undefined {
 		}
 	}
 	let v9!: Arguments;
-	const args15: [Option<string>] = [least<string>(identities, TypeId.Ord, TypeId.PartialOrd, {
+	const args15: [OptionType<string>] = [least<string>(identities, TypeId.Ord, TypeId.PartialOrd, {
 		...TypeId.PartialEq,
 		isEq: true
-	}, TypeId.Clone, TypeId.Clone)] satisfies [Option<string>];
+	}, TypeId.Clone, TypeId.Clone)] satisfies [OptionType<string>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(TypeId.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["least ", "\n"], args16, [{
 		arg: 0,
@@ -746,7 +762,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const ordered: BTreeSet<string> = Iter.collectBTreeSet(Iter.copied(Vec.iter(identities)), TypeId.Ord, TypeId.PartialOrd, {
+	const ordered: BTreeSetType<string> = Iter.collectBTreeSet(Iter.copied(Vec.iter(identities)), TypeId.Ord, TypeId.PartialOrd, {
 		...TypeId.PartialEq,
 		isEq: true
 	}, {
@@ -754,12 +770,13 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::any::TypeId",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
-	const args17: [BTreeSet<string>] = [ordered] satisfies [BTreeSet<string>];
+	const args17: [BTreeSetType<string>] = [ordered] satisfies [BTreeSetType<string>];
 	const args18: Argument[] = [Fmt.arg(args17[0], BTreeSet.Debug(TypeId.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -773,7 +790,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let seen: HashSet<string, RandomState> = HashSet.new(TypeId.Hash, {
+	let seen: HashSetType<string, RandomStateType> = HashSet.new(TypeId.Hash, {
 		...TypeId.PartialEq,
 		isEq: true
 	}, {
@@ -781,10 +798,11 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::any::TypeId",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashSet<string, RandomState>;
+	}, HashMap.WIDE) satisfies HashSetType<string, RandomStateType>;
 	loop5: for (const item5 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
 		const identity4: string = item5;
 		HashSet.insert(seen, identity4);
@@ -804,14 +822,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	const literal: Option<Dyn<{
+	const literal: OptionType<DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Result.err(Unwind.catchUnwind((): never => {
@@ -830,6 +848,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -845,6 +864,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -854,14 +874,14 @@ export function main(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const formatted: Option<Dyn<{
+			const formatted: OptionType<DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
@@ -880,6 +900,7 @@ export function main(): undefined {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -895,6 +916,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -905,76 +927,76 @@ export function main(): undefined {
 				let unwound3 = false;
 				try {
 					live = false;
-					const s: Option<Dyn<{
+					const s: OptionType<DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = literal;
 					live2 = false;
-					const iterator: FlattenIter<Option<Dyn<{
+					const iterator: FlattenIter<OptionType<DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>>, Dyn<{
+					}>>, DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>> = Iter.flattenInto<Option<Dyn<{
+					}>> = Iter.flattenInto<OptionType<DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>>, Dyn<{
+					}>>, DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>>(Vec.intoIter<Option<Dyn<{
+					}>>(Vec.intoIter<OptionType<DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>>>([s, formatted] satisfies Option<Dyn<{
+					}>>>([s, formatted] satisfies OptionType<DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>>[], dropGlue1), "keeps", Option.iter, { kind: "atMostOne" });
@@ -982,14 +1004,14 @@ export function main(): undefined {
 						let unwound2 = false;
 						try {
 							loop6: for (const item6 of iterator) {
-								const payload: Dyn<{
+								const payload: DynType<{
 									readonly typeId: string;
 								} & {
 									readonly Any: {
 										readonly typeId: string;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}> = item6;

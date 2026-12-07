@@ -1,29 +1,104 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U32, RustString, Fmt, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument, Handle } from "@rydshift/mirror";
+import { U8, U32, U64, RustString, Fmt, print, Island, Result, ref, deref, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_statics.rs", 45, 15);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_statics.rs", 51, 1);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_statics.rs", 106, 35);
+const islandCodec0 = Island.lazy<Level>(() => {
+	return Island.of<Level>({
+		encode: (writer, value2) => {
+			Island.u8.encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u8.decode(reader) };
+		}
+	});
+});
 function logInTheIsland(entry: string): undefined {
 	const call = Island.begin();
 	Island.text.encode(call, entry);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:398", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1948", call);
 	Island.finish(answer);
 }
 function readInTheProgram(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:399"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1949"));
 }
-function lastEntry(): RustString {
+function lastEntry(): RustStringType {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:400", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1950", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
+type Tally = {
+	0: number;
+};
+export function from(count: number): Tally {
+	return { 0: U32.mul(count, 10, panicSite0) } satisfies Tally;
+}
+function counted<Count>(dictionary1: {
+	readonly from: (value: number, at?: LocationType) => Count;
+}, drop0?: (value: Count) => void): Count {
+	const forwarded = (argument0_: number): Count => {
+		return dictionary1.from(argument0_, panicSite1);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.u32.decode(input);
+		Island.finish(input);
+		Island.proxyOwned(held, output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Count, Count | Ref<Count>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1954", call);
+		const value2 = Island.proxyMoved(held, answer);
+		Island.finish(answer);
+		return value2;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
 type Entry = Handle;
 function holdInTheIsland(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:404");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1958");
+}
+type Level = {
+	0: number;
+};
+export function fmt(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Level", [self[0]], [U8.Debug]);
+}
+export function clone(self: Level): Level {
+	const copy: Level = self;
+	return { 0: copy[0] } satisfies Level;
+}
+export function eq(self: Level, other: Level): boolean {
+	return self[0] === other[0];
+}
+export function fromStr(text: string): ResultType<Level, RustStringType> {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1971", call);
+	const value = Island.result(islandCodec0, Island.rustString).decode(answer);
+	Island.finish(answer);
+	return value;
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -44,7 +119,7 @@ export function main(): undefined {
 	logInTheIsland("first");
 	logInTheIsland("second");
 	let v2!: Arguments;
-	const args3: [number, RustString] = [readInTheProgram(), lastEntry()] satisfies [number, RustString];
+	const args3: [number, RustStringType] = [readInTheProgram(), lastEntry()] satisfies [number, RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"after: ",
@@ -72,12 +147,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	holdInTheIsland();
+	const tally: Tally = counted<Tally>(impl0);
+	const wide: bigint = counted<bigint>({ from: (value: number) => {
+		return U64.cast(value, "u32");
+	} });
 	let v3!: Arguments;
-	const args5: [number, RustString] = [readInTheProgram(), lastEntry()] satisfies [number, RustString];
-	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], RustString.Debug.fmt)] satisfies Argument[];
+	const args5: [number, bigint] = [tally[0], wide] satisfies [number, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U64.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
-		"dropped: ",
+		"counted: ",
 		" ",
 		"\n"
 	], args6, [{
@@ -102,5 +180,139 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
+	holdInTheIsland();
+	let v4!: Arguments;
+	const args7: [number, RustStringType] = [readInTheProgram(), lastEntry()] satisfies [number, RustStringType];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt), Fmt.arg(args7[1], RustString.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"dropped: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const level: ResultType<Level, RustStringType> = impl8.fromStr("7");
+	const bad: ResultType<Level, RustStringType> = impl8.fromStr("seven");
+	let v5!: Arguments;
+	const args9: [ResultType<number, RustStringType>, ResultType<Level, RustStringType>, ResultType<Level, RustStringType>] = [
+		Result.map(Result.asRef(level), (held: Level): number => {
+			return U8.add(held[0], 1, panicSite2);
+		}),
+		level,
+		bad
+	] satisfies [ResultType<number, RustStringType>, ResultType<Level, RustStringType>, ResultType<Level, RustStringType>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[1], Result.Debug(impl2, RustString.Debug).fmt),
+		Fmt.arg(args9[2], Result.Debug(impl2, RustString.Debug).fmt),
+		Fmt.arg(args9[0], Result.Debug(U8.Debug, RustString.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"parsed: ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number, RustStringType] = [readInTheProgram(), lastEntry()] satisfies [number, RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], RustString.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"logged: ",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
 	return;
 }
+export const impl0 = { from: (arg0: number, _at?: LocationType): Tally => {
+	return from(arg0);
+} };
+export const impl2 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl4 = { clone: (arg0: Level, _at?: LocationType): Level => {
+	return clone(arg0);
+} };
+export const impl5 = { clone: (value: Level): Level => {
+	const copy: Level = value;
+	return { 0: copy[0] } satisfies Level;
+} };
+export const impl7 = { eq: (arg0: Level, arg1: Level, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl8 = { fromStr: (arg0: string): ResultType<Level, RustStringType> => {
+	return fromStr(arg0);
+} };

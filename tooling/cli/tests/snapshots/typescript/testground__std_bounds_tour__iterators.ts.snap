@@ -10,13 +10,17 @@ const panicSite2 = Location.at("tooling/testground/src/std_bounds_tour/iterators
 const panicSite3 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 34, 13);
 const panicSite4 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 39, 36);
 const panicSite5 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 47, 13);
-const panicSite6 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 78, 20);
-const panicSite7 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 79, 20);
-const panicSite8 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 87, 13);
-const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 88, 13);
-const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 113, 26);
-const panicSite11 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 117, 35);
-function ends<I>(values: I, dictionary1: {
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
+const panicSite6 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 64, 12);
+const panicSite7 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 65, 12);
+const panicSite8 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 78, 20);
+const panicSite9 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 79, 20);
+const panicSite10 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 87, 13);
+const panicSite11 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 88, 13);
+const panicSite12 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 113, 26);
+const panicSite13 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 117, 35);
+export function ends<I>(values: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -68,7 +72,7 @@ function ends<I>(values: I, dictionary1: {
 		}
 	}
 }
-function backwards<I>(values: I, dictionary1: {
+export function backwards<I>(values: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -178,6 +182,7 @@ function backwards<I>(values: I, dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -203,7 +208,7 @@ function backwards<I>(values: I, dictionary1: {
 		}
 	}
 }
-function counted<I>(values: I, dictionary1: {
+export function counted<I>(values: I, dictionary1: {
 	readonly len?: {
 		"len"(iterator: I): number | bigint;
 	}["len"] | undefined;
@@ -253,7 +258,7 @@ function counted<I>(values: I, dictionary1: {
 		}
 	}
 }
-function findFive<I>(values: I, dictionary1: {
+export function findFive<I>(values: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -289,7 +294,7 @@ function findFive<I>(values: I, dictionary1: {
 		return value === 5;
 	}, dictionary2.Item_drop);
 }
-type Span = {
+export type Span = {
 	low: number;
 	high: number;
 };
@@ -309,7 +314,7 @@ export function nextBack(self: Span): OptionType<number> {
 		return self.high;
 	});
 }
-function summedInto<S>(values: number[] | SliceMut<number>, dictionary1: {
+export function summedInto<S>(values: number[] | SliceMut<number>, dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -330,9 +335,9 @@ function summedInto<S>(values: number[] | SliceMut<number>, dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
-	return dictionary1.sum(Iter.copied(Vec.iter(values)), {
+	return dictionary1.sum<MapIter<number, number>>(Iter.copied(Vec.iter(values)), {
 		next: (iterator: MapIter<number, number>) => {
 			return Iter.next(iterator);
 		},
@@ -345,9 +350,9 @@ function summedInto<S>(values: number[] | SliceMut<number>, dictionary1: {
 				});
 			});
 		}
-	});
+	}, Location.stdAt(stdSite0));
 }
-function multiplied<S>(values: number[], dictionary1: {
+export function multiplied<S>(values: number[], dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -368,9 +373,9 @@ function multiplied<S>(values: number[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
-	return dictionary1.product(Vec.intoIter<number>(values, void 0, "positional"), {
+	return dictionary1.product<ArrayIter<number>>(Vec.intoIter<number>(values, void 0, "positional"), {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -383,9 +388,9 @@ function multiplied<S>(values: number[], dictionary1: {
 				});
 			});
 		}
-	});
+	}, Location.stdAt(stdSite1));
 }
-function filled<T>(target: T, dictionary1: {
+export function filled<T>(target: T, dictionary1: {
 	"extend"<
 		Taken,
 		Made
@@ -414,9 +419,9 @@ function filled<T>(target: T, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: T | Ref<T>, item: number): undefined;
-	"extendReserve"?(value: T | Ref<T>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: T | Ref<T>, item: number, at?: LocationType): undefined;
+	"extendReserve"?(value: T | Ref<T>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	{
@@ -444,7 +449,7 @@ function filled<T>(target: T, dictionary1: {
 						});
 					}
 				}
-			});
+			}, panicSite6);
 			dictionary1.extend(ref(() => {
 				return target;
 			}, (value2: T) => {
@@ -454,6 +459,7 @@ function filled<T>(target: T, dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -475,7 +481,7 @@ function filled<T>(target: T, dictionary1: {
 						});
 					}
 				}
-			});
+			}, panicSite7);
 			live = false;
 			return target;
 		} catch (thrown) {
@@ -499,7 +505,7 @@ function filled<T>(target: T, dictionary1: {
 		}
 	}
 }
-type Ledger = {
+export type Ledger = {
 	count: number;
 	total: number;
 };
@@ -551,8 +557,8 @@ export function sum<I>(values: I, dictionary1: {
 					s = impl4.default();
 					s2 = (ledger: Ledger, value: number): Ledger => {
 						return {
-							count: I32.add(ledger.count, 1, panicSite6),
-							total: I32.add(ledger.total, value, panicSite7)
+							count: I32.add(ledger.count, 1, panicSite8),
+							total: I32.add(ledger.total, value, panicSite9)
 						} satisfies Ledger;
 					};
 					live2 = false;
@@ -640,8 +646,8 @@ export function extend<
 				try {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const value: number = item;
-						self.count = I32.add(self.count, 1, panicSite8);
-						self.total = I32.add(self.total, value, panicSite9);
+						self.count = I32.add(self.count, 1, panicSite10);
+						self.total = I32.add(self.total, value, panicSite11);
 					}
 				} catch (thrown) {
 					unwound = true;
@@ -692,6 +698,7 @@ export function run(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -798,6 +805,7 @@ export function run(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -868,12 +876,13 @@ export function run(): undefined {
 			...impl1,
 			...impl2
 		}), (value: number): number => {
-			return I32.add(value, 1, panicSite10);
+			return I32.add(value, 1, panicSite12);
 		}), void 0, {
 			size: 4,
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -894,7 +903,7 @@ export function run(): undefined {
 			},
 			...impl1,
 			...impl2
-		}), void 0, panicSite11))
+		}), void 0, panicSite13))
 	] satisfies [number[], OptionType<number>, OptionType<number>, number | bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt),
@@ -955,11 +964,12 @@ export function run(): undefined {
 		}
 	]);
 	print(v4);
-	const summed: Ledger = impl5.sum(Vec.intoIter<number>(Vec.made([7, 8] satisfies number[], {
+	const summed: Ledger = impl5.sum<ArrayIter<number>>(Vec.intoIter<number>(Vec.made([7, 8] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -976,7 +986,7 @@ export function run(): undefined {
 				});
 			});
 		}
-	});
+	}, Location.stdAt(stdSite0));
 	let v5!: Arguments;
 	const args9: [number, Ledger, number, Ledger] = [
 		summedInto<number>([
@@ -1003,7 +1013,7 @@ export function run(): undefined {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): number => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 			return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 		} }),
 		summedInto<Ledger>([4, 5] satisfies number[], impl5),
@@ -1016,6 +1026,7 @@ export function run(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1039,7 +1050,7 @@ export function run(): undefined {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): number => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 			return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 		} }),
 		summed
@@ -1130,6 +1141,7 @@ export function run(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1162,7 +1174,7 @@ export function run(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: number) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			},
 			extendReserve: (value: number[], additional: number | bigint) => {
@@ -1259,7 +1271,7 @@ export const impl5 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
-}, drop0?: (value: I) => void): Ledger => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Ledger => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl6 = { extend: <
@@ -1292,6 +1304,6 @@ export const impl6 = { extend: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: T) => void): undefined => {
 	return extend(deref(arg0), arg1, dictionary1, drop0);
 } };

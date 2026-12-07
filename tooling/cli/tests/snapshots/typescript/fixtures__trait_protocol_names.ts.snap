@@ -1,13 +1,39 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_protocol_names.rs", 9, 9);
+export type GenericRecord<
+	Self,
+	Value
+> = {
+	"next"(arg0: Value): Value;
+};
+export type GenericObjectRecord<
+	Self,
+	Value
+> = {
+	"next"(arg0: Value): Value;
+};
 export function next(value2: number): number {
 	return U8.add(value2, 1, panicSite0);
 }
+export type AssociatedRecord<
+	Self,
+	Associated0
+> = {
+	"value"(): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type AssociatedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"value"(): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
 export function value(): number {
 	return 2;
 }
@@ -43,9 +69,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { next: (arg0: number) => {
+export const impl0 = { next: (arg0: number): number => {
 	return next(arg0);
 } };
-export const impl1 = { value: () => {
+export const impl1 = { value: (): number => {
 	return value();
 } };

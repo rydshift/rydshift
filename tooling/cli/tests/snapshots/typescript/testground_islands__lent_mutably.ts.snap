@@ -6,14 +6,96 @@ import { I32, I64, U8, U16, U32, IntegerCrossing, F64, Bool, Str, Fmt, Formatter
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 import { beforeMoreCode } from "./lent_mutably/crowded.ts";
 import { inAModuleFromAMacro } from "./lent_mutably/expanded.ts";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-const panicSite0 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 206, 24);
-const panicSite1 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 216, 15);
-const panicSite2 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 250, 9);
+const panicSite0 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 232, 24);
+const panicSite1 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 242, 15);
+const panicSite2 = Location.at("tooling/testground/islands/src/lent_mutably.rs", 276, 9);
 function dropGlue0(value: Holder): void {
 	drop(value);
 }
-type Point = {
+const islandCodec0 = Island.lazy<Counter>(() => {
+	return Island.of<Counter>({
+		encode: (writer, value) => {
+			Island.u32.encode(writer, value.count);
+			Island.ownedVec(Island.u32).encode(writer, value.history);
+		},
+		decode: (reader) => {
+			return {
+				count: Island.u32.decode(reader),
+				history: Island.ownedVec(Island.u32).decode(reader)
+			};
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Point>(() => {
+	return Island.of<Point>({
+		encode: (writer, value) => {
+			Island.i32.encode(writer, value.x);
+			Island.i32.encode(writer, value.y);
+		},
+		decode: (reader) => {
+			return {
+				x: Island.i32.decode(reader),
+				y: Island.i32.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Direction>(() => {
+	return Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]);
+});
+const islandCodec3 = Island.lazy<Shape>(() => {
+	return Island.of<Shape>({
+		encode: (writer, value) => {
+			if (value.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value[0]);
+			} else {
+				Island.writeVariant(writer, 2);
+				Island.string.encode(writer, value[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Label",
+						0: Island.string.decode(reader4)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Ruler>(() => {
+	return Island.of<Ruler>({
+		encode: (writer, value) => {
+			Island.u32.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u32.decode(reader) };
+		}
+	});
+});
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -26,7 +108,7 @@ export function clone(self: Point): Point {
 export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-type Direction = "North" | "East" | "South" | "West";
+export type Direction = "North" | "East" | "South" | "West";
 export function clone2(self: Direction): Direction {
 	return self;
 }
@@ -61,7 +143,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_2: Direction = other;
 	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -88,248 +170,132 @@ export function fmt3(self: Shape, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Counter = {
+export type Counter = {
 	count: number;
 	history: number[];
 };
-const Counter = { advance: function(self: Counter, by: number): number {
+export const Counter = { advance: function(self: Counter, by: number): number {
 	const call = Island.begin();
-	Island.of<Counter>({
-		encode: (writer2, value2) => {
-			Island.u32.encode(writer2, value2.count);
-			Island.ownedVec(Island.u32).encode(writer2, value2.history);
-		},
-		decode: (reader2) => {
-			return {
-				count: Island.u32.decode(reader2),
-				history: Island.ownedVec(Island.u32).decode(reader2)
-			};
-		}
-	}).encode(call, self);
+	islandCodec0.encode(call, self);
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:514", call, (changed) => {
-		assignInPlace(self, Island.of<Counter>({
-			encode: (writer, value) => {
-				Island.u32.encode(writer, value.count);
-				Island.ownedVec(Island.u32).encode(writer, value.history);
-			},
-			decode: (reader) => {
-				return {
-					count: Island.u32.decode(reader),
-					history: Island.ownedVec(Island.u32).decode(reader)
-				};
-			}
-		}).decode(changed));
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2834", call, (changed) => {
+		assignInPlace(self, islandCodec0.decode(changed));
 	});
-	const value3 = Island.u32.decode(answer);
+	const value2 = Island.u32.decode(answer);
 	Island.finish(answer);
-	return value3;
+	return value2;
 } };
 export function fmt4(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "history"], [self.count, self.history], [U32.Debug, Vec.Debug(U32.Debug)]);
 }
-function bump(count: Ref<number>): undefined {
+export function bump(count: Ref<number>): undefined {
 	const call = Island.begin();
 	Island.u32.encode(call, count.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:515", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2835", call, (changed) => {
 		count.v = Island.u32.decode(changed);
 	});
 	Island.finish(answer);
 }
-function append(text: Ref<string>, suffix: string): number {
+export function append(text: Ref<string>, suffix: string): number {
 	const call = Island.begin();
 	Island.string.encode(call, text.v);
 	Island.text.encode(call, suffix);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:516", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2836", call, (changed) => {
 		text.v = Island.string.decode(changed);
 	});
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function push(numbers: number[], value: number): undefined {
+export function push(numbers: number[], value: number): undefined {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:517", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2837", call, (changed) => {
 		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);
 }
-function emptied(words: string[]): number {
+export function emptied(words: string[]): number {
 	const call = Island.begin();
 	Island.ownedVec(Island.string).encode(call, words);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:518", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2838", call, (changed) => {
 		Vec.adopt(words, Island.ownedVec(Island.string).decode(changed));
 	});
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function reverse(numbers: number[] | SliceMut<number>): undefined {
+export function reverse(numbers: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, Vec.toVec(numbers));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:519", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2839", call, (changed) => {
 		Vec.copyFromSlice(numbers, Island.vec(Island.u16).decode(changed));
 	});
 	Island.finish(answer);
 }
-function swap(left: Ref<bigint>, right: Ref<bigint>): undefined {
+export function swap(left: Ref<bigint>, right: Ref<bigint>): undefined {
 	const call = Island.begin();
 	Island.i64.encode(call, left.v);
 	Island.i64.encode(call, right.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:520", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2840", call, (changed) => {
 		left.v = Island.i64.decode(changed);
 		right.v = Island.i64.decode(changed);
 	});
 	Island.finish(answer);
 }
-function shift(point: Point, by: number): undefined {
+export function shift(point: Point, by: number): undefined {
 	const call = Island.begin();
-	Island.of<Point>({
-		encode: (writer2, value2) => {
-			Island.i32.encode(writer2, value2.x);
-			Island.i32.encode(writer2, value2.y);
-		},
-		decode: (reader2) => {
-			return {
-				x: Island.i32.decode(reader2),
-				y: Island.i32.decode(reader2)
-			};
-		}
-	}).encode(call, point);
+	islandCodec1.encode(call, point);
 	Island.i32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:521", call, (changed) => {
-		assignInPlace(point, Island.of<Point>({
-			encode: (writer, value) => {
-				Island.i32.encode(writer, value.x);
-				Island.i32.encode(writer, value.y);
-			},
-			decode: (reader) => {
-				return {
-					x: Island.i32.decode(reader),
-					y: Island.i32.decode(reader)
-				};
-			}
-		}).decode(changed));
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2841", call, (changed) => {
+		assignInPlace(point, islandCodec1.decode(changed));
 	});
 	Island.finish(answer);
 }
-function turn(direction: Ref<Direction>): undefined {
+export function turn(direction: Ref<Direction>): undefined {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, direction.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:522", call, (changed) => {
-		direction.v = Island.names<Direction>([
-			"North",
-			"East",
-			"South",
-			"West"
-		]).decode(changed);
+	islandCodec2.encode(call, direction.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2842", call, (changed) => {
+		direction.v = islandCodec2.decode(changed);
 	});
 	Island.finish(answer);
 }
-function grow(shape: Shape): undefined {
+export function grow(shape: Shape): undefined {
 	const call = Island.begin();
-	Island.of<Shape>({
-		encode: (writer2, value2) => {
-			if (value2.tag === "Empty") {
-				Island.writeVariant(writer2, 0);
-			} else if (value2.tag === "Circle") {
-				Island.writeVariant(writer2, 1);
-				Island.f64.encode(writer2, value2[0]);
-			} else {
-				Island.writeVariant(writer2, 2);
-				Island.string.encode(writer2, value2[0]);
-			}
-		},
-		decode: (reader5) => {
-			return Island.variant<Shape>(reader5, [
-				(reader6) => {
-					return { tag: "Empty" };
-				},
-				(reader7) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader7)
-					};
-				},
-				(reader8) => {
-					return {
-						tag: "Label",
-						0: Island.string.decode(reader8)
-					};
-				}
-			]);
-		}
-	}).encode(call, shape);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:523", call, (changed) => {
-		assignInPlace(shape, Island.of<Shape>({
-			encode: (writer, value) => {
-				if (value.tag === "Empty") {
-					Island.writeVariant(writer, 0);
-				} else if (value.tag === "Circle") {
-					Island.writeVariant(writer, 1);
-					Island.f64.encode(writer, value[0]);
-				} else {
-					Island.writeVariant(writer, 2);
-					Island.string.encode(writer, value[0]);
-				}
-			},
-			decode: (reader) => {
-				return Island.variant<Shape>(reader, [
-					(reader2) => {
-						return { tag: "Empty" };
-					},
-					(reader3) => {
-						return {
-							tag: "Circle",
-							0: Island.f64.decode(reader3)
-						};
-					},
-					(reader4) => {
-						return {
-							tag: "Label",
-							0: Island.string.decode(reader4)
-						};
-					}
-				]);
-			}
-		}).decode(changed));
+	islandCodec3.encode(call, shape);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2843", call, (changed) => {
+		assignInPlace(shape, islandCodec3.decode(changed));
 	});
 	Island.finish(answer);
 }
-function taken(slot: Ref<OptionType<string>>): OptionType<string> {
+export function taken(slot: Ref<OptionType<string>>): OptionType<string> {
 	const call = Island.begin();
 	Island.option(Island.string).encode(call, slot.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:524", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2844", call, (changed) => {
 		slot.v = Island.option(Island.string).decode(changed);
 	});
 	const value = Island.option(Island.string).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function settled(outcome: Ref<ResultType<number, string>>): undefined {
+export function settled(outcome: Ref<ResultType<number, string>>): undefined {
 	const call = Island.begin();
 	Island.result(Island.u8, Island.string).encode(call, outcome.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:525", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2845", call, (changed) => {
 		outcome.v = Island.result(Island.u8, Island.string).decode(changed);
 	});
 	Island.finish(answer);
 }
-function rotate(values: number[]): undefined {
+export function rotate(values: number[]): undefined {
 	const call = Island.begin();
 	Island.array(Island.u8, 4).encode(call, values);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:526", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2846", call, (changed) => {
 		assignInPlace(values, Island.array(Island.u8, 4).decode(changed));
 	});
 	Island.finish(answer);
 }
-function relabel(pair: Ref<[number, string]>): undefined {
+export function relabel(pair: Ref<[number, string]>): undefined {
 	const call = Island.begin();
 	Island.of<[number, string]>({
 		encode: (writer2, value2) => {
@@ -340,7 +306,7 @@ function relabel(pair: Ref<[number, string]>): undefined {
 			return [Island.u8.decode(reader2), Island.string.decode(reader2)];
 		}
 	}).encode(call, pair.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:527", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2847", call, (changed) => {
 		pair.v = Island.of<[number, string]>({
 			encode: (writer, value) => {
 				Island.u8.encode(writer, value[0]);
@@ -353,26 +319,26 @@ function relabel(pair: Ref<[number, string]>): undefined {
 	});
 	Island.finish(answer);
 }
-function longest(words: string[] | SliceMut<string>): string {
+export function longest(words: string[] | SliceMut<string>): string {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, Vec.toVec(words));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:528", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2848", call, (changed) => {
 		Vec.copyFromSlice(words, Island.vec(Island.string).decode(changed));
 	});
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function pushThenFail(numbers: number[], value: number): undefined {
+export function pushThenFail(numbers: number[], value: number): undefined {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:529", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2849", call, (changed) => {
 		Vec.adopt(numbers, Island.ownedVec(Island.u8).decode(changed));
 	});
 	Island.finish(answer);
 }
-function bumpField(point: Point): undefined {
+export function bumpField(point: Point): undefined {
 	let y: number = U32.cast(point.y, "i32");
 	bump(ref(() => {
 		return y;
@@ -383,7 +349,7 @@ function bumpField(point: Point): undefined {
 	point.y = value2;
 	return;
 }
-type Holder = {
+export type Holder = {
 	numbers: number[];
 };
 export function drop(self: Holder): undefined {
@@ -415,12 +381,13 @@ export function WIDTH(): number {
 	}
 	return WIDTHCell.v;
 }
-function inAConstant(): number {
+export function inAConstant(): number {
 	return U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -435,10 +402,45 @@ export function asksForItsCaller(caller0: LocationType): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), caller0);
+}
+export type MeasuredRecord<Self> = {
+	"measured"(arg0: Self, caller0?: LocationType): number;
+};
+export type MeasuredObjectRecord<Self> = {
+	"measured"(arg0: Self, caller0?: LocationType): number;
+};
+export type Ruler = {
+	0: number;
+};
+export const Ruler = { halved: function(self: Ruler): number {
+	const call = Island.begin();
+	islandCodec4.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2865", call);
+	const value2 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value2;
+} };
+var _Cell: {
+	v: undefined;
+} | undefined;
+export function _(): undefined {
+	if (_Cell === void 0) {
+		_Cell = { v: void 0 };
+	}
+	return _Cell.v;
+}
+export function measured(self: Ruler): number {
+	const call = Island.begin();
+	islandCodec4.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2863", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
 }
 export function main(): undefined {
 	let count: number = 41;
@@ -458,6 +460,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -544,6 +547,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -628,6 +632,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -798,7 +803,7 @@ export function main(): undefined {
 	print(v5);
 	let shape: Shape = ({ tag: "Empty" } satisfies Shape) as Shape;
 	loop: for (const item of Range.new<number>(0, 3)) {
-		const _: number = item;
+		const _2: number = item;
 		grow(shape);
 		let v6!: Arguments;
 		const args11: [Shape] = [shape] satisfies [Shape];
@@ -925,6 +930,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1077,6 +1083,35 @@ export function main(): undefined {
 		}
 	]);
 	print(v10);
+	let v11!: Arguments;
+	const args21: [number, number] = [measured({ 0: 14 } satisfies Ruler), Ruler.halved({ 0: 14 } satisfies Ruler)] satisfies [number, number];
+	const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"measured ",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
 	after();
 	return;
 }
@@ -1086,6 +1121,7 @@ export function panicCaseWhatWasChangedBeforeAPanicStaysChanged(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1148,4 +1184,7 @@ export const impl8 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undef
 } };
 export const impl9 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
+} };
+export const impl12 = { measured: (arg0: Ruler, caller0?: LocationType): number => {
+	return measured(arg0);
 } };

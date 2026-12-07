@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Result, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/result_types.rs", 81, 22);
 const panicSite1 = Location.at("tooling/fixtures/src/result_types.rs", 157, 8);
-export function testBasicIfLetOk(result: Result<number, RustString>): RustString {
+export function testBasicIfLetOk(result: ResultType<number, RustStringType>): RustStringType {
 	let value!: number;
 	if (true && result.ok && (value = result.value, true)) {
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -30,12 +30,12 @@ export function testBasicIfLetOk(result: Result<number, RustString>): RustString
 		return RustString.toString("Failed", Str.Display);
 	}
 }
-export function testBasicIfLetErr(result: Result<number, RustString>): RustString {
-	let error!: RustString;
+export function testBasicIfLetErr(result: ResultType<number, RustStringType>): RustStringType {
+	let error!: RustStringType;
 	if (true && !result.ok && (error = result.error, true)) {
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [error] satisfies [RustString];
+		const args: [RustStringType] = [error] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Error: ", ""], args2, [{
 			arg: 0,
@@ -54,14 +54,14 @@ export function testBasicIfLetErr(result: Result<number, RustString>): RustStrin
 		return RustString.toString("Success", Str.Display);
 	}
 }
-export function testMatchResultSimple(result: Result<RustString, RustString>): RustString {
+export function testMatchResultSimple(result: ResultType<RustStringType, RustStringType>): RustStringType {
 	let matched: boolean = false;
-	let data!: RustString;
+	let data!: RustStringType;
 	if (!matched && true && result.ok && (data = result.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [data] satisfies [RustString];
+		const args: [RustStringType] = [data] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Got data: ", ""], args2, [{
 			arg: 0,
@@ -77,12 +77,12 @@ export function testMatchResultSimple(result: Result<RustString, RustString>): R
 		v = RustString.format(v2);
 		return v;
 	}
-	let error!: RustString;
+	let error!: RustStringType;
 	if (!matched && true && !result.ok && (error = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [error] satisfies [RustString];
+		const args3: [RustStringType] = [error] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Got error: ", ""], args4, [{
 			arg: 0,
@@ -100,7 +100,7 @@ export function testMatchResultSimple(result: Result<RustString, RustString>): R
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testMatchResultWithGuards(result: Result<number, RustString>): RustString {
+export function testMatchResultWithGuards(result: ResultType<number, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
@@ -119,7 +119,7 @@ export function testMatchResultWithGuards(result: Result<number, RustString>): R
 	let n3!: number;
 	if (!matched && true && result.ok && (n3 = result.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [n3] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -137,19 +137,19 @@ export function testMatchResultWithGuards(result: Result<number, RustString>): R
 		v = RustString.format(v2);
 		return v;
 	}
-	let e!: RustString;
+	let e!: RustStringType;
 	if (!matched && true && !result.ok && (e = result.error, true)) {
 		if (Str.contains(e.text, "critical")) {
 			matched = true;
 			return RustString.toString("Critical error", Str.Display);
 		}
 	}
-	let e2!: RustString;
+	let e2!: RustStringType;
 	if (!matched && true && !result.ok && (e2 = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [e2] satisfies [RustString];
+		const args3: [RustStringType] = [e2] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Regular error: ", ""], args4, [{
 			arg: 0,
@@ -167,12 +167,12 @@ export function testMatchResultWithGuards(result: Result<number, RustString>): R
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testNestedResult(result: Result<Result<number, RustString>, RustString>): RustString {
+export function testNestedResult(result: ResultType<ResultType<number, RustStringType>, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && result.ok && true && result.value.ok && (value = result.value.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -190,12 +190,12 @@ export function testNestedResult(result: Result<Result<number, RustString>, Rust
 		v = RustString.format(v2);
 		return v;
 	}
-	let innerError!: RustString;
+	let innerError!: RustStringType;
 	if (!matched && true && result.ok && true && !result.value.ok && (innerError = result.value.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [innerError] satisfies [RustString];
+		const args3: [RustStringType] = [innerError] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Inner error: ", ""], args4, [{
 			arg: 0,
@@ -211,12 +211,12 @@ export function testNestedResult(result: Result<Result<number, RustString>, Rust
 		v3 = RustString.format(v4);
 		return v3;
 	}
-	let outerError!: RustString;
+	let outerError!: RustStringType;
 	if (!matched && true && !result.ok && (outerError = result.error, true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
-		const args5: [RustString] = [outerError] satisfies [RustString];
+		const args5: [RustStringType] = [outerError] satisfies [RustStringType];
 		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose(["Outer error: ", ""], args6, [{
 			arg: 0,
@@ -234,15 +234,15 @@ export function testNestedResult(result: Result<Result<number, RustString>, Rust
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultWithTuple(result: Result<[number, RustString], number>): RustString {
+export function testResultWithTuple(result: ResultType<[number, RustStringType], number>): RustStringType {
 	let matched: boolean = false;
 	let number_!: number;
-	let text!: RustString;
+	let text!: RustStringType;
 	if (!matched && true && result.ok && true && (number_ = result.value[0], true) && (text = result.value[1], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [number, RustString] = [number_, text] satisfies [number, RustString];
+		const args: [number, RustStringType] = [number_, text] satisfies [number, RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Success: ",
@@ -275,7 +275,7 @@ export function testResultWithTuple(result: Result<[number, RustString], number>
 	let code!: number;
 	if (!matched && true && !result.ok && (code = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [code] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -295,15 +295,15 @@ export function testResultWithTuple(result: Result<[number, RustString], number>
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultWithStruct(result: Result<User, RustString>): RustString {
+export function testResultWithStruct(result: ResultType<User, RustStringType>): RustStringType {
 	let matched: boolean = false;
-	let name!: RustString;
+	let name!: RustStringType;
 	let age!: number;
 	if (!matched && true && result.ok && true && (name = result.value.name, true) && (age = result.value.age, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, number] = [name, age] satisfies [RustString, number];
+		const args: [RustStringType, number] = [name, age] satisfies [RustStringType, number];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"User: ",
@@ -333,12 +333,12 @@ export function testResultWithStruct(result: Result<User, RustString>): RustStri
 		v = RustString.format(v2);
 		return v;
 	}
-	let error!: RustString;
+	let error!: RustStringType;
 	if (!matched && true && !result.ok && (error = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [error] satisfies [RustString];
+		const args3: [RustStringType] = [error] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Failed to get user: ", ""], args4, [{
 			arg: 0,
@@ -357,17 +357,17 @@ export function testResultWithStruct(result: Result<User, RustString>): RustStri
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type User = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
 };
-export function testResultChainIfLet(first: Result<number, RustString>, second: Result<RustString, RustString>): RustString {
+export function testResultChainIfLet(first: ResultType<number, RustStringType>, second: ResultType<RustStringType, RustStringType>): RustStringType {
 	let num!: number;
 	if (true && first.ok && (num = first.value, true)) {
-		let text!: RustString;
+		let text!: RustStringType;
 		if (true && second.ok && (text = second.value, true)) {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [number, RustString] = [num, text] satisfies [number, RustString];
+			const args: [number, RustStringType] = [num, text] satisfies [number, RustStringType];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"Both ok: ",
@@ -397,7 +397,7 @@ export function testResultChainIfLet(first: Result<number, RustString>, second: 
 			v = RustString.format(v2);
 			return v;
 		} else {
-			let v3!: RustString;
+			let v3!: RustStringType;
 			let v4!: Arguments;
 			const args3: [number] = [num] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -419,7 +419,7 @@ export function testResultChainIfLet(first: Result<number, RustString>, second: 
 		return RustString.toString("First failed", Str.Display);
 	}
 }
-export function testResultParameterDestructuringOk(result: Result<number, RustString>): number {
+export function testResultParameterDestructuringOk(result: ResultType<number, RustStringType>): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && result.ok && (value = result.value, true)) {
@@ -432,18 +432,18 @@ export function testResultParameterDestructuringOk(result: Result<number, RustSt
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultParameterDestructuringErr(result: Result<number, RustString>): RustString {
+export function testResultParameterDestructuringErr(result: ResultType<number, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && result.ok && true) {
 		matched = true;
 		return RustString.toString("Success", Str.Display);
 	}
-	let error!: RustString;
+	let error!: RustStringType;
 	if (!matched && true && !result.ok && (error = result.error, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [error] satisfies [RustString];
+		const args: [RustStringType] = [error] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Error was: ", ""], args2, [{
 			arg: 0,
@@ -461,30 +461,30 @@ export function testResultParameterDestructuringErr(result: Result<number, RustS
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultUnwrapOr(result: Result<number, RustString>): number {
+export function testResultUnwrapOr(result: ResultType<number, RustStringType>): number {
 	return Result.unwrapOr(result, 0);
 }
-export function testResultMapLike(result: Result<RustString, RustString>): Result<number | bigint, RustString> {
+export function testResultMapLike(result: ResultType<RustStringType, RustStringType>): ResultType<number | bigint, RustStringType> {
 	let matched: boolean = false;
-	let s!: RustString;
+	let s!: RustStringType;
 	if (!matched && true && result.ok && (s = result.value, true)) {
 		matched = true;
 		return ok(IntegerCrossing.wideHybrid(RustString.len(s)));
 	}
-	let e!: RustString;
+	let e!: RustStringType;
 	if (!matched && true && !result.ok && (e = result.error, true)) {
 		matched = true;
 		return err(e);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultAndThenLike(result: Result<number, RustString>): Result<RustString, RustString> {
+export function testResultAndThenLike(result: ResultType<number, RustStringType>): ResultType<RustStringType, RustStringType> {
 	let matched: boolean = false;
 	let n!: number;
 	if (!matched && true && result.ok && (n = result.value, true)) {
 		if (n > 0) {
 			matched = true;
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [number] = [n] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -507,19 +507,19 @@ export function testResultAndThenLike(result: Result<number, RustString>): Resul
 		matched = true;
 		return err(RustString.toString("Non-positive number", Str.Display));
 	}
-	let e!: RustString;
+	let e!: RustStringType;
 	if (!matched && true && !result.ok && (e = result.error, true)) {
 		matched = true;
 		return err(e);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultWithOption(result: Result<Option<number>, RustString>): RustString {
+export function testResultWithOption(result: ResultType<OptionType<number>, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && result.ok && true && result.value !== null && (value = result.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -541,12 +541,12 @@ export function testResultWithOption(result: Result<Option<number>, RustString>)
 		matched = true;
 		return RustString.toString("Got None", Str.Display);
 	}
-	let error!: RustString;
+	let error!: RustStringType;
 	if (!matched && true && !result.ok && (error = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [error] satisfies [RustString];
+		const args3: [RustStringType] = [error] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["Error: ", ""], args4, [{
 			arg: 0,
@@ -564,14 +564,14 @@ export function testResultWithOption(result: Result<Option<number>, RustString>)
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testMultipleResultMatch(first: Result<number, RustString>, second: Result<number, RustString>): RustString {
-	let patternValue: [Result<number, RustString>, Result<number, RustString>] = [first, second] satisfies [Result<number, RustString>, Result<number, RustString>];
+export function testMultipleResultMatch(first: ResultType<number, RustStringType>, second: ResultType<number, RustStringType>): RustStringType {
+	let patternValue: [ResultType<number, RustStringType>, ResultType<number, RustStringType>] = [first, second] satisfies [ResultType<number, RustStringType>, ResultType<number, RustStringType>];
 	let matched: boolean = false;
 	let a!: number;
 	let b!: number;
 	if (!matched && true && true && patternValue[0].ok && (a = patternValue[0].value, true) && true && patternValue[1].ok && (b = patternValue[1].value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number, number] = [a, b] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -604,12 +604,12 @@ export function testMultipleResultMatch(first: Result<number, RustString>, secon
 		return v;
 	}
 	let a2!: number;
-	let e!: RustString;
+	let e!: RustStringType;
 	if (!matched && true && true && patternValue[0].ok && (a2 = patternValue[0].value, true) && true && !patternValue[1].ok && (e = patternValue[1].error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [number, RustString] = [a2, e] satisfies [number, RustString];
+		const args3: [number, RustStringType] = [a2, e] satisfies [number, RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"First ok: ",
@@ -639,13 +639,13 @@ export function testMultipleResultMatch(first: Result<number, RustString>, secon
 		v3 = RustString.format(v4);
 		return v3;
 	}
-	let e2!: RustString;
+	let e2!: RustStringType;
 	let b2!: number;
 	if (!matched && true && true && !patternValue[0].ok && (e2 = patternValue[0].error, true) && true && patternValue[1].ok && (b2 = patternValue[1].value, true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
-		const args5: [RustString, number] = [e2, b2] satisfies [RustString, number];
+		const args5: [RustStringType, number] = [e2, b2] satisfies [RustStringType, number];
 		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"First error: ",
@@ -675,13 +675,13 @@ export function testMultipleResultMatch(first: Result<number, RustString>, secon
 		v5 = RustString.format(v6);
 		return v5;
 	}
-	let e1!: RustString;
-	let e2_2!: RustString;
+	let e1!: RustStringType;
+	let e2_2!: RustStringType;
 	if (!matched && true && true && !patternValue[0].ok && (e1 = patternValue[0].error, true) && true && !patternValue[1].ok && (e2_2 = patternValue[1].error, true)) {
 		matched = true;
-		let v7!: RustString;
+		let v7!: RustStringType;
 		let v8!: Arguments;
-		const args7: [RustString, RustString] = [e1, e2_2] satisfies [RustString, RustString];
+		const args7: [RustStringType, RustStringType] = [e1, e2_2] satisfies [RustStringType, RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 		v8 = Fmt.compose([
 			"Both errors: ",
@@ -713,12 +713,12 @@ export function testMultipleResultMatch(first: Result<number, RustString>, secon
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultIsOkErr(result: Result<number, RustString>): [boolean, boolean] {
+export function testResultIsOkErr(result: ResultType<number, RustStringType>): [boolean, boolean] {
 	const isOk: boolean = Result.isOk(result);
 	const isErr: boolean = Result.isErr(result);
 	return [isOk, isErr] satisfies [boolean, boolean];
 }
-export function testResultEarlyReturn(values: number[]): Result<number, RustString> {
+export function testResultEarlyReturn(values: number[]): ResultType<number, RustStringType> {
 	loop: for (const item of values) {
 		const value: number = item;
 		if (value < 0) {
@@ -727,28 +727,28 @@ export function testResultEarlyReturn(values: number[]): Result<number, RustStri
 	}
 	return ok(Iter.sum(Vec.iter(values), I32));
 }
-export function testResultQuestionMarkLike(first: Result<number, RustString>, second: Result<number, RustString>): Result<number, RustString> {
-	const try_: Result<number, RustString> = first;
+export function testResultQuestionMarkLike(first: ResultType<number, RustStringType>, second: ResultType<number, RustStringType>): ResultType<number, RustStringType> {
+	const try_: ResultType<number, RustStringType> = first;
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const a: number = try_.value;
-	const try_2: Result<number, RustString> = second;
+	const try_2: ResultType<number, RustStringType> = second;
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
 	const b: number = try_2.value;
 	return ok(I32.add(a, b, panicSite1));
 }
-export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>): RustString {
+export function testResultWithCustomTypes(result: ResultType<SuccessData, ErrorData>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
-	let message!: RustString;
+	let message!: RustStringType;
 	if (!matched && true && result.ok && true && (value = result.value.value, true) && (message = result.value.message, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [number, RustString] = [value, message] satisfies [number, RustString];
+		const args: [number, RustStringType] = [value, message] satisfies [number, RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Success: ",
@@ -779,12 +779,12 @@ export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>
 		return v;
 	}
 	let code!: number;
-	let description!: RustString;
+	let description!: RustStringType;
 	if (!matched && true && !result.ok && true && (code = result.error.code, true) && (description = result.error.description, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [number, RustString] = [code, description] satisfies [number, RustString];
+		const args3: [number, RustStringType] = [code, description] satisfies [number, RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"Error ",
@@ -818,17 +818,17 @@ export function testResultWithCustomTypes(result: Result<SuccessData, ErrorData>
 }
 export type SuccessData = {
 	value: number;
-	message: RustString;
+	message: RustStringType;
 };
 export type ErrorData = {
 	code: number;
-	description: RustString;
+	description: RustStringType;
 };
 export function main(): undefined {
-	loop: for (const item of [ok(42), err(RustString.toString("failed", Str.Display))] satisfies Result<number, RustString>[]) {
-		const result: Result<number, RustString> = item;
+	loop: for (const item of [ok(42), err(RustString.toString("failed", Str.Display))] satisfies ResultType<number, RustStringType>[]) {
+		const result: ResultType<number, RustStringType> = item;
 		let v!: Arguments;
-		const args: [RustString] = [testBasicIfLetOk(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustString];
+		const args: [RustStringType] = [testBasicIfLetOk(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
 		v = Fmt.compose(["test_basic_if_let_ok(result) = ", "\n"], args2, [{
 			arg: 0,
@@ -843,7 +843,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 		let v2!: Arguments;
-		const args3: [RustString] = [testBasicIfLetErr(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustString];
+		const args3: [RustStringType] = [testBasicIfLetErr(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["test_basic_if_let_err(result) = ", "\n"], args4, [{
 			arg: 0,
@@ -873,7 +873,7 @@ export function main(): undefined {
 		}]);
 		print(v3);
 		let v4!: Arguments;
-		const args7: [RustString] = [testResultParameterDestructuringErr(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustString];
+		const args7: [RustStringType] = [testResultParameterDestructuringErr(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["test_result_parameter_destructuring_err(result) = ", "\n"], args8, [{
 			arg: 0,
@@ -919,7 +919,7 @@ export function main(): undefined {
 		print(v6);
 	}
 	let v7!: Arguments;
-	const args13: [RustString] = [testMatchResultSimple(ok(RustString.toString("hello", Str.Display)))] satisfies [RustString];
+	const args13: [RustStringType] = [testMatchResultSimple(ok(RustString.toString("hello", Str.Display)))] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["test_match_result_simple(Ok) = ", "\n"], args14, [{
 		arg: 0,
@@ -934,7 +934,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString] = [testMatchResultSimple(err(RustString.toString("oops", Str.Display)))] satisfies [RustString];
+	const args15: [RustStringType] = [testMatchResultSimple(err(RustString.toString("oops", Str.Display)))] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["test_match_result_simple(Err) = ", "\n"], args16, [{
 		arg: 0,
@@ -954,10 +954,10 @@ export function main(): undefined {
 		ok(50),
 		ok(150),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies Result<number, RustString>[]) {
-		const result2: Result<number, RustString> = item2;
+	] satisfies ResultType<number, RustStringType>[]) {
+		const result2: ResultType<number, RustStringType> = item2;
 		let v9!: Arguments;
-		const args17: [RustString] = [testMatchResultWithGuards(result2)] satisfies [RustString];
+		const args17: [RustStringType] = [testMatchResultWithGuards(result2)] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 		v9 = Fmt.compose(["test_match_result_with_guards(result) = ", "\n"], args18, [{
 			arg: 0,
@@ -976,10 +976,10 @@ export function main(): undefined {
 		ok(ok(10)),
 		ok(err(RustString.toString("inner", Str.Display))),
 		err(RustString.toString("outer", Str.Display))
-	] satisfies Result<Result<number, RustString>, RustString>[]) {
-		const result3: Result<Result<number, RustString>, RustString> = item3;
+	] satisfies ResultType<ResultType<number, RustStringType>, RustStringType>[]) {
+		const result3: ResultType<ResultType<number, RustStringType>, RustStringType> = item3;
 		let v10!: Arguments;
-		const args19: [RustString] = [testNestedResult(result3)] satisfies [RustString];
+		const args19: [RustStringType] = [testNestedResult(result3)] satisfies [RustStringType];
 		const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 		v10 = Fmt.compose(["test_nested_result(result) = ", "\n"], args20, [{
 			arg: 0,
@@ -995,7 +995,7 @@ export function main(): undefined {
 		print(v10);
 	}
 	let v11!: Arguments;
-	const args21: [RustString] = [testResultWithTuple(ok([1, RustString.toString("world", Str.Display)] satisfies [number, RustString]))] satisfies [RustString];
+	const args21: [RustStringType] = [testResultWithTuple(ok([1, RustString.toString("world", Str.Display)] satisfies [number, RustStringType]))] satisfies [RustStringType];
 	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["test_result_with_tuple(Ok) = ", "\n"], args22, [{
 		arg: 0,
@@ -1010,7 +1010,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [RustString] = [testResultWithTuple(err(7))] satisfies [RustString];
+	const args23: [RustStringType] = [testResultWithTuple(err(7))] satisfies [RustStringType];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["test_result_with_tuple(Err) = ", "\n"], args24, [{
 		arg: 0,
@@ -1025,10 +1025,10 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [RustString] = [testResultWithStruct(ok({
+	const args25: [RustStringType] = [testResultWithStruct(ok({
 		name: RustString.toString("Ada", Str.Display),
 		age: 30
-	} satisfies User))] satisfies [RustString];
+	} satisfies User))] satisfies [RustStringType];
 	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["test_result_with_struct(Ok) = ", "\n"], args26, [{
 		arg: 0,
@@ -1043,7 +1043,7 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [RustString] = [testResultWithStruct(err(RustString.toString("bad", Str.Display)))] satisfies [RustString];
+	const args27: [RustStringType] = [testResultWithStruct(err(RustString.toString("bad", Str.Display)))] satisfies [RustStringType];
 	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["test_result_with_struct(Err) = ", "\n"], args28, [{
 		arg: 0,
@@ -1058,7 +1058,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [RustString] = [testResultChainIfLet(ok(10), ok(RustString.toString("world", Str.Display)))] satisfies [RustString];
+	const args29: [RustStringType] = [testResultChainIfLet(ok(10), ok(RustString.toString("world", Str.Display)))] satisfies [RustStringType];
 	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["test_result_chain_if_let(both) = ", "\n"], args30, [{
 		arg: 0,
@@ -1073,7 +1073,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [RustString] = [testResultChainIfLet(ok(10), err(RustString.toString("bad", Str.Display)))] satisfies [RustString];
+	const args31: [RustStringType] = [testResultChainIfLet(ok(10), err(RustString.toString("bad", Str.Display)))] satisfies [RustStringType];
 	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["test_result_chain_if_let(first) = ", "\n"], args32, [{
 		arg: 0,
@@ -1088,7 +1088,7 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [RustString] = [testResultChainIfLet(err(RustString.toString("bad", Str.Display)), ok(RustString.toString("world", Str.Display)))] satisfies [RustString];
+	const args33: [RustStringType] = [testResultChainIfLet(err(RustString.toString("bad", Str.Display)), ok(RustString.toString("world", Str.Display)))] satisfies [RustStringType];
 	const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["test_result_chain_if_let(failed) = ", "\n"], args34, [{
 		arg: 0,
@@ -1103,7 +1103,7 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [Result<number | bigint, RustString>] = [testResultMapLike(ok(RustString.toString("hello", Str.Display)))] satisfies [Result<number | bigint, RustString>];
+	const args35: [ResultType<number | bigint, RustStringType>] = [testResultMapLike(ok(RustString.toString("hello", Str.Display)))] satisfies [ResultType<number | bigint, RustStringType>];
 	const args36: Argument[] = [Fmt.arg(args35[0], Result.Debug(Usize.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["test_result_map_like(Ok) = ", "\n"], args36, [{
 		arg: 0,
@@ -1118,7 +1118,7 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [Result<number | bigint, RustString>] = [testResultMapLike(err(RustString.toString("bad", Str.Display)))] satisfies [Result<number | bigint, RustString>];
+	const args37: [ResultType<number | bigint, RustStringType>] = [testResultMapLike(err(RustString.toString("bad", Str.Display)))] satisfies [ResultType<number | bigint, RustStringType>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Result.Debug(Usize.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["test_result_map_like(Err) = ", "\n"], args38, [{
 		arg: 0,
@@ -1136,10 +1136,10 @@ export function main(): undefined {
 		ok(2),
 		ok(-1),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies Result<number, RustString>[]) {
-		const result4: Result<number, RustString> = item4;
+	] satisfies ResultType<number, RustStringType>[]) {
+		const result4: ResultType<number, RustStringType> = item4;
 		let v20!: Arguments;
-		const args39: [Result<RustString, RustString>] = [testResultAndThenLike(result4)] satisfies [Result<RustString, RustString>];
+		const args39: [ResultType<RustStringType, RustStringType>] = [testResultAndThenLike(result4)] satisfies [ResultType<RustStringType, RustStringType>];
 		const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v20 = Fmt.compose(["test_result_and_then_like(result) = ", "\n"], args40, [{
 			arg: 0,
@@ -1158,10 +1158,10 @@ export function main(): undefined {
 		ok(some(3)),
 		ok(null),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies Result<Option<number>, RustString>[]) {
-		const result5: Result<Option<number>, RustString> = item5;
+	] satisfies ResultType<OptionType<number>, RustStringType>[]) {
+		const result5: ResultType<OptionType<number>, RustStringType> = item5;
 		let v21!: Arguments;
-		const args41: [RustString] = [testResultWithOption(result5)] satisfies [RustString];
+		const args41: [RustStringType] = [testResultWithOption(result5)] satisfies [RustStringType];
 		const args42: Argument[] = [Fmt.arg(args41[0], RustString.Debug.fmt)] satisfies Argument[];
 		v21 = Fmt.compose(["test_result_with_option(result) = ", "\n"], args42, [{
 			arg: 0,
@@ -1177,7 +1177,7 @@ export function main(): undefined {
 		print(v21);
 	}
 	let v22!: Arguments;
-	const args43: [RustString] = [testMultipleResultMatch(ok(1), ok(2))] satisfies [RustString];
+	const args43: [RustStringType] = [testMultipleResultMatch(ok(1), ok(2))] satisfies [RustStringType];
 	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["test_multiple_result_match(ok, ok) = ", "\n"], args44, [{
 		arg: 0,
@@ -1192,7 +1192,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [RustString] = [testMultipleResultMatch(ok(1), err(RustString.toString("second", Str.Display)))] satisfies [RustString];
+	const args45: [RustStringType] = [testMultipleResultMatch(ok(1), err(RustString.toString("second", Str.Display)))] satisfies [RustStringType];
 	const args46: Argument[] = [Fmt.arg(args45[0], RustString.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["test_multiple_result_match(ok, err) = ", "\n"], args46, [{
 		arg: 0,
@@ -1207,7 +1207,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [RustString] = [testMultipleResultMatch(err(RustString.toString("first", Str.Display)), ok(2))] satisfies [RustString];
+	const args47: [RustStringType] = [testMultipleResultMatch(err(RustString.toString("first", Str.Display)), ok(2))] satisfies [RustStringType];
 	const args48: Argument[] = [Fmt.arg(args47[0], RustString.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["test_multiple_result_match(err, ok) = ", "\n"], args48, [{
 		arg: 0,
@@ -1222,7 +1222,7 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args49: [Result<number, RustString>] = [testResultEarlyReturn(Vec.made([
+	const args49: [ResultType<number, RustStringType>] = [testResultEarlyReturn(Vec.made([
 		1,
 		2,
 		3
@@ -1231,10 +1231,11 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [Result<number, RustString>];
+	}))] satisfies [ResultType<number, RustStringType>];
 	const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["test_result_early_return(values) = ", "\n"], args50, [{
 		arg: 0,
@@ -1249,7 +1250,7 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [Result<number, RustString>] = [testResultEarlyReturn(Vec.made([
+	const args51: [ResultType<number, RustStringType>] = [testResultEarlyReturn(Vec.made([
 		1,
 		-2,
 		3
@@ -1258,10 +1259,11 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [Result<number, RustString>];
+	}))] satisfies [ResultType<number, RustStringType>];
 	const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["test_result_early_return(negative) = ", "\n"], args52, [{
 		arg: 0,
@@ -1276,15 +1278,16 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [Result<number, RustString>] = [testResultEarlyReturn(Vec.made(Vec.new(), {
+	const args53: [ResultType<number, RustStringType>] = [testResultEarlyReturn(Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies number[])] satisfies [Result<number, RustString>];
+	}) satisfies number[])] satisfies [ResultType<number, RustStringType>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["test_result_early_return(empty) = ", "\n"], args54, [{
 		arg: 0,
@@ -1299,7 +1302,7 @@ export function main(): undefined {
 	}]);
 	print(v27);
 	let v28!: Arguments;
-	const args55: [Result<number, RustString>] = [testResultQuestionMarkLike(ok(10), ok(20))] satisfies [Result<number, RustString>];
+	const args55: [ResultType<number, RustStringType>] = [testResultQuestionMarkLike(ok(10), ok(20))] satisfies [ResultType<number, RustStringType>];
 	const args56: Argument[] = [Fmt.arg(args55[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v28 = Fmt.compose(["test_result_question_mark_like(ok, ok) = ", "\n"], args56, [{
 		arg: 0,
@@ -1314,7 +1317,7 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [Result<number, RustString>] = [testResultQuestionMarkLike(err(RustString.toString("first failed", Str.Display)), ok(20))] satisfies [Result<number, RustString>];
+	const args57: [ResultType<number, RustStringType>] = [testResultQuestionMarkLike(err(RustString.toString("first failed", Str.Display)), ok(20))] satisfies [ResultType<number, RustStringType>];
 	const args58: Argument[] = [Fmt.arg(args57[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["test_result_question_mark_like(err, ok) = ", "\n"], args58, [{
 		arg: 0,
@@ -1329,7 +1332,7 @@ export function main(): undefined {
 	}]);
 	print(v29);
 	let v30!: Arguments;
-	const args59: [Result<number, RustString>] = [testResultQuestionMarkLike(ok(10), err(RustString.toString("second failed", Str.Display)))] satisfies [Result<number, RustString>];
+	const args59: [ResultType<number, RustStringType>] = [testResultQuestionMarkLike(ok(10), err(RustString.toString("second failed", Str.Display)))] satisfies [ResultType<number, RustStringType>];
 	const args60: Argument[] = [Fmt.arg(args59[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v30 = Fmt.compose(["test_result_question_mark_like(ok, err) = ", "\n"], args60, [{
 		arg: 0,
@@ -1344,10 +1347,10 @@ export function main(): undefined {
 	}]);
 	print(v30);
 	let v31!: Arguments;
-	const args61: [RustString] = [testResultWithCustomTypes(ok({
+	const args61: [RustStringType] = [testResultWithCustomTypes(ok({
 		value: 7,
 		message: RustString.toString("yes", Str.Display)
-	} satisfies SuccessData))] satisfies [RustString];
+	} satisfies SuccessData))] satisfies [RustStringType];
 	const args62: Argument[] = [Fmt.arg(args61[0], RustString.Debug.fmt)] satisfies Argument[];
 	v31 = Fmt.compose(["test_result_with_custom_types(Ok) = ", "\n"], args62, [{
 		arg: 0,
@@ -1362,10 +1365,10 @@ export function main(): undefined {
 	}]);
 	print(v31);
 	let v32!: Arguments;
-	const args63: [RustString] = [testResultWithCustomTypes(err({
+	const args63: [RustStringType] = [testResultWithCustomTypes(err({
 		code: 500,
 		description: RustString.toString("no", Str.Display)
-	} satisfies ErrorData))] satisfies [RustString];
+	} satisfies ErrorData))] satisfies [RustStringType];
 	const args64: Argument[] = [Fmt.arg(args63[0], RustString.Debug.fmt)] satisfies Argument[];
 	v32 = Fmt.compose(["test_result_with_custom_types(Err) = ", "\n"], args64, [{
 		arg: 0,

@@ -36,7 +36,7 @@ const panicSite27 = Location.at("tooling/testground/src/programs_pipelines.rs", 
 function dropGlue0(value: Countdown): void {
 	drop(value);
 }
-type Reading = {
+export type Reading = {
 	station: string;
 	values: number[];
 };
@@ -49,7 +49,7 @@ export function clone(self: Reading): Reading {
 export function fmt(self: Reading, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Reading", ["station", "values"], [self.station, self.values], [Str.Debug, Vec.Debug(I32.Debug)]);
 }
-type Fib = {
+export type Fib = {
 	current: bigint;
 	next: bigint;
 };
@@ -73,13 +73,13 @@ export function next(self: Fib): OptionType<bigint> {
 	self.next = value2;
 	return some(value);
 }
-function fib(): Fib {
+export function fib(): Fib {
 	return {
 		current: 0n,
 		next: 1n
 	} satisfies Fib;
 }
-type Countdown = {
+export type Countdown = {
 	left: number;
 };
 export function clone3(self: Countdown): Countdown {
@@ -112,7 +112,7 @@ export function drop(self: Countdown): undefined {
 	print(v);
 	return;
 }
-function tokenize(expression: string): RustStringType[] {
+export function tokenize(expression: string): RustStringType[] {
 	let characters: Peekable<string> = Iter.peekable(Str.chars(expression));
 	let tokens: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
@@ -125,6 +125,7 @@ function tokenize(expression: string): RustStringType[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -138,7 +139,7 @@ function tokenize(expression: string): RustStringType[] {
 			}
 			let token: RustStringType = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_226257)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_238433)) {
 					const extended: Ref<RustStringType> = ref(() => {
 						return token;
 					}, (value: RustStringType) => {
@@ -156,7 +157,7 @@ function tokenize(expression: string): RustStringType[] {
 	}
 	return tokens;
 }
-function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], ParseIntErrorType> {
+export function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], ParseIntErrorType> {
 	return Iter.collectResultVec(Iter.map(Vec.iter(fields), (field: string): ResultType<number, ParseIntErrorType> => {
 		return I32.fromStr(field);
 	}), void 0, {
@@ -164,12 +165,13 @@ function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], Par
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [number, number | bigint]][] {
+export function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [number, number | bigint]][] {
 	const groups2: HashMapType<string, [number, number | bigint], RandomStateType> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -187,6 +189,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, (i32, usize))",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -211,6 +214,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, (i32, usize))",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -231,18 +235,20 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, (i32, usize))",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return sorted;
 }
-function slidingSums(values: number[] | SliceMut<number>, width: number | bigint): number[] {
+export function slidingSums(values: number[] | SliceMut<number>, width: number | bigint): number[] {
 	let window: VecDequeType<number> = VecDeque.new({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -253,6 +259,7 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -273,7 +280,7 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 	}
 	return sums;
 }
-function rollingAverages(values: number[] | SliceMut<number>, width: number | bigint): number[] {
+export function rollingAverages(values: number[] | SliceMut<number>, width: number | bigint): number[] {
 	return Iter.collectVec(Iter.map(Vec.windows(values, IntegerCrossing.narrowHybrid(width), panicSite4), (window: number[] | SliceMut<number>): number => {
 		return Iter.sum(Vec.iter(window), I32) / Number(IntegerCrossing.wideHybrid(Vec.len(window)));
 	}), void 0, {
@@ -281,12 +288,13 @@ function rollingAverages(values: number[] | SliceMut<number>, width: number | bi
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function runQueue(): string[] {
+export function runQueue(): string[] {
 	let queue: VecDequeType<[string, number]> = VecDeque.from([
 		["parse", 2] satisfies [string, number],
 		["render", 1] satisfies [string, number],
@@ -302,6 +310,7 @@ function runQueue(): string[] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -320,6 +329,7 @@ function runQueue(): string[] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -339,12 +349,13 @@ function runQueue(): string[] {
 	}
 	return done;
 }
-function topK(values: number[] | SliceMut<number>, count: number | bigint): number[] {
+export function topK(values: number[] | SliceMut<number>, count: number | bigint): number[] {
 	let heap: BinaryHeapType<number> = BinaryHeap.from(Vec.made(Vec.toVec(values, I32.Clone), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -353,6 +364,7 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -364,12 +376,13 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
+export function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 	let heap: BinaryHeapType<ReverseType<[number, number | bigint, number | bigint]>> = Iter.collectBinaryHeap(Iter.filterMap(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(lists)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -398,6 +411,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::cmp::Reverse<(i32, usize, usize)>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -407,6 +421,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -433,12 +448,13 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 	}
 	return merged;
 }
-function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, column: number | bigint): number[] {
+export function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, column: number | bigint): number[] {
 	let found: number[] = Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -474,7 +490,7 @@ function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, 
 	}
 	return found;
 }
-function countInitials<Parameter1>(names: Parameter1, dictionary1: {
+export function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 	readonly next: (iterator: Parameter1, caller0?: LocationType) => OptionType<string>;
 	readonly sizeHint?: ((iterator: Parameter1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: Parameter1, caller0?: LocationType) => number | bigint) | undefined;
@@ -597,6 +613,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(char, usize)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -635,6 +652,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(char, usize)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -655,6 +673,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(char, usize)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -681,7 +700,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 		}
 	}
 }
-function adjacentPairs<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function adjacentPairs<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -694,7 +713,7 @@ function adjacentPairs<T>(values: T[] | SliceMut<T>, dictionary1: {
 		return dictionary1.clone(value2);
 	}), IntegerCrossing.narrowHybrid(1))), void 0, Layouts.tuple([layout0, layout0]));
 }
-function chained<J>(other: J, dictionary1: {
+export function chained<J>(other: J, dictionary1: {
 	readonly next: (iterator: J, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: J, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: J, caller0?: LocationType) => number | bigint) | undefined;
@@ -735,6 +754,7 @@ function chained<J>(other: J, dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -760,7 +780,7 @@ function chained<J>(other: J, dictionary1: {
 		}
 	}
 }
-function zipped<J>(other: J, dictionary1: {
+export function zipped<J>(other: J, dictionary1: {
 	readonly next: (iterator: J, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: J, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: J, caller0?: LocationType) => number | bigint) | undefined;
@@ -801,6 +821,7 @@ function zipped<J>(other: J, dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(u32, u32)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -826,7 +847,7 @@ function zipped<J>(other: J, dictionary1: {
 		}
 	}
 }
-function cycled<I>(iterator: I, dictionary1: {
+export function cycled<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -895,6 +916,7 @@ function cycled<I>(iterator: I, dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -920,7 +942,7 @@ function cycled<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function stations(): undefined {
+export function stations(): undefined {
 	const readings: Reading[] = Vec.made([
 		{
 			station: "north",
@@ -933,6 +955,7 @@ function stations(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -945,6 +968,7 @@ function stations(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -957,6 +981,7 @@ function stations(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -969,6 +994,7 @@ function stations(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -985,6 +1011,7 @@ function stations(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::programs_pipelines::Reading",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1006,6 +1033,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1117,6 +1145,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1215,6 +1244,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1228,6 +1258,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1241,6 +1272,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1269,6 +1301,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1282,6 +1315,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1295,6 +1329,7 @@ function stations(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1310,6 +1345,7 @@ function stations(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1366,6 +1402,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1394,6 +1431,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1458,6 +1496,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1498,6 +1537,7 @@ function stations(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1521,6 +1561,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1617,6 +1658,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1632,6 +1674,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1652,6 +1695,7 @@ function stations(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1673,7 +1717,7 @@ function stations(): undefined {
 	print(v11);
 	return;
 }
-function sequences(): undefined {
+export function sequences(): undefined {
 	let numbers: number[] = Vec.made([
 		7,
 		2,
@@ -1689,6 +1733,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1703,6 +1748,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1721,6 +1767,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1783,6 +1830,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1801,6 +1849,7 @@ function sequences(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&[i32]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1816,6 +1865,7 @@ function sequences(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&[i32]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1875,6 +1925,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1917,6 +1968,7 @@ function sequences(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1931,6 +1983,7 @@ function sequences(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1939,6 +1992,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1953,6 +2007,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2017,6 +2072,7 @@ function sequences(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2031,6 +2087,7 @@ function sequences(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2082,6 +2139,7 @@ function sequences(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(char, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2105,6 +2163,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2137,6 +2196,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2162,6 +2222,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2211,6 +2272,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2238,6 +2300,7 @@ function sequences(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2253,6 +2316,7 @@ function sequences(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2265,6 +2329,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2319,6 +2384,7 @@ function sequences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2338,7 +2404,7 @@ function sequences(): undefined {
 	print(v13);
 	return;
 }
-function crateIterators(): undefined {
+export function crateIterators(): undefined {
 	let v!: Arguments;
 	const args: [number[], number[], [number, number][]] = [
 		chained<Countdown>({ left: 2 } satisfies Countdown, impl6, dropGlue0),
@@ -2420,6 +2486,7 @@ function crateIterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2439,6 +2506,7 @@ function crateIterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2488,6 +2556,7 @@ function crateIterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2531,6 +2600,7 @@ function crateIterators(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::programs_pipelines::Countdown",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2541,6 +2611,7 @@ function crateIterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2621,6 +2692,7 @@ function crateIterators(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2631,6 +2703,7 @@ function crateIterators(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2765,9 +2838,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next2(deref(arg0));
 } };
-const pointed$[crate]_226257: {
+const pointed$[crate]_238433: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:226257", pointed$[crate]_226257);
+Island.registerValue("[crate]:238433", pointed$[crate]_238433);

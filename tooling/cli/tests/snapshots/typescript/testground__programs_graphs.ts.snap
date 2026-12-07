@@ -67,16 +67,17 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-type Graph = {
+export type Graph = {
 	adjacency: [number | bigint, bigint][][];
 };
-const Graph = {
+export const Graph = {
 	fromEdges: function(nodeCount: number | bigint, edges: [number | bigint, number | bigint, bigint][] | SliceMut<[number | bigint, number | bigint, bigint]>, undirected: boolean): Graph {
 		let adjacency: [number | bigint, bigint][][] = Vec.made(Vec.fromElem(Vec.made(Vec.new(), {
 			size: 16,
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(usize, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -91,6 +92,7 @@ const Graph = {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<(usize, u64)>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -120,6 +122,7 @@ const Graph = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(usize, u64)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -139,6 +142,7 @@ const Graph = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -148,6 +152,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -157,6 +162,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -204,6 +210,7 @@ const Graph = {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -235,6 +242,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Reverse<usize>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -244,6 +252,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -282,6 +291,7 @@ const Graph = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u64>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -297,6 +307,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Reverse<(u64, usize)>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -335,12 +346,12 @@ const Graph = {
 		return distances;
 	}
 };
-type UnionFind = {
+export type UnionFind = {
 	parent: (number | bigint)[];
 	size: (number | bigint)[];
 	components: number | bigint;
 };
-const UnionFind = {
+export const UnionFind = {
 	make: function(count: number | bigint): UnionFind {
 		return {
 			parent: Iter.collectVec(Range.new<number | bigint>(0, count), void 0, {
@@ -348,6 +359,7 @@ const UnionFind = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -357,6 +369,7 @@ const UnionFind = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -398,7 +411,7 @@ const UnionFind = {
 		return true;
 	}
 };
-function graphs(): undefined {
+export function graphs(): undefined {
 	const edges: [number | bigint, number | bigint, bigint][] = [
 		[
 			0,
@@ -447,6 +460,7 @@ function graphs(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -621,6 +635,7 @@ function graphs(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -645,6 +660,7 @@ function graphs(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -661,6 +677,7 @@ function graphs(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -739,12 +756,12 @@ function graphs(): undefined {
 	print(v3);
 	return;
 }
-type Matrix<T> = {
+export type Matrix<T> = {
 	rows: number | bigint;
 	columns: number | bigint;
 	values: T[];
 };
-const Matrix = {
+export const Matrix = {
 	make: function<T>(rows: number | bigint, columns: number | bigint, values: T[], drop0?: (value: T) => void): Matrix<T> {
 		let live = true;
 		{
@@ -758,11 +775,11 @@ const Matrix = {
 					matched = true;
 					if (!(leftVal === rightVal)) {
 						const kind: "Eq" | "Ne" | "Match" = "Eq";
-						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite33);
+						return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite33);
 					}
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				const s: number | bigint = rows;
 				const s2: number | bigint = columns;
@@ -905,6 +922,7 @@ export function eq<T>(self: Matrix<T>, other: Matrix<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return self.rows === other.rows && self.columns === other.columns && Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)).eq(self.values, other.values);
 }
@@ -914,7 +932,7 @@ export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | 
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	if (!(row < self.rows && column < self.columns)) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+		return panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	return Vec.index(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 }
@@ -925,7 +943,7 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	let v!: T | Ref<T>;
 	if (!(row < self.rows && column < self.columns)) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+		return panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	v = Vec.indexMut(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 	return v;
@@ -958,11 +976,11 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), panicSite38);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), panicSite38);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const values: T[] = Iter.collectVec(Iter.map(Iter.zip(Vec.intoIter<T>(self.values), right.values), (parameter: [T, T]): T => {
 		let left!: T;
@@ -998,11 +1016,11 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite40);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite40);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let values: T[] = Vec.withCapacity(Usize.mul(self.rows, right.columns, panicSite41), layout0);
 	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
@@ -1071,7 +1089,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: FormatterType, dictionary1: 
 	}
 	return ok(void 0);
 }
-function trace<T>(matrix: Matrix<T>, dictionary1: {
+export function trace<T>(matrix: Matrix<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -1091,7 +1109,7 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix2, [index2, index2] satisfies [number | bigint, number | bigint], panicSite48)), panicSite49);
 	});
 }
-function matrices(): undefined {
+export function matrices(): undefined {
 	const left: Matrix<bigint> = Matrix.make<bigint>(2, 3, Vec.made([
 		1n,
 		2n,
@@ -1104,6 +1122,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1120,6 +1139,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1128,6 +1148,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1139,6 +1160,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1150,6 +1172,7 @@ function matrices(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1160,6 +1183,7 @@ function matrices(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1248,6 +1272,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1275,6 +1300,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1288,6 +1314,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1296,6 +1323,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1307,6 +1335,7 @@ function matrices(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1318,11 +1347,12 @@ function matrices(): undefined {
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>(floats, pointed$[crate]_225159, F64.Clone, F64.Clone, {
+		}["call"]>(floats, pointed$[crate]_237335, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1402,6 +1432,7 @@ export function panicCaseShapeMismatch(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1410,6 +1441,7 @@ export function panicCaseShapeMismatch(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1418,6 +1450,7 @@ export function panicCaseShapeMismatch(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1456,10 +1489,12 @@ export function impl5<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): {
 	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Matrix<T>): undefined;
 } {
 	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: LocationType): boolean => {
 		return eq<T>(arg0, arg1, dictionary1, drop0);
@@ -1547,9 +1582,9 @@ export function impl13<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$[crate]_225159: {
+const pointed$[crate]_237335: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("[crate]:225159", pointed$[crate]_225159);
+Island.registerValue("[crate]:237335", pointed$[crate]_237335);

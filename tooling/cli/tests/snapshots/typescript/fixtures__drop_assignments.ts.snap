@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RefCellType, BorrowRefType, BorrowRefMutType, SliceMut, HashMapType, ReverseType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_assignments.rs", 73, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_assignments.rs", 96, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_assignments.rs", 115, 5);
@@ -76,15 +76,15 @@ function dropGlue7(value: Holder[]): void {
 		dropGlue6(element);
 	});
 }
-function dropGlue8(value: Option<Noisy>): void {
+function dropGlue8(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue9(value: RefCell<Noisy>): void {
+function dropGlue9(value: RefCellType<Noisy>): void {
 	dropGlue0(RefCell.intoInner(value));
 }
-function dropGlue10(value: HashMap<number, Noisy, RandomState>): void {
+function dropGlue10(value: HashMapType<number, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
@@ -194,10 +194,10 @@ function at(index2: number | bigint): number | bigint {
 type Shelf = {
 	slots: Noisy[];
 };
-export function index(self: Shelf, index2: number | bigint, caller0: Location): Noisy {
+export function index(self: Shelf, index2: number | bigint, caller0: LocationType): Noisy {
 	return Vec.index(self.slots, index2, caller0);
 }
-export function indexMut(self: Shelf, index2: number | bigint, caller0: Location): Noisy {
+export function indexMut(self: Shelf, index2: number | bigint, caller0: LocationType): Noisy {
 	let v!: Noisy;
 	let v2!: Arguments;
 	const args: [number | bigint] = [index2] satisfies [number | bigint];
@@ -494,10 +494,10 @@ function late(assigned: boolean): undefined {
 	}
 }
 var SLOTCell: {
-	v: Option<Noisy>;
+	v: OptionType<Noisy>;
 } | undefined;
 function SLOT(): {
-	v: Option<Noisy>;
+	v: OptionType<Noisy>;
 } {
 	if (SLOTCell === void 0) {
 		SLOTCell = { v: null };
@@ -699,6 +699,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_assignments::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -849,6 +850,7 @@ export function main(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::drop_assignments::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -863,6 +865,7 @@ export function main(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::drop_assignments::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -895,6 +898,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<fixtures::drop_assignments::Noisy>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -990,6 +994,7 @@ export function main(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::drop_assignments::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1142,7 +1147,7 @@ export function main(): undefined {
 									live14 = false;
 									dropGlue7(holders);
 									print(Fmt.compose(["reverse\n"], [], []));
-									let wrapped: Reverse<Noisy> = Reverse.new({ 0: 100 } satisfies Noisy);
+									let wrapped: ReverseType<Noisy> = Reverse.new({ 0: 100 } satisfies Noisy);
 									let live16 = true;
 									{
 										let unwound41 = false;
@@ -1169,15 +1174,15 @@ export function main(): undefined {
 											live16 = false;
 											dropGlue0(wrapped[0]);
 											print(Fmt.compose(["static\n"], [], []));
-											const value6: Option<Noisy> = some(make(110));
-											const old3: Option<Noisy> = SLOT().v;
+											const value6: OptionType<Noisy> = some(make(110));
+											const old3: OptionType<Noisy> = SLOT().v;
 											SLOT().v = value6;
 											dropGlue8(old3);
-											const value7: Option<Noisy> = some(make(111));
-											const old4: Option<Noisy> = SLOT().v;
+											const value7: OptionType<Noisy> = some(make(111));
+											const old4: OptionType<Noisy> = SLOT().v;
 											SLOT().v = value7;
 											dropGlue8(old4);
-											const old5: Option<Noisy> = SLOT().v;
+											const old5: OptionType<Noisy> = SLOT().v;
 											SLOT().v = null;
 											dropGlue8(old5);
 											print(Fmt.compose(["through a reference\n"], [], []));
@@ -1233,12 +1238,12 @@ export function main(): undefined {
 															live18 = false;
 															dropGlue0(boxed);
 															print(Fmt.compose(["ref cell\n"], [], []));
-															const cell2: RefCell<Noisy> = RefCell.new({ 0: 140 } satisfies Noisy);
+															const cell2: RefCellType<Noisy> = RefCell.new({ 0: 140 } satisfies Noisy);
 															let live19 = true;
 															{
 																let unwound38 = false;
 																try {
-																	let tmp!: BorrowRefMut<Noisy> | undefined;
+																	let tmp!: BorrowRefMutType<Noisy> | undefined;
 																	{
 																		let unwound17 = false;
 																		try {
@@ -1247,7 +1252,7 @@ export function main(): undefined {
 																			{
 																				let unwound16 = false;
 																				try {
-																					const t: BorrowRefMut<Noisy> = RefCell.borrowMut(cell2, panicSite21);
+																					const t: BorrowRefMutType<Noisy> = RefCell.borrowMut(cell2, panicSite21);
 																					tmp = t;
 																					const place5: Noisy = t.v;
 																					live20 = false;
@@ -1299,12 +1304,12 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																	let tmp2!: BorrowRef<Noisy> | undefined;
+																	let tmp2!: BorrowRefType<Noisy> | undefined;
 																	{
 																		let unwound18 = false;
 																		try {
 																			let v10!: Arguments;
-																			const t2: BorrowRef<Noisy> = RefCell.borrow(cell2, panicSite22);
+																			const t2: BorrowRefType<Noisy> = RefCell.borrow(cell2, panicSite22);
 																			tmp2 = t2;
 																			const args19: [number] = [t2.v[0]] satisfies [number];
 																			const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt)] satisfies Argument[];
@@ -1369,6 +1374,7 @@ export function main(): undefined {
 																		align: 1,
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "fixtures::drop_assignments::Noisy",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1417,7 +1423,7 @@ export function main(): undefined {
 																				}
 																			}
 																			let first!: Noisy;
-																			let patternValue: Option<Noisy> = Vec.first(values2);
+																			let patternValue: OptionType<Noisy> = Vec.first(values2);
 																			if (true && patternValue !== null && (first = patternValue, true)) {
 																				const value11: Noisy = make(153);
 																				{
@@ -1468,7 +1474,7 @@ export function main(): undefined {
 																			print(v11);
 																			live22 = false;
 																			dropGlue3(values2);
-																			let map: HashMap<number, Noisy, RandomState> = HashMap.from([[1, { 0: 160 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, {
+																			let map: HashMapType<number, Noisy, RandomStateType> = HashMap.from([[1, { 0: 160 } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, {
 																				...I32.PartialEq,
 																				isEq: true
 																			}, {
@@ -1476,6 +1482,7 @@ export function main(): undefined {
 																				align: 4,
 																				copy: false,
 																				freeze: true,
+																				dropFree: false,
 																				name: "(i32, fixtures::drop_assignments::Noisy)",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1546,15 +1553,15 @@ export function main(): undefined {
 																					live24 = false;
 																					dropGlue10(map);
 																					print(Fmt.compose(["option\n"], [], []));
-																					let optional: Option<Noisy> = some({ 0: 165 } satisfies Noisy);
+																					let optional: OptionType<Noisy> = some({ 0: 165 } satisfies Noisy);
 																					let live26 = true;
 																					{
 																						let unwound35 = false;
 																						try {
 																							let inner!: Noisy;
-																							let patternValue2: Option<Noisy> = Option.asMut(ref(() => {
+																							let patternValue2: OptionType<Noisy> = Option.asMut(ref(() => {
 																								return optional;
-																							}, (value13: Option<Noisy>) => {
+																							}, (value13: OptionType<Noisy>) => {
 																								optional = value13;
 																							}), false);
 																							if (true && patternValue2 !== null && (inner = patternValue2, true)) {
@@ -1602,7 +1609,7 @@ export function main(): undefined {
 																								let unwound34 = false;
 																								try {
 																									let set: {
-																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"] = (value15: Noisy): undefined => {
 																										let live28 = true;
 																										{
@@ -1637,14 +1644,14 @@ export function main(): undefined {
 																									ref(() => {
 																										return set;
 																									}, (value16: {
-																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"]) => {
 																										set = value16;
 																									}).v(make(171));
 																									ref(() => {
 																										return set;
 																									}, (value17: {
-																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"]) => {
 																										set = value17;
 																									}).v(make(172));
@@ -2221,6 +2228,7 @@ export function panicCaseVecIndexPastTheEnd(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_assignments::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2302,6 +2310,7 @@ export function panicCaseFieldBehindAnIndexPastTheEnd(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_assignments::Holder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2530,6 +2539,7 @@ export function panicCaseDestructorPanicsInAnElement(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_assignments::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2752,11 +2762,11 @@ export function panicCaseDestructorPanicsInABox(): undefined {
 	}
 }
 export const impl1 = {
-	index: (arg0: Shelf, arg1: number | bigint, caller0?: Location) => {
+	index: (arg0: Shelf, arg1: number | bigint, caller0?: LocationType): Noisy => {
 		return index(arg0, arg1, caller0 ?? panicSite38);
 	},
 	Output_drop: dropGlue0
 };
-export const impl2 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: Location) => {
+export const impl2 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: LocationType): Noisy => {
 	return indexMut(deref(arg0), arg1, caller0 ?? panicSite39);
 } };

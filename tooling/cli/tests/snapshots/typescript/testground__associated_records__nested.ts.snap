@@ -40,7 +40,7 @@ function dropGlue3(value: ResultType<undefined, DynType<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -66,7 +66,15 @@ function dropGlue7<V>(value: [V, number][][], drop0?: (value: V) => void): void 
 		dropGlue6(element, drop0);
 	});
 }
-type Shelf<P> = {
+function dropGlue8<V>(value: Holder<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+export type Shelf<P> = {
 	0: P[];
 	1: number;
 };
@@ -77,7 +85,35 @@ export function fmt<P>(self: Shelf<P>, f: FormatterType, dictionary1: {
 }, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Shelf", [self[0], self[1]], [Vec.Debug(dictionary1), U8.Debug]);
 }
-type Plain = {};
+export type SorterRecord<
+	Self,
+	P
+> = {
+	"nest"(arg0: Self, arg1: P[][], arg2: P): undefined;
+	"doubled"(arg0: Self, arg1: P[][], dictionary3: {
+		readonly clone: (value: P, at?: LocationType) => P;
+	} & {
+		"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
+	}): undefined;
+	"row"(arg0: Self, arg1: P[][]): OptionType<P[]>;
+	"shelve"(arg0: Self, arg1: Shelf<P>[], arg2: P): undefined;
+	"spill"(arg0: Self, arg1: P[][], arg2: P): undefined;
+};
+export type SorterObjectRecord<
+	Self,
+	P
+> = {
+	"nest"(arg0: Self, arg1: P[][], arg2: P): undefined;
+	"doubled"(arg0: Self, arg1: P[][], dictionary3: {
+		readonly clone: (value: P, at?: LocationType) => P;
+	} & {
+		"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
+	}): undefined;
+	"row"(arg0: Self, arg1: P[][]): OptionType<P[]>;
+	"shelve"(arg0: Self, arg1: Shelf<P>[], arg2: P): undefined;
+	"spill"(arg0: Self, arg1: P[][], arg2: P): undefined;
+};
+export type Plain = {};
 export function nest<P>(self: Plain, rows: P[][], part2: P, dictionary1: {
 	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
@@ -104,7 +140,7 @@ export function nest<P>(self: Plain, rows: P[][], part2: P, dictionary1: {
 				Vec.push(s3, Vec.made([part2] satisfies P[], layout0));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			Vec.push(rows, Vec.made(Vec.new(), layout0) satisfies P[]);
 			const last: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(rows)), 1, panicSite0);
@@ -153,7 +189,7 @@ export function doubled<P>(self: Plain, rows: P[][], dictionary1: {
 			start: 0n,
 			end: 9223372036854775807n
 		}
-	}, false, true, [
+	}, false, true, false, [
 		"alloc::vec::Vec<",
 		layout0,
 		">"
@@ -282,7 +318,7 @@ export function spill<P>(self: Plain, rows: P[][], part2: P, dictionary1: {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite4);
+				return panicArguments(v, panicSite4);
 			}
 			return;
 		} catch (thrown) {
@@ -306,7 +342,184 @@ export function spill<P>(self: Plain, rows: P[][], part2: P, dictionary1: {
 		}
 	}
 }
-type Holder<V> = {
+export type SortedRecord<
+	Self,
+	Associated0
+> = {
+	"part"(arg0: Self, arg1: number): Associated0;
+	"sorted"(arg0: Self, arg1: DynType<{
+		"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+		} & {
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+		}): undefined;
+		"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+		"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+		"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+	} & {
+		readonly Sorter: {
+			"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+			"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+			} & {
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			}): undefined;
+			"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+			"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+			"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): RustStringType;
+	"sorter"(arg0: Self): DynType<{
+		"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+		} & {
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+		}): undefined;
+		"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+		"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+		"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+	} & {
+		readonly Sorter: {
+			"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+			"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+			} & {
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			}): undefined;
+			"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+			"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+			"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SortedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"part"(arg0: Self, arg1: number): Associated0;
+	"sorted"(arg0: Self, arg1: DynType<{
+		"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+		} & {
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+		}): undefined;
+		"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+		"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+		"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+	} & {
+		readonly Sorter: {
+			"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+			"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+			} & {
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			}): undefined;
+			"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+			"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+			"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): RustStringType;
+	"sorter"(arg0: Self): DynType<{
+		"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+		} & {
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+		}): undefined;
+		"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+		"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+		"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+	} & {
+		readonly Sorter: {
+			"nest"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+			"doubled"(arg0: unknown, arg1: Associated0[][], dictionary3: {
+				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+			} & {
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			}): undefined;
+			"row"(arg0: unknown, arg1: Associated0[][]): OptionType<Associated0[]>;
+			"shelve"(arg0: unknown, arg1: Shelf<Associated0>[], arg2: Associated0): undefined;
+			"spill"(arg0: unknown, arg1: Associated0[][], arg2: Associated0): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Part_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SortingRecord<
+	Self,
+	Associated0 extends TypeLambda,
+	Associated1 extends TypeLambda
+> = {
+	"hold"<V>(arg0: Self, arg1: V, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
+	readonly held_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, SortedObjectRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>, SortedRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>>;
+	readonly Held_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
+};
+export type Holder<V> = {
 	0: V;
 };
 export function fmt2<V>(self: Holder<V>, f: FormatterType, dictionary1: {
@@ -350,7 +563,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 		"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, dictionary1: {
@@ -367,6 +580,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -379,7 +593,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 			start: 0n,
 			end: 9223372036854775807n
 		}
-	}, false, true, [
+	}, false, true, false, [
 		"alloc::vec::Vec<(",
 		layout0,
 		", u8)>"
@@ -410,7 +624,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 					"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(sorter2);
@@ -455,7 +669,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 					"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(sorter2);
@@ -501,7 +715,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 					"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(sorter2);
@@ -533,6 +747,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -547,7 +762,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 					start: 0n,
 					end: 9223372036854775807n
 				}
-			}, false, true, [
+			}, false, true, false, [
 				"testground::associated_records::nested::Shelf<(",
 				layout0,
 				", u8)>"
@@ -578,7 +793,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 							"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(sorter2);
@@ -606,7 +821,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 							"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = sorter2;
@@ -618,7 +833,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
@@ -645,7 +860,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 								"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(sorter2);
@@ -664,6 +879,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&str",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -679,6 +895,7 @@ export function sorted<V>(self: Holder<V>, sorter2: DynType<{
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "alloc::string::String",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -853,7 +1070,7 @@ export function sorter<V>(self: Holder<V>, dictionary1: {
 		"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -880,7 +1097,7 @@ export function sorter<V>(self: Holder<V>, dictionary1: {
 			"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -889,6 +1106,7 @@ export function sorter<V>(self: Holder<V>, dictionary1: {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -902,6 +1120,7 @@ export function sorter<V>(self: Holder<V>, dictionary1: {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::associated_records::nested::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -913,7 +1132,7 @@ export function sorter<V>(self: Holder<V>, dictionary1: {
 	};
 	return v;
 }
-type Holding = {};
+export type Holding = {};
 export function hold<V>(self: Holding, value: V, dictionary1: {
 	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
@@ -950,266 +1169,17 @@ export function hold<V>(self: Holding, value: V, dictionary1: {
 		}
 	}
 }
-function sorted2<
+export function sorted2<
 	S,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
->(sorting: S, dictionary1: {
-	"hold"<V>(arg0: S, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
-	readonly held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, {
-		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
-		"sorted"(arg0: Applied<Associated1, [V]>, arg1: DynType<{
-			"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-				readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-			}): undefined;
-			"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-			"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-			"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-		} & {
-			readonly Sorter: {
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			};
-		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>): RustStringType;
-		"sorter"(arg0: Applied<Associated1, [V]>): DynType<{
-			"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-				readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-			}): undefined;
-			"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-			"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-			"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-		} & {
-			readonly Sorter: {
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			};
-		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>;
-		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-		};
-		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-	}, {
-		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
-		"sorted"(arg0: Applied<Associated1, [V]>, arg1: DynType<{
-			"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-				readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-			}): undefined;
-			"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-			"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-			"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-		} & {
-			readonly Sorter: {
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			};
-		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>): RustStringType;
-		"sorter"(arg0: Applied<Associated1, [V]>): DynType<{
-			"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-				readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-			}): undefined;
-			"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-			"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-			"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-		} & {
-			readonly Sorter: {
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [V]>[][]): OptionType<Applied<Associated0, [V]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [V]>[][], arg2: Applied<Associated0, [V]>): undefined;
-			};
-		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>;
-		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
-		};
-		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-	}>;
-}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustStringType {
+>(sorting: S, dictionary1: SortingRecord<S, Associated0, Associated1>, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustStringType {
 	const held: Applied<Associated1, [string]> = dictionary1.hold(sorting, "peg", Str.Debug, RefRecord.cloneShared<string>());
-	const s: Applied<Associated1, [string]> = held;
-	const vt = impl1<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).part_0, layout0);
-	const inside: RustStringType = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).sorted(s, {
-		data: {} satisfies Plain,
-		layout: {
-			size: 0,
-			align: 1,
-			copy: false,
-			freeze: true,
-			name: "testground::associated_records::nested::Plain",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt,
-			Sorter: vt
-		}
-	});
-	const sorter2: DynType<{
-		"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-		"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-			readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-		}): undefined;
-		"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-		"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-		"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-	} & {
-		readonly Sorter: {
-			"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-			"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-				readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-			}): undefined;
-			"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-			"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-			"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).sorter(held);
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
-			let rows: Applied<Associated0, [string]>[][] = Vec.made([Vec.made(Vec.new(), layout0) satisfies Applied<Associated0, [string]>[], Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+			const s: Applied<Associated1, [string]> = held;
+			const vt = impl1<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
 				size: 16,
 				align: 8,
 				niche: {
@@ -1220,51 +1190,12 @@ function sorted2<
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 8)] satisfies Applied<Associated0, [string]>[], layout0)] satisfies Applied<Associated0, [string]>[][], Layouts.laid({
-				size: 24,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 0n,
-					end: 9223372036854775807n
-				}
-			}, false, true, [
-				"alloc::vec::Vec<",
-				layout0,
-				">"
-			]));
-			const dyn: DynType<{
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-			} & {
-				readonly Sorter: {
-					"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): undefined;
-					"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-					"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(sorter2);
-			dyn.vtable.nest(dyn.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+			}).part_0, layout0);
+			const inside: RustStringType = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
 				size: 16,
 				align: 8,
 				niche: {
@@ -1275,196 +1206,28 @@ function sorted2<
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 9));
-			const dyn2: DynType<{
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-			} & {
-				readonly Sorter: {
-					"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): undefined;
-					"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-					"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(sorter2);
-			dyn2.vtable.doubled(dyn2.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_1);
-			let v!: RustStringType;
-			let v2!: Arguments;
-			const args: [Applied<Associated0, [string]>[][]] = [rows] satisfies [Applied<Associated0, [string]>[][]];
-			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_0)).fmt)] satisfies Argument[];
-			v2 = Fmt.compose(["", ""], args2, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			v = RustString.format(v2);
-			const doubled2: RustStringType = v;
-			let row2!: Applied<Associated0, [string]>[];
-			const dyn3: DynType<{
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-			} & {
-				readonly Sorter: {
-					"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): undefined;
-					"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-					"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(sorter2);
-			let patternValue: OptionType<Applied<Associated0, [string]>[]> = dyn3.vtable.row(dyn3.data, rows);
-			if (true && patternValue !== null && (row2 = patternValue, true)) {
-				Vec.push(row2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
+			}).sorted(s, {
+				data: {} satisfies Plain,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
 					freeze: true,
-					name: "&str",
+					dropFree: true,
+					name: "testground::associated_records::nested::Plain",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part(held, 10));
-				Vec.swap(row2, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite7);
-			}
-			let v3!: RustStringType;
-			let v4!: Arguments;
-			const args3: [Applied<Associated0, [string]>[][]] = [rows] satisfies [Applied<Associated0, [string]>[][]];
-			const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
 				},
-				copy: true,
-				freeze: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_0)).fmt)] satisfies Argument[];
-			v4 = Fmt.compose(["", ""], args4, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			v3 = RustString.format(v4);
-			const rowed: RustStringType = v3;
-			let shelves: Shelf<Applied<Associated0, [string]>>[] = Vec.made([{
-				0: Vec.made(Vec.new(), layout0) satisfies Applied<Associated0, [string]>[],
-				1: 2
-			} satisfies Shelf<Applied<Associated0, [string]>>, {
-				0: Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part(held, 11)] satisfies Applied<Associated0, [string]>[], layout0),
-				1: 3
-			} satisfies Shelf<Applied<Associated0, [string]>>] satisfies Shelf<Applied<Associated0, [string]>>[], Layouts.laid({
-				size: 32,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 0n,
-					end: 9223372036854775807n
+				vtable: {
+					...vt,
+					Sorter: vt
 				}
-			}, false, true, [
-				"testground::associated_records::nested::Shelf<",
-				layout0,
-				">"
-			]));
-			const dyn4: DynType<{
+			});
+			const sorter2: DynType<{
 				"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
 				"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
 					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
@@ -1487,11 +1250,10 @@ function sorted2<
 					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(sorter2);
-			dyn4.vtable.shelve(dyn4.data, shelves, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+			}> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
 				size: 16,
 				align: 8,
 				niche: {
@@ -1502,60 +1264,44 @@ function sorted2<
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 12));
-			const sorter3: DynType<{
-				"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): undefined;
-				"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-				"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-				"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-			} & {
-				readonly Sorter: {
-					"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): undefined;
-					"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-					"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = sorter2;
-			const caught: ResultType<undefined, DynType<{
-				readonly typeId: string;
-			} & {
-				readonly Any: {
-					readonly typeId: string;
-				};
-			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
-				const dyn5: DynType<{
-					"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): undefined;
-					"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
-					"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
-					"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-				} & {
-					readonly Sorter: {
+			}).sorter(held);
+			{
+				let unwound2 = false;
+				try {
+					let rows: Applied<Associated0, [string]>[][] = Vec.made([Vec.made(Vec.new(), layout0) satisfies Applied<Associated0, [string]>[], Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 8)] satisfies Applied<Associated0, [string]>[], layout0)] satisfies Applied<Associated0, [string]>[][], Layouts.laid({
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						}
+					}, false, true, false, [
+						"alloc::vec::Vec<",
+						layout0,
+						">"
+					]));
+					const dyn: DynType<{
 						"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
 						"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
 							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
@@ -1565,79 +1311,145 @@ function sorted2<
 						"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
 						"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
 						"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
-					};
-				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
-					readonly [Dyn.COPY_KEY]?: string;
-					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(sorter3);
-				return dyn5.vtable.spill(dyn5.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part(held, 13));
-			})[0], {
-				literal: "[identity]",
-				formatted: "[identity]",
-				literalLayout: {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				},
-				formattedLayout: {
-					size: 24,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 0n,
-						end: 9223372036854775807n
-					},
-					copy: false,
-					freeze: true,
-					name: "alloc::string::String",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}
-			});
-			{
-				let unwound = false;
-				try {
-					let v5!: RustStringType;
-					let v6!: Arguments;
-					const args5: [boolean, RustStringType, RustStringType, RustStringType, Shelf<Applied<Associated0, [string]>>[], Applied<Associated0, [string]>[][]] = [
-						Result.isErr(caught),
-						inside,
-						doubled2,
-						rowed,
-						shelves,
-						rows
-					] satisfies [boolean, RustStringType, RustStringType, RustStringType, Shelf<Applied<Associated0, [string]>>[], Applied<Associated0, [string]>[][]];
-					const args6: Argument[] = [
-						Fmt.arg(args5[1], RustString.Display.fmt),
-						Fmt.arg(args5[2], RustString.Display.fmt),
-						Fmt.arg(args5[3], RustString.Display.fmt),
-						Fmt.arg(args5[4], Vec.Debug(impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+					} & {
+						readonly Sorter: {
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(sorter2);
+					dyn.vtable.nest(dyn.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 9));
+					const dyn2: DynType<{
+						"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): undefined;
+						"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+						"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+						"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+					} & {
+						readonly Sorter: {
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(sorter2);
+					dyn2.vtable.doubled(dyn2.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_1);
+					let v!: RustStringType;
+					let v2!: Arguments;
+					const args: [Applied<Associated0, [string]>[][]] = [rows] satisfies [Applied<Associated0, [string]>[][]];
+					const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_0)).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v = RustString.format(v2);
+					const doubled2: RustStringType = v;
+					let row2!: Applied<Associated0, [string]>[];
+					const dyn3: DynType<{
+						"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): undefined;
+						"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+						"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+						"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+					} & {
+						readonly Sorter: {
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(sorter2);
+					let patternValue: OptionType<Applied<Associated0, [string]>[]> = dyn3.vtable.row(dyn3.data, rows);
+					if (true && patternValue !== null && (row2 = patternValue, true)) {
+						Vec.push(row2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
 							size: 16,
 							align: 8,
 							niche: {
@@ -1648,12 +1460,50 @@ function sorted2<
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&str",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-						}).part_0)).fmt),
-						Fmt.arg(args5[0], Bool.Display.fmt),
-						Fmt.arg(args5[5], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						}).part(held, 10));
+						Vec.swap(row2, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite7);
+					}
+					let v3!: RustStringType;
+					let v4!: Arguments;
+					const args3: [Applied<Associated0, [string]>[][]] = [rows] satisfies [Applied<Associated0, [string]>[][]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_0)).fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", ""], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v3 = RustString.format(v4);
+					const rowed: RustStringType = v3;
+					let shelves: Shelf<Applied<Associated0, [string]>>[] = Vec.made([{
+						0: Vec.made(Vec.new(), layout0) satisfies Applied<Associated0, [string]>[],
+						1: 2
+					} satisfies Shelf<Applied<Associated0, [string]>>, {
+						0: Vec.made([dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
 							size: 16,
 							align: 8,
 							niche: {
@@ -1664,110 +1514,358 @@ function sorted2<
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&str",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-						}).part_0)).fmt)
-					] satisfies Argument[];
-					v6 = Fmt.compose([
-						"",
-						" | ",
-						" | ",
-						" | ",
-						" | ",
-						" ",
-						""
-					], args6, [
-						{
-							arg: 0,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						},
-						{
-							arg: 1,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						},
-						{
-							arg: 2,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						},
-						{
-							arg: 3,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						},
-						{
-							arg: 4,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						},
-						{
-							arg: 5,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
+						}).part(held, 11)] satisfies Applied<Associated0, [string]>[], layout0),
+						1: 3
+					} satisfies Shelf<Applied<Associated0, [string]>>] satisfies Shelf<Applied<Associated0, [string]>>[], Layouts.laid({
+						size: 32,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
 						}
-					]);
-					v5 = RustString.format(v6);
-					return v5;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						dropGlue3(caught);
+					}, false, true, false, [
+						"testground::associated_records::nested::Shelf<",
+						layout0,
+						">"
+					]));
+					const dyn4: DynType<{
+						"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): undefined;
+						"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+						"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+						"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+					} & {
+						readonly Sorter: {
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(sorter2);
+					dyn4.vtable.shelve(dyn4.data, shelves, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 12));
+					const sorter3: DynType<{
+						"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): undefined;
+						"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+						"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+						"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+					} & {
+						readonly Sorter: {
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = sorter2;
+					const caught: ResultType<undefined, DynType<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+						const dyn5: DynType<{
+							"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): undefined;
+							"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+							"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+							"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+						} & {
+							readonly Sorter: {
+								"nest"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+								"doubled"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], dictionary3: {
+									readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+								}): undefined;
+								"row"(arg0: unknown, arg1: Applied<Associated0, [string]>[][]): OptionType<Applied<Associated0, [string]>[]>;
+								"shelve"(arg0: unknown, arg1: Shelf<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>): undefined;
+								"spill"(arg0: unknown, arg1: Applied<Associated0, [string]>[][], arg2: Applied<Associated0, [string]>): undefined;
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(sorter3);
+						return dyn5.vtable.spill(dyn5.data, rows, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part(held, 13));
+					})[0], {
+						literal: "[identity]",
+						formatted: "[identity]",
+						literalLayout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						formattedLayout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}
 					});
-					throw thrown;
+					{
+						let unwound = false;
+						try {
+							let v5!: RustStringType;
+							let v6!: Arguments;
+							const args5: [boolean, RustStringType, RustStringType, RustStringType, Shelf<Applied<Associated0, [string]>>[], Applied<Associated0, [string]>[][]] = [
+								Result.isErr(caught),
+								inside,
+								doubled2,
+								rowed,
+								shelves,
+								rows
+							] satisfies [boolean, RustStringType, RustStringType, RustStringType, Shelf<Applied<Associated0, [string]>>[], Applied<Associated0, [string]>[][]];
+							const args6: Argument[] = [
+								Fmt.arg(args5[1], RustString.Display.fmt),
+								Fmt.arg(args5[2], RustString.Display.fmt),
+								Fmt.arg(args5[3], RustString.Display.fmt),
+								Fmt.arg(args5[4], Vec.Debug(impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+									size: 16,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 1n,
+										end: 18446744073709551615n
+									},
+									copy: true,
+									freeze: true,
+									dropFree: true,
+									name: "&str",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								}).part_0)).fmt),
+								Fmt.arg(args5[0], Bool.Display.fmt),
+								Fmt.arg(args5[5], Vec.Debug(Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), {
+									size: 16,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 1n,
+										end: 18446744073709551615n
+									},
+									copy: true,
+									freeze: true,
+									dropFree: true,
+									name: "&str",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								}).part_0)).fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" | ",
+								" | ",
+								" | ",
+								" | ",
+								" ",
+								""
+							], args6, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 4,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 5,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							v5 = RustString.format(v6);
+							return v5;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue3(caught);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue3(caught);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Dyn.drop(sorter2);
+					});
+					throw thrown2;
 				} finally {
-					if (!unwound) {
-						dropGlue3(caught);
+					if (!unwound2) {
+						Dyn.drop(sorter2);
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				Dyn.drop(sorter2);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				{
+					const glue = dictionary1.Held_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(held);
+					}
+				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
-				Dyn.drop(sorter2);
+			if (!unwound3) {
+				{
+					const glue = dictionary1.Held_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(held);
+					}
+				}
 			}
 		}
 	}
@@ -1785,6 +1883,7 @@ export function nestedPlaces(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1907,7 +2006,7 @@ export function impl3<V>(dictionary1: {
 			"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>): RustStringType;
@@ -1934,7 +2033,7 @@ export function impl3<V>(dictionary1: {
 			"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1982,7 +2081,7 @@ export function impl3<V>(dictionary1: {
 				"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>): RustStringType => {
@@ -2011,7 +2110,7 @@ export function impl3<V>(dictionary1: {
 				"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> => {
@@ -2060,6 +2159,11 @@ export const impl4 = {
 	}, drop0?: (value: V) => void): Holder<V> => {
 		return hold(arg0, arg1, dictionary1, dictionary2, drop0);
 	},
+	Held_drop: <V>(drop?: (value: V) => void): ((value: Holder<V>) => void) | undefined => {
+		return (value: Holder<V>): void => {
+			dropGlue8(value, drop);
+		};
+	},
 	held_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -2093,7 +2197,7 @@ export const impl4 = {
 				"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>): RustStringType;
@@ -2120,7 +2224,7 @@ export const impl4 = {
 				"spill"(arg0: unknown, arg1: [V, number][][], arg2: [V, number]): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>;

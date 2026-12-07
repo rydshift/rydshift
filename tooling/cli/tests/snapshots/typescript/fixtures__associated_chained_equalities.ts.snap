@@ -1,0 +1,905 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, IntegerCrossing, Str, Fmt, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/associated_chained_equalities.rs", 115, 43);
+function dropGlue0<
+	Source,
+	Associated0
+>(value: Associated0[], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<
+	Source,
+	Associated0
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+export type FailingRecord<Self> = {
+	"reason"(arg0: Self): string;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
+export type FailingObjectRecord<Self> = {
+	"reason"(arg0: Self): string;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
+export type WriterRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"begin"(arg0: Self, arg1: number | bigint): ResultType<Associated1, Associated0>;
+	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+	readonly sequence_0: DynBound<Associated1, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+};
+export type WriterObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"begin"(arg0: Self, arg1: number | bigint): ResultType<Associated1, Associated0>;
+	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+	readonly sequence_0: DynBound<Associated1, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+};
+export type SequenceWriterRecord<
+	Self,
+	Associated0
+> = {
+	"element"(arg0: Self | Ref<Self>, arg1: number): ResultType<undefined, Associated0>;
+	"end"(arg0: Self): ResultType<string, Associated0>;
+	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SequenceWriterObjectRecord<
+	Self,
+	Associated0
+> = {
+	"element"(arg0: Self | Ref<Self>, arg1: number): ResultType<undefined, Associated0>;
+	"end"(arg0: Self): ResultType<string, Associated0>;
+	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type CountingRecord<
+	Self,
+	Associated0
+> = {
+	"firstCount"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly count_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly count_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly count_2: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Count_drop?: ((value: Associated0) => void) | undefined;
+};
+export type CountingObjectRecord<
+	Self,
+	Associated0
+> = {
+	"firstCount"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly count_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly count_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly count_2: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Count_drop?: ((value: Associated0) => void) | undefined;
+};
+export function firstCount<
+	Self,
+	Associated0 = unknown
+>(self: Self | Ref<Self>, dictionary1: {
+	readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: DynBound<Self, CountingObjectRecord<Self, Associated0>, CountingRecord<Self, Associated0>>, drop0?: (value: Self) => void): OptionType<Associated0> {
+	return Iter.next(Iter.fromRecordHybrid(self, dictionary1));
+}
+type Refused = {
+	0: string;
+	1: number;
+};
+export function fmt(self: Refused, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Refused", [self[0], self[1]], [Str.Debug, U32.Debug]);
+}
+export function reason(self: Refused): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number] = [self[0], self[1]] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" at ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+type Text = {};
+type TextSequence = {
+	0: string[];
+};
+export function begin(self: Text, length: number | bigint): ResultType<TextSequence, Refused> {
+	if (length > 3) {
+		return err({
+			0: "too long",
+			1: Result.unwrapOr(U32.tryCast(length, "usize"), 4294967295)
+		} satisfies Refused);
+	}
+	return ok({ 0: Vec.withCapacity(length, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies TextSequence);
+}
+export function element(self: TextSequence, value: number): ResultType<undefined, Refused> {
+	if (value === 13) {
+		return err({
+			0: "unlucky",
+			1: value
+		} satisfies Refused);
+	}
+	Vec.push(self[0], Fmt.display(value, U32.Display.fmt));
+	return ok(void 0);
+}
+export function end(self: TextSequence): ResultType<string, Refused> {
+	return ok(Str.joinBorrowed(self[0], " ", { borrow: (value: string) => {
+		return value;
+	} }));
+}
+function written<
+	Writing,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): ResultType<string, Associated0> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const held: Writing = writer;
+			let s!: number | bigint;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = IntegerCrossing.wideHybrid(Vec.len(numbers));
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			const try_: ResultType<Associated1, Associated0> = dictionary1.begin(held, s);
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			let sequence: Associated1 = try_.value;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					loop: for (const item of numbers) {
+						const number_: number = item;
+						const try_2: ResultType<undefined, Associated0> = dictionary1.sequence_0.element(ref(() => {
+							return sequence;
+						}, (value: Associated1) => {
+							sequence = value;
+						}), number_);
+						if (!try_2.ok) {
+							return err(try_2.error);
+						}
+						try_2.value;
+					}
+					live3 = false;
+					return dictionary1.sequence_0.end(sequence);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							if (dictionary1.Sequence_drop !== void 0) {
+								dictionary1.Sequence_drop(sequence);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							if (dictionary1.Sequence_drop !== void 0) {
+								dictionary1.Sequence_drop(sequence);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			}
+		}
+	}
+}
+function described<
+	Writing,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): string {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let patternValue: ResultType<string, Associated0> = written<Writing, Associated0, Associated1>(writer, numbers, dictionary1, drop0);
+			let matched: boolean = false;
+			let text!: string;
+			if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
+				matched = true;
+				return text;
+			}
+			let failure!: Associated0;
+			if (!matched && true && !patternValue.ok && (failure = patternValue.error, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						let v!: string;
+						let v2!: Arguments;
+						const args: [string, Associated0] = [dictionary1.error_0.reason(failure), failure] satisfies [string, Associated0];
+						const args2: Argument[] = [Fmt.arg(args[1], dictionary1.error_0.Debug.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose([
+							"",
+							": ",
+							""
+						], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}, {
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						v = format(v2);
+						return v;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (dictionary1.Error_drop !== void 0) {
+								dictionary1.Error_drop(failure);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (dictionary1.Error_drop !== void 0) {
+								dictionary1.Error_drop(failure);
+							}
+						}
+					}
+				}
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			}
+		}
+	}
+}
+type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): OptionType<number> {
+	const try_: OptionType<number> = U8.checkedSub(self[0], 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self[0] = value;
+	return some(self[0]);
+}
+function counts<
+	Source,
+	Associated0 = unknown
+>(source: Source, dictionary1: CountingRecord<Source, Associated0>, layout0: SortLayout | undefined, drop0?: (value: Source) => void): [OptionType<Associated0>, Associated0[]] {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const first: OptionType<Associated0> = dictionary1.firstCount(ref(() => {
+				return source;
+			}, (value: Source) => {
+				source = value;
+			}));
+			{
+				let unwound2 = false;
+				try {
+					const impl = dictionary1.Iterator;
+					let provided!: Associated0[];
+					const own = Reflect.get(impl, "collect");
+					if (own !== void 0) {
+						live = false;
+						provided = own(source, { fromIter: <
+							Taken,
+							Made
+						>(iterator: Taken, takenRecord: {
+							readonly intoIter: (value: Taken) => Made;
+							readonly intoIter_0: {
+								readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Associated0>;
+								readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+								"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+								"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+								readonly Item_drop?: ((value: Associated0) => void) | undefined;
+							};
+							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+							readonly Item_drop?: ((value: Associated0) => void) | undefined;
+						}, dropTaken?: (value: Taken) => void): Associated0[] => {
+							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Count_drop, layout0);
+						} }, panicSite0, (value: Associated0[]): void => {
+							dropGlue0(value, dictionary1.Count_drop);
+						});
+					} else {
+						live = false;
+						provided = Iter.collectVec(Iter.fromRecordHybrid(source, dictionary1.Iterator, drop0), dictionary1.Iterator.Item_drop, layout0);
+					}
+					const rest: Associated0[] = provided;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							const copy: OptionType<Associated0> = first;
+							const s: OptionType<Associated0> = copy === null ? null : some(dictionary1.count_1.clone(unwrapSome(copy) as Associated0));
+							live2 = false;
+							return [s, rest] satisfies [OptionType<Associated0>, Associated0[]];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(rest, dictionary1.Count_drop);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(rest, dictionary1.Count_drop);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue1(first, dictionary1.Count_drop);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue1(first, dictionary1.Count_drop);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [
+		1,
+		2,
+		3
+	] satisfies number[], impl2)] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [4, 13] satisfies number[], impl2)] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[], impl2)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 4 } satisfies Countdown, impl5(impl4), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[OptionType<number>, number[]]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[OptionType<number>, number[]]>([Option.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 0 } satisfies Countdown, impl5(impl4), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[OptionType<number>, number[]]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[OptionType<number>, number[]]>([Option.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export const impl0 = { fmt: (arg0: Refused, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export function impl1(supertrait0: {
+	"fmt"(value: Refused, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}): {
+	"reason"(arg0: Refused): string;
+	readonly Debug: {
+		"fmt"(value: Refused, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+} {
+	const record = {
+		reason: (arg0: Refused): string => {
+			return reason(arg0);
+		},
+		Debug: supertrait0
+	};
+	return record;
+}
+export const impl3 = {
+	element: (arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, Refused> => {
+		return element(deref(arg0), arg1);
+	},
+	end: (arg0: TextSequence): ResultType<string, Refused> => {
+		return end(arg0);
+	},
+	error_0: ({
+		...impl1(impl0),
+		Debug: impl0
+	} satisfies {
+		"reason"(arg0: Refused): string;
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} & {
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	}) as {
+		"reason"(arg0: Refused): string;
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} & {
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	}
+};
+export const impl2 = {
+	begin: (arg0: Text, arg1: number | bigint): ResultType<TextSequence, Refused> => {
+		return begin(arg0, arg1);
+	},
+	error_0: ({
+		...impl1(impl0),
+		Debug: impl0
+	} satisfies {
+		"reason"(arg0: Refused): string;
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} & {
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	}) as {
+		"reason"(arg0: Refused): string;
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} & {
+		readonly Debug: {
+			"fmt"(value: Refused, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	},
+	sequence_0: impl3
+};
+export const impl4 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
+	return next(deref(arg0));
+} };
+export function impl5(supertrait0: {
+	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}): {
+	"firstCount"(arg0: Countdown | Ref<Countdown>): OptionType<number>;
+	readonly Iterator: {
+		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly count_0: {
+		"fmt"(value: number, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly count_1: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: number | Ref<number>, source: number, at?: LocationType): undefined;
+	};
+	readonly count_2: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: number | Ref<number>, source: number, at?: LocationType): undefined;
+	};
+	readonly Count_drop?: ((value: number) => void) | undefined;
+} {
+	const record2 = {
+		firstCount: (arg0: Countdown): OptionType<number> => {
+			return firstCount<Countdown, number>(arg0, supertrait0, record2);
+		},
+		count_0: U8.Debug,
+		count_1: U8.Clone,
+		count_2: U8.Clone,
+		Iterator: supertrait0
+	};
+	return record2;
+}

@@ -5,7 +5,18 @@ import "./testground_dependent.std-locations.ts";
 import { U8, Str, Fmt, print, unwinding, TypeId, Discriminant, Layouts } from "@rydshift/mirror";
 import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
 import { measured } from "./deps/fixtures_dependency_base-0.1.0-[crate]/held.ts";
-type Tagged<V> = {
+function dropGlue1<V>(value: [V, number], drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue0<V>(value: Tagged<[V, number]>, drop0?: (value: V) => void): void {
+	dropGlue1(value[0], drop0);
+}
+export type Tagged<V> = {
 	0: V;
 };
 export function size<V>(self: Tagged<V>, layout0: SortLayout, drop0?: (value: V) => void): number | bigint {
@@ -17,7 +28,7 @@ export function same<V>(self: Tagged<V>, other: string, layout0: SortLayout, dro
 		isEq: true
 	}.eq(Layouts.identityOf(layout0), other);
 }
-type Local = {};
+export type Local = {};
 export function hold<V>(self: Local, value: V, drop0?: (value: V) => void): Tagged<[V, number]> {
 	let live = true;
 	{
@@ -99,6 +110,11 @@ export interface impl1_Holding extends TypeLambda {
 export const impl1 = {
 	hold: <V>(arg0: Local, arg1: V, required0: SortLayout, caller0?: LocationType, drop0?: (value: V) => void): Tagged<[V, number]> => {
 		return hold(arg0, arg1, drop0);
+	},
+	Holding_drop: <V>(drop?: (value: V) => void): ((value: Tagged<[V, number]>) => void) | undefined => {
+		return (value: Tagged<[V, number]>): void => {
+			dropGlue0(value, drop);
+		};
 	},
 	holding_0: <V>(required0: SortLayout): {
 		"size"(arg0: Tagged<[V, number]>, caller0?: LocationType): number | bigint;

@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, some, unwinding, Option, ref, Discriminant, ManuallyDrop, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_forgotten.rs", 25, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_forgotten.rs", 27, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -171,7 +171,7 @@ export function main(): undefined {
 				}
 			]);
 			print(v3);
-			let labels: RustString[] = Vec.made([RustString.from("a")] satisfies RustString[], {
+			let labels: RustStringType[] = Vec.made([RustString.from("a")] satisfies RustStringType[], {
 				size: 24,
 				align: 8,
 				niche: {
@@ -182,13 +182,14 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			Vec.push(labels, RustString.from("b"));
 			let v4!: Arguments;
-			const args7: [RustString[], number | bigint] = [labels, IntegerCrossing.wideHybrid(Vec.len(labels))] satisfies [RustString[], number | bigint];
+			const args7: [RustStringType[], number | bigint] = [labels, IntegerCrossing.wideHybrid(Vec.len(labels))] satisfies [RustStringType[], number | bigint];
 			const args8: Argument[] = [Fmt.arg(args7[0], ManuallyDrop.Debug(Vec.Debug(RustString.Debug)).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose([
 				"labels ",
@@ -216,13 +217,13 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			let slot: Option<Noisy> = some({ 0: "taken" } satisfies Noisy);
+			let slot: OptionType<Noisy> = some({ 0: "taken" } satisfies Noisy);
 			{
 				let unwound8 = false;
 				try {
-					const taken: Option<Noisy> = Option.take(ref(() => {
+					const taken: OptionType<Noisy> = Option.take(ref(() => {
 						return slot;
-					}, (value3: Option<Noisy>) => {
+					}, (value3: OptionType<Noisy>) => {
 						slot = value3;
 					}));
 					let live = true;

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, ToLowercase, Vec, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Peekable, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, Ref, FormatterType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, RandomStateType, Peekable, ToLowercaseType, ArrayIter, UncountedIter, TextIter, RepeatNIter, SuccessorsIter, MapIter, FilterIter, ChainIter, TakeIter, SkipIter, SkipWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, ScanIter, FuseIter, CycleIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_clones.rs", 19, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_clones.rs", 51, 25);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_clones.rs", 52, 15);
@@ -32,7 +32,7 @@ function dropGlue0(value: Countdown): void {
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue2(value: Option<Loud>): void {
+function dropGlue2(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
@@ -40,7 +40,7 @@ function dropGlue2(value: Option<Loud>): void {
 type Point = {
 	x: number;
 };
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
 export function clone(self: Point): Point {
@@ -53,7 +53,7 @@ export function eq(self: Point, other: Point): boolean {
 type Loud = {
 	0: number;
 };
-export function fmt2(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function clone2(self: Loud): Loud {
@@ -102,8 +102,8 @@ export function clone3(self: Countdown): Countdown {
 		name: RefRecord.cloneShared<string>().clone(self.name)
 	} satisfies Countdown;
 }
-export function next(self: Countdown): Option<number> {
-	const try_: Option<number> = U32.checkedSub(self.left, 1);
+export function next(self: Countdown): OptionType<number> {
+	const try_: OptionType<number> = U32.checkedSub(self.left, 1);
 	if (try_ === null) {
 		return null;
 	}
@@ -144,30 +144,30 @@ export function drop_2(self: Countdown): undefined {
 	return;
 }
 function halves<I>(iterator: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<number>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<number>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: I, at?: Location) => I;
+	readonly clone: (value: I, at?: LocationType) => I;
 } & {
-	"cloneFrom"?(target: I | Ref<I>, source: I, at?: Location): undefined;
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
 }, drop0?: (value: I) => void): [number[], number[]] {
 	let live = true;
 	{
@@ -189,24 +189,24 @@ function halves<I>(iterator: I, dictionary1: {
 						>(iterator: Taken, takenRecord: {
 							readonly intoIter: (value: Taken) => Made;
 							readonly intoIter_0: {
-								readonly next: (iterator: Made, caller0?: Location) => Option<number>;
-								readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-								readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-								readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
-								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+								readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+								readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-								"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-								"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-								"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-								"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-								"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-								"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
-								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+								"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 								readonly Item_drop?: ((value: number) => void) | undefined;
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -217,6 +217,7 @@ function halves<I>(iterator: I, dictionary1: {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -229,6 +230,7 @@ function halves<I>(iterator: I, dictionary1: {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -246,24 +248,24 @@ function halves<I>(iterator: I, dictionary1: {
 						>(iterator: Taken, takenRecord: {
 							readonly intoIter: (value: Taken) => Made;
 							readonly intoIter_0: {
-								readonly next: (iterator: Made, caller0?: Location) => Option<number>;
-								readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-								readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-								readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
-								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+								readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+								readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+								readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+								readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 								"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-								"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-								"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-								"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-								"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-								"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-								"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-								"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
-								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+								"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+								"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+								"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+								"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+								"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 								readonly Item_drop?: ((value: number) => void) | undefined;
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -274,6 +276,7 @@ function halves<I>(iterator: I, dictionary1: {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -286,6 +289,7 @@ function halves<I>(iterator: I, dictionary1: {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -357,12 +361,13 @@ function cycles(): undefined {
 		print(v);
 		return I32.mul(value, 2, panicSite4);
 	}), Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -383,27 +388,28 @@ function cycles(): undefined {
 	}]);
 	print(v2);
 	let count: number = 0;
-	const s: Range<number> = Range.new<number>(0, 2);
+	const s: RangeType<number> = Range.new<number>(0, 2);
 	const make = (count2: number): Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Closure.remade((value2: number): number => {
 			count2 = I32.add(count2, 1, panicSite5);
 			return I32.add(I32.mul(value2, 10, panicSite6), count2, panicSite6);
 		}, (): Remade<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count2]);
 			return make(made[0]);
 		});
 	};
 	const counted: number[] = Iter.collectVec(Iter.take(Iter.cycle(Iter.map(s, make(count)), Iter.cloneMap<number, number>(Range.Clone(I32.Clone), Closure.cloneRemade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>())), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -457,6 +463,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -506,6 +513,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_clones::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -535,7 +543,7 @@ function cycles(): undefined {
 	}
 	const held4: TakeIter<Loud> = Iter.take(held3, s5);
 	let s6!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live4 = true;
 	{
@@ -581,6 +589,7 @@ function cycles(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -602,7 +611,7 @@ function cycles(): undefined {
 	print(v5);
 	let empty: CycleIter<number> = Iter.cycle(Iter.empty<number>() satisfies ArrayIter<number>, Iter.cloneArray<number>());
 	let v6!: Arguments;
-	const args11: [Option<number>] = [Iter.next(empty)] satisfies [Option<number>];
+	const args11: [OptionType<number>] = [Iter.next(empty)] satisfies [OptionType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -634,9 +643,9 @@ function clones(): undefined {
 	});
 	Iter.next(iterator);
 	const copy: FilterIter<number> = Iter.cloneFilter<number>(Iter.cloneMap<number, number>(Iter.cloneArray<number>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>()), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>()).clone(iterator);
 	let v!: Arguments;
 	const args: [number[], number[]] = [Iter.collectVec(iterator, void 0, {
@@ -644,6 +653,7 @@ function clones(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -652,6 +662,7 @@ function clones(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -710,7 +721,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneMap<[number | bigint, number], number>(Iter.cloneStepBy<[number | bigint, number]>(Iter.cloneSkip<[number | bigint, number]>(Iter.cloneCrossedEnumerate<number, [number | bigint, number]>(Iter.cloneArray<number>()))), Closure.cloneShared<{
-		"call"(arg0: [number | bigint, number], caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: [number | bigint, number], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>()))] satisfies [[number[], number[]]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -748,7 +759,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneMap<[number, number], number>(Iter.cloneTake<[number, number]>(Iter.cloneZip<number, number>(Iter.cloneArray<number>(), Iter.cloneRev<number>(Iter.cloneArray<number>()))), Closure.cloneShared<{
-		"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>()))] satisfies [[number[], number[]]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -804,6 +815,7 @@ function clones(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -812,6 +824,7 @@ function clones(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -853,6 +866,7 @@ function clones(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -862,6 +876,7 @@ function clones(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -871,6 +886,7 @@ function clones(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -886,6 +902,7 @@ function clones(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -940,7 +957,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneFlatMap<number, RepeatNIter<number>, number>(Range.Clone(I32.Clone), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): RepeatNIter<number>;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RepeatNIter<number>;
 	}["call"]>(), Iter.cloneRepeatN<number>(I32.Clone)))] satisfies [[number[], number[]]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -955,7 +972,7 @@ function clones(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let scanned: ScanIter<number, number, number, Ref<number>> = Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value5: number): Option<number> => {
+	let scanned: ScanIter<number, number, number, Ref<number>> = Iter.scanRef<number, number, number>(Vec.iter(values), 0, (total: Ref<number>, value5: number): OptionType<number> => {
 		const target: Ref<number> = total;
 		target.v = I32.add(target.v, value5);
 		return some(total.v);
@@ -977,7 +994,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneScan<number, number, number, Ref<number>>(Iter.cloneArray<number>(), I32.Clone, Closure.cloneShared<{
-		"call"(arg0: Ref<number>, arg1: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		"call"(arg0: Ref<number>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 	}["call"]>()))] satisfies [[number[], number[]]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1013,9 +1030,9 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneSkipWhile<number>(Iter.cloneTakeWhile<number>(Iter.cloneCopied<number>(Iter.cloneArray<number>()), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>()), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>()))] satisfies [[number[], number[]]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -1064,7 +1081,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneRev<number>(Iter.cloneInspect<number>(Iter.cloneCopied<number>(Iter.cloneArray<number>()), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>())))] satisfies [[number[], number[]]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
@@ -1079,7 +1096,7 @@ function clones(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): Option<number> => {
+	let successors: SuccessorsIter<number> = Iter.successors(some(1), (value11: number): OptionType<number> => {
 		return value11 < 50 ? some(I32.mul(value11, 3, panicSite11)) : null;
 	});
 	Iter.next(successors);
@@ -1098,7 +1115,7 @@ function clones(): undefined {
 			});
 		}
 	}, Iter.cloneSuccessors<number>(I32.Clone, Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 	}["call"]>()))] satisfies [[number[], number[]]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(I32.Debug), Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
@@ -1179,7 +1196,7 @@ function sources(): undefined {
 	Iter.next(characters);
 	const copy: TextIter<string> = Iter.cloneText<string>().clone(characters);
 	let v!: Arguments;
-	const args: [RustString, RustString] = [RustString.collectChars(characters), RustString.collectChars(copy)] satisfies [RustString, RustString];
+	const args: [RustStringType, RustStringType] = [RustString.collectChars(characters), RustString.collectChars(copy)] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1214,7 +1231,7 @@ function sources(): undefined {
 	});
 	Iter.nextBack(indices);
 	let v2!: Arguments;
-	const args3: [Option<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite12)] satisfies [Option<[number | bigint, string]>];
+	const args3: [OptionType<[number | bigint, string]>] = [Iter.last(Iter.cloneCrossedText<[number, string], [number | bigint, string]>().clone(indices), void 0, panicSite12)] satisfies [OptionType<[number | bigint, string]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Char.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1228,7 +1245,7 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let words: Iter<string> = Str.split(text, " ", "char");
+	let words: IterType<string> = Str.split(text, " ", "char");
 	Iter.next(words);
 	let v3!: Arguments;
 	const args5: [string[], string[]] = [Iter.collectVec(Str.cloneStrPieces().clone(words), void 0, {
@@ -1242,6 +1259,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1256,6 +1274,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1287,7 +1306,7 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const lower: ToLowercase = Char.toLowercase("İ");
+	const lower: ToLowercaseType = Char.toLowercase("İ");
 	let v4!: Arguments;
 	const args7: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(ToLowercase.Clone.clone(lower), void 0, panicSite13)), IntegerCrossing.wideHybrid(Iter.count(lower, void 0, panicSite14))] satisfies [number | bigint, number | bigint];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1317,7 +1336,7 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const map: BTreeMap<number, string> = Iter.collectBTreeMap(Vec.intoIter<[number, string]>([
+	const map: BTreeMapType<number, string> = Iter.collectBTreeMap(Vec.intoIter<[number, string]>([
 		[1, "a"] satisfies [number, string],
 		[2, "b"] satisfies [number, string],
 		[3, "c"] satisfies [number, string]
@@ -1335,6 +1354,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1356,6 +1376,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u32, &&str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1370,6 +1391,7 @@ function sources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u32, &&str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1401,7 +1423,7 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const hashed: HashMap<number, number, RandomState> = Iter.collectHashMap(Vec.intoIter<[number, number]>([[1, 10] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Hash, {
+	const hashed: HashMapType<number, number, RandomStateType> = Iter.collectHashMap(Vec.intoIter<[number, number]>([[1, 10] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -1409,6 +1431,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1434,11 +1457,12 @@ function sources(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const points: VecDeque<Point> = VecDeque.from([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
+	const points: VecDequeType<Point> = VecDeque.from([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::iterator_clones::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1449,6 +1473,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::iterator_clones::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1458,6 +1483,7 @@ function sources(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::iterator_clones::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1497,6 +1523,7 @@ function sources(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_clones::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1556,6 +1583,7 @@ function copiesAndFuses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::iterator_clones::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1568,6 +1596,7 @@ function copiesAndFuses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::iterator_clones::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1613,7 +1642,7 @@ function copiesAndFuses(): undefined {
 		let unwound7 = false;
 		try {
 			let v2!: Arguments;
-			const args3: [Option<number>] = [Iter.next(fused)] satisfies [Option<number>];
+			const args3: [OptionType<number>] = [Iter.next(fused)] satisfies [OptionType<number>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -1628,7 +1657,7 @@ function copiesAndFuses(): undefined {
 			}]);
 			print(v2);
 			let v3!: Arguments;
-			const args5: [Option<number>] = [Iter.next(fused)] satisfies [Option<number>];
+			const args5: [OptionType<number>] = [Iter.next(fused)] satisfies [OptionType<number>];
 			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args6, [{
 				arg: 0,
@@ -1644,7 +1673,7 @@ function copiesAndFuses(): undefined {
 			print(v3);
 			print(Fmt.compose(["after the end\n"], [], []));
 			let v4!: Arguments;
-			const args7: [Option<number>] = [Iter.next(fused)] satisfies [Option<number>];
+			const args7: [OptionType<number>] = [Iter.next(fused)] satisfies [OptionType<number>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["", "\n"], args8, [{
 				arg: 0,
@@ -1664,7 +1693,7 @@ function copiesAndFuses(): undefined {
 				left: 1,
 				name: "first"
 			} satisfies Countdown;
-			let s!: Iter<number>;
+			let s!: IterType<number>;
 			let live2 = true;
 			{
 				let unwound = false;
@@ -1707,7 +1736,7 @@ function copiesAndFuses(): undefined {
 				let unwound6 = false;
 				try {
 					let v5!: Arguments;
-					const args9: [Option<number>] = [Iter.next(chained)] satisfies [Option<number>];
+					const args9: [OptionType<number>] = [Iter.next(chained)] satisfies [OptionType<number>];
 					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,
@@ -1722,7 +1751,7 @@ function copiesAndFuses(): undefined {
 					}]);
 					print(v5);
 					let v6!: Arguments;
-					const args11: [Option<number>] = [Iter.next(chained)] satisfies [Option<number>];
+					const args11: [OptionType<number>] = [Iter.next(chained)] satisfies [OptionType<number>];
 					const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v6 = Fmt.compose(["", "\n"], args12, [{
 						arg: 0,
@@ -1738,7 +1767,7 @@ function copiesAndFuses(): undefined {
 					print(v6);
 					print(Fmt.compose(["past the first\n"], [], []));
 					let v7!: Arguments;
-					const args13: [Option<number>] = [Iter.next(chained)] satisfies [Option<number>];
+					const args13: [OptionType<number>] = [Iter.next(chained)] satisfies [OptionType<number>];
 					const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["", "\n"], args14, [{
 						arg: 0,
@@ -1762,7 +1791,7 @@ function copiesAndFuses(): undefined {
 					] satisfies number[]), IntegerCrossing.narrowHybrid(1));
 					Iter.next(skipped);
 					let v8!: Arguments;
-					const args15: [Option<number>, Option<number>] = [Iter.nextBack(skipped), Iter.nextBack(skipped)] satisfies [Option<number>, Option<number>];
+					const args15: [OptionType<number>, OptionType<number>] = [Iter.nextBack(skipped), Iter.nextBack(skipped)] satisfies [OptionType<number>, OptionType<number>];
 					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args15[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 					v8 = Fmt.compose([
 						"",
@@ -1794,14 +1823,14 @@ function copiesAndFuses(): undefined {
 					Iter.next(peeked);
 					Iter.peek(peeked);
 					let v9!: Arguments;
-					const args17: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.nextBack(peeked), IntegerCrossing.pair(Iter.sizeHint(peeked), (crossed) => {
+					const args17: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [Iter.nextBack(peeked), IntegerCrossing.pair(Iter.sizeHint(peeked), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					}, (crossed2) => {
 						return Option.map(crossed2, (crossed3) => {
 							return IntegerCrossing.wideHybrid(crossed3);
 						});
-					})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
-					const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args17[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					})] satisfies [OptionType<number>, [number | bigint, OptionType<number | bigint>]];
+					const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args17[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 					v9 = Fmt.compose([
 						"",
 						" ",
@@ -1828,15 +1857,15 @@ function copiesAndFuses(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					const held2: Option<Loud> = some({ 0: 1 } satisfies Loud);
+					const held2: OptionType<Loud> = some({ 0: 1 } satisfies Loud);
 					let s2!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Option<Loud>;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): OptionType<Loud>;
 					}["call"];
 					let live4 = true;
 					{
 						let unwound2 = false;
 						try {
-							s2 = (loud: Loud): Option<Loud> => {
+							s2 = (loud: Loud): OptionType<Loud> => {
 								return some({ 0: U32.add(loud[0], 1, panicSite18) } satisfies Loud);
 							};
 							live4 = false;
@@ -1862,9 +1891,9 @@ function copiesAndFuses(): undefined {
 						let unwound5 = false;
 						try {
 							let v10!: Arguments;
-							const held3: Option<Loud> = Iter.next(pending);
+							const held3: OptionType<Loud> = Iter.next(pending);
 							let s3!: {
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live6 = true;
 							{
@@ -1905,7 +1934,7 @@ function copiesAndFuses(): undefined {
 									}
 								}
 							}
-							const args19: [Option<number>] = [Option.map(held3, s3)] satisfies [Option<number>];
+							const args19: [OptionType<number>] = [Option.map(held3, s3)] satisfies [OptionType<number>];
 							const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v10 = Fmt.compose(["", "\n"], args20, [{
 								arg: 0,
@@ -1980,6 +2009,7 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1997,9 +2027,9 @@ function remainingSources(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const result: Result<number, undefined> = ok(4);
+	const result: ResultType<number, undefined> = ok(4);
 	let v2!: Arguments;
-	const args3: [Option<number>] = [Iter.next(Iter.cloneArray<number>().clone(Result.iter(result)))] satisfies [Option<number>];
+	const args3: [OptionType<number>] = [Iter.next(Iter.cloneArray<number>().clone(Result.iter(result)))] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["result borrowed ", "\n"], args4, [{
 		arg: 0,
@@ -2034,6 +2064,7 @@ function remainingSources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2051,7 +2082,7 @@ function remainingSources(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_171002, "predicate"), (crossed) => {
+	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_175141, "predicate"), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
@@ -2069,6 +2100,7 @@ function remainingSources(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2086,7 +2118,7 @@ function remainingSources(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const leftHash: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+	const leftHash: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([
 		1,
 		2,
 		3
@@ -2098,11 +2130,12 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const rightHash: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+	const rightHash: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([
 		2,
 		3,
 		4
@@ -2114,12 +2147,13 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const shown: {
-		"call"(arg0: string, arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: string, arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = (name: string, values2: number[]): undefined => {
 		let values3: number[] = values2;
 		Vec.sortUnstable(values3, U8.PartialOrd, {
@@ -2127,6 +2161,7 @@ function remainingSources(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2167,6 +2202,7 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2176,6 +2212,7 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2185,6 +2222,7 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2194,11 +2232,12 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const leftTree: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+	const leftTree: BTreeSetType<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
 		1,
 		2,
 		3
@@ -2210,11 +2249,12 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const rightTree: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+	const rightTree: BTreeSetType<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
 		2,
 		3,
 		4
@@ -2226,6 +2266,7 @@ function remainingSources(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2243,6 +2284,7 @@ function remainingSources(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2258,6 +2300,7 @@ function remainingSources(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2273,6 +2316,7 @@ function remainingSources(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2288,6 +2332,7 @@ function remainingSources(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2362,34 +2407,34 @@ export function main(): undefined {
 	remainingSources();
 	return;
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Point, _at?: Location) => {
+export const impl2 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Point): Point => {
 	const copy: Point = value;
 	return { x: copy.x } satisfies Point;
 } };
-export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { clone: (arg0: Loud, _at?: Location) => {
+export const impl7 = { clone: (arg0: Loud, _at?: LocationType): Loud => {
 	return clone2(arg0);
 } };
-export const impl9 = { clone: (arg0: Countdown, _at?: Location) => {
+export const impl9 = { clone: (arg0: Countdown, _at?: LocationType): Countdown => {
 	return clone3(arg0);
 } };
-export const impl10 = { next: (arg0: Countdown | Ref<Countdown>) => {
+export const impl10 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_171002: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+const pointed$[crate]_175141: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:171002", pointed$[crate]_171002);
+Island.registerValue("[crate]:175141", pointed$[crate]_175141);

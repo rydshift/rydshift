@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, F64, RustString, Fmt, Dyn, print, unwinding, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, FormatterType, RustStringType } from "@rydshift/mirror";
 function octal<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -26,9 +26,9 @@ function octal<Value>(value: Value, dictionary1: {
 	return v;
 }
 function lowerHex<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -47,9 +47,9 @@ function lowerHex<Value>(value: Value, dictionary1: {
 	return v;
 }
 function upperHex<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -68,9 +68,9 @@ function upperHex<Value>(value: Value, dictionary1: {
 	return v;
 }
 function binary<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -89,9 +89,9 @@ function binary<Value>(value: Value, dictionary1: {
 	return v;
 }
 function lowerExp<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -110,9 +110,9 @@ function lowerExp<Value>(value: Value, dictionary1: {
 	return v;
 }
 function upperExp<Value>(value: Value, dictionary1: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
-}, drop0?: (value: Value) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+}, drop0?: (value: Value) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Value] = [value] satisfies [Value];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -132,13 +132,14 @@ function upperExp<Value>(value: Value, dictionary1: {
 }
 export function main(): undefined {
 	const vt = U8.Octal;
-	const octalObject: Dyn<unknown> = {
+	const octalObject: DynType<unknown> = {
 		data: 10,
 		layout: {
 			size: 1,
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -153,13 +154,14 @@ export function main(): undefined {
 		let unwound6 = false;
 		try {
 			const vt2 = U8.LowerHex;
-			const lowerHexObject: Dyn<unknown> = {
+			const lowerHexObject: DynType<unknown> = {
 				data: 26,
 				layout: {
 					size: 1,
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -174,13 +176,14 @@ export function main(): undefined {
 				let unwound5 = false;
 				try {
 					const vt3 = U8.UpperHex;
-					const upperHexObject: Dyn<unknown> = {
+					const upperHexObject: DynType<unknown> = {
 						data: 26,
 						layout: {
 							size: 1,
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -195,13 +198,14 @@ export function main(): undefined {
 						let unwound4 = false;
 						try {
 							const vt4 = U8.Binary;
-							const binaryObject: Dyn<unknown> = {
+							const binaryObject: DynType<unknown> = {
 								data: 10,
 								layout: {
 									size: 1,
 									align: 1,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u8",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -216,13 +220,14 @@ export function main(): undefined {
 								let unwound3 = false;
 								try {
 									const vt5 = F64.LowerExp;
-									const lowerExpObject: Dyn<unknown> = {
+									const lowerExpObject: DynType<unknown> = {
 										data: 12.5,
 										layout: {
 											size: 8,
 											align: 8,
 											copy: true,
 											freeze: true,
+											dropFree: true,
 											name: "f64",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -237,13 +242,14 @@ export function main(): undefined {
 										let unwound2 = false;
 										try {
 											const vt6 = F64.UpperExp;
-											const upperExpObject: Dyn<unknown> = {
+											const upperExpObject: DynType<unknown> = {
 												data: 12.5,
 												layout: {
 													size: 8,
 													align: 8,
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "f64",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -258,28 +264,28 @@ export function main(): undefined {
 												let unwound = false;
 												try {
 													let v!: Arguments;
-													const args: [RustString, RustString, RustString, RustString] = [
+													const args: [RustStringType, RustStringType, RustStringType, RustStringType] = [
 														octal<unknown>(octalObject, Dyn.Octal as {
-															"fmt"(value: unknown, formatter: Formatter): unknown;
+															"fmt"(value: unknown, formatter: FormatterType): unknown;
 														}, (value: unknown): void => {
 															Dyn.drop(value);
 														}),
 														lowerHex<unknown>(lowerHexObject, Dyn.LowerHex as {
-															"fmt"(value: unknown, formatter: Formatter): unknown;
+															"fmt"(value: unknown, formatter: FormatterType): unknown;
 														}, (value: unknown): void => {
 															Dyn.drop(value);
 														}),
 														upperHex<unknown>(upperHexObject, Dyn.UpperHex as {
-															"fmt"(value: unknown, formatter: Formatter): unknown;
+															"fmt"(value: unknown, formatter: FormatterType): unknown;
 														}, (value: unknown): void => {
 															Dyn.drop(value);
 														}),
 														binary<unknown>(binaryObject, Dyn.Binary as {
-															"fmt"(value: unknown, formatter: Formatter): unknown;
+															"fmt"(value: unknown, formatter: FormatterType): unknown;
 														}, (value: unknown): void => {
 															Dyn.drop(value);
 														})
-													] satisfies [RustString, RustString, RustString, RustString];
+													] satisfies [RustStringType, RustStringType, RustStringType, RustStringType];
 													const args2: Argument[] = [
 														Fmt.arg(args[0], RustString.Display.fmt),
 														Fmt.arg(args[1], RustString.Display.fmt),
@@ -340,15 +346,15 @@ export function main(): undefined {
 													]);
 													print(v);
 													let v2!: Arguments;
-													const args3: [RustString, RustString] = [lowerExp<unknown>(lowerExpObject, Dyn.LowerExp as {
-														"fmt"(value: unknown, formatter: Formatter): unknown;
+													const args3: [RustStringType, RustStringType] = [lowerExp<unknown>(lowerExpObject, Dyn.LowerExp as {
+														"fmt"(value: unknown, formatter: FormatterType): unknown;
 													}, (value: unknown): void => {
 														Dyn.drop(value);
 													}), upperExp<unknown>(upperExpObject, Dyn.UpperExp as {
-														"fmt"(value: unknown, formatter: Formatter): unknown;
+														"fmt"(value: unknown, formatter: FormatterType): unknown;
 													}, (value: unknown): void => {
 														Dyn.drop(value);
-													})] satisfies [RustString, RustString];
+													})] satisfies [RustStringType, RustStringType];
 													const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 													v2 = Fmt.compose([
 														"",

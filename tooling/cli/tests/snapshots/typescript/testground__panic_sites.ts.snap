@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Cmp, ok, panicArguments, panicLiteral, unwinding, Option, ref, RefRecord, deref, Never, Discriminant, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Cmp, ok, panicArguments, panicLiteral, unwinding, Option, ref, RefRecord, deref, Discriminant, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, OrderingType, RustStringType, Peekable, FutureType, ContextType, PollType, RepeatIter, LocationType, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/panic_sites.rs", 32, 18);
 const panicSite1 = Location.at("tooling/testground/src/panic_sites.rs", 44, 5);
@@ -66,7 +66,7 @@ function dropGlue0(value: ResultType<never, DynType<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -74,10 +74,10 @@ function dropGlue0(value: ResultType<never, DynType<{
 		Dyn.drop(value.error);
 	}
 }
-function one(): number {
+export function one(): number {
 	return 1;
 }
-function trackedLeaf(caller0: LocationType): undefined {
+export function trackedLeaf(caller0: LocationType): undefined {
 	let v!: Arguments;
 	const args: [LocationType] = [caller0] satisfies [LocationType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
@@ -93,14 +93,13 @@ function trackedLeaf(caller0: LocationType): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	panicArguments(Fmt.compose(["tracked leaf"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked leaf"], [], []), caller0);
 }
-function trackedMiddle(caller0: LocationType): undefined {
+export function trackedMiddle(caller0: LocationType): undefined {
 	trackedLeaf(caller0);
 	return;
 }
-type Counter = {};
+export type Counter = {};
 export function main(): undefined {
 	const caller: LocationType = panicSite0;
 	let v!: Arguments;
@@ -159,12 +158,10 @@ export function main(): undefined {
 }
 export function panicCaseTabAndWideBeforePanic(): undefined {
 	const _wide: string = "界";
-	panicArguments(Fmt.compose(["tab and wide character"], [], []), panicSite1);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tab and wide character"], [], []), panicSite1);
 }
 export function panicCaseInsideMacro(): undefined {
-	panicArguments(Fmt.compose(["panic from macro"], [], []), panicSite2);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["panic from macro"], [], []), panicSite2);
 }
 export function panicCaseMethodCallSpreadOverLines(): undefined {
 	const _found: number = Option.expect(Iter.find(Iter.copied(Vec.iter([
@@ -243,10 +240,16 @@ export function panicCaseTrackCallerFunctionPointer(): undefined {
 export function panicCaseTrackCallerHeldFunction(): undefined {
 	const called: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
-	}["call"] = pointed$[crate]_199454;
+	}["call"] = pointed$[crate]_209824;
 	trackedLeaf(panicSite10);
 	return;
 }
+export type TrackedValueMethodRecord<Self> = {
+	"trackedValue"(arg0: Self, caller0: LocationType): undefined;
+};
+export type TrackedValueMethodObjectRecord<Self> = {
+	"trackedValue"(arg0: Self, caller0: LocationType): undefined;
+};
 export function trackedValue(self: Counter, caller0: LocationType): undefined {
 	trackedLeaf(caller0);
 	return;
@@ -254,17 +257,17 @@ export function trackedValue(self: Counter, caller0: LocationType): undefined {
 export function panicCaseTrackCallerTraitMethodValue(): undefined {
 	const called: {
 		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
-	}["call"] = pointed$[crate]_199463;
+	}["call"] = pointed$[crate]_209833;
 	trackedValue({} satisfies Counter, panicSite11);
 	return;
 }
-function trackedWithClosure(caller0: LocationType): undefined {
+export function trackedWithClosure(caller0: LocationType): undefined {
 	const closure: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"] = (): never => {
-		panicArguments(Fmt.compose(["closure in tracked function"], [], []), panicSite12);
+		return panicArguments(Fmt.compose(["closure in tracked function"], [], []), panicSite12);
 	};
-	closure();
+	return closure();
 	return;
 }
 export function panicCaseClosureInsideTrackCaller(): undefined {
@@ -275,17 +278,17 @@ export function panicCaseTrackCallerClosure(): undefined {
 	const tracked: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"] = (caller0: LocationType, traitCaller: LocationType): never => {
-		panicArguments(Fmt.compose(["tracked closure"], [], []), caller0);
+		return panicArguments(Fmt.compose(["tracked closure"], [], []), caller0);
 	};
-	tracked(panicSite14, Location.stdAt(stdSite0));
+	return tracked(panicSite14, Location.stdAt(stdSite0));
 	return;
 }
-function trackedAsync(caller0: LocationType): FutureType<undefined> {
+export function trackedAsync(caller0: LocationType): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
-		panicArguments(Fmt.compose(["tracked async function"], [], []), Future.caller());
+		return panicArguments(Fmt.compose(["tracked async function"], [], []), Future.caller());
 	});
 }
-type YieldOnce = {
+export type YieldOnce = {
 	0: boolean;
 };
 export function poll(self: YieldOnce, _context: ContextType): PollType<undefined> {
@@ -299,7 +302,7 @@ export function poll(self: YieldOnce, _context: ContextType): PollType<undefined
 	self[0] = true;
 	return { tag: "Pending" };
 }
-function trackedAfterSuspending(caller0: LocationType): FutureType<undefined> {
+export function trackedAfterSuspending(caller0: LocationType): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let patternValue: YieldOnce = { 0: false } satisfies YieldOnce;
 		let matched: boolean = false;
@@ -317,12 +320,12 @@ function trackedAfterSuspending(caller0: LocationType): FutureType<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		panicArguments(Fmt.compose(["tracked async function after suspending"], [], []), Future.caller());
+		return panicArguments(Fmt.compose(["tracked async function after suspending"], [], []), Future.caller());
 	});
 }
-function awaitsTracked(): FutureType<undefined> {
+export function awaitsTracked(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let patternValue: FutureType<undefined> = trackedAsync(panicSite15);
 		let matched: boolean = false;
@@ -346,7 +349,7 @@ function awaitsTracked(): FutureType<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return;
 	});
@@ -362,7 +365,7 @@ export function panicCaseTrackCallerAsyncFunction(): undefined {
 		future = value;
 	}), context, panicSite18);
 	if (!(true && patternValue.tag === "Ready")) {
-		panicArguments(Fmt.compose(["tracked async function was pending"], [], []), panicSite19);
+		return panicArguments(Fmt.compose(["tracked async function was pending"], [], []), panicSite19);
 	}
 	return;
 }
@@ -419,14 +422,17 @@ export function panicCaseTrackCallerAsyncResumed(): undefined {
 	}), context, panicSite24);
 	return;
 }
-type TrackedImpl = {};
+export type TrackedImplMethodRecord<Self> = {
+	"call"(arg0: Self, caller0?: LocationType): undefined;
+};
+export type TrackedImplMethodObjectRecord<Self> = {
+	"call"(arg0: Self, caller0?: LocationType): undefined;
+};
+export type TrackedImpl = {};
 export function call(self: TrackedImpl, caller0: LocationType): undefined {
-	panicArguments(Fmt.compose(["tracked impl method"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked impl method"], [], []), caller0);
 }
-function callThroughWitness<T>(value: T, dictionary1: {
-	"call"(arg0: T, caller0?: LocationType): undefined;
-}, drop0?: (value: T) => void): undefined {
+export function callThroughWitness<T>(value: T, dictionary1: TrackedImplMethodRecord<T>, drop0?: (value: T) => void): undefined {
 	dictionary1.call(value, panicSite25);
 	return;
 }
@@ -447,7 +453,7 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 			"call"(arg0: unknown, caller0?: LocationType): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -457,6 +463,7 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::panic_sites::TrackedImpl",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -473,55 +480,53 @@ export function panicCaseTrackCallerImplTraitObject(): undefined {
 			"call"(arg0: unknown, caller0?: LocationType): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
 	dyn.vtable.call(dyn.data, void 0);
 	return;
 }
-type TrackedStd = {};
+export type TrackedStd = {};
 export function clone(self: TrackedStd, caller0: LocationType): TrackedStd {
-	panicArguments(Fmt.compose(["tracked clone"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked clone"], [], []), caller0);
 }
 export function eq(self: TrackedStd, _other: TrackedStd, caller0: LocationType): boolean {
-	panicArguments(Fmt.compose(["tracked eq"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked eq"], [], []), caller0);
 }
 export function partialCmp(self: TrackedStd, _other: TrackedStd, caller0: LocationType): OptionType<OrderingType> {
-	panicArguments(Fmt.compose(["tracked partial_cmp"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked partial_cmp"], [], []), caller0);
 }
-type TrackedFrom = {};
+export type TrackedFrom = {};
 export function from(_value: number, caller0: LocationType): TrackedFrom {
-	panicArguments(Fmt.compose(["tracked from"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked from"], [], []), caller0);
 }
-function cloneThroughBound<T>(value: T, dictionary1: {
+export function cloneThroughBound<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite27);
 }
-function equalThroughBound<T>(left: T, right: T, dictionary1: {
+export function equalThroughBound<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return RefRecord.sharedPartialEq(dictionary1).eq(left, right);
 }
-function lessThroughBound<T>(left: T, right: T, dictionary1: {
+export function lessThroughBound<T>(left: T, right: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.lt(RefRecord.sharedPartialOrd(dictionary1), left, right);
 }
-function fromThroughBound<T>(value: number, dictionary1: {
+export function fromThroughBound<T>(value: number, dictionary1: {
 	readonly from: (value: number, at?: LocationType) => T;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.from(value, panicSite28);
@@ -563,12 +568,11 @@ export function panicCaseTrackCallerUntrackedStdRequirementBound(): undefined {
 	const _made: TrackedFrom = fromThroughBound<TrackedFrom>(1, impl6);
 	return;
 }
-type TrackedTryFrom = {};
+export type TrackedTryFrom = {};
 export function tryFrom(_value: number, caller0: LocationType): ResultType<TrackedTryFrom, undefined> {
-	panicArguments(Fmt.compose(["tracked try_from"], [], []), caller0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["tracked try_from"], [], []), caller0);
 }
-function intoThroughBound<
+export function intoThroughBound<
 	T,
 	U
 >(value: U, dictionary2: {
@@ -601,7 +605,7 @@ function intoThroughBound<
 		}
 	}
 }
-function tryIntoThroughBound<
+export function tryIntoThroughBound<
 	T,
 	U,
 	Associated0 = unknown
@@ -655,7 +659,7 @@ export function panicCaseTrackCallerTryFromThroughInto(): undefined {
 	} }.tryFrom(1);
 	return;
 }
-function countThroughBound<
+export function countThroughBound<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -707,7 +711,7 @@ function countThroughBound<
 		}
 	}
 }
-function lastThroughBound<
+export function lastThroughBound<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -908,11 +912,11 @@ export function panicCaseHookInfoLocation(): undefined {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind((): never => {
-				panicArguments(Fmt.compose(["caught by the hook"], [], []), panicSite42);
+				return panicArguments(Fmt.compose(["caught by the hook"], [], []), panicSite42);
 			}, {
 				literal: "[identity]",
 				formatted: "[identity]",
@@ -927,6 +931,7 @@ export function panicCaseHookInfoLocation(): undefined {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -942,6 +947,7 @@ export function panicCaseHookInfoLocation(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1006,16 +1012,16 @@ export const impl6 = { from: (arg0: number, caller0?: LocationType): TrackedFrom
 export const impl7 = { tryFrom: (arg0: number, caller0?: LocationType): ResultType<TrackedTryFrom, undefined> => {
 	return tryFrom(arg0, caller0 ?? panicSite49);
 } };
-Island.registerValue("[crate]:5555", trackedLeaf);
-const pointed$[crate]_199454: {
+Island.registerValue("[crate]:6109", trackedLeaf);
+const pointed$[crate]_209824: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (callSite: LocationType, caller0: LocationType): undefined => {
 	return trackedLeaf(caller0);
 };
-Island.registerValue("[crate]:199454", pointed$[crate]_199454);
-const pointed$[crate]_199463: {
+Island.registerValue("[crate]:209824", pointed$[crate]_209824);
+const pointed$[crate]_209833: {
 	"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Counter, callSite: LocationType, caller0: LocationType): undefined => {
 	return impl0.trackedValue(argument0, caller0);
 };
-Island.registerValue("[crate]:199463", pointed$[crate]_199463);
+Island.registerValue("[crate]:209833", pointed$[crate]_209833);

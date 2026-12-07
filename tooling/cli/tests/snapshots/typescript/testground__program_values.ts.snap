@@ -267,7 +267,7 @@ export function callMut(self: Adder, arguments_: [number]): number {
 export function call(self: Adder, arguments_: [number]): number {
 	return U32.saturatingAdd(arguments_[0], self.step);
 }
-function appliedTwice<F extends {
+export function appliedTwice<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
@@ -291,7 +291,7 @@ function appliedTwice<F extends {
 		}
 	}
 }
-function appliedCounting<F extends {
+export function appliedCounting<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
@@ -423,7 +423,7 @@ export function handedToGenericCode(): undefined {
 	print(v2);
 	return;
 }
-function appliedEach<F extends {
+export function appliedEach<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: F[], value: number, drop0?: (value: F) => void): number {
 	{
@@ -445,7 +445,7 @@ function appliedEach<F extends {
 		}
 	}
 }
-function appliedMaybe<F extends {
+export function appliedMaybe<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: OptionType<F>, value: number, drop0?: (value: F) => void): number {
 	let live = true;
@@ -520,7 +520,7 @@ function appliedMaybe<F extends {
 		}
 	}
 }
-function appliedPaired<F extends {
+export function appliedPaired<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(paired: [F, number], boxed: F, both: F[], drop0?: (value: F) => void): number {
 	let moved = false;
@@ -615,7 +615,7 @@ function appliedPaired<F extends {
 		}
 	}
 }
-function appliedBorrowed<F extends {
+export function appliedBorrowed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
 	return step(step(value, panicSite9, Location.stdAt(stdSite0)), panicSite10, Location.stdAt(stdSite0));
@@ -632,6 +632,7 @@ export function handedInside(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::Adder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -783,7 +784,7 @@ export function handedInside(): undefined {
 	print(v5);
 	return;
 }
-function held<F extends {
+export function held<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, drop0?: (value: F) => void): F {
 	let live = true;
@@ -813,7 +814,7 @@ function held<F extends {
 		}
 	}
 }
-function heldInside<F extends {
+export function heldInside<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(first: F, second: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): [OptionType<F>, F[]] {
 	let live = true;
@@ -965,6 +966,7 @@ export function givenBack(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::Adder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1025,7 +1027,7 @@ export type Either<F> = {
 	0: number;
 	1: F;
 };
-function appliedHeld<F extends {
+export function appliedHeld<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(holder: Holder<F>, value: number, drop0?: (value: F) => void): [number, Holder<F>] {
 	let live = true;
@@ -1052,12 +1054,12 @@ function appliedHeld<F extends {
 		}
 	}
 }
-function appliedLent<F extends {
+export function appliedLent<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(holder: Holder<F>, value: number, drop0?: (value: F) => void): number {
 	return holder.step(holder.step(value, panicSite12, Location.stdAt(stdSite0)), panicSite13, Location.stdAt(stdSite0));
 }
-function appliedEither<F extends {
+export function appliedEither<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(either: Either<F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
@@ -1074,14 +1076,14 @@ function appliedEither<F extends {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function appliedBorrowedEach<F extends {
+export function appliedBorrowedEach<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: F[], value: number, drop0?: (value: F) => void): number {
 	return Iter.fold(Vec.iter(steps), value, (sum: number, step: F): number => {
 		return step(sum, panicSite16, Location.stdAt(stdSite0));
 	});
 }
-function reordered<F extends {
+export function reordered<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: F[], drop0?: (value: F) => void): number {
 	Vec.reverse(steps);
@@ -1160,7 +1162,7 @@ function reordered<F extends {
 		}
 	}
 }
-function appliedSlice<F extends {
+export function appliedSlice<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: F[] | SliceMut<F>, drop0?: (value: F) => void): number {
 	Vec.swap(steps, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite19);
@@ -1168,7 +1170,7 @@ function appliedSlice<F extends {
 		return step(0, panicSite20, Location.stdAt(stdSite0));
 	});
 }
-function appliedOnce<F extends {
+export function appliedOnce<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1524,6 +1526,7 @@ export function heldInFields(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::Adder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1638,6 +1641,7 @@ export function heldInFields(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1707,6 +1711,7 @@ export function heldInFields(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1734,7 +1739,7 @@ export type Labels = {
 	label: string;
 	rest: OptionType<Labels>;
 };
-function appliedChain<F extends {
+export function appliedChain<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(chain: Chain<F>, value: number, drop0?: (value: F) => void): number {
 	const applied: number = chain.step(value, panicSite22, Location.stdAt(stdSite0));
@@ -1751,7 +1756,7 @@ function appliedChain<F extends {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function chainGivenBack<F extends {
+export function chainGivenBack<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(chain: Chain<F>, drop0?: (value: F) => void): Chain<F> {
 	let live = true;
@@ -1777,7 +1782,7 @@ function chainGivenBack<F extends {
 		}
 	}
 }
-function labelled<F extends {
+export function labelled<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(labels: Labels, step: F, drop0?: (value: F) => void): RustStringType {
 	{
@@ -1961,6 +1966,7 @@ export function heldInChains(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2088,7 +2094,7 @@ export function heldInChains(): undefined {
 	print(v3);
 	return;
 }
-function kept<F extends {
+export function kept<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, drop0?: (value: F) => void): RcType<F> {
 	let live = true;
@@ -2118,7 +2124,7 @@ function kept<F extends {
 		}
 	}
 }
-function appliedShared<F extends {
+export function appliedShared<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shared: RcType<F>, value: number, drop0?: (value: F) => void): number {
 	{
@@ -2138,12 +2144,12 @@ function appliedShared<F extends {
 		}
 	}
 }
-function appliedAtomically<F extends {
+export function appliedAtomically<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shared: RcType<F>, value: number, drop0?: (value: F) => void): number {
 	return shared.value(value, panicSite25, Location.stdAt(stdSite0));
 }
-function appliedInCell<F extends {
+export function appliedInCell<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(cell2: RefCellType<F>, value: number, drop0?: (value: F) => void): number {
 	let tmp!: BorrowRefType<F> | undefined;
@@ -2170,7 +2176,7 @@ function appliedInCell<F extends {
 		}
 	}
 }
-function appliedLocked<F extends {
+export function appliedLocked<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(lock: MutexType<F>, value: number, drop0?: (value: F) => void): number {
 	let temporary!: ResultType<MutexGuardType<F>, PoisonErrorType<MutexGuardType<F>>>;
@@ -2238,7 +2244,7 @@ function appliedLocked<F extends {
 		}
 	}
 }
-function appliedQueue<F extends {
+export function appliedQueue<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: VecDequeType<F>, value: number, drop0?: (value: F) => void): [number, VecDequeType<F>] {
 	let live = true;
@@ -2267,14 +2273,14 @@ function appliedQueue<F extends {
 		}
 	}
 }
-function appliedList<F extends {
+export function appliedList<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: LinkedListType<F>, value: number, drop0?: (value: F) => void): number {
 	return Iter.fold(LinkedList.iter(steps), value, (total: number, step: F): number => {
 		return step(total, panicSite30, Location.stdAt(stdSite0));
 	});
 }
-function appliedNamed<F extends {
+export function appliedNamed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: HashMapType<string, F, RandomStateType>, name: string, value: number, drop0?: (value: F) => void): OptionType<number> {
 	return Option.map(HashMap.getBorrowed(steps, name, { borrow: (value: string) => {
@@ -2286,7 +2292,7 @@ function appliedNamed<F extends {
 		return step(value, panicSite31, Location.stdAt(stdSite0));
 	});
 }
-function appliedInOrder<F extends {
+export function appliedInOrder<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: BTreeMapType<number, F>, value: number, drop0?: (value: F) => void): [number, BTreeMapType<number, F>] {
 	let live = true;
@@ -2315,7 +2321,7 @@ function appliedInOrder<F extends {
 		}
 	}
 }
-function appliedResult<F extends {
+export function appliedResult<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: ResultType<F, number>, value: number, drop0?: (value: F) => void): ResultType<number, number> {
 	let live = true;
@@ -2388,7 +2394,7 @@ function appliedResult<F extends {
 		}
 	}
 }
-function succeeded<F extends {
+export function succeeded<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, drop0?: (value: F) => void): ResultType<F, number> {
 	let live = true;
@@ -2418,7 +2424,7 @@ function succeeded<F extends {
 		}
 	}
 }
-function appliedWithClone<F extends {
+export function appliedWithClone<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, value: number, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -2454,7 +2460,7 @@ function appliedWithClone<F extends {
 		}
 	}
 }
-function shown<F extends {
+export function shown<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, dictionary2: {
 	"fmt"(value: F, formatter: FormatterType): unknown;
@@ -2479,7 +2485,7 @@ function shown<F extends {
 	v = RustString.format(v2);
 	return v;
 }
-function unique<F extends {
+export function unique<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: F[], dictionary2: {
 	"hash"(value: F, right: HasherType): undefined;
@@ -2487,6 +2493,7 @@ function unique<F extends {
 	readonly eq: (left: F, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: F): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: F) => void): HashSetType<F, RandomStateType> {
 	let live = true;
 	{
@@ -2514,7 +2521,7 @@ function unique<F extends {
 		}
 	}
 }
-function appliedOrdered<F extends {
+export function appliedOrdered<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: BTreeSetType<F>, value: number, dictionary2: {
 	readonly cmp: (left: F, right: F) => OrderingType;
@@ -2524,6 +2531,7 @@ function appliedOrdered<F extends {
 	readonly eq: (left: F, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: F): undefined;
 }, drop0?: (value: F) => void): number[] {
 	return Iter.collectVec(Iter.map(BTreeSet.iter(steps), (step: F): number => {
 		return step(value, panicSite37, Location.stdAt(stdSite0));
@@ -2532,12 +2540,13 @@ function appliedOrdered<F extends {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function largest<F extends {
+export function largest<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: BinaryHeapType<F>, dictionary2: {
 	readonly cmp: (left: F, right: F) => OrderingType;
@@ -2547,6 +2556,7 @@ function largest<F extends {
 	readonly eq: (left: F, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: F): undefined;
 }, drop0?: (value: F) => void): OptionType<number> {
 	{
 		let unwound = false;
@@ -2567,12 +2577,12 @@ function largest<F extends {
 		}
 	}
 }
-function downgraded<F extends {
+export function downgraded<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shared: RcType<F>, drop0?: (value: F) => void): WeakType<F> {
 	return Rc.downgrade(shared);
 }
-function reversed<F extends {
+export function reversed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, drop0?: (value: F) => void): ReverseType<F> {
 	let live = true;
@@ -2602,7 +2612,7 @@ function reversed<F extends {
 		}
 	}
 }
-function appliedUnwrapped<F extends {
+export function appliedUnwrapped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, value: number, drop0?: (value: F) => void): number {
 	return step(value, panicSite39, Location.stdAt(stdSite0));
@@ -2910,6 +2920,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::program_values::Adder",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2959,6 +2970,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3066,6 +3078,7 @@ export function heldInStdContainers(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "(&str, testground::program_values::Adder)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3196,6 +3209,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "(u32, testground::program_values::Adder)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3249,6 +3263,7 @@ export function heldInStdContainers(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3368,7 +3383,7 @@ export function heldInStdContainers(): undefined {
 						print(v12);
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					const held27: Adder = adder(3);
 					const callable14 = Closure.callable((argument0: number) => {
@@ -3448,6 +3463,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::program_values::Adder",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3477,6 +3493,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::program_values::Adder",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3498,6 +3515,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3507,6 +3525,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3552,6 +3571,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::program_values::Adder",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3663,6 +3683,7 @@ export function heldInStdContainers(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::program_values::Adder",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

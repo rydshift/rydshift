@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, F64, Bool, Str, RustString, Fmt, print, Vec, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/simple_functions.rs", 2, 5);
 export function addTwoNumbers(firstNumber: number, secondNumber: number): number {
 	return I32.add(firstNumber, secondNumber, panicSite0);
@@ -12,10 +12,10 @@ export function calculateDiscountPrice(originalPrice: number, discountRate: numb
 	const discountAmount: number = originalPrice * discountRate;
 	return originalPrice - discountAmount;
 }
-export function getUserDisplayName(firstName: RustString, lastName: RustString): RustString {
-	let v!: RustString;
+export function getUserDisplayName(firstName: RustStringType, lastName: RustStringType): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, RustString] = [firstName, lastName] satisfies [RustString, RustString];
+	const args: [RustStringType, RustStringType] = [firstName, lastName] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -43,16 +43,16 @@ export function getUserDisplayName(firstName: RustString, lastName: RustString):
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const fullName: RustString = v;
+	const fullName: RustStringType = v;
 	return fullName;
 }
-export function validateEmailFormat(emailAddress: RustString): boolean {
+export function validateEmailFormat(emailAddress: RustStringType): boolean {
 	const hasAtSymbol: boolean = Str.contains(emailAddress.text, "@");
 	const hasDot: boolean = Str.contains(emailAddress.text, ".");
 	return hasAtSymbol && hasDot;
 }
-export function processListItems(inputList: RustString[]): RustString[] {
-	let processedItems: RustString[] = Vec.made(Vec.new(), {
+export function processListItems(inputList: RustStringType[]): RustStringType[] {
+	let processedItems: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -63,13 +63,14 @@ export function processListItems(inputList: RustString[]): RustString[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
+	}) satisfies RustStringType[];
 	loop: for (const item of inputList) {
-		const currentItem: RustString = item;
-		const trimmedItem: RustString = RustString.toString(Str.trim(currentItem.text), Str.Display);
+		const currentItem: RustStringType = item;
+		const trimmedItem: RustStringType = RustString.toString(Str.trim(currentItem.text), Str.Display);
 		if (!RustString.isEmpty(trimmedItem)) {
 			Vec.push(processedItems, trimmedItem);
 		}
@@ -141,7 +142,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString] = [getUserDisplayName(RustString.toString("John", Str.Display), RustString.toString("Doe", Str.Display))] satisfies [RustString];
+	const args9: [RustStringType] = [getUserDisplayName(RustString.toString("John", Str.Display), RustString.toString("Doe", Str.Display))] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["get_user_display_name(John, Doe) = ", "\n"], args10, [{
 		arg: 0,
@@ -193,11 +194,11 @@ export function main(): undefined {
 		print(v6);
 	}
 	let v7!: Arguments;
-	const args13: [RustString[]] = [processListItems(Vec.made([
+	const args13: [RustStringType[]] = [processListItems(Vec.made([
 		RustString.toString(" first ", Str.Display),
 		RustString.toString(" ", Str.Display),
 		RustString.toString("second", Str.Display)
-	] satisfies RustString[], {
+	] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -208,10 +209,11 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [RustString[]];
+	}))] satisfies [RustStringType[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["process_list_items(...) = ", "\n"], args14, [{
 		arg: 0,
@@ -226,7 +228,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString[]] = [processListItems(Vec.made(Vec.new(), {
+	const args15: [RustStringType[]] = [processListItems(Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -237,10 +239,11 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[])] satisfies [RustString[]];
+	}) satisfies RustStringType[])] satisfies [RustStringType[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["process_list_items(empty) = ", "\n"], args16, [{
 		arg: 0,

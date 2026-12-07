@@ -11,7 +11,7 @@ const panicSite3 = Location.at("tooling/testground/src/integers/pointer_sized.rs
 const panicSite4 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 29, 19);
 const panicSite5 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 29, 10);
 const panicSite6 = Location.at("tooling/testground/src/integers/pointer_sized.rs", 30, 35);
-function hash(text: string): number | bigint {
+export function hash(text: string): number | bigint {
 	let value: number | bigint = 0;
 	loop: for (const item of Str.bytes(text)) {
 		const byte: number = item;

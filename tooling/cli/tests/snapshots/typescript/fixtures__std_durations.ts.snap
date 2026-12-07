@@ -1,20 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, U64, U128, F64, Bool, Fmt, print, Cmp, Option, ref, Duration, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, DurationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_durations.rs", 18, 9);
 export function main(): undefined {
-	const second: Duration = Duration.fromSecs(1n);
-	const half: Duration = Duration.fromMillis(500n);
-	const tiny: Duration = Duration.fromNanos(1n);
+	const second: DurationType = Duration.fromSecs(1n);
+	const half: DurationType = Duration.fromMillis(500n);
+	const tiny: DurationType = Duration.fromNanos(1n);
 	let v!: Arguments;
-	const args: [Duration, Duration, Duration] = [
+	const args: [DurationType, DurationType, DurationType] = [
 		Duration.Add.add(second, half),
 		Duration.Sub.sub(second, half),
 		Duration.Add.add(second, tiny)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Duration.Debug.fmt),
 		Fmt.arg(args[1], Duration.Debug.fmt),
@@ -62,11 +62,11 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Duration, Duration, Duration] = [
+	const args3: [DurationType, DurationType, DurationType] = [
 		Duration.Mul.mul(half, 3),
 		Duration.Div.div(second, 4, panicSite0),
 		Duration.fromMicros(1500n)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Duration.Debug.fmt),
 		Fmt.arg(args3[1], Duration.Debug.fmt),
@@ -114,7 +114,7 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<Duration>, Option<Duration>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [Option<Duration>, Option<Duration>];
+	const args5: [OptionType<DurationType>, OptionType<DurationType>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [OptionType<DurationType>, OptionType<DurationType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -143,7 +143,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Duration, Option<Duration>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [Duration, Option<Duration>];
+	const args7: [DurationType, OptionType<DurationType>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [DurationType, OptionType<DurationType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Duration.Debug.fmt), Fmt.arg(args7[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -267,11 +267,11 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Duration, Duration, Duration] = [
+	const args13: [DurationType, DurationType, DurationType] = [
 		Duration.fromSecsF64(2.25),
 		Duration.ZERO,
 		Duration.fromSecs(3725n)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Duration.Debug.fmt),
 		Fmt.arg(args13[1], Duration.Debug.fmt),
@@ -319,11 +319,11 @@ export function main(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Duration, Duration, Duration] = [
+	const args15: [DurationType, DurationType, DurationType] = [
 		Duration.Add.add(half, tiny),
 		Duration.fromNanos(1234567n),
 		half
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Duration.Debug.fmt),
 		Fmt.arg(args15[1], Duration.Debug.fmt),
@@ -402,22 +402,22 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let total: Duration = Duration.ZERO;
+	let total: DurationType = Duration.ZERO;
 	loop: for (const item of [
 		half,
 		half,
 		tiny
-	] satisfies Duration[]) {
-		const step: Duration = item;
-		const target: Ref<Duration> = ref(() => {
+	] satisfies DurationType[]) {
+		const step: DurationType = item;
+		const target: Ref<DurationType> = ref(() => {
 			return total;
-		}, (value: Duration) => {
+		}, (value: DurationType) => {
 			total = value;
 		});
 		target.v = Duration.Add.add(target.v, step);
 	}
 	let v10!: Arguments;
-	const args19: [boolean, Duration] = [Duration.isZero(total), total] satisfies [boolean, Duration];
+	const args19: [boolean, DurationType] = [Duration.isZero(total), total] satisfies [boolean, DurationType];
 	const args20: Argument[] = [Fmt.arg(args19[1], Duration.Debug.fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",

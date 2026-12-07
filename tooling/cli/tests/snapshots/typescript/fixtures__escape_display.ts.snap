@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Option, Tuple, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [ArrayIter<string>] = [Char.escapeDebug("\n")] satisfies [ArrayIter<string>];
@@ -82,7 +82,7 @@ export function main(): undefined {
 	print(v5);
 	let literal: ArrayIter<string> = Char.escapeDebug("a");
 	let v6!: Arguments;
-	const args11: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+	const args11: [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>] = [
 		Iter.next(literal),
 		IntegerCrossing.pair(Iter.sizeHint(literal), (crossed) => {
 			return IntegerCrossing.wideHybrid(crossed);
@@ -92,11 +92,11 @@ export function main(): undefined {
 			});
 		}),
 		literal
-	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	] satisfies [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args11[2], Char.DisplayEscapeDebug.fmt),
-		Fmt.arg(args11[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+		Fmt.arg(args11[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
 	] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -140,7 +140,7 @@ export function main(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [Option<string>, ArrayIter<string>];
+	const args13: [OptionType<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [OptionType<string>, ArrayIter<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args13[1], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -170,7 +170,7 @@ export function main(): undefined {
 	print(v7);
 	let escaped: ArrayIter<string> = Char.escapeDebug("\"");
 	let v8!: Arguments;
-	const args15: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+	const args15: [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>] = [
 		Iter.next(escaped),
 		IntegerCrossing.pair(Iter.sizeHint(escaped), (crossed4) => {
 			return IntegerCrossing.wideHybrid(crossed4);
@@ -180,11 +180,11 @@ export function main(): undefined {
 			});
 		}),
 		escaped
-	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	] satisfies [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args15[2], Char.DisplayEscapeDebug.fmt),
-		Fmt.arg(args15[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+		Fmt.arg(args15[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
 	] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -229,11 +229,11 @@ export function main(): undefined {
 	print(v8);
 	const copy: ArrayIter<string> = Iter.cloneArray<string>().clone(escaped);
 	let v9!: Arguments;
-	const args17: [Option<string>, ArrayIter<string>, ArrayIter<string>] = [
+	const args17: [OptionType<string>, ArrayIter<string>, ArrayIter<string>] = [
 		Iter.next(escaped),
 		escaped,
 		copy
-	] satisfies [Option<string>, ArrayIter<string>, ArrayIter<string>];
+	] satisfies [OptionType<string>, ArrayIter<string>, ArrayIter<string>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args17[1], Char.DisplayEscapeDebug.fmt),
@@ -282,14 +282,14 @@ export function main(): undefined {
 	print(v9);
 	let text: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\"b\n");
 	let v10!: Arguments;
-	const args19: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed7) => {
+	const args19: [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed7) => {
 		return IntegerCrossing.wideHybrid(crossed7);
 	}, (crossed8) => {
 		return Option.map(crossed8, (crossed9) => {
 			return IntegerCrossing.wideHybrid(crossed9);
 		});
-	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args20: Argument[] = [Fmt.arg(args19[1], Str.DisplayTextEscape.fmt), Fmt.arg(args19[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), text] satisfies [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args20: Argument[] = [Fmt.arg(args19[1], Str.DisplayTextEscape.fmt), Fmt.arg(args19[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
 		" ",
@@ -319,14 +319,14 @@ export function main(): undefined {
 	Iter.next(text);
 	Iter.next(text);
 	let v11!: Arguments;
-	const args21: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed10) => {
+	const args21: [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed10) => {
 		return IntegerCrossing.wideHybrid(crossed10);
 	}, (crossed11) => {
 		return Option.map(crossed11, (crossed12) => {
 			return IntegerCrossing.wideHybrid(crossed12);
 		});
-	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args22: Argument[] = [Fmt.arg(args21[1], Str.DisplayTextEscape.fmt), Fmt.arg(args21[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), text] satisfies [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args22: Argument[] = [Fmt.arg(args21[1], Str.DisplayTextEscape.fmt), Fmt.arg(args21[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"[",
 		"] ",
@@ -355,7 +355,7 @@ export function main(): undefined {
 	print(v11);
 	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneTextEscape().clone(text);
 	let v12!: Arguments;
-	const args23: [RustString] = [RustString.collectChars(text)] satisfies [RustString];
+	const args23: [RustStringType] = [RustString.collectChars(text)] satisfies [RustStringType];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -370,14 +370,14 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(rest), (crossed13) => {
+	const args25: [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(rest), (crossed13) => {
 		return IntegerCrossing.wideHybrid(crossed13);
 	}, (crossed14) => {
 		return Option.map(crossed14, (crossed15) => {
 			return IntegerCrossing.wideHybrid(crossed15);
 		});
-	}), rest] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args26: Argument[] = [Fmt.arg(args25[1], Str.DisplayTextEscape.fmt), Fmt.arg(args25[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), rest] satisfies [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args26: Argument[] = [Fmt.arg(args25[1], Str.DisplayTextEscape.fmt), Fmt.arg(args25[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"[",
 		"] ",

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I32, U8, U16, U128, Str, RustString, Fmt, Formatter, print, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, ParseIntError, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/try_operator.rs", 20, 8);
 const panicSite1 = Location.at("tooling/fixtures/src/try_operator.rs", 25, 8);
 const panicSite2 = Location.at("tooling/fixtures/src/try_operator.rs", 33, 9);
@@ -15,8 +15,8 @@ const panicSite7 = Location.at("tooling/fixtures/src/try_operator.rs", 101, 8);
 const panicSite8 = Location.at("tooling/fixtures/src/try_operator.rs", 107, 9);
 const panicSite9 = Location.at("tooling/fixtures/src/try_operator.rs", 105, 8);
 export type MyError = "Parse" | "Negative";
-export function fmt(self: MyError, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: MyError, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Parse") {
@@ -38,21 +38,21 @@ export function eq(self: MyError, other: MyError): boolean {
 	const enum_2: MyError = other;
 	return s === (enum_2 === "Parse" ? 0 : 1);
 }
-export function from(_error: ParseIntError): MyError {
+export function from(_error: ParseIntErrorType): MyError {
 	return ("Parse" satisfies MyError) as MyError;
 }
-export function parseValue(source: string): Result<number, ParseIntError> {
+export function parseValue(source: string): ResultType<number, ParseIntErrorType> {
 	return I32.fromStr(source);
 }
-export function parsePlusOne(source: string): Result<number, ParseIntError> {
-	const try_: Result<number, ParseIntError> = parseValue(source);
+export function parsePlusOne(source: string): ResultType<number, ParseIntErrorType> {
+	const try_: ResultType<number, ParseIntErrorType> = parseValue(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(I32.add(try_.value, 1, panicSite0));
 }
-export function parseInLet(source: string): Result<number, ParseIntError> {
-	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+export function parseInLet(source: string): ResultType<number, ParseIntErrorType> {
+	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
@@ -65,50 +65,50 @@ export type Number_ = {
 export const Number_ = { doubled: function(self: Number_): number {
 	return I32.mul(self[0], 2, panicSite2);
 } };
-export function fmt2(self: Number_, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Number_, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Number", [self[0]], [I32.Debug]);
 }
-export function makeNumber(source: string): Result<Number_, ParseIntError> {
-	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+export function makeNumber(source: string): ResultType<Number_, ParseIntErrorType> {
+	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok({ 0: try_.value } satisfies Number_);
 }
-export function chained(source: string): Result<number, ParseIntError> {
-	const try_: Result<Number_, ParseIntError> = makeNumber(source);
+export function chained(source: string): ResultType<number, ParseIntErrorType> {
+	const try_: ResultType<Number_, ParseIntErrorType> = makeNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(Number_.doubled(try_.value));
 }
-export function check(value: number): Result<undefined, string> {
+export function check(value: number): ResultType<undefined, string> {
 	if (value >= 0) {
 		return ok(void 0);
 	} else {
 		return err("negative");
 	}
 }
-export function statementTry(value: number): Result<number, string> {
-	const try_: Result<undefined, string> = check(value);
+export function statementTry(value: number): ResultType<number, string> {
+	const try_: ResultType<undefined, string> = check(value);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
 	return ok(I32.add(value, 10, panicSite3));
 }
-export function optionHalf(value: Option<number>): Option<number> {
-	const try_: Option<number> = value;
+export function optionHalf(value: OptionType<number>): OptionType<number> {
+	const try_: OptionType<number> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(I32.div(unwrapSome<number>(try_), 2, panicSite4));
 }
-export function optionLoop(values: Option<number>[] | SliceMut<Option<number>>): Option<number> {
+export function optionLoop(values: OptionType<number>[] | SliceMut<OptionType<number>>): OptionType<number> {
 	let total: number = 0;
 	loop: for (const item of values) {
-		const value: Option<number> = item;
-		const try_: Option<number> = value;
+		const value: OptionType<number> = item;
+		const try_: OptionType<number> = value;
 		if (try_ === null) {
 			return null;
 		}
@@ -116,11 +116,11 @@ export function optionLoop(values: Option<number>[] | SliceMut<Option<number>>):
 	}
 	return some(total);
 }
-export function resultLoop(values: string[] | SliceMut<string>): Result<number, ParseIntError> {
+export function resultLoop(values: string[] | SliceMut<string>): ResultType<number, ParseIntErrorType> {
 	let total: number = 0;
 	loop: for (const item of values) {
 		const value: string = item;
-		const try_: Result<number, ParseIntError> = I32.fromStr(value);
+		const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(value);
 		if (!try_.ok) {
 			return err(try_.error);
 		}
@@ -128,11 +128,11 @@ export function resultLoop(values: string[] | SliceMut<string>): Result<number, 
 	}
 	return ok(total);
 }
-export function mapped(source: string): Result<number, RustString> {
-	return Result.mapErr(I32.fromStr(source), (error: ParseIntError): RustString => {
-		let v!: RustString;
+export function mapped(source: string): ResultType<number, RustStringType> {
+	return Result.mapErr(I32.fromStr(source), (error: ParseIntErrorType): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args: [ParseIntErrorType] = [error] satisfies [ParseIntErrorType];
 		const args2: Argument[] = [Fmt.arg(args[0], ParseIntError.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["parse: ", ""], args2, [{
 			arg: 0,
@@ -149,8 +149,8 @@ export function mapped(source: string): Result<number, RustString> {
 		return v;
 	});
 }
-export function converted(source: string): Result<number, MyError> {
-	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+export function converted(source: string): ResultType<number, MyError> {
+	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(impl3.from(try_.error));
 	}
@@ -161,8 +161,8 @@ export function converted(source: string): Result<number, MyError> {
 		return ok(value);
 	}
 }
-export function widened(value: Result<number, number>): Result<number, number> {
-	const try_: Result<number, number> = value;
+export function widened(value: ResultType<number, number>): ResultType<number, number> {
+	const try_: ResultType<number, number> = value;
 	if (!try_.ok) {
 		return err({ from: (value: number) => {
 			return U16.cast(value, "u8");
@@ -171,11 +171,11 @@ export function widened(value: Result<number, number>): Result<number, number> {
 	const value2: number = try_.value;
 	return ok(U16.cast(value2, "u8"));
 }
-export function twoMapped(left: string, right: string): Result<number, RustString> {
-	const try_: Result<number, RustString> = Result.mapErr(I32.fromStr(left), (error: ParseIntError): RustString => {
-		let v!: RustString;
+export function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
+	const try_: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(left), (error: ParseIntErrorType): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args: [ParseIntErrorType] = [error] satisfies [ParseIntErrorType];
 		const args2: Argument[] = [Fmt.arg(args[0], ParseIntError.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["left: ", ""], args2, [{
 			arg: 0,
@@ -195,10 +195,10 @@ export function twoMapped(left: string, right: string): Result<number, RustStrin
 		return err(try_.error);
 	}
 	const first: number = try_.value;
-	const try_2: Result<number, RustString> = Result.mapErr(I32.fromStr(right), (error2: ParseIntError): RustString => {
-		let v3!: RustString;
+	const try_2: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(right), (error2: ParseIntErrorType): RustStringType => {
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [ParseIntError] = [error2] satisfies [ParseIntError];
+		const args3: [ParseIntErrorType] = [error2] satisfies [ParseIntErrorType];
 		const args4: Argument[] = [Fmt.arg(args3[0], ParseIntError.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["right: ", ""], args4, [{
 			arg: 0,
@@ -220,9 +220,9 @@ export function twoMapped(left: string, right: string): Result<number, RustStrin
 	const second: number = try_2.value;
 	return ok(I32.add(first, second, panicSite7));
 }
-export function nestedExpression(source: string): Result<number, ParseIntError> {
+export function nestedExpression(source: string): ResultType<number, ParseIntErrorType> {
 	let v!: number;
-	const try_: Result<number, ParseIntError> = I32.fromStr(source);
+	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
@@ -239,7 +239,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source: string = item;
 		let v!: Arguments;
-		const args: [Result<number, ParseIntError>, string] = [parsePlusOne(source), source] satisfies [Result<number, ParseIntError>, string];
+		const args: [ResultType<number, ParseIntErrorType>, string] = [parsePlusOne(source), source] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"parse_plus_one(",
@@ -275,7 +275,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source2: string = item2;
 		let v2!: Arguments;
-		const args3: [Result<number, ParseIntError>, string] = [parseInLet(source2), source2] satisfies [Result<number, ParseIntError>, string];
+		const args3: [ResultType<number, ParseIntErrorType>, string] = [parseInLet(source2), source2] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args4: Argument[] = [Fmt.arg(args3[1], Str.Debug.fmt), Fmt.arg(args3[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"parse_in_let(",
@@ -311,7 +311,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source3: string = item3;
 		let v3!: Arguments;
-		const args5: [Result<number, ParseIntError>, string] = [chained(source3), source3] satisfies [Result<number, ParseIntError>, string];
+		const args5: [ResultType<number, ParseIntErrorType>, string] = [chained(source3), source3] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args6: Argument[] = [Fmt.arg(args5[1], Str.Debug.fmt), Fmt.arg(args5[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"chained(",
@@ -347,7 +347,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value: number = item4;
 		let v4!: Arguments;
-		const args7: [Result<number, string>, number] = [statementTry(value), value] satisfies [Result<number, string>, number];
+		const args7: [ResultType<number, string>, number] = [statementTry(value), value] satisfies [ResultType<number, string>, number];
 		const args8: Argument[] = [Fmt.arg(args7[1], I32.Display.fmt), Fmt.arg(args7[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"statement_try(",
@@ -380,10 +380,10 @@ export function main(): undefined {
 		null,
 		some(0),
 		some(9)
-	] satisfies Option<number>[]) {
-		const value2: Option<number> = item5;
+	] satisfies OptionType<number>[]) {
+		const value2: OptionType<number> = item5;
 		let v5!: Arguments;
-		const args9: [Option<number>, Option<number>] = [optionHalf(value2), value2] satisfies [Option<number>, Option<number>];
+		const args9: [OptionType<number>, OptionType<number>] = [optionHalf(value2), value2] satisfies [OptionType<number>, OptionType<number>];
 		const args10: Argument[] = [Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"option_half(",
@@ -413,11 +413,11 @@ export function main(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [Option<number>] = [optionLoop([
+	const args11: [OptionType<number>] = [optionLoop([
 		some(1),
 		some(2),
 		some(3)
-	] satisfies Option<number>[])] satisfies [Option<number>];
+	] satisfies OptionType<number>[])] satisfies [OptionType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option_loop(ok) = ", "\n"], args12, [{
 		arg: 0,
@@ -432,11 +432,11 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<number>] = [optionLoop([
+	const args13: [OptionType<number>] = [optionLoop([
 		some(1),
 		null,
 		some(3)
-	] satisfies Option<number>[])] satisfies [Option<number>];
+	] satisfies OptionType<number>[])] satisfies [OptionType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["option_loop(none) = ", "\n"], args14, [{
 		arg: 0,
@@ -451,7 +451,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Option<number>] = [optionLoop([] satisfies Option<number>[])] satisfies [Option<number>];
+	const args15: [OptionType<number>] = [optionLoop([] satisfies OptionType<number>[])] satisfies [OptionType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["option_loop(empty) = ", "\n"], args16, [{
 		arg: 0,
@@ -466,11 +466,11 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Result<number, ParseIntError>] = [resultLoop([
+	const args17: [ResultType<number, ParseIntErrorType>] = [resultLoop([
 		"1",
 		"2",
 		"3"
-	] satisfies string[])] satisfies [Result<number, ParseIntError>];
+	] satisfies string[])] satisfies [ResultType<number, ParseIntErrorType>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["result_loop(ok) = ", "\n"], args18, [{
 		arg: 0,
@@ -485,11 +485,11 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Result<number, ParseIntError>] = [resultLoop([
+	const args19: [ResultType<number, ParseIntErrorType>] = [resultLoop([
 		"1",
 		"x",
 		"3"
-	] satisfies string[])] satisfies [Result<number, ParseIntError>];
+	] satisfies string[])] satisfies [ResultType<number, ParseIntErrorType>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["result_loop(err) = ", "\n"], args20, [{
 		arg: 0,
@@ -504,7 +504,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Result<number, ParseIntError>] = [resultLoop([] satisfies string[])] satisfies [Result<number, ParseIntError>];
+	const args21: [ResultType<number, ParseIntErrorType>] = [resultLoop([] satisfies string[])] satisfies [ResultType<number, ParseIntErrorType>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["result_loop(empty) = ", "\n"], args22, [{
 		arg: 0,
@@ -521,7 +521,7 @@ export function main(): undefined {
 	loop6: for (const item6 of ["12", "bad"] satisfies string[]) {
 		const source4: string = item6;
 		let v12!: Arguments;
-		const args23: [Result<number, RustString>, string] = [mapped(source4), source4] satisfies [Result<number, RustString>, string];
+		const args23: [ResultType<number, RustStringType>, string] = [mapped(source4), source4] satisfies [ResultType<number, RustStringType>, string];
 		const args24: Argument[] = [Fmt.arg(args23[1], Str.Debug.fmt), Fmt.arg(args23[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v12 = Fmt.compose([
 			"mapped(",
@@ -557,7 +557,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source5: string = item7;
 		let v13!: Arguments;
-		const args25: [Result<number, MyError>, string] = [converted(source5), source5] satisfies [Result<number, MyError>, string];
+		const args25: [ResultType<number, MyError>, string] = [converted(source5), source5] satisfies [ResultType<number, MyError>, string];
 		const args26: Argument[] = [Fmt.arg(args25[1], Str.Debug.fmt), Fmt.arg(args25[0], Result.Debug(I32.Debug, impl0).fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
 			"converted(",
@@ -587,7 +587,7 @@ export function main(): undefined {
 		print(v13);
 	}
 	let v14!: Arguments;
-	const args27: [Result<number, number>] = [widened(ok(7))] satisfies [Result<number, number>];
+	const args27: [ResultType<number, number>] = [widened(ok(7))] satisfies [ResultType<number, number>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Result.Debug(U16.Debug, U16.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["widened(ok) = ", "\n"], args28, [{
 		arg: 0,
@@ -602,7 +602,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [Result<number, number>] = [widened(err(9))] satisfies [Result<number, number>];
+	const args29: [ResultType<number, number>] = [widened(err(9))] satisfies [ResultType<number, number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Result.Debug(U16.Debug, U16.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["widened(err) = ", "\n"], args30, [{
 		arg: 0,
@@ -623,7 +623,7 @@ export function main(): undefined {
 	] satisfies [string, string][]) {
 		const pair: [string, string] = item8;
 		let v16!: Arguments;
-		const args31: [Result<number, RustString>, [string, string]] = [twoMapped(pair[0], pair[1]), pair] satisfies [Result<number, RustString>, [string, string]];
+		const args31: [ResultType<number, RustStringType>, [string, string]] = [twoMapped(pair[0], pair[1]), pair] satisfies [ResultType<number, RustStringType>, [string, string]];
 		const args32: Argument[] = [Fmt.arg(args31[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args31[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v16 = Fmt.compose([
 			"two_mapped(",
@@ -659,7 +659,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source6: string = item9;
 		let v17!: Arguments;
-		const args33: [Result<number, ParseIntError>, string] = [nestedExpression(source6), source6] satisfies [Result<number, ParseIntError>, string];
+		const args33: [ResultType<number, ParseIntErrorType>, string] = [nestedExpression(source6), source6] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args34: Argument[] = [Fmt.arg(args33[1], Str.Debug.fmt), Fmt.arg(args33[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 		v17 = Fmt.compose([
 			"nested_expression(",
@@ -700,7 +700,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source7: string = item10;
 		let v18!: Arguments;
-		const args35: [Result<number, ParseIntError>, string] = [I32.fromStr(source7), source7] satisfies [Result<number, ParseIntError>, string];
+		const args35: [ResultType<number, ParseIntErrorType>, string] = [I32.fromStr(source7), source7] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args36: Argument[] = [Fmt.arg(args35[1], Str.Debug.fmt), Fmt.arg(args35[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
 			"parse edge ",
@@ -730,7 +730,7 @@ export function main(): undefined {
 		print(v18);
 	}
 	let v19!: Arguments;
-	const args37: [Result<number, ParseIntError>] = [I8.fromStr("128")] satisfies [Result<number, ParseIntError>];
+	const args37: [ResultType<number, ParseIntErrorType>] = [I8.fromStr("128")] satisfies [ResultType<number, ParseIntErrorType>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["parse i8 overflow = ", "\n"], args38, [{
 		arg: 0,
@@ -745,7 +745,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [Result<number, ParseIntError>] = [U8.fromStr("-1")] satisfies [Result<number, ParseIntError>];
+	const args39: [ResultType<number, ParseIntErrorType>] = [U8.fromStr("-1")] satisfies [ResultType<number, ParseIntErrorType>];
 	const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["parse u8 negative = ", "\n"], args40, [{
 		arg: 0,
@@ -760,7 +760,7 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [Result<bigint, ParseIntError>] = [U128.fromStr(RustString.toString(340282366920938463463374607431768211455n, U128.Display).text)] satisfies [Result<bigint, ParseIntError>];
+	const args41: [ResultType<bigint, ParseIntErrorType>] = [U128.fromStr(RustString.toString(340282366920938463463374607431768211455n, U128.Display).text)] satisfies [ResultType<bigint, ParseIntErrorType>];
 	const args42: Argument[] = [Fmt.arg(args41[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["parse u128 max = ", "\n"], args42, [{
 		arg: 0,
@@ -776,15 +776,15 @@ export function main(): undefined {
 	print(v21);
 	return;
 }
-export const impl0 = { fmt: (arg0: MyError, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: MyError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: MyError, arg1: MyError, _at?: Location) => {
+export const impl2 = { eq: (arg0: MyError, arg1: MyError, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { from: (arg0: ParseIntError, _at?: Location) => {
+export const impl3 = { from: (arg0: ParseIntErrorType, _at?: LocationType): MyError => {
 	return from(arg0);
 } };
-export const impl4 = { fmt: (arg0: Number_, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Number_, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

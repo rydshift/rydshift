@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Str, Fmt, Closure, print, unwinding, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 8, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 29, 52);
@@ -11,16 +11,24 @@ const panicSite2 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
+export type ApplyRecord<
+	Self,
+	Function
+> = {
+	"apply"(arg0: Function): number;
+};
+export type ApplyObjectRecord<
+	Self,
+	Function
+> = {
+	"apply"(arg0: Function): number;
+};
 export function apply<
 	Self,
 	Function extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
->(function_: Function, dictionary3: DynBound<Self, {
-	"apply"(arg0: Function): number;
-}, {
-	"apply"(arg0: Function): number;
-}>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
+>(function_: Function, dictionary3: DynBound<Self, ApplyObjectRecord<Self, Function>, ApplyRecord<Self, Function>>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -69,11 +77,11 @@ export function drop(self: Noisy): undefined {
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number] = [apply<undefined, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((value: number): number => {
 		return I32.add(value, 2, panicSite1);
 	}, impl0<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>())] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -98,7 +106,7 @@ export function main(): undefined {
 			const noisy2: Noisy = noisy;
 			let owned = true;
 			const args5: [number] = [apply<undefined, {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(Closure.owning((value2: number): number => {
 				let v3!: Arguments;
 				const args3: [string] = [Noisy.label(noisy2)] satisfies [string];
@@ -121,13 +129,13 @@ export function main(): undefined {
 					dropGlue0(noisy2);
 				}
 			}), impl0<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>((value: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]): void => {
 				Closure.drop(value);
 			}), void 0, (value: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]): void => {
 				Closure.drop(value);
 			})] satisfies [number];
@@ -163,11 +171,11 @@ export function main(): undefined {
 	}
 }
 export function impl0<Function extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: Function) => void): {
 	"apply"(arg0: Function): number;
 } {
-	const record = { apply: (arg0: Function) => {
+	const record = { apply: (arg0: Function): number => {
 		return apply<undefined, Function>(arg0, record, void 0, drop0);
 	} };
 	return record;

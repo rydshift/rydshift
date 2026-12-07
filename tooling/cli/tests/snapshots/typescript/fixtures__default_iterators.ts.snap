@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Usize, IntegerCrossing, Str, Fmt, print, Vec, Option, RefRecord, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, SliceMut, ArrayIter } from "@rydshift/mirror";
 export function main(): undefined {
 	const slice: number[] | SliceMut<number> = { default: () => {
 		return [];
@@ -45,12 +45,12 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<Ref<number>>, Option<number>, Option<number>] = [
+	const args3: [OptionType<number>, OptionType<Ref<number>>, OptionType<number>, OptionType<number>] = [
 		Iter.next(iter),
 		Iter.next(iterMut),
 		Iter.next(intoIter),
 		Iter.next(empty)
-	] satisfies [Option<number>, Option<Ref<number>>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<Ref<number>>, OptionType<number>, OptionType<number>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args3[1], Option.Debug(RefRecord.fmt(I32.Debug)).fmt),

@@ -554,27 +554,27 @@ extension crate.program_values {
         public protocol Bundle {
             associatedtype Value
 
-            associatedtype _Associated6179_Many
+            associatedtype _Associated6506_Many
 
-            static func _drop_Associated6179_Many(_ param0: _Associated6179_Many) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated6506_Many(_ param0: _Associated6506_Many) throws(RydshiftMirror.Panic) -> ()
 
-            static func many(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6179_Many
+            static func many(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6506_Many
 
-            static func total(_ param0: Self._Associated6179_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32
+            static func total(_ param0: Self._Associated6506_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32
         }
 
-        public enum Bundle__Associated6179_Many_Glue<Witness: Bundle>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated6179_Many
+        public enum Bundle__Associated6506_Many_Glue<Witness: Bundle>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated6506_Many
 
-            public static func drop(_ value: Witness._Associated6179_Many) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated6179_Many(value)
+            public static func drop(_ value: Witness._Associated6506_Many) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated6506_Many(value)
             }
         }
 
-        public protocol Object_Bundle<_Associated6179_Many>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated6179_Many
+        public protocol Object_Bundle<_Associated6506_Many>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated6506_Many
 
-            func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6179_Many
+            func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6506_Many
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -595,9 +595,9 @@ extension crate.program_values {
                     self.glue = glue
                 }
 
-                public typealias _Associated6179_Many = ObjectImplWitness._Associated6179_Many
+                public typealias _Associated6506_Many = ObjectImplWitness._Associated6506_Many
 
-                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6179_Many {
+                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6506_Many {
                     return try ObjectImplWitness.many(self.value.value)
                 }
 
@@ -623,9 +623,9 @@ extension crate.program_values {
                     self.glue = glue
                 }
 
-                public typealias _Associated6179_Many = ObjectImplWitness._Associated6179_Many
+                public typealias _Associated6506_Many = ObjectImplWitness._Associated6506_Many
 
-                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6179_Many {
+                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6506_Many {
                     return try ObjectImplWitness.many(self.value.value)
                 }
 
@@ -651,9 +651,9 @@ extension crate.program_values {
                     self.glue = glue
                 }
 
-                public typealias _Associated6179_Many = ObjectImplWitness._Associated6179_Many
+                public typealias _Associated6506_Many = ObjectImplWitness._Associated6506_Many
 
-                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6179_Many {
+                public func Bundle_many() throws(RydshiftMirror.Panic) -> _Associated6506_Many {
                     return try ObjectImplWitness.many(self.value)
                 }
 
@@ -669,9 +669,9 @@ extension crate.program_values {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.program_values.nested.Bundle where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.program_values.nested.Object_Bundle<ObjectAssociated0>
 
-                public typealias _Associated6179_Many = ObjectAssociated0
+                public typealias _Associated6506_Many = ObjectAssociated0
 
-                public static func _drop_Associated6179_Many(_ param0: _Associated6179_Many) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated6506_Many(_ param0: _Associated6506_Many) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -679,7 +679,7 @@ extension crate.program_values {
                     return try param0.Bundle_many()
                 }
 
-                public static func total(_ param0: Self._Associated6179_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public static func total(_ param0: Self._Associated6506_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -688,9 +688,9 @@ extension crate.program_values {
         public enum impl8: crate.program_values.nested.Bundle {
             public typealias Value = crate.program_values.nested.Step
 
-            public typealias _Associated6179_Many = RydshiftMirror.Vec<crate.program_values.nested.Step>
+            public typealias _Associated6506_Many = RydshiftMirror.Vec<crate.program_values.nested.Step>
 
-            public static func _drop_Associated6179_Many(_ dropped: RydshiftMirror.Vec<crate.program_values.nested.Step>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated6506_Many(_ dropped: RydshiftMirror.Vec<crate.program_values.nested.Step>) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func many(_ this: crate.program_values.nested.Step) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.program_values.nested.Step> {
@@ -706,20 +706,20 @@ extension crate.program_values {
         }
 
         public static func bundled<Witness2: crate.program_values.nested.Bundle>(_ function: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-            var temporary: Swift.Optional<Witness2._Associated6179_Many> = nil
+            var temporary: Swift.Optional<Witness2._Associated6506_Many> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`(try Witness2.many(function))
                 let result: Swift.UInt32 = try Witness2.total(temporary!)
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness2._drop_Associated6179_Many(dropped)
+                    try Witness2._drop_Associated6506_Many(dropped)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped_1) = temporary {
                         temporary = nil
-                        try Witness2._drop_Associated6179_Many(dropped_1)
+                        try Witness2._drop_Associated6506_Many(dropped_1)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -1804,26 +1804,26 @@ extension crate.program_values {
             }
         }
 
-        public enum ProgramForwarded1<Impl: crate.program_values.nested.Bundle, Held: RydshiftMirror.ProgramHolder>: crate.program_values.nested.Bundle where Impl._Associated6179_Many == RydshiftMirror.Vec<Impl.Value> {
+        public enum ProgramForwarded1<Impl: crate.program_values.nested.Bundle, Held: RydshiftMirror.ProgramHolder>: crate.program_values.nested.Bundle where Impl._Associated6506_Many == RydshiftMirror.Vec<Impl.Value> {
             public typealias Value = Held
 
-            public typealias _Associated6179_Many = RydshiftMirror.Vec<Value>
+            public typealias _Associated6506_Many = RydshiftMirror.Vec<Value>
 
-            public static func _drop_Associated6179_Many(_ param0: _Associated6179_Many) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated6506_Many(_ param0: _Associated6506_Many) throws(RydshiftMirror.Panic) -> () {
                 let called_closure_0: (Value) -> Impl.Value = { (part: Value) -> Impl.Value in
                     return part.programValue(Impl.Value.self)
                 }
-                return try Impl._drop_Associated6179_Many(param0.crossed(called_closure_0))
+                return try Impl._drop_Associated6506_Many(param0.crossed(called_closure_0))
             }
 
-            public static func many(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6179_Many {
+            public static func many(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6506_Many {
                 let called_closure_0: (Impl.Value) -> Value = { (part: Impl.Value) -> Value in
                     return param0.remade(part)
                 }
                 return (try Impl.many(param0.programValue(Impl.Value.self))).crossed(called_closure_0)
             }
 
-            public static func total(_ param0: Self._Associated6179_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            public static func total(_ param0: Self._Associated6506_Many) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 let called_closure_0: (Value) -> Impl.Value = { (part: Value) -> Impl.Value in
                     return part.programValue(Impl.Value.self)
                 }
@@ -1955,6 +1955,10 @@ extension crate.program_values {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1964,7 +1968,7 @@ extension crate.program_values {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12940727360292876573, high: 5837214858435535559)
+                return RydshiftMirror.TypeId(low: 17642050655403014610, high: 17250154430418194358)
             }
         }
     }

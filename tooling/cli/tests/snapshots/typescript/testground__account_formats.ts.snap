@@ -4,14 +4,14 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { U32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
-type Account = {
+export type Account = {
 	userName: RustStringType;
 	userId: number;
 	emailAddress: RustStringType;
 	isActive: boolean;
 	accountBalance: number;
 };
-const Account = {
+export const Account = {
 	make: function(userName: RustStringType, userId: number, emailAddress: RustStringType): Account {
 		return {
 			userName,
@@ -44,7 +44,7 @@ const Account = {
 		return self.accountBalance > 100;
 	}
 };
-function accounts(): undefined {
+export function accounts(): undefined {
 	let account: Account = Account.make(RustString.from("john_doe"), 12345, RustString.from("john@example.com"));
 	account.accountBalance = 250.75;
 	let v!: Arguments;

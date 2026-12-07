@@ -108,7 +108,7 @@ function dropGlue7(value: PoisonErrorType<RwLockReadGuardType<number[]>>): void 
 function dropGlue8(value: Loud): void {
 	drop(value);
 }
-type Config = {
+export type Config = {
 	name: RustStringType;
 	level: number;
 };
@@ -127,7 +127,7 @@ export function default_(): Config {
 		level: U32.Default.default()
 	} satisfies Config;
 }
-function bump(counter: RefCellType<Config>): number {
+export function bump(counter: RefCellType<Config>): number {
 	let guard: BorrowRefMutType<Config> = RefCell.borrowMut(counter, panicSite0);
 	{
 		let unwound = false;
@@ -148,7 +148,7 @@ function bump(counter: RefCellType<Config>): number {
 		}
 	}
 }
-function grow(values: RefCellType<number[]>, limit: number | bigint): undefined {
+export function grow(values: RefCellType<number[]>, limit: number | bigint): undefined {
 	loop: while (true) {
 		let v!: boolean;
 		let tmp!: BorrowRefType<number[]> | undefined;
@@ -228,7 +228,7 @@ function grow(values: RefCellType<number[]>, limit: number | bigint): undefined 
 		}
 	}
 }
-function pick(values: RefCellType<number[]>, which: number): number {
+export function pick(values: RefCellType<number[]>, which: number): number {
 	let matched: boolean = false;
 	if (!matched && which === 0) {
 		matched = true;
@@ -311,7 +311,7 @@ function pick(values: RefCellType<number[]>, which: number): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstEven(values: RefCellType<number[]>): OptionType<number> {
+export function firstEven(values: RefCellType<number[]>): OptionType<number> {
 	let tmp!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound = false;
@@ -366,7 +366,7 @@ function firstEven(values: RefCellType<number[]>): OptionType<number> {
 	}
 	return null;
 }
-function guards(): undefined {
+export function guards(): undefined {
 	const counter: RefCellType<Config> = RefCell.new({
 		name: RustString.from("hits"),
 		level: 0
@@ -502,6 +502,7 @@ function guards(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -907,6 +908,7 @@ function guards(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -919,6 +921,7 @@ function guards(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -980,6 +983,7 @@ function guards(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1296,7 +1300,7 @@ function guards(): undefined {
 	print(v10);
 	return;
 }
-function counted(): undefined {
+export function counted(): undefined {
 	const boxed: Config = {
 		name: RustString.from("boxed"),
 		level: 1
@@ -1607,7 +1611,7 @@ function counted(): undefined {
 		}
 	}
 }
-function locks(): undefined {
+export function locks(): undefined {
 	let mutex: MutexType<number> = Mutex.new(3);
 	const place: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug, panicSite36);
 	place.v = I32.add(place.v, 1, panicSite37);
@@ -2315,7 +2319,7 @@ function locks(): undefined {
 var COUNTERCell: {
 	v: number;
 } | undefined;
-function COUNTER(): {
+export function COUNTER(): {
 	v: number;
 } {
 	if (COUNTERCell === void 0) {
@@ -2326,7 +2330,7 @@ function COUNTER(): {
 var LABELCell: {
 	v: string;
 } | undefined;
-function LABEL(): {
+export function LABEL(): {
 	v: string;
 } {
 	if (LABELCell === void 0) {
@@ -2337,7 +2341,7 @@ function LABEL(): {
 var TOTALSCell: {
 	v: bigint[];
 } | undefined;
-function TOTALS(): {
+export function TOTALS(): {
 	v: bigint[];
 } {
 	if (TOTALSCell === void 0) {
@@ -2348,11 +2352,11 @@ function TOTALS(): {
 	}
 	return TOTALSCell;
 }
-function count(): number {
+export function count(): number {
 	COUNTER().v = U32.add(COUNTER().v, 1, panicSite61);
 	return COUNTER().v;
 }
-function statics(): undefined {
+export function statics(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		count(),
@@ -2488,7 +2492,7 @@ function statics(): undefined {
 var TALLYCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function TALLY(): LocalKeyType<CellType<number>> {
+export function TALLY(): LocalKeyType<CellType<number>> {
 	if (TALLYCell === void 0) {
 		TALLYCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -2502,7 +2506,7 @@ function TALLY(): LocalKeyType<CellType<number>> {
 var PRESETCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function PRESET(): LocalKeyType<CellType<number>> {
+export function PRESET(): LocalKeyType<CellType<number>> {
 	if (PRESETCell === void 0) {
 		PRESETCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -2516,7 +2520,7 @@ function PRESET(): LocalKeyType<CellType<number>> {
 var DEPTHCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function DEPTH(): LocalKeyType<CellType<number>> {
+export function DEPTH(): LocalKeyType<CellType<number>> {
 	if (DEPTHCell === void 0) {
 		DEPTHCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -2529,7 +2533,7 @@ function DEPTH(): LocalKeyType<CellType<number>> {
 var NAMESCell: {
 	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function NAMES(): LocalKeyType<RefCellType<number[]>> {
+export function NAMES(): LocalKeyType<RefCellType<number[]>> {
 	if (NAMESCell === void 0) {
 		NAMESCell = { v: LocalKey.new((): RefCellType<number[]> => {
 			let v!: RefCellType<number[]>;
@@ -2539,6 +2543,7 @@ function NAMES(): LocalKeyType<RefCellType<number[]>> {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2551,7 +2556,7 @@ function NAMES(): LocalKeyType<RefCellType<number[]>> {
 var TOTALCell: {
 	v: LocalKeyType<RefCellType<bigint>>;
 } | undefined;
-function TOTAL(): LocalKeyType<RefCellType<bigint>> {
+export function TOTAL(): LocalKeyType<RefCellType<bigint>> {
 	if (TOTALCell === void 0) {
 		TOTALCell = { v: LocalKey.new((): RefCellType<bigint> => {
 			let v!: RefCellType<bigint>;
@@ -2564,7 +2569,7 @@ function TOTAL(): LocalKeyType<RefCellType<bigint>> {
 var GUARDEDCell: {
 	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function GUARDED(): LocalKeyType<RefCellType<number[]>> {
+export function GUARDED(): LocalKeyType<RefCellType<number[]>> {
 	if (GUARDEDCell === void 0) {
 		GUARDEDCell = { v: LocalKey.new((): RefCellType<number[]> => {
 			let v!: RefCellType<number[]>;
@@ -2573,6 +2578,7 @@ function GUARDED(): LocalKeyType<RefCellType<number[]>> {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2582,7 +2588,7 @@ function GUARDED(): LocalKeyType<RefCellType<number[]>> {
 	}
 	return GUARDEDCell.v;
 }
-function threadLocals(): undefined {
+export function threadLocals(): undefined {
 	print(Fmt.compose(["before any read\n"], [], []));
 	let v!: Arguments;
 	const args: [number, number] = [LocalKey.get(TALLY()), LocalKey.get(TALLY())] satisfies [number, number];
@@ -2833,6 +2839,7 @@ function threadLocals(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2842,6 +2849,7 @@ function threadLocals(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2911,6 +2919,7 @@ function threadLocals(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3011,10 +3020,16 @@ function threadLocals(): undefined {
 	print(v9);
 	return;
 }
+export type NamedRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
 export function name(self: Loud): RustStringType {
 	return RustString.toUppercase(self[0]);
 }
-function unsafeCells(): undefined {
+export function unsafeCells(): undefined {
 	let cell2: number = 41;
 	const place: Ref<number> = ref(() => {
 		return cell2;
@@ -3101,6 +3116,7 @@ function unsafeCells(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3188,7 +3204,7 @@ function unsafeCells(): undefined {
 					"name"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -3204,6 +3220,7 @@ function unsafeCells(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::kit::Loud",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3225,7 +3242,7 @@ function unsafeCells(): undefined {
 							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
@@ -3237,7 +3254,7 @@ function unsafeCells(): undefined {
 							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
@@ -3317,9 +3334,9 @@ export const impl2 = { default: (): Config => {
 export const impl3 = { name: (arg0: Loud): RustStringType => {
 	return name(arg0);
 } };
-Island.registerValue("[crate]:1565", TALLY());
-Island.registerValue("[crate]:1566", PRESET());
-Island.registerValue("[crate]:1567", DEPTH());
-Island.registerValue("[crate]:1568", NAMES());
-Island.registerValue("[crate]:1569", TOTAL());
-Island.registerValue("[crate]:1570", GUARDED());
+Island.registerValue("[crate]:1761", TALLY());
+Island.registerValue("[crate]:1762", PRESET());
+Island.registerValue("[crate]:1763", DEPTH());
+Island.registerValue("[crate]:1764", NAMES());
+Island.registerValue("[crate]:1765", TOTAL());
+Island.registerValue("[crate]:1766", GUARDED());

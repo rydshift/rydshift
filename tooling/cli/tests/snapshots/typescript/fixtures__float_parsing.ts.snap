@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { F32, F64, Str, Fmt, print, Result, ParseFloatError } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseFloatErrorType } from "@rydshift/mirror";
 export function main(): undefined {
 	const pastTie: string = "1.000000059604644775390625001";
 	let v!: Arguments;
-	const args: [Result<number, ParseFloatError>, string] = [F32.fromStr(pastTie), pastTie] satisfies [Result<number, ParseFloatError>, string];
+	const args: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(pastTie), pastTie] satisfies [ResultType<number, ParseFloatErrorType>, string];
 	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -36,7 +36,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Result<number, ParseFloatError>, string] = [F64.fromStr(pastTie), pastTie] satisfies [Result<number, ParseFloatError>, string];
+	const args3: [ResultType<number, ParseFloatErrorType>, string] = [F64.fromStr(pastTie), pastTie] satisfies [ResultType<number, ParseFloatErrorType>, string];
 	const args4: Argument[] = [Fmt.arg(args3[1], Str.Display.fmt), Fmt.arg(args3[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -66,7 +66,7 @@ export function main(): undefined {
 	print(v2);
 	const tie: string = "1.000000059604644775390625";
 	let v3!: Arguments;
-	const args5: [Result<number, ParseFloatError>, string] = [F32.fromStr(tie), tie] satisfies [Result<number, ParseFloatError>, string];
+	const args5: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(tie), tie] satisfies [ResultType<number, ParseFloatErrorType>, string];
 	const args6: Argument[] = [Fmt.arg(args5[1], Str.Display.fmt), Fmt.arg(args5[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -109,7 +109,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const text: string = item;
 		let v4!: Arguments;
-		const args7: [Result<number, ParseFloatError>, string] = [F32.fromStr(text), text] satisfies [Result<number, ParseFloatError>, string];
+		const args7: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(text), text] satisfies [ResultType<number, ParseFloatErrorType>, string];
 		const args8: Argument[] = [Fmt.arg(args7[1], Str.Debug.fmt), Fmt.arg(args7[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",

@@ -23,13 +23,13 @@ const panicSite13 = Location.at("tooling/testground/src/matching.rs", 487, 9);
 var SPECIALCell: {
 	v: number;
 } | undefined;
-function SPECIAL(): number {
+export function SPECIAL(): number {
 	if (SPECIALCell === void 0) {
 		SPECIALCell = { v: 42 };
 	}
 	return SPECIALCell.v;
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -164,20 +164,20 @@ export function eq(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
-type User = {
+export type User = {
 	name: RustStringType;
 	age: number;
 	email: OptionType<RustStringType>;
 };
-type Envelope = {
+export type Envelope = {
 	id: number;
 	payload: OptionType<ResultType<Shape, RustStringType>>;
 };
-type Expr = {
+export type Expr = {
 	readonly tag: "Number";
 	0: number;
 } | {
@@ -367,7 +367,7 @@ export function eq2(self: Expr, other: Expr): boolean {
 	}
 	return b;
 }
-function number_(value: number): string {
+export function number_(value: number): string {
 	let matched: boolean = false;
 	if (!matched && value === 0) {
 		matched = true;
@@ -415,7 +415,7 @@ function number_(value: number): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function letter(value: string): string {
+export function letter(value: string): string {
 	let matched: boolean = false;
 	if (!matched && (false || value === "a" || value === "e" || value === "i" || value === "o" || value === "u")) {
 		matched = true;
@@ -435,7 +435,7 @@ function letter(value: string): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function word(text: string): string {
+export function word(text: string): string {
 	let matched: boolean = false;
 	if (!matched && text === "") {
 		matched = true;
@@ -473,7 +473,7 @@ function word(text: string): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function area(shape: Shape): number {
+export function area(shape: Shape): number {
 	let matched: boolean = false;
 	if (!matched && (false || true && shape.tag === "Empty" || true && shape.tag === "Named" && true)) {
 		matched = true;
@@ -492,7 +492,7 @@ function area(shape: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function place(point: Point): RustStringType {
+export function place(point: Point): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && point.x === 0 && point.y === 0) {
 		matched = true;
@@ -578,7 +578,7 @@ function place(point: Point): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function paired(value: [OptionType<number>, Shape]): number {
+export function paired(value: [OptionType<number>, Shape]): number {
 	let matched: boolean = false;
 	let number_2!: number;
 	let radius!: number;
@@ -613,7 +613,7 @@ function paired(value: [OptionType<number>, Shape]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstLarge(values: [number, number, number]): number {
+export function firstLarge(values: [number, number, number]): number {
 	let matched: boolean = false;
 	let first!: number;
 	if (!matched && true && (first = values[0], true) && true && true) {
@@ -638,7 +638,7 @@ function firstLarge(values: [number, number, number]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function describe(envelope: Envelope): RustStringType {
+export function describe(envelope: Envelope): RustStringType {
 	let matched: boolean = false;
 	let id!: number;
 	let width!: number;
@@ -837,7 +837,7 @@ function describe(envelope: Envelope): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function kind(shape: Shape): RustStringType {
+export function kind(shape: Shape): RustStringType {
 	let width!: number;
 	let height!: number;
 	if (true && shape.tag === "Rect" && (width = shape.width, true) && (height = shape.height, true)) {
@@ -897,7 +897,7 @@ function kind(shape: Shape): RustStringType {
 		}
 	}
 }
-function mail(user: User): RustStringType {
+export function mail(user: User): RustStringType {
 	let email!: RustStringType;
 	if (true && user.email !== null && (email = user.email, true)) {
 		let v!: RustStringType;
@@ -969,7 +969,7 @@ function mail(user: User): RustStringType {
 		return v5;
 	}
 }
-function complex(data: OptionType<[RustStringType, Point, ResultType<number, RustStringType>]>): RustStringType {
+export function complex(data: OptionType<[RustStringType, Point, ResultType<number, RustStringType>]>): RustStringType {
 	let name!: RustStringType;
 	let x!: number;
 	let y!: number;
@@ -1047,7 +1047,7 @@ function complex(data: OptionType<[RustStringType, Point, ResultType<number, Rus
 		return RustString.from("incomplete");
 	}
 }
-function chained(value: OptionType<ResultType<number, string>>): string {
+export function chained(value: OptionType<ResultType<number, string>>): string {
 	let number_2!: number;
 	if (true && value !== null && true && value.ok && (number_2 = value.value, true) && number_2 > 0) {
 		return "positive";
@@ -1061,7 +1061,7 @@ function chained(value: OptionType<ResultType<number, string>>): string {
 		return "absent";
 	}
 }
-function ordered(left: OptionType<number>, right: OptionType<number>): RustStringType {
+export function ordered(left: OptionType<number>, right: OptionType<number>): RustStringType {
 	let matched: boolean = false;
 	let first!: number;
 	if (!matched && true && left !== null && (first = left, true)) {
@@ -1128,7 +1128,7 @@ function ordered(left: OptionType<number>, right: OptionType<number>): RustStrin
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function unit(value: OptionType<undefined>): string {
+export function unit(value: OptionType<undefined>): string {
 	let matched: boolean = false;
 	if (!matched && true && value !== null) {
 		matched = true;
@@ -1140,7 +1140,7 @@ function unit(value: OptionType<undefined>): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function slice(values: number[] | SliceMut<number>): RustStringType {
+export function slice(values: number[] | SliceMut<number>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && values.length === 0) {
 		matched = true;
@@ -1236,7 +1236,7 @@ function slice(values: number[] | SliceMut<number>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstPositive(values: number[] | SliceMut<number>): ResultType<number, RustStringType> {
+export function firstPositive(values: number[] | SliceMut<number>): ResultType<number, RustStringType> {
 	let value!: number;
 	let patternValue: OptionType<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
 		return value3 > 0;
@@ -1246,14 +1246,14 @@ function firstPositive(values: number[] | SliceMut<number>): ResultType<number, 
 	}
 	return ok(value);
 }
-function summed(parameter: [number, number]): number {
+export function summed(parameter: [number, number]): number {
 	let left!: number;
 	let right!: number;
 	const patternValue = parameter;
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	return I32.add(left, right, panicSite6);
 }
-function refs(value: OptionType<RustStringType>): [number | bigint, RustStringType] {
+export function refs(value: OptionType<RustStringType>): [number | bigint, RustStringType] {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	let text!: RustStringType;
@@ -1271,7 +1271,7 @@ function refs(value: OptionType<RustStringType>): [number | bigint, RustStringTy
 	const length: number | bigint = v;
 	let text2!: Ref<RustStringType>;
 	if (true && value !== null && (text2 = ref(() => {
-		return unwrapSome<RustStringType>(value);
+		return unwrapSome(value);
 	}, (value2: RustStringType) => {
 		return value = some(value2);
 	}), true)) {
@@ -1280,7 +1280,7 @@ function refs(value: OptionType<RustStringType>): [number | bigint, RustStringTy
 	}
 	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustStringType];
 }
-function simplify(expression: Expr): Expr {
+export function simplify(expression: Expr): Expr {
 	let matched: boolean = false;
 	let left!: Expr;
 	let right!: Expr;
@@ -1380,7 +1380,7 @@ function simplify(expression: Expr): Expr {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function negated(value: Expr): number {
+export function negated(value: Expr): number {
 	let matched: boolean = false;
 	let inner!: Expr;
 	if (!matched && true && value.tag === "Neg" && (inner = value[0], true)) {
@@ -1404,7 +1404,7 @@ function negated(value: Expr): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function isOne(value: OptionType<number>): boolean {
+export function isOne(value: OptionType<number>): boolean {
 	let matched: boolean = false;
 	if (!matched && true && value !== null && true) {
 		matched = true;
@@ -1416,7 +1416,7 @@ function isOne(value: OptionType<number>): boolean {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function never_(result: ResultType<number, never>): number {
+export function never_(result: ResultType<number, never>): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && result.ok && (value = result.value, true)) {
@@ -1538,6 +1538,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1755,6 +1756,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1840,7 +1842,7 @@ export function main(): undefined {
 		print(Fmt.compose(["other\n"], [], []));
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const users: User[] = [
 		{
@@ -2270,6 +2272,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2554,7 +2557,7 @@ export function panicCaseLetElse(): undefined {
 	let value!: number;
 	let patternValue: ResultType<number, RustStringType> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
-		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite13);
+		return panicArguments(Fmt.compose(["positive value required"], [], []), panicSite13);
 	}
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];

@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, print, some, unwinding, Option, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/option_from_witness.rs", 4, 5);
 function convert<
 	Target,
 	Source
 >(value: Source, dictionary2: {
-	readonly from: (value: Source, at?: Location) => Target;
+	readonly from: (value: Source, at?: LocationType) => Target;
 }, drop0?: (value: Target) => void, drop1?: (value: Source) => void): Target {
 	let live = true;
 	{
@@ -39,21 +39,21 @@ function convert<
 	}
 }
 export function main(): undefined {
-	const number_: Option<number> = convert<Option<number>, number>(3, { from: (value: number) => {
+	const number_: OptionType<number> = convert<OptionType<number>, number>(3, { from: (value: number) => {
 		return some(value);
 	} });
-	const nested: Option<Option<number>> = convert<Option<Option<number>>, Option<number>>(null, { from: (value: Option<number>) => {
+	const nested: OptionType<OptionType<number>> = convert<OptionType<OptionType<number>>, OptionType<number>>(null, { from: (value: OptionType<number>) => {
 		return some(value);
 	} });
-	const text: Option<RustString> = convert<Option<RustString>, RustString>(RustString.from("held"), { from: (value: RustString) => {
+	const text: OptionType<RustStringType> = convert<OptionType<RustStringType>, RustStringType>(RustString.from("held"), { from: (value: RustStringType) => {
 		return some(value);
 	} });
 	let v!: Arguments;
-	const args: [Option<number>, Option<Option<number>>, Option<RustString>] = [
+	const args: [OptionType<number>, OptionType<OptionType<number>>, OptionType<RustStringType>] = [
 		number_,
 		nested,
 		text
-	] satisfies [Option<number>, Option<Option<number>>, Option<RustString>];
+	] satisfies [OptionType<number>, OptionType<OptionType<number>>, OptionType<RustStringType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(Option.Debug(U8.Debug)).fmt),

@@ -1,0 +1,11 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground_islands.std-locations.ts";
+import type { LocationType } from "@rydshift/mirror";
+export type MarkedRecord<Self> = {
+	"mark"(arg0: Self, caller0?: LocationType): number;
+};
+export type MarkedObjectRecord<Self> = {
+	"mark"(arg0: Self, caller0?: LocationType): number;
+};

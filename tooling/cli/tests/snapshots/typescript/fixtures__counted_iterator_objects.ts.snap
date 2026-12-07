@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, unwinding, Option, Tuple, Range, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ErasedIteratorRecord, Ref } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 13, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 14, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 32, 37);
@@ -13,13 +13,13 @@ const panicSite5 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs
 const panicSite6 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 41, 39);
 const panicSite7 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 42, 40);
 const panicSite8 = Location.at("tooling/fixtures/src/counted_iterator_objects.rs", 45, 36);
-function dropGlue0(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+function dropGlue0(value: DynType<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -28,7 +28,7 @@ function dropGlue0(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		});
 	}
 }
-function dropGlue1(value: Dyn<{
+function dropGlue1(value: DynType<{
 	"len"(iterator: unknown): number | bigint;
 } & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -36,54 +36,54 @@ function dropGlue1(value: Dyn<{
 		"len"(iterator: unknown): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, RefCell<unknown>>): void {
+}, RefCellType<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue2(value: Dyn<{
-	"nextBack"(iterator: unknown): Option<number>;
+function dropGlue2(value: DynType<{
+	"nextBack"(iterator: unknown): OptionType<number>;
 } & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: unknown): Option<number>;
+		"nextBack"(iterator: unknown): OptionType<number>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, RefCell<unknown>>): void {
+}, RefCellType<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue3(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+function dropGlue3(value: DynType<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, RefCell<unknown>>): void {
+}, RefCellType<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue4(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+function dropGlue4(value: DynType<ErasedIteratorRecord<number, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<RefCell<unknown>>>): void {
+}, RcType<RefCellType<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue3({
 			data: value.data.value,
@@ -92,13 +92,13 @@ function dropGlue4(value: Dyn<ErasedIteratorRecord<number, number | bigint> & {
 		});
 	}
 }
-function dropGlue5(value: Rc<RefCell<Countdown>>): void {
+function dropGlue5(value: RcType<RefCellType<Countdown>>): void {
 	Rc.drop(value);
 }
 type Countdown = {
 	0: number;
 };
-export function next(self: Countdown): Option<number> {
+export function next(self: Countdown): OptionType<number> {
 	return Option.boolThen(self[0] > 0, (): number => {
 		self[0] = U32.sub(self[0], 1, panicSite0);
 		return U32.add(self[0], 1, panicSite1);
@@ -106,10 +106,10 @@ export function next(self: Countdown): Option<number> {
 }
 export function main(): undefined {
 	const vt = {
-		next: (iterator: Range<number>) => {
+		next: (iterator: RangeType<number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Range<number>) => {
+		sizeHint: (iterator: RangeType<number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			}, (crossed2) => {
@@ -119,19 +119,20 @@ export function main(): undefined {
 			});
 		}
 	};
-	const range: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+	const range: DynType<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}, Rc<unknown>> = {
+	}, RcType<unknown>> = {
 		data: Rc.new(Range.new<number>(0, 3)),
 		layout: {
 			size: 8,
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "core::ops::range::Range<u32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -144,20 +145,20 @@ export function main(): undefined {
 	{
 		let unwound15 = false;
 		try {
-			const fat: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+			const fat: DynType<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, Rc<unknown>> = range;
-			const rangeCopy: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+			}, RcType<unknown>> = range;
+			const rangeCopy: DynType<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, Rc<unknown>> = {
+			}, RcType<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
 				vtable: fat.vtable
@@ -167,25 +168,25 @@ export function main(): undefined {
 				let unwound14 = false;
 				try {
 					let v!: Arguments;
-					const fat2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+					const fat2: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = range;
+					}, RcType<unknown>> = range;
 					const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
-					const fat3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+					const fat3: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = range;
-					const dyn: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+					}, RcType<unknown>> = range;
+					const dyn: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
@@ -193,14 +194,14 @@ export function main(): undefined {
 						layout: fat3.layout,
 						vtable: fat3.vtable
 					});
-					const args: [number | bigint, [number | bigint, Option<number | bigint>]] = [s, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), (crossed4) => {
+					const args: [number | bigint, [number | bigint, OptionType<number | bigint>]] = [s, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), (crossed4) => {
 						return IntegerCrossing.wideHybrid(crossed4);
 					}, (crossed5) => {
 						return Option.map(crossed5, (crossed6) => {
 							return IntegerCrossing.wideHybrid(crossed6);
 						});
-					})] satisfies [number | bigint, [number | bigint, Option<number | bigint>]];
-					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					})] satisfies [number | bigint, [number | bigint, OptionType<number | bigint>]];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 					v = Fmt.compose([
 						"range ",
 						" ",
@@ -230,13 +231,13 @@ export function main(): undefined {
 					live = false;
 					dropGlue0(rangeCopy);
 					let v2!: Arguments;
-					const fat4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+					const fat4: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = range;
+					}, RcType<unknown>> = range;
 					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat4.data))] satisfies [number | bigint];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["range left ", "\n"], args4, [{
@@ -252,19 +253,20 @@ export function main(): undefined {
 					}]);
 					print(v2);
 					const vt2 = impl0;
-					const custom: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+					const custom: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = {
+					}, RcType<unknown>> = {
 						data: Rc.new({ 0: 2 } satisfies Countdown),
 						layout: {
 							size: 4,
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures::counted_iterator_objects::Countdown",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -278,17 +280,17 @@ export function main(): undefined {
 						let unwound13 = false;
 						try {
 							let v3!: Arguments;
-							const fat5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+							const fat5: DynType<ErasedIteratorRecord<number, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<unknown>> = custom;
-							const dyn2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+							}, RcType<unknown>> = custom;
+							const dyn2: DynType<ErasedIteratorRecord<number, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
@@ -296,14 +298,14 @@ export function main(): undefined {
 								layout: fat5.layout,
 								vtable: fat5.vtable
 							});
-							const args5: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator))), (crossed7) => {
+							const args5: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator))), (crossed7) => {
 								return IntegerCrossing.wideHybrid(crossed7);
 							}, (crossed8) => {
 								return Option.map(crossed8, (crossed9) => {
 									return IntegerCrossing.wideHybrid(crossed9);
 								});
-							})] satisfies [[number | bigint, Option<number | bigint>]];
-							const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+							})] satisfies [[number | bigint, OptionType<number | bigint>]];
+							const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["custom ", "\n"], args6, [{
 								arg: 0,
 								fill: " ",
@@ -316,24 +318,25 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							const concrete: Rc<RefCell<Countdown>> = Rc.new(RefCell.new({ 0: 3 } satisfies Countdown));
+							const concrete: RcType<RefCellType<Countdown>> = Rc.new(RefCell.new({ 0: 3 } satisfies Countdown));
 							{
 								let unwound12 = false;
 								try {
 									const vt3 = impl0;
-									const cell2: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+									const cell2: DynType<ErasedIteratorRecord<number, number | bigint> & {
 										readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, Rc<RefCell<unknown>>> = {
-										data: Rc.Clone<RefCell<Countdown>>().clone(concrete),
+									}, RcType<RefCellType<unknown>>> = {
+										data: Rc.Clone<RefCellType<Countdown>>().clone(concrete),
 										layout: {
 											size: 4,
 											align: 4,
 											copy: false,
 											freeze: true,
+											dropFree: true,
 											name: "fixtures::counted_iterator_objects::Countdown",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -347,13 +350,13 @@ export function main(): undefined {
 										let unwound11 = false;
 										try {
 											let v4!: Arguments;
-											const fat6: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+											const fat6: DynType<ErasedIteratorRecord<number, number | bigint> & {
 												readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<RefCell<unknown>>> = cell2;
+											}, RcType<RefCellType<unknown>>> = cell2;
 											const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat6.data))] satisfies [number | bigint];
 											const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 											v4 = Fmt.compose(["cell owners ", "\n"], args8, [{
@@ -368,58 +371,58 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											let tmp!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+											let tmp!: DynType<ErasedIteratorRecord<number, number | bigint> & {
 												readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, BorrowRefMut<unknown>> | undefined;
+											}, BorrowRefMutType<unknown>> | undefined;
 											{
 												let unwound = false;
 												try {
 													let v5!: Arguments;
-													const fat7: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													const fat7: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Rc<RefCell<unknown>>> = cell2;
-													const fat8: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													}, RcType<RefCellType<unknown>>> = cell2;
+													const fat8: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, RefCell<unknown>> = {
+													}, RefCellType<unknown>> = {
 														data: fat7.data.value,
 														layout: fat7.layout,
 														vtable: fat7.vtable
 													};
-													const t: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													const t: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, BorrowRefMut<unknown>> = {
+													}, BorrowRefMutType<unknown>> = {
 														data: RefCell.borrowMut(fat8.data, panicSite2),
 														layout: fat8.layout,
 														vtable: fat8.vtable
 													};
 													tmp = t;
-													const fat9: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													const fat9: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, BorrowRefMut<unknown>> = deref(t);
-													const dyn3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													}, BorrowRefMutType<unknown>> = deref(t);
+													const dyn3: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref({
@@ -427,7 +430,7 @@ export function main(): undefined {
 														layout: fat9.layout,
 														vtable: fat9.vtable
 													});
-													const args9: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator)))] satisfies [Option<number>];
+													const args9: [OptionType<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator)))] satisfies [OptionType<number>];
 													const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 													v5 = Fmt.compose(["cell next ", "\n"], args10, [{
 														arg: 0,
@@ -457,14 +460,14 @@ export function main(): undefined {
 													}
 												}
 											}
-											let tmp2!: BorrowRefMut<Countdown> | undefined;
+											let tmp2!: BorrowRefMutType<Countdown> | undefined;
 											{
 												let unwound2 = false;
 												try {
 													let v6!: Arguments;
-													const t2: BorrowRefMut<Countdown> = RefCell.borrowMut(concrete.value, panicSite3);
+													const t2: BorrowRefMutType<Countdown> = RefCell.borrowMut(concrete.value, panicSite3);
 													tmp2 = t2;
-													const args11: [Option<number>] = [next(t2.v)] satisfies [Option<number>];
+													const args11: [OptionType<number>] = [next(t2.v)] satisfies [OptionType<number>];
 													const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 													v6 = Fmt.compose(["concrete next ", "\n"], args12, [{
 														arg: 0,
@@ -494,21 +497,22 @@ export function main(): undefined {
 													}
 												}
 											}
-											const boxedConcrete: RefCell<Countdown> = RefCell.new({ 0: 2 } satisfies Countdown);
+											const boxedConcrete: RefCellType<Countdown> = RefCell.new({ 0: 2 } satisfies Countdown);
 											const vt4 = impl0;
-											const boxed: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+											const boxed: DynType<ErasedIteratorRecord<number, number | bigint> & {
 												readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, RefCell<unknown>> = {
+											}, RefCellType<unknown>> = {
 												data: boxedConcrete,
 												layout: {
 													size: 4,
 													align: 4,
 													copy: false,
 													freeze: true,
+													dropFree: true,
 													name: "fixtures::counted_iterator_objects::Countdown",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -521,47 +525,47 @@ export function main(): undefined {
 											{
 												let unwound10 = false;
 												try {
-													let tmp3!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													let tmp3!: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, BorrowRefMut<unknown>> | undefined;
+													}, BorrowRefMutType<unknown>> | undefined;
 													{
 														let unwound3 = false;
 														try {
 															let v7!: Arguments;
-															const fat10: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															const fat10: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, RefCell<unknown>> = boxed;
-															const t3: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															}, RefCellType<unknown>> = boxed;
+															const t3: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = {
+															}, BorrowRefMutType<unknown>> = {
 																data: RefCell.borrowMut(fat10.data, panicSite4),
 																layout: fat10.layout,
 																vtable: fat10.vtable
 															};
 															tmp3 = t3;
-															const fat11: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															const fat11: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = deref(t3);
-															const dyn4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															}, BorrowRefMutType<unknown>> = deref(t3);
+															const dyn4: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}> = deref({
@@ -569,7 +573,7 @@ export function main(): undefined {
 																layout: fat11.layout,
 																vtable: fat11.vtable
 															});
-															const args13: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator)))] satisfies [Option<number>];
+															const args13: [OptionType<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator)))] satisfies [OptionType<number>];
 															const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["boxed next ", "\n"], args14, [{
 																arg: 0,
@@ -599,47 +603,47 @@ export function main(): undefined {
 															}
 														}
 													}
-													let tmp4!: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+													let tmp4!: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, BorrowRefMut<unknown>> | undefined;
+													}, BorrowRefMutType<unknown>> | undefined;
 													{
 														let unwound4 = false;
 														try {
 															let v8!: Arguments;
-															const fat12: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															const fat12: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, RefCell<unknown>> = boxed;
-															const t4: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															}, RefCellType<unknown>> = boxed;
+															const t4: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = {
+															}, BorrowRefMutType<unknown>> = {
 																data: RefCell.borrowMut(fat12.data, panicSite5),
 																layout: fat12.layout,
 																vtable: fat12.vtable
 															};
 															tmp4 = t4;
-															const fat13: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															const fat13: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = deref(t4);
-															const dyn5: Dyn<ErasedIteratorRecord<number, number | bigint> & {
+															}, BorrowRefMutType<unknown>> = deref(t4);
+															const dyn5: DynType<ErasedIteratorRecord<number, number | bigint> & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}> = deref({
@@ -647,7 +651,7 @@ export function main(): undefined {
 																layout: fat13.layout,
 																vtable: fat13.vtable
 															});
-															const args15: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator)))] satisfies [Option<number>];
+															const args15: [OptionType<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator)))] satisfies [OptionType<number>];
 															const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 															v8 = Fmt.compose(["boxed next ", "\n"], args16, [{
 																arg: 0,
@@ -677,27 +681,28 @@ export function main(): undefined {
 															}
 														}
 													}
-													const vt5 = { nextBack: (iterator: Range<number>) => {
+													const vt5 = { nextBack: (iterator: RangeType<number>) => {
 														return Iter.nextBack(iterator);
 													} };
-													const ended: Dyn<{
-														"nextBack"(iterator: unknown): Option<number>;
+													const ended: DynType<{
+														"nextBack"(iterator: unknown): OptionType<number>;
 													} & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 														readonly DoubleEndedIterator: {
-															"nextBack"(iterator: unknown): Option<number>;
+															"nextBack"(iterator: unknown): OptionType<number>;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, RefCell<unknown>> = {
+													}, RefCellType<unknown>> = {
 														data: RefCell.new(Range.new<number>(0, 4)),
 														layout: {
 															size: 8,
 															align: 4,
 															copy: false,
 															freeze: true,
+															dropFree: true,
 															name: "core::ops::range::Range<u32>",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -706,10 +711,10 @@ export function main(): undefined {
 															...vt5,
 															DoubleEndedIterator: vt5,
 															Iterator: {
-																next: (iterator: Range<number>) => {
+																next: (iterator: RangeType<number>) => {
 																	return Iter.next(iterator);
 																},
-																sizeHint: (iterator: Range<number>) => {
+																sizeHint: (iterator: RangeType<number>) => {
 																	return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
 																		return IntegerCrossing.wideHybrid(crossed10);
 																	}, (crossed11) => {
@@ -724,72 +729,72 @@ export function main(): undefined {
 													{
 														let unwound9 = false;
 														try {
-															let tmp5!: Dyn<{
-																"nextBack"(iterator: unknown): Option<number>;
+															let tmp5!: DynType<{
+																"nextBack"(iterator: unknown): OptionType<number>;
 															} & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																readonly DoubleEndedIterator: {
-																	"nextBack"(iterator: unknown): Option<number>;
+																	"nextBack"(iterator: unknown): OptionType<number>;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> | undefined;
+															}, BorrowRefMutType<unknown>> | undefined;
 															{
 																let unwound5 = false;
 																try {
 																	let v9!: Arguments;
-																	const fat14: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	const fat14: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, RefCell<unknown>> = ended;
-																	const t5: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	}, RefCellType<unknown>> = ended;
+																	const t5: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, BorrowRefMut<unknown>> = {
+																	}, BorrowRefMutType<unknown>> = {
 																		data: RefCell.borrowMut(fat14.data, panicSite6),
 																		layout: fat14.layout,
 																		vtable: fat14.vtable
 																	};
 																	tmp5 = t5;
-																	const fat15: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	const fat15: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, BorrowRefMut<unknown>> = deref(t5);
-																	const dyn6: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	}, BorrowRefMutType<unknown>> = deref(t5);
+																	const dyn6: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
 																	}> = deref({
@@ -797,7 +802,7 @@ export function main(): undefined {
 																		layout: fat15.layout,
 																		vtable: fat15.vtable
 																	});
-																	const args17: [Option<number>] = [Iter.nextBack(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator, dyn6.vtable.DoubleEndedIterator)))] satisfies [Option<number>];
+																	const args17: [OptionType<number>] = [Iter.nextBack(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator, dyn6.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>];
 																	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 																	v9 = Fmt.compose(["boxed back ", "\n"], args18, [{
 																		arg: 0,
@@ -827,72 +832,72 @@ export function main(): undefined {
 																	}
 																}
 															}
-															let tmp6!: Dyn<{
-																"nextBack"(iterator: unknown): Option<number>;
+															let tmp6!: DynType<{
+																"nextBack"(iterator: unknown): OptionType<number>;
 															} & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																readonly DoubleEndedIterator: {
-																	"nextBack"(iterator: unknown): Option<number>;
+																	"nextBack"(iterator: unknown): OptionType<number>;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> | undefined;
+															}, BorrowRefMutType<unknown>> | undefined;
 															{
 																let unwound6 = false;
 																try {
 																	let v10!: Arguments;
-																	const fat16: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	const fat16: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, RefCell<unknown>> = ended;
-																	const t6: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	}, RefCellType<unknown>> = ended;
+																	const t6: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, BorrowRefMut<unknown>> = {
+																	}, BorrowRefMutType<unknown>> = {
 																		data: RefCell.borrowMut(fat16.data, panicSite7),
 																		layout: fat16.layout,
 																		vtable: fat16.vtable
 																	};
 																	tmp6 = t6;
-																	const fat17: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	const fat17: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, BorrowRefMut<unknown>> = deref(t6);
-																	const dyn7: Dyn<{
-																		"nextBack"(iterator: unknown): Option<number>;
+																	}, BorrowRefMutType<unknown>> = deref(t6);
+																	const dyn7: DynType<{
+																		"nextBack"(iterator: unknown): OptionType<number>;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 																		readonly DoubleEndedIterator: {
-																			"nextBack"(iterator: unknown): Option<number>;
+																			"nextBack"(iterator: unknown): OptionType<number>;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
 																	}> = deref({
@@ -900,7 +905,7 @@ export function main(): undefined {
 																		layout: fat17.layout,
 																		vtable: fat17.vtable
 																	});
-																	const args19: [Option<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator)))] satisfies [Option<number>];
+																	const args19: [OptionType<number>] = [Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>];
 																	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 																	v10 = Fmt.compose(["boxed front ", "\n"], args20, [{
 																		arg: 0,
@@ -930,10 +935,10 @@ export function main(): undefined {
 																	}
 																}
 															}
-															const vt6 = { len: (iterator: Range<number>) => {
+															const vt6 = { len: (iterator: RangeType<number>) => {
 																return IntegerCrossing.wideHybrid(Iter.len(iterator));
 															} };
-															const exact: Dyn<{
+															const exact: DynType<{
 																"len"(iterator: unknown): number | bigint;
 															} & {
 																readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -941,16 +946,17 @@ export function main(): undefined {
 																	"len"(iterator: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, RefCell<unknown>> = {
+															}, RefCellType<unknown>> = {
 																data: RefCell.new(Range.new<number>(2, 7)),
 																layout: {
 																	size: 8,
 																	align: 4,
 																	copy: false,
 																	freeze: true,
+																	dropFree: true,
 																	name: "core::ops::range::Range<u32>",
 																	identity: "[identity]",
 																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -959,10 +965,10 @@ export function main(): undefined {
 																	...vt6,
 																	ExactSizeIterator: vt6,
 																	Iterator: {
-																		next: (iterator: Range<number>) => {
+																		next: (iterator: RangeType<number>) => {
 																			return Iter.next(iterator);
 																		},
-																		sizeHint: (iterator: Range<number>) => {
+																		sizeHint: (iterator: RangeType<number>) => {
 																			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
 																				return IntegerCrossing.wideHybrid(crossed13);
 																			}, (crossed14) => {
@@ -977,7 +983,7 @@ export function main(): undefined {
 															{
 																let unwound8 = false;
 																try {
-																	let tmp7!: Dyn<{
+																	let tmp7!: DynType<{
 																		"len"(iterator: unknown): number | bigint;
 																	} & {
 																		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -985,15 +991,15 @@ export function main(): undefined {
 																			"len"(iterator: unknown): number | bigint;
 																		};
 																	} & {
-																		[Dyn.DROP_GLUE]?(value: unknown): void;
+																		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, BorrowRef<unknown>> | undefined;
+																	}, BorrowRefType<unknown>> | undefined;
 																	{
 																		let unwound7 = false;
 																		try {
 																			let v11!: Arguments;
-																			const fat18: Dyn<{
+																			const fat18: DynType<{
 																				"len"(iterator: unknown): number | bigint;
 																			} & {
 																				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -1001,11 +1007,11 @@ export function main(): undefined {
 																					"len"(iterator: unknown): number | bigint;
 																				};
 																			} & {
-																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
-																			}, RefCell<unknown>> = exact;
-																			const t7: Dyn<{
+																			}, RefCellType<unknown>> = exact;
+																			const t7: DynType<{
 																				"len"(iterator: unknown): number | bigint;
 																			} & {
 																				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -1013,16 +1019,16 @@ export function main(): undefined {
 																					"len"(iterator: unknown): number | bigint;
 																				};
 																			} & {
-																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
-																			}, BorrowRef<unknown>> = {
+																			}, BorrowRefType<unknown>> = {
 																				data: RefCell.borrow(fat18.data, panicSite8),
 																				layout: fat18.layout,
 																				vtable: fat18.vtable
 																			};
 																			tmp7 = t7;
-																			const fat19: Dyn<{
+																			const fat19: DynType<{
 																				"len"(iterator: unknown): number | bigint;
 																			} & {
 																				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -1030,11 +1036,11 @@ export function main(): undefined {
 																					"len"(iterator: unknown): number | bigint;
 																				};
 																			} & {
-																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
-																			}, BorrowRef<unknown>> = t7;
-																			const dyn8: Dyn<{
+																			}, BorrowRefType<unknown>> = t7;
+																			const dyn8: DynType<{
 																				"len"(iterator: unknown): number | bigint;
 																			} & {
 																				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -1042,7 +1048,7 @@ export function main(): undefined {
 																					"len"(iterator: unknown): number | bigint;
 																				};
 																			} & {
-																				[Dyn.DROP_GLUE]?(value: unknown): void;
+																				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
 																			}> = deref({
@@ -1182,6 +1188,6 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { next: (arg0: Countdown | Ref<Countdown>) => {
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };

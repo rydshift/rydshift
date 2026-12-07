@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U32, Bool, Str, RustString, Fmt, print, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl0 } from "./program_modules/implementation.ts";
 import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./program_modules/model.ts";
 import { valid } from "./program_modules/model/validation.ts";
@@ -12,13 +12,10 @@ import { VERSION } from "./program_modules/utilities.ts";
 import { map, label } from "./program_modules/utilities/math.ts";
 import { impl1 } from "./program_modules/utilities/math/detail.ts";
 import { headline, scaledLabel } from "./program_modules/utilities/text.ts";
-import type { Level } from "./program_modules/model.ts";
+import type { Level, SummaryRecord } from "./program_modules/model.ts";
 import type { Label } from "./program_modules/utilities/math/detail.ts";
 const panicSite0 = Location.at("tooling/fixtures/src/program_modules.rs", 173, 61);
-function kindOf<T>(dictionary1: {
-	"summary"(arg0: T): RustString;
-	readonly KIND: () => string;
-}, drop0?: (value: T) => void): string {
+function kindOf<T>(dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): string {
 	return dictionary1.KIND();
 }
 export function main(): undefined {
@@ -82,7 +79,7 @@ export function main(): undefined {
 	loop: for (const item of readings) {
 		const reading: Reading = item;
 		let v2!: Arguments;
-		const args3: [RustString, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [RustString, boolean];
+		const args3: [RustStringType, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [RustStringType, boolean];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -171,7 +168,7 @@ export function main(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [number] = [map<number, number, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(21, (value: number): number => {
 		return I32.mul(value, 2, panicSite0);
 	})] satisfies [number];
@@ -189,7 +186,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [scaledLabel(7)] satisfies [RustString];
+	const args11: [RustStringType] = [scaledLabel(7)] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["cross ", "\n"], args12, [{
 		arg: 0,
@@ -204,7 +201,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [RustString] = [report(3)] satisfies [RustString];
+	const args13: [RustStringType] = [report(3)] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["nested ", "\n"], args14, [{
 		arg: 0,

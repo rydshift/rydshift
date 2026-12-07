@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_references.rs", 22, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_references.rs", 32, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/generic_references.rs", 79, 23);
@@ -16,22 +16,24 @@ const panicSite7 = Location.at("tooling/fixtures/src/generic_references.rs", 188
 const panicSite8 = Location.at("tooling/fixtures/src/generic_references.rs", 226, 13);
 const panicSite9 = Location.at("tooling/fixtures/src/generic_references.rs", 238, 32);
 const panicSite10 = Location.at("tooling/fixtures/src/generic_references.rs", 241, 30);
-export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Self, {
+export type BumpRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
 	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
-}, {
+};
+export type BumpObjectRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>): undefined;
 	"level"(arg0: Self): number;
 	"bumpTwice"(arg0: Self | Ref<Self>): undefined;
-}>, drop0?: (value: Self) => void): undefined {
+};
+export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Self, BumpObjectRecord<Self>, BumpRecord<Self>>, drop0?: (value: Self) => void): undefined {
 	dictionary1.bump(self);
 	dictionary1.bump(self);
 	return;
 }
 type Counter = {
 	count: number;
-	label: RustString;
+	label: RustStringType;
 };
 export function clone(self: Counter): Counter {
 	return {
@@ -39,7 +41,7 @@ export function clone(self: Counter): Counter {
 		label: RustString.Clone.clone(self.label)
 	} satisfies Counter;
 }
-export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "label"], [self.count, self.label], [I32.Debug, RustString.Debug]);
 }
 export function default_(): Counter {
@@ -100,20 +102,12 @@ function replaceWith<T>(slot: T | Ref<T>, value2: T, drop0?: (value: T) => void)
 		}
 	}
 }
-function bumpThrough<T>(value2: T | Ref<T>, dictionary1: {
-	"bump"(arg0: T | Ref<T>): undefined;
-	"level"(arg0: T): number;
-	"bumpTwice"(arg0: T | Ref<T>): undefined;
-}, drop0?: (value: T) => void): number {
+function bumpThrough<T>(value2: T | Ref<T>, dictionary1: BumpRecord<T>, drop0?: (value: T) => void): number {
 	dictionary1.bump(value2);
 	dictionary1.bumpTwice(value2);
 	return dictionary1.level(deref(value2));
 }
-function makeAndBump<T>(dictionary1: {
-	"bump"(arg0: T | Ref<T>): undefined;
-	"level"(arg0: T): number;
-	"bumpTwice"(arg0: T | Ref<T>): undefined;
-}, dictionary2: {
+function makeAndBump<T>(dictionary1: BumpRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	let made: T = dictionary2.default();
@@ -217,9 +211,9 @@ function takeIt<T>(slot: T | Ref<T>, dictionary1: {
 	return Mem.replaceThrough(slot, dictionary1.default());
 }
 function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Vec.iterMut(items)) {
 		const item2: T | Ref<T> = item;
@@ -236,7 +230,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => 
 	{
 		let unwound = false;
 		try {
-			let patternValue: Option<T | Ref<T>> = Vec.firstMut(items);
+			let patternValue: OptionType<T | Ref<T>> = Vec.firstMut(items);
 			let matched: boolean = false;
 			let first!: T | Ref<T>;
 			if (!matched && true && patternValue !== null && (first = unwrapSome<T | Ref<T>>(patternValue), true)) {
@@ -277,7 +271,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => 
 function twice<
 	T,
 	Parameter1 extends {
-		"call"(arg0: T | Ref<T>, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: T | Ref<T>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]
 >(value2: T | Ref<T>, change2: Parameter1, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
@@ -311,6 +305,20 @@ function twice<
 		}
 	}
 }
+export type SelectRecord<
+	Self,
+	Associated0
+> = {
+	"select"(arg0: Self, arg1: Associated0 | Ref<Associated0>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SelectObjectRecord<
+	Self,
+	Associated0
+> = {
+	"select"(arg0: Self, arg1: Associated0 | Ref<Associated0>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 type Selected = {};
 export function select(self: Selected, value2: number[]): number[] {
 	let v!: number[];
@@ -326,6 +334,7 @@ function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -333,6 +342,18 @@ function replaceSelected<S>(select2: S, value2: number[], dictionary1: {
 	Mem.replaceArray(dictionary1.select(select2, value2), value3);
 	return;
 }
+export type ChangeSliceRecord<
+	Self,
+	T
+> = {
+	"change"(arg0: Self, arg1: T | Ref<T>): undefined;
+};
+export type ChangeSliceObjectRecord<
+	Self,
+	T
+> = {
+	"change"(arg0: Self, arg1: T | Ref<T>): undefined;
+};
 type FirstSlice = {};
 export function change(self: FirstSlice, value2: number[] | SliceMut<number>): undefined {
 	Vec.indexMut(value2, IntegerCrossing.narrowHybrid(0), panicSite5).v = 9;
@@ -344,6 +365,20 @@ function changeSlice<C>(change2: C, value2: number[] | SliceMut<number>, diction
 	dictionary1.change(change2, value2);
 	return;
 }
+export type SliceValueRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SliceValueObjectRecord<
+	Self,
+	Associated0
+> = {
+	"value"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 type SliceArray = {
 	0: number[];
 };
@@ -355,7 +390,7 @@ export function value(self: SliceArray): number[] | SliceMut<number> {
 }
 function changeSliceValue<V>(value2: V | Ref<V>, dictionary1: {
 	"value"(arg0: V | Ref<V>): number[] | SliceMut<number>;
-	readonly Item_drop?: ((value: number[]) => void) | undefined;
+	readonly Item_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: V) => void): undefined {
 	Vec.indexMut(dictionary1.value(value2), IntegerCrossing.narrowHybrid(1), panicSite6).v = 8;
 	return;
@@ -405,14 +440,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let text: RustString = RustString.from("before");
-	replaceWith<RustString>(ref(() => {
+	let text: RustStringType = RustString.from("before");
+	replaceWith<RustStringType>(ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	}), RustString.from("after"));
 	let v3!: Arguments;
-	const args5: [RustString] = [text] satisfies [RustString];
+	const args5: [RustStringType] = [text] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["text ", "\n"], args6, [{
 		arg: 0,
@@ -435,6 +470,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -444,6 +480,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -667,9 +704,9 @@ export function main(): undefined {
 	const patternValue2 = [counter(1, "left"), counter(2, "right")] satisfies [Counter, Counter];
 	true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true);
 	const place2: Counter = deref(pick<Counter>(left2, right2, true));
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return place2.label;
-	}, (value13: RustString) => {
+	}, (value13: RustStringType) => {
 		place2.label = value13;
 	});
 	string_.v = RustString.pushStr(string_.v, " picked");
@@ -942,6 +979,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::generic_references::Counter",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1000,6 +1038,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1050,7 +1089,7 @@ export function main(): undefined {
 	print(v26);
 	let number_2: number = 1;
 	twice<number, {
-		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(ref(() => {
 		return number_2;
 	}, (value18: number) => {
@@ -1076,14 +1115,14 @@ export function main(): undefined {
 	print(v27);
 	let held2: Counter = counter(1, "twice");
 	twice<Counter, {
-		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(held2, (value20: Counter): undefined => {
 		value20.count = I32.mul(value20.count, 3, panicSite10);
 		return;
 	});
 	twice<Counter, {
-		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"]>(held2, pointed$[crate]_119515);
+		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(held2, pointed$[crate]_123654);
 	let v28!: Arguments;
 	const args55: [Counter] = [held2] satisfies [Counter];
 	const args56: Argument[] = [Fmt.arg(args55[0], impl1.fmt)] satisfies Argument[];
@@ -1108,6 +1147,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1175,52 +1215,52 @@ export function main(): undefined {
 	print(v31);
 	return;
 }
-export const impl0 = { clone: (arg0: Counter, _at?: Location) => {
+export const impl0 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { default: () => {
+export const impl2 = { default: (): Counter => {
 	return default_();
 } };
-export const impl4 = { eq: (arg0: Counter, arg1: Counter, _at?: Location) => {
+export const impl4 = { eq: (arg0: Counter, arg1: Counter, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl5 = {
-	bump: (arg0: Counter | Ref<Counter>) => {
+	bump: (arg0: Counter | Ref<Counter>): undefined => {
 		return bump(deref(arg0));
 	},
-	level: (arg0: Counter) => {
+	level: (arg0: Counter): number => {
 		return level(arg0);
 	},
-	bumpTwice: (arg0: Counter) => {
+	bumpTwice: (arg0: Counter): undefined => {
 		return bumpTwice<Counter>(arg0, impl5);
 	}
 };
 export const impl6 = {
-	bump: (arg0: Ref<number>) => {
+	bump: (arg0: Ref<number>): undefined => {
 		return bump2(arg0);
 	},
-	level: (arg0: number) => {
+	level: (arg0: number): number => {
 		return level2(arg0);
 	},
-	bumpTwice: (arg0: Ref<number>) => {
+	bumpTwice: (arg0: Ref<number>): undefined => {
 		return bumpTwice<number>(arg0, impl6);
 	}
 };
-export const impl7 = { select: (arg0: Selected, arg1: number[] | Ref<number[]>) => {
+export const impl7 = { select: (arg0: Selected, arg1: number[] | Ref<number[]>): number[] => {
 	return select(arg0, deref(arg1));
 } };
-export const impl8 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>) => {
+export const impl8 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>): undefined => {
 	return change(arg0, deref(arg1));
 } };
-export const impl9 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
+export const impl9 = { value: (arg0: SliceArray | Ref<SliceArray>): number[] | SliceMut<number> => {
 	return value(deref(arg0));
 } };
-const pointed$[crate]_119515: {
-	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+const pointed$[crate]_123654: {
+	"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl5.bump(argument0);
 };
-Island.registerValue("[crate]:119515", pointed$[crate]_119515);
+Island.registerValue("[crate]:123654", pointed$[crate]_123654);

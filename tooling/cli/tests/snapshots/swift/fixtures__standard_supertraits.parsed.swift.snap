@@ -1,0 +1,276 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.standard_supertraits {
+    public enum parsed {
+        public protocol Built {
+            associatedtype Value
+
+            associatedtype Bound1: RydshiftMirror.FromStrWitness where Bound1.Value == Value, Bound1.Err == RydshiftMirror.RustString
+
+            associatedtype Bound2: RydshiftMirror.DefaultWitness where Bound2.Value == Value
+
+            associatedtype Bound3: RydshiftMirror.FromWitness where Bound3.Value == Value, Bound3.Source == Swift.UInt8
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func value(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func three() throws(RydshiftMirror.Panic) -> Value
+        }
+
+        public enum Built_Glue<Witness: Built>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public struct Count {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.standard_supertraits.parsed.Count
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.standard_supertraits.parsed.Count {
+                return crate.standard_supertraits.parsed.Count(try RydshiftMirror.Integer<Swift.UInt32>.Default.`default`())
+            }
+        }
+
+        public enum impl1: RydshiftMirror.FromWitness {
+            public typealias Value = crate.standard_supertraits.parsed.Count
+
+            public typealias Source = Swift.UInt8
+
+            public static func from(_ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.standard_supertraits.parsed.Count {
+                return crate.standard_supertraits.parsed.Count(Swift.UInt32(value))
+            }
+        }
+
+        public enum impl2: RydshiftMirror.FromStrWitness {
+            public typealias Value = crate.standard_supertraits.parsed.Count
+
+            public typealias Err = RydshiftMirror.RustString
+
+            public static func _dropErr(_ value: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func fromStr(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.standard_supertraits.parsed.Count, RydshiftMirror.RustString> {
+                let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.standard_supertraits.parsed.Count = { (argument0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.standard_supertraits.parsed.Count in
+                    return try crate.standard_supertraits.parsed.impl1.from(argument0)
+                }
+                let called_closure_1: (RydshiftMirror.TryFromIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (error: RydshiftMirror.TryFromIntError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return try RydshiftMirror.RustString.displayed(error, RydshiftMirror.TryFromIntError.Display.self)
+                }
+                return try (try RydshiftMirror.Integer<Swift.UInt8>.tryFrom(text.len).map(called_closure_0)).mapErr(called_closure_1)
+            }
+        }
+
+        public enum impl3: crate.standard_supertraits.parsed.Built {
+            public typealias Value = crate.standard_supertraits.parsed.Count
+
+            public typealias Bound1 = crate.standard_supertraits.parsed.impl2
+
+            public typealias Bound2 = crate.standard_supertraits.parsed.impl0
+
+            public typealias Bound3 = crate.standard_supertraits.parsed.impl1
+
+            public static func _dropValue(_ dropped: crate.standard_supertraits.parsed.Count) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func value(_ this: crate.standard_supertraits.parsed.Count) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return this._0
+            }
+        }
+
+        public protocol Wrapped {
+            associatedtype Value
+
+            associatedtype Bound1: RydshiftMirror.FromWitness where Bound1.Value == Value, Bound1.Source == Swift.UInt8
+
+            static func wrapped(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+        }
+
+        public enum impl4<Value_0, Witness1: crate.standard_supertraits.parsed.Built, DropValue_0: RydshiftMirror.DropGlue>: crate.standard_supertraits.parsed.Wrapped where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            public typealias Value = Value_0
+
+            public typealias Bound1 = Witness1.Bound3
+
+            public static func wrapped(_ this: Value_0) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                var temporary: Swift.Optional<Value_0> = nil
+                do throws(RydshiftMirror.Panic) {
+                    let value: Swift.UInt32 = try Witness1.value(this)
+                    temporary = .`some`(try Witness1.three())
+                    let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(value, try Witness1.value(temporary!), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (157 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try DropValue_0.drop(dropped)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary {
+                            temporary = nil
+                            try DropValue_0.drop(dropped_1)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public static func wrap<Value_0, Witness1: crate.standard_supertraits.parsed.Wrapped, DropValue_0: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            var temporary: Swift.Optional<Value_0> = nil
+            do throws(RydshiftMirror.Panic) {
+                temporary = .`some`(try Witness1.Bound1.from((9 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (162 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let result: Swift.UInt32 = try Witness1.wrapped(temporary!)
+                if case .`some`(let dropped) = temporary {
+                    temporary = nil
+                    try DropValue_0.drop(dropped)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped_1) = temporary {
+                        temporary = nil
+                        try DropValue_0.drop(dropped_1)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func parse<Value_0, Witness1: crate.standard_supertraits.parsed.Built, DropValue_0: RydshiftMirror.DropGlue>(_ text: RydshiftMirror.Str, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            let value: RydshiftMirror.RustResult<Value_0, RydshiftMirror.RustString> = try Witness1.Bound1.fromStr(text)
+            if !value.isOk {
+                return .err(value.errValue)
+            }
+            let made: Value_0 = value.okValue
+            var live_made: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var temporary: Swift.Optional<Value_0> = nil
+                do throws(RydshiftMirror.Panic) {
+                    let value_1: Swift.UInt32 = try Witness1.value(made)
+                    temporary = .`some`(try Witness1.Bound2.`default`())
+                    let result: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> = RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString>.ok(try RydshiftMirror.Integer<Swift.UInt32>.add(value_1, try Witness1.value(temporary!), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (167 as Swift.UInt32), column: (12 as Swift.UInt32))))
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try DropValue_0.drop(dropped)
+                    }
+                    if RydshiftMirror.Live.holds(live_made) {
+                        live_made = false
+                        try DropValue_0.drop(made)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let dropped_1) = temporary {
+                            temporary = nil
+                            try DropValue_0.drop(dropped_1)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_made) {
+                        try DropValue_0.drop(made)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                throw panic_1
+            }
+        }
+
+        public protocol FromGiven {
+            associatedtype Value
+
+            associatedtype Given
+
+            associatedtype Bound1: RydshiftMirror.FromWitness where Bound1.Value == Value, Bound1.Source == Given
+        }
+
+        public enum impl5<Given, Value_1, Witness2: RydshiftMirror.FromWitness, DropGiven: RydshiftMirror.DropGlue, DropValue_1: RydshiftMirror.DropGlue>: crate.standard_supertraits.parsed.FromGiven where Witness2.Value == Value_1, Witness2.Source == Given, DropGiven.Value == Given, DropValue_1.Value == Value_1 {
+            public typealias Value = Value_1
+
+            public typealias Bound1 = Witness2
+        }
+
+        public static func made<Given, Value_1, Witness2: crate.standard_supertraits.parsed.FromGiven, DropGiven: RydshiftMirror.DropGlue, DropValue_1: RydshiftMirror.DropGlue>(_ given: Given, _ witness2: Witness2.Type, _ dropGiven: DropGiven.Type, _ dropValue_1: DropValue_1.Type) throws(RydshiftMirror.Panic) -> Value_1 where Witness2.Value == Value_1, Witness2.Given == Given, DropGiven.Value == Given, DropValue_1.Value == Value_1 {
+            var live_given: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_given = false
+                let result: Value_1 = try Witness2.Bound1.from(given, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (175 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                if RydshiftMirror.Live.holds(live_given) {
+                    live_given = false
+                    try DropGiven.drop(given)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_given) {
+                        try DropGiven.drop(given)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func run() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.UInt32, Swift.UInt32) = (try crate.standard_supertraits.parsed.wrap(crate.standard_supertraits.parsed.impl4<crate.standard_supertraits.parsed.Count, crate.standard_supertraits.parsed.impl3, RydshiftMirror.NoGlue<crate.standard_supertraits.parsed.Count>>.self, RydshiftMirror.NoGlue<crate.standard_supertraits.parsed.Count>.self), try crate.standard_supertraits.parsed.made((7 as Swift.UInt8), crate.standard_supertraits.parsed.impl5<Swift.UInt8, Swift.UInt32, RydshiftMirror.IntegerFrom<Swift.UInt8, Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.NoGlue<Swift.UInt32>.self))
+                let value_1: Swift.UInt32 = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_2: Swift.UInt32 = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> = try crate.standard_supertraits.parsed.parse(RydshiftMirror.Str("four"), crate.standard_supertraits.parsed.impl3.self, RydshiftMirror.NoGlue<crate.standard_supertraits.parsed.Count>.self)
+                let value_5: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> = temporary
+                let temporary_1: RydshiftMirror.RustString = try crate.standard_supertraits.parsed.made(RydshiftMirror.Str("text"), crate.standard_supertraits.parsed.impl5<RydshiftMirror.Str, RydshiftMirror.RustString, RydshiftMirror.StringOfText<RydshiftMirror.ReadStr>, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.NoGlue<RydshiftMirror.RustString>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Str>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+                let args_2: (RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString>, RydshiftMirror.RustString) = (value_5, temporary_1)
+                let value_6: RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString> = args_2.0
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<Swift.UInt32, RydshiftMirror.RustString>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug, RydshiftMirror.RustString.Debug>.fmt(value_6, formatter_2)
+                }
+                let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_7: RydshiftMirror.RustString = args_2.1
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_3)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument(called_closure_3)]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            return
+        }
+    }
+}
+
+extension crate.standard_supertraits.parsed.Built {
+    public static func three() throws(RydshiftMirror.Panic) -> Value {
+        return try Self.Bound3.from((3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (122 as Swift.UInt32), column: (13 as Swift.UInt32)))
+    }
+}

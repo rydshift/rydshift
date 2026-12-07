@@ -21,21 +21,22 @@ const panicSite5 = Location.at("tooling/testground/src/program_values/conversion
 const panicSite6 = Location.at("tooling/testground/src/program_values/conversions.rs", 87, 17);
 const panicSite7 = Location.at("tooling/testground/src/program_values/conversions.rs", 88, 33);
 const panicSite8 = Location.at("tooling/testground/src/program_values/conversions.rs", 89, 26);
-const panicSite9 = Location.at("tooling/testground/src/program_values/conversions.rs", 103, 27);
-const panicSite10 = Location.at("tooling/testground/src/program_values/conversions.rs", 108, 5);
-const panicSite11 = Location.at("tooling/testground/src/program_values/conversions.rs", 112, 5);
-const panicSite12 = Location.at("tooling/testground/src/program_values/conversions.rs", 138, 17);
-const panicSite13 = Location.at("tooling/testground/src/program_values/conversions.rs", 139, 18);
-const panicSite14 = Location.at("tooling/testground/src/program_values/conversions.rs", 140, 57);
-const panicSite15 = Location.at("tooling/testground/src/program_values/conversions.rs", 140, 49);
-const panicSite16 = Location.at("tooling/testground/src/program_values/conversions.rs", 190, 5);
-const panicSite17 = Location.at("tooling/testground/src/program_values/conversions.rs", 194, 13);
-const panicSite18 = Location.at("tooling/testground/src/program_values/conversions.rs", 223, 48);
-const panicSite19 = Location.at("tooling/testground/src/program_values/conversions.rs", 225, 12);
-const panicSite20 = Location.at("tooling/testground/src/program_values/conversions.rs", 270, 25);
-const panicSite21 = Location.at("tooling/testground/src/program_values/conversions.rs", 272, 19);
-const panicSite22 = Location.at("tooling/testground/src/program_values/conversions.rs", 130, 5);
-const panicSite23 = Location.at("tooling/testground/src/program_values/conversions.rs", 180, 5);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const panicSite9 = Location.at("tooling/testground/src/program_values/conversions.rs", 108, 5);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite10 = Location.at("tooling/testground/src/program_values/conversions.rs", 112, 5);
+const panicSite11 = Location.at("tooling/testground/src/program_values/conversions.rs", 138, 17);
+const panicSite12 = Location.at("tooling/testground/src/program_values/conversions.rs", 139, 18);
+const panicSite13 = Location.at("tooling/testground/src/program_values/conversions.rs", 140, 57);
+const panicSite14 = Location.at("tooling/testground/src/program_values/conversions.rs", 140, 49);
+const panicSite15 = Location.at("tooling/testground/src/program_values/conversions.rs", 190, 5);
+const panicSite16 = Location.at("tooling/testground/src/program_values/conversions.rs", 194, 13);
+const panicSite17 = Location.at("tooling/testground/src/program_values/conversions.rs", 223, 48);
+const panicSite18 = Location.at("tooling/testground/src/program_values/conversions.rs", 225, 12);
+const panicSite19 = Location.at("tooling/testground/src/program_values/conversions.rs", 270, 25);
+const panicSite20 = Location.at("tooling/testground/src/program_values/conversions.rs", 272, 19);
+const panicSite21 = Location.at("tooling/testground/src/program_values/conversions.rs", 130, 5);
+const panicSite22 = Location.at("tooling/testground/src/program_values/conversions.rs", 180, 5);
 function dropGlue0<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
@@ -96,7 +97,7 @@ export function fromStr(text: string): ResultType<Adder, RustStringType> {
 		return v;
 	});
 }
-function parsed<
+export function parsed<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -187,7 +188,7 @@ function parsed<
 	}
 	return Option.map(held, s);
 }
-function madeScaled<F extends {
+export function madeScaled<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(dictionary2: {
 	readonly default: () => F;
@@ -220,7 +221,7 @@ function madeScaled<F extends {
 		}
 	}
 }
-function madeIn<T>(dictionary1: {
+export function madeIn<T>(dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -239,17 +240,21 @@ function madeIn<T>(dictionary1: {
 		return callable;
 	}, { default: "held" }, {}, {}) as never) as unknown) as number;
 }
+export type CombinedRecord<
+	Self,
+	Other
+> = {
+	"combined"(arg0: Self, arg1: Other): Self;
+};
 export function combined(self: Adder, other: Adder): Adder {
 	return {
 		step: U32.saturatingAdd(self.step, other.step),
 		calls: 0
 	} satisfies Adder;
 }
-function joined<F extends {
+export function joined<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(first: F, second: F, dictionary2: {
-	"combined"(arg0: F, arg1: F): F;
-}, drop0?: (value: F) => void): number {
+}["call"]>(first: F, second: F, dictionary2: CombinedRecord<F, F>, drop0?: (value: F) => void): number {
 	{
 		let unwound3 = false;
 		try {
@@ -323,7 +328,7 @@ export function poll(self: Counter, _context: ContextType): PollType<number> {
 	};
 	return variant;
 }
-function polledOnce<F extends {
+export function polledOnce<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<number>;
@@ -361,7 +366,7 @@ function polledOnce<F extends {
 		}
 	}
 }
-function owned<F extends {
+export function owned<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: ({
 	readonly toOwned: (value: F) => F;
@@ -400,7 +405,7 @@ function owned<F extends {
 		}
 	}
 }
-function borrowedAndConverted<F extends {
+export function borrowedAndConverted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	"borrow"(value: F): F;
@@ -585,10 +590,10 @@ export function fromIter<
 			const own = Reflect.get(impl, "sum");
 			if (own !== void 0) {
 				live = false;
-				provided = own(dictionary1.intoIter(items), impl3, panicSite9);
+				provided = own(dictionary1.intoIter(items), impl3, Location.stdAt(stdSite2));
 			} else {
 				live = false;
-				provided = impl3.sum(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop);
+				provided = impl3.sum<Associated0>(dictionary1.intoIter(items), dictionary1.intoIter_0, Location.stdAt(stdSite2), dictionary1.IntoIter_drop);
 			}
 			return provided;
 		} catch (thrown) {
@@ -612,7 +617,7 @@ export function fromIter<
 		}
 	}
 }
-function summed<F extends {
+export function summed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(items: F[], dictionary2: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
@@ -635,7 +640,7 @@ function summed<F extends {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<F>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: F) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): F;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): F;
 }, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -646,7 +651,7 @@ function summed<F extends {
 				let unwound = false;
 				try {
 					live = false;
-					const t: F = dictionary2.sum(Vec.intoIter<F>(items, drop0), {
+					const t: F = dictionary2.sum<ArrayIter<F>>(Vec.intoIter<F>(items, drop0), {
 						next: (iterator: ArrayIter<F>) => {
 							return Iter.next(iterator);
 						},
@@ -660,11 +665,11 @@ function summed<F extends {
 							});
 						},
 						Item_drop: drop0
-					}, (value: ArrayIter<F>): void => {
+					}, Location.stdAt(stdSite2), (value: ArrayIter<F>): void => {
 						Iter.drop(value);
 					});
 					tmp = t;
-					return t(1, panicSite10, Location.stdAt(stdSite0));
+					return t(1, panicSite9, Location.stdAt(stdSite0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -702,7 +707,7 @@ function summed<F extends {
 		}
 	}
 }
-function gathered<F extends {
+export function gathered<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(items: F[], dictionary2: {
 	"fromIter"<
@@ -733,7 +738,7 @@ function gathered<F extends {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: F) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): F;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): F;
 }, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -767,11 +772,11 @@ function gathered<F extends {
 							Iter.drop(value);
 						},
 						Item_drop: drop0
-					}, (value: ArrayIter<F>): void => {
+					}, Location.stdAt(stdSite3), (value: ArrayIter<F>): void => {
 						Iter.drop(value);
 					});
 					tmp = t;
-					return t(1, panicSite11, Location.stdAt(stdSite0));
+					return t(1, panicSite10, Location.stdAt(stdSite0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -820,7 +825,7 @@ export function asMut(self: Adder): Adder {
 export function index(self: Adder, _position: number | bigint, caller0: LocationType): Adder {
 	return self;
 }
-function viewed<F extends {
+export function viewed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	"asRef"(value: F): F;
@@ -834,13 +839,13 @@ function viewed<F extends {
 	{
 		let unwound = false;
 		try {
-			const first: number = dictionary2.asRef(function_)(1, panicSite12, Location.stdAt(stdSite0));
+			const first: number = dictionary2.asRef(function_)(1, panicSite11, Location.stdAt(stdSite0));
 			const second: number = mirrorDeref(dictionary3.asMut(ref(() => {
 				return function_;
 			}, (value: F) => {
 				function_ = value;
-			})))(2, panicSite13, Location.stdAt(stdSite0));
-			return U32.saturatingAdd(U32.saturatingAdd(first, second), dictionary4.index(function_, 0, panicSite14)(3, panicSite15, Location.stdAt(stdSite0)));
+			})))(2, panicSite12, Location.stdAt(stdSite0));
+			return U32.saturatingAdd(U32.saturatingAdd(first, second), dictionary4.index(function_, 0, panicSite13)(3, panicSite14, Location.stdAt(stdSite0)));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -858,7 +863,7 @@ function viewed<F extends {
 		}
 	}
 }
-type Echo = {
+export type Echo = {
 	step: number;
 };
 export function fmt(self: Echo, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -887,16 +892,16 @@ export function index2(self: Echo, other: Echo, caller0: LocationType): number {
 		return self.step;
 	}
 }
-function dereferenced<F extends {
+export function dereferenced<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	"deref"(value: F): F;
 } & {
 	readonly Target_drop?: ((value: F) => void) | undefined;
 }, drop0?: (value: F) => void): number {
-	return dictionary2.deref(function_)(1, panicSite16, Location.stdAt(stdSite0));
+	return dictionary2.deref(function_)(1, panicSite15, Location.stdAt(stdSite0));
 }
-function indexed<F>(function_: F, dictionary1: {
+export function indexed<F>(function_: F, dictionary1: {
 	readonly index: (left: F, right: F, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
@@ -907,9 +912,9 @@ function indexed<F>(function_: F, dictionary1: {
 } & {
 	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }): number {
-	return dictionary1.index(function_, dictionary2.clone(function_), panicSite17);
+	return dictionary1.index(function_, dictionary2.clone(function_), panicSite16);
 }
-function reached<F extends {
+export function reached<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	"deref"(value: F): F;
@@ -928,6 +933,10 @@ function reached<F extends {
 }): [number, number] {
 	return [dereferenced<F>(function_, dictionary2), indexed<F>(dictionary4.clone(function_), dictionary3, dictionary4, dictionary5)] satisfies [number, number];
 }
+export type MaybeRecord<Self> = {
+	"maybe"(arg0: Self, arg1: boolean): OptionType<Self>;
+	"or"(arg0: Self, arg1: OptionType<Self>): Self;
+};
 export function maybe(self: Adder, keep: boolean): OptionType<Adder> {
 	const s: boolean = keep;
 	const self2: Adder = self;
@@ -941,12 +950,9 @@ export function maybe(self: Adder, keep: boolean): OptionType<Adder> {
 export function or(self: Adder, other: OptionType<Adder>): Adder {
 	return Option.unwrapOr(other, self);
 }
-function maybeApplied<F extends {
+export function maybeApplied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(function_: F, dictionary2: {
-	"maybe"(arg0: F, arg1: boolean): OptionType<F>;
-	"or"(arg0: F, arg1: OptionType<F>): F;
-}, drop0?: (value: F) => void): [OptionType<number>, number] {
+}["call"]>(function_: F, dictionary2: MaybeRecord<F>, drop0?: (value: F) => void): [OptionType<number>, number] {
 	let live = true;
 	{
 		let unwound5 = false;
@@ -963,7 +969,7 @@ function maybeApplied<F extends {
 						{
 							let unwound = false;
 							try {
-								return made(1, panicSite18, Location.stdAt(stdSite0));
+								return made(1, panicSite17, Location.stdAt(stdSite0));
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -1014,7 +1020,7 @@ function maybeApplied<F extends {
 							live3 = false;
 							const t: F = dictionary2.or(s2, other);
 							tmp = t;
-							return [s3, t(2, panicSite19, Location.stdAt(stdSite0))] satisfies [OptionType<number>, number];
+							return [s3, t(2, panicSite18, Location.stdAt(stdSite0))] satisfies [OptionType<number>, number];
 						} catch (thrown3) {
 							unwound3 = true;
 							unwinding(thrown3, () => {
@@ -1072,7 +1078,7 @@ function maybeApplied<F extends {
 		}
 	}
 }
-type Doubling = {
+export type Doubling = {
 	step: number;
 };
 export function fmt2(self: Doubling, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1094,7 +1100,7 @@ export function next(self: Doubling): OptionType<Doubling> {
 		return { step: self.step } satisfies Doubling;
 	});
 }
-function stepped<F extends {
+export function stepped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly next: (iterator: F, caller0?: LocationType) => OptionType<F>;
@@ -1121,11 +1127,12 @@ function stepped<F extends {
 	{
 		let unwound2 = false;
 		try {
-			let seen: number[] = Vec.made([function_(1, panicSite20, Location.stdAt(stdSite0))] satisfies number[], {
+			let seen: number[] = Vec.made([function_(1, panicSite19, Location.stdAt(stdSite0))] satisfies number[], {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1137,7 +1144,7 @@ function stepped<F extends {
 					{
 						let unwound = false;
 						try {
-							Vec.push(seen, next2(1, panicSite21, Location.stdAt(stdSite0)));
+							Vec.push(seen, next2(1, panicSite20, Location.stdAt(stdSite0)));
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -1382,6 +1389,7 @@ export function madeAndConverted(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::program_values::Adder",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1686,7 +1694,7 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Adder) => void) | undefined;
-}, drop0?: (value: I) => void): Adder => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Adder => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl4 = { fromIter: <
@@ -1719,7 +1727,7 @@ export const impl4 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: Adder) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Adder => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Adder => {
 	return fromIter(arg0, dictionary1, drop0);
 } };
 export const impl5 = { asRef: (arg0: Adder): Adder => {
@@ -1729,7 +1737,7 @@ export const impl6 = { asMut: (arg0: Adder | Ref<Adder>): Adder => {
 	return asMut(mirrorDeref(arg0));
 } };
 export const impl7 = { index: (arg0: Adder, arg1: number | bigint, caller0?: LocationType): Adder => {
-	return index(arg0, arg1, caller0 ?? panicSite22);
+	return index(arg0, arg1, caller0 ?? panicSite21);
 } };
 export const impl8 = { fmt: (arg0: Echo, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
@@ -1745,7 +1753,7 @@ export const impl15 = { deref: (arg0: Echo): Echo => {
 	return deref(arg0);
 } };
 export const impl16 = { index: (arg0: Echo, arg1: Echo, caller0?: LocationType): number => {
-	return index2(arg0, arg1, caller0 ?? panicSite23);
+	return index2(arg0, arg1, caller0 ?? panicSite22);
 } };
 export const impl17 = {
 	maybe: (arg0: Adder, arg1: boolean): OptionType<Adder> => {

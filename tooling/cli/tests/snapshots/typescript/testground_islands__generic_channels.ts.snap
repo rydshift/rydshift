@@ -3,14 +3,13 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U32, Fmt, print, Island } from "@rydshift/mirror";
-import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, Handle } from "@rydshift/mirror";
+import type { Arguments, Argument, Handle } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-type Loud = {
+export type Loud = {
 	0: number;
 };
-export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
-}
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -29,15 +28,15 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-type Inbox<T> = Handle;
-function borrowedAndGiven(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:296");
+export type Inbox<T> = Handle;
+export function borrowedAndGiven(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2506");
 }
-function louds(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:297");
+export function louds(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2507");
 }
-function generic(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:298");
+export function generic(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2508");
 }
 export function main(): undefined {
 	borrowedAndGiven();
@@ -45,6 +44,3 @@ export function main(): undefined {
 	generic();
 	return;
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
-	return fmt(arg0, arg1);
-} };

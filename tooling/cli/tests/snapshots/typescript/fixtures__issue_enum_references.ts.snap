@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Isize, IntegerCrossing, Bool, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, Option, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_enum_references.rs", 90, 15);
 type Direction = "North" | "East" | "South" | "West";
-export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "North") {
@@ -66,7 +66,7 @@ const Ship = {
 		return v;
 	}
 };
-export function fmt2(self: Ship, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Ship, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ship", ["heading", "log"], [self.heading, self.log], [impl0, Vec.Debug(impl0)]);
 }
 function turn(direction: Ref<Direction>): undefined {
@@ -122,7 +122,7 @@ function turnAll(directions: Direction[] | SliceMut<Direction>): undefined {
 	}
 	return;
 }
-function turnPresent(direction: Ref<Option<Direction>>): undefined {
+function turnPresent(direction: Ref<OptionType<Direction>>): undefined {
 	let direction2!: Ref<Direction>;
 	if (true && direction.v !== null && (direction2 = ref(() => {
 		return unwrapSome<Direction>(direction.v);
@@ -362,6 +362,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::issue_enum_references::Direction",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -385,7 +386,7 @@ export function main(): undefined {
 	});
 	turnAll(list);
 	let last!: Ref<Direction>;
-	let patternValue: Option<Ref<Direction>> = Vec.lastMut(list);
+	let patternValue: OptionType<Ref<Direction>> = Vec.lastMut(list);
 	if (true && patternValue !== null && (last = patternValue, true)) {
 		turn(last);
 	}
@@ -404,20 +405,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let present: Option<Direction> = some(("East" satisfies Direction) as Direction);
+	let present: OptionType<Direction> = some(("East" satisfies Direction) as Direction);
 	turnPresent(ref(() => {
 		return present;
-	}, (value8: Option<Direction>) => {
+	}, (value8: OptionType<Direction>) => {
 		present = value8;
 	}));
-	let absent: Option<Direction> = null;
+	let absent: OptionType<Direction> = null;
 	turnPresent(ref(() => {
 		return absent;
-	}, (value9: Option<Direction>) => {
+	}, (value9: OptionType<Direction>) => {
 		absent = value9;
 	}));
 	let v10!: Arguments;
-	const args19: [Option<Direction>, Option<Direction>] = [present, absent] satisfies [Option<Direction>, Option<Direction>];
+	const args19: [OptionType<Direction>, OptionType<Direction>] = [present, absent] satisfies [OptionType<Direction>, OptionType<Direction>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(impl0).fmt), Fmt.arg(args19[1], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"turn present: ",
@@ -458,6 +459,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::issue_enum_references::Direction",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -552,18 +554,18 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
-export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Direction, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Direction, _at?: Location) => {
+export const impl2 = { clone: (arg0: Direction, _at?: LocationType): Direction => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Direction): Direction => {
 	return value;
 } };
-export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Ship, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Ship, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

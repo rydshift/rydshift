@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, Tuple, RefRecord, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/const_values.rs", 48, 5);
 export type Mode = {
 	readonly tag: "Fast";
@@ -46,7 +46,7 @@ export function eq(self: Mode, other: Mode): boolean {
 export function assertFieldsAreEq(self: Mode): undefined {
 	return;
 }
-export function fmt(self: Mode, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Mode, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Fast") {
 		matched = true;
@@ -78,7 +78,7 @@ export function eq2(self: Limits, other: Limits): boolean {
 export function assertFieldsAreEq2(self: Limits): undefined {
 	return;
 }
-export function fmt2(self: Limits, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Limits, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Limits", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
 }
 export function clone2(self: Limits): Limits {
@@ -88,7 +88,7 @@ export function clone2(self: Limits): Limits {
 		high: copy.high
 	} satisfies Limits;
 }
-function moded(MODE: Mode): RustString {
+function moded(MODE: Mode): RustStringType {
 	let patternValue: Mode = MODE;
 	let matched: boolean = false;
 	if (!matched && true && patternValue.tag === "Fast") {
@@ -98,7 +98,7 @@ function moded(MODE: Mode): RustString {
 	let level!: number;
 	if (!matched && true && patternValue.tag === "Careful" && (level = patternValue[0], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [level] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -121,8 +121,8 @@ function moded(MODE: Mode): RustString {
 function clamped(value: number, LIMITS: Limits): number {
 	return I32.clamp(value, LIMITS.low, LIMITS.high);
 }
-function paired(PAIR: [number, boolean]): RustString {
-	let v!: RustString;
+function paired(PAIR: [number, boolean]): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [[number, boolean]] = [PAIR] satisfies [[number, boolean]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug]).fmt)] satisfies Argument[];
@@ -161,8 +161,8 @@ export function eq3(self: Named, other: Named): boolean {
 export function assertFieldsAreEq3(self: Named): undefined {
 	return;
 }
-function named(NAMED: Named): RustString {
-	let v!: RustString;
+function named(NAMED: Named): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, number] = [NAMED.name, NAMED.level] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -202,10 +202,10 @@ function summed(BYTES: number[] | SliceMut<number>): number | bigint {
 function pointed(POINTED: number): number {
 	return POINTED;
 }
-function shown(MODE: Mode): RustString {
-	let v!: RustString;
+function shown(MODE: Mode): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, Mode] = [moded(MODE), MODE] satisfies [RustString, Mode];
+	const args: [RustStringType, Mode] = [moded(MODE), MODE] satisfies [RustStringType, Mode];
 	const args2: Argument[] = [Fmt.arg(args[1], impl4.fmt), Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -237,10 +237,10 @@ function shown(MODE: Mode): RustString {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustString, RustString] = [moded(({ tag: "Fast" } satisfies Mode) as Mode), moded(({
+	const args: [RustStringType, RustStringType] = [moded(({ tag: "Fast" } satisfies Mode) as Mode), moded(({
 		tag: "Careful",
 		0: 3
-	} satisfies Mode) as Mode)] satisfies [RustString, RustString];
+	} satisfies Mode) as Mode)] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -304,11 +304,11 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString, number] = [paired([7, true] satisfies [number, boolean]), listed([
+	const args5: [RustStringType, number] = [paired([7, true] satisfies [number, boolean]), listed([
 		1,
 		2,
 		3
-	] satisfies number[])] satisfies [RustString, number];
+	] satisfies number[])] satisfies [RustStringType, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -337,10 +337,10 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [shown(({
+	const args7: [RustStringType] = [shown(({
 		tag: "Careful",
 		0: 9
-	} satisfies Mode) as Mode)] satisfies [RustString];
+	} satisfies Mode) as Mode)] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -355,10 +355,10 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString] = [named({
+	const args9: [RustStringType] = [named({
 		name: "deep",
 		level: 4
-	} satisfies Named)] satisfies [RustString];
+	} satisfies Named)] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -422,13 +422,13 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-export const impl1 = { eq: (arg0: Mode, arg1: Mode, _at?: Location) => {
+export const impl1 = { eq: (arg0: Mode, arg1: Mode, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { fmt: (arg0: Mode, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Mode, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl6 = { clone: (arg0: Mode, _at?: Location) => {
+export const impl6 = { clone: (arg0: Mode, _at?: LocationType): Mode => {
 	return clone(arg0);
 } };
 export const impl7 = { clone: (value: Mode): Mode => {
@@ -440,13 +440,13 @@ export const impl7 = { clone: (value: Mode): Mode => {
 		})[0]
 	} satisfies Mode;
 } };
-export const impl9 = { eq: (arg0: Limits, arg1: Limits, _at?: Location) => {
+export const impl9 = { eq: (arg0: Limits, arg1: Limits, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Limits, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Limits, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl14 = { clone: (arg0: Limits, _at?: Location) => {
+export const impl14 = { clone: (arg0: Limits, _at?: LocationType): Limits => {
 	return clone2(arg0);
 } };
 export const impl15 = { clone: (value: Limits): Limits => {
@@ -456,6 +456,6 @@ export const impl15 = { clone: (value: Limits): Limits => {
 		high: copy.high
 	} satisfies Limits;
 } };
-export const impl17 = { eq: (arg0: Named, arg1: Named, _at?: Location) => {
+export const impl17 = { eq: (arg0: Named, arg1: Named, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };

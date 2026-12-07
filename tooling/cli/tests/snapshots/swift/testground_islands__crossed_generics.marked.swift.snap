@@ -1,0 +1,120 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.crossed_generics {
+    public enum marked {
+        public protocol Marked {
+            associatedtype Value
+
+            static func _shim_mark(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func mark(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32
+        }
+
+        public protocol Object_Marked: RydshiftMirror.DynamicLayout {
+            func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Marked {
+            public struct Boxed<ObjectImplWitness: crate.crossed_generics.marked.Marked>: Object_Marked {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_mark(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.crossed_generics.marked.Marked>: Object_Marked {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_mark(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.crossed_generics.marked.Marked>: Object_Marked {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_mark(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.crossed_generics.marked.Marked {
+                public typealias Value = any crate.crossed_generics.marked.Object_Marked
+
+                public static func mark(_ param0: any crate.crossed_generics.marked.Object_Marked, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.mark(param0)
+                }
+
+                public static func _shim_mark(_ param0: any crate.crossed_generics.marked.Object_Marked) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.mark(param0)
+                }
+
+                public static func mark(_ param0: any crate.crossed_generics.marked.Object_Marked) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Marked_mark()
+                }
+            }
+        }
+    }
+}

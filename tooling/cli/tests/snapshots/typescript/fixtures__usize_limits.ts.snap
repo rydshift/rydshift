@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/usize_limits.rs", 10, 27);
 const panicSite1 = Location.at("tooling/fixtures/src/usize_limits.rs", 22, 26);
 const panicSite2 = Location.at("tooling/fixtures/src/usize_limits.rs", 25, 29);
@@ -11,11 +11,11 @@ const panicSite3 = Location.at("tooling/fixtures/src/usize_limits.rs", 25, 20);
 export function main(): undefined {
 	const below: number | bigint = 9007199254740990;
 	let v!: Arguments;
-	const args: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
+	const args: [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint] = [
 		Usize.checkedAdd(below, 1),
 		Usize.checkedSub(below, Usize.add(below, 1, panicSite0)),
 		below
-	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Usize.Display.fmt),
 		Fmt.arg(args[0], Option.Debug(Usize.Debug).fmt),
@@ -63,7 +63,7 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number | bigint>, Option<number | bigint>] = [Usize.checkedAdd(18446744073709551615n, 1), Usize.checkedMul(18446744073709551615n, 2)] satisfies [Option<number | bigint>, Option<number | bigint>];
+	const args3: [OptionType<number | bigint>, OptionType<number | bigint>] = [Usize.checkedAdd(18446744073709551615n, 1), Usize.checkedMul(18446744073709551615n, 2)] satisfies [OptionType<number | bigint>, OptionType<number | bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -201,6 +201,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

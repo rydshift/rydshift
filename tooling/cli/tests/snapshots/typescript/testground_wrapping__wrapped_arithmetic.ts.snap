@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/testground/wrapping/src/wrapped_arithmet
 const panicSite5 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 74, 18);
 const panicSite6 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 79, 20);
 const panicSite7 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 83, 20);
-function add<T>(left: T, right: T, dictionary1: {
+export function add<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -70,7 +70,7 @@ function add<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function sub<T>(left: T, right: T, dictionary1: {
+export function sub<T>(left: T, right: T, dictionary1: {
 	readonly sub: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -128,7 +128,7 @@ function sub<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function mul<T>(left: T, right: T, dictionary1: {
+export function mul<T>(left: T, right: T, dictionary1: {
 	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -186,7 +186,7 @@ function mul<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function neg<T>(value: T, dictionary1: {
+export function neg<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -218,7 +218,7 @@ function neg<T>(value: T, dictionary1: {
 		}
 	}
 }
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		2147483647,
 		2147483647,
@@ -228,12 +228,13 @@ function values(): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function shl(value: number, amount: number): number {
+export function shl(value: number, amount: number): number {
 	return I32.wrappingShl(value, amount);
 }
 export function main(): undefined {

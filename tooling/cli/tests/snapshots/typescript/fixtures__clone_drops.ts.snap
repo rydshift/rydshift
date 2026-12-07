@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, panicArguments, unwinding, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ArrayIter, StepByIter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, ArrayIter, StepByIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/clone_drops.rs", 15, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/clone_drops.rs", 18, 15);
 const panicSite2 = Location.at("tooling/fixtures/src/clone_drops.rs", 23, 11);
@@ -65,9 +65,9 @@ export function clone(self: Noisy): Noisy {
 	return { 0: U32.add(self[0], 100, panicSite1) } satisfies Noisy;
 }
 function duplicate<Value>(value: Value, dictionary1: {
-	readonly clone: (value: Value, at?: Location) => Value;
+	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
-	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 }, drop0?: (value: Value) => void): Value {
 	return dictionary1.clone(value, panicSite2);
 }
@@ -102,6 +102,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -185,6 +186,7 @@ export function main(): undefined {
 								align: 4,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::clone_drops::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -239,6 +241,7 @@ export function main(): undefined {
 										align: 4,
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::clone_drops::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -273,6 +276,7 @@ export function main(): undefined {
 														align: 4,
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "fixtures::clone_drops::Noisy",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -471,6 +475,7 @@ export function panicCaseVecClone(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -584,6 +589,7 @@ export function panicCaseGenericVecClone(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -651,6 +657,7 @@ export function panicCaseRepeat(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -694,6 +701,7 @@ export function panicCaseStepByZero(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_drops::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -760,6 +768,6 @@ export function panicCaseStepByZero(): undefined {
 		}
 	}
 }
-export const impl1 = { clone: (arg0: Noisy, _at?: Location) => {
+export const impl1 = { clone: (arg0: Noisy, _at?: LocationType): Noisy => {
 	return clone(arg0);
 } };

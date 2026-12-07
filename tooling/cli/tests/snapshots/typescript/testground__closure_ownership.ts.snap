@@ -82,11 +82,11 @@ function dropGlue4(value: [Loud, Loud]): void {
 		throw continueUnwinding(failure);
 	}
 }
-type Pair = {
+export type Pair = {
 	first: Loud;
 	second: Loud;
 };
-function pair(first: string, second: string): Pair {
+export function pair(first: string, second: string): Pair {
 	const held: Loud = { 0: first } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -116,7 +116,7 @@ function pair(first: string, second: string): Pair {
 		second: s
 	} satisfies Pair;
 }
-function parts(): undefined {
+export function parts(): undefined {
 	const handed: Pair = pair("handed first", "handed second");
 	let moved = false;
 	{
@@ -708,10 +708,10 @@ function parts(): undefined {
 		}
 	}
 }
-function total(values: [Cloned, Cloned, Cloned]): number {
+export function total(values: [Cloned, Cloned, Cloned]): number {
 	return U32.add(U32.add(values[0][0], values[1][0], panicSite1), values[2][0], panicSite1);
 }
-function twice<F extends {
+export function twice<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(call: F, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -776,14 +776,14 @@ function twice<F extends {
 		}
 	}
 }
-function duplicate<F>(call: F, dictionary1: {
+export function duplicate<F>(call: F, dictionary1: {
 	readonly clone: (value: F, at?: LocationType) => F;
 } & {
 	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, drop0?: (value: F) => void): F {
 	return dictionary1.clone(call, panicSite6);
 }
-function clones(): undefined {
+export function clones(): undefined {
 	let count: number = 0;
 	const tag: RustStringType = RustString.from("n");
 	const make = (count2: number, tag2: RustStringType): Remade<{
@@ -1422,7 +1422,7 @@ function clones(): undefined {
 		}
 	}
 }
-type Yield = {
+export type Yield = {
 	0: boolean;
 };
 export function poll(self: Yield, context: ContextType): PollType<undefined> {
@@ -1437,7 +1437,7 @@ export function poll(self: Yield, context: ContextType): PollType<undefined> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function awaited(__arg0: [Loud, Loud], last: Loud): FutureType<string> {
+export function awaited(__arg0: [Loud, Loud], last: Loud): FutureType<string> {
 	let live = true;
 	let live2 = true;
 	{
@@ -1519,7 +1519,7 @@ function awaited(__arg0: [Loud, Loud], last: Loud): FutureType<string> {
 															polled[0];
 														}
 														if (!matched) {
-															panicLiteral("internal error: entered unreachable code: no match arm matched");
+															return panicLiteral("internal error: entered unreachable code: no match arm matched");
 														}
 														let v2!: Arguments;
 														const args3: [string] = [left[0]] satisfies [string];
@@ -1670,7 +1670,7 @@ function awaited(__arg0: [Loud, Loud], last: Loud): FutureType<string> {
 		}
 	}
 }
-function structured(__arg0: Pair): FutureType<string> {
+export function structured(__arg0: Pair): FutureType<string> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1711,7 +1711,7 @@ function structured(__arg0: Pair): FutureType<string> {
 											polled[0];
 										}
 										if (!matched) {
-											panicLiteral("internal error: entered unreachable code: no match arm matched");
+											return panicLiteral("internal error: entered unreachable code: no match arm matched");
 										}
 										return second[0];
 									} catch (thrown) {
@@ -2112,7 +2112,7 @@ export function panicCasePartUnwinds(): undefined {
 				return Closure.remade(Closure.owning((): undefined => {
 					const first: Loud = unwound2;
 					if (!Str.isEmpty(first[0])) {
-						panicArguments(Fmt.compose(["closure panics"], [], []), panicSite13);
+						return panicArguments(Fmt.compose(["closure panics"], [], []), panicSite13);
 					}
 				}, (): void => {
 					if (owned) {

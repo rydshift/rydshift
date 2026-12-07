@@ -2233,6 +2233,10 @@ extension crate.crossed_objects {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2255,6 +2259,10 @@ extension crate.crossed_objects {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2264,7 +2272,7 @@ extension crate.crossed_objects {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15432470744311359254, high: 6828757198743186683)
+                return RydshiftMirror.TypeId(low: 17128091372700806263, high: 17408372476149759566)
             }
         }
 
@@ -2277,6 +2285,10 @@ extension crate.crossed_objects {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2286,7 +2298,7 @@ extension crate.crossed_objects {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12356370124799979897, high: 4768324053560281835)
+                return RydshiftMirror.TypeId(low: 2003432960638220997, high: 127437018105127016)
             }
         }
 
@@ -2297,6 +2309,10 @@ extension crate.crossed_objects {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2319,6 +2335,10 @@ extension crate.crossed_objects {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree && Part1.dropFree
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

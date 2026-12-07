@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I32, I64, Isize, U8, U16, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Island, Vec, Cmp, some, err, panicLiteral, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, OrderingType, FmtError, DiscriminantObject, SortLayout } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, DiscriminantObject, HashSetType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 61);
 function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
@@ -40,8 +40,8 @@ type Level = "Low" | "Middle" | "High";
 export function clone(self: Level): Level {
 	return self;
 }
-export function fmt(self: Level, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Low") {
@@ -67,7 +67,7 @@ export function eq(self: Level, other: Level): boolean {
 	const enum_2: Level = other;
 	return s === (enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
 }
-export function partialCmp(self: Level, other: Level): Option<OrderingType> {
+export function partialCmp(self: Level, other: Level): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Level, other: Level): OrderingType {
@@ -80,8 +80,8 @@ type Signed = "Negative" | "Next" | "Big";
 export function clone2(self: Signed): Signed {
 	return self;
 }
-export function fmt2(self: Signed, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt2(self: Signed, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Negative") {
@@ -105,8 +105,8 @@ type Wide = "Small" | "Huge";
 export function clone3(self: Wide): Wide {
 	return self;
 }
-export function fmt3(self: Wide, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt3(self: Wide, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Small") {
@@ -133,7 +133,7 @@ function number_(level: Level): number {
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [DiscriminantObject, DiscriminantObject, DiscriminantObject, DiscriminantObject] = [
-		genericDiscriminant<Option<number>>(some(3), {
+		genericDiscriminant<OptionType<number>>(some(3), {
 			size: 2,
 			align: 1,
 			niche: {
@@ -144,6 +144,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -154,7 +155,7 @@ export function main(): undefined {
 				value: 1
 			}], Isize.Debug, Isize.Hash)
 		}),
-		genericDiscriminant<Option<number>>(null, {
+		genericDiscriminant<OptionType<number>>(null, {
 			size: 2,
 			align: 1,
 			niche: {
@@ -165,6 +166,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -175,7 +177,7 @@ export function main(): undefined {
 				value: 1
 			}], Isize.Debug, Isize.Hash)
 		}),
-		genericDiscriminant<Result<number, number>>(err(4), {
+		genericDiscriminant<ResultType<number, number>>(err(4), {
 			size: 2,
 			align: 1,
 			niche: {
@@ -186,6 +188,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::result::Result<u8, u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -207,6 +210,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Ordering",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -289,7 +293,7 @@ export function main(): undefined {
 		{
 			...Discriminant.PartialEq,
 			isEq: true
-		}.eq(genericDiscriminant<Option<number>>(some(1), {
+		}.eq(genericDiscriminant<OptionType<number>>(some(1), {
 			size: 2,
 			align: 1,
 			niche: {
@@ -300,6 +304,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -309,7 +314,7 @@ export function main(): undefined {
 				name: "Some",
 				value: 1
 			}], Isize.Debug, Isize.Hash)
-		}), genericDiscriminant<Option<number>>(some(2), {
+		}), genericDiscriminant<OptionType<number>>(some(2), {
 			size: 2,
 			align: 1,
 			niche: {
@@ -320,6 +325,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -333,7 +339,7 @@ export function main(): undefined {
 		{
 			...Discriminant.PartialEq,
 			isEq: true
-		}.eq(genericDiscriminant<Option<number>>(some(1), {
+		}.eq(genericDiscriminant<OptionType<number>>(some(1), {
 			size: 2,
 			align: 1,
 			niche: {
@@ -344,6 +350,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -353,7 +360,7 @@ export function main(): undefined {
 				name: "Some",
 				value: 1
 			}], Isize.Debug, Isize.Hash)
-		}), genericDiscriminant<Option<number>>(null, {
+		}), genericDiscriminant<OptionType<number>>(null, {
 			size: 2,
 			align: 1,
 			niche: {
@@ -364,6 +371,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -379,6 +387,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -430,11 +439,11 @@ export function main(): undefined {
 		}
 	]);
 	print(v2);
-	const genericKinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter([
+	const genericKinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter([
 		some(1),
 		null,
 		some(2)
-	] satisfies Option<number>[]), pointed$[crate]_94139), Discriminant.Hash, {
+	] satisfies OptionType<number>[]), pointed$[crate]_97146), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -442,6 +451,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::mem::Discriminant<core::option::Option<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -551,6 +561,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::enum_discriminants::Level",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -873,7 +884,7 @@ export function main(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSet<DiscriminantObject, RandomState> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_94530), Discriminant.Hash, {
+	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_97537), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -881,6 +892,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::mem::Discriminant<fixtures::enum_discriminants::Shape>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -965,52 +977,52 @@ export function main(): undefined {
 	print(v12);
 	return;
 }
-export const impl1 = { clone: (arg0: Level, _at?: Location) => {
+export const impl1 = { clone: (arg0: Level, _at?: LocationType): Level => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Level): Level => {
 	return value;
 } };
-export const impl3 = { fmt: (arg0: Level, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl5 = { eq: (arg0: Level, arg1: Level, _at?: Location) => {
+export const impl5 = { eq: (arg0: Level, arg1: Level, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Level, arg1: Level, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Level, arg1: Level, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Level, arg1: Level) => {
+export const impl8 = { cmp: (arg0: Level, arg1: Level): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl10 = { clone: (arg0: Signed, _at?: Location) => {
+export const impl10 = { clone: (arg0: Signed, _at?: LocationType): Signed => {
 	return clone2(arg0);
 } };
 export const impl11 = { clone: (value: Signed): Signed => {
 	return value;
 } };
-export const impl12 = { fmt: (arg0: Signed, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Signed, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl14 = { clone: (arg0: Wide, _at?: Location) => {
+export const impl14 = { clone: (arg0: Wide, _at?: LocationType): Wide => {
 	return clone3(arg0);
 } };
 export const impl15 = { clone: (value: Wide): Wide => {
 	return value;
 } };
-export const impl16 = { fmt: (arg0: Wide, arg1: Formatter) => {
+export const impl16 = { fmt: (arg0: Wide, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl18 = { clone: (arg0: Byte, _at?: Location) => {
+export const impl18 = { clone: (arg0: Byte, _at?: LocationType): Byte => {
 	return clone4(arg0);
 } };
 export const impl19 = { clone: (value: Byte): Byte => {
 	return value;
 } };
-const pointed$[crate]_94139: {
-	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): DiscriminantObject;
-}["call"] = (argument0: Option<number>): DiscriminantObject => {
-	return genericDiscriminant<Option<number>>(argument0, {
+const pointed$[crate]_97146: {
+	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
+}["call"] = (argument0: OptionType<number>): DiscriminantObject => {
+	return genericDiscriminant<OptionType<number>>(argument0, {
 		size: 2,
 		align: 1,
 		niche: {
@@ -1021,6 +1033,7 @@ const pointed$[crate]_94139: {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1032,11 +1045,11 @@ const pointed$[crate]_94139: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:94139", pointed$[crate]_94139);
-const pointed$[crate]_94530: {
-	"call"(arg0: Shape, caller0?: Location, traitCaller?: Location): DiscriminantObject;
+Island.registerValue("[crate]:97146", pointed$[crate]_97146);
+const pointed$[crate]_97537: {
+	"call"(arg0: Shape, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:94530", pointed$[crate]_94530);
+Island.registerValue("[crate]:97537", pointed$[crate]_97537);

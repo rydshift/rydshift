@@ -1,45 +1,45 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, RustString, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Result, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, AtomicType } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, RustStringType, AtomicType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mem_objects.rs", 42, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/mem_objects.rs", 42, 50);
-function dropGlue0(value: Rc<RustString>): void {
+function dropGlue0(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue2(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>>): void {
+function dropGlue1(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue3(value: Result<number, PoisonError<MutexGuard<number>>>): void {
+function dropGlue3(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue5(value: PoisonError<RwLockReadGuard<RustString>>): void {
+function dropGlue5(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>>): void {
+function dropGlue4(value: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
 	if (value.ok) {
 		RwLockReadGuard.drop(value.value);
 	} else {
 		dropGlue5(value.error);
 	}
 }
-function dropGlue6(value: Result<RustString, PoisonError<RwLockReadGuard<RustString>>>): void {
+function dropGlue6(value: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
 	if (value.ok) {} else {
 		dropGlue5(value.error);
 	}
 }
-function dropGlue7(value: Rc<AtomicType<number>>): void {
+function dropGlue7(value: RcType<AtomicType<number>>): void {
 	Rc.drop(value);
 }
 function swapped<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
@@ -76,25 +76,25 @@ function overwritten<T>(place: T | Ref<T>, value: T, drop0?: (value: T) => void)
 	}
 }
 export function main(): undefined {
-	let first: Rc<RustString> = Rc.new(RustString.from("first"));
+	let first: RcType<RustStringType> = Rc.new(RustString.from("first"));
 	{
 		let unwound18 = false;
 		try {
-			let second: Rc<RustString> = Rc.new(RustString.from("second"));
+			let second: RcType<RustStringType> = Rc.new(RustString.from("second"));
 			{
 				let unwound17 = false;
 				try {
-					const kept: Rc<RustString> = Rc.Clone<RustString>().clone(first);
+					const kept: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(first);
 					{
 						let unwound16 = false;
 						try {
 							Mem.swapObjects(first, second);
 							let v!: Arguments;
-							const args: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+							const args: [number | bigint, RcType<RustStringType>, RcType<RustStringType>] = [
 								IntegerCrossing.wideHybrid(Rc.strongCount(kept)),
 								first,
 								second
-							] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+							] satisfies [number | bigint, RcType<RustStringType>, RcType<RustStringType>];
 							const args2: Argument[] = [
 								Fmt.arg(args[1], Rc.Display(RustString.Display).fmt),
 								Fmt.arg(args[2], Rc.Display(RustString.Display).fmt),
@@ -141,9 +141,9 @@ export function main(): undefined {
 								}
 							]);
 							print(v);
-							swapped<Rc<RustString>>(first, second, dropGlue0);
+							swapped<RcType<RustStringType>>(first, second, dropGlue0);
 							let v2!: Arguments;
-							const args3: [Rc<RustString>, Rc<RustString>] = [first, second] satisfies [Rc<RustString>, Rc<RustString>];
+							const args3: [RcType<RustStringType>, RcType<RustStringType>] = [first, second] satisfies [RcType<RustStringType>, RcType<RustStringType>];
 							const args4: Argument[] = [Fmt.arg(args3[0], Rc.Display(RustString.Display).fmt), Fmt.arg(args3[1], Rc.Display(RustString.Display).fmt)] satisfies Argument[];
 							v2 = Fmt.compose([
 								"",
@@ -171,17 +171,17 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							const old: Rc<RustString> = overwritten<Rc<RustString>>(first, Rc.new(RustString.from("third")), dropGlue0);
+							const old: RcType<RustStringType> = overwritten<RcType<RustStringType>>(first, Rc.new(RustString.from("third")), dropGlue0);
 							let live = true;
 							{
 								let unwound15 = false;
 								try {
 									let v3!: Arguments;
-									const args5: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+									const args5: [number | bigint, RcType<RustStringType>, RcType<RustStringType>] = [
 										IntegerCrossing.wideHybrid(Rc.strongCount(old)),
 										old,
 										first
-									] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+									] satisfies [number | bigint, RcType<RustStringType>, RcType<RustStringType>];
 									const args6: Argument[] = [
 										Fmt.arg(args5[1], Rc.Display(RustString.Display).fmt),
 										Fmt.arg(args5[2], Rc.Display(RustString.Display).fmt),
@@ -245,8 +245,8 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									const place: Rc<RustString> = second;
-									const value: Rc<RustString> = Rc.new(RustString.from("assigned"));
+									const place: RcType<RustStringType> = second;
+									const value: RcType<RustStringType> = Rc.new(RustString.from("assigned"));
 									{
 										let unwound = false;
 										try {
@@ -264,7 +264,7 @@ export function main(): undefined {
 										}
 									}
 									let v5!: Arguments;
-									const args9: [Rc<RustString>] = [second] satisfies [Rc<RustString>];
+									const args9: [RcType<RustStringType>] = [second] satisfies [RcType<RustStringType>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Rc.Display(RustString.Display).fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["", "\n"], args10, [{
 										arg: 0,
@@ -278,10 +278,10 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v5);
-									let cell2: Cell<number> = Cell.new(1);
-									const previous: Cell<number> = Mem.replace(ref(() => {
+									let cell2: CellType<number> = Cell.new(1);
+									const previous: CellType<number> = Mem.replace(ref(() => {
 										return cell2;
-									}, (value2: Cell<number>) => {
+									}, (value2: CellType<number>) => {
 										cell2 = value2;
 									}), Cell.new(5));
 									let v6!: Arguments;
@@ -313,14 +313,14 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v6);
-									let other: Cell<number> = Cell.new(9);
+									let other: CellType<number> = Cell.new(9);
 									Mem.swap(ref(() => {
 										return cell2;
-									}, (value3: Cell<number>) => {
+									}, (value3: CellType<number>) => {
 										cell2 = value3;
 									}), ref(() => {
 										return other;
-									}, (value4: Cell<number>) => {
+									}, (value4: CellType<number>) => {
 										other = value4;
 									}));
 									let v7!: Arguments;
@@ -352,36 +352,38 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v7);
-									let shared: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+									let shared: RefCellType<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
 										size: 4,
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}));
-									const taken: RefCell<number[]> = Mem.replaceObject(shared, RefCell.Default<number[]>(Vec.Default<number>({
+									const taken: RefCellType<number[]> = Mem.replaceObject(shared, RefCell.Default<number[]>(Vec.Default<number>({
 										size: 4,
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})).default());
-									let tmp!: BorrowRef<number[]> | undefined;
-									let tmp2!: BorrowRef<number[]> | undefined;
+									let tmp!: BorrowRefType<number[]> | undefined;
+									let tmp2!: BorrowRefType<number[]> | undefined;
 									{
 										let unwound2 = false;
 										try {
 											let v8!: Arguments;
-											const t: BorrowRef<number[]> = RefCell.borrow(taken, panicSite0);
+											const t: BorrowRefType<number[]> = RefCell.borrow(taken, panicSite0);
 											tmp = t;
-											const s: BorrowRef<number[]> = t;
-											const t2: BorrowRef<number[]> = RefCell.borrow(shared, panicSite1);
+											const s: BorrowRefType<number[]> = t;
+											const t2: BorrowRefType<number[]> = RefCell.borrow(shared, panicSite1);
 											tmp2 = t2;
-											const args15: [BorrowRef<number[]>, BorrowRef<number[]>] = [s, t2] satisfies [BorrowRef<number[]>, BorrowRef<number[]>];
+											const args15: [BorrowRefType<number[]>, BorrowRefType<number[]>] = [s, t2] satisfies [BorrowRefType<number[]>, BorrowRefType<number[]>];
 											const args16: Argument[] = [Fmt.arg(args15[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args15[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 											v8 = Fmt.compose([
 												"",
@@ -455,23 +457,23 @@ export function main(): undefined {
 											}
 										}
 									}
-									let lock: Mutex<number> = Mutex.new(3);
-									const unlocked: Mutex<number> = Mem.replaceObject(lock, Mutex.new(4));
-									let tmp3!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
-									let tmp4!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
+									let lock: MutexType<number> = Mutex.new(3);
+									const unlocked: MutexType<number> = Mem.replaceObject(lock, Mutex.new(4));
+									let tmp3!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
+									let tmp4!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
 									{
 										let unwound7 = false;
 										try {
 											let v9!: Arguments;
-											const held: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(unlocked);
+											const held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(unlocked);
 											let s2!: {
-												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"];
 											let live2 = true;
 											{
 												let unwound4 = false;
 												try {
-													s2 = (guard: MutexGuard<number>): number => {
+													s2 = (guard: MutexGuardType<number>): number => {
 														{
 															let unwound3 = false;
 															try {
@@ -506,18 +508,18 @@ export function main(): undefined {
 													}
 												}
 											}
-											const t3: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held, s2);
+											const t3: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held, s2);
 											tmp3 = t3;
-											const s4: Result<number, PoisonError<MutexGuard<number>>> = t3;
-											const held2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(lock);
+											const s4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t3;
+											const held2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(lock);
 											let s3!: {
-												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"];
 											let live3 = true;
 											{
 												let unwound6 = false;
 												try {
-													s3 = (guard2: MutexGuard<number>): number => {
+													s3 = (guard2: MutexGuardType<number>): number => {
 														{
 															let unwound5 = false;
 															try {
@@ -552,9 +554,9 @@ export function main(): undefined {
 													}
 												}
 											}
-											const t4: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held2, s3);
+											const t4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held2, s3);
 											tmp4 = t4;
-											const args17: [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>] = [s4, t4] satisfies [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>];
+											const args17: [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>] = [s4, t4] satisfies [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>];
 											const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(I32.Debug, PoisonError.Debug).fmt), Fmt.arg(args17[1], Result.Debug(I32.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v9 = Fmt.compose([
 												"",
@@ -628,24 +630,24 @@ export function main(): undefined {
 											}
 										}
 									}
-									let readWrite: RwLock<RustString> = RwLock.new(RustString.from("read"));
-									let written: RwLock<RustString> = RwLock.new(RustString.from("write"));
-									swapped<RwLock<RustString>>(readWrite, written);
-									let tmp5!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
-									let tmp6!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
+									let readWrite: RwLockType<RustStringType> = RwLock.new(RustString.from("read"));
+									let written: RwLockType<RustStringType> = RwLock.new(RustString.from("write"));
+									swapped<RwLockType<RustStringType>>(readWrite, written);
+									let tmp5!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
+									let tmp6!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
 									{
 										let unwound12 = false;
 										try {
 											let v10!: Arguments;
-											const held3: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(readWrite);
+											const held3: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(readWrite);
 											let s5!: {
-												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 											}["call"];
 											let live4 = true;
 											{
 												let unwound9 = false;
 												try {
-													s5 = (guard3: RwLockReadGuard<RustString>): RustString => {
+													s5 = (guard3: RwLockReadGuardType<RustStringType>): RustStringType => {
 														{
 															let unwound8 = false;
 															try {
@@ -680,18 +682,18 @@ export function main(): undefined {
 													}
 												}
 											}
-											const t5: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held3, s5);
+											const t5: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held3, s5);
 											tmp5 = t5;
-											const s7: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = t5;
-											const held4: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(written);
+											const s7: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = t5;
+											const held4: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(written);
 											let s6!: {
-												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 											}["call"];
 											let live5 = true;
 											{
 												let unwound11 = false;
 												try {
-													s6 = (guard4: RwLockReadGuard<RustString>): RustString => {
+													s6 = (guard4: RwLockReadGuardType<RustStringType>): RustStringType => {
 														{
 															let unwound10 = false;
 															try {
@@ -726,9 +728,9 @@ export function main(): undefined {
 													}
 												}
 											}
-											const t6: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held4, s6);
+											const t6: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held4, s6);
 											tmp6 = t6;
-											const args19: [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>] = [s7, t6] satisfies [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>];
+											const args19: [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>] = [s7, t6] satisfies [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>];
 											const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(RustString.Debug, PoisonError.Debug).fmt), Fmt.arg(args19[1], Result.Debug(RustString.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v10 = Fmt.compose([
 												"",
@@ -833,11 +835,11 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v11);
-									let atomicShared: Rc<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
+									let atomicShared: RcType<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
 									{
 										let unwound14 = false;
 										try {
-											let atomicOther: Rc<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
+											let atomicOther: RcType<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
 											{
 												let unwound13 = false;
 												try {

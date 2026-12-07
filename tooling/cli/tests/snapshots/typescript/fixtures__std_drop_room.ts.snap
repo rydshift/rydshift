@@ -1,33 +1,33 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, unwinding, Option, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, RandomState, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: HashMap<number, Noisy, RandomState>): void {
+function dropGlue2(value: HashMapType<number, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue3(value: HashSet<Noisy, RandomState>): void {
+function dropGlue3(value: HashSetType<Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry);
 	}
 }
-function dropGlue4(value: VecDeque<Noisy>): void {
+function dropGlue4(value: VecDequeType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue5(value: BinaryHeap<Noisy>): void {
+function dropGlue5(value: BinaryHeapType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -35,12 +35,12 @@ function dropGlue5(value: BinaryHeap<Noisy>): void {
 function dropGlue6(value: [number, Noisy]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue7(value: BTreeMap<number, Noisy>): void {
+function dropGlue7(value: BTreeMapType<number, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue8(value: BTreeSet<Noisy>): void {
+function dropGlue8(value: BTreeSetType<Noisy>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
@@ -48,7 +48,7 @@ function dropGlue8(value: BTreeSet<Noisy>): void {
 type Noisy = {
 	0: string;
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [Str.Debug]);
 }
 export function drop(self: Noisy): undefined {
@@ -78,18 +78,18 @@ export function eq(self: Noisy, other: Noisy): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
 }
-export function hash<H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	Str.Hash.hash(self[0], state);
 	return;
 }
 function room(): undefined {
-	let map: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+	let map: HashMapType<number, Noisy, RandomStateType> = HashMap.new(I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -103,19 +103,20 @@ function room(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, fixtures::std_drop_room::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, Noisy, RandomStateType>;
 	let live = true;
 	{
 		let unwound7 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound = false;
 				try {
-					const t: Option<Noisy> = HashMap.insert(map, 1, { 0: "map value" } satisfies Noisy, { value: dropGlue0 });
+					const t: OptionType<Noisy> = HashMap.insert(map, 1, { 0: "map value" } satisfies Noisy, { value: dropGlue0 });
 					tmp = t;
 				} catch (thrown) {
 					unwound = true;
@@ -151,7 +152,7 @@ function room(): undefined {
 			print(v);
 			live = false;
 			dropGlue2(map);
-			let set: HashSet<Noisy, RandomState> = HashSet.new(impl6, {
+			let set: HashSetType<Noisy, RandomStateType> = HashSet.new(impl6, {
 				...impl2,
 				isEq: true
 			}, {
@@ -165,10 +166,11 @@ function room(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_room::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+			}, HashMap.WIDE) satisfies HashSetType<Noisy, RandomStateType>;
 			let live2 = true;
 			{
 				let unwound6 = false;
@@ -216,7 +218,7 @@ function room(): undefined {
 							}
 						}
 					}
-					let deque: VecDeque<Noisy> = VecDeque.from([held, s] satisfies Noisy[], {
+					let deque: VecDequeType<Noisy> = VecDeque.from([held, s] satisfies Noisy[], {
 						size: 16,
 						align: 8,
 						niche: {
@@ -227,6 +229,7 @@ function room(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::std_drop_room::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -247,6 +250,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::std_drop_room::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -262,6 +266,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::std_drop_room::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -309,7 +314,7 @@ function room(): undefined {
 									}
 								}
 							}
-							let heap: BinaryHeap<Noisy> = BinaryHeap.from([held2, s2] satisfies Noisy[], impl4, {
+							let heap: BinaryHeapType<Noisy> = BinaryHeap.from([held2, s2] satisfies Noisy[], impl4, {
 								size: 16,
 								align: 8,
 								niche: {
@@ -320,6 +325,7 @@ function room(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::std_drop_room::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -339,6 +345,7 @@ function room(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::std_drop_room::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -354,6 +361,7 @@ function room(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::std_drop_room::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -468,7 +476,7 @@ function duplicates(): undefined {
 			}
 		}
 	}
-	const tree: BTreeMap<number, Noisy> = BTreeMap.from([held, s] satisfies [number, Noisy][], I32.Ord, {
+	const tree: BTreeMapType<number, Noisy> = BTreeMap.from([held, s] satisfies [number, Noisy][], I32.Ord, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -482,6 +490,7 @@ function duplicates(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, fixtures::std_drop_room::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -531,7 +540,7 @@ function duplicates(): undefined {
 					}
 				}
 			}
-			const set: BTreeSet<Noisy> = BTreeSet.from([held2, s2] satisfies Noisy[], impl5, impl4, {
+			const set: BTreeSetType<Noisy> = BTreeSet.from([held2, s2] satisfies Noisy[], impl5, impl4, {
 				...impl2,
 				isEq: true
 			}, {
@@ -545,6 +554,7 @@ function duplicates(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_room::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -594,7 +604,7 @@ function duplicates(): undefined {
 							}
 						}
 					}
-					const map: HashMap<number, Noisy, RandomState> = HashMap.from([held3, s3] satisfies [number, Noisy][], I32.Hash, {
+					const map: HashMapType<number, Noisy, RandomStateType> = HashMap.from([held3, s3] satisfies [number, Noisy][], I32.Hash, {
 						...I32.PartialEq,
 						isEq: true
 					}, {
@@ -608,6 +618,7 @@ function duplicates(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "(i32, fixtures::std_drop_room::Noisy)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -657,7 +668,7 @@ function duplicates(): undefined {
 									}
 								}
 							}
-							const set2: HashSet<Noisy, RandomState> = HashSet.from([held4, s4] satisfies Noisy[], impl6, {
+							const set2: HashSetType<Noisy, RandomStateType> = HashSet.from([held4, s4] satisfies Noisy[], impl6, {
 								...impl2,
 								isEq: true
 							}, {
@@ -671,6 +682,7 @@ function duplicates(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::std_drop_room::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -720,7 +732,7 @@ function duplicates(): undefined {
 											}
 										}
 									}
-									const heap: BinaryHeap<Noisy> = BinaryHeap.from([held5, s5] satisfies Noisy[], impl4, {
+									const heap: BinaryHeapType<Noisy> = BinaryHeap.from([held5, s5] satisfies Noisy[], impl4, {
 										size: 16,
 										align: 8,
 										niche: {
@@ -731,6 +743,7 @@ function duplicates(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::std_drop_room::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -843,18 +856,18 @@ export function main(): undefined {
 	duplicates();
 	return;
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl2 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };

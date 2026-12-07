@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/clone_panics.rs", 32, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/clone_panics.rs", 54, 11);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -45,22 +45,22 @@ function dropGlue3(value: Fragile[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue4(value: Option<Fragile>): void {
+function dropGlue4(value: OptionType<Fragile>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue5(value: HashMap<number, Fragile, RandomState>): void {
+function dropGlue5(value: HashMapType<number, Fragile, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue6(value: BTreeMap<number, Fragile>): void {
+function dropGlue6(value: BTreeMapType<number, Fragile>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue7(value: BinaryHeap<Fragile>): void {
+function dropGlue7(value: BinaryHeapType<Fragile>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -89,7 +89,7 @@ type Fragile = {
 	id: number;
 	copy: boolean;
 };
-export function fmt(self: Fragile, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Fragile, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Fragile", ["id", "copy"], [self.id, self.copy], [U32.Debug, Bool.Debug]);
 }
 export function eq(self: Fragile, other: Fragile): boolean {
@@ -98,7 +98,7 @@ export function eq(self: Fragile, other: Fragile): boolean {
 export function assertFieldsAreEq(self: Fragile): undefined {
 	return;
 }
-export function partialCmp(self: Fragile, other: Fragile): Option<OrderingType> {
+export function partialCmp(self: Fragile, other: Fragile): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Fragile, other: Fragile): OrderingType {
@@ -115,7 +115,7 @@ export function cmp(self: Fragile, other: Fragile): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Fragile, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Fragile, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U32.Hash.hash(self.id, state);
 	return Bool.Hash.hash(self.copy, state);
 }
@@ -195,16 +195,16 @@ export function drop(self: Fragile): undefined {
 type Point = {
 	x: number;
 };
-export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
 export function clone2(self: Point): Point {
 	return { x: I32.Clone.clone(self.x) } satisfies Point;
 }
 function duplicate<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite1);
 }
@@ -214,6 +214,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -222,6 +223,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +238,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -251,6 +254,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -291,6 +295,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::clone_panics::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -360,6 +365,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_panics::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -382,8 +388,8 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const cell2: Cell<number> = Cell.new(1);
-			Cell.set(duplicate<Cell<number>>(cell2, RefRecord.cloneShared<Cell<number>>()), 7);
+			const cell2: CellType<number> = Cell.new(1);
+			Cell.set(duplicate<CellType<number>>(cell2, RefRecord.cloneShared<CellType<number>>()), 7);
 			let v4!: Arguments;
 			const args7: [number] = [Cell.get(cell2)] satisfies [number];
 			const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
@@ -589,6 +595,7 @@ export function panicCaseVecClone(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_panics::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -698,6 +705,7 @@ export function panicCaseToVec(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::clone_panics::Fragile",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -773,6 +781,7 @@ export function panicCaseFromElem(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::clone_panics::Fragile",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -817,6 +826,7 @@ export function panicCaseFromElem(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::clone_panics::Fragile",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -867,9 +877,9 @@ export function panicCaseFromElem(): undefined {
 	}
 }
 function cloned<Value>(value: Value, dictionary1: {
-	readonly clone: (value: Value, at?: Location) => Value;
+	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
-	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 }, drop0?: (value: Value) => void): Value {
 	return dictionary1.clone(value, panicSite4);
 }
@@ -1070,7 +1080,7 @@ export function panicCaseTupleCloneWitness(): undefined {
 	}
 }
 export function panicCaseHashMapClone(): undefined {
-	let map: HashMap<number, Fragile, RandomState> = HashMap.new(I32.Hash, {
+	let map: HashMapType<number, Fragile, RandomStateType> = HashMap.new(I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -1084,18 +1094,19 @@ export function panicCaseHashMapClone(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, fixtures::clone_panics::Fragile)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, Fragile, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, Fragile, RandomStateType>;
 	{
 		let unwound3 = false;
 		try {
-			let tmp!: Option<Fragile> | undefined;
+			let tmp!: OptionType<Fragile> | undefined;
 			{
 				let unwound = false;
 				try {
-					const t: Option<Fragile> = HashMap.insert(map, 1, fragile(10), { value: dropGlue0 });
+					const t: OptionType<Fragile> = HashMap.insert(map, 1, fragile(10), { value: dropGlue0 });
 					tmp = t;
 				} catch (thrown) {
 					unwound = true;
@@ -1114,7 +1125,7 @@ export function panicCaseHashMapClone(): undefined {
 				}
 			}
 			panicOn(10);
-			const _copy: HashMap<number, Fragile, RandomState> = HashMap.Clone(I32.Clone, impl7, RandomState.Clone, { value: dropGlue0 }).clone(map);
+			const _copy: HashMapType<number, Fragile, RandomStateType> = HashMap.Clone(I32.Clone, impl7, RandomState.Clone, { value: dropGlue0 }).clone(map);
 			{
 				let unwound2 = false;
 				try {
@@ -1145,7 +1156,7 @@ export function panicCaseHashMapClone(): undefined {
 	}
 }
 export function panicCaseBtreeMapClone(): undefined {
-	const map: BTreeMap<number, Fragile> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 30), (id: number): [number, Fragile] => {
+	const map: BTreeMapType<number, Fragile> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 30), (id: number): [number, Fragile] => {
 		return [id, fragile(U32.add(id, 100, panicSite5))] satisfies [number, Fragile];
 	}), U32.Ord, {
 		...U32.PartialEq,
@@ -1161,6 +1172,7 @@ export function panicCaseBtreeMapClone(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u32, fixtures::clone_panics::Fragile)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1169,7 +1181,7 @@ export function panicCaseBtreeMapClone(): undefined {
 		let unwound2 = false;
 		try {
 			panicOn(120);
-			const _copy: BTreeMap<number, Fragile> = BTreeMap.Clone(U32.Clone, impl7, { value: dropGlue0 }).clone(map);
+			const _copy: BTreeMapType<number, Fragile> = BTreeMap.Clone(U32.Clone, impl7, { value: dropGlue0 }).clone(map);
 			{
 				let unwound = false;
 				try {
@@ -1250,7 +1262,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 			}
 		}
 	}
-	const values: BinaryHeap<Fragile> = BinaryHeap.from([
+	const values: BinaryHeapType<Fragile> = BinaryHeap.from([
 		held2,
 		s2,
 		s3
@@ -1265,6 +1277,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_panics::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1273,7 +1286,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 		let unwound4 = false;
 		try {
 			panicOn(2);
-			const _copy: BinaryHeap<Fragile> = BinaryHeap.Clone(impl7, dropGlue0).clone(values);
+			const _copy: BinaryHeapType<Fragile> = BinaryHeap.Clone(impl7, dropGlue0).clone(values);
 			{
 				let unwound3 = false;
 				try {
@@ -1315,6 +1328,7 @@ export function panicCaseConcat(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_panics::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1360,6 +1374,7 @@ export function panicCaseConcat(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::clone_panics::Fragile",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1397,6 +1412,7 @@ export function panicCaseConcat(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::clone_panics::Fragile",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1442,6 +1458,7 @@ export function panicCaseJoin(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::clone_panics::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1487,6 +1504,7 @@ export function panicCaseJoin(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::clone_panics::Fragile",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1528,6 +1546,7 @@ export function panicCaseJoin(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::clone_panics::Fragile",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1573,27 +1592,27 @@ export function panicCaseJoin(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Fragile, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Fragile, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Fragile, arg1: Fragile, _at?: Location) => {
+export const impl2 = { eq: (arg0: Fragile, arg1: Fragile, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Fragile, arg1: Fragile, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Fragile, arg1: Fragile, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile) => {
+export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <__H>(arg0: Fragile, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl6 = { hash: <__H>(arg0: Fragile, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl7 = { clone: (arg0: Fragile, _at?: Location) => {
+export const impl7 = { clone: (arg0: Fragile, _at?: LocationType): Fragile => {
 	return clone(arg0);
 } };
-export const impl9 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl10 = { clone: (arg0: Point, _at?: Location) => {
+export const impl10 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone2(arg0);
 } };

@@ -1,14 +1,65 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U32, U64, RustString, Fmt, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
+import { U32, U64, Usize, RustString, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
+import { tally, checksum, update, stamped, label } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Parcel>(() => {
+	return Island.of<Parcel>({
+		encode: (writer, value) => {
+			Island.u32.encode(writer, value.count);
+			Island.rustString.encode(writer, value.label);
+		},
+		decode: (reader) => {
+			return {
+				count: Island.u32.decode(reader),
+				label: Island.rustString.decode(reader)
+			};
+		}
+	});
+});
 function tallyInside(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:20", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1089", Island.u32.lower(value)));
+}
+function summedBytes(values: number[] | SliceMut<number>): bigint {
+	const call = Island.begin();
+	Island.vec(Island.u8).encode(call, values);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1090", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function summedWords(values: number[] | SliceMut<number>): bigint {
+	const call = Island.begin();
+	Island.vec(Island.u32).encode(call, values);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1091", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function stamp(): number | bigint {
+	return stamped("stamp");
+}
+function allocatedBy(word: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, word);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1093", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function weighedIn(parcel: Parcel): RustStringType {
+	const call = Island.begin();
+	islandCodec0.encode(call, parcel);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1094", call);
+	const value2 = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value2;
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -33,7 +84,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [label(tally(2))] satisfies [RustString];
+	const args3: [RustStringType] = [label(tally(2))] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -48,7 +99,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [label(tallyInside(3))] satisfies [RustString];
+	const args5: [RustStringType] = [label(tallyInside(3))] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -63,7 +114,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [label(tally(4))] satisfies [RustString];
+	const args7: [RustStringType] = [label(tally(4))] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -82,7 +133,7 @@ export function main(): undefined {
 		label: RustString.from("parcel")
 	} satisfies Parcel);
 	let v5!: Arguments;
-	const args9: [number, RustString] = [parcel.count, parcel.label] satisfies [number, RustString];
+	const args9: [number, RustStringType] = [parcel.count, parcel.label] satisfies [number, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -110,5 +161,82 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
+	let v6!: Arguments;
+	const args11: [bigint, bigint] = [summedBytes([
+		115,
+		117,
+		109
+	]), summedWords([4294967295, 1] satisfies number[])] satisfies [bigint, bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt), Fmt.arg(args11[1], U64.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [RustStringType, number | bigint] = [weighedIn(parcel), stamp()] satisfies [RustStringType, number | bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [RustStringType] = [allocatedBy("named")] satisfies [RustStringType];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
 	return;
 }

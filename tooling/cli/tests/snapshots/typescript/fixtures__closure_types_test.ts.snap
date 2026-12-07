@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, Vec, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/closure_types_test.rs", 2, 41);
 const panicSite1 = Location.at("tooling/fixtures/src/closure_types_test.rs", 8, 55);
 const panicSite2 = Location.at("tooling/fixtures/src/closure_types_test.rs", 14, 58);
 export function testClosureWithExplicitTypes(): number {
 	const add: {
-		"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (x: number, y: number): number => {
 		return I32.add(x, y, panicSite0);
 	};
@@ -30,6 +30,7 @@ export function testClosureInIterator(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -72,6 +73,7 @@ export function testFilterClosure(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

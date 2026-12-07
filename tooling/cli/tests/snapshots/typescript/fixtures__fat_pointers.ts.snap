@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, continued, continueUnwinding, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/fat_pointers.rs", 16, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/fat_pointers.rs", 59, 27);
 const panicSite2 = Location.at("tooling/fixtures/src/fat_pointers.rs", 60, 27);
@@ -12,38 +12,38 @@ const panicSite4 = Location.at("tooling/fixtures/src/fat_pointers.rs", 61, 56);
 function dropGlue0(value: Step): void {
 	drop(value);
 }
-function dropGlue2(value: Dyn<{
+function dropGlue2(value: DynType<{
 	"bump"(arg0: unknown): number;
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustStringType;
 } & {
 	readonly Counter: {
 		"bump"(arg0: unknown): number;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, RefCell<unknown>>): void {
+}, RefCellType<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue1(value: Dyn<{
+function dropGlue1(value: DynType<{
 	"bump"(arg0: unknown): number;
-	"name"(arg0: unknown): RustString;
+	"name"(arg0: unknown): RustStringType;
 } & {
 	readonly Counter: {
 		"bump"(arg0: unknown): number;
-		"name"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<RefCell<unknown>>>): void {
+}, RcType<RefCellType<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue2({
 			data: value.data.value,
@@ -52,10 +52,10 @@ function dropGlue1(value: Dyn<{
 		});
 	}
 }
-function dropGlue4(value: RefCell<Step>): void {
+function dropGlue4(value: RefCellType<Step>): void {
 	dropGlue0(RefCell.intoInner(value));
 }
-function dropGlue3(value: Rc<RefCell<Step>>): void {
+function dropGlue3(value: RcType<RefCellType<Step>>): void {
 	if (Rc.drop(value)) {
 		dropGlue4(value.value);
 	}
@@ -63,17 +63,17 @@ function dropGlue3(value: Rc<RefCell<Step>>): void {
 function dropGlue5(value: Log): void {
 	drop_2(value);
 }
-function dropGlue7(value: Dyn<{
+function dropGlue7(value: DynType<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
 	readonly Observer: {
 		"seen"(arg0: unknown, arg1: number): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -82,26 +82,34 @@ function dropGlue7(value: Dyn<{
 		});
 	}
 }
-function dropGlue6(value: Dyn<{
+function dropGlue6(value: DynType<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
 	readonly Observer: {
 		"seen"(arg0: unknown, arg1: number): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>[]): void {
+}, RcType<unknown>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue7(element);
 	});
 }
-function dropGlue8(value: Rc<Log>): void {
+function dropGlue8(value: RcType<Log>): void {
 	if (Rc.drop(value)) {
 		dropGlue5(value.value);
 	}
 }
+export type CounterRecord<Self> = {
+	"bump"(arg0: Self | Ref<Self>): number;
+	"name"(arg0: Self): RustStringType;
+};
+export type CounterObjectRecord<Self> = {
+	"bump"(arg0: Self | Ref<Self>): number;
+	"name"(arg0: Self): RustStringType;
+};
 type Step = {
 	by: number;
 	total: number;
@@ -110,8 +118,8 @@ export function bump(self: Step): number {
 	self.total = I32.add(self.total, self.by, panicSite0);
 	return self.total;
 }
-export function name(self: Step): RustString {
-	let v!: RustString;
+export function name(self: Step): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self.by] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -161,6 +169,12 @@ export function drop(self: Step): undefined {
 	print(v);
 	return;
 }
+export type ObserverRecord<Self> = {
+	"seen"(arg0: Self, arg1: number): undefined;
+};
+export type ObserverObjectRecord<Self> = {
+	"seen"(arg0: Self, arg1: number): undefined;
+};
 type Log = {
 	prefix: string;
 };
@@ -214,58 +228,58 @@ export function drop_2(self: Log): undefined {
 	print(v);
 	return;
 }
-function notify(observers: Dyn<{
+function notify(observers: DynType<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
 	readonly Observer: {
 		"seen"(arg0: unknown, arg1: number): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>[] | SliceMut<Dyn<{
+}, RcType<unknown>>[] | SliceMut<DynType<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
 	readonly Observer: {
 		"seen"(arg0: unknown, arg1: number): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>>, value: number): undefined {
+}, RcType<unknown>>>, value: number): undefined {
 	loop: for (const item of observers) {
-		const observer: Dyn<{
+		const observer: DynType<{
 			"seen"(arg0: unknown, arg1: number): undefined;
 		} & {
 			readonly Observer: {
 				"seen"(arg0: unknown, arg1: number): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}, Rc<unknown>> = item;
-		const fat: Dyn<{
+		}, RcType<unknown>> = item;
+		const fat: DynType<{
 			"seen"(arg0: unknown, arg1: number): undefined;
 		} & {
 			readonly Observer: {
 				"seen"(arg0: unknown, arg1: number): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}, Rc<unknown>> = observer;
-		const dyn: Dyn<{
+		}, RcType<unknown>> = observer;
+		const dyn: DynType<{
 			"seen"(arg0: unknown, arg1: number): undefined;
 		} & {
 			readonly Observer: {
 				"seen"(arg0: unknown, arg1: number): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref({
@@ -278,7 +292,7 @@ function notify(observers: Dyn<{
 	return;
 }
 export function main(): undefined {
-	const concrete: Rc<RefCell<Step>> = Rc.new(RefCell.new({
+	const concrete: RcType<RefCellType<Step>> = Rc.new(RefCell.new({
 		by: 2,
 		total: 0
 	} satisfies Step));
@@ -287,25 +301,26 @@ export function main(): undefined {
 		let unwound8 = false;
 		try {
 			const vt = impl0;
-			const shared: Dyn<{
+			const shared: DynType<{
 				"bump"(arg0: unknown): number;
-				"name"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
 			} & {
 				readonly Counter: {
 					"bump"(arg0: unknown): number;
-					"name"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, Rc<RefCell<unknown>>> = {
-				data: Rc.Clone<RefCell<Step>>().clone(concrete),
+			}, RcType<RefCellType<unknown>>> = {
+				data: Rc.Clone<RefCellType<Step>>().clone(concrete),
 				layout: {
 					size: 8,
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "fixtures::fat_pointers::Step",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -320,94 +335,94 @@ export function main(): undefined {
 			{
 				let unwound7 = false;
 				try {
-					let tmp!: Dyn<{
+					let tmp!: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, BorrowRefMut<unknown>> | undefined;
+					}, BorrowRefMutType<unknown>> | undefined;
 					{
 						let unwound = false;
 						try {
 							let v!: Arguments;
-							const fat: Dyn<{
+							const fat: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<RefCell<unknown>>> = shared;
-							const fat2: Dyn<{
+							}, RcType<RefCellType<unknown>>> = shared;
+							const fat2: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, RefCell<unknown>> = {
+							}, RefCellType<unknown>> = {
 								data: fat.data.value,
 								layout: fat.layout,
 								vtable: fat.vtable
 							};
-							const t: Dyn<{
+							const t: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRefMut<unknown>> = {
+							}, BorrowRefMutType<unknown>> = {
 								data: RefCell.borrowMut(fat2.data, panicSite1),
 								layout: fat2.layout,
 								vtable: fat2.vtable
 							};
 							tmp = t;
-							const fat3: Dyn<{
+							const fat3: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRefMut<unknown>> = deref(t);
-							const dyn: Dyn<{
+							}, BorrowRefMutType<unknown>> = deref(t);
+							const dyn: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
@@ -445,94 +460,94 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp2!: Dyn<{
+					let tmp2!: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, BorrowRefMut<unknown>> | undefined;
+					}, BorrowRefMutType<unknown>> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							let v2!: Arguments;
-							const fat4: Dyn<{
+							const fat4: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<RefCell<unknown>>> = shared;
-							const fat5: Dyn<{
+							}, RcType<RefCellType<unknown>>> = shared;
+							const fat5: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, RefCell<unknown>> = {
+							}, RefCellType<unknown>> = {
 								data: fat4.data.value,
 								layout: fat4.layout,
 								vtable: fat4.vtable
 							};
-							const t2: Dyn<{
+							const t2: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRefMut<unknown>> = {
+							}, BorrowRefMutType<unknown>> = {
 								data: RefCell.borrowMut(fat5.data, panicSite2),
 								layout: fat5.layout,
 								vtable: fat5.vtable
 							};
 							tmp2 = t2;
-							const fat6: Dyn<{
+							const fat6: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRefMut<unknown>> = deref(t2);
-							const dyn2: Dyn<{
+							}, BorrowRefMutType<unknown>> = deref(t2);
+							const dyn2: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
@@ -570,95 +585,95 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp3!: Dyn<{
+					let tmp3!: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, BorrowRef<unknown>> | undefined;
-					let tmp4!: BorrowRef<Step> | undefined;
+					}, BorrowRefType<unknown>> | undefined;
+					let tmp4!: BorrowRefType<Step> | undefined;
 					{
 						let unwound3 = false;
 						try {
 							let v3!: Arguments;
-							const fat7: Dyn<{
+							const fat7: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<RefCell<unknown>>> = shared;
-							const fat8: Dyn<{
+							}, RcType<RefCellType<unknown>>> = shared;
+							const fat8: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, RefCell<unknown>> = {
+							}, RefCellType<unknown>> = {
 								data: fat7.data.value,
 								layout: fat7.layout,
 								vtable: fat7.vtable
 							};
-							const t3: Dyn<{
+							const t3: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRef<unknown>> = {
+							}, BorrowRefType<unknown>> = {
 								data: RefCell.borrow(fat8.data, panicSite3),
 								layout: fat8.layout,
 								vtable: fat8.vtable
 							};
 							tmp3 = t3;
-							const fat9: Dyn<{
+							const fat9: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, BorrowRef<unknown>> = t3;
-							const dyn3: Dyn<{
+							}, BorrowRefType<unknown>> = t3;
+							const dyn3: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref({
@@ -666,10 +681,10 @@ export function main(): undefined {
 								layout: fat9.layout,
 								vtable: fat9.vtable
 							});
-							const s: RustString = dyn3.vtable.name(dyn3.data);
-							const t4: BorrowRef<Step> = RefCell.borrow(concrete.value, panicSite4);
+							const s: RustStringType = dyn3.vtable.name(dyn3.data);
+							const t4: BorrowRefType<Step> = RefCell.borrow(concrete.value, panicSite4);
 							tmp4 = t4;
-							const args5: [RustString, number] = [s, t4.v.total] satisfies [RustString, number];
+							const args5: [RustStringType, number] = [s, t4.v.total] satisfies [RustStringType, number];
 							const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose([
 								"",
@@ -744,19 +759,19 @@ export function main(): undefined {
 						}
 					}
 					let v4!: Arguments;
-					const fat10: Dyn<{
+					const fat10: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<RefCell<unknown>>> = shared;
+					}, RcType<RefCellType<unknown>>> = shared;
 					const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat10.data))] satisfies [number | bigint];
 					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["count ", "\n"], args8, [{
@@ -771,33 +786,33 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const fat11: Dyn<{
+					const fat11: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<RefCell<unknown>>> = shared;
-					const again: Dyn<{
+					}, RcType<RefCellType<unknown>>> = shared;
+					const again: DynType<{
 						"bump"(arg0: unknown): number;
-						"name"(arg0: unknown): RustString;
+						"name"(arg0: unknown): RustStringType;
 					} & {
 						readonly Counter: {
 							"bump"(arg0: unknown): number;
-							"name"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<RefCell<unknown>>> = {
-						data: Rc.Clone<RefCell<unknown>>().clone(fat11.data),
+					}, RcType<RefCellType<unknown>>> = {
+						data: Rc.Clone<RefCellType<unknown>>().clone(fat11.data),
 						layout: fat11.layout,
 						vtable: fat11.vtable
 					};
@@ -825,19 +840,19 @@ export function main(): undefined {
 							live = false;
 							dropGlue3(concrete);
 							let v6!: Arguments;
-							const fat12: Dyn<{
+							const fat12: DynType<{
 								"bump"(arg0: unknown): number;
-								"name"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
 							} & {
 								readonly Counter: {
 									"bump"(arg0: unknown): number;
-									"name"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<RefCell<unknown>>> = shared;
+							}, RcType<RefCellType<unknown>>> = shared;
 							const args11: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat12.data))] satisfies [number | bigint];
 							const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["count ", "\n"], args12, [{
@@ -855,23 +870,23 @@ export function main(): undefined {
 							live2 = false;
 							dropGlue1(shared);
 							print(Fmt.compose(["after counter\n"], [], []));
-							const log: Rc<Log> = Rc.new({ prefix: "log" } satisfies Log);
+							const log: RcType<Log> = Rc.new({ prefix: "log" } satisfies Log);
 							{
 								let unwound5 = false;
 								try {
 									const s2: unknown = Vec.new() satisfies unknown;
 									const vt2 = impl2;
-									let observers: Dyn<{
+									let observers: DynType<{
 										"seen"(arg0: unknown, arg1: number): undefined;
 									} & {
 										readonly Observer: {
 											"seen"(arg0: unknown, arg1: number): undefined;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, Rc<unknown>>[] = Vec.made([{
+									}, RcType<unknown>>[] = Vec.made([{
 										data: Rc.Clone<Log>().clone(log),
 										layout: {
 											size: 16,
@@ -884,6 +899,7 @@ export function main(): undefined {
 											},
 											copy: false,
 											freeze: true,
+											dropFree: false,
 											name: "fixtures::fat_pointers::Log",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -893,17 +909,17 @@ export function main(): undefined {
 											Observer: vt2,
 											[Dyn.DROP_GLUE]: dropGlue5
 										}
-									}] satisfies Dyn<{
+									}] satisfies DynType<{
 										"seen"(arg0: unknown, arg1: number): undefined;
 									} & {
 										readonly Observer: {
 											"seen"(arg0: unknown, arg1: number): undefined;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, Rc<unknown>>[], {
+									}, RcType<unknown>>[], {
 										size: 16,
 										align: 8,
 										niche: {
@@ -914,6 +930,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "alloc::rcs::rc::Rc<dyn fixtures::fat_pointers::Observer>",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -922,17 +939,17 @@ export function main(): undefined {
 									{
 										let unwound4 = false;
 										try {
-											const s3: Dyn<{
+											const s3: DynType<{
 												"seen"(arg0: unknown, arg1: number): undefined;
 											} & {
 												readonly Observer: {
 													"seen"(arg0: unknown, arg1: number): undefined;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<unknown>>[] = observers;
+											}, RcType<unknown>>[] = observers;
 											const vt3 = impl2;
 											Vec.push(s3, {
 												data: Rc.new({ prefix: "second" } satisfies Log),
@@ -947,6 +964,7 @@ export function main(): undefined {
 													},
 													copy: false,
 													freeze: true,
+													dropFree: false,
 													name: "fixtures::fat_pointers::Log",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1070,13 +1088,13 @@ export function main(): undefined {
 	}
 }
 export const impl0 = {
-	bump: (arg0: Step | Ref<Step>) => {
+	bump: (arg0: Step | Ref<Step>): number => {
 		return bump(deref(arg0));
 	},
-	name: (arg0: Step) => {
+	name: (arg0: Step): RustStringType => {
 		return name(arg0);
 	}
 };
-export const impl2 = { seen: (arg0: Log, arg1: number) => {
+export const impl2 = { seen: (arg0: Log, arg1: number): undefined => {
 	return seen(arg0, arg1);
 } };

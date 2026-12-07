@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, Option, Result, Tuple, ref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RefCellType, BorrowRefType, BorrowRefMutType, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs", 32, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs", 37, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs", 42, 9);
@@ -58,18 +58,18 @@ export function drop(self: Held): undefined {
 	return;
 }
 function entries(): undefined {
-	let tree: BTreeMap<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMap<number, number>;
+	let tree: BTreeMapType<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMapType<number, number>;
 	const held: Held = { 0: "tree or_insert_with" } satisfies Held;
 	let live = true;
 	{
 		let unwound14 = false;
 		try {
-			const s: BTreeEntry<number, number> = BTreeMap.entry(tree, 1);
+			const s: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((): number => {
 				return 10;
 			}, (): void => {
@@ -99,12 +99,12 @@ function entries(): undefined {
 			{
 				let unwound13 = false;
 				try {
-					const s2: BTreeEntry<number, number> = BTreeMap.entry(tree, 1);
+					const s2: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 					live2 = false;
 					const held4: Held = held3;
 					let owned2 = true;
 					const closure2: {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] = Closure.owning((): number => {
 						return 20;
 					}, (): void => {
@@ -134,12 +134,12 @@ function entries(): undefined {
 					{
 						let unwound12 = false;
 						try {
-							const s3: BTreeEntry<number, number> = BTreeMap.entry(tree, 2);
+							const s3: BTreeEntryType<number, number> = BTreeMap.entry(tree, 2);
 							live3 = false;
 							const held6: Held = held5;
 							let owned3 = true;
 							const closure3: {
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"] = Closure.owning((key: number): number => {
 								return I32.mul(key, 10, panicSite0);
 							}, (): void => {
@@ -169,12 +169,12 @@ function entries(): undefined {
 							{
 								let unwound11 = false;
 								try {
-									const s4: BTreeEntry<number, number> = BTreeMap.entry(tree, 1);
+									const s4: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 									live4 = false;
 									const held8: Held = held7;
 									let owned4 = true;
 									const closure4: {
-										"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+										"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"] = Closure.owning((value: Ref<number>): undefined => {
 										value.v = I32.add(value.v, 1, panicSite1);
 										return;
@@ -183,7 +183,7 @@ function entries(): undefined {
 											dropGlue0(held8);
 										}
 									});
-									let v4!: BTreeEntry<number, number>;
+									let v4!: BTreeEntryType<number, number>;
 									{
 										let unwound4 = false;
 										try {
@@ -205,12 +205,12 @@ function entries(): undefined {
 									{
 										let unwound10 = false;
 										try {
-											const s5: BTreeEntry<number, number> = BTreeMap.entry(tree, 3);
+											const s5: BTreeEntryType<number, number> = BTreeMap.entry(tree, 3);
 											live5 = false;
 											const held10: Held = held9;
 											let owned5 = true;
 											const closure5: {
-												"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+												"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"] = Closure.owning((value2: Ref<number>): undefined => {
 												value2.v = I32.add(value2.v, 1, panicSite2);
 												return;
@@ -219,7 +219,7 @@ function entries(): undefined {
 													dropGlue0(held10);
 												}
 											});
-											let v5!: BTreeEntry<number, number>;
+											let v5!: BTreeEntryType<number, number>;
 											{
 												let unwound5 = false;
 												try {
@@ -237,7 +237,7 @@ function entries(): undefined {
 												}
 											}
 											let v6!: Arguments;
-											const args: [BTreeMap<number, number>] = [tree] satisfies [BTreeMap<number, number>];
+											const args: [BTreeMapType<number, number>] = [tree] satisfies [BTreeMapType<number, number>];
 											const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 											v6 = Fmt.compose(["tree ", "\n"], args2, [{
 												arg: 0,
@@ -251,7 +251,7 @@ function entries(): undefined {
 												debugHex: null
 											}]);
 											print(v6);
-											let map: HashMap<number, number, RandomState> = HashMap.new(I32.Hash, {
+											let map: HashMapType<number, number, RandomStateType> = HashMap.new(I32.Hash, {
 												...I32.PartialEq,
 												isEq: true
 											}, {
@@ -259,21 +259,22 @@ function entries(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "(i32, i32)",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
+											}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
 											const held11: Held = { 0: "map or_insert_with_key" } satisfies Held;
 											let live6 = true;
 											{
 												let unwound9 = false;
 												try {
-													const s6: Entry<number, number> = HashMap.entry(map, 1);
+													const s6: EntryType<number, number> = HashMap.entry(map, 1);
 													live6 = false;
 													const held12: Held = held11;
 													let owned6 = true;
 													const closure6: {
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"] = Closure.owning((key2: number): number => {
 														return I32.mul(key2, 10, panicSite3);
 													}, (): void => {
@@ -303,12 +304,12 @@ function entries(): undefined {
 													{
 														let unwound8 = false;
 														try {
-															const s7: Entry<number, number> = HashMap.entry(map, 1);
+															const s7: EntryType<number, number> = HashMap.entry(map, 1);
 															live7 = false;
 															const held14: Held = held13;
 															let owned7 = true;
 															const closure7: {
-																"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+																"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 															}["call"] = Closure.owning((value3: Ref<number>): undefined => {
 																value3.v = I32.add(value3.v, 1, panicSite4);
 																return;
@@ -317,7 +318,7 @@ function entries(): undefined {
 																	dropGlue0(held14);
 																}
 															});
-															let v8!: Entry<number, number>;
+															let v8!: EntryType<number, number>;
 															{
 																let unwound7 = false;
 																try {
@@ -335,7 +336,7 @@ function entries(): undefined {
 																}
 															}
 															let v9!: Arguments;
-															const args3: [HashMap<number, number, RandomState>] = [map] satisfies [HashMap<number, number, RandomState>];
+															const args3: [HashMapType<number, number, RandomStateType>] = [map] satisfies [HashMapType<number, number, RandomStateType>];
 															const args4: Argument[] = [Fmt.arg(args3[0], HashMap.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 															v9 = Fmt.compose(["map ", "\n"], args4, [{
 																arg: 0,
@@ -464,7 +465,7 @@ function entries(): undefined {
 	}
 }
 function retains(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([
+	let deque: VecDequeType<number> = VecDeque.from([
 		1,
 		2,
 		3
@@ -473,6 +474,7 @@ function retains(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -482,12 +484,12 @@ function retains(): undefined {
 	{
 		let unwound14 = false;
 		try {
-			const s: VecDeque<number> = deque;
+			const s: VecDequeType<number> = deque;
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = Closure.owning((value: number): boolean => {
 				return I32.rem(value, 2, panicSite5) === 1;
 			}, (): void => {
@@ -513,7 +515,7 @@ function retains(): undefined {
 				}
 			}
 			let v2!: Arguments;
-			const args: [VecDeque<number>] = [deque] satisfies [VecDeque<number>];
+			const args: [VecDequeType<number>] = [deque] satisfies [VecDequeType<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], VecDeque.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["deque ", "\n"], args2, [{
 				arg: 0,
@@ -527,7 +529,7 @@ function retains(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			let heap: BinaryHeap<number> = BinaryHeap.from([
+			let heap: BinaryHeapType<number> = BinaryHeap.from([
 				1,
 				2,
 				3
@@ -536,6 +538,7 @@ function retains(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -545,12 +548,12 @@ function retains(): undefined {
 			{
 				let unwound13 = false;
 				try {
-					const s2: BinaryHeap<number> = heap;
+					const s2: BinaryHeapType<number> = heap;
 					live2 = false;
 					const held4: Held = held3;
 					let owned2 = true;
 					const closure2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"] = Closure.owning((value2: number): boolean => {
 						return I32.rem(value2, 2, panicSite6) === 1;
 					}, (): void => {
@@ -590,7 +593,7 @@ function retains(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					let tree: BTreeMap<number, number> = BTreeMap.from([[1, 1] satisfies [number, number], [2, 2] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
+					let tree: BTreeMapType<number, number> = BTreeMap.from([[1, 1] satisfies [number, number], [2, 2] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
 						...I32.PartialEq,
 						isEq: true
 					}, {
@@ -598,6 +601,7 @@ function retains(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(i32, i32)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -607,12 +611,12 @@ function retains(): undefined {
 					{
 						let unwound12 = false;
 						try {
-							const s3: BTreeMap<number, number> = tree;
+							const s3: BTreeMapType<number, number> = tree;
 							live3 = false;
 							const held6: Held = held5;
 							let owned3 = true;
 							const closure3: {
-								"call"(arg0: number, arg1: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+								"call"(arg0: number, arg1: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"] = Closure.owning((key: number, _: Ref<number>): boolean => {
 								return I32.rem(key, 2, panicSite7) === 1;
 							}, (): void => {
@@ -638,7 +642,7 @@ function retains(): undefined {
 								}
 							}
 							let v6!: Arguments;
-							const args5: [BTreeMap<number, number>] = [tree] satisfies [BTreeMap<number, number>];
+							const args5: [BTreeMapType<number, number>] = [tree] satisfies [BTreeMapType<number, number>];
 							const args6: Argument[] = [Fmt.arg(args5[0], BTreeMap.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["tree ", "\n"], args6, [{
 								arg: 0,
@@ -652,7 +656,7 @@ function retains(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							let set: BTreeSet<number> = BTreeSet.from([1, 2] satisfies number[], I32.Ord, I32.PartialOrd, {
+							let set: BTreeSetType<number> = BTreeSet.from([1, 2] satisfies number[], I32.Ord, I32.PartialOrd, {
 								...I32.PartialEq,
 								isEq: true
 							}, {
@@ -660,6 +664,7 @@ function retains(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -669,12 +674,12 @@ function retains(): undefined {
 							{
 								let unwound11 = false;
 								try {
-									const s4: BTreeSet<number> = set;
+									const s4: BTreeSetType<number> = set;
 									live4 = false;
 									const held8: Held = held7;
 									let owned4 = true;
 									const closure4: {
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"] = Closure.owning((key2: number): boolean => {
 										return I32.rem(key2, 2, panicSite8) === 1;
 									}, (): void => {
@@ -700,7 +705,7 @@ function retains(): undefined {
 										}
 									}
 									let v8!: Arguments;
-									const args7: [BTreeSet<number>] = [set] satisfies [BTreeSet<number>];
+									const args7: [BTreeSetType<number>] = [set] satisfies [BTreeSetType<number>];
 									const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 									v8 = Fmt.compose(["tree set ", "\n"], args8, [{
 										arg: 0,
@@ -714,7 +719,7 @@ function retains(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									let map: HashMap<number, number, RandomState> = HashMap.from([[1, 1] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
+									let map: HashMapType<number, number, RandomStateType> = HashMap.from([[1, 1] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
 										...I32.PartialEq,
 										isEq: true
 									}, {
@@ -722,6 +727,7 @@ function retains(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "(i32, i32)",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -731,12 +737,12 @@ function retains(): undefined {
 									{
 										let unwound10 = false;
 										try {
-											const s5: HashMap<number, number, RandomState> = map;
+											const s5: HashMapType<number, number, RandomStateType> = map;
 											live5 = false;
 											const held10: Held = held9;
 											let owned5 = true;
 											const closure5: {
-												"call"(arg0: number, arg1: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+												"call"(arg0: number, arg1: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 											}["call"] = Closure.owning((key3: number, _2: Ref<number>): boolean => {
 												return I32.rem(key3, 2, panicSite9) === 1;
 											}, (): void => {
@@ -762,7 +768,7 @@ function retains(): undefined {
 												}
 											}
 											let v10!: Arguments;
-											const args9: [HashMap<number, number, RandomState>] = [map] satisfies [HashMap<number, number, RandomState>];
+											const args9: [HashMapType<number, number, RandomStateType>] = [map] satisfies [HashMapType<number, number, RandomStateType>];
 											const args10: Argument[] = [Fmt.arg(args9[0], HashMap.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 											v10 = Fmt.compose(["map ", "\n"], args10, [{
 												arg: 0,
@@ -776,7 +782,7 @@ function retains(): undefined {
 												debugHex: null
 											}]);
 											print(v10);
-											let set2: HashSet<number, RandomState> = HashSet.from([1] satisfies number[], I32.Hash, {
+											let set2: HashSetType<number, RandomStateType> = HashSet.from([1] satisfies number[], I32.Hash, {
 												...I32.PartialEq,
 												isEq: true
 											}, {
@@ -784,6 +790,7 @@ function retains(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -793,12 +800,12 @@ function retains(): undefined {
 											{
 												let unwound9 = false;
 												try {
-													const s6: HashSet<number, RandomState> = set2;
+													const s6: HashSetType<number, RandomStateType> = set2;
 													live6 = false;
 													const held12: Held = held11;
 													let owned6 = true;
 													const closure6: {
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 													}["call"] = Closure.owning((key4: number): boolean => {
 														return I32.rem(key4, 2, panicSite10) === 1;
 													}, (): void => {
@@ -824,7 +831,7 @@ function retains(): undefined {
 														}
 													}
 													let v12!: Arguments;
-													const args11: [HashSet<number, RandomState>] = [set2] satisfies [HashSet<number, RandomState>];
+													const args11: [HashSetType<number, RandomStateType>] = [set2] satisfies [HashSetType<number, RandomStateType>];
 													const args12: Argument[] = [Fmt.arg(args11[0], HashSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 													v12 = Fmt.compose(["hash set ", "\n"], args12, [{
 														arg: 0,
@@ -843,6 +850,7 @@ function retains(): undefined {
 														align: 4,
 														copy: true,
 														freeze: true,
+														dropFree: true,
 														name: "i32",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -858,7 +866,7 @@ function retains(): undefined {
 															const held14: Held = held13;
 															let owned7 = true;
 															const closure7: {
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"] = Closure.owning((): number => {
 																return 0;
 															}, (): void => {
@@ -1013,18 +1021,18 @@ function retains(): undefined {
 	}
 }
 function cellsAndSlices(): undefined {
-	const cell2: RefCell<number> = RefCell.new(1);
+	const cell2: RefCellType<number> = RefCell.new(1);
 	const held: Held = { 0: "replace_with" } satisfies Held;
 	let live = true;
 	{
 		let unwound22 = false;
 		try {
-			const s: RefCell<number> = cell2;
+			const s: RefCellType<number> = cell2;
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((value: Ref<number>): number => {
 				return I32.add(value.v, 1, panicSite11);
 			}, (): void => {
@@ -1050,14 +1058,14 @@ function cellsAndSlices(): undefined {
 				}
 			}
 			const old: number = v;
-			let tmp!: BorrowRef<number> | undefined;
+			let tmp!: BorrowRefType<number> | undefined;
 			{
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const t: BorrowRef<number> = RefCell.borrow(cell2, panicSite13);
+					const t: BorrowRefType<number> = RefCell.borrow(cell2, panicSite13);
 					tmp = t;
-					const args: [BorrowRef<number>, number] = [t, old] satisfies [BorrowRef<number>, number];
+					const args: [BorrowRefType<number>, number] = [t, old] satisfies [BorrowRefType<number>, number];
 					const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(I32.Display).fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"replace_with gave ",
@@ -1101,15 +1109,15 @@ function cellsAndSlices(): undefined {
 					}
 				}
 			}
-			const pairs: RefCell<[number, number]> = RefCell.new([1, 2] satisfies [number, number]);
+			const pairs: RefCellType<[number, number]> = RefCell.new([1, 2] satisfies [number, number]);
 			const held3: Held = { 0: "Ref::map" } satisfies Held;
 			let live2 = true;
 			{
 				let unwound21 = false;
 				try {
-					const held5: BorrowRef<[number, number]> = RefCell.borrow(pairs, panicSite14);
+					const held5: BorrowRefType<[number, number]> = RefCell.borrow(pairs, panicSite14);
 					let s2!: {
-						"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live3 = true;
 					{
@@ -1145,9 +1153,9 @@ function cellsAndSlices(): undefined {
 						}
 					}
 					const closure2: {
-						"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] = s2;
-					let v4!: BorrowRef<number>;
+					let v4!: BorrowRefType<number>;
 					{
 						let unwound4 = false;
 						try {
@@ -1164,7 +1172,7 @@ function cellsAndSlices(): undefined {
 							}
 						}
 					}
-					const first: BorrowRef<number> = v4;
+					const first: BorrowRefType<number> = v4;
 					let live4 = true;
 					{
 						let unwound20 = false;
@@ -1191,9 +1199,9 @@ function cellsAndSlices(): undefined {
 							{
 								let unwound19 = false;
 								try {
-									const held8: BorrowRefMut<[number, number]> = RefCell.borrowMut(pairs, panicSite15);
+									const held8: BorrowRefMutType<[number, number]> = RefCell.borrowMut(pairs, panicSite15);
 									let s3!: {
-										"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+										"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 									}["call"];
 									let live6 = true;
 									{
@@ -1234,9 +1242,9 @@ function cellsAndSlices(): undefined {
 										}
 									}
 									const closure3: {
-										"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+										"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 									}["call"] = s3;
-									let v7!: BorrowRefMut<number>;
+									let v7!: BorrowRefMutType<number>;
 									{
 										let unwound6 = false;
 										try {
@@ -1253,7 +1261,7 @@ function cellsAndSlices(): undefined {
 											}
 										}
 									}
-									let second: BorrowRefMut<number> = v7;
+									let second: BorrowRefMutType<number> = v7;
 									let live7 = true;
 									{
 										let unwound18 = false;
@@ -1261,14 +1269,14 @@ function cellsAndSlices(): undefined {
 											second.v = I32.add(second.v, 1, panicSite16);
 											live7 = false;
 											BorrowRefMut.drop(second);
-											let tmp2!: BorrowRef<[number, number]> | undefined;
+											let tmp2!: BorrowRefType<[number, number]> | undefined;
 											{
 												let unwound7 = false;
 												try {
 													let v8!: Arguments;
-													const t2: BorrowRef<[number, number]> = RefCell.borrow(pairs, panicSite17);
+													const t2: BorrowRefType<[number, number]> = RefCell.borrow(pairs, panicSite17);
 													tmp2 = t2;
-													const args5: [BorrowRef<[number, number]>] = [t2] satisfies [BorrowRef<[number, number]>];
+													const args5: [BorrowRefType<[number, number]>] = [t2] satisfies [BorrowRefType<[number, number]>];
 													const args6: Argument[] = [Fmt.arg(args5[0], BorrowRef.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 													v8 = Fmt.compose(["pairs ", "\n"], args6, [{
 														arg: 0,
@@ -1314,7 +1322,7 @@ function cellsAndSlices(): undefined {
 													const held10: Held = held9;
 													let owned4 = true;
 													const closure4: {
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): OrderingType;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 													}["call"] = Closure.owning((value3: number): OrderingType => {
 														return I32.Ord.cmp(value3, 5);
 													}, (): void => {
@@ -1322,7 +1330,7 @@ function cellsAndSlices(): undefined {
 															dropGlue0(held10);
 														}
 													});
-													let v9!: Result<number, number>;
+													let v9!: ResultType<number, number>;
 													{
 														let unwound8 = false;
 														try {
@@ -1339,13 +1347,13 @@ function cellsAndSlices(): undefined {
 															}
 														}
 													}
-													const found: Result<number | bigint, number | bigint> = Result.mapErr(Result.map(v9, (crossed) => {
+													const found: ResultType<number | bigint, number | bigint> = Result.mapErr(Result.map(v9, (crossed) => {
 														return IntegerCrossing.wideHybrid(crossed);
 													}), (crossed2) => {
 														return IntegerCrossing.wideHybrid(crossed2);
 													});
 													let v10!: Arguments;
-													const args7: [Result<number | bigint, number | bigint>] = [found] satisfies [Result<number | bigint, number | bigint>];
+													const args7: [ResultType<number | bigint, number | bigint>] = [found] satisfies [ResultType<number | bigint, number | bigint>];
 													const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 													v10 = Fmt.compose(["binary_search_by gave ", "\n"], args8, [{
 														arg: 0,
@@ -1369,7 +1377,7 @@ function cellsAndSlices(): undefined {
 															const held12: Held = held11;
 															let owned5 = true;
 															const closure5: {
-																"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"] = Closure.owning((value4: number): number => {
 																return value4;
 															}, (): void => {
@@ -1377,7 +1385,7 @@ function cellsAndSlices(): undefined {
 																	dropGlue0(held12);
 																}
 															});
-															let v11!: Result<number, number>;
+															let v11!: ResultType<number, number>;
 															{
 																let unwound9 = false;
 																try {
@@ -1394,13 +1402,13 @@ function cellsAndSlices(): undefined {
 																	}
 																}
 															}
-															const found2: Result<number | bigint, number | bigint> = Result.mapErr(Result.map(v11, (crossed3) => {
+															const found2: ResultType<number | bigint, number | bigint> = Result.mapErr(Result.map(v11, (crossed3) => {
 																return IntegerCrossing.wideHybrid(crossed3);
 															}), (crossed4) => {
 																return IntegerCrossing.wideHybrid(crossed4);
 															});
 															let v12!: Arguments;
-															const args9: [Result<number | bigint, number | bigint>] = [found2] satisfies [Result<number | bigint, number | bigint>];
+															const args9: [ResultType<number | bigint, number | bigint>] = [found2] satisfies [ResultType<number | bigint, number | bigint>];
 															const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 															v12 = Fmt.compose(["binary_search_by_key gave ", "\n"], args10, [{
 																arg: 0,
@@ -1431,7 +1439,7 @@ function cellsAndSlices(): undefined {
 																	let next2: number = next;
 																	let owned6 = true;
 																	const closure6: {
-																		"call"(caller0?: Location, traitCaller?: Location): number;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"] = Closure.owning((): number => {
 																		next2 = I32.add(next2, 1, panicSite18);
 																		return next2;
@@ -1481,7 +1489,7 @@ function cellsAndSlices(): undefined {
 																			const held16: Held = held15;
 																			let owned7 = true;
 																			const closure7: {
-																				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number | bigint;
+																				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 																			}["call"] = Closure.crossed(Closure.owning((index: number | bigint): number | bigint => {
 																				return Usize.mul(index, 2, panicSite19);
 																			}, (): void => {
@@ -1540,7 +1548,7 @@ function cellsAndSlices(): undefined {
 																					const held18: Held = held17;
 																					let owned8 = true;
 																					const closure8: {
-																						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																					}["call"] = Closure.owning((value5: number): number => {
 																						return I32.add(value5, 1, panicSite20);
 																					}, (): void => {
@@ -1753,7 +1761,7 @@ function text(): undefined {
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = Closure.owning((character: string): boolean => {
 				return Char.isAsciiDigit(character);
 			}, (): void => {
@@ -1761,7 +1769,7 @@ function text(): undefined {
 					dropGlue0(held2);
 				}
 			});
-			let v!: Option<number>;
+			let v!: OptionType<number>;
 			{
 				let unwound = false;
 				try {
@@ -1778,11 +1786,11 @@ function text(): undefined {
 					}
 				}
 			}
-			const found: Option<number | bigint> = Option.map(v, (crossed) => {
+			const found: OptionType<number | bigint> = Option.map(v, (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});
 			let v2!: Arguments;
-			const args: [Option<number | bigint>] = [found] satisfies [Option<number | bigint>];
+			const args: [OptionType<number | bigint>] = [found] satisfies [OptionType<number | bigint>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["find gave ", "\n"], args2, [{
 				arg: 0,
@@ -1821,6 +1829,7 @@ function text(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1849,7 +1858,7 @@ function text(): undefined {
 							const held6: Held = held5;
 							let owned3 = true;
 							const closure2: {
-								"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+								"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"] = Closure.owning((character3: string): boolean => {
 								return {
 									...Char.PartialEq,
@@ -1951,18 +1960,18 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseTreeOrInsertWithPanics(): undefined {
-	let tree: BTreeMap<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMap<number, number>;
+	let tree: BTreeMapType<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMapType<number, number>;
 	const held: Held = { 0: "tree or_insert_with panicking" } satisfies Held;
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			const s: BTreeEntry<number, number> = BTreeMap.entry(tree, 1);
+			const s: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((): number => {
 				panicArguments(Fmt.compose(["or_insert_with panics"], [], []), panicSite21);
 			}, (): void => {
@@ -2006,7 +2015,7 @@ export function panicCaseTreeOrInsertWithPanics(): undefined {
 	}
 }
 export function panicCaseAndModifyPanics(): undefined {
-	let tree: BTreeMap<number, number> = BTreeMap.from([[1, 1] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
+	let tree: BTreeMapType<number, number> = BTreeMap.from([[1, 1] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -2014,6 +2023,7 @@ export function panicCaseAndModifyPanics(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2023,12 +2033,12 @@ export function panicCaseAndModifyPanics(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const s: BTreeEntry<number, number> = BTreeMap.entry(tree, 1);
+			const s: BTreeEntryType<number, number> = BTreeMap.entry(tree, 1);
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = Closure.owning((_: Ref<number>): undefined => {
 				panicArguments(Fmt.compose(["and_modify panics"], [], []), panicSite22);
 			}, (): void => {
@@ -2036,7 +2046,7 @@ export function panicCaseAndModifyPanics(): undefined {
 					dropGlue0(held2);
 				}
 			});
-			let v!: BTreeEntry<number, number>;
+			let v!: BTreeEntryType<number, number>;
 			{
 				let unwound = false;
 				try {
@@ -2072,18 +2082,18 @@ export function panicCaseAndModifyPanics(): undefined {
 	}
 }
 export function panicCaseReplaceWithPanics(): undefined {
-	const cell2: RefCell<number> = RefCell.new(1);
+	const cell2: RefCellType<number> = RefCell.new(1);
 	const held: Held = { 0: "replace_with panicking" } satisfies Held;
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			const s: RefCell<number> = cell2;
+			const s: RefCellType<number> = cell2;
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_: Ref<number>): number => {
 				panicArguments(Fmt.compose(["replace_with panics"], [], []), panicSite23);
 			}, (): void => {
@@ -2141,7 +2151,7 @@ export function panicCaseBinarySearchByPanics(): undefined {
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = Closure.owning((_: number): OrderingType => {
 				panicArguments(Fmt.compose(["binary_search_by panics"], [], []), panicSite25);
 			}, (): void => {
@@ -2149,7 +2159,7 @@ export function panicCaseBinarySearchByPanics(): undefined {
 					dropGlue0(held2);
 				}
 			});
-			let v!: Result<number, number>;
+			let v!: ResultType<number, number>;
 			{
 				let unwound = false;
 				try {
@@ -2199,7 +2209,7 @@ export function panicCaseFromFnPanics(): undefined {
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number | bigint;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"] = Closure.crossed(Closure.owning((index: number | bigint): number | bigint => {
 				if (index === 1) {
 					panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite26);
@@ -2276,6 +2286,7 @@ export function panicCaseStrSplitPanics(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2299,11 +2310,12 @@ export function panicCaseStrSplitPanics(): undefined {
 	}
 }
 export function panicCaseDequeRetainPanics(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[], {
+	let deque: VecDequeType<number> = VecDeque.from([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2313,12 +2325,12 @@ export function panicCaseDequeRetainPanics(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const s: VecDeque<number> = deque;
+			const s: VecDequeType<number> = deque;
 			live = false;
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = Closure.owning((_: number): boolean => {
 				panicArguments(Fmt.compose(["deque retain panics"], [], []), panicSite28);
 			}, (): void => {

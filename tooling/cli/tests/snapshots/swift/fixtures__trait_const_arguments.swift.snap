@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -8,15 +8,15 @@ extension crate {
         public protocol Packs {
             associatedtype Value
 
-            associatedtype _Associated9354_Packed
+            associatedtype _Associated9811_Packed
 
-            associatedtype _Associated9354_PackedBound0: RydshiftMirror.DebugWitness where _Associated9354_PackedBound0.Value == Self._Associated9354_Packed
+            associatedtype _Associated9811_PackedBound0: RydshiftMirror.DebugWitness where _Associated9811_PackedBound0.Value == Self._Associated9811_Packed
 
-            static func _drop_Associated9354_Packed(_ param0: _Associated9354_Packed) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9811_Packed(_ param0: _Associated9811_Packed) throws(RydshiftMirror.Panic) -> ()
 
             static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func pack(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated9354_Packed
+            static func pack(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated9811_Packed
 
             static func width(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt
         }
@@ -29,20 +29,20 @@ extension crate {
             }
         }
 
-        public enum Packs__Associated9354_Packed_Glue<Witness: Packs>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated9354_Packed
+        public enum Packs__Associated9811_Packed_Glue<Witness: Packs>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9811_Packed
 
-            public static func drop(_ value: Witness._Associated9354_Packed) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated9354_Packed(value)
+            public static func drop(_ value: Witness._Associated9811_Packed) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9811_Packed(value)
             }
         }
 
-        public protocol Object_Packs<_Associated9354_Packed>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated9354_Packed
+        public protocol Object_Packs<_Associated9811_Packed>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated9811_Packed
 
-            associatedtype _Associated9354_PackedBound0: RydshiftMirror.DebugWitness where _Associated9354_PackedBound0.Value == _Associated9354_Packed
+            associatedtype _Associated9811_PackedBound0: RydshiftMirror.DebugWitness where _Associated9811_PackedBound0.Value == _Associated9811_Packed
 
-            func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9354_Packed
+            func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9811_Packed
 
             func Packs_width() throws(RydshiftMirror.Panic) -> Swift.UInt
 
@@ -65,11 +65,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9354_Packed = ObjectImplWitness._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness._Associated9811_Packed
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness._Associated9811_PackedBound0
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9811_Packed {
                     return try ObjectImplWitness.pack(self.value.value)
                 }
 
@@ -99,11 +99,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9354_Packed = ObjectImplWitness._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness._Associated9811_Packed
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness._Associated9811_PackedBound0
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9811_Packed {
                     return try ObjectImplWitness.pack(self.value.value)
                 }
 
@@ -133,11 +133,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9354_Packed = ObjectImplWitness._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness._Associated9811_Packed
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness._Associated9811_PackedBound0
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> _Associated9811_Packed {
                     return try ObjectImplWitness.pack(self.value)
                 }
 
@@ -157,13 +157,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness>: crate.trait_const_arguments.Packs where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.trait_const_arguments.Object_Packs<ObjectAssociated0>
 
-                public typealias _Associated9354_Packed = ObjectAssociated0
+                public typealias _Associated9811_Packed = ObjectAssociated0
 
-                public static func _drop_Associated9354_Packed(_ param0: _Associated9354_Packed) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated9811_Packed(_ param0: _Associated9811_Packed) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated9354_PackedBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated9811_PackedBound0 = ObjectAssociatedBound0_0
 
                 public static func pack(_ param0: any crate.trait_const_arguments.Object_Packs<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
                     return try param0.Packs_pack()
@@ -190,11 +190,11 @@ extension crate {
         public enum impl0: crate.trait_const_arguments.Packs {
             public typealias Value = crate.trait_const_arguments.Byte
 
-            public typealias _Associated9354_Packed = Swift.Array<Swift.UInt8>
+            public typealias _Associated9811_Packed = Swift.Array<Swift.UInt8>
 
-            public typealias _Associated9354_PackedBound0 = RydshiftMirror.Arrays<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>
+            public typealias _Associated9811_PackedBound0 = RydshiftMirror.Arrays<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>
 
-            public static func _drop_Associated9354_Packed(_ dropped: Swift.Array<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9811_Packed(_ dropped: Swift.Array<Swift.UInt8>) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func _dropValue(_ dropped: crate.trait_const_arguments.Byte) throws(RydshiftMirror.Panic) -> () {
@@ -213,11 +213,11 @@ extension crate {
         public enum impl1: crate.trait_const_arguments.Packs {
             public typealias Value = crate.trait_const_arguments.Byte
 
-            public typealias _Associated9354_Packed = (Swift.UInt8, Swift.UInt8)
+            public typealias _Associated9811_Packed = (Swift.UInt8, Swift.UInt8)
 
-            public typealias _Associated9354_PackedBound0 = RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Integer<Swift.UInt8>.Debug>
+            public typealias _Associated9811_PackedBound0 = RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt8>.Debug, RydshiftMirror.Integer<Swift.UInt8>.Debug>
 
-            public static func _drop_Associated9354_Packed(_ dropped: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9811_Packed(_ dropped: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func _dropValue(_ dropped: crate.trait_const_arguments.Byte) throws(RydshiftMirror.Panic) -> () {
@@ -233,23 +233,23 @@ extension crate {
         }
 
         public static func both<T, Witness1: crate.trait_const_arguments.Packs, Witness2: crate.trait_const_arguments.Packs, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness2.Value == T, DropT.Value == T {
-            let four: Witness1._Associated9354_Packed = try Witness1.pack(value)
+            let four: Witness1._Associated9811_Packed = try Witness1.pack(value)
             var live_four: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let two: Witness2._Associated9354_Packed = try Witness2.pack(value)
+                let two: Witness2._Associated9811_Packed = try Witness2.pack(value)
                 var live_two: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     var value_1: RydshiftMirror.RustString
                     var value_2: RydshiftMirror.Arguments
-                    let args: (Swift.UInt, Swift.UInt, Witness1._Associated9354_Packed, Witness2._Associated9354_Packed) = (try Witness1.width(value), try Witness2.width(value), four, two)
-                    let value_3: Witness1._Associated9354_Packed = args.2
+                    let args: (Swift.UInt, Swift.UInt, Witness1._Associated9811_Packed, Witness2._Associated9811_Packed) = (try Witness1.width(value), try Witness2.width(value), four, two)
+                    let value_3: Witness1._Associated9811_Packed = args.2
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try Witness1._Associated9354_PackedBound0.fmt(value_3, formatter)
+                        return try Witness1._Associated9811_PackedBound0.fmt(value_3, formatter)
                     }
                     let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
-                    let value_4: Witness2._Associated9354_Packed = args.3
+                    let value_4: Witness2._Associated9811_Packed = args.3
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try Witness2._Associated9354_PackedBound0.fmt(value_4, formatter_1)
+                        return try Witness2._Associated9811_PackedBound0.fmt(value_4, formatter_1)
                     }
                     let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
                     let value_6: Swift.UInt = args.0
@@ -267,17 +267,17 @@ extension crate {
                     let result: RydshiftMirror.RustString = value_1
                     if RydshiftMirror.Live.holds(live_two) {
                         live_two = false
-                        try Witness2._drop_Associated9354_Packed(two)
+                        try Witness2._drop_Associated9811_Packed(two)
                     }
                     if RydshiftMirror.Live.holds(live_four) {
                         live_four = false
-                        try Witness1._drop_Associated9354_Packed(four)
+                        try Witness1._drop_Associated9811_Packed(four)
                     }
                     return result
                 } catch let panic {
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_two) {
-                            try Witness2._drop_Associated9354_Packed(two)
+                            try Witness2._drop_Associated9811_Packed(two)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_4)
@@ -286,7 +286,7 @@ extension crate {
             } catch let panic_1 {
                 let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_four) {
-                        try Witness1._drop_Associated9354_Packed(four)
+                        try Witness1._drop_Associated9811_Packed(four)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
@@ -294,7 +294,7 @@ extension crate {
             }
         }
 
-        public static func packed<T, Witness1: crate.trait_const_arguments.Packs, DropT: RydshiftMirror.DropGlue, ConstN: RydshiftMirror.ConstValue>(_ value: T, _ witness1: Witness1.Type, _ N: ConstN.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated9354_Packed where Witness1.Value == T, DropT.Value == T, ConstN.Value == Swift.UInt {
+        public static func packed<T, Witness1: crate.trait_const_arguments.Packs, DropT: RydshiftMirror.DropGlue, ConstN: RydshiftMirror.ConstValue>(_ value: T, _ witness1: Witness1.Type, _ N: ConstN.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated9811_Packed where Witness1.Value == T, DropT.Value == T, ConstN.Value == Swift.UInt {
             return try Witness1.pack(value)
         }
 
@@ -303,7 +303,7 @@ extension crate {
 
             associatedtype Bound1: crate.trait_const_arguments.Packs where Bound1.Value == Value
 
-            static func unpack(_ param0: Self.Bound1._Associated9354_Packed) throws(RydshiftMirror.Panic) -> Swift.UInt32
+            static func unpack(_ param0: Self.Bound1._Associated9811_Packed) throws(RydshiftMirror.Panic) -> Swift.UInt32
         }
 
         public protocol Object_Unpacks: crate.trait_const_arguments.Object_Packs, RydshiftMirror.DynamicLayout {
@@ -328,11 +328,11 @@ extension crate {
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness.Bound1._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness.Bound1._Associated9811_PackedBound0
 
-                public typealias _Associated9354_Packed = ObjectImplWitness.Bound1._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness.Bound1._Associated9811_Packed
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9811_Packed {
                     return try ObjectImplWitness.Bound1.pack(self.value.value)
                 }
 
@@ -364,11 +364,11 @@ extension crate {
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness.Bound1._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness.Bound1._Associated9811_PackedBound0
 
-                public typealias _Associated9354_Packed = ObjectImplWitness.Bound1._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness.Bound1._Associated9811_Packed
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9811_Packed {
                     return try ObjectImplWitness.Bound1.pack(self.value.value)
                 }
 
@@ -400,11 +400,11 @@ extension crate {
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public typealias _Associated9354_PackedBound0 = ObjectImplWitness.Bound1._Associated9354_PackedBound0
+                public typealias _Associated9811_PackedBound0 = ObjectImplWitness.Bound1._Associated9811_PackedBound0
 
-                public typealias _Associated9354_Packed = ObjectImplWitness.Bound1._Associated9354_Packed
+                public typealias _Associated9811_Packed = ObjectImplWitness.Bound1._Associated9811_Packed
 
-                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9354_Packed {
+                public func Packs_pack() throws(RydshiftMirror.Panic) -> Self.Bound1._Associated9811_Packed {
                     return try ObjectImplWitness.Bound1.pack(self.value)
                 }
 
@@ -443,20 +443,20 @@ extension crate {
         }
 
         public static func round_trip<T, Witness1: crate.trait_const_arguments.Unpacks, DropT: RydshiftMirror.DropGlue, ConstN: RydshiftMirror.ConstValue>(_ value: T, _ witness1: Witness1.Type, _ N: ConstN.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == T, DropT.Value == T, ConstN.Value == Swift.UInt {
-            var temporary: Swift.Optional<Witness1.Bound1._Associated9354_Packed> = nil
+            var temporary: Swift.Optional<Witness1.Bound1._Associated9811_Packed> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`(try Witness1.Bound1.pack(value))
                 let result: Swift.UInt32 = try Witness1.unpack(temporary!)
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness1.Bound1._drop_Associated9354_Packed(dropped)
+                    try Witness1.Bound1._drop_Associated9811_Packed(dropped)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped_1) = temporary {
                         temporary = nil
-                        try Witness1.Bound1._drop_Associated9354_Packed(dropped_1)
+                        try Witness1.Bound1._drop_Associated9811_Packed(dropped_1)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -467,24 +467,24 @@ extension crate {
         public protocol Store {
             associatedtype Value
 
-            static func __Associated9375_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt
+            static func __Associated9832_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt
 
-            static func __Associated9375_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt
+            static func __Associated9832_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt
 
             static func buffer<ConstN: RydshiftMirror.ConstValue>(_ param0: Value, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Any where ConstN.Value == Swift.UInt
         }
 
-        public enum Store__Associated9375_Buffer_Glue<Witness0: Store, Const_Own0: RydshiftMirror.ConstValue>: RydshiftMirror.ErasedGlue where Const_Own0.Value == Swift.UInt {
+        public enum Store__Associated9832_Buffer_Glue<Witness0: Store, Const_Own0: RydshiftMirror.ConstValue>: RydshiftMirror.ErasedGlue where Const_Own0.Value == Swift.UInt {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness0.__Associated9375_Buffer_glue(Const_Own0.self)
+                    return Witness0.__Associated9832_Buffer_glue(Const_Own0.self)
             }
         }
 
-        public enum Store__Associated9375_Buffer_Bound0<Witness0: Store, Const_Own0: RydshiftMirror.ConstValue>: RydshiftMirror.ErasedDebug where Const_Own0.Value == Swift.UInt {
+        public enum Store__Associated9832_Buffer_Bound0<Witness0: Store, Const_Own0: RydshiftMirror.ConstValue>: RydshiftMirror.ErasedDebug where Const_Own0.Value == Swift.UInt {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
-                    return Witness0.__Associated9375_Buffer_bound0(Const_Own0.self)
+                    return Witness0.__Associated9832_Buffer_bound0(Const_Own0.self)
             }
         }
 
@@ -507,11 +507,11 @@ extension crate {
         public enum impl4: crate.trait_const_arguments.Store {
             public typealias Value = crate.trait_const_arguments.Bytes
 
-            public static func __Associated9375_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt {
+            public static func __Associated9832_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt {
                 return RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>.self
             }
 
-            public static func __Associated9375_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt {
+            public static func __Associated9832_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt {
                 return RydshiftMirror.Arrays<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.self
             }
 
@@ -532,11 +532,11 @@ extension crate {
         public enum impl5: crate.trait_const_arguments.Store {
             public typealias Value = crate.trait_const_arguments.Words
 
-            public static func __Associated9375_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt {
+            public static func __Associated9832_Buffer_glue<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Const_Own0.Value == Swift.UInt {
                 return RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt16>>.self
             }
 
-            public static func __Associated9375_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt {
+            public static func __Associated9832_Buffer_bound0<Const_Own0: RydshiftMirror.ConstValue>(_ _Own0: Const_Own0.Type) -> any RydshiftMirror.DebugWitness.Type where Const_Own0.Value == Swift.UInt {
                 return RydshiftMirror.Vec<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.self
             }
 
@@ -562,12 +562,12 @@ extension crate {
                     let args: (Any, Any) = (short, long)
                     let value_2: Any = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try crate.trait_const_arguments.Store__Associated9375_Buffer_Bound0<Witness1, crate.trait_const_arguments.const_value_1>.fmt(value_2, formatter)
+                        return try crate.trait_const_arguments.Store__Associated9832_Buffer_Bound0<Witness1, crate.trait_const_arguments.const_value_1>.fmt(value_2, formatter)
                     }
                     let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                     let value_3: Any = args.1
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try crate.trait_const_arguments.Store__Associated9375_Buffer_Bound0<Witness1, crate.trait_const_arguments.const_value_2>.fmt(value_3, formatter_1)
+                        return try crate.trait_const_arguments.Store__Associated9832_Buffer_Bound0<Witness1, crate.trait_const_arguments.const_value_2>.fmt(value_3, formatter_1)
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
                     value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
@@ -575,17 +575,17 @@ extension crate {
                     let result: RydshiftMirror.RustString = value
                     if RydshiftMirror.Live.holds(live_long) {
                         live_long = false
-                        try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_2>.drop(long)
+                        try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_2>.drop(long)
                     }
                     if RydshiftMirror.Live.holds(live_short) {
                         live_short = false
-                        try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_1>.drop(short)
+                        try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_1>.drop(short)
                     }
                     return result
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_long) {
-                            try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_2>.drop(long)
+                            try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_2>.drop(long)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_2)
@@ -594,7 +594,7 @@ extension crate {
             } catch let panic_1 {
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_short) {
-                        try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_1>.drop(short)
+                        try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, crate.trait_const_arguments.const_value_1>.drop(short)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
@@ -611,7 +611,7 @@ extension crate {
                 let args: RydshiftMirror.Tuple1<Any> = RydshiftMirror.Tuple1(temporary!)
                 let value_2: Any = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try crate.trait_const_arguments.Store__Associated9375_Buffer_Bound0<Witness1, ConstN>.fmt(value_2, formatter)
+                    return try crate.trait_const_arguments.Store__Associated9832_Buffer_Bound0<Witness1, ConstN>.fmt(value_2, formatter)
                 }
                 let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
@@ -620,7 +620,7 @@ extension crate {
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = temporary {
                         temporary = nil
-                        try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, ConstN>.drop(dropped)
+                        try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, ConstN>.drop(dropped)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_1)
@@ -628,7 +628,7 @@ extension crate {
             }
             if case .`some`(let dropped) = temporary {
                 temporary = nil
-                try crate.trait_const_arguments.Store__Associated9375_Buffer_Glue<Witness1, ConstN>.drop(dropped)
+                try crate.trait_const_arguments.Store__Associated9832_Buffer_Glue<Witness1, ConstN>.drop(dropped)
             }
             return value
         }

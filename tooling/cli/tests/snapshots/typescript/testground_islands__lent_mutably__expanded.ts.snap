@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
 import { U8, U32, Discriminant } from "@rydshift/mirror";
@@ -9,6 +9,7 @@ export function inAModuleFromAMacro(): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,21 +1,21 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../../fixtures.std-locations.ts";
 import { RustString, Fmt } from "@rydshift/mirror";
-import type { Result, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 export type Label = {
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt(self: Label, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
 }
-export function fmt2(self: Label, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Label, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.outcome(RustString.Display.fmt(self[0], formatter));
 }
-export const impl0 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

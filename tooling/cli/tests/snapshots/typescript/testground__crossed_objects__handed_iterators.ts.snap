@@ -66,11 +66,11 @@ function dropGlue4<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-type Stepper<I> = {
+export type Stepper<I> = {
 	0: I;
 	1: number;
 };
-const Stepper = {
+export const Stepper = {
 	total: function<
 		I,
 		F extends {
@@ -259,6 +259,12 @@ const Stepper = {
 		return Option.map(held, s);
 	}
 };
+export type SummedRecord<Self> = {
+	"summed"(arg0: Self): number;
+};
+export type SummedObjectRecord<Self> = {
+	"summed"(arg0: Self): number;
+};
 export function summed<
 	I,
 	F extends {
@@ -309,6 +315,22 @@ export function summed<
 		}
 	}
 }
+export type StepsRecord<
+	Self,
+	I,
+	F
+> = {
+	"base"(arg0: Self): number;
+	"stepped"(arg0: Self, arg1: I): number;
+};
+export type StepsObjectRecord<
+	Self,
+	I,
+	F
+> = {
+	"base"(arg0: Self): number;
+	"stepped"(arg0: Self, arg1: I): number;
+};
 export function stepped<
 	Self,
 	I,
@@ -336,13 +358,7 @@ export function stepped<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary5: DynBound<Self, {
-	"base"(arg0: Self): number;
-	"stepped"(arg0: Self, arg1: I): number;
-}, {
-	"base"(arg0: Self): number;
-	"stepped"(arg0: Self, arg1: I): number;
-}>, drop0?: (value: Self) => void, drop1?: (value: I) => void, drop2?: (value: F) => void): number {
+}, dictionary5: DynBound<Self, StepsObjectRecord<Self, I, F>, StepsRecord<Self, I, F>>, drop0?: (value: Self) => void, drop1?: (value: I) => void, drop2?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound5 = false;
@@ -481,7 +497,7 @@ export function stepped<
 		}
 	}
 }
-type Tally = {
+export type Tally = {
 	0: number;
 };
 export function base<
@@ -513,6 +529,14 @@ export function base<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): number {
 	return self[0];
 }
+export type AdvanceRecord<Self> = {
+	"advance"(arg0: Self | Ref<Self>): OptionType<number>;
+	"remaining"(arg0: Self): number | bigint;
+};
+export type AdvanceObjectRecord<Self> = {
+	"advance"(arg0: Self | Ref<Self>): OptionType<number>;
+	"remaining"(arg0: Self): number | bigint;
+};
 export function advance<
 	I,
 	F extends {
@@ -624,7 +648,7 @@ export function remaining<
 		});
 	})[0];
 }
-function runAll<
+export function runAll<
 	A,
 	I,
 	F extends {
@@ -809,9 +833,7 @@ function runAll<
 		}
 	}
 }
-function summedOf<T>(value: T, dictionary1: {
-	"summed"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
+export function summedOf<T>(value: T, dictionary1: SummedRecord<T>, drop0?: (value: T) => void): number {
 	let live = true;
 	{
 		let unwound = false;
@@ -839,10 +861,7 @@ function summedOf<T>(value: T, dictionary1: {
 		}
 	}
 }
-function advanced<T>(value: T | Ref<T>, dictionary1: {
-	"advance"(arg0: T | Ref<T>): OptionType<number>;
-	"remaining"(arg0: T): number | bigint;
-}, drop0?: (value: T) => void): OptionType<number> {
+export function advanced<T>(value: T | Ref<T>, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<number> {
 	return dictionary1.advance(value);
 }
 export function iteratedImpls(): undefined {
@@ -862,6 +881,7 @@ export function iteratedImpls(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -912,6 +932,7 @@ export function iteratedImpls(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1006,6 +1027,7 @@ export function iteratedImpls(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1058,6 +1080,7 @@ export function iteratedImpls(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1078,7 +1101,11 @@ export function iteratedImpls(): undefined {
 				});
 			});
 		}
-	}, impl2({
+	}, impl2<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1123,6 +1150,7 @@ export function iteratedImpls(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1170,6 +1198,7 @@ export function iteratedImpls(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1177,7 +1206,11 @@ export function iteratedImpls(): undefined {
 		1: 15
 	} satisfies Stepper<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>>, impl1({
+	}["call"]>>, impl1<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1224,6 +1257,7 @@ export function iteratedImpls(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1235,7 +1269,11 @@ export function iteratedImpls(): undefined {
 	let v7!: Arguments;
 	const args13: [OptionType<number>] = [advanced<Stepper<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>>>(advancing, impl3({
+	}["call"]>>>(advancing, impl3<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1266,7 +1304,11 @@ export function iteratedImpls(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const vt = impl3({
+	const vt = impl3<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1293,7 +1335,7 @@ export function iteratedImpls(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1309,6 +1351,7 @@ export function iteratedImpls(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::handed_iterators::Stepper<alloc::vec::into_iter::IntoIter<testground::crossed_objects::offset::{{closure}}>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1328,7 +1371,7 @@ export function iteratedImpls(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(lent);
@@ -1346,7 +1389,11 @@ export function iteratedImpls(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const vt2 = impl3({
+	const vt2 = impl3<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1373,7 +1420,7 @@ export function iteratedImpls(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1389,6 +1436,7 @@ export function iteratedImpls(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::handed_iterators::Stepper<alloc::vec::into_iter::IntoIter<testground::crossed_objects::offset::{{closure}}>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1408,7 +1456,7 @@ export function iteratedImpls(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shared);
@@ -1462,7 +1510,11 @@ export function iteratedImpls(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const vt3 = impl3({
+	const vt3 = impl3<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1489,7 +1541,7 @@ export function iteratedImpls(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1503,6 +1555,7 @@ export function iteratedImpls(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::offset::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1522,6 +1575,7 @@ export function iteratedImpls(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::handed_iterators::Stepper<alloc::vec::into_iter::IntoIter<testground::crossed_objects::offset::{{closure}}>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1544,7 +1598,7 @@ export function iteratedImpls(): undefined {
 					"remaining"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1558,7 +1612,7 @@ export function iteratedImpls(): undefined {
 					"remaining"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1573,7 +1627,7 @@ export function iteratedImpls(): undefined {
 					"remaining"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1642,11 +1696,25 @@ export function iteratedImpls(): undefined {
 		}
 	}
 }
-type Labels = {};
+export type WeighingRecord<
+	Self,
+	Associated0
+> = {
+	"weight"(arg0: Self, arg1: Associated0): number;
+	readonly Elem_drop?: ((value: Associated0) => void) | undefined;
+};
+export type WeighingObjectRecord<
+	Self,
+	Associated0
+> = {
+	"weight"(arg0: Self, arg1: Associated0): number;
+	readonly Elem_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Labels = {};
 export function weight(self: Labels, elem: RustStringType): number {
 	return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(RustString.len(elem)), "usize"), 2147483647);
 }
-type Packed<
+export type Packed<
 	I,
 	C,
 	Associated0
@@ -1683,10 +1751,7 @@ export function advance2<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary5: {
-	"weight"(arg0: C, arg1: Associated0): number;
-	readonly Elem_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): OptionType<number> {
+}, dictionary5: WeighingRecord<C, Associated0>, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): OptionType<number> {
 	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
 	let s!: Remade<{
 		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1776,10 +1841,7 @@ export function remaining2<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary5: {
-	"weight"(arg0: C, arg1: Associated0): number;
-	readonly Elem_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): number | bigint {
+}, dictionary5: WeighingRecord<C, Associated0>, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): number | bigint {
 	return IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(self[0], dictionary1)), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
@@ -1806,6 +1868,7 @@ export function packed(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1818,7 +1881,11 @@ export function packed(): undefined {
 	let v!: Arguments;
 	const args: [OptionType<number>] = [advanced<Packed<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, Labels, RustStringType>>(packed2, impl5({
+	}["call"]>, Labels, RustStringType>>(packed2, impl5<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], Labels, RustStringType>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1920,7 +1987,11 @@ export function packed(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt = impl5({
+	const vt = impl5<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], Labels, RustStringType>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1947,7 +2018,7 @@ export function packed(): undefined {
 			"remaining"(arg0: unknown): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1961,6 +2032,7 @@ export function packed(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::offset::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1981,6 +2053,7 @@ export function packed(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::handed_iterators::Packed<alloc::vec::into_iter::IntoIter<testground::crossed_objects::offset::{{closure}}>, testground::crossed_objects::handed_iterators::Labels>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2003,7 +2076,7 @@ export function packed(): undefined {
 					"remaining"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -2017,7 +2090,7 @@ export function packed(): undefined {
 					"remaining"(arg0: unknown): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -2208,10 +2281,7 @@ export function impl5<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary5: {
-	"weight"(arg0: C, arg1: Associated0): number;
-	readonly Elem_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): {
+}, dictionary5: WeighingRecord<C, Associated0>, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: C) => void): {
 	"advance"(arg0: Packed<I, C, Associated0> | Ref<Packed<I, C, Associated0>>): OptionType<number>;
 	"remaining"(arg0: Packed<I, C, Associated0>): number | bigint;
 } {

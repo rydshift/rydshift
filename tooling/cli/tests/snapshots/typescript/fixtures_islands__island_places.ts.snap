@@ -1,12 +1,59 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U32, Fmt, print, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, U32, Fmt, print, Island, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 import { beforeMoreCode } from "./island_places/crowded.ts";
 import { inAModuleFromAMacro } from "./island_places/expanded.ts";
-const panicSite0 = Location.at("tooling/fixtures/islands/src/island_places.rs", 39, 20);
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_places.rs", 73, 20);
+const islandCodec0 = Island.lazy<Ruler>(() => {
+	return Island.of<Ruler>({
+		encode: (writer, value) => {
+			Island.u32.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u32.decode(reader) };
+		}
+	});
+});
+export type MeasuredRecord<Self> = {
+	"measured"(arg0: Self, caller0?: LocationType): number;
+};
+export type MeasuredObjectRecord<Self> = {
+	"measured"(arg0: Self, caller0?: LocationType): number;
+};
+export type Ruler = {
+	0: number;
+};
+export const Ruler = { halved: function(self: Ruler): number {
+	const call = Island.begin();
+	islandCodec0.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1785", call);
+	const value2 = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value2;
+} };
+var _Cell: {
+	v: undefined;
+} | undefined;
+function _(): undefined {
+	if (_Cell === void 0) {
+		_Cell = { v: void 0 };
+	}
+	return _Cell.v;
+}
+export function measured(self: Ruler): number {
+	const call = Island.begin();
+	islandCodec0.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1783", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
 var WIDTHCell: {
 	v: number;
 } | undefined;
@@ -24,6 +71,7 @@ function inAConstant(): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -32,12 +80,13 @@ function inAConstant(): number {
 export function after(): undefined {
 	return;
 }
-export function asksForItsCaller(caller0: Location): number {
+export function asksForItsCaller(caller0: LocationType): number {
 	return U32.add(Location.line(caller0), U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -111,6 +160,38 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	let v3!: Arguments;
+	const args5: [number, number] = [measured({ 0: 14 } satisfies Ruler), Ruler.halved({ 0: 14 } satisfies Ruler)] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"measured ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
 	after();
 	return;
 }
+export const impl0 = { measured: (arg0: Ruler, caller0?: LocationType): number => {
+	return measured(arg0);
+} };

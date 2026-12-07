@@ -1,0 +1,15 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum operator_supertraits {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.operator_supertraits.operators.run()
+            try crate.operator_supertraits.ranges.run()
+            try crate.operator_supertraits.views.run()
+            return
+        }
+    }
+}

@@ -1,0 +1,54 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import type { DynBound, Ref, RustStringType } from "@rydshift/mirror";
+import { impl6 } from "../interlinked_records.ts";
+export type EncoderRecord<
+	Self,
+	Associated0
+> = {
+	"number"(arg0: Self | Ref<Self>, arg1: number): Associated0;
+	"record"<F>(arg0: Self | Ref<Self>, arg1: string, arg2: F, dictionary3: FieldsRecord<F>, drop1?: (value: F) => void): Associated0;
+	"tagged"<
+		T,
+		E
+	>(arg0: Self | Ref<Self>, arg1: T, arg2: E, dictionary4: TagRecord<T>, dictionary5: EncodeRecord<E>, drop1?: (value: T) => void, drop2?: (value: E) => void): Associated0;
+	readonly done_0: DynBound<Associated0, ReportObjectRecord<Associated0>, ReportRecord<Associated0>>;
+	readonly Done_drop?: ((value: Associated0) => void) | undefined;
+};
+export type EncodeRecord<Self> = {
+	"encode"<
+		E,
+		Associated0 = unknown
+	>(arg0: Self, arg1: E | Ref<E>, dictionary3: EncoderRecord<E, Associated0>, drop1?: (value: E) => void): Associated0;
+};
+export type FieldsRecord<Self> = {
+	"each"<V>(arg0: Self, arg1: V | Ref<V>, dictionary3: VisitorRecord<V>, drop1?: (value: V) => void): undefined;
+};
+export type VisitorRecord<Self> = {
+	"field"<E>(arg0: Self | Ref<Self>, arg1: string, arg2: E, dictionary3: EncodeRecord<E>, drop1?: (value: E) => void): undefined;
+};
+export type TagRecord<Self> = {
+	"label"<
+		E,
+		Associated0 = unknown
+	>(arg0: Self, arg1: E | Ref<E>, dictionary4: EncoderRecord<E, Associated0>, drop1?: (value: E) => void): RustStringType;
+	readonly report: DynBound<Self, ReportObjectRecord<Self>, ReportRecord<Self>>;
+};
+export type ReportRecord<Self> = {
+	"report"(arg0: Self): RustStringType;
+	"weight"(arg0: Self): number;
+	"visited"<V>(arg0: Self, arg1: V | Ref<V>, dictionary3: VisitorRecord<V>, drop1?: (value: V) => void): undefined;
+};
+export type ReportObjectRecord<Self> = {
+	"report"(arg0: Self): RustStringType;
+	"weight"(arg0: Self): number;
+};
+export function visited<
+	Self,
+	V
+>(self: Self, visitor: V | Ref<V>, dictionary1: ReportRecord<Self>, dictionary3: VisitorRecord<V>, drop0?: (value: Self) => void, drop1?: (value: V) => void): undefined {
+	dictionary3.field(visitor, "weight", dictionary1.weight(self), impl6);
+	return;
+}

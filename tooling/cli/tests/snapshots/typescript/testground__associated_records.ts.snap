@@ -2,14 +2,16 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, Usize, Str, RustString, Fmt, print, Vec, Tuple, RefRecord, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import { U8, U16, Usize, Str, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Tuple, RefRecord, Discriminant, Layouts, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 import { backedBounds } from "./associated_records/backed.ts";
 import { openProjections } from "./associated_records/bagged.ts";
 import { boundedObjects } from "./associated_records/bounded.ts";
+import { chainedEqualities } from "./associated_records/chained.ts";
 import { chartedPlaces } from "./associated_records/charted.ts";
 import { containedObjects } from "./associated_records/contained.ts";
 import { crateBounds } from "./associated_records/crated.ts";
+import { defaultedMethods } from "./associated_records/defaulted.ts";
 import { gluedObjects } from "./associated_records/glued.ts";
 import { heldProjections } from "./associated_records/held.ts";
 import { iteratedBounds } from "./associated_records/iterated.ts";
@@ -25,11 +27,110 @@ import { returnedPlaces } from "./associated_records/returned.ts";
 import { constantRecords } from "./associated_records/shaped.ts";
 import { standardBounds } from "./associated_records/standard.ts";
 import { walkedBounds } from "./associated_records/walked.ts";
-const panicSite0 = Location.at("tooling/testground/src/associated_records.rs", 75, 16);
-const panicSite1 = Location.at("tooling/testground/src/associated_records.rs", 93, 26);
-const panicSite2 = Location.at("tooling/testground/src/associated_records.rs", 99, 26);
+const panicSite0 = Location.at("tooling/testground/src/associated_records.rs", 81, 16);
+const panicSite1 = Location.at("tooling/testground/src/associated_records.rs", 99, 26);
+const panicSite2 = Location.at("tooling/testground/src/associated_records.rs", 105, 26);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-type Tagged<
+function dropGlue0<
+	Name,
+	Value
+>(value: [Name, Value], drop0?: (value: Name) => void, drop1?: (value: Value) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<Value>(value: Value[], drop0?: (value: Value) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<
+	T,
+	U
+>(value: [T, U], drop0?: (value: T) => void, drop1?: (value: U) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped3 = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped4 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped4);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+export type LabelledRecord<
+	Self,
+	Tag,
+	Associated0 extends TypeLambda
+> = {
+	"tag"(arg0: Self): Tag;
+	readonly pair_0: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: LocationType) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		readonly clone: (value: Applied<Associated0, [Value]>, at?: LocationType) => Applied<Associated0, [Value]>;
+	} & {
+		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: LocationType): undefined;
+	};
+	readonly pair_1: <Value>(dictionary1: {
+		readonly clone: (value: Value, at?: LocationType) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
+	}, dictionary2: {
+		"fmt"(value: Value, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated0, [Value]>, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: Applied<Associated0, [Value]>) => void) | undefined) | undefined;
+};
+export type Tagged<
 	Name,
 	Count
 > = {
@@ -50,43 +151,15 @@ export function tag<
 }, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
 	return dictionary2.clone(self[0], panicSite0);
 }
-type Listed = {};
+export type Listed = {};
 export function tag2(self: Listed): number {
 	return 9;
 }
-function shown<
+export function shown<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
->(pair: Applied<Associated0, [number]>, dictionary2: {
-	"tag"(arg0: Paired): Tag;
-	readonly pair_0: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		readonly clone: (value: Applied<Associated0, [Value]>, at?: LocationType) => Applied<Associated0, [Value]>;
-	} & {
-		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: LocationType): undefined;
-	};
-	readonly pair_1: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"fmt"(value: Applied<Associated0, [Value]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}, dictionary3: {
+>(pair: Applied<Associated0, [number]>, dictionary2: LabelledRecord<Paired, Tag, Associated0>, dictionary3: {
 	readonly clone: (value: Tag, at?: LocationType) => Tag;
 } & {
 	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: LocationType): undefined;
@@ -96,57 +169,61 @@ function shown<
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): RustStringType {
 	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated0, [number]>] = [dictionary2.pair_0(U16.Clone, U16.Debug).clone(pair, panicSite1)] satisfies [Applied<Associated0, [number]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary2.pair_1(U16.Clone, U16.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
+	let tmp!: Applied<Associated0, [number]> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Applied<Associated0, [number]> = dictionary2.pair_0(U16.Clone, U16.Debug).clone(pair, panicSite1);
+			tmp = t;
+			const args: [Applied<Associated0, [number]>] = [t] satisfies [Applied<Associated0, [number]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.pair_1(U16.Clone, U16.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					{
+						const glue = dictionary2.Pair_drop?.(void 0);
+						if (glue !== void 0) {
+							glue(tmp);
+						}
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					{
+						const glue = dictionary2.Pair_drop?.(void 0);
+						if (glue !== void 0) {
+							glue(tmp);
+						}
+					}
+				}
+			}
+		}
+	}
 	return v;
 }
-function shownAt<
+export function shownAt<
 	Paired,
 	Tag,
 	Value,
 	Associated0 extends TypeLambda = TypeLambda
->(pair: Applied<Associated0, [Value]>, dictionary3: {
-	"tag"(arg0: Paired): Tag;
-	readonly pair_0: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		readonly clone: (value: Applied<Associated0, [Value]>, at?: LocationType) => Applied<Associated0, [Value]>;
-	} & {
-		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: LocationType): undefined;
-	};
-	readonly pair_1: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"fmt"(value: Applied<Associated0, [Value]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}, dictionary4: {
+>(pair: Applied<Associated0, [Value]>, dictionary3: LabelledRecord<Paired, Tag, Associated0>, dictionary4: {
 	readonly clone: (value: Tag, at?: LocationType) => Tag;
 } & {
 	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: LocationType): undefined;
@@ -164,24 +241,63 @@ function shownAt<
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void, drop2?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated0, [Value]>] = [dictionary3.pair_0(dictionary6, dictionary7).clone(pair, panicSite2)] satisfies [Applied<Associated0, [Value]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary3.pair_1(dictionary6, dictionary7).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
+	let tmp!: Applied<Associated0, [Value]> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Applied<Associated0, [Value]> = dictionary3.pair_0(dictionary6, dictionary7).clone(pair, panicSite2);
+			tmp = t;
+			const args: [Applied<Associated0, [Value]>] = [t] satisfies [Applied<Associated0, [Value]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary3.pair_1(dictionary6, dictionary7).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					{
+						const glue = dictionary3.Pair_drop?.(drop2);
+						if (glue !== void 0) {
+							glue(tmp);
+						}
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					{
+						const glue = dictionary3.Pair_drop?.(drop2);
+						if (glue !== void 0) {
+							glue(tmp);
+						}
+					}
+				}
+			}
+		}
+	}
 	return v;
 }
-type Holder<T> = {
+export type CombinedRecord<
+	Self,
+	Associated0 extends TypeLambda
+> = {
+	"combined"<U>(arg0: Self, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: Applied<Associated0, [U]>) => void) | undefined) | undefined;
+};
+export type Holder<T> = {
 	0: T;
 };
 export function combined<
@@ -190,23 +306,50 @@ export function combined<
 >(self: Holder<T>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): number | bigint {
 	return Layouts.tuple([layout0, layout1]).size;
 }
-function layoutThroughAParameter<
+export function layoutThroughAParameter<
 	C,
 	Associated0 extends TypeLambda = TypeLambda
->(dictionary1: {
-	"combined"<U>(arg0: C, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
-}, layout0: SortLayout, drop0?: (value: C) => void): number | bigint {
+>(dictionary1: CombinedRecord<C, Associated0>, layout0: SortLayout, drop0?: (value: C) => void): number | bigint {
 	return layout0.size;
 }
-function valueThroughAParameter<
+export function valueThroughAParameter<
 	C,
 	Associated0 extends TypeLambda = TypeLambda
->(value: Applied<Associated0, [number]>, dictionary1: {
-	"combined"<U>(arg0: C, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
-}, drop0?: (value: C) => void): Applied<Associated0, [number]> {
-	return value;
+>(value: Applied<Associated0, [number]>, dictionary1: CombinedRecord<C, Associated0>, drop0?: (value: C) => void): Applied<Associated0, [number]> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					{
+						const glue = dictionary1.Output_drop?.(void 0);
+						if (glue !== void 0) {
+							glue(value);
+						}
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					{
+						const glue = dictionary1.Output_drop?.(void 0);
+						if (glue !== void 0) {
+							glue(value);
+						}
+					}
+				}
+			}
+		}
+	}
 }
-function throughParameters(): undefined {
+export function throughParameters(): undefined {
 	const given: [RustStringType, number] = valueThroughAParameter<Holder<RustStringType>, impl2_Output<RustStringType>>([RustString.from("held"), 3] satisfies [RustStringType, number], impl2<RustStringType>({
 		size: 24,
 		align: 8,
@@ -218,6 +361,7 @@ function throughParameters(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -229,6 +373,7 @@ function throughParameters(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -237,6 +382,7 @@ function throughParameters(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u32, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -246,6 +392,7 @@ function throughParameters(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -254,6 +401,7 @@ function throughParameters(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -345,6 +493,8 @@ export function main(): undefined {
 	nestedPlaces();
 	chartedPlaces();
 	backedBounds();
+	chainedEqualities();
+	defaultedMethods();
 	const tagged: Tagged<RustStringType, number> = {
 		0: RustString.from("name"),
 		1: 4
@@ -359,6 +509,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -477,10 +628,16 @@ export function impl0<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: [Name, Value]) => void) | undefined) | undefined;
 } {
 	const record = {
 		tag: (arg0: Tagged<Name, Count>): Name => {
 			return tag<Name, Count>(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		Pair_drop: <Value>(drop?: (value: Value) => void): ((value: [Name, Value]) => void) | undefined => {
+			return (value: [Name, Value]): void => {
+				dropGlue0(value, drop0, drop);
+			};
 		},
 		pair_0: <Value>(dictionary5: {
 			readonly clone: (value: Value, at?: LocationType) => Value;
@@ -528,6 +685,11 @@ export const impl1 = {
 	tag: (arg0: Listed): number => {
 		return tag2(arg0);
 	},
+	Pair_drop: <Value>(drop_2?: (value: Value) => void): ((value: Value[]) => void) | undefined => {
+		return (value: Value[]): void => {
+			dropGlue1(value, drop_2);
+		};
+	},
 	pair_0: <Value>(dictionary1: {
 		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
@@ -563,10 +725,18 @@ export interface impl2_Output<T> extends TypeLambda {
 	readonly target: [T, this["arguments"][0]];
 }
 export function impl2<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"combined"<U>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U) => void): number | bigint;
+	"combined"<U_>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U_) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: [T, U]) => void) | undefined) | undefined;
 } {
-	const record2 = { combined: <U>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U) => void): number | bigint => {
-		return combined(arg0, layout0, required0, drop0, drop1);
-	} };
+	const record2 = {
+		combined: <U>(arg0: Holder<T>, required0: SortLayout, drop1?: (value: U) => void): number | bigint => {
+			return combined(arg0, layout0, required0, drop0, drop1);
+		},
+		Output_drop: <U>(drop_3?: (value: U) => void): ((value: [T, U]) => void) | undefined => {
+			return (value: [T, U]): void => {
+				dropGlue2(value, drop0, drop_3);
+			};
+		}
+	};
 	return record2;
 }

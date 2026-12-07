@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, print, unwinding } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 function dropGlue0<Item>(value: Holder<Item>, drop0?: (value: Item) => void): void {
 	{
 		const dropped = value[0];
@@ -12,6 +12,20 @@ function dropGlue0<Item>(value: Holder<Item>, drop0?: (value: Item) => void): vo
 		}
 	}
 }
+export type HasItemRecord<
+	Self,
+	Associated0
+> = {
+	"item"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type HasItemObjectRecord<
+	Self,
+	Associated0
+> = {
+	"item"(arg0: Self): Associated0;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 type Holder<Item> = {
 	0: Item;
 };
@@ -36,10 +50,7 @@ export function item<Item>(self: Holder<Item>, drop0?: (value: Item) => void): n
 function read<
 	Value,
 	Associated0 = unknown
->(value: Value, dictionary1: {
-	"item"(arg0: Value): Associated0;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Value) => void): Associated0 {
+>(value: Value, dictionary1: HasItemRecord<Value, Associated0>, drop0?: (value: Value) => void): Associated0 {
 	let live = true;
 	{
 		let unwound = false;
@@ -69,7 +80,7 @@ function read<
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [number] = [read<Holder<RustString>, number>({ 0: RustString.from("held") } satisfies Holder<RustString>, impl0<RustString>())] satisfies [number];
+	const args: [number] = [read<Holder<RustStringType>, number>({ 0: RustString.from("held") } satisfies Holder<RustStringType>, impl0<RustStringType>())] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -89,7 +100,7 @@ export function impl0<Item>(drop0?: (value: Item) => void): {
 	"item"(arg0: Holder<Item>): number;
 	readonly Item_drop?: ((value: number) => void) | undefined;
 } {
-	const record = { item: (arg0: Holder<Item>) => {
+	const record = { item: (arg0: Holder<Item>): number => {
 		return item<Item>(arg0, drop0);
 	} };
 	return record;

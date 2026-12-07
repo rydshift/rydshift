@@ -28,7 +28,7 @@ const panicSite20 = Location.at("tooling/testground/src/programs_text.rs", 137, 
 const panicSite21 = Location.at("tooling/testground/src/programs_text.rs", 137, 35);
 const panicSite22 = Location.at("tooling/testground/src/programs_text.rs", 137, 86);
 const panicSite23 = Location.at("tooling/testground/src/programs_text.rs", 197, 25);
-type TextStats = {
+export type TextStats = {
 	lines: number | bigint;
 	words: number | bigint;
 	characters: number | bigint;
@@ -38,7 +38,7 @@ type TextStats = {
 	punctuation: number | bigint;
 	frequencies: HashMapType<RustStringType, number | bigint, RandomStateType>;
 };
-const TextStats = {
+export const TextStats = {
 	analyze: function(text: string): TextStats {
 		const field: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Str.lines(text), void 0, panicSite0));
 		const field2: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Str.chars(text), void 0, panicSite1));
@@ -69,7 +69,7 @@ const TextStats = {
 			const rawWord: string = item2;
 			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
-			})), pointed$[crate]_233957, "keeps"));
+			})), pointed$[crate]_246133, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				stats.words = Usize.add(stats.words, 1, panicSite6);
 				const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
@@ -96,6 +96,7 @@ const TextStats = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&str, usize)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -118,6 +119,7 @@ const TextStats = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&str, usize)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -144,6 +146,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -163,6 +166,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -183,6 +187,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -204,6 +209,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -226,6 +232,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -249,6 +256,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -273,6 +281,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -305,6 +314,7 @@ export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, Fm
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&std::collections::hash::map::HashMap<alloc::string::String, usize>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -341,13 +351,14 @@ export function default_(): TextStats {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "(alloc::string::String, usize)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}, HashMap.WIDE).default() satisfies HashMapType<RustStringType, number | bigint, RandomStateType>
 	} satisfies TextStats;
 }
-function lineSummary(text: string): [number | bigint, RustStringType, number | bigint][] {
+export function lineSummary(text: string): [number | bigint, RustStringType, number | bigint][] {
 	return Iter.collectVec(Iter.filterMap(IntegerCrossing.iterator(Iter.enumerate(Str.lines(text)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -378,12 +389,13 @@ function lineSummary(text: string): [number | bigint, RustStringType, number | b
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(usize, alloc::string::String, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function renderReport(stats: TextStats): RustStringType {
+export function renderReport(stats: TextStats): RustStringType {
 	const rows: [string, number | bigint][] = TextStats.sortedWords(stats);
 	const wordWidth: number | bigint = Usize.max(Option.unwrapOr(Iter.max(Iter.map(Vec.iter(rows), (parameter: [string, number | bigint]): number | bigint => {
 		let word!: string;
@@ -598,7 +610,7 @@ function renderReport(stats: TextStats): RustStringType {
 	Result.unwrap(RustString.writeString(s4, v4), FmtError.Debug, panicSite17);
 	return output;
 }
-function initials(name: string): RustStringType {
+export function initials(name: string): RustStringType {
 	return RustString.collectChars(Iter.flatMap<string, ToUppercaseType, string>(Iter.filterMap(Iter.filter(Str.split(name, [
 		"-",
 		" ",
@@ -607,9 +619,9 @@ function initials(name: string): RustStringType {
 		return !Str.isEmpty(part);
 	}), (part2: string): OptionType<string> => {
 		return Iter.next(Str.chars(part2));
-	}), pointed$[crate]_234337, "keeps"));
+	}), pointed$[crate]_246513, "keeps"));
 }
-function concordance(text: string): [RustStringType, (number | bigint)[]][] {
+export function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 	let positions: HashMapType<RustStringType, (number | bigint)[], RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
@@ -624,6 +636,7 @@ function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -642,13 +655,14 @@ function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 			const rawWord: string = item3;
 			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
 				return !Char.isAlphanumeric(ch);
-			})), pointed$[crate]_234378, "keeps"));
+			})), pointed$[crate]_246554, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				const lineNumbers: (number | bigint)[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number | bigint>({
 					size: 8,
 					align: 8,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "usize",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -679,6 +693,7 @@ function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -696,13 +711,14 @@ function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	return rows;
 }
-function wrapWords(text: string, width: number | bigint): RustStringType[] {
+export function wrapWords(text: string, width: number | bigint): RustStringType[] {
 	let lines: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -714,6 +730,7 @@ function wrapWords(text: string, width: number | bigint): RustStringType[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -749,7 +766,7 @@ function wrapWords(text: string, width: number | bigint): RustStringType[] {
 	}
 	return lines;
 }
-function characterSamples(text: string): [string, string][] {
+export function characterSamples(text: string): [string, string][] {
 	return Iter.collectVec(Iter.map(Iter.filter(Str.chars(text), (ch: string): boolean => {
 		return !Char.isWhitespace(ch);
 	}), (ch2: string): [string, string] => {
@@ -789,12 +806,13 @@ function characterSamples(text: string): [string, string][] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(char, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function statistics(): undefined {
+export function statistics(): undefined {
 	const text: string = "  Rust makes systems programming practical.\nRust makes correctness visible!\n\nΚαλημέρα κόσμε — café costs €5.\nCrab 🦀 says: Rust, rust, RUST.  ";
 	const stats: TextStats = TextStats.analyze(text);
 	let v!: Arguments;
@@ -1043,6 +1061,7 @@ function statistics(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1095,7 +1114,7 @@ function statistics(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_234865), (part: string): boolean => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_247041), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), void 0, {
 		size: 16,
@@ -1108,6 +1127,7 @@ function statistics(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1141,6 +1161,7 @@ function statistics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1202,27 +1223,27 @@ export const impl0 = { fmt: (arg0: TextStats, arg1: FormatterType): ResultType<u
 export const impl1 = { default: (): TextStats => {
 	return default_();
 } };
-const pointed$[crate]_233957: {
+const pointed$[crate]_246133: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:233957", pointed$[crate]_233957);
-const pointed$[crate]_234337: {
+Island.registerValue("[crate]:246133", pointed$[crate]_246133);
+const pointed$[crate]_246513: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToUppercaseType;
 }["call"] = (argument0_: string): ToUppercaseType => {
 	return Char.toUppercase(argument0_);
 };
-Island.registerValue("[crate]:234337", pointed$[crate]_234337);
-const pointed$[crate]_234378: {
+Island.registerValue("[crate]:246513", pointed$[crate]_246513);
+const pointed$[crate]_246554: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:234378", pointed$[crate]_234378);
-const pointed$[crate]_234865: {
+Island.registerValue("[crate]:246554", pointed$[crate]_246554);
+const pointed$[crate]_247041: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return Str.trim(argument0_);
 };
-Island.registerValue("[crate]:234865", pointed$[crate]_234865);
+Island.registerValue("[crate]:247041", pointed$[crate]_247041);

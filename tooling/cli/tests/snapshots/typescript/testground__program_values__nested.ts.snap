@@ -97,7 +97,7 @@ function dropGlue7<F>(value: [F, number], drop0?: (value: F) => void): void {
 		}
 	}
 }
-type Step = {
+export type Step = {
 	by: number;
 };
 export function fmt(self: Step, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -118,12 +118,22 @@ export function callMut(self: Step, arguments_: [number]): number {
 export function call(self: Step, arguments_: [number]): number {
 	return U32.saturatingAdd(arguments_[0], self.by);
 }
+export type GroupedRecord<Self> = {
+	"split"(arg0: Self): Self[];
+	"paired"(arg0: Self): [Self, number];
+	"checked"(arg0: Self, arg1: number): ResultType<Self, Self>;
+	"boxed"(arg0: Self): Self;
+	"merged"(arg0: Self[]): Self;
+	"growAll"(arg0: Self[]): undefined;
+	"swapIn"(arg0: Self | Ref<Self>, arg1: Ref<OptionType<Self>>): undefined;
+};
 export function split(self: Step): Step[] {
 	return Vec.made([{ by: self.by } satisfies Step, { by: 1 } satisfies Step] satisfies Step[], {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -162,17 +172,9 @@ export function swapIn(self: Step, slot: Ref<OptionType<Step>>): undefined {
 	slot.v = value;
 	return;
 }
-function grouped<F extends {
+export function grouped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(function_: F, dictionary2: {
-	"split"(arg0: F): F[];
-	"paired"(arg0: F): [F, number];
-	"checked"(arg0: F, arg1: number): ResultType<F, F>;
-	"boxed"(arg0: F): F;
-	"merged"(arg0: F[]): F;
-	"growAll"(arg0: F[]): undefined;
-	"swapIn"(arg0: F | Ref<F>, arg1: Ref<OptionType<F>>): undefined;
-}, drop0?: (value: F) => void): number[] {
+}["call"]>(function_: F, dictionary2: GroupedRecord<F>, drop0?: (value: F) => void): number[] {
 	let live = true;
 	{
 		let unwound12 = false;
@@ -191,6 +193,7 @@ function grouped<F extends {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -498,12 +501,21 @@ function grouped<F extends {
 		}
 	}
 }
+export type BundleRecord<
+	Self,
+	Associated0
+> = {
+	"many"(arg0: Self): Associated0;
+	"total"(arg0: Associated0): number;
+	readonly Many_drop?: ((value: Associated0) => void) | undefined;
+};
 export function many(self: Step): Step[] {
 	return Vec.made([impl1.clone(self), { by: U32.saturatingAdd(self.by, 1) } satisfies Step] satisfies Step[], {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -514,16 +526,12 @@ export function total(many2: Step[]): number {
 		return U32.saturatingAdd(total2, step.by);
 	});
 }
-function bundled<
+export function bundled<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
->(function_: F, dictionary2: {
-	"many"(arg0: F): Associated0;
-	"total"(arg0: Associated0): number;
-	readonly Many_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): number {
+>(function_: F, dictionary2: BundleRecord<F, Associated0>, drop0?: (value: F) => void): number {
 	let tmp!: Associated0 | undefined;
 	{
 		let unwound = false;
@@ -561,7 +569,7 @@ export function add(self: Step, more: Step[]): OptionType<Step> {
 		}) } satisfies Step;
 	});
 }
-function added<F extends {
+export function added<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, more: F[], dictionary2: {
 	readonly add: (left: F, right: F[], at?: LocationType) => OptionType<F>;
@@ -677,18 +685,20 @@ export function eq3(self: Step, other: OptionType<Step>): boolean {
 		return step.by === self2.by;
 	});
 }
-function compared<F extends {
+export function compared<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, other: OptionType<F>, dictionary2: {
 	readonly eq: (left: F, right: number, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: F): undefined;
 }, dictionary3: {
 	readonly partialCmp: (left: F, right: number, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
 	readonly eq: (left: F, right: OptionType<F>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: F): undefined;
 }, drop0?: (value: F) => void): [boolean, boolean, boolean] {
 	{
 		let unwound = false;
@@ -720,12 +730,13 @@ export function into(self: Step): Step[] {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function converted<F extends {
+export function converted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly from: (value: F[], at?: LocationType) => F;
@@ -749,6 +760,7 @@ function converted<F extends {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -818,7 +830,7 @@ function converted<F extends {
 		}
 	}
 }
-type Hop = {
+export type Hop = {
 	at: number;
 };
 export function fmt2(self: Hop, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -878,7 +890,7 @@ export function count(self: Hop): number | bigint {
 	print(v);
 	return 2;
 }
-function hopped<F extends {
+export function hopped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly next: (iterator: F, caller0?: LocationType) => OptionType<F>;
@@ -1000,7 +1012,7 @@ function hopped<F extends {
 		}
 	}
 }
-type Pairing = {
+export type Pairing = {
 	left: number;
 };
 export function fmt3(self: Pairing, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1022,7 +1034,7 @@ export function next2(self: Pairing): OptionType<[Pairing, number]> {
 		return [{ left: self.left } satisfies Pairing, self.left] satisfies [Pairing, number];
 	});
 }
-function pairedItems<F extends {
+export function pairedItems<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly next: (iterator: F, caller0?: LocationType) => OptionType<[F, number]>;
@@ -1237,6 +1249,7 @@ function pairedItems<F extends {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1262,7 +1275,7 @@ function pairedItems<F extends {
 		}
 	}
 }
-type Spread = {
+export type Spread = {
 	by: number;
 };
 export function fmt4(self: Spread, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1286,12 +1299,13 @@ export function intoIter(self: Spread): ArrayIter<Spread> {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Spread",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 }
-function spread<
+export function spread<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1445,6 +1459,7 @@ function spread<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1540,6 +1555,7 @@ export function nestedInOtherTypes(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1565,6 +1581,7 @@ export function nestedInOtherTypes(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1683,6 +1700,7 @@ export function nestedInOtherTypes(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::nested::Step",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, Option, Tuple, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/fixtures/src/item_values.rs", 65, 1);
 const panicSite1 = Location.at("tooling/fixtures/src/item_values.rs", 66, 1);
@@ -26,7 +26,7 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function clone(self: Point): Point {
@@ -45,7 +45,7 @@ type Frame = {
 	cells: number[];
 	scale: number;
 };
-export function fmt2(self: Frame, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Frame, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Frame", [
 		"origin",
 		"size",
@@ -77,12 +77,12 @@ export function clone2(self: Frame): Frame {
 	} satisfies Frame;
 }
 type Profile = {
-	name: RustString;
-	tags: RustString[];
+	name: RustStringType;
+	tags: RustStringType[];
 	frame: Frame;
 	level: number;
 };
-export function fmt3(self: Profile, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Profile, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Profile", [
 		"name",
 		"tags",
@@ -171,6 +171,7 @@ function EMPTY(): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -205,7 +206,7 @@ type Meters = {
 const Meters = { doubled: function(self: Meters): number {
 	return I32.mul(self[0], 2, panicSite0);
 } };
-export function fmt4(self: Meters, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
 }
 type Seconds = {
@@ -214,11 +215,11 @@ type Seconds = {
 const Seconds = { doubled: function(self: Seconds): number {
 	return I32.mul(self[0], 2, panicSite1);
 } };
-export function fmt5(self: Seconds, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Seconds, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Seconds", [self[0]], [I32.Debug]);
 }
-export function fmt6(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt6(self: Meters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -238,8 +239,8 @@ export function fmt6(self: Meters, formatter: Formatter): Result<undefined, FmtE
 export function eq2(self: Meters, other: Meters): boolean {
 	return I32.rem(self[0], 10, panicSite0) === I32.rem(other[0], 10, panicSite0);
 }
-export function fmt7(self: Seconds, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt7(self: Seconds, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -285,6 +286,14 @@ export function CORNER(): Point {
 	}
 	return CORNERCell.v;
 }
+export type ShapeRecord<Self> = {
+	readonly BOUNDS: () => [number, number];
+	readonly START: () => Point;
+};
+export type ShapeObjectRecord<Self> = {
+	readonly BOUNDS: () => [number, number];
+	readonly START: () => Point;
+};
 type Square = {};
 var BOUNDSCell: {
 	v: [number, number];
@@ -307,10 +316,7 @@ export function START(): Point {
 	}
 	return STARTCell.v;
 }
-function boundsOf<S>(dictionary1: {
-	readonly BOUNDS: () => [number, number];
-	readonly START: () => Point;
-}, drop0?: (value: S) => void): [number, number] {
+function boundsOf<S>(dictionary1: ShapeRecord<S>, drop0?: (value: S) => void): [number, number] {
 	let bounds: [number, number] = dictionary1.BOUNDS().slice() as [number, number];
 	bounds[0] = U32.add(bounds[0], 1, panicSite2);
 	return bounds;
@@ -468,8 +474,8 @@ function structUpdate(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const s: RustString = RustString.from("ann");
-	const s2: RustString[] = Vec.made([RustString.from("a")] satisfies RustString[], {
+	const s: RustStringType = RustString.from("ann");
+	const s2: RustStringType[] = Vec.made([RustString.from("a")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -480,6 +486,7 @@ function structUpdate(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -500,7 +507,7 @@ function structUpdate(): undefined {
 		} satisfies Frame,
 		level: 1
 	} satisfies Profile;
-	const field4: RustString = RustString.from("bob");
+	const field4: RustStringType = RustString.from("bob");
 	const field5: number = 2;
 	const base5: Profile = impl11.clone(first);
 	const copy11: Frame = base5.frame;
@@ -585,11 +592,11 @@ function structUpdate(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString, RustString, number] = [
+	const args15: [RustStringType, RustStringType, number] = [
 		second.name,
 		third.name,
 		U8.add(second.level, third.level, panicSite6)
-	] satisfies [RustString, RustString, number];
+	] satisfies [RustStringType, RustStringType, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], RustString.Display.fmt),
 		Fmt.arg(args15[1], RustString.Display.fmt),
@@ -883,13 +890,13 @@ function constants(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let names: Option<RustString>[] = Array.from({ length: 2 }, () => {
+	let names: OptionType<RustStringType>[] = Array.from({ length: 2 }, () => {
 		return NO_NAME();
 	});
-	const value: Option<RustString> = some(RustString.from("set"));
+	const value: OptionType<RustStringType> = some(RustString.from("set"));
 	Vec.indexMut(names, IntegerCrossing.narrowHybrid(1), panicSite12).v = value;
 	let v7!: Arguments;
-	const args13: [Option<RustString>[]] = [names] satisfies [Option<RustString>[]];
+	const args13: [OptionType<RustStringType>[]] = [names] satisfies [OptionType<RustStringType>[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Option.Debug(RustString.Debug)).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["names = ", "\n"], args14, [{
 		arg: 0,
@@ -973,7 +980,7 @@ function constants(): undefined {
 	print(v8);
 	return;
 }
-function NO_NAME(): Option<RustString> {
+function NO_NAME(): OptionType<RustStringType> {
 	return null;
 }
 function macroImpls(): undefined {
@@ -1304,23 +1311,23 @@ function associated(): undefined {
 	return;
 }
 function nestedOptions(): undefined {
-	const outer: Option<Option<number>> = some(some(1));
-	let copy: Option<Option<number>> = outer;
-	let inner!: Ref<Option<number>>;
-	let patternValue: Ref<Option<Option<number>>> = ref(() => {
+	const outer: OptionType<OptionType<number>> = some(some(1));
+	let copy: OptionType<OptionType<number>> = outer;
+	let inner!: Ref<OptionType<number>>;
+	let patternValue: Ref<OptionType<OptionType<number>>> = ref(() => {
 		return copy;
-	}, (value: Option<Option<number>>) => {
+	}, (value: OptionType<OptionType<number>>) => {
 		copy = value;
 	});
 	if (true && patternValue.v !== null && (inner = ref(() => {
-		return unwrapSome<Option<number>>(patternValue.v);
-	}, (value2: Option<number>) => {
+		return unwrapSome<OptionType<number>>(patternValue.v);
+	}, (value2: OptionType<number>) => {
 		return patternValue.v = some(value2);
 	}), true)) {
 		inner.v = null;
 	}
 	let v!: Arguments;
-	const args: [Option<Option<number>>, Option<Option<number>>] = [outer, copy] satisfies [Option<Option<number>>, Option<Option<number>>];
+	const args: [OptionType<OptionType<number>>, OptionType<OptionType<number>>] = [outer, copy] satisfies [OptionType<OptionType<number>>, OptionType<OptionType<number>>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args[1], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"nested = ",
@@ -1348,22 +1355,22 @@ function nestedOptions(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let other: Option<Option<number>> = outer;
+	let other: OptionType<OptionType<number>> = outer;
 	let number_!: Ref<number>;
-	let patternValue2: Ref<Option<Option<number>>> = ref(() => {
+	let patternValue2: Ref<OptionType<OptionType<number>>> = ref(() => {
 		return other;
-	}, (value3: Option<Option<number>>) => {
+	}, (value3: OptionType<OptionType<number>>) => {
 		other = value3;
 	});
-	if (true && patternValue2.v !== null && true && unwrapSome<Option<number>>(patternValue2.v) !== null && (number_ = ref(() => {
-		return unwrapSome<number>(unwrapSome<Option<number>>(patternValue2.v));
+	if (true && patternValue2.v !== null && true && unwrapSome<OptionType<number>>(patternValue2.v) !== null && (number_ = ref(() => {
+		return unwrapSome<number>(unwrapSome<OptionType<number>>(patternValue2.v));
 	}, (value4: number) => {
 		return patternValue2.v = some(some(value4));
 	}), true)) {
 		number_.v = I32.add(number_.v, 1, panicSite16);
 	}
 	let v2!: Arguments;
-	const args3: [Option<Option<number>>, Option<Option<number>>] = [outer, other] satisfies [Option<Option<number>>, Option<Option<number>>];
+	const args3: [OptionType<OptionType<number>>, OptionType<OptionType<number>>] = [outer, other] satisfies [OptionType<OptionType<number>>, OptionType<OptionType<number>>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args3[1], Option.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"nested = ",
@@ -1401,10 +1408,10 @@ export function main(): undefined {
 	nestedOptions();
 	return;
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Point, _at?: Location) => {
+export const impl2 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Point): Point => {
@@ -1414,13 +1421,13 @@ export const impl3 = { clone: (value: Point): Point => {
 		y: copy.y
 	} satisfies Point;
 } };
-export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Frame, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Frame, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl8 = { clone: (arg0: Frame, _at?: Location) => {
+export const impl8 = { clone: (arg0: Frame, _at?: LocationType): Frame => {
 	return clone2(arg0);
 } };
 export const impl9 = { clone: (value: Frame): Frame => {
@@ -1436,28 +1443,28 @@ export const impl9 = { clone: (value: Frame): Frame => {
 		scale: copy2.scale
 	} satisfies Frame;
 } };
-export const impl10 = { fmt: (arg0: Profile, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Profile, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl11 = { clone: (arg0: Profile, _at?: Location) => {
+export const impl11 = { clone: (arg0: Profile, _at?: LocationType): Profile => {
 	return clone3(arg0);
 } };
-export const impl12 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl13 = { fmt: (arg0: Seconds, arg1: Formatter) => {
+export const impl13 = { fmt: (arg0: Seconds, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl14 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl14 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl15 = { eq: (arg0: Meters, arg1: Meters, _at?: Location) => {
+export const impl15 = { eq: (arg0: Meters, arg1: Meters, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl17 = { fmt: (arg0: Seconds, arg1: Formatter) => {
+export const impl17 = { fmt: (arg0: Seconds, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
-export const impl18 = { eq: (arg0: Seconds, arg1: Seconds, _at?: Location) => {
+export const impl18 = { eq: (arg0: Seconds, arg1: Seconds, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
 export const impl21 = {

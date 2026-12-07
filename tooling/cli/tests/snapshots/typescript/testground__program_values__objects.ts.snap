@@ -3,10 +3,11 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, RustString, Fmt, Dyn, Closure, print, unwinding, deref, Discriminant, Layouts, Location } from "@rydshift/mirror";
-import type { DynType, DynBound, Arguments, Argument, Ref, FormatterType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, Ref, FormatterType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_3, impl1, call } from "../program_values.ts";
 import { impl0 as impl0_2 } from "./described.ts";
 import type { Adder } from "../program_values.ts";
+import type { DescribedRecord } from "./described.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/objects.rs", 44, 29);
 const panicSite1 = Location.at("tooling/testground/src/program_values/objects.rs", 45, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -19,7 +20,41 @@ function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-type Holder<F> = {
+export type ShownRecord<
+	Self,
+	F
+> = {
+	"shown"(arg0: Self, dictionary4: {
+		"fmt"(value: F, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}): RustStringType;
+	"described"<Associated0 = unknown>(arg0: Self, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
+	"clonedApplied"(arg0: Self, arg1: number, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"applied"(arg0: Self, arg1: number): number;
+};
+export type ShownObjectRecord<
+	Self,
+	F
+> = {
+	"shown"(arg0: Self, dictionary4: {
+		"fmt"(value: F, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}): RustStringType;
+	"described"<Associated0 = unknown>(arg0: Self, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
+	"clonedApplied"(arg0: Self, arg1: number, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"applied"(arg0: Self, arg1: number): number;
+};
+export type Holder<F> = {
 	0: F;
 };
 export function shown<F extends {
@@ -52,26 +87,7 @@ export function described<
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
->(self: Holder<F>, dictionary2: {
-	"described"(arg0: F): RustStringType;
-	"part"(arg0: F): Associated0;
-	"bumped"(arg0: F | Ref<F>): undefined;
-	"doubled"(arg0: F): F;
-	"fresh"(): F;
-	"labelled"(arg0: F): RustStringType;
-	readonly KIND: () => string;
-	readonly Debug: {
-		"fmt"(value: F, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly part_0: {
-		"fmt"(value: Associated0, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): RustStringType {
+>(self: Holder<F>, dictionary2: DescribedRecord<F, Associated0>, drop0?: (value: F) => void): RustStringType {
 	return dictionary2.described(self[0]);
 }
 export function clonedApplied<F extends {
@@ -108,7 +124,7 @@ export function applied<F extends {
 }["call"]>(self: Holder<F>, value: number, drop0?: (value: F) => void): number {
 	return self[0](value, panicSite2, Location.stdAt(stdSite0));
 }
-function made<F extends {
+export function made<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"shown"(arg0: unknown, dictionary4: {
@@ -116,26 +132,7 @@ function made<F extends {
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}): RustStringType;
-	"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
-		"described"(arg0: F): RustStringType;
-		"part"(arg0: F): Associated0;
-		"bumped"(arg0: F | Ref<F>): undefined;
-		"doubled"(arg0: F): F;
-		"fresh"(): F;
-		"labelled"(arg0: F): RustStringType;
-		readonly KIND: () => string;
-		readonly Debug: {
-			"fmt"(value: F, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_0: {
-			"fmt"(value: Associated0, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly Part_drop?: ((value: Associated0) => void) | undefined;
-	}): RustStringType;
+	"described"<Associated0 = unknown>(arg0: unknown, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
 	"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
 		readonly clone: (value: F, at?: LocationType) => F;
 	} & {
@@ -149,26 +146,7 @@ function made<F extends {
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		}): RustStringType;
-		"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
-			"described"(arg0: F): RustStringType;
-			"part"(arg0: F): Associated0;
-			"bumped"(arg0: F | Ref<F>): undefined;
-			"doubled"(arg0: F): F;
-			"fresh"(): F;
-			"labelled"(arg0: F): RustStringType;
-			readonly KIND: () => string;
-			readonly Debug: {
-				"fmt"(value: F, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-			readonly part_0: {
-				"fmt"(value: Associated0, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-			readonly Part_drop?: ((value: Associated0) => void) | undefined;
-		}): RustStringType;
+		"described"<Associated0 = unknown>(arg0: unknown, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
 		"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
 			readonly clone: (value: F, at?: LocationType) => F;
 		} & {
@@ -177,7 +155,7 @@ function made<F extends {
 		"applied"(arg0: unknown, arg1: number): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -191,26 +169,7 @@ function made<F extends {
 				} & {
 					readonly trustedRandomAccess?: boolean | undefined;
 				}): RustStringType;
-				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
-					"described"(arg0: F): RustStringType;
-					"part"(arg0: F): Associated0;
-					"bumped"(arg0: F | Ref<F>): undefined;
-					"doubled"(arg0: F): F;
-					"fresh"(): F;
-					"labelled"(arg0: F): RustStringType;
-					readonly KIND: () => string;
-					readonly Debug: {
-						"fmt"(value: F, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					};
-					readonly part_0: {
-						"fmt"(value: Associated0, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					};
-					readonly Part_drop?: ((value: Associated0) => void) | undefined;
-				}): RustStringType;
+				"described"<Associated0 = unknown>(arg0: unknown, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
 				"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
 					readonly clone: (value: F, at?: LocationType) => F;
 				} & {
@@ -224,26 +183,7 @@ function made<F extends {
 					} & {
 						readonly trustedRandomAccess?: boolean | undefined;
 					}): RustStringType;
-					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: {
-						"described"(arg0: F): RustStringType;
-						"part"(arg0: F): Associated0;
-						"bumped"(arg0: F | Ref<F>): undefined;
-						"doubled"(arg0: F): F;
-						"fresh"(): F;
-						"labelled"(arg0: F): RustStringType;
-						readonly KIND: () => string;
-						readonly Debug: {
-							"fmt"(value: F, formatter: FormatterType): unknown;
-						} & {
-							readonly trustedRandomAccess?: boolean | undefined;
-						};
-						readonly part_0: {
-							"fmt"(value: Associated0, formatter: FormatterType): unknown;
-						} & {
-							readonly trustedRandomAccess?: boolean | undefined;
-						};
-						readonly Part_drop?: ((value: Associated0) => void) | undefined;
-					}): RustStringType;
+					"described"<Associated0 = unknown>(arg0: unknown, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
 					"clonedApplied"(arg0: unknown, arg1: number, dictionary4: {
 						readonly clone: (value: F, at?: LocationType) => F;
 					} & {
@@ -252,7 +192,7 @@ function made<F extends {
 					"applied"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -265,6 +205,7 @@ function made<F extends {
 					hidesNiche: false,
 					copy: false,
 					freeze: [layout0],
+					dropFree: [layout0],
 					name: [
 						"testground::program_values::objects::Holder<",
 						layout0,
@@ -376,7 +317,7 @@ export function madeIntoObjects(): undefined {
 			"applied"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = (((made as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, {
@@ -384,6 +325,7 @@ export function madeIntoObjects(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::program_values::Adder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -454,7 +396,7 @@ export function madeIntoObjects(): undefined {
 			"applied"(arg0: unknown, arg1: number): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -529,7 +471,7 @@ export function madeIntoObjects(): undefined {
 					"applied"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made2);
@@ -607,7 +549,7 @@ export function madeIntoObjects(): undefined {
 					"applied"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made2);
@@ -689,7 +631,7 @@ export function madeIntoObjects(): undefined {
 					"applied"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made2);
@@ -769,7 +711,7 @@ export function madeIntoObjects(): undefined {
 					"applied"(arg0: unknown, arg1: number): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made2);
@@ -860,26 +802,7 @@ export function impl0<F extends {
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}): RustStringType;
-	"described"<Associated0 = unknown>(arg0: Holder<F>, dictionary4: {
-		"described"(arg0: F): RustStringType;
-		"part"(arg0: F): Associated0;
-		"bumped"(arg0: F | Ref<F>): undefined;
-		"doubled"(arg0: F): F;
-		"fresh"(): F;
-		"labelled"(arg0: F): RustStringType;
-		readonly KIND: () => string;
-		readonly Debug: {
-			"fmt"(value: F, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly part_0: {
-			"fmt"(value: Associated0, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly Part_drop?: ((value: Associated0) => void) | undefined;
-	}): RustStringType;
+	"described"<Associated0 = unknown>(arg0: Holder<F>, dictionary4: DescribedRecord<F, Associated0>): RustStringType;
 	"clonedApplied"(arg0: Holder<F>, arg1: number, dictionary4: {
 		readonly clone: (value: F, at?: LocationType) => F;
 	} & {
@@ -895,26 +818,7 @@ export function impl0<F extends {
 		}): RustStringType => {
 			return shown<F>(arg0, dictionary2, drop0);
 		},
-		described: <Associated0 = unknown>(arg0: Holder<F>, dictionary2: {
-			"described"(arg0: F): RustStringType;
-			"part"(arg0: F): Associated0;
-			"bumped"(arg0: F | Ref<F>): undefined;
-			"doubled"(arg0: F): F;
-			"fresh"(): F;
-			"labelled"(arg0: F): RustStringType;
-			readonly KIND: () => string;
-			readonly Debug: {
-				"fmt"(value: F, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-			readonly part_0: {
-				"fmt"(value: Associated0, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-			readonly Part_drop?: ((value: Associated0) => void) | undefined;
-		}): RustStringType => {
+		described: <Associated0 = unknown>(arg0: Holder<F>, dictionary2: DescribedRecord<F, Associated0>): RustStringType => {
 			return described<F, Associated0>(arg0, dictionary2, drop0);
 		},
 		clonedApplied: (arg0: Holder<F>, arg1: number, dictionary2: {

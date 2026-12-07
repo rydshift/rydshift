@@ -1,0 +1,196 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U32, Str, Fmt, format, print, Island, panicLiteral, ref, deref, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_failures.rs", 20, 9);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_failures.rs", 39, 1);
+const islandCodec0 = Island.lazy<Found>(() => {
+	return Island.of<Found>({
+		encode: (writer, value) => {
+			if (value.tag === "Word") {
+				Island.writeVariant(writer, 0);
+				Island.text.encode(writer, value[0]);
+			} else {
+				Island.writeVariant(writer, 1);
+				Island.u32.encode(writer, value[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Found>(reader, [(reader2) => {
+				return {
+					tag: "Word",
+					0: Island.text.decode(reader2)
+				};
+			}, (reader3) => {
+				return {
+					tag: "Number",
+					0: Island.u32.decode(reader3)
+				};
+			}]);
+		}
+	});
+});
+export type Found = {
+	readonly tag: "Word";
+	0: string;
+} | {
+	readonly tag: "Number";
+	0: number;
+};
+export function fmt(self: Found, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: string;
+	if (!matched && true && self.tag === "Word" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Word", [__self0], [Str.Debug]);
+	}
+	let __self0_2!: number;
+	if (!matched && true && self.tag === "Number" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0_2], [U32.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export type FailureRecord<Self> = {
+	"said"(arg0: string, caller0?: LocationType): Self;
+	"found"(arg0: Found, caller0?: LocationType): Self;
+};
+export function found<Self>(found3: Found, dictionary1: FailureRecord<Self>, drop0?: (value: Self) => void): Self {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [Found] = [found3] satisfies [Found];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return dictionary1.said(v, panicSite0);
+}
+export type Complaint = {
+	0: string;
+};
+export function fmt2(self: Complaint, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Complaint", [self[0]], [Str.Debug]);
+}
+export function said(message: string): Complaint {
+	return { 0: message } satisfies Complaint;
+}
+export function found2(found3: Found): Complaint {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [Found] = [found3] satisfies [Found];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["found ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return { 0: v } satisfies Complaint;
+}
+export function complained<Failed>(word: string, dictionary1: FailureRecord<Failed>, drop0?: (value: Failed) => void): Failed {
+	const forwarded = (argument0_: string): Failed => {
+		return dictionary1.said(argument0_, panicSite1);
+	};
+	const forwarded2 = (argument0_3: Found): Failed => {
+		return dictionary1.found(argument0_3, panicSite1);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.string.decode(input);
+		Island.finish(input);
+		Island.proxyOwned(held, output, forwarded(argument0_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = islandCodec0.decode(input2);
+		Island.finish(input2);
+		Island.proxyOwned(held, output2, forwarded2(argument0_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Failed, Failed | Ref<Failed>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.text.encode(call, word);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1831", call);
+		const value3 = Island.proxyMoved(held, answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = [complained<Complaint>("twelve", impl2)[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [complained<Complaint>("12", impl2)[0]] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export const impl0 = { fmt: (arg0: Found, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Complaint, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = {
+	said: (arg0: string, caller0?: LocationType): Complaint => {
+		return said(arg0);
+	},
+	found: (arg0: Found, caller0?: LocationType): Complaint => {
+		return found2(arg0);
+	}
+};

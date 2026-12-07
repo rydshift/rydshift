@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, U8, U64, Usize, Bool, Atomic, AtomicOrdering, Fmt, print, some, Result, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, AtomicType, AtomicOrderingType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, AtomicType, AtomicOrderingType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/atomics_one_thread.rs", 63, 80);
 const panicSite1 = Location.at("tooling/fixtures/src/atomics_one_thread.rs", 67, 70);
 var COUNTERCell: {
@@ -91,7 +91,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, number>, Result<number, number>] = [Atomic.compareExchange(byte, 10, 7, AtomicOrdering.AcqRel, AtomicOrdering.Acquire), Atomic.compareExchangeWeak(byte, 10, 9, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed)] satisfies [Result<number, number>, Result<number, number>];
+	const args7: [ResultType<number, number>, ResultType<number, number>] = [Atomic.compareExchange(byte, 10, 7, AtomicOrdering.AcqRel, AtomicOrdering.Acquire), Atomic.compareExchangeWeak(byte, 10, 9, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed)] satisfies [ResultType<number, number>, ResultType<number, number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U8.Debug, U8.Debug).fmt), Fmt.arg(args7[1], Result.Debug(U8.Debug, U8.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -351,9 +351,9 @@ export function main(): undefined {
 	print(v8);
 	let updated: AtomicType<number> = Atomic.new(4, I16);
 	let v9!: Arguments;
-	const args17: [Result<number, number>] = [Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): Option<number> => {
+	const args17: [ResultType<number, number>] = [Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): OptionType<number> => {
 		return some(I16.add(value, 2, panicSite0));
-	})] satisfies [Result<number, number>];
+	})] satisfies [ResultType<number, number>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(I16.Debug, I16.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -385,9 +385,9 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Result<number, number>] = [Atomic.tryUpdate(updated, AtomicOrdering.Release, AtomicOrdering.Relaxed, (_: number): Option<number> => {
+	const args21: [ResultType<number, number>] = [Atomic.tryUpdate(updated, AtomicOrdering.Release, AtomicOrdering.Relaxed, (_: number): OptionType<number> => {
 		return null;
-	})] satisfies [Result<number, number>];
+	})] satisfies [ResultType<number, number>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(I16.Debug, I16.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,

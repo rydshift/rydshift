@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_debug.rs", 42, 51);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_debug.rs", 55, 30);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_debug.rs", 81, 36);
@@ -11,19 +11,19 @@ const panicSite3 = Location.at("tooling/fixtures/src/iterator_debug.rs", 139, 36
 export type Holder<I> = {
 	items: I;
 };
-export function fmt<I>(self: Holder<I>, f: Formatter, dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+export function fmt<I>(self: Holder<I>, f: FormatterType, dictionary1: {
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: I) => void): Result<undefined, FmtError> {
+}, drop0?: (value: I) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
 }
 function show<I>(name: string, value: I, dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -126,6 +126,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -163,6 +164,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -234,7 +236,7 @@ export function main(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[]), (value3: number): Option<number> => {
+	] satisfies number[]), (value3: number): OptionType<number> => {
 		return I32.rem(value3, 2, panicSite1) === 0 ? some(value3) : null;
 	});
 	show<FilterMapIter<number, number>>("filter_map", filteredMap, IterDebug.filterMap({
@@ -507,19 +509,19 @@ export function main(): undefined {
 		}),
 		trustedRandomAccess: true
 	});
-	const strings: RustString[] = [RustString.from("one"), RustString.from("two")] satisfies RustString[];
-	let cloned: MapIter<RustString, RustString> = Iter.cloned(Vec.iter(strings), RustString.Clone);
-	show<MapIter<RustString, RustString>>("cloned", cloned, {
+	const strings: RustStringType[] = [RustString.from("one"), RustString.from("two")] satisfies RustStringType[];
+	let cloned: MapIter<RustStringType, RustStringType> = Iter.cloned(Vec.iter(strings), RustString.Clone);
+	show<MapIter<RustStringType, RustStringType>>("cloned", cloned, {
 		...IterDebug.cloned({
-			...IterDebug.sliceIter<RustString>(RustString.Debug),
+			...IterDebug.sliceIter<RustStringType>(RustString.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
 	});
 	Iter.next(cloned);
-	show<MapIter<RustString, RustString>>("cloned stepped", cloned, {
+	show<MapIter<RustStringType, RustStringType>>("cloned stepped", cloned, {
 		...IterDebug.cloned({
-			...IterDebug.sliceIter<RustString>(RustString.Debug),
+			...IterDebug.sliceIter<RustStringType>(RustString.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -527,19 +529,19 @@ export function main(): undefined {
 	return;
 }
 export function impl0<I>(dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): {
-	"fmt"(value: Holder<I>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<I>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Holder<I>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
 	} };
 	return record;

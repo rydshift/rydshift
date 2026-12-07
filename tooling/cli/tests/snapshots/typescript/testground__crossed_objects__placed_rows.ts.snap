@@ -31,12 +31,28 @@ function dropGlue1<F>(value: F[][], drop0?: (value: F) => void): void {
 		dropGlue2(element, drop0);
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_80482(by);
+	return closureOf$[crate]_85528(by);
 }
-type Plain = {
+export type ShelverRecord<
+	Self,
+	F
+> = {
+	"shelve"(arg0: Self, arg1: F[][], arg2: F): undefined;
+	"rotate"(arg0: Self, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: Self, arg1: F[][]): OptionType<F[]>;
+};
+export type ShelverObjectRecord<
+	Self,
+	F
+> = {
+	"shelve"(arg0: Self, arg1: F[][], arg2: F): undefined;
+	"rotate"(arg0: Self, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: Self, arg1: F[][]): OptionType<F[]>;
+};
+export type Plain = {
 	0: number;
 };
 export function shelve<F extends {
@@ -63,7 +79,7 @@ export function shelve<F extends {
 				Vec.push(s3, Vec.made([function_] satisfies F[], layout0));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			Vec.push(rows, Vec.made(Vec.new(), layout0) satisfies F[]);
 			const last: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(rows)), 1, panicSite0);
@@ -140,7 +156,7 @@ export function first<F extends {
 	Vec.insert(rows, IntegerCrossing.narrowHybrid(0), Vec.made(Vec.new(), layout0) satisfies F[], panicSite2);
 	return Vec.first(rows);
 }
-function applied<F extends {
+export function applied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(rows: F[][] | SliceMut<F[]>, value: number, drop0?: (value: F) => void): number[][] {
 	return Iter.collectVec(Iter.map(Vec.iter(rows), (row: F[]): number[] => {
@@ -151,6 +167,7 @@ function applied<F extends {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -166,12 +183,13 @@ function applied<F extends {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function shelved<F extends {
+export function shelved<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -184,7 +202,7 @@ function shelved<F extends {
 		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, rows: F[][], function_: F, more: F, drop0?: (value: F) => void): number[][] {
@@ -210,7 +228,7 @@ function shelved<F extends {
 									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = shelver;
@@ -227,7 +245,7 @@ function shelved<F extends {
 									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(s);
@@ -244,7 +262,7 @@ function shelved<F extends {
 									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(shelver);
@@ -308,7 +326,7 @@ function shelved<F extends {
 		}
 	}
 }
-function rotated<F extends {
+export function rotated<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -321,7 +339,7 @@ function rotated<F extends {
 		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, queue: VecDequeType<F>, function_: F, drop0?: (value: F) => void): undefined {
@@ -343,7 +361,7 @@ function rotated<F extends {
 					"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(shelver);
@@ -370,7 +388,7 @@ function rotated<F extends {
 		}
 	}
 }
-function madeShelver<F extends {
+export function madeShelver<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(start: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -383,7 +401,7 @@ function madeShelver<F extends {
 		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -398,7 +416,7 @@ function madeShelver<F extends {
 			"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -410,6 +428,7 @@ function madeShelver<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_rows::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -431,6 +450,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -444,6 +464,7 @@ export function placedRows(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_rows::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -459,6 +480,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -467,6 +489,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -485,6 +508,7 @@ export function placedRows(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<testground::crossed_objects::placed_rows::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -511,6 +535,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -519,6 +544,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -530,6 +556,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -543,6 +570,7 @@ export function placedRows(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::placed_rows::Plain",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -562,6 +590,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -610,7 +639,7 @@ export function placedRows(): undefined {
 			}["call"][]>;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = madeShelver<{
@@ -620,6 +649,7 @@ export function placedRows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -634,6 +664,7 @@ export function placedRows(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -646,6 +677,7 @@ export function placedRows(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::placed_rows::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -662,6 +694,7 @@ export function placedRows(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<testground::crossed_objects::placed_rows::step::{{closure}}>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -697,7 +730,7 @@ export function placedRows(): undefined {
 					}["call"][]>;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made);
@@ -736,7 +769,7 @@ export function placedRows(): undefined {
 					}["call"][]>;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made);
@@ -796,7 +829,7 @@ export function placedRows(): undefined {
 					}["call"][]>;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made);
@@ -811,6 +844,7 @@ export function placedRows(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -862,19 +896,19 @@ export function impl0<F extends {
 	};
 	return record;
 }
-const closureOf$[crate]_80482 = (by2: number): {
+const closureOf$[crate]_85528 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:80482", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:85528", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:80482", Island.of<[number]>({
+Island.registerClosure("[crate]:85528", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_80482);
+}), closureOf$[crate]_85528);

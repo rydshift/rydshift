@@ -1,28 +1,52 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Fmt, print, Io, Vec, Result, Discriminant, VecDeque, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, IoWriteRecord } from "@rydshift/mirror";
+import { U8, Usize, Fmt, print, Io, Vec, unwinding, Result, Discriminant, VecDeque, Iter } from "@rydshift/mirror";
+import type { IoError, ResultType, Arguments, Argument, Ref, VecDequeType, IoWriteRecord } from "@rydshift/mirror";
 function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
-	return Result.unwrapOr(dictionary1.write(out, [
+	const operand: ResultType<number | bigint, IoError> = dictionary1.write(out, [
 		97,
 		98,
 		99
-	]), 0);
+	]);
+	const operand2: number | bigint = 0;
+	let v!: number | bigint;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrapOr(operand, operand2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (operand.ok) {} else {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (operand.ok) {} else {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	return v;
 }
 export function main(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([120].slice(), {
+	let deque: VecDequeType<number> = VecDeque.from([120].slice(), {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [number | bigint] = [fill<VecDeque<number>>(deque, Io.VecDequeWrite)] satisfies [number | bigint];
+	const args: [number | bigint] = [fill<VecDequeType<number>>(deque, Io.VecDequeWrite)] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -42,6 +66,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

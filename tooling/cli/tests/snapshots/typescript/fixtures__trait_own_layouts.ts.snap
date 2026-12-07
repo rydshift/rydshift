@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, print, Island, Vec, some, unwinding, Tuple, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, SortLayout, Glue } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, SortLayout, Glue, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 32, 37);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 37, 14);
 const panicSite2 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 39, 27);
@@ -21,7 +21,7 @@ const panicSite11 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 128
 type Logged = {
 	0: number;
 };
-export function fmt(self: Logged, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Logged, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Logged", [self[0]], [U32.Debug]);
 }
 export function clone(self: Logged): Logged {
@@ -34,7 +34,7 @@ export function eq(self: Logged, other: Logged): boolean {
 export function assertFieldsAreEq(self: Logged): undefined {
 	return;
 }
-export function partialCmp(self: Logged, other: Logged): Option<OrderingType> {
+export function partialCmp(self: Logged, other: Logged): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Logged, other: Logged): OrderingType {
@@ -69,53 +69,56 @@ export function cmp(self: Logged, other: Logged): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
+export type RankingRecord<Self> = {
+	"values"(arg0: Self, caller0?: LocationType): number[];
+	"ranked"<K>(arg0: Self, arg1: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
+	}["call"], dictionary4: {
+		readonly cmp: (left: K, right: K) => OrderingType;
+	}, dictionary5: {
+		readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
+	}, dictionary6: {
+		readonly eq: (left: K, right: K, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: K): undefined;
+	}, dictionary7: {
+		readonly clone: (value: K) => K;
+	}, dictionary8: {
+		readonly clone: (value: K, at?: LocationType) => K;
+	} & {
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
+	}, dictionary9: {
+		"fmt"(value: K, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout, required1: SortLayout, caller0?: LocationType, drop1?: Glue<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
+	}["call"]>): [K, number][];
+};
 export function ranked<
 	Self,
 	K,
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
 	}["call"]
->(self: Self, key: F, dictionary1: {
-	"values"(arg0: Self, caller0?: Location): number[];
-	"ranked"<K>(arg0: Self, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"], dictionary4: {
-		readonly cmp: (left: K, right: K) => OrderingType;
-	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
-	}, dictionary6: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}, dictionary7: {
-		readonly clone: (value: K) => K;
-	}, dictionary8: {
-		readonly clone: (value: K, at?: Location) => K;
-	} & {
-		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
-	}, dictionary9: {
-		"fmt"(value: K, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"]>): [K, number][];
-}, dictionary4: {
+>(self: Self, key: F, dictionary1: RankingRecord<Self>, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
-	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary6: {
-	readonly eq: (left: K, right: K, at?: Location) => boolean;
+	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
-	readonly clone: (value: K, at?: Location) => K;
+	readonly clone: (value: K, at?: LocationType) => K;
 } & {
-	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 }, dictionary9: {
-	"fmt"(value: K, formatter: Formatter): unknown;
+	"fmt"(value: K, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: Self) => void, drop1?: (value: F) => void): [K, number][] {
@@ -147,6 +150,7 @@ export function ranked<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -156,6 +160,7 @@ export function ranked<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -194,24 +199,25 @@ export function values2(self: Overriding): number[] {
 export function ranked2<
 	K,
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
 	}["call"]
 >(self: Overriding, key: F, dictionary2: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: K, right: K, at?: Location) => boolean;
+	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
 }, dictionary5: {
 	readonly clone: (value: K) => K;
 }, dictionary6: {
-	readonly clone: (value: K, at?: Location) => K;
+	readonly clone: (value: K, at?: LocationType) => K;
 } & {
-	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 }, dictionary7: {
-	"fmt"(value: K, formatter: Formatter): unknown;
+	"fmt"(value: K, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: F) => void): [K, number][] {
@@ -225,6 +231,7 @@ export function ranked2<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +243,7 @@ export function ranked2<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -263,6 +271,7 @@ export function ranked2<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -284,32 +293,7 @@ export function ranked2<
 		}
 	}
 }
-function throughBound<R>(ranking: R, dictionary1: {
-	"values"(arg0: R, caller0?: Location): number[];
-	"ranked"<K>(arg0: R, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"], dictionary4: {
-		readonly cmp: (left: K, right: K) => OrderingType;
-	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
-	}, dictionary6: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}, dictionary7: {
-		readonly clone: (value: K) => K;
-	}, dictionary8: {
-		readonly clone: (value: K, at?: Location) => K;
-	} & {
-		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
-	}, dictionary9: {
-		"fmt"(value: K, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"]>): [K, number][];
-}, layout0: SortLayout, drop0?: (value: R) => void): [Logged, number][] {
+function throughBound<R>(ranking: R, dictionary1: RankingRecord<R>, layout0: SortLayout, drop0?: (value: R) => void): [Logged, number][] {
 	return dictionary1.ranked(ranking, (value: number): Logged => {
 		return { 0: U32.rem(value, 7, panicSite4) } satisfies Logged;
 	}, impl8, impl7, {
@@ -320,13 +304,14 @@ function throughBound<R>(ranking: R, dictionary1: {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, Layouts.identified(Layouts.laid({
 		size: 0,
 		align: 1
-	}, true, true, [
+	}, true, true, true, [
 		"fixtures::trait_own_layouts::through_bound<",
 		layout0,
 		">::{{closure}}"
@@ -336,49 +321,25 @@ function handedOn<
 	R,
 	K,
 	Parameter2 extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
 	}["call"]
->(ranking: R, key: Parameter2, dictionary3: {
-	"values"(arg0: R, caller0?: Location): number[];
-	"ranked"<K>(arg0: R, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"], dictionary4: {
-		readonly cmp: (left: K, right: K) => OrderingType;
-	}, dictionary5: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
-	}, dictionary6: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}, dictionary7: {
-		readonly clone: (value: K) => K;
-	}, dictionary8: {
-		readonly clone: (value: K, at?: Location) => K;
-	} & {
-		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
-	}, dictionary9: {
-		"fmt"(value: K, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
-	}["call"]>): [K, number][];
-}, dictionary4: {
+>(ranking: R, key: Parameter2, dictionary3: RankingRecord<R>, dictionary4: {
 	readonly cmp: (left: K, right: K) => OrderingType;
 }, dictionary5: {
-	readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary6: {
-	readonly eq: (left: K, right: K, at?: Location) => boolean;
+	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
 }, dictionary7: {
 	readonly clone: (value: K) => K;
 }, dictionary8: {
-	readonly clone: (value: K, at?: Location) => K;
+	readonly clone: (value: K, at?: LocationType) => K;
 } & {
-	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 }, dictionary9: {
-	"fmt"(value: K, formatter: Formatter): unknown;
+	"fmt"(value: K, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: R) => void, drop1?: (value: Parameter2) => void): [K, number][] {
@@ -443,6 +404,7 @@ function values3(): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -452,7 +414,7 @@ export function main(): undefined {
 	const plain: Plain = { 0: values3() } satisfies Plain;
 	let v!: Arguments;
 	const args: [[Logged, number][]] = [ranked<Plain, Logged, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 	}["call"]>(plain, (value: number): Logged => {
 		return { 0: U32.rem(value, 5, panicSite8) } satisfies Logged;
 	}, impl9, impl8, impl7, {
@@ -463,6 +425,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -492,6 +455,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::trait_own_layouts::Plain",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -511,7 +475,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [[[Logged, number], number][]] = [handedOn<Plain, [Logged, number], {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): [Logged, number];
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): [Logged, number];
 	}["call"]>(plain, (value2: number): [Logged, number] => {
 		return [{ 0: U32.rem(value2, 3, panicSite9) } satisfies Logged, U8.cast(value2, "u32")] satisfies [Logged, number];
 	}, impl9, Tuple.Ord<[Logged, number]>([impl8, U8.Ord]), Tuple.PartialOrd<[Logged, number]>([impl7, U8.PartialOrd]), {
@@ -528,6 +492,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(fixtures::trait_own_layouts::Logged, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -536,6 +501,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::main::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -556,7 +522,7 @@ export function main(): undefined {
 	const overriding: Overriding = { 0: values3() } satisfies Overriding;
 	let v4!: Arguments;
 	const args7: [[Logged, number][]] = [ranked2<Logged, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 	}["call"]>(overriding, (value3: number): Logged => {
 		return { 0: U32.rem(value3, 4, panicSite10) } satisfies Logged;
 	}, impl8, impl7, {
@@ -567,6 +533,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -596,6 +563,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::trait_own_layouts::Overriding",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -615,9 +583,9 @@ export function main(): undefined {
 	print(v5);
 	const taken: {
 		"call"(arg0: Plain, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
-		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = pointed$[crate]_332968;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
+	}["call"] = pointed$[crate]_345417;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -635,7 +603,7 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [[Logged, number][]] = [handedOn<Overriding, Logged, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 	}["call"]>(overriding, (value4: number): Logged => {
 		return { 0: U32.div(value4, 3, panicSite11) } satisfies Logged;
 	}, impl10, impl8, impl7, {
@@ -646,6 +614,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -654,6 +623,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::main::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -673,94 +643,96 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-export const impl0 = { fmt: (arg0: Logged, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Logged, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Logged, _at?: Location) => {
+export const impl2 = { clone: (arg0: Logged, _at?: LocationType): Logged => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Logged): Logged => {
 	const copy: Logged = value;
 	return { 0: copy[0] } satisfies Logged;
 } };
-export const impl5 = { eq: (arg0: Logged, arg1: Logged, _at?: Location) => {
+export const impl5 = { eq: (arg0: Logged, arg1: Logged, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Logged, arg1: Logged, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Logged, arg1: Logged, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Logged, arg1: Logged) => {
+export const impl8 = { cmp: (arg0: Logged, arg1: Logged): OrderingType => {
 	return cmp(arg0, arg1);
 } };
 export const impl9 = {
-	values: (arg0: Plain, caller0?: Location) => {
+	values: (arg0: Plain, caller0?: LocationType): number[] => {
 		return values(arg0);
 	},
 	ranked: <
 		K,
 		F extends {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
 		}["call"]
 	>(arg0: Plain, arg1: F, dictionary2: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary4: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
+		readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: K): undefined;
 	}, dictionary5: {
 		readonly clone: (value: K) => K;
 	}, dictionary6: {
-		readonly clone: (value: K, at?: Location) => K;
+		readonly clone: (value: K, at?: LocationType) => K;
 	} & {
-		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 	}, dictionary7: {
-		"fmt"(value: K, formatter: Formatter): unknown;
+		"fmt"(value: K, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop0?: (value: F) => void): [K, number][] => {
+	}, required0: SortLayout, required1: SortLayout, caller0?: LocationType, drop0?: (value: F) => void): [K, number][] => {
 		return ranked<Plain, K, F>(arg0, arg1, impl9, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, void 0, drop0);
 	}
 };
 export const impl10 = {
-	values: (arg0: Overriding, caller0?: Location) => {
+	values: (arg0: Overriding, caller0?: LocationType): number[] => {
 		return values2(arg0);
 	},
 	ranked: <
 		K,
 		F extends {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): K;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
 		}["call"]
 	>(arg0: Overriding, arg1: F, dictionary2: {
 		readonly cmp: (left: K, right: K) => OrderingType;
 	}, dictionary3: {
-		readonly partialCmp: (left: K, right: K, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: K, right: K, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary4: {
-		readonly eq: (left: K, right: K, at?: Location) => boolean;
+		readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: K): undefined;
 	}, dictionary5: {
 		readonly clone: (value: K) => K;
 	}, dictionary6: {
-		readonly clone: (value: K, at?: Location) => K;
+		readonly clone: (value: K, at?: LocationType) => K;
 	} & {
-		"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+		"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 	}, dictionary7: {
-		"fmt"(value: K, formatter: Formatter): unknown;
+		"fmt"(value: K, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout, required1: SortLayout, caller0?: Location, drop0?: (value: F) => void): [K, number][] => {
+	}, required0: SortLayout, required1: SortLayout, caller0?: LocationType, drop0?: (value: F) => void): [K, number][] => {
 		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
 	}
 };
-Island.registerValue("[crate]:9540", bySix);
-const pointed$[crate]_332968: {
+Island.registerValue("[crate]:10175", bySix);
+const pointed$[crate]_345417: {
 	"call"(arg0: Plain, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
-	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
+	}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
 }["call"] = (argument0: Plain, argument1: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 }["call"]): [Logged, number][] => {
 	return impl9.ranked(argument0, argument1, impl8, impl7, {
 		...impl5,
@@ -770,6 +742,7 @@ const pointed$[crate]_332968: {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -784,9 +757,10 @@ const pointed$[crate]_332968: {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fn(u32) -> fixtures::trait_own_layouts::Logged",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, void 0);
 };
-Island.registerValue("[crate]:332968", pointed$[crate]_332968);
+Island.registerValue("[crate]:345417", pointed$[crate]_345417);

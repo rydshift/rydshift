@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Closure, print, panicArguments, unwinding, continued, continueUnwinding, Tuple, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Remade } from "@rydshift/mirror";
+import type { Arguments, Argument, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 11, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 14, 14);
 const panicSite2 = Location.at("tooling/fixtures/src/closure_tuple_clones.rs", 25, 5);
@@ -167,7 +167,7 @@ export function main(): undefined {
 		try {
 			live3 = false;
 			const make = (values2: [Loud, Loud, Loud]): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number => {
@@ -177,7 +177,7 @@ export function main(): undefined {
 						dropGlue1(values2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [[Loud, Loud, Loud]] = Tuple.Clone<[[Loud, Loud, Loud]]>([Tuple.Clone<[Loud, Loud, Loud]>([
 						impl0,
@@ -192,16 +192,16 @@ export function main(): undefined {
 				});
 			};
 			const closure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(values);
 			let live4 = true;
 			{
 				let unwound6 = false;
 				try {
 					const copy: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = Closure.cloneRemade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>().clone(closure);
 					let live5 = true;
 					{
@@ -238,7 +238,7 @@ export function main(): undefined {
 							print(v);
 							live4 = false;
 							const closure2: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = closure;
 							Closure.drop(closure2);
 							let v2!: undefined;
@@ -261,7 +261,7 @@ export function main(): undefined {
 							print(Fmt.compose(["original dropped\n"], [], []));
 							live5 = false;
 							const closure3: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = copy;
 							Closure.drop(closure3);
 							let v3!: undefined;
@@ -393,7 +393,7 @@ export function panicCaseTupleCaptureClonePanics(): undefined {
 		try {
 			live3 = false;
 			const make = (values2: [Loud, Loud, Loud]): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number => {
@@ -403,7 +403,7 @@ export function panicCaseTupleCaptureClonePanics(): undefined {
 						dropGlue1(values2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [[Loud, Loud, Loud]] = Tuple.Clone<[[Loud, Loud, Loud]]>([Tuple.Clone<[Loud, Loud, Loud]>([
 						impl0,
@@ -418,16 +418,16 @@ export function panicCaseTupleCaptureClonePanics(): undefined {
 				});
 			};
 			const closure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(values);
 			{
 				let unwound4 = false;
 				try {
 					PANIC_ON().v = 3;
 					const _copy: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = Closure.cloneRemade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>().clone(closure);
 					{
 						let unwound3 = false;
@@ -474,6 +474,6 @@ export function panicCaseTupleCaptureClonePanics(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+export const impl0 = { clone: (arg0: Loud, _at?: LocationType): Loud => {
 	return clone(arg0);
 } };

@@ -6,20 +6,24 @@ import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Str, RustString, Fmt,
 import type { DynType, OptionType, ResultType, Arguments, Argument, IterType, ErasedIteratorRecord, Ref, DurationType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RandomStateType, SortLayout, ArrayIter, MapIter, RevIter, LocationType } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
-const panicSite0 = Location.at("tooling/testground/src/forwarded.rs", 45, 27);
+const panicSite0 = Location.at("tooling/testground/src/forwarded.rs", 46, 27);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite1 = Location.at("tooling/testground/src/forwarded.rs", 62, 9);
-const panicSite2 = Location.at("tooling/testground/src/forwarded.rs", 68, 34);
-const panicSite3 = Location.at("tooling/testground/src/forwarded.rs", 116, 47);
-const panicSite4 = Location.at("tooling/testground/src/forwarded.rs", 124, 22);
-const panicSite5 = Location.at("tooling/testground/src/forwarded.rs", 132, 81);
-const panicSite6 = Location.at("tooling/testground/src/forwarded.rs", 143, 63);
-const panicSite7 = Location.at("tooling/testground/src/forwarded.rs", 151, 41);
-const panicSite8 = Location.at("tooling/testground/src/forwarded.rs", 153, 9);
-const panicSite9 = Location.at("tooling/testground/src/forwarded.rs", 161, 5);
-const panicSite10 = Location.at("tooling/testground/src/forwarded.rs", 165, 88);
-const panicSite11 = Location.at("tooling/testground/src/forwarded.rs", 188, 24);
-const panicSite12 = Location.at("tooling/testground/src/forwarded.rs", 201, 12);
+const panicSite1 = Location.at("tooling/testground/src/forwarded.rs", 63, 9);
+const panicSite2 = Location.at("tooling/testground/src/forwarded.rs", 69, 34);
+const panicSite3 = Location.at("tooling/testground/src/forwarded.rs", 123, 47);
+const panicSite4 = Location.at("tooling/testground/src/forwarded.rs", 131, 22);
+const panicSite5 = Location.at("tooling/testground/src/forwarded.rs", 139, 81);
+const panicSite6 = Location.at("tooling/testground/src/forwarded.rs", 150, 63);
+const panicSite7 = Location.at("tooling/testground/src/forwarded.rs", 159, 41);
+const panicSite8 = Location.at("tooling/testground/src/forwarded.rs", 161, 9);
+const panicSite9 = Location.at("tooling/testground/src/forwarded.rs", 169, 5);
+const panicSite10 = Location.at("tooling/testground/src/forwarded.rs", 173, 88);
+const panicSite11 = Location.at("tooling/testground/src/forwarded.rs", 196, 24);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite12 = Location.at("tooling/testground/src/forwarded.rs", 204, 16);
+const panicSite13 = Location.at("tooling/testground/src/forwarded.rs", 209, 12);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -66,7 +70,7 @@ function dropGlue7(value: Loud[]): void {
 		dropGlue4(element);
 	});
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -243,7 +247,7 @@ export function nextBack(self: Countdown): OptionType<number> {
 	self[0] = value;
 	return some(0);
 }
-function total<I>(iterator: I, dictionary1: {
+export function total<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -317,7 +321,7 @@ function total<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function folded<I>(iterator: I, dictionary1: {
+export function folded<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -398,7 +402,88 @@ function folded<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function back<I>(iterator: I, dictionary1: {
+export function saturated<I>(items: I, dictionary1: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: I) => void): number {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: I = items;
+			let s!: {
+				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (sum: number, value: number): number => {
+						return U32.saturatingAdd(U32.saturatingMul(sum, 1e3), value);
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return Iter.fold(Iter.fromRecordHybrid(held, dictionary1, drop0), 0, s);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export function back<I>(iterator: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -427,7 +512,7 @@ function back<I>(iterator: I, dictionary1: {
 		...dictionary1
 	}));
 }
-function firsts<I>(iterator: I, dictionary1: {
+export function firsts<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -470,7 +555,7 @@ function firsts<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function bounded<I>(iterator: I, dictionary1: {
+export function bounded<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -520,7 +605,7 @@ function bounded<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function twiceBorrowed<I>(iterator: I, dictionary1: {
+export function twiceBorrowed<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -564,7 +649,7 @@ function twiceBorrowed<I>(iterator: I, dictionary1: {
 	}
 	return;
 }
-function boxes(): undefined {
+export function boxes(): undefined {
 	let boxed: Countdown = { 0: 5 } satisfies Countdown;
 	let v!: Arguments;
 	const args: [OptionType<number>, OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [
@@ -860,6 +945,7 @@ function boxes(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -908,7 +994,7 @@ function boxes(): undefined {
 	const object_: DynType<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -918,6 +1004,7 @@ function boxes(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::forwarded::Countdown",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -948,7 +1035,7 @@ function boxes(): undefined {
 			const mapped: DynType<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -960,6 +1047,7 @@ function boxes(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "core::iter::adapters::map::Map<core::ops::range::Range<u32>, testground::forwarded::boxes::{{closure}}>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -978,13 +1066,13 @@ function boxes(): undefined {
 					const s: number = total<DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>>(object_, Iter.boxedRecord(Iter.objectRecord<DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>, number, number | bigint>((crossed10) => {
@@ -994,7 +1082,7 @@ function boxes(): undefined {
 					}), false), (value: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
@@ -1004,13 +1092,13 @@ function boxes(): undefined {
 					const args13: [number, OptionType<number>] = [s, firsts<DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>>(mapped, Iter.boxedRecord(Iter.objectRecord<DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>, number, number | bigint>((crossed12) => {
@@ -1020,7 +1108,7 @@ function boxes(): undefined {
 					}), false), (value: DynType<ErasedIteratorRecord<number, number | bigint> & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
@@ -1198,6 +1286,21 @@ function boxes(): undefined {
 						debugHex: null
 					}]);
 					print(v10);
+					let v11!: Arguments;
+					const args21: [number] = [saturated<Countdown>({ 0: 5 } satisfies Countdown, impl0)] satisfies [number];
+					const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+					v11 = Fmt.compose(["", "\n"], args22, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v11);
 					let concrete: ArrayIter<number> = Vec.intoIter<number>(Vec.made([
 						1,
 						2,
@@ -1207,6 +1310,7 @@ function boxes(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1222,7 +1326,7 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -1238,6 +1342,7 @@ function boxes(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "alloc::vec::into_iter::IntoIter<u32>",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1261,7 +1366,7 @@ function boxes(): undefined {
 							}
 						}
 					};
-					let v11!: Arguments;
+					let v12!: Arguments;
 					const s2: OptionType<number> = back<DynType<{
 						"nextBack"(iterator: unknown): OptionType<number>;
 					} & {
@@ -1270,7 +1375,7 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>>(ends, { nextBack: (iterator: DynType<{
@@ -1281,7 +1386,7 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
@@ -1294,7 +1399,7 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>, number, number | bigint>((crossed17) => {
@@ -1309,7 +1414,7 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
@@ -1323,17 +1428,17 @@ function boxes(): undefined {
 							"nextBack"(iterator: unknown): OptionType<number>;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ends);
-					const args21: [OptionType<number>, OptionType<number>] = [s2, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator, dyn.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>, OptionType<number>];
-					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args21[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
-					v11 = Fmt.compose([
+					const args23: [OptionType<number>, OptionType<number>] = [s2, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator, dyn.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>, OptionType<number>];
+					const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args23[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v12 = Fmt.compose([
 						"",
 						" ",
 						"\n"
-					], args22, [{
+					], args24, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -1354,7 +1459,7 @@ function boxes(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					print(v11);
+					print(v12);
 					return;
 				} catch (thrown) {
 					unwound = true;
@@ -1389,7 +1494,7 @@ function boxes(): undefined {
 		}
 	}
 }
-function loops(): undefined {
+export function loops(): undefined {
 	let values: number[] = [
 		1,
 		2,
@@ -1405,6 +1510,7 @@ function loops(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1465,7 +1571,7 @@ function loops(): undefined {
 	const boxed: DynType<ErasedIteratorRecord<number, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1477,6 +1583,7 @@ function loops(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "core::iter::adapters::map::Map<core::array::iter::IntoIter<i32, 2>, testground::forwarded::loops::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1494,14 +1601,14 @@ function loops(): undefined {
 			const iterator: DynType<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = boxed;
 			const dyn: DynType<ErasedIteratorRecord<number, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(iterator);
@@ -1670,7 +1777,7 @@ function loops(): undefined {
 		}
 	}
 }
-function first<
+export function first<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -1755,7 +1862,7 @@ function first<
 		}
 	}
 }
-function count<
+export function count<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -1814,7 +1921,7 @@ function count<
 		}
 	}
 }
-function gathered<
+export function gathered<
 	T,
 	C
 >(values: T[], dictionary2: {
@@ -1846,7 +1953,7 @@ function gathered<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: T) => void, drop1?: (value: C) => void): C {
 	let live = true;
 	{
@@ -1876,7 +1983,7 @@ function gathered<
 					Iter.drop(value);
 				},
 				Item_drop: drop0
-			}, (value: ArrayIter<T>): void => {
+			}, Location.stdAt(stdSite1), (value: ArrayIter<T>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -1896,7 +2003,7 @@ function gathered<
 		}
 	}
 }
-function extended<
+export function extended<
 	T,
 	C
 >(collection: C, values: T[], dictionary2: {
@@ -1928,9 +2035,9 @@ function extended<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: C | Ref<C>, item: T): undefined;
-	"extendReserve"?(value: C | Ref<C>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: C | Ref<C>, item: T, at?: LocationType): undefined;
+	"extendReserve"?(value: C | Ref<C>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: T) => void, drop1?: (value: C) => void): C {
 	let live = true;
 	let live2 = true;
@@ -1969,7 +2076,7 @@ function extended<
 							Iter.drop(value);
 						},
 						Item_drop: drop0
-					}, (value: T[]): void => {
+					}, panicSite12, (value: T[]): void => {
 						dropGlue1(value, drop0);
 					});
 					live = false;
@@ -2011,7 +2118,7 @@ function extended<
 		}
 	}
 }
-function reversed<
+export function reversed<
 	I,
 	Associated0 = unknown
 >(values: I, dictionary1: {
@@ -2047,7 +2154,7 @@ function reversed<
 			const own = Reflect.get(impl, "rev");
 			if (own !== void 0) {
 				live = false;
-				provided = own(values, dictionary1, dictionary2, panicSite12);
+				provided = own(values, dictionary1, dictionary2, panicSite13);
 			} else {
 				live = false;
 				provided = Iter.rev(Iter.fromRecordHybrid(values, {
@@ -2077,7 +2184,7 @@ function reversed<
 		}
 	}
 }
-function length<
+export function length<
 	I,
 	Associated0 = unknown
 >(values: I, dictionary1: {
@@ -2130,7 +2237,7 @@ function length<
 		}
 	}
 }
-function summed<
+export function summed<
 	T,
 	S
 >(values: T[], dictionary2: {
@@ -2154,14 +2261,14 @@ function summed<
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<T>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: T) => void, drop1?: (value: S) => void): S {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary2.sum(Vec.intoIter<T>(values, drop0), {
+			return dictionary2.sum<ArrayIter<T>>(Vec.intoIter<T>(values, drop0), {
 				next: (iterator: ArrayIter<T>) => {
 					return Iter.next(iterator);
 				},
@@ -2175,7 +2282,7 @@ function summed<
 					});
 				},
 				Item_drop: drop0
-			}, (value: ArrayIter<T>): void => {
+			}, Location.stdAt(stdSite2), (value: ArrayIter<T>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -2195,7 +2302,7 @@ function summed<
 		}
 	}
 }
-function multiplied<
+export function multiplied<
 	T,
 	P
 >(values: T[], dictionary2: {
@@ -2219,14 +2326,14 @@ function multiplied<
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<T>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): P;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: T) => void, drop1?: (value: P) => void): P {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary2.product(Vec.intoIter<T>(values, drop0), {
+			return dictionary2.product<ArrayIter<T>>(Vec.intoIter<T>(values, drop0), {
 				next: (iterator: ArrayIter<T>) => {
 					return Iter.next(iterator);
 				},
@@ -2240,7 +2347,7 @@ function multiplied<
 					});
 				},
 				Item_drop: drop0
-			}, (value: ArrayIter<T>): void => {
+			}, Location.stdAt(stdSite3), (value: ArrayIter<T>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -2260,7 +2367,7 @@ function multiplied<
 		}
 	}
 }
-function witnesses(): undefined {
+export function witnesses(): undefined {
 	let v!: Arguments;
 	const held: OptionType<Loud> = first(some({ 0: "option" } satisfies Loud), {
 		intoIter: (value: OptionType<Loud>) => {
@@ -2364,6 +2471,7 @@ function witnesses(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2471,6 +2579,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(i32, i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2501,6 +2610,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2528,6 +2638,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2558,6 +2669,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(i32, i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2588,6 +2700,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2694,6 +2807,7 @@ function witnesses(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2725,7 +2839,7 @@ function witnesses(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Loud) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Loud[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Loud[] => {
 		return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dropGlue4, {
 			size: 16,
 			align: 8,
@@ -2737,6 +2851,7 @@ function witnesses(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::kit::Loud",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2756,6 +2871,7 @@ function witnesses(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Loud",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2776,6 +2892,7 @@ function witnesses(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Loud",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2826,7 +2943,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Loud) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: Loud[], additional: number | bigint) => {
@@ -2849,6 +2966,7 @@ function witnesses(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2872,6 +2990,7 @@ function witnesses(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2885,6 +3004,7 @@ function witnesses(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2975,6 +3095,7 @@ function witnesses(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::option::Option<i32>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([{
@@ -3004,7 +3125,7 @@ function witnesses(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<OptionType<number>>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: OptionType<number>) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): OptionType<number> => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): OptionType<number> => {
 						return Iter.sumOptions(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 					} });
 					const result: ResultType<number, string> = multiplied<ResultType<number, string>, ResultType<number, string>>(Vec.made([ok(2), ok(3)] satisfies ResultType<number, string>[], {
@@ -3012,6 +3133,7 @@ function witnesses(): undefined {
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::result::Result<i32, &str>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([{
@@ -3041,7 +3163,7 @@ function witnesses(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<ResultType<number, string>>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: ResultType<number, string>) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): ResultType<number, string> => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): ResultType<number, string> => {
 						return Iter.productResults(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 					} });
 					const wrapped: number = summed<number, number>(Vec.made([1, 2] satisfies number[], {
@@ -3049,6 +3171,7 @@ function witnesses(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::num::wrapping::Wrapping<i32>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3072,17 +3195,18 @@ function witnesses(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): number => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 						return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), {
 							sumIdentity: I32.sumIdentity,
 							add: I32.wrappingAdd
 						});
 					} });
-					const saturated: number = summed<number, number>(Vec.made([250, 20] satisfies number[], {
+					const saturated2: number = summed<number, number>(Vec.made([250, 20] satisfies number[], {
 						size: 1,
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::num::saturating::Saturating<u8>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3106,7 +3230,7 @@ function witnesses(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): number => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 						return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), {
 							sumIdentity: U8.sumIdentity,
 							add: U8.saturatingAdd
@@ -3123,6 +3247,7 @@ function witnesses(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::time::Duration",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3146,13 +3271,13 @@ function witnesses(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<DurationType>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: DurationType) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): DurationType => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): DurationType => {
 						return Duration.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken));
 					} });
 					let v4!: Arguments;
 					const args7: [number, number, bigint, OptionType<number>, ResultType<number, string>] = [
 						wrapped,
-						saturated,
+						saturated2,
 						Duration.asSecs(duration),
 						option,
 						result
@@ -3273,6 +3398,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::time::Duration",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3296,7 +3422,7 @@ export function panicCaseDurationSumOverflow(): undefined {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<DurationType>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: DurationType) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): DurationType => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): DurationType => {
 		return Duration.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken));
 	} });
 	return;

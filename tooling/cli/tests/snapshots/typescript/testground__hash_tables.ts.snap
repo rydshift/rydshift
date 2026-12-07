@@ -9,27 +9,28 @@ const panicSite0 = Location.at("tooling/testground/src/hash_tables.rs", 28, 20);
 const panicSite1 = Location.at("tooling/testground/src/hash_tables.rs", 34, 9);
 const panicSite2 = Location.at("tooling/testground/src/hash_tables.rs", 37, 13);
 const panicSite3 = Location.at("tooling/testground/src/hash_tables.rs", 53, 22);
-const panicSite4 = Location.at("tooling/testground/src/hash_tables.rs", 152, 13);
-const panicSite5 = Location.at("tooling/testground/src/hash_tables.rs", 201, 27);
-const panicSite6 = Location.at("tooling/testground/src/hash_tables.rs", 259, 20);
-const panicSite7 = Location.at("tooling/testground/src/hash_tables.rs", 260, 12);
-const panicSite8 = Location.at("tooling/testground/src/hash_tables.rs", 269, 25);
+const panicSite4 = Location.at("tooling/testground/src/hash_tables.rs", 159, 13);
+const panicSite5 = Location.at("tooling/testground/src/hash_tables.rs", 208, 27);
+const panicSite6 = Location.at("tooling/testground/src/hash_tables.rs", 277, 20);
+const panicSite7 = Location.at("tooling/testground/src/hash_tables.rs", 278, 12);
+const panicSite8 = Location.at("tooling/testground/src/hash_tables.rs", 287, 25);
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-const panicSite9 = Location.at("tooling/testground/src/hash_tables.rs", 281, 72);
-const panicSite10 = Location.at("tooling/testground/src/hash_tables.rs", 299, 31);
-const panicSite11 = Location.at("tooling/testground/src/hash_tables.rs", 319, 34);
-const panicSite12 = Location.at("tooling/testground/src/hash_tables.rs", 328, 41);
-const panicSite13 = Location.at("tooling/testground/src/hash_tables.rs", 343, 41);
-const panicSite14 = Location.at("tooling/testground/src/hash_tables.rs", 357, 34);
-const panicSite15 = Location.at("tooling/testground/src/hash_tables.rs", 367, 23);
-const panicSite16 = Location.at("tooling/testground/src/hash_tables.rs", 380, 19);
-const panicSite17 = Location.at("tooling/testground/src/hash_tables.rs", 383, 29);
-const panicSite18 = Location.at("tooling/testground/src/hash_tables.rs", 386, 28);
-const panicSite19 = Location.at("tooling/testground/src/hash_tables.rs", 388, 12);
-const panicSite20 = Location.at("tooling/testground/src/hash_tables.rs", 403, 5);
-const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite21 = Location.at("tooling/testground/src/hash_tables.rs", 404, 36);
-const panicSite22 = Location.at("tooling/testground/src/hash_tables.rs", 437, 31);
+const panicSite9 = Location.at("tooling/testground/src/hash_tables.rs", 299, 72);
+const panicSite10 = Location.at("tooling/testground/src/hash_tables.rs", 317, 31);
+const panicSite11 = Location.at("tooling/testground/src/hash_tables.rs", 337, 34);
+const panicSite12 = Location.at("tooling/testground/src/hash_tables.rs", 346, 41);
+const panicSite13 = Location.at("tooling/testground/src/hash_tables.rs", 361, 41);
+const panicSite14 = Location.at("tooling/testground/src/hash_tables.rs", 375, 34);
+const panicSite15 = Location.at("tooling/testground/src/hash_tables.rs", 385, 23);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite16 = Location.at("tooling/testground/src/hash_tables.rs", 398, 19);
+const panicSite17 = Location.at("tooling/testground/src/hash_tables.rs", 401, 29);
+const panicSite18 = Location.at("tooling/testground/src/hash_tables.rs", 404, 28);
+const panicSite19 = Location.at("tooling/testground/src/hash_tables.rs", 406, 12);
+const panicSite20 = Location.at("tooling/testground/src/hash_tables.rs", 421, 5);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const panicSite21 = Location.at("tooling/testground/src/hash_tables.rs", 422, 36);
+const panicSite22 = Location.at("tooling/testground/src/hash_tables.rs", 455, 31);
 function dropGlue0(value: Counted): void {
 	drop_3(value);
 }
@@ -92,7 +93,7 @@ function dropGlue11(value: HashMapType<number, Brittle, BuildHasherDefaultType>)
 var HASHESCell: {
 	v: number;
 } | undefined;
-function HASHES(): {
+export function HASHES(): {
 	v: number;
 } {
 	if (HASHESCell === void 0) {
@@ -103,7 +104,7 @@ function HASHES(): {
 var COMPARISONSCell: {
 	v: number;
 } | undefined;
-function COMPARISONS(): {
+export function COMPARISONS(): {
 	v: number;
 } {
 	if (COMPARISONSCell === void 0) {
@@ -114,7 +115,7 @@ function COMPARISONS(): {
 var PANIC_ATCell: {
 	v: number;
 } | undefined;
-function PANIC_AT(): {
+export function PANIC_AT(): {
 	v: number;
 } {
 	if (PANIC_ATCell === void 0) {
@@ -122,7 +123,7 @@ function PANIC_AT(): {
 	}
 	return PANIC_ATCell;
 }
-function counts(): [number, number] {
+export function counts(): [number, number] {
 	return [HASHES().v, COMPARISONS().v] satisfies [number, number];
 }
 export function reset(): undefined {
@@ -154,10 +155,10 @@ export function hashed(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite2);
+		return panicArguments(v, panicSite2);
 	}
 }
-type Identity = {
+export type Identity = {
 	0: bigint;
 };
 export function clone(self: Identity): Identity {
@@ -182,9 +183,9 @@ export function writeU64(self: Identity, value: bigint): undefined {
 	self[0] = value;
 	return;
 }
-type Placing = BuildHasherDefaultType;
-type Sipping = BuildHasherDefaultType;
-type Seeded = {
+export type Placing = BuildHasherDefaultType;
+export type Sipping = BuildHasherDefaultType;
+export type Seeded = {
 	seed: bigint;
 };
 export function clone2(self: Seeded): Seeded {
@@ -196,7 +197,7 @@ export function fmt(self: Seeded, f: FormatterType): ResultType<undefined, FmtEr
 export function buildHasher(self: Seeded): Mixing {
 	return { 0: self.seed } satisfies Mixing;
 }
-type Mixing = {
+export type Mixing = {
 	0: bigint;
 };
 export function finish2(self: Mixing): bigint {
@@ -210,7 +211,7 @@ export function write2(self: Mixing, bytes: number[] | SliceMut<number>): undefi
 	}
 	return;
 }
-type Overriding = {};
+export type Overriding = {};
 export function default_2(): Overriding {
 	return {} satisfies Overriding;
 }
@@ -223,6 +224,7 @@ export function hashOne<T>(self: Overriding, value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
+			print(Fmt.compose(["own hash_one\n"], [], []));
 			dictionary1.hash(value, Hasher.ofHybrid(buildHasher2(self), impl4));
 			return 99n;
 		} catch (thrown) {
@@ -242,7 +244,12 @@ export function hashOne<T>(self: Overriding, value: T, dictionary1: {
 		}
 	}
 }
-type Announced = {
+export function hashedThrough<State>(state: State, value: bigint, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
+}, drop0?: (value: State) => void): bigint {
+	return Hasher.hashOne(dictionary1, state, value, U64.Hash);
+}
+export type Announced = {
 	0: string;
 };
 export function buildHasher3(self: Announced): DefaultHasherType {
@@ -266,7 +273,7 @@ export function drop(self: Announced): undefined {
 	print(v);
 	return;
 }
-type CollectedState = {};
+export type CollectedState = {};
 export function default_3(): CollectedState {
 	return {} satisfies CollectedState;
 }
@@ -365,7 +372,7 @@ export function drop_4(self: Value): undefined {
 		return;
 	}
 }
-function order<
+export function order<
 	K,
 	V,
 	S
@@ -380,7 +387,7 @@ function order<
 		return dictionary3.clone(value);
 	}), void 0, layout0);
 }
-function fingerprint<S>(map: HashMapType<number, number, S>, drop0?: (value: S) => void): bigint {
+export function fingerprint<S>(map: HashMapType<number, number, S>, drop0?: (value: S) => void): bigint {
 	return Iter.fold(HashMap.iter(map), 0n, (acc: bigint, parameter: [number, number]): bigint => {
 		let key!: number;
 		let value!: number;
@@ -389,7 +396,7 @@ function fingerprint<S>(map: HashMapType<number, number, S>, drop0?: (value: S) 
 		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.add(U64.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
 	});
 }
-function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => void): HasherType {
+export function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => void): HasherType {
 	let live = true;
 	{
 		let unwound = false;
@@ -417,17 +424,17 @@ function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => void): H
 		}
 	}
 }
-function hashDynamically(hasher: DynType<HasherRecord<unknown> & {
+export function hashDynamically(hasher: DynType<HasherRecord<unknown> & {
 	readonly Hasher: HasherRecord<unknown>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): bigint {
 	Hasher.writeU64(Hasher.dynamicHybrid(hasher), 73n);
 	return Hasher.finish(Hasher.dynamicHybrid(hasher));
 }
-function states(): undefined {
+export function states(): undefined {
 	const state: Overriding = {} satisfies Overriding;
 	let v!: Arguments;
 	const args: [bigint] = [hashOne<bigint>(state, 7n, U64.Hash)] satisfies [bigint];
@@ -444,6 +451,72 @@ function states(): undefined {
 		debugHex: null
 	}]);
 	print(v);
+	let v2!: Arguments;
+	const args3: [bigint] = [hashedThrough<Overriding>({} satisfies Overriding, 7n, impl10)] satisfies [bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const defaulted: BuildHasherDefaultType = BuildHasherDefault.Default.default() satisfies BuildHasherDefaultType;
+	let v3!: Arguments;
+	const args5: [bigint, bigint] = [Hasher.hashOne(BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}), defaulted, 7n, U64.Hash), hashedThrough<BuildHasherDefaultType>(defaulted, 7n, BuildHasherDefault.BuildHasher(() => {
+		return DefaultHasher.Default.default();
+	}))] satisfies [bigint, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], U64.Display.fmt), Fmt.arg(args5[1], U64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint] = [Hasher.hashOne(BuildHasherDefault.BuildHasher(() => {
+		return Hasher.ofHybrid(impl3.default(), impl4);
+	}), BuildHasherDefault.Default.default() satisfies BuildHasherDefaultType, 7n, U64.Hash)] satisfies [bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], U64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
 	let map: HashMapType<bigint, string, Overriding> = HashMap.withHasher(state, U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
@@ -458,20 +531,21 @@ function states(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u64, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	HashMap.insert(map, 7n, "seven");
-	let v2!: Arguments;
-	const args3: [OptionType<string>] = [HashMap.getBorrowed(map, 7n, { borrow: (value: bigint) => {
+	let v5!: Arguments;
+	const args9: [OptionType<string>] = [HashMap.getBorrowed(map, 7n, { borrow: (value: bigint) => {
 		return value;
 	} }, U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
 	}, impl10)] satisfies [OptionType<string>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -482,14 +556,14 @@ function states(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v2);
+	print(v5);
 	let returned2: Identity = Hasher.original<Identity>(returned<Identity>(Hasher.ofHybrid(impl3.default(), impl4)));
 	writeU64(returned2, 42n);
-	let v3!: Arguments;
+	let v6!: Arguments;
 	const s: bigint = finish(returned2);
 	const s2: number | bigint = IntegerCrossing.wideHybrid(Vec.len([impl3.default(), impl3.default()] satisfies Identity[]));
 	const vt = impl4;
-	const args5: [bigint, number | bigint, bigint] = [
+	const args11: [bigint, number | bigint, bigint] = [
 		s,
 		s2,
 		hashDynamically({
@@ -499,6 +573,7 @@ function states(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::hash_tables::Identity",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -509,17 +584,17 @@ function states(): undefined {
 			}
 		})
 	] satisfies [bigint, number | bigint, bigint];
-	const args6: Argument[] = [
-		Fmt.arg(args5[0], U64.Display.fmt),
-		Fmt.arg(args5[1], Usize.Display.fmt),
-		Fmt.arg(args5[2], U64.Display.fmt)
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], U64.Display.fmt),
+		Fmt.arg(args11[1], Usize.Display.fmt),
+		Fmt.arg(args11[2], U64.Display.fmt)
 	] satisfies Argument[];
-	v3 = Fmt.compose([
+	v6 = Fmt.compose([
 		"",
 		" ",
 		" dynamic ",
 		"\n"
-	], args6, [
+	], args12, [
 		{
 			arg: 0,
 			fill: " ",
@@ -554,7 +629,7 @@ function states(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v3);
+	print(v6);
 	let seeded: HashMapType<string, number | bigint, Seeded> = HashMap.withHasher({ seed: 7n } satisfies Seeded, Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -572,6 +647,7 @@ function states(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -586,112 +662,9 @@ function states(): undefined {
 		const key: string = item;
 		HashMap.insert(seeded, key, IntegerCrossing.wideHybrid(Str.len(key)));
 	}
-	let v4!: Arguments;
-	const args7: [Seeded, HashMapType<string, number | bigint, Seeded>] = [HashMap.hasher(seeded), seeded] satisfies [Seeded, HashMapType<string, number | bigint, Seeded>];
-	const args8: Argument[] = [Fmt.arg(args7[1], HashMap.Debug(Str.Debug, Usize.Debug).fmt), Fmt.arg(args7[0], impl6.fmt)] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args8, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v4);
-	let sized: HashMapType<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, {
-		...U16.PartialEq,
-		isEq: true
-	}, impl7, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "(u16, ())",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE);
-	let v5!: Arguments;
-	const args9: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.capacity(sized))] satisfies [number | bigint];
-	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["", "\n"], args10, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v5);
-	HashMap.extend(sized, Iter.map(Range.new<number>(0, 30), (key2: number): [number, undefined] => {
-		return [key2, void 0] satisfies [number, undefined];
-	}));
-	let v6!: Arguments;
-	const args11: [number[]] = [Iter.collectVec(HashMap.keys(sized), void 0, {
-		size: 8,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		name: "&u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number[]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
-	v6 = Fmt.compose(["", "\n"], args12, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v6);
-	HashMap.shrinkTo(sized, IntegerCrossing.narrowHybrid(10));
 	let v7!: Arguments;
-	const args13: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(sized)), Iter.collectVec(Iter.take(HashMap.keys(sized), IntegerCrossing.narrowHybrid(5)), void 0, {
-		size: 8,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		name: "&u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [number | bigint, number[]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	const args13: [Seeded, HashMapType<string, number | bigint, Seeded>] = [HashMap.hasher(seeded), seeded] satisfies [Seeded, HashMapType<string, number | bigint, Seeded>];
+	const args14: Argument[] = [Fmt.arg(args13[1], HashMap.Debug(Str.Debug, Usize.Debug).fmt), Fmt.arg(args13[0], impl6.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -718,11 +691,117 @@ function states(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
+	let sized: HashMapType<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, {
+		...U16.PartialEq,
+		isEq: true
+	}, impl7, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u16, ())",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v8!: Arguments;
+	const args15: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.capacity(sized))] satisfies [number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	HashMap.extend(sized, Iter.map(Range.new<number>(0, 30), (key2: number): [number, undefined] => {
+		return [key2, void 0] satisfies [number, undefined];
+	}));
+	let v9!: Arguments;
+	const args17: [number[]] = [Iter.collectVec(HashMap.keys(sized), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	HashMap.shrinkTo(sized, IntegerCrossing.narrowHybrid(10));
+	let v10!: Arguments;
+	const args19: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(sized)), Iter.collectVec(Iter.take(HashMap.keys(sized), IntegerCrossing.narrowHybrid(5)), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number | bigint, number[]];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt), Fmt.arg(args19[1], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
 	HashMap.clear(sized);
 	HashMap.shrinkToFit(sized);
 	const cloned: HashMapType<string, number | bigint, Seeded> = HashMap.Clone(RefRecord.cloneShared<string>(), Usize.Clone, impl5).clone(seeded);
-	let v8!: Arguments;
-	const args15: [number | bigint, number | bigint, Seeded, OptionType<number | bigint>] = [
+	let v11!: Arguments;
+	const args21: [number | bigint, number | bigint, Seeded, OptionType<number | bigint>] = [
 		IntegerCrossing.wideHybrid(HashMap.capacity(sized)),
 		IntegerCrossing.wideHybrid(HashMap.len(sized)),
 		HashMap.hasher(cloned),
@@ -733,19 +812,19 @@ function states(): undefined {
 			isEq: true
 		}, impl7)
 	] satisfies [number | bigint, number | bigint, Seeded, OptionType<number | bigint>];
-	const args16: Argument[] = [
-		Fmt.arg(args15[0], Usize.Display.fmt),
-		Fmt.arg(args15[1], Usize.Display.fmt),
-		Fmt.arg(args15[2], impl6.fmt),
-		Fmt.arg(args15[3], Option.Debug(Usize.Debug).fmt)
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], Usize.Display.fmt),
+		Fmt.arg(args21[1], Usize.Display.fmt),
+		Fmt.arg(args21[2], impl6.fmt),
+		Fmt.arg(args21[3], Option.Debug(Usize.Debug).fmt)
 	] satisfies Argument[];
-	v8 = Fmt.compose([
+	v11 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args16, [
+	], args22, [
 		{
 			arg: 0,
 			fill: " ",
@@ -791,10 +870,10 @@ function states(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v8);
+	print(v11);
 	return;
 }
-function sipped(): undefined {
+export function sipped(): undefined {
 	let map: HashMapType<number, string, BuildHasherDefaultType> = HashMap.Default<number, string, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
@@ -811,6 +890,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -854,6 +934,7 @@ function sipped(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -957,6 +1038,7 @@ function sipped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1090,6 +1172,7 @@ function sipped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1098,6 +1181,7 @@ function sipped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1141,6 +1225,7 @@ function sipped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1179,6 +1264,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1215,6 +1301,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1240,6 +1327,7 @@ function sipped(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1255,6 +1343,7 @@ function sipped(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1322,7 +1411,7 @@ function sipped(): undefined {
 	print(v9);
 	return;
 }
-function tombstoned(id: number): HashMapType<Counted, number, BuildHasherDefaultType> {
+export function tombstoned(id: number): HashMapType<Counted, number, BuildHasherDefaultType> {
 	let map: HashMapType<Counted, number, BuildHasherDefaultType> = HashMap.Default<Counted, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 		...impl17,
 		isEq: true
@@ -1333,6 +1422,7 @@ function tombstoned(id: number): HashMapType<Counted, number, BuildHasherDefault
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::hash_tables::Counted, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1423,7 +1513,7 @@ function tombstoned(id: number): HashMapType<Counted, number, BuildHasherDefault
 		}
 	}
 }
-function placed(): undefined {
+export function placed(): undefined {
 	reset();
 	let map: HashMapType<Counted, number, BuildHasherDefaultType> = tombstoned(0);
 	{
@@ -1550,6 +1640,7 @@ function placed(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u64",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1578,6 +1669,7 @@ function placed(): undefined {
 				align: 8,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(testground::hash_tables::Counted, ())",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1597,6 +1689,7 @@ function placed(): undefined {
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u64",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1698,6 +1791,7 @@ function placed(): undefined {
 						align: 8,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "(testground::hash_tables::Counted, u32)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1896,6 +1990,7 @@ function placed(): undefined {
 								align: 8,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "(testground::hash_tables::Counted, ())",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1919,6 +2014,7 @@ function placed(): undefined {
 										align: 8,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "u64",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1956,6 +2052,7 @@ function placed(): undefined {
 								align: 1,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u8",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2000,6 +2097,7 @@ function placed(): undefined {
 										align: 8,
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "(testground::hash_tables::Counted, ())",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2154,7 +2252,7 @@ function placed(): undefined {
 		}
 	}
 }
-function made<S>(dictionary1: BuildHasher<S> & {
+export function made<S>(dictionary1: BuildHasher<S> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, dictionary2: {
 	readonly default: () => S;
@@ -2169,12 +2267,13 @@ function made<S>(dictionary1: BuildHasher<S> & {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 }
-function gathered<Collection>(dictionary1: {
+export function gathered<Collection>(dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -2203,7 +2302,7 @@ function gathered<Collection>(dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Collection;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Collection;
 }, drop0?: (value: Collection) => void): Collection {
 	return dictionary1.fromIter(Vec.intoIter<number>([
 		3,
@@ -2227,9 +2326,9 @@ function gathered<Collection>(dictionary1: {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite1));
 }
-function longRun(): undefined {
+export function longRun(): undefined {
 	let map: HashMapType<number, number, BuildHasherDefaultType> = HashMap.Default<number, number, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
@@ -2240,6 +2339,7 @@ function longRun(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2254,6 +2354,7 @@ function longRun(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2382,7 +2483,7 @@ export function measured<Parameter0 extends {
 			{
 				let unwound = false;
 				try {
-					once(panicSite20, Location.stdAt(stdSite1));
+					once(panicSite20, Location.stdAt(stdSite2));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2482,7 +2583,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): HashSetType<number, CollectedState> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): HashSetType<number, CollectedState> => {
 		return Iter.collectHashSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Hash, {
 			...U8.PartialEq,
 			isEq: true
@@ -2491,6 +2592,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2534,6 +2636,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2631,6 +2734,7 @@ export function panicCaseResize(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::hash_tables::Counted, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2680,6 +2784,7 @@ export function panicCaseClear(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u32, testground::kit::Brittle)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2740,6 +2845,7 @@ export function panicCaseClear(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

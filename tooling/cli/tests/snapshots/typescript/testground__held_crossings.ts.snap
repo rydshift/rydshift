@@ -294,7 +294,7 @@ function dropGlue20<F>(value: BoundType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -315,19 +315,19 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_124872(base, by);
+	return closureOf$[crate]_132445(base, by);
 }
-function noisy(label: number): {
+export function noisy(label: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Noisy = { 0: label } satisfies Noisy;
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_124882(held[0]);
+			return closureOf$[crate]_132455(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -341,7 +341,7 @@ function noisy(label: number): {
 		}
 	}
 }
-function runAll<F extends {
+export function runAll<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	let live = true;
@@ -414,7 +414,7 @@ function runAll<F extends {
 		}
 	}
 }
-function firstOnly<F extends {
+export function firstOnly<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	{
@@ -481,7 +481,7 @@ function firstOnly<F extends {
 		}
 	}
 }
-function collected<F extends {
+export function collected<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, layout0: SortLayout | undefined, drop0?: (value: F) => void): [number | bigint, number | bigint, number] {
 	let live = true;
@@ -530,7 +530,7 @@ function collected<F extends {
 		}
 	}
 }
-function made<F extends {
+export function made<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -566,7 +566,7 @@ function made<F extends {
 		}
 	}
 }
-function counted<F extends {
+export function counted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): [number | bigint, [number | bigint, OptionType<number | bigint>]] {
 	return [IntegerCrossing.wideHybrid(Iter.len(functions)), IntegerCrossing.pair(Iter.sizeHint(functions), (crossed) => {
@@ -577,7 +577,7 @@ function counted<F extends {
 		});
 	})] satisfies [number | bigint, [number | bigint, OptionType<number | bigint>]];
 }
-function stepped<F extends {
+export function stepped<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	const held: OptionType<F> = Iter.next(functions);
@@ -631,7 +631,7 @@ function stepped<F extends {
 	}
 	return Option.mapOr(held, s, s2);
 }
-function peeked<F extends {
+export function peeked<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): [number, number | bigint] {
 	let live = true;
@@ -661,14 +661,14 @@ function peeked<F extends {
 		}
 	}
 }
-function peekLent<F extends {
+export function peekLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): number {
 	return Option.mapOr(Iter.peek(functions), 0, (function_: F): number => {
 		return function_(panicSite8, Location.stdAt(stdSite0));
 	});
 }
-function adapted<F extends {
+export function adapted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(reversed: RevIter<F>, taken: TakeIter<F>, skipped: SkipIter<F>, chained: ChainIter<F>, drop0?: (value: F) => void): number[] {
 	let live = true;
@@ -746,6 +746,7 @@ function adapted<F extends {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -815,7 +816,7 @@ function adapted<F extends {
 		}
 	}
 }
-function numbered<F extends {
+export function numbered<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: MapIter<[number, F], [number | bigint, F]>, drop0?: (value: F) => void): [number | bigint, number][] {
 	let live = true;
@@ -910,6 +911,7 @@ function numbered<F extends {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(usize, i32)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -931,7 +933,7 @@ function numbered<F extends {
 		}
 	}
 }
-function zipped<F extends {
+export function zipped<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(pairs: ZipIter<F, number>, drop0?: (value: F) => void): number[] {
 	let live = true;
@@ -1026,6 +1028,7 @@ function zipped<F extends {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1047,7 +1050,7 @@ function zipped<F extends {
 		}
 	}
 }
-function mapped<
+export function mapped<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1078,7 +1081,7 @@ function mapped<
 		}
 	}
 }
-function kept<
+export function kept<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1143,6 +1146,7 @@ function kept<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1164,7 +1168,7 @@ function kept<
 		}
 	}
 }
-function heldElsewhere<F extends {
+export function heldElsewhere<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(queued: ArrayIter<F>, valued: IterType<F>, ordered: IterType<F>, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1281,7 +1285,7 @@ function heldElsewhere<F extends {
 		}
 	}
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number] = [runAll<{
@@ -1295,6 +1299,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1328,6 +1333,7 @@ function iterators(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::noisy::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1352,6 +1358,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1377,6 +1384,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1409,6 +1417,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1423,6 +1432,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1455,6 +1465,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1519,6 +1530,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1547,6 +1559,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1605,6 +1618,7 @@ function iterators(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::held_crossings::offset::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1662,6 +1676,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1739,6 +1754,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1754,6 +1770,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, testground::held_crossings::offset::{{closure}})",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1771,6 +1788,7 @@ function iterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, testground::held_crossings::offset::{{closure}})",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1790,13 +1808,13 @@ function iterators(): undefined {
 	print(v15);
 	return;
 }
-type Op<F> = {
+export type Op<F> = {
 	readonly tag: "Run";
 	0: F;
 } | {
 	readonly tag: "Skip";
 };
-function apply<F extends {
+export function apply<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -1869,7 +1887,7 @@ function apply<F extends {
 		}
 	}
 }
-function applyLent<F extends {
+export function applyLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
@@ -1884,7 +1902,7 @@ function applyLent<F extends {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function replaced<F extends {
+export function replaced<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, with_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1934,7 +1952,7 @@ function replaced<F extends {
 		}
 	}
 }
-function identity<F extends {
+export function identity<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): Op<F> {
 	let live = true;
@@ -1960,7 +1978,7 @@ function identity<F extends {
 		}
 	}
 }
-function applyAll<F extends {
+export function applyAll<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1982,7 +2000,7 @@ function applyAll<F extends {
 					{
 						let unwound = false;
 						try {
-							s = (Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s = (Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2018,7 +2036,7 @@ function applyAll<F extends {
 						let unwound2 = false;
 						try {
 							s2 = -1;
-							s3 = (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s3 = (Island.instanceValue("[crate]:133305:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2076,7 +2094,7 @@ function applyAll<F extends {
 		}
 	}
 }
-function enums(): undefined {
+export function enums(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const base2: number = base;
@@ -2238,6 +2256,7 @@ function enums(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::Op<testground::held_crossings::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2259,6 +2278,7 @@ function enums(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::held_crossings::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2278,7 +2298,7 @@ function enums(): undefined {
 	print(v5);
 	return;
 }
-type Guarded<F> = {
+export type Guarded<F> = {
 	function_: F;
 };
 export function drop_2<F extends {
@@ -2301,7 +2321,7 @@ export function drop_2<F extends {
 	print(v);
 	return;
 }
-function guarded<F extends {
+export function guarded<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	{
@@ -2321,7 +2341,7 @@ function guarded<F extends {
 		}
 	}
 }
-function guardedBack<F extends {
+export function guardedBack<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): Guarded<F> {
 	let live = true;
@@ -2362,12 +2382,12 @@ function guardedBack<F extends {
 		}
 	}
 }
-function guardedLent<F extends {
+export function guardedLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	return guard.function_(panicSite26, Location.stdAt(stdSite0));
 }
-type Labeled<
+export type Labeled<
 	F,
 	T
 > = {
@@ -2400,7 +2420,7 @@ export function drop_3<
 	print(v);
 	return;
 }
-function labeled<
+export function labeled<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2425,7 +2445,7 @@ function labeled<
 		}
 	}
 }
-function relabeled<
+export function relabeled<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2471,7 +2491,7 @@ function relabeled<
 		}
 	}
 }
-function destructors(): undefined {
+export function destructors(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const base2: number = base;
@@ -2624,7 +2644,7 @@ function destructors(): undefined {
 		}
 	}
 }
-function flowed<F extends {
+export function flowed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(flow: ResultType<number, F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2698,7 +2718,7 @@ function flowed<F extends {
 		}
 	}
 }
-function polled<F extends {
+export function polled<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(poll: PollType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2771,7 +2791,7 @@ function polled<F extends {
 		}
 	}
 }
-function bounded<F extends {
+export function bounded<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(bound: BoundType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2869,7 +2889,7 @@ function bounded<F extends {
 		}
 	}
 }
-function forced<
+export function forced<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2879,7 +2899,7 @@ function forced<
 >(cell2: LazyCellType<F>, drop0?: (value: F) => void, drop1?: (value: I) => void): number {
 	return LazyCell.force(cell2)(panicSite37, Location.stdAt(stdSite0));
 }
-function standard(): undefined {
+export function standard(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number, number] = [flowed<{
@@ -3077,55 +3097,106 @@ export function main(): undefined {
 (function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Op<F>): number => {
-			return apply<F>(argument0, drop0);
-		};
-	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Op<F>): number => {
-			return apply<F>(argument0, drop0);
-		};
-	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
-})(void 0 as never, void 0 as never, {
+	return [
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133305:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
+})<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, void 0 as never, {
 	size: 8,
 	align: 4,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "testground::held_crossings::offset::{{closure}}",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:3775", function<F extends {
+Island.registerMaker("values:[crate]:4172", function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Op<F>): number => {
-			return apply<F>(argument0, drop0);
-		};
-	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Op<F>): number => {
-			return apply<F>(argument0, drop0);
-		};
-	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]];
+	return [
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:133305:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Op<F>): number => {
+				return apply<F>(argument0, drop0);
+			};
+		}) as unknown) as {
+			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
 } as never);
-const closureOf$[crate]_124872 = (base2: number, by2: number): {
+const closureOf$[crate]_132445 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:124872", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:132445", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:124872", Island.of<[number, number]>({
+Island.registerClosure("[crate]:132445", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3133,20 +3204,20 @@ Island.registerClosure("[crate]:124872", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_124872);
-const closureOf$[crate]_124882 = (held2: number): {
+}), closureOf$[crate]_132445);
+const closureOf$[crate]_132455 = (held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:124882", [held2], (): number => {
+	return Island.closureMade("[crate]:132455", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:124882", Island.of<[number]>({
+Island.registerClosure("[crate]:132455", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_124882);
+}), closureOf$[crate]_132455);

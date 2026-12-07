@@ -17,9 +17,9 @@ const panicSite9 = Location.at("tooling/testground/src/ranges.rs", 299, 27);
 const panicSite10 = Location.at("tooling/testground/src/ranges.rs", 325, 18);
 const panicSite11 = Location.at("tooling/testground/src/ranges.rs", 348, 30);
 const panicSite12 = Location.at("tooling/testground/src/ranges.rs", 351, 17);
-const panicSite13 = Location.at("tooling/testground/src/ranges.rs", 383, 21);
-const panicSite14 = Location.at("tooling/testground/src/ranges.rs", 389, 22);
-const panicSite15 = Location.at("tooling/testground/src/ranges.rs", 393, 22);
+const panicSite13 = Location.at("tooling/testground/src/ranges.rs", 406, 21);
+const panicSite14 = Location.at("tooling/testground/src/ranges.rs", 412, 22);
+const panicSite15 = Location.at("tooling/testground/src/ranges.rs", 416, 22);
 function dropGlue0<T>(value: RangeFromType<T>, drop0?: (value: T) => void): void {
 	{
 		const dropped = value.start;
@@ -80,7 +80,7 @@ function dropGlue2<T>(value: RangeType<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure2);
 	}
 }
-type Span = {
+export type Span = {
 	range: RangeType<number | bigint>;
 };
 export function clone(self: Span): Span {
@@ -110,7 +110,7 @@ export function eq(self: Span, other: Span): boolean {
 		isEq: true
 	}.eq(self.range, other.range);
 }
-function generic<T>(range: RangeType<T>, inclusive: RangeInclusiveType<T>, from: RangeFromType<T>, dictionary1: {
+export function generic<T>(range: RangeType<T>, inclusive: RangeInclusiveType<T>, from: RangeFromType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -242,7 +242,7 @@ function generic<T>(range: RangeType<T>, inclusive: RangeInclusiveType<T>, from:
 		}
 	}
 }
-function valuesAndFields(): undefined {
+export function valuesAndFields(): undefined {
 	const span: RangeType<number> = Range.new<number>(3, 9);
 	let v!: Arguments;
 	const args: [number, number, number] = [
@@ -312,6 +312,7 @@ function valuesAndFields(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -321,6 +322,7 @@ function valuesAndFields(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -481,6 +483,7 @@ function valuesAndFields(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -491,6 +494,7 @@ function valuesAndFields(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -709,6 +713,7 @@ function valuesAndFields(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -746,6 +751,7 @@ function valuesAndFields(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -754,6 +760,7 @@ function valuesAndFields(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -785,7 +792,7 @@ function valuesAndFields(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_238136), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_250312), I64);
 	let v9!: Arguments;
 	const args17: [bigint[], bigint[], bigint] = [
 		Iter.collectVec(RangeInclusive.new<bigint>(U64.sub(18446744073709551615n, 1n, panicSite4), 18446744073709551615n, U64), void 0, {
@@ -793,6 +800,7 @@ function valuesAndFields(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -802,6 +810,7 @@ function valuesAndFields(): undefined {
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -930,6 +939,7 @@ function valuesAndFields(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -938,6 +948,7 @@ function valuesAndFields(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1000,7 +1011,7 @@ function valuesAndFields(): undefined {
 	print(v12);
 	return;
 }
-function records(): undefined {
+export function records(): undefined {
 	const original: RangeType<number> = Range.new<number>(2, 5);
 	let clone2: RangeType<number> = Range.Clone(I32.Clone).clone(original);
 	clone2.start = 3;
@@ -1109,6 +1120,7 @@ function records(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(core::ops::range::Range<i32>, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1339,7 +1351,7 @@ function records(): undefined {
 	print(v5);
 	return;
 }
-function elements(): undefined {
+export function elements(): undefined {
 	const letters: RustStringType = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	let v!: Arguments;
 	const args: [string[], RustStringType] = [Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
@@ -1353,6 +1365,7 @@ function elements(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1535,6 +1548,7 @@ function elements(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1574,6 +1588,7 @@ function elements(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1754,6 +1769,7 @@ function elements(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1777,6 +1793,7 @@ function elements(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&&str, &i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1798,6 +1815,7 @@ function elements(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&&str, &i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1819,6 +1837,7 @@ function elements(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&&str, &i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1873,7 +1892,7 @@ function elements(): undefined {
 	generic<RustStringType>(Range.bounds<RustStringType>(RustString.from("ant"), RustString.from("cat")), RangeInclusive.bounds<RustStringType>(RustString.from("dog"), RustString.from("fox")), RangeFrom.bounds<RustStringType>(RustString.from("gnu")), RustString.Debug);
 	return;
 }
-function described(bound: BoundType<number>): RustStringType {
+export function described(bound: BoundType<number>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && bound.tag === "Included" && (value = bound[0], true)) {
@@ -1923,10 +1942,10 @@ function described(bound: BoundType<number>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustStringType, RustStringType] {
+export function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustStringType, RustStringType] {
 	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [RustStringType, RustStringType];
 }
-function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
+export function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
 	{
 		let unwound = false;
 		try {
@@ -1954,7 +1973,7 @@ function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, num
 		}
 	}
 }
-function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): boolean {
+export function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): boolean {
 	{
 		let unwound = false;
 		try {
@@ -1982,7 +2001,7 @@ function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBound
 		}
 	}
 }
-function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): [number[], number[]] {
+export function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): [number[], number[]] {
 	let live = true;
 	{
 		let unwound = false;
@@ -2004,6 +2023,7 @@ function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2030,7 +2050,7 @@ function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<
 		}
 	}
 }
-type UpTo = {
+export type UpTo = {
 	0: number | bigint;
 };
 export function startBound(self: UpTo): BoundType<number | bigint> {
@@ -2049,19 +2069,21 @@ export function contains<Item>(self: UpTo, _item: Item, dictionary1: {
 	readonly eq: (left: number | bigint, right: Item, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: number | bigint): undefined;
 }, dictionary3: {
 	readonly partialCmp: (left: Item, right: number | bigint, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
 	readonly eq: (left: Item, right: number | bigint, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Item): undefined;
 }, drop0?: (value: Item) => void): boolean {
 	return false;
 }
-type UpToKey = {
+export type UpToKey = {
 	0: number;
 };
-type Below = {
+export type Below = {
 	0: number;
 };
 export function startBound2(self: Below): BoundType<number> {
@@ -2080,12 +2102,14 @@ export function contains2<Item>(self: Below, item: Item, dictionary1: {
 	readonly eq: (left: Item, right: number, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Item): undefined;
 }, dictionary3: {
 	readonly partialCmp: (left: number, right: Item, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
 	readonly eq: (left: number, right: Item, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: number): undefined;
 }, drop0?: (value: Item) => void): boolean {
 	return Cmp.lt(dictionary1, item, self[0], panicSite7) && Cmp.ne({
 		...dictionary4,
@@ -2102,7 +2126,7 @@ export function endBound3(self: UpToKey): BoundType<number> {
 	};
 	return variant;
 }
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		10,
 		20,
@@ -2114,12 +2138,13 @@ function values(): number[] {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function bounds(): undefined {
+export function bounds(): undefined {
 	const variant: BoundType<number> = {
 		tag: "Excluded",
 		0: 2
@@ -2640,6 +2665,7 @@ function bounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2649,6 +2675,7 @@ function bounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2664,6 +2691,7 @@ function bounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2828,6 +2856,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2857,6 +2886,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u8, &char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2894,6 +2924,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u8, &char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2919,6 +2950,7 @@ function bounds(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2948,6 +2980,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2980,6 +3013,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u8, &char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2999,11 +3033,157 @@ function bounds(): undefined {
 	print(v15);
 	return;
 }
+export function writtenOrder(): undefined {
+	let order: string[] = Vec.made(Vec.new(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
+	let next: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (name: string, value: number): number => {
+		Vec.push(order, name);
+		return value;
+	};
+	let v!: RangeType<number>;
+	const field: number = ref(() => {
+		return next;
+	}, (value2: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		next = value2;
+	}).v("end", 9);
+	const field2: number = ref(() => {
+		return next;
+	}, (value3: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		next = value3;
+	}).v("start", 2);
+	v = Range.new<number>(field2, field);
+	const range: RangeType<number> = v;
+	let v2!: Arguments;
+	const args: [RangeType<number>, string[]] = [range, order] satisfies [RangeType<number>, string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], {
+		...Range.Debug(I32.Debug),
+		trustedRandomAccess: true
+	}.fmt), Fmt.arg(args[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const base: RangeType<number> = Range.new<number>(1, 5);
+	let v3!: RangeType<number>;
+	const field3: number = 7;
+	v3 = Range.new<number>(base.start, field3);
+	const updated: RangeType<number> = v3;
+	let v4!: RangeType<number>;
+	const field4: number = 0;
+	const field5: RangeType<number> = Range.Clone(I32.Clone).clone(base);
+	v4 = Range.new<number>(field4, field5.end);
+	const made: RangeType<number> = v4;
+	let v5!: Arguments;
+	const args3: [RangeType<number>, RangeType<number>, RangeType<number>] = [
+		updated,
+		made,
+		base
+	] satisfies [RangeType<number>, RangeType<number>, RangeType<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt),
+		Fmt.arg(args3[1], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt),
+		Fmt.arg(args3[2], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
 export function main(): undefined {
 	valuesAndFields();
 	records();
 	elements();
 	bounds();
+	writtenOrder();
 	return;
 }
 export function panicCaseRangeFromOverflow(): undefined {
@@ -3063,6 +3243,7 @@ export function panicCaseTreeEqualExcluded(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3092,6 +3273,7 @@ export function panicCaseTreeStartPastEnd(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3142,10 +3324,12 @@ export const impl7 = {
 		readonly eq: (left: number | bigint, right: Item, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number | bigint): undefined;
 	}, dictionary3: {
 		readonly eq: (left: Item, right: number | bigint, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Item): undefined;
 	}, drop0?: (value: Item) => void): boolean => {
 		return contains(arg0, arg1, dictionary0, dictionary2, dictionary1, dictionary3, drop0);
 	}
@@ -3165,10 +3349,12 @@ export const impl8 = {
 		readonly eq: (left: number, right: Item, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
 	}, dictionary3: {
 		readonly eq: (left: Item, right: number, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Item): undefined;
 	}, drop0?: (value: Item) => void): boolean => {
 		return contains2(arg0, arg1, dictionary1, dictionary3, dictionary0, dictionary2, drop0);
 	}
@@ -3181,9 +3367,9 @@ export const impl9 = {
 		return endBound3(arg0);
 	}
 };
-const pointed$[crate]_238136: {
+const pointed$[crate]_250312: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("[crate]:238136", pointed$[crate]_238136);
+Island.registerValue("[crate]:250312", pointed$[crate]_250312);

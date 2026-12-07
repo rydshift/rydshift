@@ -1,18 +1,18 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, panicLiteral, unwinding, Option, RangeInclusive, Iter, Waker, Context } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, FormatterType, RustStringType, ContextType, WakerType } from "@rydshift/mirror";
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): RustString {
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -54,10 +54,10 @@ function pointer(text: string): boolean {
 	});
 }
 export function main(): undefined {
-	const waker: Waker = Waker.noop();
-	let v!: RustString;
+	const waker: WakerType = Waker.noop();
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [Waker] = [waker] satisfies [Waker];
+	const args: [WakerType] = [waker] satisfies [WakerType];
 	const args2: Argument[] = [Fmt.arg(args[0], Waker.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", ""], args2, [{
 		arg: 0,
@@ -71,8 +71,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const text: RustString = v;
-	let patternValue: Option<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
+	const text: RustStringType = v;
+	let patternValue: OptionType<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
 	let matched: boolean = false;
 	let data!: string;
 	let rest!: string;
@@ -112,7 +112,7 @@ export function main(): undefined {
 	if (!matched && true && patternValue === null) {
 		matched = true;
 		let v5!: Arguments;
-		const args7: [RustString] = [text] satisfies [RustString];
+		const args7: [RustStringType] = [text] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["no vtable in ", "\n"], args8, [{
 			arg: 0,
@@ -130,9 +130,9 @@ export function main(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let v6!: RustString;
+	let v6!: RustStringType;
 	let v7!: Arguments;
-	const args9: [Waker] = [waker] satisfies [Waker];
+	const args9: [WakerType] = [waker] satisfies [WakerType];
 	const args10: Argument[] = [Fmt.arg(args9[0], Waker.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", ""], args10, [{
 		arg: 0,
@@ -146,10 +146,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v6 = RustString.format(v7);
-	const pretty: RustString = v6;
+	const pretty: RustStringType = v6;
 	loop: for (const item of Str.lines(pretty.text)) {
 		const line: string = item;
-		let patternValue2: Option<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
+		let patternValue2: OptionType<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
 		let matched2: boolean = false;
 		let vtable!: string;
 		if (!matched2 && true && patternValue2 !== null && (vtable = patternValue2, true)) {
@@ -206,9 +206,9 @@ export function main(): undefined {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
-	let v10!: RustString;
+	let v10!: RustStringType;
 	let v11!: Arguments;
-	const args15: [Waker] = [waker] satisfies [Waker];
+	const args15: [WakerType] = [waker] satisfies [WakerType];
 	const args16: Argument[] = [Fmt.arg(args15[0], Waker.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", ""], args16, [{
 		arg: 0,
@@ -222,7 +222,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v10 = RustString.format(v11);
-	const padded: RustString = v10;
+	const padded: RustStringType = v10;
 	let v12!: Arguments;
 	const args17: [boolean] = [Str.startsWith(padded.text, "Waker { data:      0x0, vtable: ")] satisfies [boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
@@ -242,7 +242,7 @@ export function main(): undefined {
 	const args19: [boolean] = [{
 		...RustString.PartialEq,
 		isEq: true
-	}.eq(shown<Waker>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
+	}.eq(shown<WakerType>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
 	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -256,11 +256,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const context: Context = Context.fromWaker(waker);
+	const context: ContextType = Context.fromWaker(waker);
 	let v14!: Arguments;
-	let v15!: RustString;
+	let v15!: RustStringType;
 	let v16!: Arguments;
-	const args21: [Context] = [context] satisfies [Context];
+	const args21: [ContextType] = [context] satisfies [ContextType];
 	const args22: Argument[] = [Fmt.arg(args21[0], Context.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", ""], args22, [{
 		arg: 0,
@@ -274,10 +274,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v15 = RustString.format(v16);
-	const s: RustString = v15;
-	let v17!: RustString;
+	const s: RustStringType = v15;
+	let v17!: RustStringType;
 	let v18!: Arguments;
-	const args23: [RustString] = [text] satisfies [RustString];
+	const args23: [RustStringType] = [text] satisfies [RustStringType];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["Context { waker: ", " }"], args24, [{
 		arg: 0,

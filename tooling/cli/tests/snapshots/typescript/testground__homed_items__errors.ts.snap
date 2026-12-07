@@ -1,0 +1,38 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { Usize, Fmt, print } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
+export type Error_ = {
+	inner: ErrorImpl;
+};
+export const Error_ = {
+	at: function(line: number | bigint): Error_ {
+		return { inner: { line } satisfies ErrorImpl } satisfies Error_;
+	},
+	line: function(self: Error_): number | bigint {
+		return self.inner.line;
+	}
+};
+export type ErrorImpl = {
+	line: number | bigint;
+};
+export function drop(self: ErrorImpl): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [self.line] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop error at line ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

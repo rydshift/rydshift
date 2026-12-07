@@ -18,10 +18,10 @@ const stdSite2 = Location.librarySite("library/core/src/num/nonzero.rs", 2761, 1
 const stdSite3 = Location.librarySite("library/core/src/num/nonzero.rs", 2848, 1);
 const stdSite4 = Location.librarySite("library/core/src/num/nonzero.rs", 2797, 1);
 const stdSite5 = Location.librarySite("library/core/src/num/nonzero.rs", 2773, 1);
-type Holder = {
+export type Holder = {
 	value: number;
 };
-function negated<T>(value: T, dictionary1: {
+export function negated<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -53,14 +53,14 @@ function negated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function negatedThrough<T>(value: T, dictionary1: {
+export function negatedThrough<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.neg(value, panicSite1);
 }
-function operatorsOred<
+export function operatorsOred<
 	T,
 	U,
 	O
@@ -166,7 +166,7 @@ function operatorsOred<
 		}
 	}
 }
-function orAssigned<
+export function orAssigned<
 	T,
 	U
 >(place: T, rhs: U, dictionary2: {
@@ -242,7 +242,7 @@ function orAssigned<
 		}
 	}
 }
-function position(at: number | bigint): number | bigint {
+export function position(at: number | bigint): number | bigint {
 	let v!: Arguments;
 	const args: [number | bigint] = [at] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -260,7 +260,7 @@ function position(at: number | bigint): number | bigint {
 	print(v);
 	return at;
 }
-function operand<T>(value: T, drop0?: (value: T) => void): T {
+export function operand<T>(value: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -289,7 +289,7 @@ function operand<T>(value: T, drop0?: (value: T) => void): T {
 		}
 	}
 }
-function slot(holder: Holder): Ref<number> {
+export function slot(holder: Holder): Ref<number> {
 	let v!: Ref<number>;
 	print(Fmt.compose(["slot\n"], [], []));
 	const place: Holder = holder;
@@ -300,7 +300,7 @@ function slot(holder: Holder): Ref<number> {
 	});
 	return v;
 }
-function computed(): undefined {
+export function computed(): undefined {
 	const one: number = 1;
 	let values: number[] = [
 		one,
@@ -358,6 +358,7 @@ function computed(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -416,7 +417,7 @@ function computed(): undefined {
 	print(v4);
 	return;
 }
-function referred(): undefined {
+export function referred(): undefined {
 	const signed: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-5), -2147483648);
@@ -478,7 +479,7 @@ function referred(): undefined {
 	print(v3);
 	return;
 }
-function generic(): undefined {
+export function generic(): undefined {
 	const small: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-7), -128);
@@ -641,7 +642,7 @@ function generic(): undefined {
 	print(v9);
 	return;
 }
-function radix(): undefined {
+export function radix(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U8.fromStrRadix("A", 16))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -779,7 +780,7 @@ function radix(): undefined {
 	print(v9);
 	return;
 }
-function operators(): undefined {
+export function operators(): undefined {
 	referred();
 	computed();
 	generic();

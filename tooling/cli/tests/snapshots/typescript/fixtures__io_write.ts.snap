@@ -1,80 +1,97 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Bool, Fmt, print, Io, Result, ref, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import { U32, Bool, Fmt, print, Io, unwinding, Result, ref, Location } from "@rydshift/mirror";
+import type { IoError, ResultType, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/io_write.rs", 17, 34);
 const panicSite1 = Location.at("tooling/fixtures/src/io_write.rs", 19, 31);
 const panicSite2 = Location.at("tooling/fixtures/src/io_write.rs", 22, 43);
 const panicSite3 = Location.at("tooling/fixtures/src/io_write.rs", 23, 31);
 const panicSite4 = Location.at("tooling/fixtures/src/io_write.rs", 26, 42);
 const panicSite5 = Location.at("tooling/fixtures/src/io_write.rs", 27, 50);
+function dropGlue0(value: ResultType<undefined, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
 function report(out: Ref<undefined>, value: number): boolean {
-	const s: Ref<undefined> = out;
-	let v!: Arguments;
-	const args: [number] = [value] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
-	v = Fmt.compose(["value ", "\n"], args2, [{
-		arg: 0,
-		fill: " ",
-		align: "right",
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: 4,
-		precision: null,
-		debugHex: null
-	}]);
-	return Result.isOk(Io.StdoutWrite.writeFmt(s, v));
+	let tmp!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: Ref<undefined> = out;
+			let v!: Arguments;
+			const args: [number] = [value] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["value ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 4,
+				precision: null,
+				debugHex: null
+			}]);
+			const t: ResultType<undefined, IoError> = Io.StdoutWrite.writeFmt(s, v);
+			tmp = t;
+			return Result.isOk(t);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
 }
 export function main(): undefined {
 	const stdout: undefined = void 0;
 	let out: undefined = void 0;
-	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
+	const operand: ResultType<undefined, IoError> = Io.StdoutWrite.writeFmt(ref(() => {
 		return out;
 	}, (value: undefined) => {
 		out = value;
-	}), Fmt.compose(["hello 1\n"], [], [])), Io.Debug, panicSite0);
-	let v!: Arguments;
+	}), Fmt.compose(["hello 1\n"], [], []));
+	let v!: undefined;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	let v2!: Arguments;
 	const args: [boolean] = [report(ref(() => {
 		return out;
 	}, (value2: undefined) => {
 		out = value2;
 	}), 42)] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
-	v = Fmt.compose(["", "\n"], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v);
-	Result.unwrap(Io.StdoutWrite.writeAll(ref(() => {
-		return out;
-	}, (value3: undefined) => {
-		out = value3;
-	}), [
-		98,
-		121,
-		116,
-		101,
-		115,
-		10
-	]), Io.Debug, panicSite1);
-	let v2!: Arguments;
-	const args3: [boolean] = [Result.isOk(Io.StdoutWrite.flush(ref(() => {
-		return out;
-	}, (value4: undefined) => {
-		out = value4;
-	})))] satisfies [boolean];
-	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
+	v2 = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -86,28 +103,165 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	const operand2: ResultType<undefined, IoError> = Io.StdoutWrite.writeAll(ref(() => {
+		return out;
+	}, (value3: undefined) => {
+		out = value3;
+	}), [
+		98,
+		121,
+		116,
+		101,
+		115,
+		10
+	]);
+	let v3!: undefined;
+	{
+		let unwound2 = false;
+		try {
+			v3 = Result.unwrap(operand2, Io.Debug, panicSite1);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			}
+		}
+	}
+	let tmp!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound3 = false;
+		try {
+			let v4!: Arguments;
+			const t: ResultType<undefined, IoError> = Io.StdoutWrite.flush(ref(() => {
+				return out;
+			}, (value4: undefined) => {
+				out = value4;
+			}));
+			tmp = t;
+			const args3: [boolean] = [Result.isOk(t)] satisfies [boolean];
+			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
 	let borrow: undefined = void 0;
-	Result.unwrap(Io.StdoutWrite.writeFmt(ref(() => {
+	const operand3: ResultType<undefined, IoError> = Io.StdoutWrite.writeFmt(ref(() => {
 		return borrow;
 	}, (value5: undefined) => {
 		borrow = value5;
-	}), Fmt.compose(["partial "], [], [])), Io.Debug, panicSite2);
+	}), Fmt.compose(["partial "], [], []));
+	let v5!: undefined;
+	{
+		let unwound4 = false;
+		try {
+			v5 = Result.unwrap(operand3, Io.Debug, panicSite2);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (!operand3.ok) {
+					Io.dropError(operand3.error);
+				}
+			}
+		}
+	}
 	let borrow2: undefined = void 0;
-	Result.unwrap(Io.StdoutWrite.flush(ref(() => {
+	const operand4: ResultType<undefined, IoError> = Io.StdoutWrite.flush(ref(() => {
 		return borrow2;
 	}, (value6: undefined) => {
 		borrow2 = value6;
-	})), Io.Debug, panicSite3);
+	}));
+	let v6!: undefined;
+	{
+		let unwound5 = false;
+		try {
+			v6 = Result.unwrap(operand4, Io.Debug, panicSite3);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (!operand4.ok) {
+					Io.dropError(operand4.error);
+				}
+			}
+		}
+	}
 	print(Fmt.compose(["line\n"], [], []));
 	const stderr: undefined = void 0;
 	let borrow3: undefined = void 0;
-	Result.unwrap(Io.StderrWrite.writeFmt(ref(() => {
+	const operand5: ResultType<undefined, IoError> = Io.StderrWrite.writeFmt(ref(() => {
 		return borrow3;
 	}, (value7: undefined) => {
 		borrow3 = value7;
-	}), Fmt.compose(["to stderr\n"], [], [])), Io.Debug, panicSite4);
+	}), Fmt.compose(["to stderr\n"], [], []));
+	let v7!: undefined;
+	{
+		let unwound6 = false;
+		try {
+			v7 = Result.unwrap(operand5, Io.Debug, panicSite4);
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (!operand5.ok) {
+					Io.dropError(operand5.error);
+				}
+			}
+		}
+	}
 	let borrow4: undefined = void 0;
-	Result.unwrap(Io.StderrWrite.writeAll(ref(() => {
+	const operand6: ResultType<undefined, IoError> = Io.StderrWrite.writeAll(ref(() => {
 		return borrow4;
 	}, (value8: undefined) => {
 		borrow4 = value8;
@@ -123,26 +277,69 @@ export function main(): undefined {
 		114,
 		114,
 		10
-	]), Io.Debug, panicSite5);
-	let v3!: Arguments;
-	let borrow5: undefined = void 0;
-	const args5: [boolean] = [Result.isOk(Io.StderrWrite.flush(ref(() => {
-		return borrow5;
-	}, (value9: undefined) => {
-		borrow5 = value9;
-	})))] satisfies [boolean];
-	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
-	v3 = Fmt.compose(["", "\n"], args6, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v3);
+	]);
+	let v8!: undefined;
+	{
+		let unwound7 = false;
+		try {
+			v8 = Result.unwrap(operand6, Io.Debug, panicSite5);
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (!operand6.ok) {
+					Io.dropError(operand6.error);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (!operand6.ok) {
+					Io.dropError(operand6.error);
+				}
+			}
+		}
+	}
+	let tmp2!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound8 = false;
+		try {
+			let v9!: Arguments;
+			let borrow5: undefined = void 0;
+			const t2: ResultType<undefined, IoError> = Io.StderrWrite.flush(ref(() => {
+				return borrow5;
+			}, (value9: undefined) => {
+				borrow5 = value9;
+			}));
+			tmp2 = t2;
+			const args5: [boolean] = [Result.isOk(t2)] satisfies [boolean];
+			const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
 	return;
 }

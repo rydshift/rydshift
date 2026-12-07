@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, unwinding, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FormatterType, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_views.rs", 21, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/mutable_views.rs", 26, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/mutable_views.rs", 65, 43);
@@ -19,7 +19,7 @@ function derefed<
 } & {
 	readonly Target_drop?: ((value: U) => void) | undefined;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
@@ -241,7 +241,7 @@ function reset<
 >(value: T, dictionary2: {
 	"asMut"(value: T | Ref<T>): U | Ref<U>;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary4: {
@@ -330,7 +330,7 @@ function resetBorrowed<
 }, dictionary3: {
 	"borrow"(value: T): U;
 }, dictionary4: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary5: {
@@ -414,7 +414,7 @@ function resetBorrowed<
 function same<T>(value: T | Ref<T>, dictionary1: {
 	"asMut"(value: T | Ref<T>): T | Ref<T>;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -441,7 +441,7 @@ function viewedMut<
 >(value: T, dictionary2: {
 	"asMut"(value: T | Ref<T>): U | Ref<U>;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
@@ -489,7 +489,7 @@ function forwarded<
 	T,
 	U
 >(value: T | Ref<T>, dictionary2: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
@@ -525,12 +525,12 @@ export function main(): undefined {
 	}), { deref: (value: Ref<number>) => {
 		return deref(value);
 	} }, I32.Debug);
-	let text: RustString = RustString.from("deref");
-	derefed<Ref<RustString>, RustString>(ref(() => {
+	let text: RustStringType = RustString.from("deref");
+	derefed<Ref<RustStringType>, RustStringType>(ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
-	}), { deref: (value: Ref<RustString>) => {
+	}), { deref: (value: Ref<RustStringType>) => {
 		return deref(value);
 	} }, RustString.Debug);
 	let list: number[] = Vec.made([1, 2] satisfies number[], {
@@ -538,6 +538,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -587,6 +588,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -600,7 +602,7 @@ export function main(): undefined {
 	viewedMut<number[] | SliceMut<number>, number[] | SliceMut<number>>(list, { asMut: (value: number[] | SliceMut<number>) => {
 		return deref(value);
 	} }, Vec.Debug(I32.Debug));
-	reset<RustString, RustString>(RustString.from("reset"), { asMut: (value: Ref<RustString>) => {
+	reset<RustStringType, RustStringType>(RustString.from("reset"), { asMut: (value: Ref<RustStringType>) => {
 		return value;
 	} }, RustString.Debug, RustString.Default);
 	let boxed: number = 4;
@@ -614,7 +616,7 @@ export function main(): undefined {
 		} }.asMut(deref(value));
 	} });
 	let v2!: Arguments;
-	const args3: [number, RustString] = [number_, text] satisfies [number, RustString];
+	const args3: [number, RustStringType] = [number_, text] satisfies [number, RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",

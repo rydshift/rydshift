@@ -109,7 +109,7 @@ function dropGlue13(value: Fragile[]): void {
 function dropGlue14(value: FragileHolder): void {
 	dropGlue1(value.inner);
 }
-function make(value: number): Tick {
+export function make(value: number): Tick {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -127,7 +127,7 @@ function make(value: number): Tick {
 	print(v);
 	return { 0: value } satisfies Tick;
 }
-function at(index2: number | bigint): number | bigint {
+export function at(index2: number | bigint): number | bigint {
 	let v!: Arguments;
 	const args: [number | bigint] = [index2] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -145,7 +145,7 @@ function at(index2: number | bigint): number | bigint {
 	print(v);
 	return index2;
 }
-type Shelf = {
+export type Shelf = {
 	slots: Tick[];
 };
 export function index(self: Shelf, index2: number | bigint, caller0: LocationType): Tick {
@@ -171,10 +171,10 @@ export function indexMut(self: Shelf, index2: number | bigint, caller0: Location
 	v = Vec.index(self.slots, index2, caller0);
 	return v;
 }
-type Holder = {
+export type Holder = {
 	inner: Tick;
 };
-const Holder = { set: function(self: Holder, value: Tick): undefined {
+export const Holder = { set: function(self: Holder, value: Tick): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -201,7 +201,7 @@ const Holder = { set: function(self: Holder, value: Tick): undefined {
 		}
 	}
 } };
-type Fragile = {
+export type Fragile = {
 	0: number;
 };
 export function drop(self: Fragile): undefined {
@@ -235,13 +235,13 @@ export function drop(self: Fragile): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
-type FragileHolder = {
+export type FragileHolder = {
 	inner: Fragile;
 };
-function overwrite<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+export function overwrite<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -273,7 +273,7 @@ function overwrite<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): u
 		}
 	}
 }
-function overwriteTick(slot: Tick, value: Tick): undefined {
+export function overwriteTick(slot: Tick, value: Tick): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -313,7 +313,7 @@ function overwriteTick(slot: Tick, value: Tick): undefined {
 		}
 	}
 }
-function overwriteFragile(slot: Fragile, value: Fragile): undefined {
+export function overwriteFragile(slot: Fragile, value: Fragile): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -353,7 +353,7 @@ function overwriteFragile(slot: Fragile, value: Fragile): undefined {
 		}
 	}
 }
-function refused(value: number): Tick {
+export function refused(value: number): Tick {
 	if (value > 200) {
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
@@ -369,11 +369,11 @@ function refused(value: number): Tick {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite1);
+		return panicArguments(v, panicSite1);
 	}
 	return { 0: value } satisfies Tick;
 }
-function late(assigned: boolean): undefined {
+export function late(assigned: boolean): undefined {
 	let slot!: Tick;
 	let live = false;
 	{
@@ -446,7 +446,7 @@ function late(assigned: boolean): undefined {
 var SLOTCell: {
 	v: OptionType<Tick>;
 } | undefined;
-function SLOT(): {
+export function SLOT(): {
 	v: OptionType<Tick>;
 } {
 	if (SLOTCell === void 0) {
@@ -454,7 +454,7 @@ function SLOT(): {
 	}
 	return SLOTCell;
 }
-function storeInSlice(values: Tick[] | SliceMut<Tick>, index2: number | bigint, value: Tick): undefined {
+export function storeInSlice(values: Tick[] | SliceMut<Tick>, index2: number | bigint, value: Tick): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -503,7 +503,7 @@ function storeInSlice(values: Tick[] | SliceMut<Tick>, index2: number | bigint, 
 		}
 	}
 }
-function replaced(array: Tick[]): number {
+export function replaced(array: Tick[]): number {
 	{
 		let unwound2 = false;
 		try {
@@ -647,6 +647,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -780,6 +781,7 @@ export function main(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -794,6 +796,7 @@ export function main(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Tick",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -826,6 +829,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<testground::kit::Tick>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -905,6 +909,7 @@ export function main(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Tick",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1166,6 +1171,7 @@ export function main(): undefined {
 																		align: 1,
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "testground::kit::Tick",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1226,6 +1232,7 @@ export function main(): undefined {
 																				align: 4,
 																				copy: false,
 																				freeze: true,
+																				dropFree: false,
 																				name: "(i32, testground::kit::Tick)",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1829,6 +1836,7 @@ export function panicCaseVecIndex(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1910,6 +1918,7 @@ export function panicCaseFieldBehindIndex(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::assignments::Holder",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2138,6 +2147,7 @@ export function panicCaseDestructorInElement(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::assignments::Fragile",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

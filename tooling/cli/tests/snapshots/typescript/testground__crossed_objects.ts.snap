@@ -61,17 +61,31 @@ function dropGlue4<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_78438(by);
+	return closureOf$[crate]_83484(by);
 }
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_78449(base, by);
+	return closureOf$[crate]_83495(base, by);
 }
-type Doubler = {
+export type HandlerRecord<
+	Self,
+	F
+> = {
+	"handle"(arg0: Self, arg1: F, arg2: number): number;
+	"bump"(arg0: Self | Ref<Self>): undefined;
+};
+export type HandlerObjectRecord<
+	Self,
+	F
+> = {
+	"handle"(arg0: Self, arg1: F, arg2: number): number;
+	"bump"(arg0: Self | Ref<Self>): undefined;
+};
+export type Doubler = {
 	0: number;
 };
 export function handle<F extends {
@@ -103,7 +117,21 @@ export function drop(self: Doubler): undefined {
 	print(v);
 	return;
 }
-type Kept<F> = {
+export type MakerRecord<
+	Self,
+	F
+> = {
+	"make"(arg0: Self): F;
+	"take"(arg0: Self, arg1: F): number;
+};
+export type MakerObjectRecord<
+	Self,
+	F
+> = {
+	"make"(arg0: Self): F;
+	"take"(arg0: Self, arg1: F): number;
+};
+export type Kept<F> = {
 	0: F;
 };
 export function make<F extends {
@@ -143,7 +171,7 @@ export function take<F extends {
 		}
 	}
 }
-function boxedHandle<F extends {
+export function boxedHandle<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(handler: DynType<{
 	"handle"(arg0: unknown, arg1: F, arg2: number): number;
@@ -154,7 +182,7 @@ function boxedHandle<F extends {
 		"bump"(arg0: unknown): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, function_: F, drop0?: (value: F) => void): number {
@@ -173,7 +201,7 @@ function boxedHandle<F extends {
 							"bump"(arg0: unknown): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(handler);
@@ -207,7 +235,7 @@ function boxedHandle<F extends {
 		}
 	}
 }
-function lentHandle<F extends {
+export function lentHandle<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(handler: DynType<{
 	"handle"(arg0: unknown, arg1: F, arg2: number): number;
@@ -218,7 +246,7 @@ function lentHandle<F extends {
 		"bump"(arg0: unknown): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, function_: F, drop0?: (value: F) => void): number {
@@ -231,13 +259,13 @@ function lentHandle<F extends {
 			"bump"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(handler);
 	return dyn.vtable.handle(dyn.data, function_, 4);
 }
-function bumpedHandle<F extends {
+export function bumpedHandle<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(handler: DynType<{
 	"handle"(arg0: unknown, arg1: F, arg2: number): number;
@@ -248,7 +276,7 @@ function bumpedHandle<F extends {
 		"bump"(arg0: unknown): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, function_: F, drop0?: (value: F) => void): number {
@@ -264,7 +292,7 @@ function bumpedHandle<F extends {
 					"bump"(arg0: unknown): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(handler);
@@ -278,7 +306,7 @@ function bumpedHandle<F extends {
 					"bump"(arg0: unknown): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(handler);
@@ -300,7 +328,7 @@ function bumpedHandle<F extends {
 		}
 	}
 }
-function madeHandler<F extends {
+export function madeHandler<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(start: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"handle"(arg0: unknown, arg1: F, arg2: number): number;
@@ -311,7 +339,7 @@ function madeHandler<F extends {
 		"bump"(arg0: unknown): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -324,7 +352,7 @@ function madeHandler<F extends {
 			"bump"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -336,6 +364,7 @@ function madeHandler<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::Doubler",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -348,7 +377,7 @@ function madeHandler<F extends {
 	};
 	return v;
 }
-function madeFrom<F extends {
+export function madeFrom<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(maker: DynType<{
 	"make"(arg0: unknown): F;
@@ -359,7 +388,7 @@ function madeFrom<F extends {
 		"take"(arg0: unknown, arg1: F): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, function_: F, drop0?: (value: F) => void): number {
@@ -380,7 +409,7 @@ function madeFrom<F extends {
 							"take"(arg0: unknown, arg1: F): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(maker);
@@ -396,7 +425,7 @@ function madeFrom<F extends {
 							"take"(arg0: unknown, arg1: F): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = maker;
@@ -410,7 +439,7 @@ function madeFrom<F extends {
 							"take"(arg0: unknown, arg1: F): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(s);
@@ -456,7 +485,7 @@ function madeFrom<F extends {
 		}
 	}
 }
-function objects(): undefined {
+export function objects(): undefined {
 	let v!: Arguments;
 	const vt = impl0<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -474,7 +503,7 @@ function objects(): undefined {
 			"bump"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -484,6 +513,7 @@ function objects(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::Doubler",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -552,6 +582,7 @@ function objects(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::crossed_objects::Doubler",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -587,6 +618,7 @@ function objects(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::crossed_objects::Doubler",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -637,7 +669,7 @@ function objects(): undefined {
 					"bump"(arg0: unknown): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = madeHandler<{
@@ -647,6 +679,7 @@ function objects(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_objects::step::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -669,7 +702,7 @@ function objects(): undefined {
 							"bump"(arg0: unknown): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(made2);
@@ -706,6 +739,7 @@ function objects(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "testground::crossed_objects::Kept<testground::crossed_objects::step::{{closure}}>",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -758,7 +792,7 @@ function objects(): undefined {
 		}
 	}
 }
-function polled<F extends {
+export function polled<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(future: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<F>;
@@ -830,7 +864,7 @@ function polled<F extends {
 		}
 	}
 }
-function futureOf<F extends {
+export function futureOf<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout, layout1: SortLayout, drop0?: (value: F) => void): DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<F>;
@@ -933,7 +967,7 @@ function futureOf<F extends {
 		}
 	}
 }
-function futures(): undefined {
+export function futures(): undefined {
 	const base: number = 30;
 	let v!: Arguments;
 	const base2: number = base;
@@ -957,6 +991,7 @@ function futures(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::crossed_objects::futures::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1001,6 +1036,7 @@ function futures(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1009,6 +1045,7 @@ function futures(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::crossed_objects::future_of<testground::crossed_objects::offset::{{closure}}>::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1069,7 +1106,7 @@ function futures(): undefined {
 		}
 	}
 }
-function hashInserted<F extends {
+export function hashInserted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: EntryType<number, F>, function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1100,7 +1137,7 @@ function hashInserted<F extends {
 		}
 	}
 }
-function hashReplaced<F extends {
+export function hashReplaced<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: EntryType<number, F>, function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1157,7 +1194,7 @@ function hashReplaced<F extends {
 		}
 	}
 }
-function treeInserted<F extends {
+export function treeInserted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: BTreeEntryType<number, F>, function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1188,7 +1225,7 @@ function treeInserted<F extends {
 		}
 	}
 }
-function treeVacant<F extends {
+export function treeVacant<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: BTreeEntryType<number, F>, function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1219,7 +1256,7 @@ function treeVacant<F extends {
 		}
 	}
 }
-function entries(): undefined {
+export function entries(): undefined {
 	const base: number = 40;
 	let hashed: HashMapType<number, {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1231,6 +1268,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, testground::crossed_objects::offset::{{closure}})",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1401,6 +1439,7 @@ function entries(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1420,7 +1459,7 @@ function entries(): undefined {
 	print(v8);
 	return;
 }
-type Job<F> = {
+export type Job<F> = {
 	priority: number;
 	run: F;
 };
@@ -1433,7 +1472,7 @@ export function partialCmp<F>(self: Job<F>, other: Job<F>, drop0?: (value: F) =>
 export function cmp<F>(self: Job<F>, other: Job<F>, drop0?: (value: F) => void): OrderingType {
 	return U8.Ord.cmp(self.priority, other.priority);
 }
-function lowered<F extends {
+export function lowered<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(top: PeekMutType<Job<F>>, drop0?: (value: F) => void): number {
 	{
@@ -1454,7 +1493,7 @@ function lowered<F extends {
 		}
 	}
 }
-function passedOn<F extends {
+export function passedOn<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(top: PeekMutType<Job<F>>, drop0?: (value: F) => void): PeekMutType<Job<F>> {
 	let live = true;
@@ -1480,7 +1519,7 @@ function passedOn<F extends {
 		}
 	}
 }
-function heaps(): undefined {
+export function heaps(): undefined {
 	const base: number = 50;
 	let heap: BinaryHeapType<Job<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1491,6 +1530,7 @@ function heaps(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::Job<testground::crossed_objects::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1634,6 +1674,7 @@ function heaps(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1655,7 +1696,16 @@ function heaps(): undefined {
 	print(v3);
 	return;
 }
-type Bag = {};
+export type ContainerRecord<
+	Self,
+	F,
+	Associated0
+> = {
+	"made"(arg0: F): Associated0;
+	"total"(arg0: Associated0): number;
+	readonly Items_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Bag = {};
 export function made<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
@@ -1703,7 +1753,7 @@ export function total<F extends {
 		return function_(panicSite19, Location.stdAt(stdSite0));
 	}), I32);
 }
-function runItems<
+export function runItems<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1868,17 +1918,13 @@ function runItems<
 		}
 	}
 }
-function contained<
+export function contained<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	C,
 	Associated0 = unknown
->(function_: F, dictionary3: {
-	"made"(arg0: F): Associated0;
-	"total"(arg0: Associated0): number;
-	readonly Items_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void, drop1?: (value: C) => void): [Associated0, number] {
+>(function_: F, dictionary3: ContainerRecord<C, F, Associated0>, drop0?: (value: F) => void, drop1?: (value: C) => void): [Associated0, number] {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1933,7 +1979,7 @@ function contained<
 		}
 	}
 }
-function projections(): undefined {
+export function projections(): undefined {
 	const base: number = 60;
 	let v!: Arguments;
 	const args: [number] = [runItems<{
@@ -1949,6 +1995,7 @@ function projections(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2000,6 +2047,7 @@ function projections(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2040,7 +2088,21 @@ function projections(): undefined {
 	print(v2);
 	return;
 }
-type Runner<F> = {
+export type RunRecord<
+	Self,
+	F
+> = {
+	"run"(arg0: Self): number;
+	"peek"(arg0: Self): number;
+};
+export type RunObjectRecord<
+	Self,
+	F
+> = {
+	"run"(arg0: Self): number;
+	"peek"(arg0: Self): number;
+};
+export type Runner<F> = {
 	0: F;
 	1: number;
 };
@@ -2069,10 +2131,10 @@ export function peek<F extends {
 }["call"]>(self: Runner<F>, drop0?: (value: F) => void): number {
 	return self[0](panicSite24, Location.stdAt(stdSite0));
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
-const Noisy = { value: function(self: Noisy): number {
+export const Noisy = { value: function(self: Noisy): number {
 	return self[0];
 } };
 export function drop_2(self: Noisy): undefined {
@@ -2093,7 +2155,7 @@ export function drop_2(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function noisy(value: number): {
+export function noisy(value: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Noisy = { 0: value } satisfies Noisy;
@@ -2102,7 +2164,7 @@ function noisy(value: number): {
 		let unwound = false;
 		try {
 			live = false;
-			return closureOf$[crate]_79631(held);
+			return closureOf$[crate]_84677(held);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2120,7 +2182,7 @@ function noisy(value: number): {
 		}
 	}
 }
-function runBoxed<F extends {
+export function runBoxed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(runner: DynType<{
 	"run"(arg0: unknown): number;
@@ -2131,7 +2193,7 @@ function runBoxed<F extends {
 		"peek"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, drop0?: (value: F) => void): number {
@@ -2148,7 +2210,7 @@ function runBoxed<F extends {
 					"peek"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(runner);
@@ -2163,7 +2225,7 @@ function runBoxed<F extends {
 					"peek"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(runner);
@@ -2185,7 +2247,7 @@ function runBoxed<F extends {
 		}
 	}
 }
-function boxes(): undefined {
+export function boxes(): undefined {
 	const vt = impl8<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>();
@@ -2198,7 +2260,7 @@ function boxes(): undefined {
 			"peek"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -2213,6 +2275,7 @@ function boxes(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_objects::Runner<testground::crossed_objects::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2237,7 +2300,7 @@ function boxes(): undefined {
 					"peek"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -2271,7 +2334,7 @@ function boxes(): undefined {
 					"peek"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -2286,6 +2349,7 @@ function boxes(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::crossed_objects::Runner<testground::crossed_objects::noisy::{{closure}}>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2310,7 +2374,7 @@ function boxes(): undefined {
 							"peek"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(held);
@@ -2339,7 +2403,7 @@ function boxes(): undefined {
 							"peek"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(held);
@@ -2379,6 +2443,7 @@ function boxes(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::crossed_objects::Runner<testground::crossed_objects::noisy::{{closure}}>",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2422,7 +2487,7 @@ function boxes(): undefined {
 							"peek"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -2437,6 +2502,7 @@ function boxes(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::crossed_objects::Runner<testground::crossed_objects::noisy::{{closure}}>",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2558,6 +2624,7 @@ export function impl3<F>(drop0?: (value: F) => void): {
 	readonly eq: (left: Job<F>, right: Job<F>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Job<F>): undefined;
 } {
 	const record3 = { eq: (arg0: Job<F>, arg1: Job<F>, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
@@ -2620,32 +2687,32 @@ export function impl8<F extends {
 	};
 	return record7;
 }
-const closureOf$[crate]_78438 = (by2: number): {
+const closureOf$[crate]_83484 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:78438", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:83484", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:78438", Island.of<[number]>({
+Island.registerClosure("[crate]:83484", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_78438);
-const closureOf$[crate]_78449 = (base2: number, by2: number): {
+}), closureOf$[crate]_83484);
+const closureOf$[crate]_83495 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:78449", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:83495", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:78449", Island.of<[number, number]>({
+Island.registerClosure("[crate]:83495", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2653,13 +2720,13 @@ Island.registerClosure("[crate]:78449", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_78449);
-const closureOf$[crate]_79631 = (held2: Noisy): {
+}), closureOf$[crate]_83495);
+const closureOf$[crate]_84677 = (held2: Noisy): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: Noisy = held2;
 	let owned = true;
-	return Island.closureMade("[crate]:79631", [held2], Closure.owning((): number => {
+	return Island.closureMade("[crate]:84677", [held2], Closure.owning((): number => {
 		return Noisy.value(held3);
 	}, (): void => {
 		if (owned) {
@@ -2667,7 +2734,7 @@ const closureOf$[crate]_79631 = (held2: Noisy): {
 		}
 	}));
 };
-Island.registerClosure("[crate]:79631", Island.of<[Noisy]>({
+Island.registerClosure("[crate]:84677", Island.of<[Noisy]>({
 	encode: (writer, value2) => {
 		Island.of<Noisy>({
 			encode: (writer2, value3) => {
@@ -2688,4 +2755,4 @@ Island.registerClosure("[crate]:79631", Island.of<[Noisy]>({
 			}
 		}).decode(reader)];
 	}
-}), closureOf$[crate]_79631);
+}), closureOf$[crate]_84677);

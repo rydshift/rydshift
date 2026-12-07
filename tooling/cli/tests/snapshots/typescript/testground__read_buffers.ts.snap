@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
-import type { ErrorKind, IoError, ReadCursor, BufReaderType, BorrowedBufType, BorrowedCursorType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType, CursorType, IoChainType, CowType } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, unwinding, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ReadCursor, BufReaderType, BorrowedBufType, BorrowedCursorType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType, CursorType, IoChainType, CowType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 24, 73);
 const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 39, 64);
 const panicSite2 = Location.at("tooling/testground/src/read_buffers.rs", 42, 29);
@@ -19,13 +19,28 @@ const panicSite11 = Location.at("tooling/testground/src/read_buffers.rs", 108, 3
 const panicSite12 = Location.at("tooling/testground/src/read_buffers.rs", 121, 73);
 const panicSite13 = Location.at("tooling/testground/src/read_buffers.rs", 128, 73);
 const panicSite14 = Location.at("tooling/testground/src/read_buffers.rs", 137, 73);
-type Lying = {
+function dropGlue0(value: ResultType<undefined, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+function dropGlue1(value: ResultType<number | bigint, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+function dropGlue2(value: ResultType<number[] | SliceMut<number>, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+export type Lying = {
 	claimed: number | bigint;
 };
 export function read(self: Lying, _buffer: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
 	return ok(self.claimed);
 }
-function borrowed(): ResultType<undefined, IoError> {
+export function borrowed(): ResultType<undefined, IoError> {
 	const repeat: number = ((void 0 as unknown) as number) satisfies number;
 	let storage: number[] = Array.from({ length: 6 }, () => {
 		return repeat;
@@ -176,6 +191,7 @@ function borrowed(): ResultType<undefined, IoError> {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -323,13 +339,54 @@ function borrowed(): ResultType<undefined, IoError> {
 	let wanted: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(exact, RangeFull.new(), panicSite5));
 	let v7!: Arguments;
 	let borrow: number[] | SliceMut<number> = Vec.indexRange([113], RangeFull.new(), panicSite6);
-	const args13: [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(Io.readBufExact(ref(() => {
+	const held: ResultType<undefined, IoError> = Io.readBufExact(ref(() => {
 		return borrow;
 	}, (value2: number[] | SliceMut<number>) => {
 		borrow = value2;
-	}), Io.SliceRead, BorrowedBuf.unfilled(wanted)), (error: IoError): ErrorKind => {
-		return Io.kind(error);
-	}), BorrowedBuf.filled(wanted)] satisfies [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>];
+	}), Io.SliceRead, BorrowedBuf.unfilled(wanted));
+	let s!: {
+		"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
+	}["call"];
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			s = (error: IoError): ErrorKind => {
+				{
+					let unwound = false;
+					try {
+						return Io.kind(error);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							Io.dropError(error);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							Io.dropError(error);
+						}
+					}
+				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(held);
+				}
+			}
+		}
+	}
+	const args13: [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(held, s), BorrowedBuf.filled(wanted)] satisfies [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -398,7 +455,7 @@ function borrowed(): ResultType<undefined, IoError> {
 	print(v8);
 	return ok(void 0);
 }
-function cursors(): undefined {
+export function cursors(): undefined {
 	const repeat: number = 7;
 	let storage: number[] = Array.from({ length: 6 }, () => {
 		return repeat;
@@ -633,6 +690,7 @@ function cursors(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -684,12 +742,13 @@ function cursors(): undefined {
 	print(v7);
 	return;
 }
-function toEnd(): ResultType<undefined, IoError> {
+export function toEnd(): ResultType<undefined, IoError> {
 	let read2: number[] = Vec.withCapacity(4, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -799,69 +858,128 @@ function toEnd(): ResultType<undefined, IoError> {
 	})), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	});
-	let v2!: Arguments;
-	const args3: [ResultType<number | bigint, IoError>, RustStringType] = [readText, text] satisfies [ResultType<number | bigint, IoError>, RustStringType];
-	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
-	v2 = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v2);
-	return ok(void 0);
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const args3: [ResultType<number | bigint, IoError>, RustStringType] = [readText, text] satisfies [ResultType<number | bigint, IoError>, RustStringType];
+			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return ok(void 0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(readText);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(readText);
+			}
+		}
+	}
 }
 export function main(): undefined {
-	let v!: Arguments;
-	const args: [ResultType<undefined, IoError>] = [borrowed()] satisfies [ResultType<undefined, IoError>];
-	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
-	v = Fmt.compose(["", "\n"], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v);
+	let tmp!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: ResultType<undefined, IoError> = borrowed();
+			tmp = t;
+			const args: [ResultType<undefined, IoError>] = [t] satisfies [ResultType<undefined, IoError>];
+			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
 	cursors();
-	let v2!: Arguments;
-	const args3: [ResultType<undefined, IoError>] = [toEnd()] satisfies [ResultType<undefined, IoError>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", "\n"], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v2);
+	let tmp2!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const t2: ResultType<undefined, IoError> = toEnd();
+			tmp2 = t2;
+			const args3: [ResultType<undefined, IoError>] = [t2] satisfies [ResultType<undefined, IoError>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					dropGlue0(tmp2);
+				}
+			}
+		}
+	}
 	return;
 }
 export function panicCaseCursorAppendPastRoom(): undefined {
@@ -889,6 +1007,7 @@ export function panicCaseUnfilledBufReplaced(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -913,11 +1032,33 @@ export function panicCaseReadToEndCountPastBuffer(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	impl0.readToEnd({ claimed: 1e5 } satisfies Lying, read2);
+	let tmp!: ResultType<number | bigint, IoError> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: ResultType<number | bigint, IoError> = impl0.readToEnd({ claimed: 1e5 } satisfies Lying, read2);
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
 	return;
 }
 export function panicCaseReadExactCountPastBuffer(): undefined {
@@ -925,14 +1066,56 @@ export function panicCaseReadExactCountPastBuffer(): undefined {
 	let buffer: number[] = Array.from({ length: 4 }, () => {
 		return repeat;
 	});
-	const s: Lying = { claimed: 9 } satisfies Lying;
-	const slice: number[] = buffer;
-	impl0.readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
+	let tmp!: ResultType<undefined, IoError> | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: Lying = { claimed: 9 } satisfies Lying;
+			const slice: number[] = buffer;
+			const t: ResultType<undefined, IoError> = impl0.readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue0(tmp);
+				}
+			}
+		}
+	}
 	return;
 }
 export function panicCaseBufReaderCountPastBuffer(): undefined {
 	let reader: BufReaderType<Lying> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), { claimed: 18446744073709551615n } satisfies Lying);
-	BufReader.BufRead(impl0, Io.heldReach).fillBuf(reader);
+	let tmp!: ResultType<number[] | SliceMut<number>, IoError> | undefined;
+	{
+		let unwound = false;
+		try {
+			const t: ResultType<number[] | SliceMut<number>, IoError> = BufReader.BufRead(impl0, Io.heldReach).fillBuf(reader);
+			tmp = t;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue2(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue2(tmp);
+				}
+			}
+		}
+	}
 	return;
 }
 export function panicCaseConsumePastSlice(): undefined {

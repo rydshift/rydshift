@@ -1,16 +1,32 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { U8, U32, U64, F64, Fmt, print, Island, Vec, assignInPlace, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { dot, scale } from "./island_forced/kernels.ts";
 import { at } from "./island_forced/kernels/checked.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Accumulator>(() => {
+	return Island.of<Accumulator>({
+		encode: (writer, value2) => {
+			Island.u64.encode(writer, value2.total);
+			Island.u32.encode(writer, value2.count);
+		},
+		decode: (reader) => {
+			return {
+				total: Island.u64.decode(reader),
+				count: Island.u32.decode(reader)
+			};
+		}
+	});
+});
 export function checksum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:81", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1264", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -28,36 +44,14 @@ export const Accumulator = {
 	},
 	add: function(self: Accumulator, value: number): bigint {
 		const call = Island.begin();
-		Island.of<Accumulator>({
-			encode: (writer2, value3) => {
-				Island.u64.encode(writer2, value3.total);
-				Island.u32.encode(writer2, value3.count);
-			},
-			decode: (reader2) => {
-				return {
-					total: Island.u64.decode(reader2),
-					count: Island.u32.decode(reader2)
-				};
-			}
-		}).encode(call, self);
+		islandCodec0.encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:85", call, (changed) => {
-			assignInPlace(self, Island.of<Accumulator>({
-				encode: (writer, value2) => {
-					Island.u64.encode(writer, value2.total);
-					Island.u32.encode(writer, value2.count);
-				},
-				decode: (reader) => {
-					return {
-						total: Island.u64.decode(reader),
-						count: Island.u32.decode(reader)
-					};
-				}
-			}).decode(changed));
+		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1268", call, (changed) => {
+			assignInPlace(self, islandCodec0.decode(changed));
 		});
-		const value4 = Island.u64.decode(answer);
+		const value3 = Island.u64.decode(answer);
 		Island.finish(answer);
-		return value4;
+		return value3;
 	},
 	mean: function(self: Accumulator): number {
 		return F64.fromBigInt(self.total) / self.count;
@@ -135,6 +129,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,20 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I64, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, err, panicLiteral, Option, Result, ref, FmtError, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Alignment } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, Alignment, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_formatters.rs", 60, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/std_formatters.rs", 61, 25);
 const panicSite2 = Location.at("tooling/fixtures/src/std_formatters.rs", 62, 26);
 const panicSite3 = Location.at("tooling/fixtures/src/std_formatters.rs", 63, 29);
 type Flags = {};
-export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
-	const s2: Formatter = formatter;
+export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s2: FormatterType = formatter;
 	let v!: Arguments;
 	const s: string = Formatter.fill(formatter);
 	let v2!: string;
-	let patternValue: Option<Alignment> = Formatter.align(formatter);
+	let patternValue: OptionType<Alignment> = Formatter.align(formatter);
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && patternValue === "Left") {
 		matched = true;
@@ -35,7 +35,7 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	if (!matched) {
 		v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const args: [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean] = [
+	const args: [string, string, OptionType<number | bigint>, OptionType<number | bigint>, boolean, boolean, boolean, boolean] = [
 		s,
 		v2,
 		Option.map(Formatter.width(formatter), (crossed) => {
@@ -48,7 +48,7 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 		Formatter.signMinus(formatter),
 		Formatter.signAwareZeroPad(formatter),
 		Formatter.alternate(formatter)
-	] satisfies [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean];
+	] satisfies [string, string, OptionType<number | bigint>, OptionType<number | bigint>, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Char.Debug.fmt),
 		Fmt.arg(args[1], Str.Display.fmt),
@@ -162,13 +162,13 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	return Formatter.writeFmt(s2, v);
 }
 type Letters = {};
-export function fmt2(self: Letters, formatter: Formatter): Result<undefined, FmtError> {
-	const try_: Result<undefined, FmtError> = Formatter.writeChar(formatter, "a");
+export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeChar(formatter, "a");
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const try_2: Result<undefined, FmtError> = Formatter.writeStr(formatter, "bc");
+	const try_2: ResultType<undefined, FmtErrorType> = Formatter.writeStr(formatter, "bc");
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
@@ -178,8 +178,8 @@ export function fmt2(self: Letters, formatter: Formatter): Result<undefined, Fmt
 type Number_ = {
 	0: bigint;
 };
-export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
-	const digits: RustString = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
+export function fmt3(self: Number_, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const digits: RustStringType = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
 	return Formatter.padIntegral(formatter, self[0] >= 0n, "0x", digits.text);
 }
 export function main(): undefined {
@@ -337,33 +337,33 @@ export function main(): undefined {
 		}
 	]);
 	print(v5);
-	let text: RustString = RustString.new();
+	let text: RustStringType = RustString.new();
 	Result.unwrap(RustString.writeString(ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	}), Fmt.compose(["1-2"], [], [])), FmtError.Debug, panicSite0);
-	const stringWriter: Ref<RustString> = ref(() => {
+	const stringWriter: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	stringWriter.v = RustString.pushStr(stringWriter.v, "!");
 	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite1);
-	const stringWriter2: Ref<RustString> = ref(() => {
+	const stringWriter2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	stringWriter2.v = RustString.push(stringWriter2.v, "?");
 	Result.unwrap(Fmt.OK_UNIT, FmtError.Debug, panicSite2);
 	Result.unwrap(RustString.writeString(ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	}), Fmt.compose([" done\n"], [], [])), FmtError.Debug, panicSite3);
 	let v6!: Arguments;
-	const args11: [RustString] = [text] satisfies [RustString];
+	const args11: [RustStringType] = [text] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", ""], args12, [{
 		arg: 0,
@@ -378,7 +378,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<string>, Option<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [Option<string>, Option<string>];
+	const args13: [OptionType<string>, OptionType<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -408,12 +408,12 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Flags, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Letters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Number_, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };

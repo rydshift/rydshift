@@ -3,16 +3,18 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/consumed.rs", 23, 30);
 const panicSite1 = Location.at("tooling/testground/src/consumed.rs", 47, 20);
 const panicSite2 = Location.at("tooling/testground/src/consumed.rs", 59, 17);
 const panicSite3 = Location.at("tooling/testground/src/consumed.rs", 61, 13);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 const panicSite4 = Location.at("tooling/testground/src/consumed.rs", 103, 5);
 const panicSite5 = Location.at("tooling/testground/src/consumed.rs", 129, 51);
-const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite6 = Location.at("tooling/testground/src/consumed.rs", 130, 52);
 const panicSite7 = Location.at("tooling/testground/src/consumed.rs", 148, 16);
 const panicSite8 = Location.at("tooling/testground/src/consumed.rs", 149, 17);
@@ -34,7 +36,7 @@ function dropGlue1(value: Loud[]): void {
 function dropGlue2(value: Names): void {
 	drop(value);
 }
-type Names = {
+export type Names = {
 	0: string[];
 };
 export function next(self: Names): OptionType<Loud> {
@@ -62,7 +64,7 @@ export function drop(self: Names): undefined {
 	print(v);
 	return;
 }
-type First = {
+export type First = {
 	0: number | bigint;
 };
 export function sum<I>(iter: I, dictionary1: {
@@ -173,7 +175,7 @@ export function sum2<I>(iter: I, dictionary1: {
 		}
 	}
 }
-type Checked = {
+export type Checked = {
 	0: number | bigint;
 };
 export function product<I>(iter: I, dictionary1: {
@@ -211,7 +213,7 @@ export function product<I>(iter: I, dictionary1: {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1)) {
 						const item2: number | bigint = item;
 						if (item2 === 0) {
-							panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
+							return panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
 						}
 						total = Usize.mul(total, item2, panicSite3);
 					}
@@ -253,7 +255,7 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-function louds(names: string[] | SliceMut<string>): Loud[] {
+export function louds(names: string[] | SliceMut<string>): Loud[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Loud => {
 		return { 0: name } satisfies Loud;
 	}), dropGlue0, {
@@ -267,12 +269,13 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
+export function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -286,7 +289,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_68244();
+					s = closureOf$[crate]_73060();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -322,7 +325,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 		}
 	}
 }
-function summed<S>(names: Loud[], dictionary1: {
+export function summed<S>(names: Loud[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -343,14 +346,14 @@ function summed<S>(names: Loud[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.sum(lengths(names), {
+			return dictionary1.sum<MapIter<Loud, number | bigint>>(lengths(names), {
 				next: (iterator: MapIter<Loud, number | bigint>) => {
 					return Iter.next(iterator);
 				},
@@ -363,7 +366,7 @@ function summed<S>(names: Loud[], dictionary1: {
 						});
 					});
 				}
-			}, (value: MapIter<Loud, number | bigint>): void => {
+			}, Location.stdAt(stdSite0), (value: MapIter<Loud, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -383,7 +386,7 @@ function summed<S>(names: Loud[], dictionary1: {
 		}
 	}
 }
-function multiplied<P>(names: Loud[], dictionary1: {
+export function multiplied<P>(names: Loud[], dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -404,14 +407,14 @@ function multiplied<P>(names: Loud[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): P;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: P) => void): P {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			return dictionary1.product(lengths(names), {
+			return dictionary1.product<MapIter<Loud, number | bigint>>(lengths(names), {
 				next: (iterator: MapIter<Loud, number | bigint>) => {
 					return Iter.next(iterator);
 				},
@@ -424,7 +427,7 @@ function multiplied<P>(names: Loud[], dictionary1: {
 						});
 					});
 				}
-			}, (value: MapIter<Loud, number | bigint>): void => {
+			}, Location.stdAt(stdSite1), (value: MapIter<Loud, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -444,7 +447,7 @@ function multiplied<P>(names: Loud[], dictionary1: {
 		}
 	}
 }
-function sums(): undefined {
+export function sums(): undefined {
 	const total: number | bigint = Iter.sum(Iter.fromRecordHybrid(lengths(louds(["ab", "cde"] satisfies string[])), {
 		...{
 			next: (iterator: MapIter<Loud, number | bigint>) => {
@@ -469,7 +472,7 @@ function sums(): undefined {
 	}, (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	}), Usize);
-	const first: First = impl2.sum(lengths(louds([
+	const first: First = impl2.sum<MapIter<Loud, number | bigint>>(lengths(louds([
 		"xy",
 		"z",
 		"uvw"
@@ -486,7 +489,7 @@ function sums(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Loud, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	const bound: First = summed<First>(louds([
@@ -514,7 +517,7 @@ function sums(): undefined {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number | bigint => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	let v!: Arguments;
@@ -604,7 +607,7 @@ function sums(): undefined {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number | bigint => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	const held: Names = { 0: Vec.made([
@@ -622,6 +625,7 @@ function sums(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -668,7 +672,7 @@ function sums(): undefined {
 			}
 		}
 	}
-	const names: First = impl2.sum(Iter.map(Iter.fromRecordHybrid(held, {
+	const names: First = impl2.sum<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
@@ -686,14 +690,14 @@ function sums(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Loud, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	const held2: Loud[] = louds(["one", "two"] satisfies string[]);
 	{
 		let unwound3 = false;
 		try {
-			const counted: First = impl3.sum(Vec.iter(held2), {
+			const counted: First = impl3.sum<ArrayIter<Loud>>(Vec.iter(held2), {
 				next: (iterator: ArrayIter<Loud>) => {
 					return Iter.next(iterator);
 				},
@@ -706,7 +710,7 @@ function sums(): undefined {
 						});
 					});
 				}
-			});
+			}, Location.stdAt(stdSite0));
 			let v2!: Arguments;
 			const args3: [number | bigint, number | bigint, number | bigint, number | bigint] = [
 				product2[0],
@@ -787,7 +791,7 @@ function sums(): undefined {
 		}
 	}
 }
-function kept(loud: Loud, value: number): number {
+export function kept(loud: Loud, value: number): number {
 	{
 		let unwound = false;
 		try {
@@ -820,19 +824,19 @@ function kept(loud: Loud, value: number): number {
 		}
 	}
 }
-function some(value: number): OptionType<number> {
+export function some(value: number): OptionType<number> {
 	return mirrorSome(value);
 }
-function none(): OptionType<number> {
+export function none(): OptionType<number> {
 	return null;
 }
-function ok(value: number): ResultType<number, string> {
+export function ok(value: number): ResultType<number, string> {
 	return mirrorOk(value);
 }
-function err(error: string): ResultType<number, string> {
+export function err(error: string): ResultType<number, string> {
 	return mirrorErr(error);
 }
-function closures(): undefined {
+export function closures(): undefined {
 	let v!: Arguments;
 	const s: OptionType<number> = some(1);
 	let v2!: Remade<{
@@ -857,7 +861,7 @@ function closures(): undefined {
 				}), (): Remade<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture2]);
 					return make(made[0]);
 				});
 			};
@@ -922,7 +926,7 @@ function closures(): undefined {
 				}), (): Remade<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
-					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
+					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture4]);
 					return make2(made2[0]);
 				});
 			};
@@ -1013,7 +1017,7 @@ function closures(): undefined {
 				}), (): Remade<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 				}["call"]> => {
-					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held2]);
+					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([held2]);
 					return make3(made3[0]);
 				});
 			};
@@ -1075,7 +1079,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 						}["call"]> => {
-							const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture6]);
+							const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture6]);
 							return make4(made4[0]);
 						});
 					};
@@ -1140,7 +1144,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 						}["call"]> => {
-							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture8]);
+							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture8]);
 							return make5(made5[0]);
 						});
 					};
@@ -1233,7 +1237,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture10]);
+							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture10]);
 							return make6(made6[0]);
 						});
 					};
@@ -1312,7 +1316,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture12]);
+							const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture12]);
 							return make7(made7[0]);
 						});
 					};
@@ -1377,7 +1381,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture14]);
+							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture14]);
 							return make8(made8[0]);
 						});
 					};
@@ -1470,7 +1474,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture16]);
+							const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture16]);
 							return make9(made9[0]);
 						});
 					};
@@ -1549,7 +1553,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made10: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture18]);
+							const made10: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture18]);
 							return make10(made10[0]);
 						});
 					};
@@ -1628,7 +1632,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made11: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture20]);
+							const made11: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture20]);
 							return make11(made11[0]);
 						});
 					};
@@ -1693,7 +1697,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made12: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture22]);
+							const made12: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture22]);
 							return make12(made12[0]);
 						});
 					};
@@ -1791,7 +1795,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made13: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture24]);
+							const made13: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture24]);
 							return make13(made13[0]);
 						});
 					};
@@ -1875,7 +1879,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made14: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture26]);
+							const made14: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture26]);
 							return make14(made14[0]);
 						});
 					};
@@ -1954,7 +1958,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made15: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture28]);
+							const made15: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture28]);
 							return make15(made15[0]);
 						});
 					};
@@ -2008,7 +2012,7 @@ function closures(): undefined {
 								}), (): Remade<{
 									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
-									const made16: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture30]);
+									const made16: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture30]);
 									return make16(made16[0]);
 								});
 							};
@@ -2134,7 +2138,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made17: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture32]);
+							const made17: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture32]);
 							return make17(made17[0]);
 						});
 					};
@@ -2188,7 +2192,7 @@ function closures(): undefined {
 								}), (): Remade<{
 									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
-									const made18: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture34]);
+									const made18: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture34]);
 									return make18(made18[0]);
 								});
 							};
@@ -2314,7 +2318,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made19: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture36]);
+							const made19: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture36]);
 							return make19(made19[0]);
 						});
 					};
@@ -2379,7 +2383,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made20: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture38]);
+							const made20: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture38]);
 							return make20(made20[0]);
 						});
 					};
@@ -2472,7 +2476,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 						}["call"]> => {
-							const made21: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture40]);
+							const made21: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture40]);
 							return make21(made21[0]);
 						});
 					};
@@ -2549,7 +2553,7 @@ function closures(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 						}["call"]> => {
-							const made22: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held6]);
+							const made22: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([held6]);
 							return make22(made22[0]);
 						});
 					};
@@ -2611,7 +2615,7 @@ function closures(): undefined {
 								}), (): Remade<{
 									"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 								}["call"]> => {
-									const made23: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture42]);
+									const made23: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture42]);
 									return make23(made23[0]);
 								});
 							};
@@ -2689,7 +2693,7 @@ function closures(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
-									const made24: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture44]);
+									const made24: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture44]);
 									return make24(made24[0]);
 								});
 							};
@@ -2753,7 +2757,7 @@ function closures(): undefined {
 								}), (): Remade<{
 									"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
-									const made25: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture46]);
+									const made25: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture46]);
 									return make25(made25[0]);
 								});
 							};
@@ -2856,14 +2860,16 @@ function closures(): undefined {
 		}
 	}
 }
+export type ConsumeRecord<
+	Self,
+	Value
+> = {
+	"consume"(arg0: Value): undefined;
+};
 export function consume<
 	Self,
 	Value
->(value: Value, dictionary2: DynBound<Self, {
-	"consume"(arg0: Value): undefined;
-}, {
-	"consume"(arg0: Value): undefined;
-}>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
+>(value: Value, dictionary2: ConsumeRecord<Self, Value>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -2917,6 +2923,7 @@ export function panicCaseProductHoldingIterator(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2963,7 +2970,7 @@ export function panicCaseProductHoldingIterator(): undefined {
 			}
 		}
 	}
-	const product2: Checked = impl4.product(Iter.map(Iter.fromRecordHybrid(held, {
+	const product2: Checked = impl4.product<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
@@ -2981,7 +2988,7 @@ export function panicCaseProductHoldingIterator(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Loud, number | bigint>): void => {
+	}, Location.stdAt(stdSite1), (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v!: Arguments;
@@ -3018,7 +3025,7 @@ export function panicCaseMapClosure(): undefined {
 				let owned = true;
 				return Closure.remade(Closure.owning((value: number): number => {
 					if (value > 0) {
-						panicArguments(Fmt.compose(["map panics"], [], []), panicSite14);
+						return panicArguments(Fmt.compose(["map panics"], [], []), panicSite14);
 					}
 					return value;
 				}, (): void => {
@@ -3028,7 +3035,7 @@ export function panicCaseMapClosure(): undefined {
 				}), (): Remade<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture2]);
 					return make(made[0]);
 				});
 			};
@@ -3095,7 +3102,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 				}), (): Remade<{
 					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
-					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture2]);
 					return make(made[0]);
 				});
 			};
@@ -3142,7 +3149,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 						let owned2 = true;
 						return Closure.remade(Closure.owning((value: number): number => {
 							if (value > 0) {
-								panicArguments(Fmt.compose(["mapped panics"], [], []), panicSite15);
+								return panicArguments(Fmt.compose(["mapped panics"], [], []), panicSite15);
 							}
 							return value;
 						}, (): void => {
@@ -3152,7 +3159,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
-							const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
+							const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([capture4]);
 							return make2(made2[0]);
 						});
 					};
@@ -3269,7 +3276,7 @@ export const impl2 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
+}, caller0?: LocationType, drop0?: (value: I) => void): First => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl3 = { sum: <I>(arg0: I, dictionary1: {
@@ -3293,7 +3300,7 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Loud) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
+}, caller0?: LocationType, drop0?: (value: I) => void): First => {
 	return sum2(arg0, dictionary1, drop0);
 } };
 export const impl4 = { product: <I>(arg0: I, dictionary1: {
@@ -3317,16 +3324,16 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-}, drop0?: (value: I) => void): Checked => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Checked => {
 	return product(arg0, dictionary1, drop0);
 } };
 export const impl5 = { consume: (arg0: Loud): undefined => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
-const closureOf$[crate]_68244 = (): {
+const closureOf$[crate]_73060 = (): {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:68244", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:73060", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -3345,9 +3352,9 @@ const closureOf$[crate]_68244 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:68244", Island.of<[]>({
+Island.registerClosure("[crate]:73060", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_68244);
+}), closureOf$[crate]_73060);

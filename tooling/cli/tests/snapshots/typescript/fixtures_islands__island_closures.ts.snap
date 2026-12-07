@@ -1,0 +1,179 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U32, Str, Fmt, print, Island, unwinding, Option, ref, deref, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_closures.rs", 35, 1);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_closures.rs", 262, 45);
+type Loud = {
+	0: string;
+};
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function applied<Step extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(step: Step, start: number, drop0?: (value: Step) => void): number {
+	const forwarded = (argument0_: Step | Ref<Step>, argument1_: number): number => {
+		return deref(argument0_)(argument1_, panicSite0, Location.stdAt(stdSite0));
+	};
+	const forwarded2 = (argument0_3: Step, argument1_3: number): number => {
+		let live = true;
+		{
+			let unwound2 = false;
+			try {
+				live = false;
+				const once: Step = argument0_3;
+				let v!: number;
+				{
+					let unwound = false;
+					try {
+						v = once(argument1_3, panicSite0, Location.stdAt(stdSite1));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(once);
+							}
+						}
+					}
+				}
+				return v;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_3);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_3);
+						}
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyChanged(held, receiver);
+		const argument1_2 = Island.u32.decode(input);
+		Island.finish(input);
+		Island.u32.encode(output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = Island.proxyMoved(held, receiver2);
+		const argument1_4 = Island.u32.decode(input2);
+		Island.finish(input2);
+		Island.u32.encode(output2, forwarded2(argument0_4, argument1_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Step, Step | Ref<Step>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, step);
+		Island.u32.encode(call, start);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1052", call);
+		const value2 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value2;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type VisitorRecord<Self> = {
+	"visit"<Items>(arg0: Self | Ref<Self>, arg1: Items, dictionary3: {
+		readonly next: (iterator: Items, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Items, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Items, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Items, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Items, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Items, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Items, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Items) => void): RustStringType;
+};
+type Finder = {
+	over: number;
+};
+type Shelf = {
+	items: ArrayIter<Loud>;
+};
+export type NamedRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+type Roll = {
+	items: ArrayIter<Loud>;
+};
+type Maybes = {
+	items: ArrayIter<OptionType<Loud>>;
+};
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1087");
+}
+export function panicCaseProgramPanicsInAProxiedClosure(): undefined {
+	applied<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>((value: number): number => {
+		return Option.expect(U32.checkedMul(value, 4294967295), "the step overflows", panicSite1);
+	}, 2);
+	return;
+}

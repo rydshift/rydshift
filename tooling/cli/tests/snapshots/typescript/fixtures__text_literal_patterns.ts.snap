@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { IntegerCrossing, Str, RustString, Fmt, print, some, panicLiteral } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 function classify(word: string): string {
 	let matched: boolean = false;
 	if (!matched && word === "") {
@@ -85,7 +85,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	const owned: RustString = RustString.from("yes");
+	const owned: RustStringType = RustString.from("yes");
 	let v2!: Arguments;
 	const args3: [string] = [classify(owned.text)] satisfies [string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -114,7 +114,7 @@ export function main(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const maybe: Option<string> = some("y");
+	const maybe: OptionType<string> = some("y");
 	if (true && maybe !== null && maybe === "y") {
 		print(Fmt.compose(["some y\n"], [], []));
 		return;

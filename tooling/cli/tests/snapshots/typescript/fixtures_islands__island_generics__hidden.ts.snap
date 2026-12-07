@@ -1,0 +1,32 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures_islands.std-locations.ts";
+import { U8, Fmt } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+export type Setting = {
+	level: number;
+};
+export function fmt(self: Setting, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Setting", ["level"], [self.level], [U8.Debug]);
+}
+export function clone(self: Setting): Setting {
+	const copy: Setting = self;
+	return { level: copy.level } satisfies Setting;
+}
+export function eq(self: Setting, other: Setting): boolean {
+	return self.level === other.level;
+}
+export const impl0 = { fmt: (arg0: Setting, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { clone: (arg0: Setting, _at?: LocationType): Setting => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Setting): Setting => {
+	const copy: Setting = value;
+	return { level: copy.level } satisfies Setting;
+} };
+export const impl5 = { eq: (arg0: Setting, arg1: Setting, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };

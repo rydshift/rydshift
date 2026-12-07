@@ -1,18 +1,24 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U16, Str, RustString, Fmt, Dyn, print, Vec, unwinding, ref, deref, Discriminant, UnsafeCell, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/unsafe_cells.rs", 27, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/unsafe_cells.rs", 36, 5);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
+export type NamedRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
 type Loud = {
 	0: string;
 };
-export function name(self: Loud): RustString {
+export function name(self: Loud): RustStringType {
 	return RustString.toUppercase(self[0]);
 }
 export function drop(self: Loud): undefined {
@@ -120,6 +126,7 @@ function unsafeCells(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -200,14 +207,14 @@ function unsafeCells(): undefined {
 				}
 			}
 			const vt = impl0;
-			let named: Dyn<{
-				"name"(arg0: unknown, caller0?: Location): RustString;
+			let named: DynType<{
+				"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 			} & {
 				readonly Named: {
-					"name"(arg0: unknown, caller0?: Location): RustString;
+					"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -223,6 +230,7 @@ function unsafeCells(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "fixtures::unsafe_cells::Loud",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -237,32 +245,32 @@ function unsafeCells(): undefined {
 				let unwound3 = false;
 				try {
 					let v5!: Arguments;
-					const dyn: Dyn<{
-						"name"(arg0: unknown, caller0?: Location): RustString;
+					const dyn: DynType<{
+						"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown, caller0?: Location): RustString;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ref(() => {
 						return named;
-					}, (value3: Dyn<{
-						"name"(arg0: unknown, caller0?: Location): RustString;
+					}, (value3: DynType<{
+						"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown, caller0?: Location): RustString;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>) => {
 						named = value3;
 					}));
-					const args9: [RustString] = [dyn.vtable.name(dyn.data, void 0)] satisfies [RustString];
+					const args9: [RustStringType] = [dyn.vtable.name(dyn.data, void 0)] satisfies [RustStringType];
 					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,
@@ -311,6 +319,6 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-export const impl0 = { name: (arg0: Loud, caller0?: Location) => {
+export const impl0 = { name: (arg0: Loud, caller0?: LocationType): RustStringType => {
 	return name(arg0);
 } };

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, RustString, Fmt, print, unwinding, ref, deref, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 8, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 8, 18);
@@ -15,7 +15,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 3
 const panicSite6 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 32, 35);
 const panicSite7 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 37, 13);
 function callMut<G extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: G, drop0?: (value: G) => void): number {
 	{
 		let unwound = false;
@@ -47,7 +47,7 @@ function callMut<G extends {
 	}
 }
 function callOnce<H extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: H, drop0?: (value: H) => void): number {
 	let live = true;
 	{
@@ -99,7 +99,7 @@ function callOnce<H extends {
 	}
 }
 function shared<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -132,7 +132,7 @@ function shared<F extends {
 	}
 }
 function sharedOnce<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -162,7 +162,7 @@ function sharedOnce<F extends {
 	}
 }
 function mutable<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -200,7 +200,7 @@ export function main(): undefined {
 	const base: number = 5;
 	let v!: Arguments;
 	const args: [number] = [shared<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((): number => {
 		return U32.add(base, 1, panicSite5);
 	})] satisfies [number];
@@ -219,7 +219,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [sharedOnce<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((): number => {
 		return U32.mul(base, 3, panicSite6);
 	})] satisfies [number];
@@ -239,7 +239,7 @@ export function main(): undefined {
 	let count: number = 0;
 	let v3!: Arguments;
 	const args5: [number] = [mutable<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((): number => {
 		count = U32.add(count, 1, panicSite7);
 		return count;
@@ -305,8 +305,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const boxed: RustString = RustString.from("boxed");
-	const sharedPin: RustString = boxed;
+	const boxed: RustStringType = RustString.from("boxed");
+	const sharedPin: RustStringType = boxed;
 	let v7!: Arguments;
 	const args13: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(sharedPin))] satisfies [number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];

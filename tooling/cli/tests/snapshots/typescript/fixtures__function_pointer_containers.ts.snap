@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, SliceMut, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 7, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 11, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 15, 5);
@@ -24,9 +24,10 @@ function tripled(value: number): number {
 	return I32.add(I32.mul(value, 3, panicSite1), 1, panicSite1);
 }
 function equal<T>(left: T, right: T, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	{
 		let unwound2 = false;
@@ -71,14 +72,14 @@ function equal<T>(left: T, right: T, dictionary1: {
 function first<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-}): Option<T> {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<T> {
 	return Option.copied(Vec.first(values));
 }
 function returned<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): F {
 	let live = true;
 	{
@@ -108,25 +109,25 @@ function returned<F extends {
 	}
 }
 function applied<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(value, panicSite3, Location.stdAt(stdSite0));
 }
 function inVector(): undefined {
 	const function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
 	const other: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = tripled;
 	const held: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] = Vec.made([
 		function_,
 		function_,
 		other
 	] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 8,
@@ -138,6 +139,7 @@ function inVector(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fn(i32) -> i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -211,7 +213,7 @@ function inVector(): undefined {
 	let v2!: Arguments;
 	const args3: [number | bigint, boolean, number | bigint] = [
 		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(held), (each: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each) === Mem.functionAddress(function_);
 		}), void 0, panicSite11)),
@@ -220,7 +222,7 @@ function inVector(): undefined {
 			isEq: true
 		}),
 		Option.unwrapOr(Option.map(Iter.position(Vec.iter(held), (each2: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each2) === Mem.functionAddress(other);
 		}), (crossed) => {
@@ -277,13 +279,13 @@ function inVector(): undefined {
 }
 function inOption(): undefined {
 	const function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
-	const held: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const held: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = some(function_);
-	const other: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const other: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = some(tripled);
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
@@ -308,7 +310,7 @@ function inOption(): undefined {
 			}),
 			isEq: true
 		}.eq(Option.map(held, (each: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number | bigint => {
 			return Mem.functionAddressNumber(each);
 		}), some(Mem.functionAddressNumber(function_)))
@@ -363,27 +365,27 @@ function inOption(): undefined {
 }
 function throughGenerics(): undefined {
 	const function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
 	const other: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = tripled;
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
 		equal<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(function_, function_, {
 			...Mem.FunctionPartialEq,
 			isEq: true
 		}),
 		equal<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(function_, other, {
 			...Mem.FunctionPartialEq,
 			isEq: true
 		}),
-		equal<Option<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		equal<OptionType<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(some(other), some(other), {
 			...Option.PartialEq({
 				...Mem.FunctionPartialEq,
@@ -438,16 +440,16 @@ function throughGenerics(): undefined {
 		}
 	]);
 	print(v);
-	const given: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const given: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = first<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>([function_, other] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	let v2!: Arguments;
 	const args3: [boolean, boolean, number] = [
@@ -459,12 +461,12 @@ function throughGenerics(): undefined {
 			isEq: true
 		}.eq(given, some(function_)),
 		Option.isSomeAnd(given, (each: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each) === Mem.functionAddress(function_);
 		}),
 		Option.mapOr(given, 0, (each2: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return each2(5);
 		})
@@ -516,16 +518,16 @@ function throughGenerics(): undefined {
 	]);
 	print(v2);
 	const back: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = returned<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(function_);
 	let v3!: Arguments;
 	const args5: [boolean, boolean, number, number] = [
 		Mem.functionAddress(back) === Mem.functionAddress(function_),
 		Mem.functionAddress(back) === Mem.functionAddress(other),
 		applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(back, 4),
 		Iter.sum(Vec.iter(Vec.map([3, 4] satisfies number[], back)), I32)
 	] satisfies [boolean, boolean, number, number];
@@ -596,5 +598,5 @@ export function main(): undefined {
 	throughGenerics();
 	return;
 }
-Island.registerValue("[crate]:3153", doubled);
-Island.registerValue("[crate]:3154", tripled);
+Island.registerValue("[crate]:3283", doubled);
+Island.registerValue("[crate]:3284", tripled);

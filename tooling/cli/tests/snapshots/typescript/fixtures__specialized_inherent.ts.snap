@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, Fmt, print, Island, Option } from "@rydshift/mirror";
-import type { Arguments, Argument, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 type Selected<T> = {
 	0: T;
 };
@@ -92,7 +92,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	const incremented: {
-		"call"(arg0: Selected<number>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Selected<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = Selected.incremented;
 	let v3!: Arguments;
 	const args5: [number] = [incremented({ 0: 5 } satisfies Selected<number>)] satisfies [number];
@@ -186,4 +186,4 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-Island.registerValue("[crate]:8154", Selected.incremented);
+Island.registerValue("[crate]:8496", Selected.incremented);

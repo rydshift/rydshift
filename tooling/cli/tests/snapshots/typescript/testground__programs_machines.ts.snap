@@ -19,7 +19,7 @@ function dropGlue1(value: DynType<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RefCellType<unknown>>): void {
@@ -36,7 +36,7 @@ function dropGlue0(value: DynType<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>): void {
@@ -55,7 +55,7 @@ function dropGlue3(value: DynType<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>[]): void {
@@ -72,7 +72,13 @@ function dropGlue4(value: RcType<RefCellType<EventCounter>>): void {
 function dropGlue5(value: RcType<RefCellType<EventLog>>): void {
 	Rc.drop(value);
 }
-type EventLog = {
+export type ObserverRecord<Self> = {
+	"update"(arg0: Self | Ref<Self>, arg1: string, arg2: string): undefined;
+};
+export type ObserverObjectRecord<Self> = {
+	"update"(arg0: Self | Ref<Self>, arg1: string, arg2: string): undefined;
+};
+export type EventLog = {
 	0: RustStringType[];
 };
 export function default_(): EventLog {
@@ -87,6 +93,7 @@ export function default_(): EventLog {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -127,7 +134,7 @@ export function update(self: EventLog, machine: string, transition: string): und
 	Vec.push(s, v);
 	return;
 }
-type EventCounter = {
+export type EventCounter = {
 	0: number | bigint;
 };
 export function default_2(): EventCounter {
@@ -137,18 +144,18 @@ export function update2(self: EventCounter, _machine: string, _transition: strin
 	self[0] = Usize.add(self[0], 1, panicSite0);
 	return;
 }
-type Observers = DynType<{
+export type Observers = DynType<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {
 	readonly Observer: {
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>[];
-type Light = "Red" | "Green" | "Yellow" | "Flashing";
+export type Light = "Red" | "Green" | "Yellow" | "Flashing";
 export function clone(self: Light): Light {
 	return self;
 }
@@ -186,7 +193,7 @@ export function eq(self: Light, other: Light): boolean {
 	const enum_2: Light = other;
 	return s === (enum_2 === "Red" ? 0 : enum_2 === "Green" ? 1 : enum_2 === "Yellow" ? 2 : 3);
 }
-type Signal = "Timer" | "Emergency" | "Reset";
+export type Signal = "Timer" | "Emergency" | "Reset";
 export function clone2(self: Signal): Signal {
 	return self;
 }
@@ -211,11 +218,11 @@ export function fmt2(self: Signal, f: FormatterType): ResultType<undefined, FmtE
 	}
 	return Formatter.writeStr(s, v);
 }
-type History = {
+export type History = {
 	description: RustStringType;
 	previous: OptionType<History>;
 };
-type Traffic = {
+export type Traffic = {
 	state: Light;
 	history: OptionType<History>;
 	observers: DynType<{
@@ -225,12 +232,12 @@ type Traffic = {
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}, RcType<RefCellType<unknown>>>[];
 };
-const Traffic = {
+export const Traffic = {
 	dispatch: function(self: Traffic, signal: Signal): undefined {
 		const old: Light = self.state;
 		let v!: Light;
@@ -338,7 +345,7 @@ const Traffic = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}, RcType<RefCellType<unknown>>> = item;
@@ -349,7 +356,7 @@ const Traffic = {
 					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}, BorrowRefMutType<unknown>> | undefined;
@@ -363,7 +370,7 @@ const Traffic = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<RefCellType<unknown>>> = observer;
@@ -374,7 +381,7 @@ const Traffic = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RefCellType<unknown>> = {
@@ -389,7 +396,7 @@ const Traffic = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMutType<unknown>> = {
@@ -405,7 +412,7 @@ const Traffic = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, BorrowRefMutType<unknown>> = deref(t);
@@ -416,7 +423,7 @@ const Traffic = {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
@@ -456,6 +463,7 @@ const Traffic = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -485,7 +493,7 @@ export function default_4(): Traffic {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}, RcType<RefCellType<unknown>>>>({
@@ -499,6 +507,7 @@ export function default_4(): Traffic {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn testground::programs_machines::Observer>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -509,13 +518,13 @@ export function default_4(): Traffic {
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}, RcType<RefCellType<unknown>>>[]
 	} satisfies Traffic;
 }
-type Vending = {
+export type Vending = {
 	readonly tag: "Idle";
 } | {
 	readonly tag: "Credit";
@@ -635,7 +644,7 @@ export function eq2(self: Vending, other: Vending): boolean {
 	}
 	return b;
 }
-type Press = {
+export type Press = {
 	readonly tag: "Insert";
 	0: number;
 } | {
@@ -682,14 +691,14 @@ export function fmt4(self: Refusal, f: FormatterType): ResultType<undefined, Fmt
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function vend(state: Vending, press: Press, observers: DynType<{
+export function vend(state: Vending, press: Press, observers: DynType<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {
 	readonly Observer: {
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>[]): ResultType<number, Refusal> {
@@ -779,7 +788,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}, RcType<RefCellType<unknown>>> = item2;
@@ -790,7 +799,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}, BorrowRefMutType<unknown>> | undefined;
@@ -804,7 +813,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}, RcType<RefCellType<unknown>>> = observer;
@@ -815,7 +824,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}, RefCellType<unknown>> = {
@@ -830,7 +839,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}, BorrowRefMutType<unknown>> = {
@@ -846,7 +855,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}, BorrowRefMutType<unknown>> = deref(t);
@@ -857,7 +866,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = {
@@ -902,7 +911,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 						"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(s);
@@ -926,7 +935,7 @@ function vend(state: Vending, press: Press, observers: DynType<{
 	}
 	return ok(returned);
 }
-function machines(): undefined {
+export function machines(): undefined {
 	const log: RcType<RefCellType<EventLog>> = Rc.new(RefCell.new(impl0.default()));
 	{
 		let unwound6 = false;
@@ -944,7 +953,7 @@ function machines(): undefined {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<RefCellType<unknown>>> = {
@@ -960,6 +969,7 @@ function machines(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::programs_machines::EventLog",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -976,7 +986,7 @@ function machines(): undefined {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<RefCellType<unknown>>>;
@@ -992,6 +1002,7 @@ function machines(): undefined {
 									align: 8,
 									copy: false,
 									freeze: true,
+									dropFree: true,
 									name: "testground::programs_machines::EventCounter",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1025,7 +1036,7 @@ function machines(): undefined {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<RefCellType<unknown>>>[] = Vec.made([held, s] satisfies DynType<{
@@ -1035,7 +1046,7 @@ function machines(): undefined {
 							"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<RefCellType<unknown>>>[], {
@@ -1049,6 +1060,7 @@ function machines(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "alloc::rcs::rc::Rc<core::cell::RefCell<dyn testground::programs_machines::Observer>>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1063,7 +1075,7 @@ function machines(): undefined {
 									"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, RcType<RefCellType<unknown>>>[] = Vec.Clone(Dyn.ClonePair<{
@@ -1073,7 +1085,7 @@ function machines(): undefined {
 									"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, RcType<RefCellType<unknown>>>(Rc.Clone<RefCellType<unknown>>()), dropGlue0, Location.stdAt(stdSite0)).clone(observers);

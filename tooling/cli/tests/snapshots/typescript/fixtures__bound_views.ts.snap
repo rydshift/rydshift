@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, unwinding, Rc, RefCell, BorrowRef, RangeFull, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, RcType, RefCellType, BorrowRefType, FormatterType, SliceMut, RustStringType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/bound_views.rs", 33, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/bound_views.rs", 41, 46);
-function dropGlue0(value: Rc<string>): void {
+function dropGlue0(value: RcType<string>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: Rc<string>): void {
+function dropGlue1(value: RcType<string>): void {
 	Rc.drop(value);
 }
 function shown<
@@ -20,14 +20,14 @@ function shown<
 } & {
 	readonly Target_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: D) => void): RustString {
+}, drop0?: (value: D) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [Associated0] = [dictionary1.deref(value)] satisfies [Associated0];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -73,7 +73,7 @@ function asStrLen<T>(value: T, dictionary1: {
 }
 function upper<T>(value: T, dictionary1: {
 	"borrow"(value: T): string;
-}, drop0?: (value: T) => void): RustString {
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
@@ -96,34 +96,34 @@ function upper<T>(value: T, dictionary1: {
 	}
 }
 export function main(): undefined {
-	const cell2: RefCell<number> = RefCell.new(5);
+	const cell2: RefCellType<number> = RefCell.new(5);
 	let v!: Arguments;
-	const s: RustString = shown(RefCell.borrow(cell2, panicSite0), { deref: (value: BorrowRef<number>) => {
+	const s: RustStringType = shown(RefCell.borrow(cell2, panicSite0), { deref: (value: BorrowRefType<number>) => {
 		return value.v;
-	} }, U8.Debug, (value: BorrowRef<number>): void => {
+	} }, U8.Debug, (value: BorrowRefType<number>): void => {
 		BorrowRef.drop(value);
 	});
-	const s2: RustString = shown(7, { deref: (value: number) => {
+	const s2: RustStringType = shown(7, { deref: (value: number) => {
 		return value;
 	} }, U8.Debug);
-	const s3: RustString = shown(8, { deref: (value: number) => {
+	const s3: RustStringType = shown(8, { deref: (value: number) => {
 		return value;
 	} }, U8.Debug);
-	const variant: Cow<string, RustString> = {
+	const variant: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "cow"
 	};
-	const args: [RustString, RustString, RustString, RustString, RustString] = [
+	const args: [RustStringType, RustStringType, RustStringType, RustStringType, RustStringType] = [
 		s,
 		s2,
 		s3,
-		shown(variant, { deref: (value: Cow<string, RustString>) => {
+		shown(variant, { deref: (value: CowType<string, RustStringType>) => {
 			return value[0];
 		} }, Str.Debug),
-		shown(Rc.new("r"), { deref: (value: Rc<string>) => {
+		shown(Rc.new("r"), { deref: (value: RcType<string>) => {
 			return value.value;
 		} }, Char.Debug, dropGlue0)
-	] satisfies [RustString, RustString, RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType, RustStringType, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
@@ -196,16 +196,16 @@ export function main(): undefined {
 		}
 	]);
 	print(v);
-	let tmp!: Rc<string> | undefined;
+	let tmp!: RcType<string> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v2!: Arguments;
-			const variant2: Cow<number[] | SliceMut<number>, number[]> = {
+			const variant2: CowType<number[] | SliceMut<number>, number[]> = {
 				tag: "Borrowed",
 				0: Vec.indexRange([1, 2] satisfies number[], RangeFull.new(), panicSite1)
 			};
-			const s4: number | bigint = asBytesLen<Cow<number[] | SliceMut<number>, number[]>>(variant2, { asRef: (value: Cow<number[] | SliceMut<number>, number[]>) => {
+			const s4: number | bigint = asBytesLen<CowType<number[] | SliceMut<number>, number[]>>(variant2, { asRef: (value: CowType<number[] | SliceMut<number>, number[]>) => {
 				return Cow.deref(value, {
 					toOwned: (value: number[] | SliceMut<number>) => {
 						return Vec.toVec(value, U8.Clone);
@@ -218,14 +218,14 @@ export function main(): undefined {
 			const s5: number | bigint = asBytesLen<number[]>([1] satisfies number[], { asRef: (value: number[]) => {
 				return value;
 			} });
-			const t: Rc<string> = Rc.new("rc");
+			const t: RcType<string> = Rc.new("rc");
 			tmp = t;
 			const s6: number | bigint = s4;
 			const s7: number | bigint = s5;
-			const s8: number | bigint = asStrLen<Rc<string>>(t, { asRef: (value: Rc<string>) => {
+			const s8: number | bigint = asStrLen<RcType<string>>(t, { asRef: (value: RcType<string>) => {
 				return value.value;
 			} }, dropGlue1);
-			const variant3: Cow<string, RustString> = {
+			const variant3: CowType<string, RustStringType> = {
 				tag: "Owned",
 				0: RustString.from("owned")
 			};
@@ -233,12 +233,12 @@ export function main(): undefined {
 				s6,
 				s7,
 				s8,
-				asStrLen<Cow<string, RustString>>(variant3, { asRef: (value: Cow<string, RustString>) => {
+				asStrLen<CowType<string, RustStringType>>(variant3, { asRef: (value: CowType<string, RustStringType>) => {
 					return Cow.deref(value, {
 						toOwned: (value: string) => {
 							return RustString.from(value);
 						},
-						owned_0: { borrow: (value: RustString) => {
+						owned_0: { borrow: (value: RustStringType) => {
 							return value.text;
 						} }
 					});
@@ -320,17 +320,17 @@ export function main(): undefined {
 		}
 	}
 	let v3!: Arguments;
-	const variant4: Cow<string, RustString> = {
+	const variant4: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "c"
 	};
-	const args5: [RustString, RustString, RustString] = [
-		upper<Cow<string, RustString>>(variant4, { borrow: (value: Cow<string, RustString>) => {
+	const args5: [RustStringType, RustStringType, RustStringType] = [
+		upper<CowType<string, RustStringType>>(variant4, { borrow: (value: CowType<string, RustStringType>) => {
 			return Cow.deref(value, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			});
@@ -338,10 +338,10 @@ export function main(): undefined {
 		upper<string>("b", { borrow: (value: string) => {
 			return value;
 		} }),
-		upper<Rc<string>>(Rc.new("r"), { borrow: (value: Rc<string>) => {
+		upper<RcType<string>>(Rc.new("r"), { borrow: (value: RcType<string>) => {
 			return value.value;
 		} }, dropGlue1)
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.Display.fmt),
 		Fmt.arg(args5[1], RustString.Display.fmt),

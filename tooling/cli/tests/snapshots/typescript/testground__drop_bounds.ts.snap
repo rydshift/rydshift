@@ -174,10 +174,10 @@ function dropGlue21(value: RangeType<Tick>): void {
 function dropGlue22(value: Pair<string, number>): void {
 	drop_3(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2]);
 }
-function CONSTANT(): Loud {
+export function CONSTANT(): Loud {
 	return { 0: "constant" } satisfies Loud;
 }
-type Key = {
+export type Key = {
 	0: string;
 };
 export function eq(self: Key, other: Key): boolean {
@@ -214,7 +214,7 @@ export function drop(self: Key): undefined {
 var LOCALCell: {
 	v: LocalKeyType<CellType<OptionType<Loud>>>;
 } | undefined;
-function LOCAL(): LocalKeyType<CellType<OptionType<Loud>>> {
+export function LOCAL(): LocalKeyType<CellType<OptionType<Loud>>> {
 	if (LOCALCell === void 0) {
 		LOCALCell = { v: LocalKey.newConstant((): CellType<OptionType<Loud>> => {
 			let v!: CellType<OptionType<Loud>>;
@@ -224,7 +224,7 @@ function LOCAL(): LocalKeyType<CellType<OptionType<Loud>>> {
 	}
 	return LOCALCell.v;
 }
-function take(value: Loud, borrowed: Loud): undefined {
+export function take(value: Loud, borrowed: Loud): undefined {
 	{
 		let unwound = false;
 		try {
@@ -271,12 +271,11 @@ function take(value: Loud, borrowed: Loud): undefined {
 		}
 	}
 }
-function panickingIndex(): number | bigint {
+export function panickingIndex(): number | bigint {
 	print(Fmt.compose(["index\n"], [], []));
-	panicArguments(Fmt.compose(["index"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["index"], [], []), panicSite0);
 }
-function replaceGeneric<Value>(place: Value | Ref<Value>, value: Value, drop0?: (value: Value) => void): undefined {
+export function replaceGeneric<Value>(place: Value | Ref<Value>, value: Value, drop0?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -308,7 +307,7 @@ function replaceGeneric<Value>(place: Value | Ref<Value>, value: Value, drop0?: 
 		}
 	}
 }
-function temporaryForms(flag: boolean): undefined {
+export function temporaryForms(flag: boolean): undefined {
 	let tmp!: Loud | undefined;
 	{
 		let unwound8 = false;
@@ -649,7 +648,7 @@ function temporaryForms(flag: boolean): undefined {
 		}
 	}
 }
-function tryTemporary(): OptionType<undefined> {
+export function tryTemporary(): OptionType<undefined> {
 	let v!: string;
 	let tmp!: OptionType<Loud> | undefined;
 	{
@@ -696,15 +695,25 @@ function tryTemporary(): OptionType<undefined> {
 	print(v2);
 	return some(void 0);
 }
-type Chooser = {};
-export function choose<T>(self: Chooser, value: T, dictionary1: {
-	"child"(arg0: T): string;
-	readonly parentBound: {
-		"parent"(arg0: T): string;
-	};
-}, dictionary2: {
-	"parent"(arg0: T): string;
-}, drop0?: (value: T) => void): string {
+export type ParentBoundRecord<Self> = {
+	"parent"(arg0: Self): string;
+};
+export type ParentBoundObjectRecord<Self> = {
+	"parent"(arg0: Self): string;
+};
+export type ChildBoundRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parentBound: DynBound<Self, ParentBoundObjectRecord<Self>, ParentBoundRecord<Self>>;
+};
+export type ChildBoundObjectRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parentBound: DynBound<Self, ParentBoundObjectRecord<Self>, ParentBoundRecord<Self>>;
+};
+export type RedundantBoundRecord<Self> = {
+	"choose"<T>(arg0: Self, arg1: T, dictionary3: ChildBoundRecord<T>, drop1?: (value: T) => void): string;
+};
+export type Chooser = {};
+export function choose<T>(self: Chooser, value: T, dictionary1: ChildBoundRecord<T>, dictionary2: ParentBoundRecord<T>, drop0?: (value: T) => void): string {
 	{
 		let unwound = false;
 		try {
@@ -736,7 +745,7 @@ export function parent(self: Loud): string {
 export function child(self: Loud): string {
 	return self[0];
 }
-function stores(): undefined {
+export function stores(): undefined {
 	const cell2: CellType<Loud> = Cell.new(made("cell old"));
 	{
 		let unwound12 = false;
@@ -868,6 +877,7 @@ function stores(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "(testground::drop_bounds::Key, testground::kit::Loud)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1085,7 +1095,7 @@ function stores(): undefined {
 		}
 	}
 }
-type Guard<T> = {
+export type Guard<T> = {
 	0: T;
 	readonly [Destructor.RECORDS]: [{
 		"fmt"(value: T, formatter: FormatterType): unknown;
@@ -1111,6 +1121,12 @@ export function drop_2<T>(self: Guard<T>, dictionary1: {
 	print(v);
 	return;
 }
+export type DescribeRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
+export type DescribeObjectRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
 export function describe(self: number): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
@@ -1130,7 +1146,7 @@ export function describe(self: number): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Pair<
+export type Pair<
 	A,
 	B
 > = {
@@ -1140,11 +1156,7 @@ type Pair<
 		"fmt"(value: B, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}, DynBound<B, {
-		"describe"(arg0: B): RustStringType;
-	}, {
-		"describe"(arg0: B): RustStringType;
-	}>, {
+	}, DynBound<B, DescribeObjectRecord<B>, DescribeRecord<B>>, {
 		"fmt"(value: A, formatter: FormatterType): unknown;
 	}];
 };
@@ -1155,9 +1167,7 @@ export function drop_3<
 	"fmt"(value: B, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary3: {
-	"describe"(arg0: B): RustStringType;
-}, dictionary4: {
+}, dictionary3: DescribeRecord<B>, dictionary4: {
 	"fmt"(value: A, formatter: FormatterType): unknown;
 }, drop0?: (value: B) => void, drop1?: (value: A) => void): undefined {
 	let v!: Arguments;
@@ -1214,7 +1224,7 @@ export function drop_3<
 	print(v);
 	return;
 }
-type Slot<T> = {
+export type Slot<T> = {
 	readonly tag: "Empty";
 	readonly [Destructor.RECORDS]: [{
 		"fmt"(value: T, formatter: FormatterType): unknown;
@@ -1263,11 +1273,11 @@ export function drop_4<T>(self: Slot<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Holder<T> = {
+export type Holder<T> = {
 	fixed: Guard<number>;
 	own: Guard<T>;
 };
-function genericHolder<T>(value: T, dictionary1: {
+export function genericHolder<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): Holder<T> {
 	let live = true;
@@ -1400,7 +1410,7 @@ function genericHolder<T>(value: T, dictionary1: {
 		}
 	}
 }
-function bounded(): undefined {
+export function bounded(): undefined {
 	const _first: Guard<string> = {
 		0: "first",
 		[Destructor.RECORDS]: [Str.Display]
@@ -1438,11 +1448,12 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_86494), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_92037), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::drop_bounds::Guard<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1473,6 +1484,7 @@ function bounded(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2012,7 +2024,7 @@ export function panicCaseBorrowedTemporary(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			panicArguments(Fmt.compose(["after borrow"], [], []), panicSite3);
+			return panicArguments(Fmt.compose(["after borrow"], [], []), panicSite3);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2057,7 +2069,7 @@ export function panicCaseScopeEnd(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			panicArguments(Fmt.compose(["inside scope"], [], []), panicSite4);
+			return panicArguments(Fmt.compose(["inside scope"], [], []), panicSite4);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2082,7 +2094,7 @@ export function panicCaseStandardStore(): undefined {
 		let unwound = false;
 		try {
 			Cell.set(cell2, made("standard new"), dropGlue2);
-			panicArguments(Fmt.compose(["after standard drop"], [], []), panicSite5);
+			return panicArguments(Fmt.compose(["after standard drop"], [], []), panicSite5);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2129,7 +2141,7 @@ export function panicCaseGenericStore(): undefined {
 				}
 			}
 			replaceGeneric<Loud>(s, v, dropGlue2);
-			panicArguments(Fmt.compose(["after replace"], [], []), panicSite6);
+			return panicArguments(Fmt.compose(["after replace"], [], []), panicSite6);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -2160,8 +2172,7 @@ export function panicCaseImpliedBounds(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
 }
 export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
@@ -2169,21 +2180,7 @@ export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean =
 export const impl2 = { hash: <State>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl4 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: DynBound<T, {
-	"child"(arg0: T): string;
-	readonly parentBound: DynBound<T, {
-		"parent"(arg0: T): string;
-	}, {
-		"parent"(arg0: T): string;
-	}>;
-}, {
-	"child"(arg0: T): string;
-	readonly parentBound: DynBound<T, {
-		"parent"(arg0: T): string;
-	}, {
-		"parent"(arg0: T): string;
-	}>;
-}>, drop0?: (value: T) => void): string => {
+export const impl4 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: ChildBoundRecord<T>, drop0?: (value: T) => void): string => {
 	return choose(arg0, arg1, dictionary1, dictionary1.parentBound, drop0);
 } };
 export const impl5 = { parent: (arg0: Loud): string => {
@@ -2208,8 +2205,8 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number): RustStringType => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:2693", LOCAL());
-const pointed$[crate]_86494: {
+Island.registerValue("[crate]:2981", LOCAL());
+const pointed$[crate]_92037: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2217,4 +2214,4 @@ const pointed$[crate]_86494: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:86494", pointed$[crate]_86494);
+Island.registerValue("[crate]:92037", pointed$[crate]_92037);

@@ -1,0 +1,1429 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynType, DynBound, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
+import { drop_36, impl90, drop_61, impl155, impl157 } from "./__rydshift_island_values.ts";
+import type { __RydshiftIslandValue5da81564f1d07a11, __RydshiftIslandValuebd23760034d7d801, __RydshiftIslandValue7f3115ba707d3b05 } from "./__rydshift_island_values.ts";
+import "./crossed_errors.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 37, 35);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 39, 44);
+const panicSite2 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 42, 29);
+const panicSite3 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 48, 18);
+const panicSite4 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 113, 1);
+const panicSite5 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 140, 50);
+const panicSite6 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 142, 14);
+const panicSite7 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 144, 36);
+const panicSite8 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 147, 46);
+const panicSite9 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 166, 1);
+const panicSite10 = Location.at("tooling/testground/islands/src/crossed_writers.rs", 186, 28);
+function dropGlue0(value: __RydshiftIslandValue5da81564f1d07a11): void {
+	drop_36(value);
+}
+function dropGlue1<
+	Items,
+	Associated0
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue2<
+	Items,
+	Associated0
+>(value: Associated0[], drop0?: (value: Associated0) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue3(value: __RydshiftIslandValue7f3115ba707d3b05): void {
+	drop_61(value);
+}
+const islandCodec0 = Island.lazy<__RydshiftIslandValue5da81564f1d07a11>(() => {
+	return Island.of<__RydshiftIslandValue5da81564f1d07a11>({
+		encode: (writer, value2) => {
+			Island.u64.encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u64.decode(reader) };
+		}
+	});
+});
+const islandCodec1 = Island.lazy<__RydshiftIslandValuebd23760034d7d801>(() => {
+	return Island.of<__RydshiftIslandValuebd23760034d7d801>({
+		encode: (writer2, value3) => {
+			Island.u64.encode(writer2, value3[0]);
+		},
+		decode: (reader2) => {
+			return { 0: Island.u64.decode(reader2) };
+		}
+	});
+});
+const islandCodec2 = Island.lazy<__RydshiftIslandValue7f3115ba707d3b05>(() => {
+	return Island.of<__RydshiftIslandValue7f3115ba707d3b05>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u64.decode(reader) };
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Cause>(() => {
+	return Island.of<Cause>({
+		encode: (writer5, value5) => {
+			Island.u32.encode(writer5, value5[0]);
+		},
+		decode: (reader5) => {
+			return { 0: Island.u32.decode(reader5) };
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Failure>(() => {
+	return Island.of<Failure>({
+		encode: (writer4, value4) => {
+			Island.string.encode(writer4, value4[0]);
+			Island.option(islandCodec3).encode(writer4, value4[1]);
+		},
+		decode: (reader4) => {
+			return {
+				0: Island.string.decode(reader4),
+				1: Island.option(islandCodec3).decode(reader4)
+			};
+		}
+	});
+});
+export type NamedRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): string;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self, caller0?: LocationType): string;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export type WriterRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"begin"(arg0: Self, caller0?: LocationType): ResultType<Associated1, Associated0>;
+	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly sequence_0: DynBound<Associated1, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1, caller0?: LocationType): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1, caller0?: LocationType): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+};
+export type WriterObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"begin"(arg0: Self, caller0?: LocationType): ResultType<Associated1, Associated0>;
+	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly sequence_0: DynBound<Associated1, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1, caller0?: LocationType): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}, {
+		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+		"end"(arg0: Associated1, caller0?: LocationType): ResultType<string, Associated0>;
+		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+};
+export type SequenceWriterRecord<
+	Self,
+	Associated0
+> = {
+	"element"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+	"end"(arg0: Self, caller0?: LocationType): ResultType<string, Associated0>;
+	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SequenceWriterObjectRecord<
+	Self,
+	Associated0
+> = {
+	"element"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
+	"end"(arg0: Self, caller0?: LocationType): ResultType<string, Associated0>;
+	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type WrittenRecord<Self> = {
+	"writeTo"<
+		Writing,
+		Associated0 = unknown,
+		Associated1 = unknown,
+		Associated2 = unknown
+	>(arg0: Self, arg1: Writing, dictionary3: WriterRecord<Writing, Associated0, Associated1>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Writing) => void): ResultType<string, Associated0>;
+};
+export type Numbers = {
+	0: number[];
+};
+export function writeTo<
+	Writing,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(self: Numbers, writer: Writing, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): ResultType<string, Associated0> {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			live = false;
+			const try_: ResultType<Associated1, Associated0> = dictionary1.begin(writer, panicSite0);
+			if (!try_.ok) {
+				return err(try_.error);
+			}
+			let sequence2: Associated1 = try_.value;
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					loop: for (const item of self[0]) {
+						const number_: number = item;
+						let failure!: Associated0;
+						let live3 = false;
+						let patternValue: ResultType<undefined, Associated0> = dictionary1.sequence_0.element(ref(() => {
+							return sequence2;
+						}, (value: Associated1) => {
+							sequence2 = value;
+						}), number_, panicSite1);
+						if (true && !patternValue.ok && (failure = patternValue.error, live3 = true, true)) {
+							{
+								let unwound = false;
+								try {
+									let v!: Arguments;
+									const args: [string, OptionType<string>] = [dictionary1.error_0.name(failure, panicSite2), Option.map(dictionary1.error_0.Error.source(failure), (argument0_: DynType<ErrorVtable>): string => {
+										return Fmt.display(argument0_, (Dyn.Display as {
+											"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+										}).fmt);
+									})] satisfies [string, OptionType<string>];
+									const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+									v = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v);
+									live3 = false;
+									return err(failure);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live3) {
+											if (dictionary1.Error_drop !== void 0) {
+												dictionary1.Error_drop(failure);
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live3) {
+											if (dictionary1.Error_drop !== void 0) {
+												dictionary1.Error_drop(failure);
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					live2 = false;
+					return dictionary1.sequence_0.end(sequence2, panicSite3);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (dictionary1.Sequence_drop !== void 0) {
+								dictionary1.Sequence_drop(sequence2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (dictionary1.Sequence_drop !== void 0) {
+								dictionary1.Sequence_drop(sequence2);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(writer);
+					}
+				}
+			}
+		}
+	}
+}
+export type Failure = {
+	0: string;
+	1: OptionType<Cause>;
+};
+export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Failure", [self[0], self[1]], [Str.Debug, Option.Debug(impl2)]);
+}
+export type Cause = {
+	0: number;
+};
+export function fmt2(self: Cause, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Cause", [self[0]], [U32.Debug]);
+}
+export function fmt3(self: Cause, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["cause ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function fmt4(self: Failure, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, self[0]);
+}
+export function source(self: Failure): OptionType<DynType<ErrorVtable>> {
+	return Option.map(Option.asRef(self[1]), (cause: Cause): DynType<ErrorVtable> => {
+		const vt = impl4;
+		return {
+			data: cause,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "testground_islands::crossed_writers::Cause",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Error: vt,
+				Debug: impl2,
+				Display: impl3
+			}
+		};
+	});
+}
+export function name(self: Failure): string {
+	return self[0];
+}
+export type Text = {};
+export type TextSequence = {
+	0: string[];
+};
+export function element(self: TextSequence, value: number): ResultType<undefined, Failure> {
+	if (value === 13) {
+		return err({
+			0: "unlucky",
+			1: some({ 0: value } satisfies Cause)
+		} satisfies Failure);
+	}
+	Vec.push(self[0], Fmt.display(value, U32.Display.fmt));
+	return ok(void 0);
+}
+export function end(self: TextSequence): ResultType<string, Failure> {
+	return ok(Str.joinBorrowed(self[0], ", ", { borrow: (value: string) => {
+		return value;
+	} }));
+}
+export function written<Writing>(value: Writing, dictionary1: WrittenRecord<Writing>, drop0?: (value: Writing) => void): string {
+	const forwarded = (argument0_: Writing, argument1_: __RydshiftIslandValue5da81564f1d07a11): ResultType<string, __RydshiftIslandValuebd23760034d7d801> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: Writing = argument0_;
+				live = false;
+				return dictionary1.writeTo(s, argument1_, impl90, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground_islands::__rydshift_island_values::__RydshiftIslandValue5da81564f1d07a11",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, panicSite4, dropGlue0);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue0(argument1_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue0(argument1_);
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = islandCodec0.decode(input);
+		Island.finish(input);
+		Island.result(Island.string, islandCodec1).encode(output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Writing, Writing | Ref<Writing>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value4) => {
+		if (drop0 !== void 0) {
+			drop0(value4);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, value);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2421", call);
+		const value5 = Island.string.decode(answer);
+		Island.finish(answer);
+		return value5;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type LabelledRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): string;
+};
+export type LabelledObjectRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): string;
+};
+export type SequencerRecord<Self> = {
+	"sequence"<
+		Items,
+		Associated0 = unknown,
+		Associated1 = unknown
+	>(arg0: Self | Ref<Self>, arg1: Items, dictionary3: {
+		readonly intoIter: (value: Items) => Associated0;
+		readonly intoIter_0: {
+			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+			readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+			"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+			"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+	}, dictionary4: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, required0: SortLayout, required1: SortLayout | undefined, caller0?: LocationType, drop1?: (value: Items) => void): string;
+};
+export type Lister = {};
+export function sequence<
+	Items,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(self: Lister, items: Items, dictionary1: {
+	readonly intoIter: (value: Items) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, layout0: SortLayout | undefined, drop0?: (value: Items) => void): string {
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			live = false;
+			let items2: Associated0 = dictionary1.intoIter(items);
+			let live2 = true;
+			{
+				let unwound6 = false;
+				try {
+					const hint: [number | bigint, OptionType<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0)), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
+					let s!: {
+						"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): string;
+					}["call"];
+					let live3 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = (item: Associated1): string => {
+								{
+									let unwound = false;
+									try {
+										return dictionary2.label(item, panicSite5);
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(item);
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(item);
+											}
+										}
+									}
+								}
+							};
+							live3 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live3) {
+									dropGlue1(held, dictionary1.Item_drop);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live3) {
+									dropGlue1(held, dictionary1.Item_drop);
+								}
+							}
+						}
+					}
+					const first: OptionType<string> = Option.map(held, s);
+					const impl = dictionary1.intoIter_0;
+					let provided!: Associated0;
+					const own = Reflect.get(impl, "byRef");
+					if (own !== void 0) {
+						provided = own(items2, panicSite6);
+					} else {
+						provided = items2;
+					}
+					let long!: Associated1[];
+					let short!: Associated1[];
+					const patternValue = Iter.partition(Iter.take(Iter.byRef(Iter.fromRecordHybrid(provided, dictionary1.intoIter_0)), IntegerCrossing.narrowHybrid(2)), (item2: Associated1): boolean => {
+						return IntegerCrossing.wideHybrid(Str.len(dictionary2.label(item2, panicSite7))) > 2;
+					}, dictionary1.Item_drop, layout0);
+					true && (long = patternValue[0], true) && (short = patternValue[1], true);
+					{
+						let unwound5 = false;
+						try {
+							let v!: Arguments;
+							const args: [number | bigint, number | bigint, [number | bigint, OptionType<number | bigint>], OptionType<string>] = [
+								IntegerCrossing.wideHybrid(Vec.len(long)),
+								IntegerCrossing.wideHybrid(Vec.len(short)),
+								hint,
+								first
+							] satisfies [number | bigint, number | bigint, [number | bigint, OptionType<number | bigint>], OptionType<string>];
+							const args2: Argument[] = [
+								Fmt.arg(args[0], Usize.Display.fmt),
+								Fmt.arg(args[1], Usize.Display.fmt),
+								Fmt.arg(args[2], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+								Fmt.arg(args[3], Option.Debug(Str.Debug).fmt)
+							] satisfies Argument[];
+							v = Fmt.compose([
+								"",
+								" ",
+								" ",
+								" ",
+								"\n"
+							], args2, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 3,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							print(v);
+							let rest: string[] = Vec.made(Vec.new(), {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								dropFree: false,
+								name: "alloc::string::String",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies string[];
+							live2 = false;
+							const held2: Associated0 = items2;
+							let s2!: {
+								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): undefined;
+							}["call"];
+							let live4 = true;
+							{
+								let unwound4 = false;
+								try {
+									s2 = (item3: Associated1): undefined => {
+										{
+											let unwound3 = false;
+											try {
+												return Vec.push(rest, dictionary2.label(item3, panicSite8));
+											} catch (thrown3) {
+												unwound3 = true;
+												unwinding(thrown3, () => {
+													if (dictionary1.Item_drop !== void 0) {
+														dictionary1.Item_drop(item3);
+													}
+												});
+												throw thrown3;
+											} finally {
+												if (!unwound3) {
+													if (dictionary1.Item_drop !== void 0) {
+														dictionary1.Item_drop(item3);
+													}
+												}
+											}
+										}
+									};
+									live4 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live4) {
+											if (dictionary1.IntoIter_drop !== void 0) {
+												dictionary1.IntoIter_drop(held2);
+											}
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live4) {
+											if (dictionary1.IntoIter_drop !== void 0) {
+												dictionary1.IntoIter_drop(held2);
+											}
+										}
+									}
+								}
+							}
+							Iter.forEach(Iter.fromRecordHybrid(held2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s2);
+							return Str.joinBorrowed(rest, " ", { borrow: (value: string) => {
+								return value;
+							} });
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								let failure!: unknown;
+								try {
+									dropGlue2(short, dictionary1.Item_drop);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									dropGlue2(long, dictionary1.Item_drop);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								let failure!: unknown;
+								try {
+									dropGlue2(short, dictionary1.Item_drop);
+								} catch (error) {
+									failure = continued(failure, error);
+								}
+								try {
+									dropGlue2(long, dictionary1.Item_drop);
+								} catch (error2) {
+									failure = continued(failure, error2);
+								}
+								if (failure !== void 0) {
+									throw continueUnwinding(failure);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live2) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(items2);
+							}
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live2) {
+							if (dictionary1.IntoIter_drop !== void 0) {
+								dictionary1.IntoIter_drop(items2);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export type Word = {
+	0: string;
+};
+export function drop(self: Word): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictionary1: SequencerRecord<Sequencing>, drop0?: (value: Sequencing) => void): string {
+	const forwarded = (argument0_: Sequencing | Ref<Sequencing>, argument1_: __RydshiftIslandValue7f3115ba707d3b05): string => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: Sequencing | Ref<Sequencing> = argument0_;
+				live = false;
+				return dictionary1.sequence(s, argument1_, impl155, impl157, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground_islands::__rydshift_island_values::__RydshiftIslandValue7f3115ba707d3b05",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground_islands::__rydshift_island_values::__RydshiftIslandValue7c41135412240bd4",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, panicSite9, dropGlue3);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue3(argument1_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue3(argument1_);
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyChanged(held, receiver);
+		const argument1_2 = islandCodec2.decode(input);
+		Island.finish(input);
+		Island.string.encode(output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Sequencing, Sequencing | Ref<Sequencing>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyMutable(held, call, sequencer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2434", call);
+		const value3 = Island.string.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function counted(count: number): ResultType<number, IoError> {
+	const call = Island.begin();
+	Island.u32.encode(call, count);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2435", call);
+	const value = Island.result(Island.u32, Island.islandIoError(island)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	const error: IoError = Result.unwrapErr(counted(0), U32.Debug, panicSite10);
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean, IoError] = [Option.isSomeAnd(Io.getRef(error), (payload: DynType<ErrorVtable>): boolean => {
+				const object_: DynType<ErrorVtable> = payload;
+				const identity = "[identity]";
+				return Dyn.holdsError<Failure>(object_.data, object_.layout, identity);
+			}), error] satisfies [boolean, IoError];
+			const args2: Argument[] = [Fmt.arg(args[1], Io.Display.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			const operand: ResultType<number, IoError> = counted(2);
+			let v3!: OptionType<number>;
+			{
+				let unwound = false;
+				try {
+					v3 = Result.ok(operand);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (!operand.ok) {
+							Io.dropError(operand.error);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (!operand.ok) {
+							Io.dropError(operand.error);
+						}
+					}
+				}
+			}
+			const args3: [OptionType<number>] = [v3] satisfies [OptionType<number>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let v4!: Arguments;
+			const args5: [string] = [written<Numbers>({ 0: Vec.made([1, 2] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Numbers, impl0)] satisfies [string];
+			const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args7: [string] = [written<Numbers>({ 0: Vec.made([13] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Numbers, impl0)] satisfies [string];
+			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let v6!: Arguments;
+			const args9: [string] = [sequenced<Lister>({} satisfies Lister, impl10)] satisfies [string];
+			const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Io.dropError(error);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Io.dropError(error);
+			}
+		}
+	}
+}
+export const impl0 = { writeTo: <
+	Writing,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown
+>(arg0: Numbers, arg1: Writing, dictionary1: WriterRecord<Writing, Associated0, Associated1>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Writing) => void): ResultType<string, Associated0> => {
+	return writeTo(arg0, arg1, dictionary1, drop0);
+} };
+export const impl1 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { fmt: (arg0: Cause, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Cause, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = {
+	source: (value: Cause): null => {
+		return null;
+	},
+	description: (value: Cause): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Cause) => {
+		return impl4.source(value);
+	}
+};
+export const impl5 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl6 = {
+	source: (arg0: Failure): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Failure): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Failure) => {
+		return impl6.source(value);
+	}
+};
+export function impl7(supertrait0: {
+	readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Failure) => string;
+} & {
+	readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+}): {
+	"name"(arg0: Failure, caller0?: LocationType): string;
+	readonly Error: {
+		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Failure) => string;
+	} & {
+		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+	};
+} {
+	const record = {
+		name: (arg0: Failure, caller0?: LocationType): string => {
+			return name(arg0);
+		},
+		Error: supertrait0
+	};
+	return record;
+}
+export const impl9 = {
+	element: (arg0: TextSequence | Ref<TextSequence>, arg1: number, caller0?: LocationType): ResultType<undefined, Failure> => {
+		return element(deref(arg0), arg1);
+	},
+	end: (arg0: TextSequence, caller0?: LocationType): ResultType<string, Failure> => {
+		return end(arg0);
+	},
+	error_0: ({
+		...impl7(impl6),
+		Error: impl6
+	} satisfies {
+		"name"(arg0: Failure, caller0?: LocationType): string;
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	} & {
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	}) as {
+		"name"(arg0: Failure, caller0?: LocationType): string;
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	} & {
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	},
+	error_1: impl5,
+	error_2: impl1
+};
+export const impl10 = { sequence: <
+	Items,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(arg0: Lister | Ref<Lister>, arg1: Items, dictionary1: {
+	readonly intoIter: (value: Items) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, required0: SortLayout, required1: SortLayout | undefined, caller0?: LocationType, drop0?: (value: Items) => void): string => {
+	return sequence(deref(arg0), arg1, dictionary1, dictionary2, required1, drop0);
+} };
+Island.registerObject("[crate]:43050", Island.of<Failure>({
+	encode: (writer, value) => {
+		Island.string.encode(writer, value[0]);
+		Island.option(Island.of<Cause>({
+			encode: (writer2, value2) => {
+				Island.u32.encode(writer2, value2[0]);
+			},
+			decode: (reader2) => {
+				return { 0: Island.u32.decode(reader2) };
+			}
+		})).encode(writer, value[1]);
+	},
+	decode: (reader) => {
+		return {
+			0: Island.string.decode(reader),
+			1: Island.option(Island.of<Cause>({
+				encode: (writer3, value3) => {
+					Island.u32.encode(writer3, value3[0]);
+				},
+				decode: (reader3) => {
+					return { 0: Island.u32.decode(reader3) };
+				}
+			})).decode(reader)
+		};
+	}
+}), () => {
+	const vt = impl6;
+	return {
+		...vt,
+		Error: vt,
+		Debug: impl1,
+		Display: impl5,
+		[Dyn.COPY_KEY]: "[crate]:43050"
+	};
+}, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_writers::Failure",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerPayload("[identity]", islandCodec4, () => {
+	const vt2 = impl6;
+	return {
+		...vt2,
+		Error: vt2,
+		Debug: impl1,
+		Display: impl5,
+		[Dyn.COPY_KEY]: "[crate]:43050"
+	};
+}, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground_islands::crossed_writers::Failure",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:43051", Island.of<Cause>({
+	encode: (writer6, value6) => {
+		Island.u32.encode(writer6, value6[0]);
+	},
+	decode: (reader6) => {
+		return { 0: Island.u32.decode(reader6) };
+	}
+}), () => {
+	const vt3 = impl4;
+	return {
+		...vt3,
+		Error: vt3,
+		Debug: impl2,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:43051"
+	};
+}, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground_islands::crossed_writers::Cause",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerPayload("[identity]", islandCodec3, () => {
+	const vt4 = impl4;
+	return {
+		...vt4,
+		Error: vt4,
+		Debug: impl2,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:43051"
+	};
+}, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground_islands::crossed_writers::Cause",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

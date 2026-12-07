@@ -1,0 +1,307 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, Usize, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import { drop, swapped, narrowed, louds, nameLengths } from "./deps/fixtures_islands_edition_dependency-0.1.0-[crate]/index.ts";
+import type { Loud } from "./deps/fixtures_islands_edition_dependency-0.1.0-[crate]/index.ts";
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustStringType[]] = [swapped([RustString.from("left"), RustString.from("right")] satisfies RustStringType[])] satisfies [RustStringType[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [(number | bigint)[]] = [narrowed(Vec.made([
+		0n,
+		7n,
+		18446744073709551615n
+	] satisfies bigint[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [(number | bigint)[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Loud[];
+	let temporary!: Loud[];
+	let live = false;
+	let moved = false;
+	let moved2 = false;
+	{
+		let unwound = false;
+		try {
+			temporary = louds("first", "second");
+			live = true;
+			moved = true;
+			moved2 = true;
+			v3 = temporary;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					let failure!: unknown;
+					try {
+						if (!moved2) {
+							dropGlue0(Vec.index(temporary, 1));
+						}
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						if (!moved) {
+							dropGlue0(Vec.index(temporary, 0));
+						}
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					let failure!: unknown;
+					try {
+						if (!moved2) {
+							dropGlue0(Vec.index(temporary, 1));
+						}
+					} catch (error) {
+						failure = continued(failure, error);
+					}
+					try {
+						if (!moved) {
+							dropGlue0(Vec.index(temporary, 0));
+						}
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
+					}
+				}
+			}
+		}
+	}
+	moved = true;
+	moved2 = true;
+	let first!: Loud;
+	let live2 = false;
+	let second!: Loud;
+	let live3 = false;
+	const patternValue = v3;
+	true && patternValue.length === 2 && (first = Vec.index(patternValue, 0), live2 = true, true) && (second = Vec.index(patternValue, 1), live3 = true, true);
+	{
+		let unwound5 = false;
+		try {
+			let v4!: Arguments;
+			const args5: [RustStringType, RustStringType] = [first.name, second.name] satisfies [RustStringType, RustStringType];
+			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"given ",
+				" and ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			live3 = false;
+			dropGlue0(second);
+			print(Fmt.compose(["dropped the second first\n"], [], []));
+			live2 = false;
+			dropGlue0(first);
+			const held2: Loud = { name: RustString.from("a") } satisfies Loud;
+			let s2!: Loud;
+			let s3!: Loud;
+			let live5 = true;
+			{
+				let unwound3 = false;
+				try {
+					const held: Loud = { name: RustString.from("bb") } satisfies Loud;
+					let s!: Loud;
+					let live4 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = { name: RustString.from("ccc") } satisfies Loud;
+							live4 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live4) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live4) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live5 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live5) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live5) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const named: Loud[] = [
+				held2,
+				s2,
+				s3
+			] satisfies Loud[];
+			let live6 = true;
+			{
+				let unwound4 = false;
+				try {
+					let v5!: Arguments;
+					live6 = false;
+					const args7: [number | bigint] = [nameLengths(named)] satisfies [number | bigint];
+					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", " letters\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live6) {
+							dropGlue1(named);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live6) {
+							dropGlue1(named);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				let failure2!: unknown;
+				try {
+					if (live3) {
+						dropGlue0(second);
+					}
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					if (live2) {
+						dropGlue0(first);
+					}
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				let failure2!: unknown;
+				try {
+					if (live3) {
+						dropGlue0(second);
+					}
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					if (live2) {
+						dropGlue0(first);
+					}
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			}
+		}
+	}
+}

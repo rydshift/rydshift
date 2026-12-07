@@ -1,0 +1,350 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+import { RustString, Fmt, print, unwinding } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+export type SnakeRecord<
+	Self,
+	Associated0
+> = {
+	"snake"(arg0: Self): Associated0;
+	readonly ToOwned: ({
+		readonly toOwned: (value: Self) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Self;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export type SnakeObjectRecord<
+	Self,
+	Associated0
+> = {
+	"snake"(arg0: Self): Associated0;
+	readonly ToOwned: ({
+		readonly toOwned: (value: Self) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Self;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export function snake(self: string): RustStringType {
+	return RustString.toLowercase(self);
+}
+export type SnekRecord<
+	Self,
+	Associated0
+> = {
+	"snek"(arg0: Self): Associated0;
+	readonly ToOwned: ({
+		readonly toOwned: (value: Self) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Self;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export type SnekObjectRecord<
+	Self,
+	Associated0
+> = {
+	"snek"(arg0: Self): Associated0;
+	readonly ToOwned: ({
+		readonly toOwned: (value: Self) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Self;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export function snek<
+	Value,
+	Associated0 = unknown
+>(self: Value, dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, drop0?: (value: Value) => void): Associated0 {
+	return dictionary1.snake(self);
+}
+function both<
+	Value,
+	Associated0 = unknown
+>(value: Value, dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, drop0?: (value: Value) => void): [Associated0, Associated0] {
+	const held: Associated0 = dictionary1.ToOwned.toOwned(value);
+	let s!: Associated0;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary1.snake(value);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.ToOwned.Owned_drop !== void 0) {
+						dictionary1.ToOwned.Owned_drop(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.ToOwned.Owned_drop !== void 0) {
+						dictionary1.ToOwned.Owned_drop(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [Associated0, Associated0];
+}
+export type SourceRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"text"(arg0: Self): Associated1;
+	readonly text_0: ({
+		readonly toOwned: (value: Associated1) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Associated1;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Text_drop?: ((value: Associated1) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"text"(arg0: Self): Associated1;
+	readonly text_0: ({
+		readonly toOwned: (value: Associated1) => Associated0;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: Associated0): Associated1;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Text_drop?: ((value: Associated1) => void) | undefined;
+};
+type Fixed = {};
+export function text(self: Fixed): string {
+	return "fixed";
+}
+function kept<
+	Value,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(value: Value, dictionary1: SourceRecord<Value, Associated0, Associated1>, drop0?: (value: Value) => void): Associated0 {
+	const kept2: Associated0 = dictionary1.text_0.toOwned(dictionary1.text(value));
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			{
+				const dropped = dictionary1.text_0.toOwned(dictionary1.text(value));
+				if (dictionary1.text_0.Owned_drop !== void 0) {
+					dictionary1.text_0.Owned_drop(dropped);
+				}
+			}
+			live = false;
+			return kept2;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.text_0.Owned_drop !== void 0) {
+						dictionary1.text_0.Owned_drop(kept2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.text_0.Owned_drop !== void 0) {
+						dictionary1.text_0.Owned_drop(kept2);
+					}
+				}
+			}
+		}
+	}
+}
+export function run(): undefined {
+	let whole!: RustStringType;
+	let lowered!: RustStringType;
+	const patternValue = both<string, RustStringType>("AbC", impl0({
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}));
+	true && (whole = patternValue[0], true) && (lowered = patternValue[1], true);
+	let v!: Arguments;
+	const args: [RustStringType, RustStringType, RustStringType, RustStringType] = [
+		snek<string, RustStringType>("XyZ", impl0({
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		})),
+		kept<Fixed, RustStringType, string>({} satisfies Fixed, impl2),
+		whole,
+		lowered
+	] satisfies [RustStringType, RustStringType, RustStringType, RustStringType];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[3], RustString.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function impl0(supertrait0: ({
+	readonly toOwned: (value: string) => RustStringType;
+} & {
+	readonly owned_0: {
+		"borrow"(value: RustStringType): string;
+	};
+}) & {
+	readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+}): {
+	"snake"(arg0: string): RustStringType;
+	readonly ToOwned: ({
+		readonly toOwned: (value: string) => RustStringType;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: RustStringType): string;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+	};
+} {
+	const record = {
+		snake: (arg0: string): RustStringType => {
+			return snake(arg0);
+		},
+		ToOwned: supertrait0
+	};
+	return record;
+}
+export function impl1<
+	Value,
+	Associated0 = unknown
+>(dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, supertrait0: ({
+	readonly toOwned: (value: Value) => Associated0;
+} & {
+	readonly owned_0: {
+		"borrow"(value: Associated0): Value;
+	};
+}) & {
+	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: Value) => void): DynBound<Value, SnekObjectRecord<Value, Associated0>, SnekRecord<Value, Associated0>> {
+	const record2 = {
+		snek: (arg0: Value): Associated0 => {
+			return snek(arg0, dictionary1, drop0);
+		},
+		ToOwned: supertrait0
+	};
+	return record2;
+}
+export const impl2 = {
+	text: (arg0: Fixed): string => {
+		return text(arg0);
+	},
+	text_0: ({
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	} satisfies ({
+		readonly toOwned: (value: string) => RustStringType;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: RustStringType): string;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+	}) as ({
+		readonly toOwned: (value: string) => RustStringType;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: RustStringType): string;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+	}
+};

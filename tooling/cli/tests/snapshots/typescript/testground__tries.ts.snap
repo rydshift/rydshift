@@ -36,7 +36,7 @@ function dropGlue1<T>(value: ResultType<T, number>, drop0?: (value: T) => void):
 function dropGlue0<T>(value: Outcome<T>, drop0?: (value: T) => void): void {
 	dropGlue1(value[0], drop0);
 }
-type Failure = "Parse" | "Negative";
+export type Failure = "Parse" | "Negative";
 export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -57,34 +57,34 @@ export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtE
 export function from(_error: ParseIntErrorType): Failure {
 	return ("Parse" satisfies Failure) as Failure;
 }
-type Number_ = {
+export type Number_ = {
 	0: number;
 };
-const Number_ = { doubled: function(self: Number_): number {
+export const Number_ = { doubled: function(self: Number_): number {
 	return I32.mul(self[0], 2, panicSite0);
 } };
-function makeNumber(source: string): ResultType<Number_, ParseIntErrorType> {
+export function makeNumber(source: string): ResultType<Number_, ParseIntErrorType> {
 	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok({ 0: try_.value } satisfies Number_);
 }
-function plusOne(source: string): ResultType<number, ParseIntErrorType> {
+export function plusOne(source: string): ResultType<number, ParseIntErrorType> {
 	const try_: ResultType<Number_, ParseIntErrorType> = makeNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(I32.add(Number_.doubled(try_.value), 1, panicSite1));
 }
-function check(value: number): ResultType<undefined, string> {
+export function check(value: number): ResultType<undefined, string> {
 	if (value >= 0) {
 		return ok(void 0);
 	} else {
 		return err("negative");
 	}
 }
-function statement(value: number): ResultType<number, string> {
+export function statement(value: number): ResultType<number, string> {
 	const try_: ResultType<undefined, string> = check(value);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -92,21 +92,21 @@ function statement(value: number): ResultType<number, string> {
 	try_.value;
 	return ok(I32.add(value, 10, panicSite2));
 }
-function half(value: OptionType<number>): OptionType<number> {
+export function half(value: OptionType<number>): OptionType<number> {
 	const try_: OptionType<number> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(I32.div(unwrapSome<number>(try_), 2, panicSite3));
 }
-function trimmed(value: OptionType<RustStringType>): OptionType<number | bigint> {
+export function trimmed(value: OptionType<RustStringType>): OptionType<number | bigint> {
 	const try_: OptionType<RustStringType> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustStringType>(try_).text))));
 }
-function continued(value: OptionType<undefined>): OptionType<string> {
+export function continued(value: OptionType<undefined>): OptionType<string> {
 	const try_: OptionType<undefined> = value;
 	if (try_ === null) {
 		return null;
@@ -114,7 +114,7 @@ function continued(value: OptionType<undefined>): OptionType<string> {
 	unwrapSome<undefined>(try_);
 	return some("continued");
 }
-function optionTotal(values: OptionType<number>[] | SliceMut<OptionType<number>>): OptionType<number> {
+export function optionTotal(values: OptionType<number>[] | SliceMut<OptionType<number>>): OptionType<number> {
 	let total: number = 0;
 	loop: for (const item of values) {
 		const value: OptionType<number> = item;
@@ -126,7 +126,7 @@ function optionTotal(values: OptionType<number>[] | SliceMut<OptionType<number>>
 	}
 	return some(total);
 }
-function resultTotal(values: string[] | SliceMut<string>): ResultType<number, ParseIntErrorType> {
+export function resultTotal(values: string[] | SliceMut<string>): ResultType<number, ParseIntErrorType> {
 	let total: number = 0;
 	loop: for (const item of values) {
 		const value: string = item;
@@ -138,7 +138,7 @@ function resultTotal(values: string[] | SliceMut<string>): ResultType<number, Pa
 	}
 	return ok(total);
 }
-function converted(source: string): ResultType<number, Failure> {
+export function converted(source: string): ResultType<number, Failure> {
 	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
 		return err(impl1.from(try_.error));
@@ -150,7 +150,7 @@ function converted(source: string): ResultType<number, Failure> {
 		return ok(value);
 	}
 }
-function widened(value: ResultType<number, number>): ResultType<number, number> {
+export function widened(value: ResultType<number, number>): ResultType<number, number> {
 	const try_: ResultType<number, number> = value;
 	if (!try_.ok) {
 		return err({ from: (value: number) => {
@@ -159,7 +159,7 @@ function widened(value: ResultType<number, number>): ResultType<number, number> 
 	}
 	return ok(U16.cast(try_.value, "u8"));
 }
-function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
+export function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
 	const try_: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(left), (error: ParseIntErrorType): RustStringType => {
 		let v!: RustStringType;
 		let v2!: Arguments;
@@ -208,7 +208,7 @@ function twoMapped(left: string, right: string): ResultType<number, RustStringTy
 	const second: number = try_2.value;
 	return ok(I32.add(first, second, panicSite6));
 }
-function nested(source: string): ResultType<number, ParseIntErrorType> {
+export function nested(source: string): ResultType<number, ParseIntErrorType> {
 	let v!: number;
 	const try_: ResultType<number, ParseIntErrorType> = I32.fromStr(source);
 	if (!try_.ok) {
@@ -218,7 +218,7 @@ function nested(source: string): ResultType<number, ParseIntErrorType> {
 	v = I32.add(parsed, 1, panicSite7);
 	return ok(I32.mul(3, v, panicSite8));
 }
-type Outcome<T> = {
+export type Outcome<T> = {
 	0: ResultType<T, number>;
 };
 export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T> {
@@ -342,7 +342,7 @@ export function fromResidual<T>(residual: ResultType<never, number>, drop0?: (va
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function addOne(value: Outcome<number>): Outcome<number> {
+export function addOne(value: Outcome<number>): Outcome<number> {
 	let v!: number;
 	let patternValue: ResultType<number, ResultType<never, number>> = branch<number>(value);
 	let matched: boolean = false;
@@ -361,14 +361,14 @@ function addOne(value: Outcome<number>): Outcome<number> {
 	}
 	return fromOutput<number>(I32.add(v, 1, panicSite9));
 }
-function increment(value: ResultType<number, number>): ResultType<number, number> {
+export function increment(value: ResultType<number, number>): ResultType<number, number> {
 	const try_: ResultType<number, number> = { ...value };
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(U8.add(try_.value, 1, panicSite10));
 }
-type Code = {
+export type Code = {
 	0: number;
 };
 export function fmt2(self: Code, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -377,7 +377,7 @@ export function fmt2(self: Code, f: FormatterType): ResultType<undefined, FmtErr
 export function from2(code: number): Code {
 	return { 0: code } satisfies Code;
 }
-function readyValue(polled: PollType<ResultType<number, number>>): PollType<ResultType<number, Code>> {
+export function readyValue(polled: PollType<ResultType<number, number>>): PollType<ResultType<number, Code>> {
 	const try_: PollType<ResultType<number, number>> = polled;
 	const failure: OptionType<number> = Poll.resultError(try_);
 	if (failure !== null) {
@@ -388,7 +388,7 @@ function readyValue(polled: PollType<ResultType<number, number>>): PollType<Resu
 		return ok(U16.mul(U16.cast(value2, "u8"), 10, panicSite11));
 	});
 }
-function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>>>): PollType<OptionType<ResultType<number | bigint, RustStringType>>> {
+export function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>>>): PollType<OptionType<ResultType<number | bigint, RustStringType>>> {
 	const try_: PollType<OptionType<ResultType<number, RustStringType>>> = polled;
 	const failure: OptionType<RustStringType> = Poll.optionResultError(try_);
 	if (failure !== null) {
@@ -401,7 +401,7 @@ function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>
 		});
 	});
 }
-function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultType<boolean, RustStringType> {
+export function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultType<boolean, RustStringType> {
 	const try_: PollType<ResultType<number, RustStringType>> = polled;
 	const failure: OptionType<RustStringType> = Poll.resultError(try_);
 	if (failure !== null) {
@@ -409,7 +409,7 @@ function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultT
 	}
 	return ok(deref(Poll.resultOutput(try_)).tag === "Ready");
 }
-function resultInPoll(value: ResultType<number, number>): PollType<ResultType<number, Code>> {
+export function resultInPoll(value: ResultType<number, number>): PollType<ResultType<number, Code>> {
 	const try_: ResultType<number, number> = value;
 	if (!try_.ok) {
 		return Poll.readyErr(impl6.from(try_.error));
@@ -420,7 +420,7 @@ function resultInPoll(value: ResultType<number, number>): PollType<ResultType<nu
 	};
 	return variant;
 }
-function resultInStream(value: ResultType<number, RustStringType>): PollType<OptionType<ResultType<number, RustStringType>>> {
+export function resultInStream(value: ResultType<number, RustStringType>): PollType<OptionType<ResultType<number, RustStringType>>> {
 	const try_: ResultType<number, RustStringType> = value;
 	if (!try_.ok) {
 		return Poll.readySomeErr(try_.error);
@@ -431,7 +431,7 @@ function resultInStream(value: ResultType<number, RustStringType>): PollType<Opt
 	};
 	return variant;
 }
-function polls(): undefined {
+export function polls(): undefined {
 	let v!: Arguments;
 	const variant: PollType<number> = {
 		tag: "Ready",
@@ -1225,7 +1225,7 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[], pointed$[crate]_284087)] satisfies [ResultType<number, ParseIntErrorType>[]];
+	] satisfies string[], pointed$[crate]_301742)] satisfies [ResultType<number, ParseIntErrorType>[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1331,9 +1331,9 @@ export const impl5 = { fmt: (arg0: Code, arg1: FormatterType): ResultType<undefi
 export const impl6 = { from: (arg0: number, _at?: LocationType): Code => {
 	return from2(arg0);
 } };
-const pointed$[crate]_284087: {
+const pointed$[crate]_301742: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, ParseIntErrorType>;
 }["call"] = (argument0_: string): ResultType<number, ParseIntErrorType> => {
 	return I32.fromStr(argument0_);
 };
-Island.registerValue("[crate]:284087", pointed$[crate]_284087);
+Island.registerValue("[crate]:301742", pointed$[crate]_301742);

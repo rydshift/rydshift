@@ -1,0 +1,2225 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, deref, Discriminant, BTreeSet, Iter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: ResultType<Noisy, RustStringType>): void {
+	if (value.ok) {
+		dropGlue0(value.value);
+	} else {}
+}
+function dropGlue3(value: ResultType<Noisy, RustStringType>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+function dropGlue4(value: Bag): void {
+	let failure!: unknown;
+	try {
+		drop_2(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value[0]);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue5(value: ResultType<Bag, RustStringType>): void {
+	if (value.ok) {
+		dropGlue4(value.value);
+	} else {}
+}
+function dropGlue7(value: [Noisy, string]): void {
+	dropGlue0(value[0]);
+}
+function dropGlue6(value: ResultType<[Noisy, string], number>): void {
+	if (value.ok) {
+		dropGlue7(value.value);
+	} else {}
+}
+function dropGlue8(value: [Noisy[], RustStringType]): void {
+	dropGlue1(value[0]);
+}
+function dropGlue10(value: OptionType<Noisy>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue9(value: ResultType<OptionType<Noisy>, RustStringType>): void {
+	if (value.ok) {
+		dropGlue10(value.value);
+	} else {}
+}
+function dropGlue11(value: OptionType<Bag>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue12(value: ResultType<OptionType<Bag>, RustStringType>): void {
+	if (value.ok) {
+		dropGlue11(value.value);
+	} else {}
+}
+function dropGlue13(value: ResultType<[Noisy[], RustStringType], number>): void {
+	if (value.ok) {
+		dropGlue8(value.value);
+	} else {}
+}
+type Noisy = {
+	0: number;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function fmt(self: Noisy, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["Noisy(", ")"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+type Bag = {
+	0: Noisy[];
+	1: string;
+};
+export function drop_2(self: Bag): undefined {
+	let v!: Arguments;
+	const args: [string, number | bigint] = [self[1], IntegerCrossing.wideHybrid(Vec.len(self[0]))] satisfies [string, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop bag ",
+		" holding ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function fmt2(self: Bag, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [Noisy[]] = [self[0]] satisfies [Noisy[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl1).fmt)] satisfies Argument[];
+	v = Fmt.compose(["Bag(", ")"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function fromIter<
+	I,
+	Associated0 = unknown
+>(items: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Noisy>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Noisy>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Bag {
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			let held: Noisy[] = Vec.made(Vec.new(), {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "fixtures::collect_shunted::Noisy",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies Noisy[];
+			let live2 = true;
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					const iterator: Associated0 = dictionary1.intoIter(items);
+					{
+						let unwound2 = false;
+						try {
+							loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
+								const item2: Noisy = item;
+								let live3 = true;
+								{
+									let unwound = false;
+									try {
+										let v!: Arguments;
+										const args: [number] = [item2[0]] satisfies [number];
+										const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+										v = Fmt.compose(["bag takes ", "\n"], args2, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v);
+										const s: Noisy[] = held;
+										live3 = false;
+										Vec.push(s, item2);
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (live3) {
+												dropGlue0(item2);
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (live3) {
+												dropGlue0(item2);
+											}
+										}
+									}
+								}
+							}
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(iterator);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (dictionary1.IntoIter_drop !== void 0) {
+									dictionary1.IntoIter_drop(iterator);
+								}
+							}
+						}
+					}
+					live2 = false;
+					return {
+						0: held,
+						1: "gathered"
+					} satisfies Bag;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live2) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+type Pair = {
+	0: OptionType<number>;
+	1: OptionType<number>;
+};
+export function fmt3(self: Pair, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [OptionType<number>, OptionType<number>] = [self[0], self[1]] satisfies [OptionType<number>, OptionType<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"Pair(",
+		", ",
+		")"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function fromIter2<
+	I,
+	Associated0 = unknown
+>(items: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Pair {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let items2: Associated0 = dictionary1.intoIter(items);
+			{
+				let unwound = false;
+				try {
+					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
+					const second: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
+					let v!: Arguments;
+					const args: [[number | bigint, OptionType<number | bigint>], OptionType<number>, OptionType<number>] = [
+						IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0)), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						}),
+						first,
+						second
+					] satisfies [[number | bigint, OptionType<number | bigint>], OptionType<number>, OptionType<number>];
+					const args2: Argument[] = [
+						Fmt.arg(args[1], Option.Debug(U32.Debug).fmt),
+						Fmt.arg(args[2], Option.Debug(U32.Debug).fmt),
+						Fmt.arg(args[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"pair saw ",
+						" ",
+						" hint ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					return {
+						0: first,
+						1: second
+					} satisfies Pair;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(items2);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(items2);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+type Blank = {};
+export function fmt4(self: Blank, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Blank");
+}
+export function fromIter3<
+	I,
+	Associated0 = unknown
+>(_items: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Blank {
+	{
+		let unwound = false;
+		try {
+			print(Fmt.compose(["blank reads nothing\n"], [], []));
+			return {} satisfies Blank;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(_items);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(_items);
+				}
+			}
+		}
+	}
+}
+function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number, string>>): ResultType<Noisy, RustStringType>[] {
+	return Iter.collectVec(Iter.map(Vec.iter(values), (value: ResultType<number, string>): ResultType<Noisy, RustStringType> => {
+		return Result.mapErr(Result.map(value, pointed$[crate]_59838), pointed$[crate]_59843);
+	}), dropGlue2, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "core::result::Result<fixtures::collect_shunted::Noisy, alloc::string::String>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "Ok",
+			value: 0
+		}, {
+			name: "Err",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	});
+}
+function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
+	"fromIter"<
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: ResultType<Noisy, RustStringType>) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): C;
+}, drop0?: (value: C) => void): C {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return dictionary1.fromIter(Vec.intoIter<ResultType<Noisy, RustStringType>>(items, dropGlue2), {
+				intoIter: (value: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					},
+					Item_drop: dropGlue2
+				},
+				IntoIter_drop: (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
+					Iter.drop(value);
+				},
+				Item_drop: dropGlue2
+			}, (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
+				Iter.drop(value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue3(items);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue3(items);
+				}
+			}
+		}
+	}
+}
+function bounded<C>(items: OptionType<number>[] | SliceMut<OptionType<number>>, dictionary1: {
+	"fromIter"<
+		Taken,
+		Made
+	>(iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, dropTaken?: (value: Taken) => void): C;
+}, drop0?: (value: C) => void): OptionType<C> {
+	return Iter.shuntedSome<number, C>(Iter.copied(Vec.iter(items)), (payloads: IterType<number>): C => {
+		return dictionary1.fromIter<IterType<number>, IterType<number>>(payloads, {
+			intoIter: (value: IterType<number>) => {
+				return value;
+			},
+			intoIter_0: {
+				next: (iterator: IterType<number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: IterType<number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				}
+			}
+		}, Iter.drop);
+	}, drop0);
+}
+export function main(): undefined {
+	const made: ResultType<Bag, RustStringType> = Iter.shuntedOk<Noisy, RustStringType, Bag>(Vec.intoIter<ResultType<Noisy, RustStringType>>(noisy([
+		ok(1),
+		ok(2),
+		ok(3)
+	] satisfies ResultType<number, string>[]), dropGlue2), (payloads: IterType<Noisy>): Bag => {
+		return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+			intoIter: (value: IterType<Noisy>) => {
+				return value;
+			},
+			intoIter_0: {
+				next: (iterator: IterType<Noisy>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: IterType<Noisy>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					}, (crossed2) => {
+						return Option.map(crossed2, (crossed3) => {
+							return IntegerCrossing.wideHybrid(crossed3);
+						});
+					});
+				},
+				Item_drop: dropGlue0
+			},
+			IntoIter_drop: (value: IterType<Noisy>): void => {
+				Iter.drop(value);
+			},
+			Item_drop: dropGlue0
+		}, Iter.drop);
+	}, dropGlue4);
+	let live = true;
+	{
+		let unwound12 = false;
+		try {
+			let v!: Arguments;
+			const args: [ResultType<Bag, RustStringType>] = [made] satisfies [ResultType<Bag, RustStringType>];
+			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(impl3, RustString.Debug).fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			dropGlue5(made);
+			const stopped: ResultType<Bag, RustStringType> = Iter.shuntedOk<Noisy, RustStringType, Bag>(Vec.intoIter<ResultType<Noisy, RustStringType>>(noisy([
+				ok(4),
+				err("four"),
+				ok(5)
+			] satisfies ResultType<number, string>[]), dropGlue2), (payloads: IterType<Noisy>): Bag => {
+				return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+					intoIter: (value: IterType<Noisy>) => {
+						return value;
+					},
+					intoIter_0: {
+						next: (iterator: IterType<Noisy>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: IterType<Noisy>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+								return IntegerCrossing.wideHybrid(crossed4);
+							}, (crossed5) => {
+								return Option.map(crossed5, (crossed6) => {
+									return IntegerCrossing.wideHybrid(crossed6);
+								});
+							});
+						},
+						Item_drop: dropGlue0
+					},
+					IntoIter_drop: (value: IterType<Noisy>): void => {
+						Iter.drop(value);
+					},
+					Item_drop: dropGlue0
+				}, Iter.drop);
+			}, dropGlue4);
+			{
+				let unwound11 = false;
+				try {
+					let v2!: Arguments;
+					const args3: [ResultType<Bag, RustStringType>] = [stopped] satisfies [ResultType<Bag, RustStringType>];
+					const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(impl3, RustString.Debug).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const iterable = {
+						intoIter: (value: ResultType<Noisy, RustStringType>[]) => {
+							return Vec.intoIter<ResultType<Noisy, RustStringType>>(value, dropGlue2);
+						},
+						intoIter_0: {
+							next: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+								return Iter.next(iterator);
+							},
+							sizeHint: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+								return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+									return IntegerCrossing.wideHybrid(crossed7);
+								}, (crossed8) => {
+									return Option.map(crossed8, (crossed9) => {
+										return IntegerCrossing.wideHybrid(crossed9);
+									});
+								});
+							},
+							Item_drop: dropGlue2
+						},
+						IntoIter_drop: (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
+							Iter.drop(value);
+						},
+						Item_drop: dropGlue2
+					};
+					const direct: ResultType<Bag, RustStringType> = Iter.shuntedOk<Noisy, RustStringType, Bag>(Iter.fromRecordHybrid(iterable.intoIter(noisy([ok(6), err("six")] satisfies ResultType<number, string>[])), {
+						...iterable.intoIter_0,
+						...{ nextBack: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+							return Iter.nextBack(iterator);
+						} },
+						...{ len: (iterator: ArrayIter<ResultType<Noisy, RustStringType>>) => {
+							return IntegerCrossing.wideHybrid(Iter.len(iterator));
+						} }
+					}, (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
+						Iter.drop(value);
+					}), (payloads: IterType<Noisy>): Bag => {
+						return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+							intoIter: (value: IterType<Noisy>) => {
+								return value;
+							},
+							intoIter_0: {
+								next: (iterator: IterType<Noisy>) => {
+									return Iter.next(iterator);
+								},
+								sizeHint: (iterator: IterType<Noisy>) => {
+									return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+										return IntegerCrossing.wideHybrid(crossed10);
+									}, (crossed11) => {
+										return Option.map(crossed11, (crossed12) => {
+											return IntegerCrossing.wideHybrid(crossed12);
+										});
+									});
+								},
+								Item_drop: dropGlue0
+							},
+							IntoIter_drop: (value: IterType<Noisy>): void => {
+								Iter.drop(value);
+							},
+							Item_drop: dropGlue0
+						}, Iter.drop);
+					}, dropGlue4);
+					{
+						let unwound10 = false;
+						try {
+							let v3!: Arguments;
+							const args5: [ResultType<Bag, RustStringType>] = [direct] satisfies [ResultType<Bag, RustStringType>];
+							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl3, RustString.Debug).fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args6, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+							const iterable2 = {
+								intoIter: (value: number[]) => {
+									return Vec.intoIter<number>(value, void 0, "positional");
+								},
+								intoIter_0: {
+									next: (iterator: ArrayIter<number>) => {
+										return Iter.next(iterator);
+									},
+									sizeHint: (iterator: ArrayIter<number>) => {
+										return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+											return IntegerCrossing.wideHybrid(crossed13);
+										}, (crossed14) => {
+											return Option.map(crossed14, (crossed15) => {
+												return IntegerCrossing.wideHybrid(crossed15);
+											});
+										});
+									}
+								}
+							};
+							const set: BTreeSetType<number> = Iter.collectBTreeSet(Iter.fromRecordHybrid(iterable2.intoIter(Vec.made([
+								3,
+								1,
+								2
+							] satisfies number[], {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "i32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							})), {
+								...iterable2.intoIter_0,
+								...{ nextBack: (iterator: ArrayIter<number>) => {
+									return Iter.nextBack(iterator);
+								} },
+								...{ len: (iterator: ArrayIter<number>) => {
+									return IntegerCrossing.wideHybrid(Iter.len(iterator));
+								} }
+							}), I32.Ord, I32.PartialOrd, {
+								...I32.PartialEq,
+								isEq: true
+							}, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "i32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let v4!: Arguments;
+							const args7: [BTreeSetType<number>] = [set] satisfies [BTreeSetType<number>];
+							const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+							const iterable3 = {
+								intoIter: (value: OptionType<number>[]) => {
+									return Vec.intoIter<OptionType<number>>(value, void 0, "positional");
+								},
+								intoIter_0: {
+									next: (iterator: ArrayIter<OptionType<number>>) => {
+										return Iter.next(iterator);
+									},
+									sizeHint: (iterator: ArrayIter<OptionType<number>>) => {
+										return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+											return IntegerCrossing.wideHybrid(crossed16);
+										}, (crossed17) => {
+											return Option.map(crossed17, (crossed18) => {
+												return IntegerCrossing.wideHybrid(crossed18);
+											});
+										});
+									}
+								}
+							};
+							const held: OptionType<number[]> = Iter.collectOptionVec(Iter.fromRecordHybrid(iterable3.intoIter(Vec.made([some(4), some(5)] satisfies OptionType<number>[], {
+								size: 8,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1n
+								},
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "core::option::Option<u32>",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([{
+									name: "None",
+									value: 0
+								}, {
+									name: "Some",
+									value: 1
+								}], Isize.Debug, Isize.Hash)
+							})), {
+								...iterable3.intoIter_0,
+								...{ nextBack: (iterator: ArrayIter<OptionType<number>>) => {
+									return Iter.nextBack(iterator);
+								} },
+								...{ len: (iterator: ArrayIter<OptionType<number>>) => {
+									return IntegerCrossing.wideHybrid(Iter.len(iterator));
+								} }
+							}), void 0, {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "u32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let v5!: Arguments;
+							const args9: [OptionType<number[]>] = [held] satisfies [OptionType<number[]>];
+							const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							const values: number[] = Vec.made([6, 7] satisfies number[], {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "u32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							const iterable4 = {
+								intoIter: (value: number[]) => {
+									return Vec.iter<number>(value);
+								},
+								intoIter_0: {
+									next: (iterator: ArrayIter<number>) => {
+										return Iter.next(iterator);
+									},
+									sizeHint: (iterator: ArrayIter<number>) => {
+										return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+											return IntegerCrossing.wideHybrid(crossed19);
+										}, (crossed20) => {
+											return Option.map(crossed20, (crossed21) => {
+												return IntegerCrossing.wideHybrid(crossed21);
+											});
+										});
+									}
+								}
+							};
+							const borrowed: number[] = Iter.collectVec(Iter.fromRecordHybrid(iterable4.intoIter(values), {
+								...iterable4.intoIter_0,
+								...{ nextBack: (iterator: ArrayIter<number>) => {
+									return Iter.nextBack(iterator);
+								} },
+								...{ len: (iterator: ArrayIter<number>) => {
+									return IntegerCrossing.wideHybrid(Iter.len(iterator));
+								} }
+							}), void 0, {
+								size: 8,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 1n,
+									end: 18446744073709551615n
+								},
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "&u32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let v6!: Arguments;
+							const args11: [number[]] = [borrowed] satisfies [number[]];
+							const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+							const through: ResultType<Bag, RustStringType> = gathered<ResultType<Bag, RustStringType>>(noisy([ok(7), ok(8)] satisfies ResultType<number, string>[]), { fromIter: <
+								Taken,
+								Made
+							>(iterator: Taken, takenRecord: {
+								readonly intoIter: (value: Taken) => Made;
+								readonly intoIter_0: {
+									readonly next: (iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>;
+									readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+									readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+									readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+									readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+									"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: ResultType<Noisy, RustStringType>) => Folded): Folded;
+									"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+									"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+									"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+									"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+									"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+									readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+								};
+								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+								readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+							}, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
+								return Iter.shuntedOk<Noisy, RustStringType, Bag>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (payloads: IterType<Noisy>): Bag => {
+									return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+										intoIter: (value: IterType<Noisy>) => {
+											return value;
+										},
+										intoIter_0: {
+											next: (iterator: IterType<Noisy>) => {
+												return Iter.next(iterator);
+											},
+											sizeHint: (iterator: IterType<Noisy>) => {
+												return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
+													return IntegerCrossing.wideHybrid(crossed22);
+												}, (crossed23) => {
+													return Option.map(crossed23, (crossed24) => {
+														return IntegerCrossing.wideHybrid(crossed24);
+													});
+												});
+											},
+											Item_drop: dropGlue0
+										},
+										IntoIter_drop: (value: IterType<Noisy>): void => {
+											Iter.drop(value);
+										},
+										Item_drop: dropGlue0
+									}, Iter.drop);
+								}, dropGlue4);
+							} }, dropGlue5);
+							let live2 = true;
+							{
+								let unwound9 = false;
+								try {
+									let v7!: Arguments;
+									const args13: [ResultType<Bag, RustStringType>] = [through] satisfies [ResultType<Bag, RustStringType>];
+									const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(impl3, RustString.Debug).fmt)] satisfies Argument[];
+									v7 = Fmt.compose(["", "\n"], args14, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v7);
+									live2 = false;
+									dropGlue5(through);
+									const through2: ResultType<Bag, RustStringType> = gathered<ResultType<Bag, RustStringType>>(noisy([err("first"), ok(9)] satisfies ResultType<number, string>[]), { fromIter: <
+										Taken,
+										Made
+									>(iterator: Taken, takenRecord: {
+										readonly intoIter: (value: Taken) => Made;
+										readonly intoIter_0: {
+											readonly next: (iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>;
+											readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+											readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+											readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+											readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<ResultType<Noisy, RustStringType>>) | undefined;
+											"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: ResultType<Noisy, RustStringType>) => Folded): Folded;
+											"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+											"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+											"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+											"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+											"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+											"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<ResultType<Noisy, RustStringType>>;
+											"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+											readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+										};
+										readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+										readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
+									}, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
+										return Iter.shuntedOk<Noisy, RustStringType, Bag>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (payloads: IterType<Noisy>): Bag => {
+											return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+												intoIter: (value: IterType<Noisy>) => {
+													return value;
+												},
+												intoIter_0: {
+													next: (iterator: IterType<Noisy>) => {
+														return Iter.next(iterator);
+													},
+													sizeHint: (iterator: IterType<Noisy>) => {
+														return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
+															return IntegerCrossing.wideHybrid(crossed25);
+														}, (crossed26) => {
+															return Option.map(crossed26, (crossed27) => {
+																return IntegerCrossing.wideHybrid(crossed27);
+															});
+														});
+													},
+													Item_drop: dropGlue0
+												},
+												IntoIter_drop: (value: IterType<Noisy>): void => {
+													Iter.drop(value);
+												},
+												Item_drop: dropGlue0
+											}, Iter.drop);
+										}, dropGlue4);
+									} }, dropGlue5);
+									{
+										let unwound8 = false;
+										try {
+											let v8!: Arguments;
+											const args15: [ResultType<Bag, RustStringType>] = [through2] satisfies [ResultType<Bag, RustStringType>];
+											const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(impl3, RustString.Debug).fmt)] satisfies Argument[];
+											v8 = Fmt.compose(["", "\n"], args16, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v8);
+											const pair: OptionType<Pair> = Iter.shuntedSome<number, Pair>(Vec.intoIter<OptionType<number>>([
+												some(1),
+												some(2),
+												some(3)
+											] satisfies OptionType<number>[], void 0, "positional"), (payloads: IterType<number>): Pair => {
+												return impl6.fromIter<IterType<number>, IterType<number>>(payloads, {
+													intoIter: (value: IterType<number>) => {
+														return value;
+													},
+													intoIter_0: {
+														next: (iterator: IterType<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: IterType<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+																return IntegerCrossing.wideHybrid(crossed28);
+															}, (crossed29) => {
+																return Option.map(crossed29, (crossed30) => {
+																	return IntegerCrossing.wideHybrid(crossed30);
+																});
+															});
+														}
+													}
+												}, Iter.drop);
+											});
+											let v9!: Arguments;
+											const args17: [OptionType<Pair>] = [pair] satisfies [OptionType<Pair>];
+											const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(impl5).fmt)] satisfies Argument[];
+											v9 = Fmt.compose(["", "\n"], args18, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v9);
+											const pair2: OptionType<Pair> = Iter.shuntedSome<number, Pair>(Vec.intoIter<OptionType<number>>([
+												some(1),
+												null,
+												some(3)
+											] satisfies OptionType<number>[], void 0, "positional"), (payloads: IterType<number>): Pair => {
+												return impl6.fromIter<IterType<number>, IterType<number>>(payloads, {
+													intoIter: (value: IterType<number>) => {
+														return value;
+													},
+													intoIter_0: {
+														next: (iterator: IterType<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: IterType<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+																return IntegerCrossing.wideHybrid(crossed31);
+															}, (crossed32) => {
+																return Option.map(crossed32, (crossed33) => {
+																	return IntegerCrossing.wideHybrid(crossed33);
+																});
+															});
+														}
+													}
+												}, Iter.drop);
+											});
+											let v10!: Arguments;
+											const args19: [OptionType<Pair>] = [pair2] satisfies [OptionType<Pair>];
+											const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(impl5).fmt)] satisfies Argument[];
+											v10 = Fmt.compose(["", "\n"], args20, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v10);
+											const blank: ResultType<Blank, number> = Iter.shuntedOk<number, number, Blank>(Vec.intoIter<ResultType<number, number>>([err(1), ok(2)] satisfies ResultType<number, number>[]), (payloads: IterType<number>): Blank => {
+												return impl8.fromIter<IterType<number>, IterType<number>>(payloads, {
+													intoIter: (value: IterType<number>) => {
+														return value;
+													},
+													intoIter_0: {
+														next: (iterator: IterType<number>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: IterType<number>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed34) => {
+																return IntegerCrossing.wideHybrid(crossed34);
+															}, (crossed35) => {
+																return Option.map(crossed35, (crossed36) => {
+																	return IntegerCrossing.wideHybrid(crossed36);
+																});
+															});
+														}
+													}
+												}, Iter.drop);
+											});
+											let v11!: Arguments;
+											const args21: [ResultType<Blank, number>] = [blank] satisfies [ResultType<Blank, number>];
+											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(impl7, U8.Debug).fmt)] satisfies Argument[];
+											v11 = Fmt.compose(["", "\n"], args22, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v11);
+											let v12!: Arguments;
+											const args23: [OptionType<Pair>] = [bounded<Pair>([some(10), some(11)] satisfies OptionType<number>[], impl6)] satisfies [OptionType<Pair>];
+											const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(impl5).fmt)] satisfies Argument[];
+											v12 = Fmt.compose(["", "\n"], args24, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v12);
+											let v13!: Arguments;
+											const args25: [OptionType<Pair>] = [bounded<Pair>([null, some(11)] satisfies OptionType<number>[], impl6)] satisfies [OptionType<Pair>];
+											const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(impl5).fmt)] satisfies Argument[];
+											v13 = Fmt.compose(["", "\n"], args26, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v13);
+											let v14!: Arguments;
+											const args27: [OptionType<number[]>] = [bounded<number[]>([some(12), some(13)] satisfies OptionType<number>[], { fromIter: <
+												Taken,
+												Made
+											>(iterator: Taken, takenRecord: {
+												readonly intoIter: (value: Taken) => Made;
+												readonly intoIter_0: {
+													readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+													readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+													readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+													readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+													readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+													"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+													"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+													"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+													"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+													"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+													"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+													"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+													"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+													"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+													"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+													"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+													"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+													"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+													readonly Item_drop?: ((value: number) => void) | undefined;
+												};
+												readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+												readonly Item_drop?: ((value: number) => void) | undefined;
+											}, dropTaken?: (value: Taken) => void): number[] => {
+												return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
+													size: 4,
+													align: 4,
+													copy: true,
+													freeze: true,
+													dropFree: true,
+													name: "u32",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												});
+											} })] satisfies [OptionType<number[]>];
+											const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
+											v14 = Fmt.compose(["", "\n"], args28, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v14);
+											const nested: OptionType<ResultType<number[], RustStringType>> = Iter.shuntedSome<ResultType<number, RustStringType>, ResultType<number[], RustStringType>>(Vec.intoIter<OptionType<ResultType<number, RustStringType>>>([some(ok(1)), some(ok(2))] satisfies OptionType<ResultType<number, RustStringType>>[]), (payloads: IterType<ResultType<number, RustStringType>>): ResultType<number[], RustStringType> => {
+												return Iter.shuntedOk<number, RustStringType, number[]>(payloads, (payloads: IterType<number>): number[] => {
+													return Iter.collectVec(payloads);
+												});
+											});
+											let v15!: Arguments;
+											const args29: [OptionType<ResultType<number[], RustStringType>>] = [nested] satisfies [OptionType<ResultType<number[], RustStringType>>];
+											const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(Result.Debug(Vec.Debug(U32.Debug), RustString.Debug)).fmt)] satisfies Argument[];
+											v15 = Fmt.compose(["", "\n"], args30, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v15);
+											const nested2: OptionType<ResultType<number[], RustStringType>> = Iter.shuntedSome<ResultType<number, RustStringType>, ResultType<number[], RustStringType>>(Vec.intoIter<OptionType<ResultType<number, RustStringType>>>([
+												some(ok(1)),
+												some(err(RustString.from("inner"))),
+												null
+											] satisfies OptionType<ResultType<number, RustStringType>>[]), (payloads: IterType<ResultType<number, RustStringType>>): ResultType<number[], RustStringType> => {
+												return Iter.shuntedOk<number, RustStringType, number[]>(payloads, (payloads: IterType<number>): number[] => {
+													return Iter.collectVec(payloads);
+												});
+											});
+											let v16!: Arguments;
+											const args31: [OptionType<ResultType<number[], RustStringType>>] = [nested2] satisfies [OptionType<ResultType<number[], RustStringType>>];
+											const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(Result.Debug(Vec.Debug(U32.Debug), RustString.Debug)).fmt)] satisfies Argument[];
+											v16 = Fmt.compose(["", "\n"], args32, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v16);
+											const nested3: OptionType<ResultType<number[], RustStringType>> = Iter.shuntedSome<ResultType<number, RustStringType>, ResultType<number[], RustStringType>>(Vec.intoIter<OptionType<ResultType<number, RustStringType>>>([
+												some(ok(1)),
+												null,
+												some(err(RustString.from("inner")))
+											] satisfies OptionType<ResultType<number, RustStringType>>[]), (payloads: IterType<ResultType<number, RustStringType>>): ResultType<number[], RustStringType> => {
+												return Iter.shuntedOk<number, RustStringType, number[]>(payloads, (payloads: IterType<number>): number[] => {
+													return Iter.collectVec(payloads);
+												});
+											});
+											let v17!: Arguments;
+											const args33: [OptionType<ResultType<number[], RustStringType>>] = [nested3] satisfies [OptionType<ResultType<number[], RustStringType>>];
+											const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(Result.Debug(Vec.Debug(U32.Debug), RustString.Debug)).fmt)] satisfies Argument[];
+											v17 = Fmt.compose(["", "\n"], args34, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v17);
+											const split: OptionType<[number[], RustStringType]> = Iter.shuntedSome<[number, string], [number[], RustStringType]>(Vec.intoIter<OptionType<[number, string]>>([some([1, "a"] satisfies [number, string]), some([2, "b"] satisfies [number, string])] satisfies OptionType<[number, string]>[], void 0, "positional"), (payloads: IterType<[number, string]>): [number[], RustStringType] => {
+												return { fromIter: <
+													Taken,
+													Made
+												>(iterator: Taken, takenRecord: {
+													readonly intoIter: (value: Taken) => Made;
+													readonly intoIter_0: {
+														readonly next: (iterator: Made, caller0?: LocationType) => OptionType<[number, string]>;
+														readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+														readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+														readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<[number, string]>) | undefined;
+														readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<[number, string]>) | undefined;
+														"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: [number, string]) => Folded): Folded;
+														"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+														"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+														"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[number, string]>;
+														"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[number, string]>;
+														"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+														"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+														"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+														"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[number, string]>;
+														"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[number, string]>;
+														"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[number, string]>;
+														"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<[number, string]>;
+														"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+														readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+													};
+													readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+													readonly Item_drop?: ((value: [number, string]) => void) | undefined;
+												}, dropTaken?: (value: Taken) => void): [number[], RustStringType] => {
+													return Iter.collectTuple<[number[], RustStringType], [number, string]>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), [Vec.Default<number>({
+														size: 4,
+														align: 4,
+														copy: true,
+														freeze: true,
+														dropFree: true,
+														name: "u32",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}).default(), RustString.Default.default()], [{
+														extend: <
+															Taken,
+															Made
+														>(value: number[], iterator: Taken, takenRecord: {
+															readonly intoIter: (value: Taken) => Made;
+															readonly intoIter_0: {
+																readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+																readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+																readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+																readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+																readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+																"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+																"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+																"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+																"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+																"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+																"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+																"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+																"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+																"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+																readonly Item_drop?: ((value: number) => void) | undefined;
+															};
+															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+															readonly Item_drop?: ((value: number) => void) | undefined;
+														}, dropTaken?: (value: Taken) => void): undefined => {
+															Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+														},
+														extendReserve: (value: number[], additional: number | bigint) => {
+															return Vec.extendReserve(deref(value), additional);
+														}
+													}, {
+														extend: <
+															Taken,
+															Made
+														>(value: Ref<RustStringType>, iterator: Taken, takenRecord: {
+															readonly intoIter: (value: Taken) => Made;
+															readonly intoIter_0: {
+																readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+																readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+																readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+																readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+																readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+																"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+																"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+																"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+																"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+																readonly Item_drop?: ((value: string) => void) | undefined;
+															};
+															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+															readonly Item_drop?: ((value: string) => void) | undefined;
+														}, dropTaken?: (value: Taken) => void): undefined => {
+															const extended: Ref<RustStringType> = value;
+															RustString.extendChars(extended, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+														},
+														extendReserve: (value: Ref<RustStringType>, additional: number | bigint) => {
+															return RustString.extendReserveChars(value, additional);
+														}
+													}], void 0, void 0);
+												} }.fromIter<IterType<[number, string]>, IterType<[number, string]>>(payloads, {
+													intoIter: (value: IterType<[number, string]>) => {
+														return value;
+													},
+													intoIter_0: {
+														next: (iterator: IterType<[number, string]>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: IterType<[number, string]>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed37) => {
+																return IntegerCrossing.wideHybrid(crossed37);
+															}, (crossed38) => {
+																return Option.map(crossed38, (crossed39) => {
+																	return IntegerCrossing.wideHybrid(crossed39);
+																});
+															});
+														}
+													}
+												}, Iter.drop);
+											});
+											let v18!: Arguments;
+											const args35: [OptionType<[number[], RustStringType]>] = [split] satisfies [OptionType<[number[], RustStringType]>];
+											const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Tuple.Debug<[number[], RustStringType]>([Vec.Debug(U32.Debug), RustString.Debug])).fmt)] satisfies Argument[];
+											v18 = Fmt.compose(["", "\n"], args36, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v18);
+											const held3: ResultType<[Noisy, string], number> = ok([{ 0: 30 } satisfies Noisy, "c"] satisfies [Noisy, string]);
+											let s2!: ResultType<[Noisy, string], number>;
+											let s3!: ResultType<[Noisy, string], number>;
+											let live4 = true;
+											{
+												let unwound2 = false;
+												try {
+													const held2: ResultType<[Noisy, string], number> = err(7);
+													let s!: ResultType<[Noisy, string], number>;
+													let live3 = true;
+													{
+														let unwound = false;
+														try {
+															s = ok([{ 0: 31 } satisfies Noisy, "d"] satisfies [Noisy, string]);
+															live3 = false;
+														} catch (thrown) {
+															unwound = true;
+															unwinding(thrown, () => {
+																if (live3) {
+																	dropGlue6(held2);
+																}
+															});
+															throw thrown;
+														} finally {
+															if (!unwound) {
+																if (live3) {
+																	dropGlue6(held2);
+																}
+															}
+														}
+													}
+													s2 = held2;
+													s3 = s;
+													live4 = false;
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														if (live4) {
+															dropGlue6(held3);
+														}
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														if (live4) {
+															dropGlue6(held3);
+														}
+													}
+												}
+											}
+											const split2: ResultType<[Noisy[], RustStringType], number> = Iter.shuntedOk<[Noisy, string], number, [Noisy[], RustStringType]>(Vec.intoIter<ResultType<[Noisy, string], number>>([
+												held3,
+												s2,
+												s3
+											] satisfies ResultType<[Noisy, string], number>[], dropGlue6), (payloads: IterType<[Noisy, string]>): [Noisy[], RustStringType] => {
+												return { fromIter: <
+													Taken,
+													Made
+												>(iterator: Taken, takenRecord: {
+													readonly intoIter: (value: Taken) => Made;
+													readonly intoIter_0: {
+														readonly next: (iterator: Made, caller0?: LocationType) => OptionType<[Noisy, string]>;
+														readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+														readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+														readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<[Noisy, string]>) | undefined;
+														readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<[Noisy, string]>) | undefined;
+														"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: [Noisy, string]) => Folded): Folded;
+														"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+														"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+														"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+														"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+														"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+														"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<[Noisy, string]>;
+														"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+														readonly Item_drop?: ((value: [Noisy, string]) => void) | undefined;
+													};
+													readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+													readonly Item_drop?: ((value: [Noisy, string]) => void) | undefined;
+												}, dropTaken?: (value: Taken) => void): [Noisy[], RustStringType] => {
+													return Iter.collectTuple<[Noisy[], RustStringType], [Noisy, string]>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), [Vec.Default<Noisy>({
+														size: 4,
+														align: 4,
+														copy: false,
+														freeze: true,
+														dropFree: false,
+														name: "fixtures::collect_shunted::Noisy",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}).default(), RustString.Default.default()], [{
+														extend: <
+															Taken,
+															Made
+														>(value: Noisy[], iterator: Taken, takenRecord: {
+															readonly intoIter: (value: Taken) => Made;
+															readonly intoIter_0: {
+																readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Noisy>;
+																readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+																readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+																readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+																readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+																"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+																"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+																"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+																"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+																"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+																"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+																"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+																"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Noisy>;
+																"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+																readonly Item_drop?: ((value: Noisy) => void) | undefined;
+															};
+															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+															readonly Item_drop?: ((value: Noisy) => void) | undefined;
+														}, dropTaken?: (value: Taken) => void): undefined => {
+															Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+														},
+														extendReserve: (value: Noisy[], additional: number | bigint) => {
+															return Vec.extendReserve(deref(value), additional);
+														}
+													}, {
+														extend: <
+															Taken,
+															Made
+														>(value: Ref<RustStringType>, iterator: Taken, takenRecord: {
+															readonly intoIter: (value: Taken) => Made;
+															readonly intoIter_0: {
+																readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+																readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+																readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+																readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+																readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+																"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+																"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+																"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+																"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+																"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+																"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+																"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+																readonly Item_drop?: ((value: string) => void) | undefined;
+															};
+															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+															readonly Item_drop?: ((value: string) => void) | undefined;
+														}, dropTaken?: (value: Taken) => void): undefined => {
+															const extended2: Ref<RustStringType> = value;
+															RustString.extendChars(extended2, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+														},
+														extendReserve: (value: Ref<RustStringType>, additional: number | bigint) => {
+															return RustString.extendReserveChars(value, additional);
+														}
+													}], [dropGlue0, void 0], [dropGlue1, void 0]);
+												} }.fromIter<IterType<[Noisy, string]>, IterType<[Noisy, string]>>(payloads, {
+													intoIter: (value: IterType<[Noisy, string]>) => {
+														return value;
+													},
+													intoIter_0: {
+														next: (iterator: IterType<[Noisy, string]>) => {
+															return Iter.next(iterator);
+														},
+														sizeHint: (iterator: IterType<[Noisy, string]>) => {
+															return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed40) => {
+																return IntegerCrossing.wideHybrid(crossed40);
+															}, (crossed41) => {
+																return Option.map(crossed41, (crossed42) => {
+																	return IntegerCrossing.wideHybrid(crossed42);
+																});
+															});
+														},
+														Item_drop: dropGlue7
+													},
+													IntoIter_drop: (value: IterType<[Noisy, string]>): void => {
+														Iter.drop(value);
+													},
+													Item_drop: dropGlue7
+												}, Iter.drop);
+											}, dropGlue8);
+											{
+												let unwound7 = false;
+												try {
+													let v19!: Arguments;
+													const args37: [ResultType<[Noisy[], RustStringType], number>] = [split2] satisfies [ResultType<[Noisy[], RustStringType], number>];
+													const args38: Argument[] = [Fmt.arg(args37[0], Result.Debug(Tuple.Debug<[Noisy[], RustStringType]>([Vec.Debug(impl1), RustString.Debug]), U8.Debug).fmt)] satisfies Argument[];
+													v19 = Fmt.compose(["", "\n"], args38, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v19);
+													const held6: ResultType<OptionType<Noisy>, RustStringType> = ok(some({ 0: 20 } satisfies Noisy));
+													let s7!: ResultType<OptionType<Noisy>, RustStringType>;
+													let s8!: ResultType<OptionType<Noisy>, RustStringType>;
+													let s9!: ResultType<OptionType<Noisy>, RustStringType>;
+													let live7 = true;
+													{
+														let unwound5 = false;
+														try {
+															const held5: ResultType<OptionType<Noisy>, RustStringType> = ok(some({ 0: 21 } satisfies Noisy));
+															let s5!: ResultType<OptionType<Noisy>, RustStringType>;
+															let s6!: ResultType<OptionType<Noisy>, RustStringType>;
+															let live6 = true;
+															{
+																let unwound4 = false;
+																try {
+																	const held4: ResultType<OptionType<Noisy>, RustStringType> = ok(null);
+																	let s4!: ResultType<OptionType<Noisy>, RustStringType>;
+																	let live5 = true;
+																	{
+																		let unwound3 = false;
+																		try {
+																			s4 = ok(some({ 0: 22 } satisfies Noisy));
+																			live5 = false;
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
+																				if (live5) {
+																					dropGlue9(held4);
+																				}
+																			});
+																			throw thrown3;
+																		} finally {
+																			if (!unwound3) {
+																				if (live5) {
+																					dropGlue9(held4);
+																				}
+																			}
+																		}
+																	}
+																	s5 = held4;
+																	s6 = s4;
+																	live6 = false;
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live6) {
+																			dropGlue9(held5);
+																		}
+																	});
+																	throw thrown4;
+																} finally {
+																	if (!unwound4) {
+																		if (live6) {
+																			dropGlue9(held5);
+																		}
+																	}
+																}
+															}
+															s7 = held5;
+															s8 = s5;
+															s9 = s6;
+															live7 = false;
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																if (live7) {
+																	dropGlue9(held6);
+																}
+															});
+															throw thrown5;
+														} finally {
+															if (!unwound5) {
+																if (live7) {
+																	dropGlue9(held6);
+																}
+															}
+														}
+													}
+													const deep: ResultType<OptionType<Bag>, RustStringType> = Iter.shuntedOk<OptionType<Noisy>, RustStringType, OptionType<Bag>>(Vec.intoIter<ResultType<OptionType<Noisy>, RustStringType>>([
+														held6,
+														s7,
+														s8,
+														s9
+													] satisfies ResultType<OptionType<Noisy>, RustStringType>[], dropGlue9), (payloads: IterType<OptionType<Noisy>>): OptionType<Bag> => {
+														return Iter.shuntedSome<Noisy, Bag>(payloads, (payloads: IterType<Noisy>): Bag => {
+															return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
+																intoIter: (value: IterType<Noisy>) => {
+																	return value;
+																},
+																intoIter_0: {
+																	next: (iterator: IterType<Noisy>) => {
+																		return Iter.next(iterator);
+																	},
+																	sizeHint: (iterator: IterType<Noisy>) => {
+																		return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed43) => {
+																			return IntegerCrossing.wideHybrid(crossed43);
+																		}, (crossed44) => {
+																			return Option.map(crossed44, (crossed45) => {
+																				return IntegerCrossing.wideHybrid(crossed45);
+																			});
+																		});
+																	},
+																	Item_drop: dropGlue0
+																},
+																IntoIter_drop: (value: IterType<Noisy>): void => {
+																	Iter.drop(value);
+																},
+																Item_drop: dropGlue0
+															}, Iter.drop);
+														}, dropGlue4);
+													}, dropGlue11);
+													{
+														let unwound6 = false;
+														try {
+															let v20!: Arguments;
+															const args39: [ResultType<OptionType<Bag>, RustStringType>] = [deep] satisfies [ResultType<OptionType<Bag>, RustStringType>];
+															const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(Option.Debug(impl3), RustString.Debug).fmt)] satisfies Argument[];
+															v20 = Fmt.compose(["", "\n"], args40, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v20);
+															return;
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																dropGlue12(deep);
+															});
+															throw thrown6;
+														} finally {
+															if (!unwound6) {
+																dropGlue12(deep);
+															}
+														}
+													}
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
+														dropGlue13(split2);
+													});
+													throw thrown7;
+												} finally {
+													if (!unwound7) {
+														dropGlue13(split2);
+													}
+												}
+											}
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
+												dropGlue5(through2);
+											});
+											throw thrown8;
+										} finally {
+											if (!unwound8) {
+												dropGlue5(through2);
+											}
+										}
+									}
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
+										if (live2) {
+											dropGlue5(through);
+										}
+									});
+									throw thrown9;
+								} finally {
+									if (!unwound9) {
+										if (live2) {
+											dropGlue5(through);
+										}
+									}
+								}
+							}
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								dropGlue5(direct);
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								dropGlue5(direct);
+							}
+						}
+					}
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						dropGlue5(stopped);
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						dropGlue5(stopped);
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				if (live) {
+					dropGlue5(made);
+				}
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				if (live) {
+					dropGlue5(made);
+				}
+			}
+		}
+	}
+}
+export const impl1 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Bag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = { fromIter: <
+	I,
+	Associated0 = unknown
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Noisy>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Noisy>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: Noisy) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Bag => {
+	return fromIter(arg0, dictionary1, drop0);
+} };
+export const impl5 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl6 = { fromIter: <
+	I,
+	Associated0 = unknown
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Pair => {
+	return fromIter2(arg0, dictionary1, drop0);
+} };
+export const impl7 = { fmt: (arg0: Blank, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl8 = { fromIter: <
+	I,
+	Associated0 = unknown
+>(arg0: I, dictionary1: {
+	readonly intoIter: (value: I) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: I) => void): Blank => {
+	return fromIter3(arg0, dictionary1, drop0);
+} };
+const pointed$[crate]_59838: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
+}["call"] = (argument0: number) => {
+	return { 0: argument0 };
+};
+Island.registerValue("[crate]:59838", pointed$[crate]_59838);
+const pointed$[crate]_59843: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: string): RustStringType => {
+	return RustString.from(argument0_);
+};
+Island.registerValue("[crate]:59843", pointed$[crate]_59843);

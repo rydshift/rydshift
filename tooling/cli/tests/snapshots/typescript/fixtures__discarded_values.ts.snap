@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, unwinding, continued, continueUnwinding, Option, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/discarded_values.rs", 23, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/discarded_values.rs", 48, 19);
 const panicSite2 = Location.at("tooling/fixtures/src/discarded_values.rs", 49, 18);
@@ -15,20 +15,20 @@ const panicSite7 = Location.at("tooling/fixtures/src/discarded_values.rs", 64, 4
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: RefCell<Weak<Node>>): void {
+function dropGlue2(value: RefCellType<WeakType<Node>>): void {
 	Weak.drop(RefCell.intoInner(value));
 }
-function dropGlue6(value: Rc<Node>[]): void {
+function dropGlue6(value: RcType<Node>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue3(element);
 	});
 }
-function dropGlue5(value: RefCell<Rc<Node>[]>): void {
+function dropGlue5(value: RefCellType<RcType<Node>[]>): void {
 	dropGlue6(RefCell.intoInner(value));
 }
 function dropGlue4(value: Node): void {
@@ -47,12 +47,12 @@ function dropGlue4(value: Node): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: Rc<Node>): void {
+function dropGlue3(value: RcType<Node>): void {
 	if (Rc.drop(value)) {
 		dropGlue4(value.value);
 	}
 }
-function dropGlue7(value: Option<Rc<Node>>): void {
+function dropGlue7(value: OptionType<RcType<Node>>): void {
 	if (value !== null) {
 		dropGlue3(value);
 	}
@@ -87,8 +87,8 @@ function make(name: string): Noisy {
 	return { 0: name } satisfies Noisy;
 }
 type Node = {
-	parent: RefCell<Weak<Node>>;
-	children: RefCell<Rc<Node>[]>;
+	parent: RefCellType<WeakType<Node>>;
+	children: RefCellType<RcType<Node>[]>;
 };
 export function main(): undefined {
 	const s4: unknown = Vec.new() satisfies unknown;
@@ -157,6 +157,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::discarded_values::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -187,11 +188,11 @@ export function main(): undefined {
 				}
 			}
 			print(Fmt.compose(["after remove\n"], [], []));
-			let tmp2!: Option<Noisy> | undefined;
+			let tmp2!: OptionType<Noisy> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const t2: Option<Noisy> = Vec.pop(items);
+					const t2: OptionType<Noisy> = Vec.pop(items);
 					tmp2 = t2;
 				} catch (thrown4) {
 					unwound4 = true;
@@ -298,8 +299,8 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					const held3: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-					let s5!: RefCell<Rc<Node>[]>;
+					const held3: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+					let s5!: RefCellType<RcType<Node>[]>;
 					let live3 = true;
 					{
 						let unwound8 = false;
@@ -315,10 +316,11 @@ export function main(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}) satisfies Rc<Node>[]);
+							}) satisfies RcType<Node>[]);
 							live3 = false;
 						} catch (thrown8) {
 							unwound8 = true;
@@ -336,15 +338,15 @@ export function main(): undefined {
 							}
 						}
 					}
-					const root: Rc<Node> = Rc.new({
+					const root: RcType<Node> = Rc.new({
 						parent: held3,
 						children: s5
 					} satisfies Node);
 					{
 						let unwound24 = false;
 						try {
-							const held4: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-							let s6!: RefCell<Rc<Node>[]>;
+							const held4: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+							let s6!: RefCellType<RcType<Node>[]>;
 							let live4 = true;
 							{
 								let unwound9 = false;
@@ -360,10 +362,11 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}) satisfies Rc<Node>[]);
+									}) satisfies RcType<Node>[]);
 									live4 = false;
 								} catch (thrown9) {
 									unwound9 = true;
@@ -381,7 +384,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const child: Rc<Node> = Rc.new({
+							const child: RcType<Node> = Rc.new({
 								parent: held4,
 								children: s6
 							} satisfies Node);
@@ -389,8 +392,8 @@ export function main(): undefined {
 							{
 								let unwound23 = false;
 								try {
-									const held5: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-									let s7!: RefCell<Rc<Node>[]>;
+									const held5: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+									let s7!: RefCellType<RcType<Node>[]>;
 									let live6 = true;
 									{
 										let unwound10 = false;
@@ -406,10 +409,11 @@ export function main(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "alloc::rcs::rc::Rc<fixtures::discarded_values::Node>",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}) satisfies Rc<Node>[]);
+											}) satisfies RcType<Node>[]);
 											live6 = false;
 										} catch (thrown10) {
 											unwound10 = true;
@@ -427,25 +431,25 @@ export function main(): undefined {
 											}
 										}
 									}
-									const leaf: Rc<Node> = Rc.new({
+									const leaf: RcType<Node> = Rc.new({
 										parent: held5,
 										children: s7
 									} satisfies Node);
 									{
 										let unwound22 = false;
 										try {
-											let tmp6!: BorrowRefMut<Weak<Node>> | undefined;
+											let tmp6!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
 												let unwound13 = false;
 												try {
-													const value: Weak<Node> = Rc.downgrade(root);
+													const value: WeakType<Node> = Rc.downgrade(root);
 													let live7 = true;
 													{
 														let unwound12 = false;
 														try {
-															const t6: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
+															const t6: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
 															tmp6 = t6;
-															const place: Weak<Node> = t6.v;
+															const place: WeakType<Node> = t6.v;
 															live7 = false;
 															{
 																let unwound11 = false;
@@ -495,18 +499,18 @@ export function main(): undefined {
 													}
 												}
 											}
-											let tmp7!: BorrowRefMut<Weak<Node>> | undefined;
+											let tmp7!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
 												let unwound16 = false;
 												try {
-													const value2: Weak<Node> = Rc.downgrade(child);
+													const value2: WeakType<Node> = Rc.downgrade(child);
 													let live8 = true;
 													{
 														let unwound15 = false;
 														try {
-															const t7: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
+															const t7: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 															tmp7 = t7;
-															const place2: Weak<Node> = t7.v;
+															const place2: WeakType<Node> = t7.v;
 															live8 = false;
 															{
 																let unwound14 = false;
@@ -556,11 +560,11 @@ export function main(): undefined {
 													}
 												}
 											}
-											let tmp8!: BorrowRefMut<Rc<Node>[]> | undefined;
+											let tmp8!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
 												let unwound17 = false;
 												try {
-													const t8: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
+													const t8: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
 													tmp8 = t8;
 													Vec.push(t8.v, Rc.Clone<Node>().clone(child));
 												} catch (thrown17) {
@@ -579,11 +583,11 @@ export function main(): undefined {
 													}
 												}
 											}
-											let tmp9!: BorrowRefMut<Rc<Node>[]> | undefined;
+											let tmp9!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
 												let unwound18 = false;
 												try {
-													const t9: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
+													const t9: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
 													tmp9 = t9;
 													Vec.push(t9.v, Rc.Clone<Node>().clone(leaf));
 												} catch (thrown18) {
@@ -631,14 +635,14 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v2);
-											let tmp10!: BorrowRefMut<Rc<Node>[]> | undefined;
-											let tmp11!: Rc<Node> | undefined;
+											let tmp10!: BorrowRefMutType<RcType<Node>[]> | undefined;
+											let tmp11!: RcType<Node> | undefined;
 											{
 												let unwound19 = false;
 												try {
-													const t10: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
+													const t10: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp10 = t10;
-													const t11: Rc<Node> = Vec.remove(t10.v, IntegerCrossing.narrowHybrid(0), panicSite6);
+													const t11: RcType<Node> = Vec.remove(t10.v, IntegerCrossing.narrowHybrid(0), panicSite6);
 													tmp11 = t11;
 												} catch (thrown19) {
 													unwound19 = true;
@@ -717,15 +721,15 @@ export function main(): undefined {
 											print(v3);
 											live5 = false;
 											dropGlue3(child);
-											let tmp12!: BorrowRef<Weak<Node>> | undefined;
-											let tmp13!: Option<Rc<Node>> | undefined;
+											let tmp12!: BorrowRefType<WeakType<Node>> | undefined;
+											let tmp13!: OptionType<RcType<Node>> | undefined;
 											{
 												let unwound20 = false;
 												try {
 													let v4!: Arguments;
-													const t12: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
+													const t12: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
 													tmp12 = t12;
-													const t13: Option<Rc<Node>> = Weak.upgrade(t12.v);
+													const t13: OptionType<RcType<Node>> = Weak.upgrade(t12.v);
 													tmp13 = t13;
 													const args7: [boolean] = [Option.isSome(t13)] satisfies [boolean];
 													const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
@@ -802,6 +806,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "fixtures::discarded_values::Noisy",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

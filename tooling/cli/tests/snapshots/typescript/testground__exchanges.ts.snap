@@ -51,11 +51,11 @@ function dropGlue8(value: OptionType<PeekMutType<number>>): void {
 		PeekMut.drop(value);
 	}
 }
-function swapped<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
+export function swapped<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
 	Mem.swapThrough(left, right);
 	return;
 }
-function overwritten<T>(place: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
+export function overwritten<T>(place: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -84,7 +84,7 @@ function overwritten<T>(place: T | Ref<T>, value: T, drop0?: (value: T) => void)
 		}
 	}
 }
-function lent<T>(value: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
+export function lent<T>(value: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
 	v = value;
 	return v;
@@ -105,7 +105,7 @@ export function swapBuilders(structs: [DebugStructType, DebugStructType], tuples
 	Mem.swapObjects(deref(lent<DebugMapType>(maps[0])), deref(lent<DebugMapType>(maps[1])));
 	return;
 }
-type Built = {};
+export type Built = {};
 export function fmt(self: Built, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	deref(lent<FormatterType>(formatter));
 	let structure: DebugStructType = Formatter.debugStruct(formatter, "Built");
@@ -119,6 +119,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -144,6 +145,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -169,6 +171,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -194,6 +197,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -226,6 +230,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -244,6 +249,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -255,7 +261,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 		}
 	}));
 }
-function shared(): undefined {
+export function shared(): undefined {
 	let first: RcType<RustStringType> = Rc.new(RustString.from("first"));
 	{
 		let unwound17 = false;
@@ -469,6 +475,7 @@ function shared(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -478,6 +485,7 @@ function shared(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1069,12 +1077,13 @@ function shared(): undefined {
 		}
 	}
 }
-function runtimeObjects(): undefined {
+export function runtimeObjects(): undefined {
 	let current: ArrayIter<number> = Vec.intoIter<number>(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1084,6 +1093,7 @@ function runtimeObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1152,6 +1162,7 @@ function runtimeObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1161,6 +1172,7 @@ function runtimeObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

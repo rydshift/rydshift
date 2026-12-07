@@ -5,18 +5,60 @@ import "./testground_wide_atomics.std-locations.ts";
 import { I64, U32, Island } from "@rydshift/mirror";
 import type { Ref, FormatterType, AtomicType, LocationType } from "@rydshift/mirror";
 import { island } from "./testground_wide_atomics.island.ts";
-type Counter<T> = {
+export type Counter<T> = {
 	value: AtomicType<T>;
 };
-type AtomicPair<T> = {
+export type AtomicPair<T> = {
 	readonly tag: "Split";
 	first: AtomicType<T>;
 	second: AtomicType<T>;
 };
-type Unsigned = {};
-type Signed = {};
+export type HoldsAtomicRecord<
+	Self,
+	Associated0
+> = {
+	readonly held_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly held_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly held_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
+export type HoldsAtomicObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly held_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly held_1: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly held_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Unsigned = {};
+export type Signed = {};
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_wide_atomics:island:16");
+	Island.call(island, "rydshift:lib:testground_wide_atomics:island:12");
 }
 export const impl0 = {
 	held_0: U32.Clone,

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, MapIter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, MapIter, LocationType } from "@rydshift/mirror";
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
@@ -654,6 +654,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::param_pattern_drops::Loud",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -753,7 +754,7 @@ export function main(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: [Loud, Loud], caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: [Loud, Loud], caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = (parameter: [Loud, Loud]): undefined => {
 				let moved3 = false;
 				moved3 = true;

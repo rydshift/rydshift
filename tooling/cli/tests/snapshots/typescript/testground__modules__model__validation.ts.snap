@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../testground.std-locations.ts";
 import { I32, panicLiteral, Location } from "@rydshift/mirror";
 import type { Reading } from "../model.ts";
-const panicSite0 = Location.at("tooling/testground/src/modules.rs", 151, 25);
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 152, 25);
 var LIMITCell: {
 	v: number;
 } | undefined;
-function LIMIT(): number {
+export function LIMIT(): number {
 	if (LIMITCell === void 0) {
 		LIMITCell = { v: 100 };
 	}

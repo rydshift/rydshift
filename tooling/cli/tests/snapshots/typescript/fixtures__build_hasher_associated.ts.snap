@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U64, Str, Fmt, print, unwinding, deref, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, BuildHasher } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, HasherType, DefaultHasherType, RandomStateType, BuildHasher } from "@rydshift/mirror";
 function dropGlue0(value: NoisyHasher): void {
 	drop(value);
 }
@@ -39,7 +39,7 @@ export function buildHasher(self: Maker): NoisyHasher {
 	return { 0: "custom hasher" } satisfies NoisyHasher;
 }
 function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
-	readonly Hasher_drop?: ((value: DefaultHasher) => void) | undefined;
+	readonly Hasher_drop?: ((value: DefaultHasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
 		let unwound = false;
@@ -63,9 +63,9 @@ function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function same<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
-	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
-}, drop0?: (value: State) => void): Hasher {
+function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
+}, drop0?: (value: State) => void): HasherType {
 	let live = true;
 	{
 		let unwound = false;
@@ -93,8 +93,8 @@ function same<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function consume<State>(_hasher: Hasher, dictionary1: BuildHasher<State> & {
-	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
 		let unwound = false;
@@ -118,8 +118,8 @@ function consume<State>(_hasher: Hasher, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function finish2<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
-	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+function finish2<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): bigint {
 	{
 		let unwound = false;
@@ -143,8 +143,8 @@ function finish2<State>(hasher: Hasher, dictionary1: BuildHasher<State> & {
 	}
 }
 export function main(): undefined {
-	fixed<RandomState>(RandomState.new(), RandomState.BuildHasher);
-	same<RandomState>(DefaultHasher.new(), RandomState.BuildHasher);
+	fixed<RandomStateType>(RandomState.new(), RandomState.BuildHasher);
+	same<RandomStateType>(DefaultHasher.new(), RandomState.BuildHasher);
 	print(Fmt.compose(["projected hasher\n"], [], []));
 	consume<Maker>(Hasher.ofHybrid(buildHasher({} satisfies Maker), impl0), impl2);
 	let v!: Arguments;
@@ -165,18 +165,18 @@ export function main(): undefined {
 	return;
 }
 export const impl0 = {
-	finish: (arg0: NoisyHasher) => {
+	finish: (arg0: NoisyHasher): bigint => {
 		return finish(arg0);
 	},
-	write: (arg0: NoisyHasher | Ref<NoisyHasher>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: NoisyHasher | Ref<NoisyHasher>, arg1: number[] | SliceMut<number>): undefined => {
 		return write(deref(arg0), arg1);
 	}
 };
 export const impl2 = {
-	buildHasher: (arg0: Maker) => {
+	buildHasher: (arg0: Maker): HasherType => {
 		return Hasher.ofHybrid(buildHasher(arg0), impl0);
 	},
-	Hasher_drop: (value: Hasher) => {
+	Hasher_drop: (value: HasherType): void => {
 		return dropGlue0(Hasher.original<NoisyHasher>(value));
 	}
 };

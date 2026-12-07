@@ -128,7 +128,7 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function runLength(text: string): [[string, number | bigint][], RustStringType] {
+export function runLength(text: string): [[string, number | bigint][], RustStringType] {
 	let encoded: [string, number | bigint][] = Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
@@ -140,6 +140,7 @@ function runLength(text: string): [[string, number | bigint][], RustStringType] 
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(char, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -150,13 +151,13 @@ function runLength(text: string): [[string, number | bigint][], RustStringType] 
 		let count!: Ref<number | bigint>;
 		let patternValue: OptionType<Ref<[string, number | bigint]>> = Vec.lastMut(encoded);
 		if (true && patternValue !== null && true && (last = ref(() => {
-			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[0];
+			return unwrapSome(patternValue).v[0];
 		}, (value2: string) => {
-			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[0] = value2;
+			return unwrapSome(patternValue).v[0] = value2;
 		}), true) && (count = ref(() => {
-			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[1];
+			return unwrapSome(patternValue).v[1];
 		}, (value3: number | bigint) => {
-			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[1] = value3;
+			return unwrapSome(patternValue).v[1] = value3;
 		}), true) && {
 			...Char.PartialEq,
 			isEq: true
@@ -175,7 +176,7 @@ function runLength(text: string): [[string, number | bigint][], RustStringType] 
 	}, "keeps"));
 	return [encoded, decoded] satisfies [[string, number | bigint][], RustStringType];
 }
-function caesar(text: string, amount: number): RustStringType {
+export function caesar(text: string, amount: number): RustStringType {
 	return RustString.collectChars(Iter.map(Str.chars(text), (character: string): string => {
 		const c2: boolean = Char.isAsciiLowercase(character);
 		let v4!: number;
@@ -190,8 +191,8 @@ function caesar(text: string, amount: number): RustStringType {
 		return Char.fromU8(U8.add(base, U8.rem(U8.add(U8.sub(U8.cast(character, "char"), base, panicSite1), U8.rem(amount, 26, panicSite2), panicSite3), 26, panicSite3), panicSite4));
 	}));
 }
-function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_219635, "keeps"), (character: string): boolean => {
+export function normalized(text: string): string[] {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_231811, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -204,12 +205,13 @@ function normalized(text: string): string[] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function anagram(left: string, right: string): [boolean, boolean] {
+export function anagram(left: string, right: string): [boolean, boolean] {
 	let left2: string[] = normalized(left);
 	const palindrome: boolean = Iter.eq(Vec.iter(left2), Iter.rev(Vec.iter(left2)), {
 		...RefRecord.sharedPartialEq({
@@ -230,6 +232,7 @@ function anagram(left: string, right: string): [boolean, boolean] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -245,6 +248,7 @@ function anagram(left: string, right: string): [boolean, boolean] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -257,7 +261,7 @@ function anagram(left: string, right: string): [boolean, boolean] {
 		isEq: true
 	}.eq(left2, right2)] satisfies [boolean, boolean];
 }
-function wordWrap(text: string, width: number | bigint): RustStringType[] {
+export function wordWrap(text: string, width: number | bigint): RustStringType[] {
 	let lines: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -269,6 +273,7 @@ function wordWrap(text: string, width: number | bigint): RustStringType[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -306,7 +311,7 @@ function wordWrap(text: string, width: number | bigint): RustStringType[] {
 var SYMBOLSCell: {
 	v: [number, string][];
 } | undefined;
-function SYMBOLS(): [number, string][] {
+export function SYMBOLS(): [number, string][] {
 	if (SYMBOLSCell === void 0) {
 		SYMBOLSCell = { v: [
 			[1e3, "M"] satisfies [number, string],
@@ -326,7 +331,7 @@ function SYMBOLS(): [number, string][] {
 	}
 	return SYMBOLSCell.v;
 }
-function toRoman(value2: number): RustStringType {
+export function toRoman(value2: number): RustStringType {
 	let result: RustStringType = RustString.new();
 	loop: for (const item of SYMBOLS().slice()) {
 		const item2: [number, string] = item;
@@ -350,12 +355,13 @@ function toRoman(value2: number): RustStringType {
 	}
 	return result;
 }
-function fromRoman(text: string): OptionType<number> {
+export function fromRoman(text: string): OptionType<number> {
 	const try_: OptionType<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -385,7 +391,7 @@ function fromRoman(text: string): OptionType<number> {
 		isEq: true
 	}.eq(toRoman(total2), text) ? some(total2) : null;
 }
-function value(character: string): OptionType<number> {
+export function value(character: string): OptionType<number> {
 	return Option.andThen(Iter.find(Vec.iter(SYMBOLS().slice()), (parameter: [number, string]): boolean => {
 		let symbol_!: string;
 		const patternValue = parameter;
@@ -398,9 +404,9 @@ function value(character: string): OptionType<number> {
 		return Result.ok(I32.tryCast(number_, "u32"));
 	});
 }
-function convertBase(value2: bigint, base: number): RustStringType {
+export function convertBase(value2: bigint, base: number): RustStringType {
 	if (!RangeInclusive.containsWith(RangeInclusive.new<number>(2, 36, U32), base, U32.PartialOrd)) {
-		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite13);
+		return panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite13);
 	}
 	if (value2 === 0n) {
 		return RustString.from("0");
@@ -416,6 +422,7 @@ function convertBase(value2: bigint, base: number): RustStringType {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -433,7 +440,7 @@ function convertBase(value2: bigint, base: number): RustStringType {
 var DIGITSCell: {
 	v: number[] | SliceMut<number>;
 } | undefined;
-function DIGITS(): number[] | SliceMut<number> {
+export function DIGITS(): number[] | SliceMut<number> {
 	if (DIGITSCell === void 0) {
 		DIGITSCell = { v: [
 			48,
@@ -476,7 +483,7 @@ function DIGITS(): number[] | SliceMut<number> {
 	}
 	return DIGITSCell.v;
 }
-function sieve(limit: number | bigint): (number | bigint)[] {
+export function sieve(limit: number | bigint): (number | bigint)[] {
 	let prime: boolean[] = Vec.made(Vec.fromElem(true, IntegerCrossing.narrowHybrid(Usize.add(limit, 1, panicSite17)), Bool.Clone), {
 		size: 1,
 		align: 1,
@@ -488,6 +495,7 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "bool",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -523,12 +531,13 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function gcd(left: bigint, right: bigint): bigint {
+export function gcd(left: bigint, right: bigint): bigint {
 	loop: while (true) {
 		if (right !== 0n) {
 			let lhs!: bigint;
@@ -543,7 +552,7 @@ function gcd(left: bigint, right: bigint): bigint {
 	}
 	return left;
 }
-function powers(base: bigint, exponent: number): [bigint, OptionType<bigint>] {
+export function powers(base: bigint, exponent: number): [bigint, OptionType<bigint>] {
 	let wrapped: bigint = 1n;
 	let checked: OptionType<bigint> = some(1n);
 	loop: while (true) {
@@ -589,7 +598,7 @@ function powers(base: bigint, exponent: number): [bigint, OptionType<bigint>] {
 	}
 	return [wrapped, checked] satisfies [bigint, OptionType<bigint>];
 }
-function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
+export function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	let result: bigint = U64.rem(1n, modulus, panicSite28);
 	base = U64.rem(base, modulus, panicSite29);
 	loop: while (true) {
@@ -605,12 +614,12 @@ function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	}
 	return result;
 }
-function factorial(number_: number): OptionType<bigint> {
+export function factorial(number_: number): OptionType<bigint> {
 	return Iter.tryFoldOption(RangeInclusive.new<number>(1, number_, U32), 1n, (total: bigint, value2: number): OptionType<bigint> => {
 		return U128.checkedMul(total, U128.cast(value2, "u32"));
 	});
 }
-function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -618,6 +627,7 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Iter.rev(Range.new<number | bigint>(1, IntegerCrossing.wideHybrid(Vec.len(values))))) {
 		const end: number | bigint = item;
@@ -635,7 +645,7 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	}
 	return;
 }
-function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -643,6 +653,7 @@ function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
@@ -769,7 +780,7 @@ function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 		}
 	}
 }
-function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -777,6 +788,7 @@ function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): undefined {
 	if (IntegerCrossing.wideHybrid(Vec.len(values)) < 2) {
 		return;
@@ -805,7 +817,7 @@ function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	}, drop0);
 	return;
 }
-function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
+export function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -813,6 +825,7 @@ function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): OptionType<number | bigint> {
 	let low!: number | bigint;
 	let high!: number | bigint;
@@ -836,7 +849,7 @@ function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 				return some(middle);
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 		} else {
 			break loop;
@@ -844,7 +857,7 @@ function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	}
 	return null;
 }
-function longestCommonSubsequence(left: string, right: string): RustStringType {
+export function longestCommonSubsequence(left: string, right: string): RustStringType {
 	const left2: string[] = Iter.collectVec(Str.chars(left), void 0, {
 		size: 4,
 		align: 4,
@@ -856,6 +869,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -871,6 +885,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -880,6 +895,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -894,6 +910,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -949,6 +966,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -973,7 +991,7 @@ function longestCommonSubsequence(left: string, right: string): RustStringType {
 	}
 	return RustString.collectChars(Iter.rev(Vec.intoIter<string>(result, void 0, "positional")));
 }
-function queens(row: number | bigint, size: number | bigint, columns: boolean[] | SliceMut<boolean>, diagonals: boolean[] | SliceMut<boolean>): number | bigint {
+export function queens(row: number | bigint, size: number | bigint, columns: boolean[] | SliceMut<boolean>, diagonals: boolean[] | SliceMut<boolean>): number | bigint {
 	if (row === size) {
 		return 1;
 	}
@@ -996,7 +1014,7 @@ function queens(row: number | bigint, size: number | bigint, columns: boolean[] 
 	}
 	return total;
 }
-function algorithms(): undefined {
+export function algorithms(): undefined {
 	let v!: Arguments;
 	const args: [[[string, number | bigint][], RustStringType], RustStringType, [boolean, boolean], [boolean, boolean]] = [
 		runLength("aaabbccccddéé"),
@@ -1348,6 +1366,7 @@ function algorithms(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1466,6 +1485,7 @@ function algorithms(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1480,6 +1500,7 @@ function algorithms(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1492,6 +1513,7 @@ function algorithms(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1549,9 +1571,9 @@ export function panicCaseInvalidBase(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_219635: {
+const pointed$[crate]_231811: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:219635", pointed$[crate]_219635);
+Island.registerValue("[crate]:231811", pointed$[crate]_231811);

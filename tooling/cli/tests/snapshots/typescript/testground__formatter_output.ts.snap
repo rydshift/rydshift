@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, Alignment, FmtErrorType, RustStringType, ArrayIter, FlatMapIter, LocationType } from "@rydshift/mirror";
-type Flags = {};
+export type Flags = {};
 export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s2: FormatterType = formatter;
 	let v!: Arguments;
@@ -157,7 +157,7 @@ export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined
 	]);
 	return Formatter.writeFmt(s2, v);
 }
-type Letters = {};
+export type Letters = {};
 export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeChar(formatter, "a");
 	if (!try_.ok) {
@@ -171,14 +171,14 @@ export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefi
 	try_2.value;
 	return Formatter.writeChar(formatter, "d");
 }
-type Number_ = {
+export type Number_ = {
 	0: bigint;
 };
 export function fmt3(self: Number_, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const digits: RustStringType = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
 	return Formatter.padIntegral(formatter, self[0] >= 0n, "0x", digits.text);
 }
-type Pair = "Left" | "Right";
+export type Pair = "Left" | "Right";
 export function clone(self: Pair): Pair {
 	return self;
 }
@@ -199,7 +199,7 @@ export function fmt4(self: Pair, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+export type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
 export function clone2(self: Weekday): Weekday {
 	return self;
 }
@@ -240,7 +240,7 @@ export function fmt5(self: Weekday, f: FormatterType): ResultType<undefined, Fmt
 	}
 	return Formatter.debugCLikeEnumWriteStr(s, "Sunday Monday Tuesday Wednesday Thursday Friday Saturday", IntegerCrossing.narrowHybrid(v));
 }
-type Named = "Ä" | "Ünïcode" | "Ascii";
+export type Named = "Ä" | "Ünïcode" | "Ascii";
 export function clone3(self: Named): Named {
 	return self;
 }
@@ -265,7 +265,7 @@ export function fmt6(self: Named, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return Formatter.writeStr(s, v);
 }
-function floats(): undefined {
+export function floats(): undefined {
 	const values: number[] = [
 		0,
 		-0,
@@ -828,7 +828,7 @@ function floats(): undefined {
 		F64.fromStr("1e3"),
 		F64.fromStr(".5"),
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), pointed$[crate]_108720),
+		Result.map(F64.fromStr("NaN"), pointed$[crate]_115442),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean];
 	const args18: Argument[] = [
@@ -905,7 +905,7 @@ function floats(): undefined {
 	print(v9);
 	return;
 }
-function formatterState(): ResultType<undefined, FmtErrorType> {
+export function formatterState(): ResultType<undefined, FmtErrorType> {
 	let v!: Arguments;
 	const args: [Flags] = [{} satisfies Flags] satisfies [Flags];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
@@ -1147,7 +1147,7 @@ function formatterState(): ResultType<undefined, FmtErrorType> {
 	print(v7);
 	return ok(void 0);
 }
-function escapes(): undefined {
+export function escapes(): undefined {
 	let v!: Arguments;
 	const args: [ArrayIter<string>, ArrayIter<string>, ArrayIter<string>] = [
 		Char.escapeDebug("\n"),
@@ -1577,7 +1577,7 @@ function escapes(): undefined {
 	print(v9);
 	return;
 }
-function enums(): undefined {
+export function enums(): undefined {
 	let v!: Arguments;
 	const args: [Pair, Pair] = [("Left" satisfies Pair) as Pair, ("Right" satisfies Pair) as Pair] satisfies [Pair, Pair];
 	const args2: Argument[] = [Fmt.arg(args[0], impl6.fmt), Fmt.arg(args[1], impl6.fmt)] satisfies Argument[];
@@ -1792,9 +1792,9 @@ export const impl13 = { clone: (value: Named): Named => {
 export const impl14 = { fmt: (arg0: Named, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-const pointed$[crate]_108720: {
+const pointed$[crate]_115442: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };
-Island.registerValue("[crate]:108720", pointed$[crate]_108720);
+Island.registerValue("[crate]:115442", pointed$[crate]_115442);

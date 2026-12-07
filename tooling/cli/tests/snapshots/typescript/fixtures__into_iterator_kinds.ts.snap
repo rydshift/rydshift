@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Fmt, print, Vec, ok, err, unwinding, Option, Result, ref, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, RandomState, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, HashMapType, BTreeMapType, VecDequeType, RandomStateType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 10, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 18, 24);
 const panicSite2 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 25, 24);
@@ -15,24 +15,24 @@ function addMut<
 >(values: Iterable, dictionary1: {
 	readonly intoIter: (value: Iterable) => Associated0;
 	readonly intoIter_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<Ref<number>>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<Ref<number>>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<Ref<number>>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Ref<number>>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Ref<number>>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Ref<number>>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Ref<number>) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Ref<number>>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Ref<number>>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Ref<number>>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Ref<number>>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Ref<number>>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<Ref<number>>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Ref<number>>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Ref<number>>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Ref<number>>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Ref<number>>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Ref<number>>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Ref<number>>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: Ref<number>) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Ref<number>) => void) | undefined;
@@ -97,24 +97,24 @@ function sumShared<
 >(values: Iterable, dictionary1: {
 	readonly intoIter: (value: Iterable) => Associated0;
 	readonly intoIter_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<number>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<number>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -164,24 +164,24 @@ function sumOwned<
 >(values: Iterable, dictionary1: {
 	readonly intoIter: (value: Iterable) => Associated0;
 	readonly intoIter_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<number>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<number>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: number) => void) | undefined;
@@ -199,24 +199,24 @@ function sumOwned<
 			if (own !== void 0) {
 				live = false;
 				provided = own(dictionary1.intoIter(values), { sum: <Taken>(iterator: Taken, takenRecord: {
-					readonly next: (iterator: Taken, caller0?: Location) => Option<number>;
-					readonly sizeHint?: ((iterator: Taken, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-					readonly count?: ((iterator: Taken, caller0?: Location) => number | bigint) | undefined;
-					readonly last?: ((iterator: Taken, caller0?: Location) => Option<number>) | undefined;
-					readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+					readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
+					readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+					readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+					readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number>) | undefined;
+					readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 					"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-					"any"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-					"all"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-					"find"?(iterator: Taken, value: unknown, caller0?: Location): Option<number>;
-					"rfind"?(iterator: Taken, value: unknown, caller0?: Location): Option<number>;
-					"position"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-					"rposition"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-					"forEach"?(iterator: Taken, value: unknown, caller0?: Location): undefined;
-					"reduce"?(iterator: Taken, value: unknown, caller0?: Location): Option<number>;
-					"maxBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number>;
-					"minBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number>;
-					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: Location): Option<number>;
-					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: Location): Option<Mapped>;
+					"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+					"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+					"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
+					"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
+					"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+					"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+					"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+					"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
+					"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
+					"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
+					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
+					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 					readonly Item_drop?: ((value: number) => void) | undefined;
 				}, dropTaken?: (value: Taken) => void): number => {
 					return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
@@ -253,6 +253,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -291,17 +292,18 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let deque: VecDeque<number> = VecDeque.from([3, 4] satisfies number[], {
+	let deque: VecDequeType<number> = VecDeque.from([3, 4] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	addMut(deque, {
-		intoIter: (value: VecDeque<number>) => {
+		intoIter: (value: VecDequeType<number>) => {
 			return VecDeque.iterMut(value);
 		},
 		intoIter_0: {
@@ -320,7 +322,7 @@ export function main(): undefined {
 		}
 	});
 	let v2!: Arguments;
-	const args3: [VecDeque<number>] = [deque] satisfies [VecDeque<number>];
+	const args3: [VecDequeType<number>] = [deque] satisfies [VecDequeType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], VecDeque.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["deque=", "\n"], args4, [{
 		arg: 0,
@@ -334,7 +336,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let tree: BTreeMap<number, number> = BTreeMap.from([[1, 5] satisfies [number, number], [2, 6] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
+	let tree: BTreeMapType<number, number> = BTreeMap.from([[1, 5] satisfies [number, number], [2, 6] satisfies [number, number]] satisfies [number, number][], I32.Ord, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -342,6 +344,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -354,7 +357,7 @@ export function main(): undefined {
 		value.v = I32.add(value.v, 10, panicSite3);
 	}
 	let v3!: Arguments;
-	const args5: [BTreeMap<number, number>] = [tree] satisfies [BTreeMap<number, number>];
+	const args5: [BTreeMapType<number, number>] = [tree] satisfies [BTreeMapType<number, number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], BTreeMap.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["btree_map=", "\n"], args6, [{
 		arg: 0,
@@ -368,7 +371,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let table: HashMap<number, number, RandomState> = HashMap.from([[1, 7] satisfies [number, number], [2, 8] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
+	let table: HashMapType<number, number, RandomStateType> = HashMap.from([[1, 7] satisfies [number, number], [2, 8] satisfies [number, number]] satisfies [number, number][], I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -376,6 +379,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -402,11 +406,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const ok2: Result<number, number> = ok(13);
-	const error: Result<number, number> = err(99);
+	const ok2: ResultType<number, number> = ok(13);
+	const error: ResultType<number, number> = err(99);
 	let v5!: Arguments;
 	const args9: [number, number] = [sumOwned(ok2, {
-		intoIter: (value: Result<number, number>) => {
+		intoIter: (value: ResultType<number, number>) => {
 			return Result.intoIter<number, number>(value);
 		},
 		intoIter_0: {
@@ -424,7 +428,7 @@ export function main(): undefined {
 			}
 		}
 	}), sumOwned(error, {
-		intoIter: (value: Result<number, number>) => {
+		intoIter: (value: ResultType<number, number>) => {
 			return Result.intoIter<number, number>(value);
 		},
 		intoIter_0: {
@@ -469,11 +473,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const ok3: Result<number, number> = ok(14);
-	const error2: Result<number, number> = err(98);
+	const ok3: ResultType<number, number> = ok(14);
+	const error2: ResultType<number, number> = err(98);
 	let v6!: Arguments;
 	const args11: [number, number] = [sumShared(ok3, {
-		intoIter: (value: Result<number, number>) => {
+		intoIter: (value: ResultType<number, number>) => {
 			return Result.iter(value);
 		},
 		intoIter_0: {
@@ -491,7 +495,7 @@ export function main(): undefined {
 			}
 		}
 	}), sumShared(error2, {
-		intoIter: (value: Result<number, number>) => {
+		intoIter: (value: ResultType<number, number>) => {
 			return Result.iter(value);
 		},
 		intoIter_0: {
@@ -536,13 +540,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let ok4: Result<number, number> = ok(15);
+	let ok4: ResultType<number, number> = ok(15);
 	addMut(ref(() => {
 		return ok4;
-	}, (value3: Result<number, number>) => {
+	}, (value3: ResultType<number, number>) => {
 		ok4 = value3;
 	}), {
-		intoIter: (value: Ref<Result<number, number>>) => {
+		intoIter: (value: Ref<ResultType<number, number>>) => {
 			return Result.iterMut(value, true);
 		},
 		intoIter_0: {
@@ -561,7 +565,7 @@ export function main(): undefined {
 		}
 	});
 	let v7!: Arguments;
-	const args13: [Result<number, number>] = [ok4] satisfies [Result<number, number>];
+	const args13: [ResultType<number, number>] = [ok4] satisfies [ResultType<number, number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(I32.Debug, I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["result_mut=", "\n"], args14, [{
 		arg: 0,
@@ -580,6 +584,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -622,6 +627,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

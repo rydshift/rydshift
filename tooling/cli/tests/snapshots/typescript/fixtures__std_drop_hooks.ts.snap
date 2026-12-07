@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Str, Fmt, Closure, print, LocalKey, Island, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Unwind, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, PanicHookInfo } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, AccessErrorType, LocationType, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_hooks.rs", 44, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_hooks.rs", 52, 9);
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue0(value: RefCell<Noisy>): void {
+function dropGlue0(value: RefCellType<Noisy>): void {
 	dropGlue1(RefCell.intoInner(value));
 }
 type Noisy = {
@@ -34,12 +34,12 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 var HELDCell: {
-	v: LocalKey<RefCell<Noisy>>;
+	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function HELD(): LocalKey<RefCell<Noisy>> {
+function HELD(): LocalKeyType<RefCellType<Noisy>> {
 	if (HELDCell === void 0) {
-		HELDCell = { v: LocalKey.newConstant((): RefCell<Noisy> => {
-			let v!: RefCell<Noisy>;
+		HELDCell = { v: LocalKey.newConstant((): RefCellType<Noisy> => {
+			let v!: RefCellType<Noisy>;
 			v = RefCell.new({ 0: "thread first" } satisfies Noisy);
 			return v;
 		}, dropGlue0) };
@@ -47,12 +47,12 @@ function HELD(): LocalKey<RefCell<Noisy>> {
 	return HELDCell.v;
 }
 var COUNTCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKey<Cell<number>> {
+function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
-		COUNTCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		COUNTCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			v = Cell.new(1);
 			return v;
 		}) };
@@ -109,9 +109,9 @@ function hooks(): undefined {
 					});
 					print(Fmt.compose(["second hook set\n"], [], []));
 					const taken: {
-						"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = Unwind.takeHook() satisfies {
-						"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"];
 					let live = true;
 					{
@@ -189,18 +189,18 @@ function locals(): undefined {
 	{
 		let unwound6 = false;
 		try {
-			const s: LocalKey<RefCell<Noisy>> = HELD();
+			const s: LocalKeyType<RefCellType<Noisy>> = HELD();
 			live = false;
 			const owned2: Noisy = owned;
 			let owned3 = true;
 			const closure: {
-				"call"(arg0: RefCell<Noisy>, caller0?: Location, traitCaller?: Location): string;
-			}["call"] = Closure.owning((held2: RefCell<Noisy>): string => {
-				let tmp!: BorrowRef<Noisy> | undefined;
+				"call"(arg0: RefCellType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): string;
+			}["call"] = Closure.owning((held2: RefCellType<Noisy>): string => {
+				let tmp!: BorrowRefType<Noisy> | undefined;
 				{
 					let unwound = false;
 					try {
-						const t: BorrowRef<Noisy> = RefCell.borrow(held2, panicSite0);
+						const t: BorrowRefType<Noisy> = RefCell.borrow(held2, panicSite0);
 						tmp = t;
 						return t.v[0];
 					} catch (thrown) {
@@ -224,7 +224,7 @@ function locals(): undefined {
 					dropGlue1(owned2);
 				}
 			});
-			let v2!: Result<string, AccessError>;
+			let v2!: ResultType<string, AccessErrorType>;
 			{
 				let unwound2 = false;
 				try {
@@ -241,9 +241,9 @@ function locals(): undefined {
 					}
 				}
 			}
-			const read: Result<string, AccessError> = v2;
+			const read: ResultType<string, AccessErrorType> = v2;
 			let v3!: Arguments;
-			const args3: [Result<string, AccessError>] = [read] satisfies [Result<string, AccessError>];
+			const args3: [ResultType<string, AccessErrorType>] = [read] satisfies [ResultType<string, AccessErrorType>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Str.Debug, AccessError.Debug).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["try_with read ", "\n"], args4, [{
 				arg: 0,
@@ -281,12 +281,12 @@ function locals(): undefined {
 					{
 						let unwound4 = false;
 						try {
-							const s2: LocalKey<Cell<number>> = COUNT();
+							const s2: LocalKeyType<CellType<number>> = COUNT();
 							live2 = false;
 							const owned5: Noisy = owned4;
 							let owned6 = true;
 							const closure2: {
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"] = Closure.owning((count: number): number => {
 								return U32.add(count, 1, panicSite1);
 							}, (): void => {
@@ -377,5 +377,5 @@ export function main(): undefined {
 	locals();
 	return;
 }
-Island.registerValue("[crate]:8611", HELD());
-Island.registerValue("[crate]:8612", COUNT());
+Island.registerValue("[crate]:9107", HELD());
+Island.registerValue("[crate]:9108", COUNT());

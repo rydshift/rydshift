@@ -1,0 +1,84 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { Str, Fmt, Island, Vec, RefRecord, Location } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+export type Tagged = {
+	tag: string;
+	count: number;
+};
+export function clone(self: Tagged): Tagged {
+	const copy: Tagged = self;
+	return {
+		tag: copy.tag,
+		count: copy.count
+	} satisfies Tagged;
+}
+export function eq(self: Tagged, other: Tagged): boolean {
+	return self.count === other.count && {
+		...RefRecord.sharedPartialEq({
+			...Str.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}.eq(self.tag, other.tag);
+}
+export type Finding = {
+	name: string;
+	dropped: string[];
+};
+export function fmt(self: Finding, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Finding", ["name", "dropped"], [self.name, self.dropped], [Str.Debug, Vec.Debug(Str.Debug)]);
+}
+export function clone2(self: Finding): Finding {
+	return {
+		name: Str.Clone.clone(self.name),
+		dropped: Vec.Clone(RefRecord.cloneShared<string>(), void 0, Location.stdAt(stdSite0)).clone(self.dropped)
+	} satisfies Finding;
+}
+export function eq2(self: Finding, other: Finding): boolean {
+	return {
+		...Str.PartialEq,
+		isEq: true
+	}.eq(self.name, other.name) && {
+		...Vec.PartialEq({
+			...RefRecord.sharedPartialEq({
+				...Str.PartialEq,
+				isEq: true
+			}),
+			isEq: true
+		}, Location.stdAt(stdSite1)),
+		isEq: true
+	}.eq(self.dropped, other.dropped);
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2085");
+}
+export const impl2 = { clone: (arg0: Tagged, _at?: LocationType): Tagged => {
+	return clone(arg0);
+} };
+export const impl3 = { clone: (value: Tagged): Tagged => {
+	const copy: Tagged = value;
+	return {
+		tag: copy.tag,
+		count: copy.count
+	} satisfies Tagged;
+} };
+export const impl5 = { eq: (arg0: Tagged, arg1: Tagged, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Finding, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Finding, _at?: LocationType): Finding => {
+	return clone2(arg0);
+} };
+export const impl9 = { eq: (arg0: Finding, arg1: Finding, _at?: LocationType): boolean => {
+	return eq2(arg0, arg1);
+} };

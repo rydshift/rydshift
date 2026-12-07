@@ -1,0 +1,159 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+import { U32, Bool, Fmt, print, Range, RangeFull, Bound } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, RangeType, RangeFullType, BoundType, RangeBoundsRecord } from "@rydshift/mirror";
+export type SpanRecord<Self> = {
+	"has"(arg0: Self, arg1: number): boolean;
+	readonly RangeBounds: RangeBoundsRecord<Self, number>;
+};
+export type SpanObjectRecord<Self> = {
+	"has"(arg0: Self, arg1: number): boolean;
+	readonly RangeBounds: RangeBoundsRecord<Self, number>;
+};
+export function has<Self>(self: Self, value: number, dictionary1: RangeBoundsRecord<Self, number>, dictionary2: DynBound<Self, SpanObjectRecord<Self>, SpanRecord<Self>>, drop0?: (value: Self) => void): boolean {
+	return Bound.contains(self, dictionary1, value, U32.PartialOrd, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		...U32.PartialEq,
+		isEq: true
+	});
+}
+type Own = {};
+export function startBound(self: Own): BoundType<number> {
+	const variant: BoundType<number> = {
+		tag: "Included",
+		0: 3
+	};
+	return variant;
+}
+export function endBound(self: Own): BoundType<number> {
+	return { tag: "Unbounded" };
+}
+function span<Value>(value: Value, dictionary1: SpanRecord<Value>, drop0?: (value: Value) => void): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean, BoundType<number>, BoundType<number>] = [
+		dictionary1.has(value, 2),
+		Bound.contains(value, dictionary1.RangeBounds, 9, U32.PartialOrd, U32.PartialOrd, {
+			...U32.PartialEq,
+			isEq: true
+		}, {
+			...U32.PartialEq,
+			isEq: true
+		}),
+		dictionary1.RangeBounds.startBound(value),
+		dictionary1.RangeBounds.endBound(value)
+	] satisfies [boolean, boolean, BoundType<number>, BoundType<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bound.Debug(U32.Debug).fmt),
+		Fmt.arg(args[3], Bound.Debug(U32.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function run(): undefined {
+	span<RangeType<number>>(Range.new<number>(1, 5), impl0(Bound.RangeRangeBounds()));
+	span<RangeFullType>(RangeFull.new(), impl1(Bound.RangeRangeBounds()));
+	span<Own>({} satisfies Own, impl3(impl2));
+	return;
+}
+export function impl0(supertrait0: RangeBoundsRecord<RangeType<number>, number>): {
+	"has"(arg0: RangeType<number>, arg1: number): boolean;
+	readonly RangeBounds: RangeBoundsRecord<RangeType<number>, number>;
+} {
+	const record = {
+		has: (arg0: RangeType<number>, arg1: number): boolean => {
+			return has<RangeType<number>>(arg0, arg1, supertrait0, record);
+		},
+		RangeBounds: supertrait0
+	};
+	return record;
+}
+export function impl1(supertrait0: RangeBoundsRecord<RangeFullType, number>): {
+	"has"(arg0: RangeFullType, arg1: number): boolean;
+	readonly RangeBounds: RangeBoundsRecord<RangeFullType, number>;
+} {
+	const record2 = {
+		has: (arg0: RangeFullType, arg1: number): boolean => {
+			return has<RangeFullType>(arg0, arg1, supertrait0, record2);
+		},
+		RangeBounds: supertrait0
+	};
+	return record2;
+}
+export const impl2 = {
+	startBound: (arg0: Own): BoundType<number> => {
+		return startBound(arg0);
+	},
+	endBound: (arg0: Own): BoundType<number> => {
+		return endBound(arg0);
+	}
+};
+export function impl3(supertrait0: RangeBoundsRecord<Own, number>): {
+	"has"(arg0: Own, arg1: number): boolean;
+	readonly RangeBounds: RangeBoundsRecord<Own, number>;
+} {
+	const record3 = {
+		has: (arg0: Own, arg1: number): boolean => {
+			return has<Own>(arg0, arg1, supertrait0, record3);
+		},
+		RangeBounds: supertrait0
+	};
+	return record3;
+}

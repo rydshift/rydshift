@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./binary_uses_library.std-locations.ts";
 import { Isize, U8, Island, Discriminant, Layouts } from "@rydshift/mirror";
@@ -12,6 +12,7 @@ Layouts.setTabled([
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u16, u32, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -25,6 +26,7 @@ Layouts.setTabled([
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u16, u8, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -44,6 +46,7 @@ Layouts.setTabled([
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -69,6 +72,7 @@ Layouts.setTabled([
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u8>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -88,6 +92,7 @@ Layouts.setTabled([
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 5]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -101,6 +106,7 @@ Layouts.setTabled([
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 3]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -114,6 +120,7 @@ Layouts.setTabled([
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "([u8; 5], u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -127,6 +134,7 @@ Layouts.setTabled([
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "([u8; 3], u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -140,6 +148,7 @@ Layouts.setTabled([
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -153,6 +162,7 @@ Layouts.setTabled([
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u8; 3]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -166,6 +176,7 @@ Layouts.setTabled([
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u16, u16)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -179,6 +190,7 @@ Layouts.setTabled([
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "([u8; 3], [u8; 3])",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -192,6 +204,7 @@ Layouts.setTabled([
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u64, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

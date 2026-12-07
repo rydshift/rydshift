@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, Remade, LocationType } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/owned_containers.rs", 33, 9);
@@ -135,7 +135,7 @@ function dropGlue16(value: DynType<{
 		"name"(arg0: unknown): string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -177,7 +177,7 @@ function dropGlue19(value: Holder<Remade<{
 }["call"]>>): void {
 	Closure.drop(value[0]);
 }
-type Node = {
+export type Node = {
 	name: string;
 	parent: RefCellType<WeakType<Node>>;
 	children: RefCellType<RcType<Node>[]>;
@@ -200,7 +200,15 @@ export function drop(self: Node): undefined {
 	print(v);
 	return;
 }
-type Square = {
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): string;
+};
+export type Square = {
 	0: number;
 };
 export function area(self: Square): number {
@@ -215,7 +223,7 @@ export function area2(self: Loud): number {
 export function name2(self: Loud): string {
 	return self[0];
 }
-function boxed(loud: boolean, name3: string): DynType<{
+export function boxed(loud: boolean, name3: string): DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -224,7 +232,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 		"name"(arg0: unknown): string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -237,7 +245,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -251,7 +259,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -265,7 +273,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 				"name"(arg0: unknown): string;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
@@ -283,6 +291,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Loud",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -303,6 +312,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: true,
 				name: "testground::owned_containers::Square",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -316,7 +326,7 @@ function boxed(loud: boolean, name3: string): DynType<{
 	v = v4;
 	return v;
 }
-function describe(shape: DynType<{
+export function describe(shape: DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -325,7 +335,7 @@ function describe(shape: DynType<{
 		"name"(arg0: unknown): string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): number {
@@ -339,7 +349,7 @@ function describe(shape: DynType<{
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
@@ -353,7 +363,7 @@ function describe(shape: DynType<{
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
@@ -394,16 +404,16 @@ function describe(shape: DynType<{
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	return dyn3.vtable.area(dyn3.data);
 }
-type Holder<Call> = {
+export type Holder<Call> = {
 	0: Call;
 };
-const Holder = {
+export const Holder = {
 	run: function<Call extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
@@ -483,7 +493,7 @@ const Holder = {
 		}
 	}
 };
-type DroppingHolder<Call> = {
+export type DroppingHolder<Call> = {
 	0: OptionType<Call>;
 };
 export function drop_2<Call extends {
@@ -547,21 +557,23 @@ export function drop_2<Call extends {
 		}
 	}
 }
+export type RunRecord<
+	Self,
+	Item
+> = {
+	"run"(arg0: Item, arg1: boolean): undefined;
+};
 export function run<
 	Self,
 	Item
->(item: Item, panicFirst: boolean, dictionary2: DynBound<Self, {
-	"run"(arg0: Item, arg1: boolean): undefined;
-}, {
-	"run"(arg0: Item, arg1: boolean): undefined;
-}>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
+>(item: Item, panicFirst: boolean, dictionary2: RunRecord<Self, Item>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			print(Fmt.compose(["run\n"], [], []));
 			if (panicFirst) {
-				panicArguments(Fmt.compose(["default panics"], [], []), panicSite3);
+				return panicArguments(Fmt.compose(["default panics"], [], []), panicSite3);
 			}
 			live = false;
 			if (drop1 !== void 0) {
@@ -590,7 +602,7 @@ export function run<
 		}
 	}
 }
-function shapes(): undefined {
+export function shapes(): undefined {
 	const held: Loud = made("left");
 	let s!: Loud;
 	let live = true;
@@ -652,6 +664,7 @@ function shapes(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -940,7 +953,7 @@ function shapes(): undefined {
 		}
 	}
 }
-function counts(): undefined {
+export function counts(): undefined {
 	const shared: RcType<Loud> = Rc.new(made("shared"));
 	let live = true;
 	{
@@ -1103,6 +1116,7 @@ function counts(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "alloc::rcs::rc::Rc<testground::owned_containers::Node>",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1149,6 +1163,7 @@ function counts(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "alloc::rcs::rc::Rc<testground::owned_containers::Node>",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1479,7 +1494,7 @@ function counts(): undefined {
 		}
 	}
 }
-function objects(): undefined {
+export function objects(): undefined {
 	const first: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
@@ -1489,7 +1504,7 @@ function objects(): undefined {
 			"name"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = boxed(true, "first object");
@@ -1505,7 +1520,7 @@ function objects(): undefined {
 					"name"(arg0: unknown): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = boxed(false, "second object");
@@ -1546,6 +1561,7 @@ function objects(): undefined {
 									},
 									copy: false,
 									freeze: true,
+									dropFree: false,
 									name: "testground::kit::Loud",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1577,7 +1593,7 @@ function objects(): undefined {
 									"name"(arg0: unknown): string;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = boxed(true, "consumed object");
@@ -1595,7 +1611,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(consumed);
@@ -1609,7 +1625,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(consumed);
@@ -1652,7 +1668,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = boxed(true, "object in array");
@@ -1665,7 +1681,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>;
@@ -1700,7 +1716,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[] = [held, s2] satisfies DynType<{
@@ -1712,7 +1728,7 @@ function objects(): undefined {
 											"name"(arg0: unknown): string;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>[];
@@ -1743,7 +1759,7 @@ function objects(): undefined {
 													"name"(arg0: unknown): string;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = boxed(true, "old object");
@@ -1760,7 +1776,7 @@ function objects(): undefined {
 															"name"(arg0: unknown): string;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(slot);
@@ -1787,7 +1803,7 @@ function objects(): undefined {
 															"name"(arg0: unknown): string;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = slot;
@@ -1803,7 +1819,7 @@ function objects(): undefined {
 															"name"(arg0: unknown): string;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(slot);
@@ -1899,7 +1915,7 @@ function objects(): undefined {
 		}
 	}
 }
-function callables(): undefined {
+export function callables(): undefined {
 	const normal: Loud = { 0: "callable run" } satisfies Loud;
 	let live = true;
 	{
@@ -2072,7 +2088,7 @@ export function panicCaseCallableRun(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["generic callable panic"], [], []), panicSite9);
+							return panicArguments(Fmt.compose(["generic callable panic"], [], []), panicSite9);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -2157,7 +2173,7 @@ export function panicCaseCallableHolder(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["generic holder panic"], [], []), panicSite10);
+					return panicArguments(Fmt.compose(["generic holder panic"], [], []), panicSite10);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2222,7 +2238,7 @@ export function panicCaseCallableDestructor(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["generic destructor panic"], [], []), panicSite11);
+					return panicArguments(Fmt.compose(["generic destructor panic"], [], []), panicSite11);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {

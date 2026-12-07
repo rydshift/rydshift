@@ -1,0 +1,19 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { run as run5 } from "./standard_supertraits/bounded.ts";
+import { run as run4 } from "./standard_supertraits/collected.ts";
+import { run } from "./standard_supertraits/conversions.ts";
+import { run as run6 } from "./standard_supertraits/defaulted.ts";
+import { run as run3 } from "./standard_supertraits/owned.ts";
+import { run as run2 } from "./standard_supertraits/parsed.ts";
+export function main(): undefined {
+	run();
+	run2();
+	run3();
+	run4();
+	run5();
+	run6();
+	return;
+}

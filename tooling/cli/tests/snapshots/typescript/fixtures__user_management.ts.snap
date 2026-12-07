@@ -1,26 +1,26 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, some, ok, err, panicLiteral, Result, Unit, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/user_management.rs", 245, 6);
 export type UserAccount = {
 	userId: number;
-	userName: RustString;
-	emailAddress: RustString;
-	firstName: RustString;
-	lastName: RustString;
-	phoneNumber: Option<RustString>;
-	dateOfBirth: Option<RustString>;
+	userName: RustStringType;
+	emailAddress: RustStringType;
+	firstName: RustStringType;
+	lastName: RustStringType;
+	phoneNumber: OptionType<RustStringType>;
+	dateOfBirth: OptionType<RustStringType>;
 	isActive: boolean;
 	accountType: AccountType;
-	createdAt: RustString;
-	lastLogin: Option<RustString>;
-	profilePictureUrl: Option<RustString>;
+	createdAt: RustStringType;
+	lastLogin: OptionType<RustStringType>;
+	profilePictureUrl: OptionType<RustStringType>;
 };
 export const UserAccount = {
-	createNewUser: function(userName: RustString, emailAddress: RustString, firstName: RustString, lastName: RustString): UserAccount {
+	createNewUser: function(userName: RustStringType, emailAddress: RustStringType, firstName: RustStringType, lastName: RustStringType): UserAccount {
 		return {
 			userId: 0,
 			userName,
@@ -36,10 +36,10 @@ export const UserAccount = {
 			profilePictureUrl: null
 		} satisfies UserAccount;
 	},
-	getFullName: function(self: UserAccount): RustString {
-		let v!: RustString;
+	getFullName: function(self: UserAccount): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, RustString] = [self.firstName, self.lastName] satisfies [RustString, RustString];
+		const args: [RustStringType, RustStringType] = [self.firstName, self.lastName] satisfies [RustStringType, RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -69,7 +69,7 @@ export const UserAccount = {
 		v = RustString.format(v2);
 		return v;
 	},
-	updateEmailAddress: function(self: UserAccount, newEmail: RustString): Result<undefined, RustString> {
+	updateEmailAddress: function(self: UserAccount, newEmail: RustStringType): ResultType<undefined, RustStringType> {
 		if (UserAccount.validateEmailFormat(self, newEmail.text)) {
 			self.emailAddress = newEmail;
 			return ok(void 0);
@@ -77,13 +77,13 @@ export const UserAccount = {
 			return err(RustString.toString("Invalid email format", Str.Display));
 		}
 	},
-	setPhoneNumber: function(self: UserAccount, phoneNumber: RustString): undefined {
-		const value: Option<RustString> = some(phoneNumber);
+	setPhoneNumber: function(self: UserAccount, phoneNumber: RustStringType): undefined {
+		const value: OptionType<RustStringType> = some(phoneNumber);
 		self.phoneNumber = value;
 		return;
 	},
-	updateProfilePicture: function(self: UserAccount, pictureUrl: RustString): undefined {
-		const value: Option<RustString> = some(pictureUrl);
+	updateProfilePicture: function(self: UserAccount, pictureUrl: RustStringType): undefined {
+		const value: OptionType<RustStringType> = some(pictureUrl);
 		self.profilePictureUrl = value;
 		return;
 	},
@@ -97,12 +97,12 @@ export const UserAccount = {
 		self.lastLogin = null;
 		return;
 	},
-	recordLoginAttempt: function(self: UserAccount, loginTime: RustString): undefined {
-		const value: Option<RustString> = some(loginTime);
+	recordLoginAttempt: function(self: UserAccount, loginTime: RustStringType): undefined {
+		const value: OptionType<RustStringType> = some(loginTime);
 		self.lastLogin = value;
 		return;
 	},
-	getAccountStatus: function(self: UserAccount): RustString {
+	getAccountStatus: function(self: UserAccount): RustStringType {
 		let patternValue: UserAccount = self;
 		let matched: boolean = false;
 		if (!matched && patternValue.accountType === "FreeUser") {
@@ -130,8 +130,8 @@ export const UserAccount = {
 export type UserPreferences = {
 	notificationSettings: NotificationSettings;
 	themePreference: ThemeType;
-	languageCode: RustString;
-	timeZone: RustString;
+	languageCode: RustStringType;
+	timeZone: RustStringType;
 	privacyLevel: PrivacyLevel;
 };
 export const UserPreferences = {
@@ -148,7 +148,7 @@ export const UserPreferences = {
 		self.themePreference = newTheme;
 		return;
 	},
-	changeLanguageSetting: function(self: UserPreferences, languageCode: RustString): undefined {
+	changeLanguageSetting: function(self: UserPreferences, languageCode: RustStringType): undefined {
 		self.languageCode = languageCode;
 		return;
 	},
@@ -201,18 +201,18 @@ export type UserAction = {
 } | {
 	readonly tag: "ChangePassword";
 	userId: number;
-	oldPassword: RustString;
-	newPassword: RustString;
+	oldPassword: RustStringType;
+	newPassword: RustStringType;
 } | {
 	readonly tag: "DeactivateAccount";
 	userId: number;
-	reason: RustString;
+	reason: RustStringType;
 } | {
 	readonly tag: "LoginAttempt";
-	emailAddress: RustString;
-	passwordHash: RustString;
+	emailAddress: RustStringType;
+	passwordHash: RustStringType;
 };
-export function processUserRegistration(userName: RustString, emailAddress: RustString, firstName: RustString, lastName: RustString): Result<UserAccount, RustString> {
+export function processUserRegistration(userName: RustStringType, emailAddress: RustStringType, firstName: RustStringType, lastName: RustStringType): ResultType<UserAccount, RustStringType> {
 	const newUser: UserAccount = UserAccount.createNewUser(userName, emailAddress, firstName, lastName);
 	if (UserAccount.validateEmailFormat(newUser, newUser.emailAddress.text)) {
 		return ok(newUser);
@@ -220,9 +220,9 @@ export function processUserRegistration(userName: RustString, emailAddress: Rust
 		return err(RustString.toString("Registration failed: Invalid email address", Str.Display));
 	}
 }
-export function generateUserSummary(userAccount: UserAccount, userPreferences: UserPreferences): RustString {
-	const fullName: RustString = UserAccount.getFullName(userAccount);
-	const accountStatus: RustString = UserAccount.getAccountStatus(userAccount);
+export function generateUserSummary(userAccount: UserAccount, userPreferences: UserPreferences): RustStringType {
+	const fullName: RustStringType = UserAccount.getFullName(userAccount);
+	const accountStatus: RustStringType = UserAccount.getAccountStatus(userAccount);
 	let v!: string;
 	let patternValue: UserPreferences = userPreferences;
 	let matched: boolean = false;
@@ -242,14 +242,14 @@ export function generateUserSummary(userAccount: UserAccount, userPreferences: U
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const themeName: string = v;
-	let v2!: RustString;
+	let v2!: RustStringType;
 	let v3!: Arguments;
-	const args: [RustString, RustString, string, RustString] = [
+	const args: [RustStringType, RustStringType, string, RustStringType] = [
 		fullName,
 		accountStatus,
 		themeName,
 		userPreferences.languageCode
-	] satisfies [RustString, RustString, string, RustString];
+	] satisfies [RustStringType, RustStringType, string, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
@@ -312,7 +312,7 @@ export function generateUserSummary(userAccount: UserAccount, userPreferences: U
 	return v2;
 }
 export function main(): undefined {
-	const invalid: Result<UserAccount, RustString> = processUserRegistration(RustString.toString("bad", Str.Display), RustString.toString("invalid", Str.Display), RustString.toString("Bad", Str.Display), RustString.toString("Email", Str.Display));
+	const invalid: ResultType<UserAccount, RustStringType> = processUserRegistration(RustString.toString("bad", Str.Display), RustString.toString("invalid", Str.Display), RustString.toString("Bad", Str.Display), RustString.toString("Email", Str.Display));
 	let v!: Arguments;
 	const args: [boolean] = [Result.isErr(invalid)] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
@@ -330,7 +330,7 @@ export function main(): undefined {
 	print(v);
 	let user: UserAccount = Result.unwrap(processUserRegistration(RustString.toString("ada", Str.Display), RustString.toString("ada@example.com", Str.Display), RustString.toString("Ada", Str.Display), RustString.toString("Lovelace", Str.Display)), RustString.Debug, panicSite0);
 	let v2!: Arguments;
-	const args3: [RustString] = [UserAccount.getFullName(user)] satisfies [RustString];
+	const args3: [RustStringType] = [UserAccount.getFullName(user)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["user.get_full_name() = ", "\n"], args4, [{
 		arg: 0,
@@ -345,7 +345,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<undefined, RustString>] = [UserAccount.updateEmailAddress(user, RustString.toString("ada@math.org", Str.Display))] satisfies [Result<undefined, RustString>];
+	const args5: [ResultType<undefined, RustStringType>] = [UserAccount.updateEmailAddress(user, RustString.toString("ada@math.org", Str.Display))] satisfies [ResultType<undefined, RustStringType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["user.update_email_address(valid) = ", "\n"], args6, [{
 		arg: 0,
@@ -360,7 +360,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<undefined, RustString>] = [UserAccount.updateEmailAddress(user, RustString.toString("invalid", Str.Display))] satisfies [Result<undefined, RustString>];
+	const args7: [ResultType<undefined, RustStringType>] = [UserAccount.updateEmailAddress(user, RustString.toString("invalid", Str.Display))] satisfies [ResultType<undefined, RustStringType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["user.update_email_address(invalid) = ", "\n"], args8, [{
 		arg: 0,
@@ -378,7 +378,7 @@ export function main(): undefined {
 	UserAccount.updateProfilePicture(user, RustString.toString("avatar.png", Str.Display));
 	UserAccount.recordLoginAttempt(user, RustString.toString("2024-01-02", Str.Display));
 	let v5!: Arguments;
-	const args9: [RustString] = [UserAccount.getAccountStatus(user)] satisfies [RustString];
+	const args9: [RustStringType] = [UserAccount.getAccountStatus(user)] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["user.get_account_status(free) = ", "\n"], args10, [{
 		arg: 0,
@@ -394,7 +394,7 @@ export function main(): undefined {
 	print(v5);
 	UserAccount.upgradeToPremium(user);
 	let v6!: Arguments;
-	const args11: [RustString] = [UserAccount.getAccountStatus(user)] satisfies [RustString];
+	const args11: [RustStringType] = [UserAccount.getAccountStatus(user)] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["user.get_account_status(premium) = ", "\n"], args12, [{
 		arg: 0,
@@ -431,7 +431,7 @@ export function main(): undefined {
 	UserPreferences.changeLanguageSetting(preferences, RustString.toString("pl", Str.Display));
 	UserPreferences.setPrivacyLevel(preferences, ("PrivateProfile" satisfies PrivacyLevel) as PrivacyLevel);
 	let v8!: Arguments;
-	const args15: [RustString] = [generateUserSummary(user, preferences)] satisfies [RustString];
+	const args15: [RustStringType] = [generateUserSummary(user, preferences)] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["generate_user_summary(...) = ", "\n"], args16, [{
 		arg: 0,
@@ -454,7 +454,7 @@ export function main(): undefined {
 		const accountType: AccountType = item;
 		user.accountType = accountType;
 		let v9!: Arguments;
-		const args17: [RustString] = [UserAccount.getAccountStatus(user)] satisfies [RustString];
+		const args17: [RustStringType] = [UserAccount.getAccountStatus(user)] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 		v9 = Fmt.compose(["user.get_account_status() = ", "\n"], args18, [{
 			arg: 0,
@@ -477,7 +477,7 @@ export function main(): undefined {
 		const theme: ThemeType = item2;
 		UserPreferences.updateThemePreference(preferences, theme);
 		let v10!: Arguments;
-		const args19: [RustString] = [generateUserSummary(user, preferences)] satisfies [RustString];
+		const args19: [RustStringType] = [generateUserSummary(user, preferences)] satisfies [RustStringType];
 		const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 		v10 = Fmt.compose(["generate_user_summary(theme) = ", "\n"], args20, [{
 			arg: 0,
@@ -500,7 +500,7 @@ export function main(): undefined {
 		const privacy: PrivacyLevel = item3;
 		UserPreferences.setPrivacyLevel(preferences, privacy);
 		let v11!: Arguments;
-		const args21: [RustString] = [preferences.languageCode] satisfies [RustString];
+		const args21: [RustStringType] = [preferences.languageCode] satisfies [RustStringType];
 		const args22: Argument[] = [Fmt.arg(args21[0], RustString.Debug.fmt)] satisfies Argument[];
 		v11 = Fmt.compose(["preferences.language_code = ", "\n"], args22, [{
 			arg: 0,
@@ -544,14 +544,14 @@ export function main(): undefined {
 	] satisfies UserAction[];
 	loop4: for (const item4 of actions) {
 		const action: UserAction = item4;
-		let v12!: RustString;
+		let v12!: RustStringType;
 		let matched: boolean = false;
 		let userData!: UserAccount;
 		if (!matched && true && action.tag === "CreateAccount" && (userData = action.userData, true)) {
 			matched = true;
-			let v13!: RustString;
+			let v13!: RustStringType;
 			let v14!: Arguments;
-			const args23: [RustString] = [userData.userName] satisfies [RustString];
+			const args23: [RustStringType] = [userData.userName] satisfies [RustStringType];
 			const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
 			v14 = Fmt.compose(["create:", ""], args24, [{
 				arg: 0,
@@ -571,9 +571,9 @@ export function main(): undefined {
 		let newData!: UserAccount;
 		if (!matched && true && action.tag === "UpdateProfile" && (userId = action.userId, true) && (newData = action.newData, true)) {
 			matched = true;
-			let v15!: RustString;
+			let v15!: RustStringType;
 			let v16!: Arguments;
-			const args25: [RustString, number] = [newData.userName, userId] satisfies [RustString, number];
+			const args25: [RustStringType, number] = [newData.userName, userId] satisfies [RustStringType, number];
 			const args26: Argument[] = [Fmt.arg(args25[1], U32.Display.fmt), Fmt.arg(args25[0], RustString.Display.fmt)] satisfies Argument[];
 			v16 = Fmt.compose([
 				"update:",
@@ -604,11 +604,11 @@ export function main(): undefined {
 			v12 = v15;
 		}
 		let userId2!: number;
-		let oldPassword!: RustString;
-		let newPassword!: RustString;
+		let oldPassword!: RustStringType;
+		let newPassword!: RustStringType;
 		if (!matched && true && action.tag === "ChangePassword" && (userId2 = action.userId, true) && (oldPassword = action.oldPassword, true) && (newPassword = action.newPassword, true)) {
 			matched = true;
-			let v17!: RustString;
+			let v17!: RustStringType;
 			let v18!: Arguments;
 			const args27: [number | bigint, number | bigint, number] = [
 				IntegerCrossing.wideHybrid(RustString.len(oldPassword)),
@@ -664,12 +664,12 @@ export function main(): undefined {
 			v12 = v17;
 		}
 		let userId3!: number;
-		let reason!: RustString;
+		let reason!: RustStringType;
 		if (!matched && true && action.tag === "DeactivateAccount" && (userId3 = action.userId, true) && (reason = action.reason, true)) {
 			matched = true;
-			let v19!: RustString;
+			let v19!: RustStringType;
 			let v20!: Arguments;
-			const args29: [number, RustString] = [userId3, reason] satisfies [number, RustString];
+			const args29: [number, RustStringType] = [userId3, reason] satisfies [number, RustStringType];
 			const args30: Argument[] = [Fmt.arg(args29[0], U32.Display.fmt), Fmt.arg(args29[1], RustString.Display.fmt)] satisfies Argument[];
 			v20 = Fmt.compose([
 				"deactivate:",
@@ -699,13 +699,13 @@ export function main(): undefined {
 			v19 = RustString.format(v20);
 			v12 = v19;
 		}
-		let emailAddress!: RustString;
-		let passwordHash!: RustString;
+		let emailAddress!: RustStringType;
+		let passwordHash!: RustStringType;
 		if (!matched && true && action.tag === "LoginAttempt" && (emailAddress = action.emailAddress, true) && (passwordHash = action.passwordHash, true)) {
 			matched = true;
-			let v21!: RustString;
+			let v21!: RustStringType;
 			let v22!: Arguments;
-			const args31: [RustString, RustString] = [emailAddress, passwordHash] satisfies [RustString, RustString];
+			const args31: [RustStringType, RustStringType] = [emailAddress, passwordHash] satisfies [RustStringType, RustStringType];
 			const args32: Argument[] = [Fmt.arg(args31[0], RustString.Display.fmt), Fmt.arg(args31[1], RustString.Display.fmt)] satisfies Argument[];
 			v22 = Fmt.compose([
 				"login:",
@@ -738,9 +738,9 @@ export function main(): undefined {
 		if (!matched) {
 			v12 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const label: RustString = v12;
+		const label: RustStringType = v12;
 		let v23!: Arguments;
-		const args33: [RustString] = [label] satisfies [RustString];
+		const args33: [RustStringType] = [label] satisfies [RustStringType];
 		const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt)] satisfies Argument[];
 		v23 = Fmt.compose(["user_action = ", "\n"], args34, [{
 			arg: 0,

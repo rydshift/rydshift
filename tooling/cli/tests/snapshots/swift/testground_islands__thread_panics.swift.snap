@@ -1278,7 +1278,7 @@ extension crate {
 
         public enum type_identity_0: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14419649084724370943, high: 6925668755855520606)
+                return RydshiftMirror.TypeId(low: 618084332515122653, high: 1859275205344695687)
             }
         }
 
@@ -1291,6 +1291,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1300,7 +1304,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14419649084724370943, high: 6925668755855520606)
+                return RydshiftMirror.TypeId(low: 618084332515122653, high: 1859275205344695687)
             }
         }
     }

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U32, U64, U128, Usize, F32, F64, Bool, Ascii, Fmt, print, Island, Vec, Cmp, some, Option, Result, Tuple, ParseIntError, TryFromIntError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, TryFromIntErrorType, OrderingType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_numerics.rs", 31, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/std_numerics.rs", 32, 11);
 const panicSite2 = Location.at("tooling/fixtures/src/std_numerics.rs", 43, 18);
@@ -16,11 +16,11 @@ export function main(): undefined {
 	const a: number = -17;
 	const b: number = 5;
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>, number] = [
+	const args: [OptionType<number>, OptionType<number>, number] = [
 		I32.checkedAbs(a),
 		I32.checkedAbs(-2147483648),
 		I32.wrappingAbs(a)
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [OptionType<number>, OptionType<number>, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(I32.Debug).fmt),
@@ -97,11 +97,11 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>, Option<number>] = [
+	const args5: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I32.checkedDiv(a, b),
 		I32.checkedDiv(a, 0),
 		I32.checkedRem(a, b)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args5[1], Option.Debug(I32.Debug).fmt),
@@ -149,7 +149,7 @@ export function main(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>, Option<number>] = [I32.checkedNeg(a), I32.checkedNeg(-2147483648)] satisfies [Option<number>, Option<number>];
+	const args7: [OptionType<number>, OptionType<number>] = [I32.checkedNeg(a), I32.checkedNeg(-2147483648)] satisfies [OptionType<number>, OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -178,11 +178,11 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number>, Option<number>, Option<number>] = [
+	const args9: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I32.checkedShl(1, 4),
 		I32.checkedShl(1, 40),
 		I32.checkedShr(a, 2)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt),
@@ -230,7 +230,7 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>, Option<number>] = [I32.checkedPow(3, 4), I32.checkedPow(3, 40)] satisfies [Option<number>, Option<number>];
+	const args11: [OptionType<number>, OptionType<number>] = [I32.checkedPow(3, 4), I32.checkedPow(3, 40)] satisfies [OptionType<number>, OptionType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -704,13 +704,13 @@ export function main(): undefined {
 	]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [number, Option<number>, number, number, number] = [
+	const args29: [number, OptionType<number>, number, number, number] = [
 		U32.isqrt(50),
 		I32.checkedIsqrt(50),
 		U32.ilog(100, 3, panicSite5),
 		U32.ilog2(100, panicSite6),
 		U32.ilog10(100, panicSite7)
-	] satisfies [number, Option<number>, number, number, number];
+	] satisfies [number, OptionType<number>, number, number, number];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U32.Display.fmt),
 		Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt),
@@ -784,11 +784,11 @@ export function main(): undefined {
 	]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [Option<number>, Option<number>, Option<number>] = [
+	const args31: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		U32.checkedIlog(0, 3),
 		U32.checkedIlog2(0),
 		U32.checkedIlog10(0)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args32: Argument[] = [
 		Fmt.arg(args31[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args31[1], Option.Debug(U32.Debug).fmt),
@@ -836,7 +836,7 @@ export function main(): undefined {
 	]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [I32.fromStrRadix("-ff", 16), U8.fromStrRadix("zz", 36)] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args33: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [I32.fromStrRadix("-ff", 16), U8.fromStrRadix("zz", 36)] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt), Fmt.arg(args33[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
@@ -979,12 +979,12 @@ export function main(): undefined {
 	]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [boolean, number, Option<number>, bigint] = [
+	const args39: [boolean, number, OptionType<number>, bigint] = [
 		U32.isPowerOfTwo(64),
 		U32.nextPowerOfTwo(65),
 		U32.checkedNextPowerOfTwo(4294967295),
 		U64.pow(5n, 3)
-	] satisfies [boolean, number, Option<number>, bigint];
+	] satisfies [boolean, number, OptionType<number>, bigint];
 	const args40: Argument[] = [
 		Fmt.arg(args39[0], Bool.Display.fmt),
 		Fmt.arg(args39[1], U32.Display.fmt),
@@ -1552,84 +1552,46 @@ export function main(): undefined {
 		}
 	]);
 	print(v29);
+	const differences: [number, number, number, number, number] = [
+		F64.absSub(x, y),
+		F64.absSub(y, x),
+		F64.absSub(Number.NaN, 1),
+		F32.absSub(2.5, .75),
+		F32.absSub(.75, Number.NaN)
+	] satisfies [number, number, number, number, number];
 	let v30!: Arguments;
-	const args59: [number, number, number, number] = [
+	const args59: [[number, number, number, number, number]] = [differences] satisfies [[number, number, number, number, number]];
+	const args60: Argument[] = [Fmt.arg(args59[0], Tuple.Debug<[number, number, number, number, number]>([
+		F64.Debug,
+		F64.Debug,
+		F64.Debug,
+		F32.Debug,
+		F32.Debug
+	]).fmt)] satisfies Argument[];
+	v30 = Fmt.compose(["", "\n"], args60, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v30);
+	let v31!: Arguments;
+	const args61: [number, number, number, number] = [
 		F64.min(x, y),
 		F64.max(x, y),
 		F64.toRadians(x),
 		F64.recip(x)
 	] satisfies [number, number, number, number];
-	const args60: Argument[] = [
-		Fmt.arg(args59[0], F64.Display.fmt),
-		Fmt.arg(args59[1], F64.Display.fmt),
-		Fmt.arg(args59[2], F64.Display.fmt),
-		Fmt.arg(args59[3], F64.Display.fmt)
-	] satisfies Argument[];
-	v30 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args60, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v30);
-	let v31!: Arguments;
-	const args61: [boolean, boolean, boolean, boolean] = [
-		F64.isInfinite(x),
-		F64.isFinite(x),
-		F64.isNormal(x),
-		F64.isSubnormal(22250738585072014e-324)
-	] satisfies [boolean, boolean, boolean, boolean];
 	const args62: Argument[] = [
-		Fmt.arg(args61[0], Bool.Display.fmt),
-		Fmt.arg(args61[1], Bool.Display.fmt),
-		Fmt.arg(args61[2], Bool.Display.fmt),
-		Fmt.arg(args61[3], Bool.Display.fmt)
+		Fmt.arg(args61[0], F64.Display.fmt),
+		Fmt.arg(args61[1], F64.Display.fmt),
+		Fmt.arg(args61[2], F64.Display.fmt),
+		Fmt.arg(args61[3], F64.Display.fmt)
 	] satisfies Argument[];
 	v31 = Fmt.compose([
 		"",
@@ -1685,18 +1647,21 @@ export function main(): undefined {
 	]);
 	print(v31);
 	let v32!: Arguments;
-	const args63: [boolean, boolean, OrderingType] = [
-		F64.isSignPositive(y),
-		F64.isSignNegative(y),
-		F64.totalCmp(x, y)
-	] satisfies [boolean, boolean, OrderingType];
+	const args63: [boolean, boolean, boolean, boolean] = [
+		F64.isInfinite(x),
+		F64.isFinite(x),
+		F64.isNormal(x),
+		F64.isSubnormal(22250738585072014e-324)
+	] satisfies [boolean, boolean, boolean, boolean];
 	const args64: Argument[] = [
 		Fmt.arg(args63[0], Bool.Display.fmt),
 		Fmt.arg(args63[1], Bool.Display.fmt),
-		Fmt.arg(args63[2], Ordering.Debug.fmt)
+		Fmt.arg(args63[2], Bool.Display.fmt),
+		Fmt.arg(args63[3], Bool.Display.fmt)
 	] satisfies Argument[];
 	v32 = Fmt.compose([
 		"",
+		" ",
 		" ",
 		" ",
 		"\n"
@@ -1733,19 +1698,30 @@ export function main(): undefined {
 			width: null,
 			precision: null,
 			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
 		}
 	]);
 	print(v32);
 	let v33!: Arguments;
-	const args65: [bigint, number, number] = [
-		F64.toBits(x),
-		F64.fromBits(4612811918334230528n),
-		F32.toBits(1.5)
-	] satisfies [bigint, number, number];
+	const args65: [boolean, boolean, OrderingType] = [
+		F64.isSignPositive(y),
+		F64.isSignNegative(y),
+		F64.totalCmp(x, y)
+	] satisfies [boolean, boolean, OrderingType];
 	const args66: Argument[] = [
-		Fmt.arg(args65[0], U64.Display.fmt),
-		Fmt.arg(args65[1], F64.Display.fmt),
-		Fmt.arg(args65[2], U32.Display.fmt)
+		Fmt.arg(args65[0], Bool.Display.fmt),
+		Fmt.arg(args65[1], Bool.Display.fmt),
+		Fmt.arg(args65[2], Ordering.Debug.fmt)
 	] satisfies Argument[];
 	v33 = Fmt.compose([
 		"",
@@ -1789,15 +1765,15 @@ export function main(): undefined {
 	]);
 	print(v33);
 	let v34!: Arguments;
-	const args67: [number, number, number] = [
-		F64.abs(x),
-		F64.signum(y),
-		F64.powi(x, 3)
-	] satisfies [number, number, number];
+	const args67: [bigint, number, number] = [
+		F64.toBits(x),
+		F64.fromBits(4612811918334230528n),
+		F32.toBits(1.5)
+	] satisfies [bigint, number, number];
 	const args68: Argument[] = [
-		Fmt.arg(args67[0], F64.Display.fmt),
+		Fmt.arg(args67[0], U64.Display.fmt),
 		Fmt.arg(args67[1], F64.Display.fmt),
-		Fmt.arg(args67[2], F64.Display.fmt)
+		Fmt.arg(args67[2], U32.Display.fmt)
 	] satisfies Argument[];
 	v34 = Fmt.compose([
 		"",
@@ -1840,23 +1816,19 @@ export function main(): undefined {
 		}
 	]);
 	print(v34);
-	const byte: number = 113;
 	let v35!: Arguments;
-	const args69: [boolean, boolean, number, boolean] = [
-		Ascii.isAsciiLowercase(byte),
-		Ascii.isAsciiDigit(byte),
-		Ascii.toAsciiUppercase(byte),
-		Ascii.eqIgnoreAsciiCase(byte, 81)
-	] satisfies [boolean, boolean, number, boolean];
+	const args69: [number, number, number] = [
+		F64.abs(x),
+		F64.signum(y),
+		F64.powi(x, 3)
+	] satisfies [number, number, number];
 	const args70: Argument[] = [
-		Fmt.arg(args69[0], Bool.Display.fmt),
-		Fmt.arg(args69[1], Bool.Display.fmt),
-		Fmt.arg(args69[2], U8.Display.fmt),
-		Fmt.arg(args69[3], Bool.Display.fmt)
+		Fmt.arg(args69[0], F64.Display.fmt),
+		Fmt.arg(args69[1], F64.Display.fmt),
+		Fmt.arg(args69[2], F64.Display.fmt)
 	] satisfies Argument[];
 	v35 = Fmt.compose([
 		"",
-		" ",
 		" ",
 		" ",
 		"\n"
@@ -1893,33 +1865,26 @@ export function main(): undefined {
 			width: null,
 			precision: null,
 			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
 		}
 	]);
 	print(v35);
+	const byte: number = 113;
 	let v36!: Arguments;
-	const args71: [boolean, boolean, boolean] = [
-		Ascii.isAsciiPunctuation(byte),
-		Ascii.isAsciiHexdigit(byte),
-		Ascii.isAsciiWhitespace(byte)
-	] satisfies [boolean, boolean, boolean];
+	const args71: [boolean, boolean, number, boolean] = [
+		Ascii.isAsciiLowercase(byte),
+		Ascii.isAsciiDigit(byte),
+		Ascii.toAsciiUppercase(byte),
+		Ascii.eqIgnoreAsciiCase(byte, 81)
+	] satisfies [boolean, boolean, number, boolean];
 	const args72: Argument[] = [
 		Fmt.arg(args71[0], Bool.Display.fmt),
 		Fmt.arg(args71[1], Bool.Display.fmt),
-		Fmt.arg(args71[2], Bool.Display.fmt)
+		Fmt.arg(args71[2], U8.Display.fmt),
+		Fmt.arg(args71[3], Bool.Display.fmt)
 	] satisfies Argument[];
 	v36 = Fmt.compose([
 		"",
+		" ",
 		" ",
 		" ",
 		"\n"
@@ -1956,45 +1921,77 @@ export function main(): undefined {
 			width: null,
 			precision: null,
 			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
 		}
 	]);
 	print(v36);
-	const converted: Result<number, TryFromIntError> = U8.tryCast(300, "i32");
-	const fits: Result<number, TryFromIntError> = U8.tryCast(200, "i32");
 	let v37!: Arguments;
-	const args73: [boolean, Result<number, TryFromIntError>] = [Result.isErr(converted), fits] satisfies [boolean, Result<number, TryFromIntError>];
-	const args74: Argument[] = [Fmt.arg(args73[0], Bool.Debug.fmt), Fmt.arg(args73[1], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
+	const args73: [boolean, boolean, boolean] = [
+		Ascii.isAsciiPunctuation(byte),
+		Ascii.isAsciiHexdigit(byte),
+		Ascii.isAsciiWhitespace(byte)
+	] satisfies [boolean, boolean, boolean];
+	const args74: Argument[] = [
+		Fmt.arg(args73[0], Bool.Display.fmt),
+		Fmt.arg(args73[1], Bool.Display.fmt),
+		Fmt.arg(args73[2], Bool.Display.fmt)
+	] satisfies Argument[];
 	v37 = Fmt.compose([
 		"",
 		" ",
+		" ",
 		"\n"
-	], args74, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
+	], args74, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
 	print(v37);
+	const converted: ResultType<number, TryFromIntErrorType> = U8.tryCast(300, "i32");
+	const fits: ResultType<number, TryFromIntErrorType> = U8.tryCast(200, "i32");
 	let v38!: Arguments;
-	const args75: [Option<number>, Option<number>] = [Option.boolThen(true, (): number => {
-		return I32.pow(a, 2);
-	}), false ? some(4) : null] satisfies [Option<number>, Option<number>];
-	const args76: Argument[] = [Fmt.arg(args75[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args75[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	const args75: [boolean, ResultType<number, TryFromIntErrorType>] = [Result.isErr(converted), fits] satisfies [boolean, ResultType<number, TryFromIntErrorType>];
+	const args76: Argument[] = [Fmt.arg(args75[0], Bool.Debug.fmt), Fmt.arg(args75[1], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v38 = Fmt.compose([
 		"",
 		" ",
@@ -2021,27 +2018,58 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v38);
-	const order: OrderingType = I32.Ord.cmp(3, 4);
 	let v39!: Arguments;
-	const args77: [boolean, boolean, boolean, boolean] = [
+	const args77: [OptionType<number>, OptionType<number>] = [Option.boolThen(true, (): number => {
+		return I32.pow(a, 2);
+	}), false ? some(4) : null] satisfies [OptionType<number>, OptionType<number>];
+	const args78: Argument[] = [Fmt.arg(args77[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args77[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v39 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args78, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v39);
+	const order: OrderingType = I32.Ord.cmp(3, 4);
+	let v40!: Arguments;
+	const args79: [boolean, boolean, boolean, boolean] = [
 		Ordering.isNe(order),
 		Ordering.isLe(order),
 		Ordering.isGt(Ordering.reverse(order)),
 		Ordering.isEq(order)
 	] satisfies [boolean, boolean, boolean, boolean];
-	const args78: Argument[] = [
-		Fmt.arg(args77[0], Bool.Display.fmt),
-		Fmt.arg(args77[1], Bool.Display.fmt),
-		Fmt.arg(args77[2], Bool.Display.fmt),
-		Fmt.arg(args77[3], Bool.Display.fmt)
+	const args80: Argument[] = [
+		Fmt.arg(args79[0], Bool.Display.fmt),
+		Fmt.arg(args79[1], Bool.Display.fmt),
+		Fmt.arg(args79[2], Bool.Display.fmt),
+		Fmt.arg(args79[3], Bool.Display.fmt)
 	] satisfies Argument[];
-	v39 = Fmt.compose([
+	v40 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args78, [
+	], args80, [
 		{
 			arg: 0,
 			fill: " ",
@@ -2087,61 +2115,14 @@ export function main(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v39);
-	let v40!: Arguments;
-	const args79: [number, number] = [Cmp.maxBy(3, 9, (left: number, right: number): OrderingType => {
+	print(v40);
+	let v41!: Arguments;
+	const args81: [number, number] = [Cmp.maxBy(3, 9, (left: number, right: number): OrderingType => {
 		return I32.Ord.cmp(left, right);
 	}), Cmp.minByKey(-3, 2, (value: number): number => {
 		return I32.abs(value);
 	}, I32.PartialOrd)] satisfies [number, number];
-	const args80: Argument[] = [Fmt.arg(args79[0], I32.Display.fmt), Fmt.arg(args79[1], I32.Display.fmt)] satisfies Argument[];
-	v40 = Fmt.compose([
-		"",
-		" ",
-		"\n"
-	], args80, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v40);
-	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_310196), void 0, {
-		size: 8,
-		align: 8,
-		copy: true,
-		freeze: true,
-		name: "f64",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_310210), void 0, {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	let v41!: Arguments;
-	const args81: [number[], number[]] = [rounded, magnitudes] satisfies [number[], number[]];
-	const args82: Argument[] = [Fmt.arg(args81[0], Vec.Debug(F64.Debug).fmt), Fmt.arg(args81[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	const args82: Argument[] = [Fmt.arg(args81[0], I32.Display.fmt), Fmt.arg(args81[1], I32.Display.fmt)] satisfies Argument[];
 	v41 = Fmt.compose([
 		"",
 		" ",
@@ -2168,17 +2149,66 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v41);
+	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_319009), void 0, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "f64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_319023), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v42!: Arguments;
+	const args83: [number[], number[]] = [rounded, magnitudes] satisfies [number[], number[]];
+	const args84: Argument[] = [Fmt.arg(args83[0], Vec.Debug(F64.Debug).fmt), Fmt.arg(args83[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v42 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args84, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v42);
 	return;
 }
-const pointed$[crate]_310196: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+const pointed$[crate]_319009: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.ceil(argument0_);
 };
-Island.registerValue("[crate]:310196", pointed$[crate]_310196);
-const pointed$[crate]_310210: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+Island.registerValue("[crate]:319009", pointed$[crate]_319009);
+const pointed$[crate]_319023: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_2: number): number => {
 	return I32.abs(argument0_2);
 };
-Island.registerValue("[crate]:310210", pointed$[crate]_310210);
+Island.registerValue("[crate]:319023", pointed$[crate]_319023);

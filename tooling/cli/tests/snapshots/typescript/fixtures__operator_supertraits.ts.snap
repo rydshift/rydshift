@@ -1,0 +1,13 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { run } from "./operator_supertraits/operators.ts";
+import { run as run2 } from "./operator_supertraits/ranges.ts";
+import { run as run3 } from "./operator_supertraits/views.ts";
+export function main(): undefined {
+	run();
+	run2();
+	run3();
+	return;
+}

@@ -1,0 +1,634 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_borrowing_records {
+        public enum Reference<T> {
+            case Borrowed(T)
+            case Copied(T)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Borrowed = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Copied = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Borrowed = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Copied = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Borrowed_0: T {
+                get {
+                    if case .Borrowed(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Borrowed(_) = self {
+                        self = .Borrowed(newValue)
+                    }
+                }
+            }
+
+            public var _Copied_0: T {
+                get {
+                    if case .Copied(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Copied(_) = self {
+                        self = .Copied(newValue)
+                    }
+                }
+            }
+        }
+
+        public enum impl0<T, Witness1: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == T, DropT.Value == T {
+            public typealias Value = crate.crossed_borrowing_records.Reference<T>
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Reference<T>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.crossed_borrowing_records.Reference<T> = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        let __self_0: T = value._Borrowed_0
+                        let value_1: T = __self_0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness1.fmt(value_1, formatter)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Borrowed"), [RydshiftMirror.DynDebug(called_closure_0)])
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0_1: T = value._Copied_0
+                        let value_2: T = __self_0_1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try Witness1.fmt(value_2, formatter_1)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Copied"), [RydshiftMirror.DynDebug(called_closure_1)])
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public static func read_text(_ input: RydshiftMirror.Str, _ scratch: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Reference<RydshiftMirror.Str> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.text.encode(input, &writer)
+            try RydshiftMirror.IslandCodecs.string.encode(scratch, &writer)
+            func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
+                _ = scratch.replace(with: try RydshiftMirror.IslandCodecs.string.decode(&changed))
+            }
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_969()
+            }
+            var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            let value: crate.crossed_borrowing_records.Reference<RydshiftMirror.Str> = try { () -> RydshiftMirror.IslandCodec<crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>> in
+                func encode0(_ value: crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .Borrowed(let field0) = value {
+                        writer.variant((0 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.text.encode(field0, &writer)
+                        return
+                    }
+                    if case .Copied(let field0) = value {
+                        writer.variant((1 as Swift.UInt32))
+                        try RydshiftMirror.IslandCodecs.text.encode(field0, &writer)
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode0(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Reference<RydshiftMirror.Str> {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.text.decode(&reader)
+                        return crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>.Borrowed(field0)
+                    }
+                    if index == (1 as Swift.UInt32) {
+                        let field0 = try RydshiftMirror.IslandCodecs.text.decode(&reader)
+                        return crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>.Copied(field0)
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode0, decode: decode0)
+            }().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public struct Rules {
+            public var names: Swift.ArraySlice<Swift.UInt16>
+
+            public var message: Swift.Optional<RydshiftMirror.Str>
+
+            public var limit: Swift.UInt8
+
+            public init(names: Swift.ArraySlice<Swift.UInt16>, message: Swift.Optional<RydshiftMirror.Str>, limit: Swift.UInt8) {
+                self.names = names
+                self.message = message
+                self.limit = limit
+            }
+        }
+
+        public enum impl1: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Rules
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Rules, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.ArraySlice<Swift.UInt16> = this.names
+                let value_1: Swift.Optional<RydshiftMirror.Str> = this.message
+                let value_2: Swift.UInt8 = this.limit
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Slices<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_1, formatter_1)
+                }
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_2, formatter_2)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Rules"), [(RydshiftMirror.Str("names"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("message"), RydshiftMirror.DynDebug(called_closure_1)), (RydshiftMirror.Str("limit"), RydshiftMirror.DynDebug(called_closure_2))])
+            }
+        }
+
+        public enum impl3: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.crossed_borrowing_records.Rules
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Rules, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Rules {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.crossed_borrowing_records.Rules) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Rules {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Rules, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Rules {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Rules) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Rules {
+                return this
+            }
+        }
+
+        public enum impl4: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.crossed_borrowing_records.Rules
+
+            public static func copy(_ value: crate.crossed_borrowing_records.Rules) -> crate.crossed_borrowing_records.Rules {
+                return crate.crossed_borrowing_records.Rules(names: value.names, message: value.message, limit: value.limit)
+            }
+        }
+
+        public struct Labelled {
+            public var _0: RydshiftMirror.Str
+
+            public var _1: Swift.Int32
+
+            public init(_ _0: RydshiftMirror.Str, _ _1: Swift.Int32) {
+                self._0 = _0
+                self._1 = _1
+            }
+        }
+
+        public enum impl5: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Labelled
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Labelled, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this._0
+                let value_1: Swift.Int32 = this._1
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Labelled"), [RydshiftMirror.DynDebug(called_closure_0), RydshiftMirror.DynDebug(called_closure_1)])
+            }
+        }
+
+        public enum impl7: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.crossed_borrowing_records.Labelled
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Labelled, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Labelled {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.crossed_borrowing_records.Labelled) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Labelled {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Labelled, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Labelled {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_borrowing_records.Labelled) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Labelled {
+                return this
+            }
+        }
+
+        public enum impl8: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.crossed_borrowing_records.Labelled
+
+            public static func copy(_ value: crate.crossed_borrowing_records.Labelled) -> crate.crossed_borrowing_records.Labelled {
+                return crate.crossed_borrowing_records.Labelled(value._0, value._1)
+            }
+        }
+
+        public struct Pair {
+            public var left: RydshiftMirror.Str
+
+            public var right: Swift.ArraySlice<RydshiftMirror.RustString>
+
+            public init(left: RydshiftMirror.Str, right: Swift.ArraySlice<RydshiftMirror.RustString>) {
+                self.left = left
+                self.right = right
+            }
+        }
+
+        public enum impl9: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Pair
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Pair, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Str = this.left
+                let value_1: Swift.ArraySlice<RydshiftMirror.RustString> = this.right
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Slices<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Pair"), [(RydshiftMirror.Str("left"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("right"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum Shape {
+            case Empty
+            case Named(RydshiftMirror.Str, crate.crossed_borrowing_records.Rules)
+            case Sized(width: Swift.UInt32, label: Swift.Optional<RydshiftMirror.Str>)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Named = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Sized = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Empty = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Named = self {
+                        return (1 as Swift.Int)
+                    }
+                    if case .Sized = self {
+                        return (2 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Named_0: RydshiftMirror.Str {
+                get {
+                    if case .Named(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Named(_, let field1) = self {
+                        self = .Named(newValue, field1)
+                    }
+                }
+            }
+
+            public var _Named_1: crate.crossed_borrowing_records.Rules {
+                get {
+                    if case .Named(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Named(let field0, _) = self {
+                        self = .Named(field0, newValue)
+                    }
+                }
+            }
+
+            public var _Sized_width: Swift.UInt32 {
+                get {
+                    if case .Sized(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Sized(_, let field1) = self {
+                        self = .Sized(width: newValue, label: field1)
+                    }
+                }
+            }
+
+            public var _Sized_label: Swift.Optional<RydshiftMirror.Str> {
+                get {
+                    if case .Sized(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Sized(let field0, _) = self {
+                        self = .Sized(width: field0, label: newValue)
+                    }
+                }
+            }
+        }
+
+        public enum impl10: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Shape
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Shape, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.crossed_borrowing_records.Shape = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        return try f.writeStr(RydshiftMirror.Str("Empty"))
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0: RydshiftMirror.Str = value._Named_0
+                        let __self_1: crate.crossed_borrowing_records.Rules = value._Named_1
+                        let value_1: RydshiftMirror.Str = __self_0
+                        let value_2: crate.crossed_borrowing_records.Rules = __self_1
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Str.Debug.fmt(value_1, formatter)
+                        }
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.crossed_borrowing_records.impl1.fmt(value_2, formatter_1)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Named"), [RydshiftMirror.DynDebug(called_closure_0), RydshiftMirror.DynDebug(called_closure_1)])
+                    }
+                    block_3: do {
+                        if !(value._variant == (2 as Swift.Int)) {
+                            break block_3
+                        }
+                        let __self_0_1: Swift.UInt32 = value._Sized_width
+                        let __self_1_1: Swift.Optional<RydshiftMirror.Str> = value._Sized_label
+                        let value_3: Swift.UInt32 = __self_0_1
+                        let value_4: Swift.Optional<RydshiftMirror.Str> = __self_1_1
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_3, formatter_2)
+                        }
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_4, formatter_3)
+                        }
+                        return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Sized"), [(RydshiftMirror.Str("width"), RydshiftMirror.DynDebug(called_closure_2)), (RydshiftMirror.Str("label"), RydshiftMirror.DynDebug(called_closure_3))])
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public struct Measured<U> {
+            public var text: RydshiftMirror.Str
+
+            public var unit: RydshiftMirror.PhantomData
+
+            public init(text: RydshiftMirror.Str, unit: RydshiftMirror.PhantomData) {
+                self.text = text
+                self.unit = unit
+            }
+        }
+
+        public struct Metres {
+            public init() {
+            }
+        }
+
+        public struct Limits {
+            public var names: RydshiftMirror.Vec<RydshiftMirror.RustString>
+
+            public var cap: Swift.UInt32
+
+            public init(names: RydshiftMirror.Vec<RydshiftMirror.RustString>, cap: Swift.UInt32) {
+                self.names = names
+                self.cap = cap
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.crossed_borrowing_records.impl12.drop(&place)
+            }
+        }
+
+        public enum impl11: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Limits
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Limits, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Vec<RydshiftMirror.RustString> = this.names
+                let value_1: Swift.UInt32 = this.cap
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Limits"), [(RydshiftMirror.Str("names"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("cap"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum impl12 {
+            public typealias Value = crate.crossed_borrowing_records.Limits
+
+            public static func drop(_ this: inout crate.crossed_borrowing_records.Limits) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(this.names.len)
+                    let value_1: Swift.UInt = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("limits of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" dropped\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Finding {
+            public var field: RydshiftMirror.RustString
+
+            public var kind: RydshiftMirror.Str
+
+            public init(field: RydshiftMirror.RustString, kind: RydshiftMirror.Str) {
+                self.field = field
+                self.kind = kind
+            }
+        }
+
+        public enum impl13: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_borrowing_records.Finding
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Finding, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.RustString = this.field
+                let value_1: RydshiftMirror.Str = this.kind
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Finding"), [(RydshiftMirror.Str("field"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("kind"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public struct Table<Cells> {
+            public var cells: Cells
+
+            public var stride: Swift.UInt8
+
+            public init(cells: Cells, stride: Swift.UInt8) {
+                self.cells = cells
+                self.stride = stride
+            }
+
+            public static func _drop<DropCells: RydshiftMirror.DropGlue>(_ value: Self, _ dropCells: DropCells.Type) throws(RydshiftMirror.Panic) -> () where DropCells.Value == Cells {
+                try DropCells.drop(value.cells)
+            }
+        }
+
+        public enum impl14<Cells, Witness1: RydshiftMirror.DebugWitness, DropCells: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == Cells, DropCells.Value == Cells {
+            public typealias Value = crate.crossed_borrowing_records.Table<Cells>
+
+            public static func fmt(_ this: crate.crossed_borrowing_records.Table<Cells>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Cells = this.cells
+                let value_1: Swift.UInt8 = this.stride
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try Witness1.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Table"), [(RydshiftMirror.Str("cells"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("stride"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public struct Indices {
+            public var _handle: RydshiftMirror.IslandHandle
+
+            public init(_handle: RydshiftMirror.IslandHandle) {
+                self._handle = _handle
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try RydshiftMirror.Island.release(crate._islandEntries, value._handle, rydshift_lib_testground_islands_drop_1017)
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_borrowing_records.Indices> {
+                func encode(_ value: crate.crossed_borrowing_records.Indices, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try RydshiftMirror.IslandCodecs.handle.encode(value._handle, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Indices {
+                    return crate.crossed_borrowing_records.Indices(_handle: try RydshiftMirror.IslandCodecs.handle.decode(&reader))
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public static func indices(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Indices {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1018()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: crate.crossed_borrowing_records.Indices = try crate.crossed_borrowing_records.Indices._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public enum impl15: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.crossed_borrowing_records.Indices
+
+            public typealias Item = (Swift.UInt, RydshiftMirror.Str)
+
+            public static func _dropItem(_ dropped: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.crossed_borrowing_records.Indices) throws(RydshiftMirror.Panic) -> () {
+                try crate.crossed_borrowing_records.Indices._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.crossed_borrowing_records.Indices>) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, RydshiftMirror.Str)> {
+                return try Self.next(&this.value)
+            }
+
+            public static func next(_ this: inout crate.crossed_borrowing_records.Indices) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, RydshiftMirror.Str)> {
+                var writer = RydshiftMirror.Island.begin()
+                try crate.crossed_borrowing_records.Indices._islandCodec().encode(this, &writer)
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_testground_islands_island_1021()
+                }
+                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+                let value: Swift.Optional<(Swift.UInt, RydshiftMirror.Str)> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.usize, RydshiftMirror.IslandCodecs.text)).decode(&reader)
+                try reader.finish()
+                return value
+            }
+        }
+
+        public static func remaining(_ indices: crate.crossed_borrowing_records.Indices) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_borrowing_records.Indices._islandCodec().encode(indices, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1022()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: Swift.UInt = try RydshiftMirror.IslandCodecs.usize.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1023()
+            }
+            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+        }
+    }
+}

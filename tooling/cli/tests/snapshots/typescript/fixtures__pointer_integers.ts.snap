@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Isize, U8, U64, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, panicLiteral, Range, ref, ParseIntError, TryFromIntError, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, SliceMut, AtomicType } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, SliceMut, RustStringType, AtomicType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/pointer_integers.rs", 15, 6);
 const panicSite1 = Location.at("tooling/fixtures/src/pointer_integers.rs", 23, 16);
 const panicSite2 = Location.at("tooling/fixtures/src/pointer_integers.rs", 24, 20);
@@ -109,18 +109,18 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: number | bigint;
-	let patternValue: Result<number | bigint, ParseIntError> = Usize.fromStr("9007199254740995");
+	let patternValue: ResultType<number | bigint, ParseIntErrorType> = Usize.fromStr("9007199254740995");
 	let matched: boolean = false;
 	let value!: number | bigint;
 	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
 		matched = true;
 		v4 = value;
 	}
-	let error!: ParseIntError;
+	let error!: ParseIntErrorType;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		matched = true;
 		let v5!: Arguments;
-		const args7: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args7: [ParseIntErrorType] = [error] satisfies [ParseIntErrorType];
 		const args8: Argument[] = [Fmt.arg(args7[0], ParseIntError.Display.fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["", "\n"], args8, [{
 			arg: 0,
@@ -141,18 +141,18 @@ export function main(): undefined {
 	}
 	const parsed: number | bigint = v4;
 	let v6!: bigint;
-	let patternValue2: Result<bigint, TryFromIntError> = U64.tryCast(parsed, "usize");
+	let patternValue2: ResultType<bigint, TryFromIntErrorType> = U64.tryCast(parsed, "usize");
 	let matched2: boolean = false;
 	let value2!: bigint;
 	if (!matched2 && true && patternValue2.ok && (value2 = patternValue2.value, true)) {
 		matched2 = true;
 		v6 = value2;
 	}
-	let error2!: TryFromIntError;
+	let error2!: TryFromIntErrorType;
 	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
 		matched2 = true;
 		let v7!: Arguments;
-		const args9: [TryFromIntError] = [error2] satisfies [TryFromIntError];
+		const args9: [TryFromIntErrorType] = [error2] satisfies [TryFromIntErrorType];
 		const args10: Argument[] = [Fmt.arg(args9[0], TryFromIntError.Display.fmt)] satisfies Argument[];
 		v7 = Fmt.compose(["", "\n"], args10, [{
 			arg: 0,
@@ -220,15 +220,15 @@ export function main(): undefined {
 		print(v9);
 	}
 	print(Fmt.compose(["\n"], [], []));
-	let text2: RustString = RustString.from("exact");
-	const string_: Ref<RustString> = ref(() => {
+	let text2: RustStringType = RustString.from("exact");
+	const string_: Ref<RustStringType> = ref(() => {
 		return text2;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text2 = value4;
 	});
 	string_.v = RustString.truncate(string_.v, IntegerCrossing.narrowCountHybrid(Usize.add(safe, 1, panicSite5)), panicSite6);
 	let v10!: Arguments;
-	const args15: [RustString] = [text2] satisfies [RustString];
+	const args15: [RustStringType] = [text2] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,

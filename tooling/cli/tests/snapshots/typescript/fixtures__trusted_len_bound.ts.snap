@@ -1,32 +1,32 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, unwinding, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RangeType, Ref, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trusted_len_bound.rs", 11, 11);
 function counted<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
-	readonly next: (iterator: Items, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Items, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Items, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Items, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: Items, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Items, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: Items, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: Items) => void): number | bigint {
@@ -60,9 +60,9 @@ function counted<
 function frozen<Value>(value: Value, dictionary2: {
 	readonly clone: (value: Value) => Value;
 }, dictionary3: {
-	readonly clone: (value: Value, at?: Location) => Value;
+	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
-	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 }): [Value, Value] {
 	return [dictionary2.clone(value), dictionary2.clone(value)] satisfies [Value, Value];
 }
@@ -92,10 +92,10 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint, [number, number], string, string] = [
 		counted(Range.new<number>(2, 7), {
-			next: (iterator: Range<number>) => {
+			next: (iterator: RangeType<number>) => {
 				return Iter.next(iterator);
 			},
-			sizeHint: (iterator: Range<number>) => {
+			sizeHint: (iterator: RangeType<number>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 					return IntegerCrossing.wideHybrid(crossed);
 				}, (crossed2) => {

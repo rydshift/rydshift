@@ -580,23 +580,23 @@ extension crate {
         public protocol Associated {
             associatedtype Value
 
-            associatedtype _Associated8065_Value
+            associatedtype _Associated8439_Value
 
-            static func _drop_Associated8065_Value(_ param0: _Associated8065_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated8439_Value(_ param0: _Associated8439_Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func value() throws(RydshiftMirror.Panic) -> Self._Associated8065_Value
+            static func value() throws(RydshiftMirror.Panic) -> Self._Associated8439_Value
         }
 
-        public enum Associated__Associated8065_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated8065_Value
+        public enum Associated__Associated8439_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated8439_Value
 
-            public static func drop(_ value: Witness._Associated8065_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated8065_Value(value)
+            public static func drop(_ value: Witness._Associated8439_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated8439_Value(value)
             }
         }
 
-        public protocol Object_Associated<_Associated8065_Value>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated8065_Value
+        public protocol Object_Associated<_Associated8439_Value>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated8439_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -617,7 +617,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8065_Value = ObjectImplWitness._Associated8065_Value
+                public typealias _Associated8439_Value = ObjectImplWitness._Associated8439_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -641,7 +641,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8065_Value = ObjectImplWitness._Associated8065_Value
+                public typealias _Associated8439_Value = ObjectImplWitness._Associated8439_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -665,7 +665,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8065_Value = ObjectImplWitness._Associated8065_Value
+                public typealias _Associated8439_Value = ObjectImplWitness._Associated8439_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -679,13 +679,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.trait_values.Associated where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.trait_values.Object_Associated<ObjectAssociated0>
 
-                public typealias _Associated8065_Value = ObjectAssociated0
+                public typealias _Associated8439_Value = ObjectAssociated0
 
-                public static func _drop_Associated8065_Value(_ param0: _Associated8065_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated8439_Value(_ param0: _Associated8439_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated8065_Value {
+                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated8439_Value {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -694,9 +694,9 @@ extension crate {
         public enum impl18: crate.trait_values.Associated {
             public typealias Value = ()
 
-            public typealias _Associated8065_Value = Swift.UInt8
+            public typealias _Associated8439_Value = Swift.UInt8
 
-            public static func _drop_Associated8065_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated8439_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -1858,7 +1858,7 @@ extension crate {
                                         try RydshiftMirror.Io.print(value_29)
                                     }
                                     let called_closure_15: (crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.trait_values.Selected<Swift.UInt8>.incremented
-                                    let incremented: RydshiftMirror.FnPointer<(crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8115 }", []), called_closure_15)
+                                    let incremented: RydshiftMirror.FnPointer<(crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 8489 }", []), called_closure_15)
                                     do {
                                         var value_34: RydshiftMirror.Arguments
                                         let value_36: Swift.UInt8 = try crate.trait_values.Selected<Swift.UInt8>.incremented(crate.trait_values.Selected<Swift.UInt8>((4 as Swift.UInt8)))
@@ -1890,7 +1890,7 @@ extension crate {
                                     }
                                     do {
                                         var value_45: RydshiftMirror.Arguments
-                                        let args_8: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.trait_values.ConstSelected._output_ConstImpl8119(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8119, try crate.trait_values.ConstSelected._output_ConstImpl8122(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8122)
+                                        let args_8: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.trait_values.ConstSelected._output_ConstImpl8493(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8493, try crate.trait_values.ConstSelected._output_ConstImpl8496(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8496)
                                         let value_46: Swift.UInt = args_8.0
                                         let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_46, formatter_19)
@@ -2126,6 +2126,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2135,7 +2139,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9874854608033395372, high: 14604192160475942554)
+                return RydshiftMirror.TypeId(low: 7577179420477745748, high: 16090154253069997691)
             }
         }
 
@@ -2146,6 +2150,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2170,6 +2178,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2179,7 +2191,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
 
@@ -2192,6 +2204,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
             }
@@ -2201,7 +2217,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9268541786975365864, high: 197835355610724612)
+                return RydshiftMirror.TypeId(low: 487081080389809115, high: 1813050206287566512)
             }
         }
 
@@ -2212,6 +2228,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2236,6 +2256,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2256,6 +2280,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2280,6 +2308,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2289,7 +2321,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15955036424522493106, high: 16859820975201939843)
+                return RydshiftMirror.TypeId(low: 4597985432930015022, high: 10047084691521093126)
             }
         }
 
@@ -2300,6 +2332,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2322,6 +2358,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2389,21 +2429,21 @@ extension crate.trait_values.Selected where T == Swift.UInt16 {
 }
 
 extension crate.trait_values.ConstSelected {
-    public static func _output_ConstImpl8119() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8119
+    public static func _output_ConstImpl8493() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8493
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8119: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8493: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (10 as Swift.UInt)
     })
 }
 
 extension crate.trait_values.ConstSelected {
-    public static func _output_ConstImpl8122() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8122
+    public static func _output_ConstImpl8496() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8496
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8122: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8496: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (20 as Swift.UInt)
     })
 }

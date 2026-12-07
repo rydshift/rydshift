@@ -34,7 +34,7 @@ const panicSite24 = Location.at("tooling/testground/src/items.rs", 340, 5);
 const panicSite25 = Location.at("tooling/testground/src/items.rs", 387, 9);
 const panicSite26 = Location.at("tooling/testground/src/items.rs", 420, 5);
 const panicSite27 = Location.at("tooling/testground/src/items.rs", 456, 26);
-type ItemsPoint = {
+export type ItemsPoint = {
 	x: number;
 	y: number;
 };
@@ -51,7 +51,7 @@ export function clone(self: ItemsPoint): ItemsPoint {
 export function eq(self: ItemsPoint, other: ItemsPoint): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type Frame = {
+export type Frame = {
 	origin: ItemsPoint;
 	size: [number, number];
 	cells: number[];
@@ -88,7 +88,7 @@ export function clone2(self: Frame): Frame {
 		scale: copy.scale
 	} satisfies Frame;
 }
-type Profile = {
+export type Profile = {
 	name: RustStringType;
 	tags: RustStringType[];
 	frame: Frame;
@@ -123,7 +123,7 @@ export function clone3(self: Profile): Profile {
 var ITEMS_ORIGINCell: {
 	v: ItemsPoint;
 } | undefined;
-function ITEMS_ORIGIN(): ItemsPoint {
+export function ITEMS_ORIGIN(): ItemsPoint {
 	if (ITEMS_ORIGINCell === void 0) {
 		ITEMS_ORIGINCell = { v: {
 			x: 0,
@@ -135,7 +135,7 @@ function ITEMS_ORIGIN(): ItemsPoint {
 var UNITCell: {
 	v: Frame;
 } | undefined;
-function UNIT(): Frame {
+export function UNIT(): Frame {
 	if (UNITCell === void 0) {
 		const copy: ItemsPoint = ITEMS_ORIGIN();
 		UNITCell = { v: {
@@ -157,7 +157,7 @@ function UNIT(): Frame {
 var PRIMESCell: {
 	v: number[];
 } | undefined;
-function PRIMES(): number[] {
+export function PRIMES(): number[] {
 	if (PRIMESCell === void 0) {
 		PRIMESCell = { v: [
 			2,
@@ -171,18 +171,19 @@ function PRIMES(): number[] {
 var PAIRCell: {
 	v: [number, string];
 } | undefined;
-function PAIR(): [number, string] {
+export function PAIR(): [number, string] {
 	if (PAIRCell === void 0) {
 		PAIRCell = { v: [7, "seven"] satisfies [number, string] };
 	}
 	return PAIRCell.v;
 }
-function ITEMS_EMPTY(): number[] {
+export function ITEMS_EMPTY(): number[] {
 	return Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -191,7 +192,7 @@ function ITEMS_EMPTY(): number[] {
 var ITEMS_TABLECell: {
 	v: number[];
 } | undefined;
-function ITEMS_TABLE(): number[] {
+export function ITEMS_TABLE(): number[] {
 	if (ITEMS_TABLECell === void 0) {
 		ITEMS_TABLECell = { v: [
 			10,
@@ -205,25 +206,25 @@ function ITEMS_TABLE(): number[] {
 var ITEMS_GREETINGCell: {
 	v: string;
 } | undefined;
-function ITEMS_GREETING(): string {
+export function ITEMS_GREETING(): string {
 	if (ITEMS_GREETINGCell === void 0) {
 		ITEMS_GREETINGCell = { v: "hello" };
 	}
 	return ITEMS_GREETINGCell.v;
 }
-type Meters = {
+export type Meters = {
 	0: number;
 };
-const Meters = { doubled: function(self: Meters): number {
+export const Meters = { doubled: function(self: Meters): number {
 	return I32.mul(self[0], 2, panicSite0);
 } };
 export function fmt4(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
 }
-type Seconds = {
+export type Seconds = {
 	0: number;
 };
-const Seconds = { doubled: function(self: Seconds): number {
+export const Seconds = { doubled: function(self: Seconds): number {
 	return I32.mul(self[0], 2, panicSite1);
 } };
 export function fmt5(self: Seconds, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -271,7 +272,7 @@ export function fmt7(self: Seconds, formatter: FormatterType): ResultType<undefi
 export function eq3(self: Seconds, other: Seconds): boolean {
 	return I32.rem(self[0], 10, panicSite1) === I32.rem(other[0], 10, panicSite1);
 }
-type Palette = {};
+export type Palette = {};
 var BASECell: {
 	v: number[];
 } | undefined;
@@ -297,7 +298,11 @@ export function CORNER(): ItemsPoint {
 	}
 	return CORNERCell.v;
 }
-type Square = {};
+export type ShapeRecord<Self> = {
+	readonly BOUNDS: () => [number, number];
+	readonly START: () => ItemsPoint;
+};
+export type Square = {};
 var BOUNDSCell: {
 	v: [number, number];
 } | undefined;
@@ -319,15 +324,12 @@ export function START(): ItemsPoint {
 	}
 	return STARTCell.v;
 }
-function boundsOf<S>(dictionary1: {
-	readonly BOUNDS: () => [number, number];
-	readonly START: () => ItemsPoint;
-}, drop0?: (value: S) => void): [number, number] {
+export function boundsOf<S>(dictionary1: ShapeRecord<S>, drop0?: (value: S) => void): [number, number] {
 	let bounds: [number, number] = dictionary1.BOUNDS().slice() as [number, number];
 	bounds[0] = U32.add(bounds[0], 1, panicSite2);
 	return bounds;
 }
-function structUpdate(): undefined {
+export function structUpdate(): undefined {
 	const copy: Frame = UNIT();
 	const copy2: ItemsPoint = copy.origin;
 	const base: Frame = {
@@ -492,6 +494,7 @@ function structUpdate(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -650,7 +653,7 @@ function structUpdate(): undefined {
 	print(v8);
 	return;
 }
-function constants(): undefined {
+export function constants(): undefined {
 	const copy: ItemsPoint = ITEMS_ORIGIN();
 	let local: ItemsPoint = {
 		x: copy.x,
@@ -985,10 +988,10 @@ function constants(): undefined {
 	print(v8);
 	return;
 }
-function NO_NAME(): OptionType<RustStringType> {
+export function NO_NAME(): OptionType<RustStringType> {
 	return null;
 }
-function macroImpls(): undefined {
+export function macroImpls(): undefined {
 	const near: Meters = { 0: 12 } satisfies Meters;
 	const far: Meters = { 0: 42 } satisfies Meters;
 	let v!: Arguments;
@@ -1103,7 +1106,7 @@ function macroImpls(): undefined {
 	print(v3);
 	return;
 }
-function associated(): undefined {
+export function associated(): undefined {
 	let base: number[] = BASE().slice();
 	Vec.indexMut(base, IntegerCrossing.narrowHybrid(0), panicSite15).v = 0;
 	const copy: ItemsPoint = CORNER();
@@ -1315,7 +1318,7 @@ function associated(): undefined {
 	print(v3);
 	return;
 }
-function nestedOptions(): undefined {
+export function nestedOptions(): undefined {
 	const outer: OptionType<OptionType<number>> = some(some(1));
 	let copy: OptionType<OptionType<number>> = outer;
 	let inner!: Ref<OptionType<number>>;
@@ -1368,7 +1371,7 @@ function nestedOptions(): undefined {
 		other = value3;
 	});
 	if (true && patternValue2.v !== null && true && unwrapSome<OptionType<number>>(patternValue2.v) !== null && (number_ = ref(() => {
-		return unwrapSome<number>(unwrapSome<OptionType<number>>(patternValue2.v));
+		return unwrapSome(unwrapSome<OptionType<number>>(patternValue2.v));
 	}, (value4: number) => {
 		return patternValue2.v = some(some(value4));
 	}), true)) {
@@ -1405,7 +1408,7 @@ function nestedOptions(): undefined {
 	print(v2);
 	return;
 }
-function itemsSection(): undefined {
+export function itemsSection(): undefined {
 	structUpdate();
 	constants();
 	macroImpls();
@@ -1416,7 +1419,7 @@ function itemsSection(): undefined {
 var LIMITCell: {
 	v: number;
 } | undefined;
-function LIMIT(): number {
+export function LIMIT(): number {
 	if (LIMITCell === void 0) {
 		LIMITCell = { v: 10 };
 	}
@@ -1425,7 +1428,7 @@ function LIMIT(): number {
 var SQUARECell: {
 	v: number;
 } | undefined;
-function SQUARE(): number {
+export function SQUARE(): number {
 	if (SQUARECell === void 0) {
 		let v!: number;
 		const side: number = 7;
@@ -1437,7 +1440,7 @@ function SQUARE(): number {
 var NAMESCell: {
 	v: string[];
 } | undefined;
-function NAMES(): string[] {
+export function NAMES(): string[] {
 	if (NAMESCell === void 0) {
 		NAMESCell = { v: [
 			"ash",
@@ -1447,12 +1450,13 @@ function NAMES(): string[] {
 	}
 	return NAMESCell.v;
 }
-function CONSTANTS_EMPTY(): number[] {
+export function CONSTANTS_EMPTY(): number[] {
 	return Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1461,20 +1465,20 @@ function CONSTANTS_EMPTY(): number[] {
 var OUT_OF_BOUNDSCell: {
 	v: number | bigint;
 } | undefined;
-function OUT_OF_BOUNDS(): number | bigint {
+export function OUT_OF_BOUNDS(): number | bigint {
 	if (OUT_OF_BOUNDSCell === void 0) {
 		OUT_OF_BOUNDSCell = { v: 4 };
 	}
 	return OUT_OF_BOUNDSCell.v;
 }
-type ConstantsPoint = {
+export type ConstantsPoint = {
 	x: number;
 	y: number;
 };
 export function fmt8(self: ConstantsPoint, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "ConstantsPoint", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function CONSTANTS_ORIGIN(): ConstantsPoint {
+export function CONSTANTS_ORIGIN(): ConstantsPoint {
 	return {
 		x: 0,
 		y: -1
@@ -1483,7 +1487,7 @@ function CONSTANTS_ORIGIN(): ConstantsPoint {
 var CONSTANTS_GREETINGCell: {
 	v: string;
 } | undefined;
-function CONSTANTS_GREETING(): string {
+export function CONSTANTS_GREETING(): string {
 	if (CONSTANTS_GREETINGCell === void 0) {
 		CONSTANTS_GREETINGCell = { v: "hello" };
 	}
@@ -1492,7 +1496,7 @@ function CONSTANTS_GREETING(): string {
 var CONSTANTS_TABLECell: {
 	v: number[];
 } | undefined;
-function CONSTANTS_TABLE(): number[] {
+export function CONSTANTS_TABLE(): number[] {
 	if (CONSTANTS_TABLECell === void 0) {
 		CONSTANTS_TABLECell = { v: [
 			1,
@@ -1503,35 +1507,66 @@ function CONSTANTS_TABLE(): number[] {
 	}
 	return CONSTANTS_TABLECell.v;
 }
-function constantsSection(): undefined {
+export function constantsSection(): undefined {
 	let v!: Arguments;
-	const args: [number, number] = [LIMIT(), SQUARE()] satisfies [number, number];
-	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	const args: [number, number, [number, number, number]] = [
+		LIMIT(),
+		SQUARE(),
+		[
+			18,
+			0,
+			0
+		] satisfies [number, number, number]
+	] satisfies [number, number, [number, number, number]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], I32.Display.fmt),
+		Fmt.arg(args[2], Tuple.Debug<[number, number, number]>([
+			U8.Debug,
+			U8.Debug,
+			U8.Debug
+		]).fmt)
+	] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		" ",
+		" ",
 		"\n"
-	], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
 	print(v);
 	loop: for (const item of NAMES().slice()) {
 		const name: string = item;
@@ -1735,7 +1770,7 @@ function constantsSection(): undefined {
 	print(v7);
 	return;
 }
-function writeAt(values: number[], position: number | bigint): undefined {
+export function writeAt(values: number[], position: number | bigint): undefined {
 	Vec.indexMut(values, IntegerCrossing.narrowHybrid(position), panicSite23).v = 0;
 	return;
 }
@@ -1847,7 +1882,7 @@ export function clone5(self: Limits): Limits {
 		high: copy.high
 	} satisfies Limits;
 }
-function moded(MODE: Mode): RustStringType {
+export function moded(MODE: Mode): RustStringType {
 	let patternValue: Mode = MODE;
 	let matched: boolean = false;
 	if (!matched && true && patternValue.tag === "Fast") {
@@ -1877,10 +1912,10 @@ function moded(MODE: Mode): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function clamped(value: number, LIMITS: Limits): number {
+export function clamped(value: number, LIMITS: Limits): number {
 	return I32.clamp(value, LIMITS.low, LIMITS.high);
 }
-function paired(PAIR_: [number, boolean]): RustStringType {
+export function paired(PAIR_: [number, boolean]): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [[number, boolean]] = [PAIR_] satisfies [[number, boolean]];
@@ -1899,7 +1934,7 @@ function paired(PAIR_: [number, boolean]): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function listed(LIST: number[]): number {
+export function listed(LIST: number[]): number {
 	return Iter.sum(Iter.map(Vec.iter(LIST), (value: number): number => {
 		return U32.cast(value, "u8");
 	}), U32);
@@ -1920,7 +1955,7 @@ export function eq6(self: Named, other: Named): boolean {
 export function assertFieldsAreEq3(self: Named): undefined {
 	return;
 }
-function named(NAMED: Named): RustStringType {
+export function named(NAMED: Named): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, number] = [NAMED.name, NAMED.level] satisfies [string, number];
@@ -1953,15 +1988,15 @@ function named(NAMED: Named): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function summed(BYTES: number[] | SliceMut<number>): number | bigint {
+export function summed(BYTES: number[] | SliceMut<number>): number | bigint {
 	return Usize.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte2: number): number | bigint => {
 		return Usize.cast(byte2, "u8");
 	}), Usize), IntegerCrossing.wideHybrid(Vec.len(BYTES)), panicSite24);
 }
-function pointed(POINTED: number): number {
+export function pointed(POINTED: number): number {
 	return POINTED;
 }
-function shown(MODE: Mode): RustStringType {
+export function shown(MODE: Mode): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, Mode] = [moded(MODE), MODE] satisfies [RustStringType, Mode];
@@ -1994,7 +2029,7 @@ function shown(MODE: Mode): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function constValuesSection(): undefined {
+export function constValuesSection(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType] = [moded(({ tag: "Fast" } satisfies Mode) as Mode), moded(({
 		tag: "Careful",
@@ -2181,39 +2216,39 @@ function constValuesSection(): undefined {
 	print(v7);
 	return;
 }
-type Scaled = {};
-const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
+export type Scaled = {};
+export const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
 	return I32.mul(value, I32.cast(FACTOR, "i8"), panicSite25);
 } };
-function byte(N: number): number {
+export function byte(N: number): number {
 	return N;
 }
-function signed(N: number): number {
+export function signed(N: number): number {
 	return N;
 }
-function wide(N: bigint): bigint {
+export function wide(N: bigint): bigint {
 	return N;
 }
-function widest(N: bigint): bigint {
+export function widest(N: bigint): bigint {
 	return N;
 }
-function flag(ON: boolean): string {
+export function flag(ON: boolean): string {
 	if (ON) {
 		return "on";
 	} else {
 		return "off";
 	}
 }
-function letter(C: string): string {
+export function letter(C: string): string {
 	return C;
 }
-function text(TEXT: string): string {
+export function text(TEXT: string): string {
 	return TEXT;
 }
-function forwarded(N: number): number {
+export function forwarded(N: number): number {
 	return U16.add(U16.cast(byte(N), "u8"), 1, panicSite26);
 }
-function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
+export function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
 	return [
 		ASSUMPTIONS[0],
 		ASSUMPTIONS[1],
@@ -2221,7 +2256,7 @@ function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, b
 		ASSUMPTIONS[3]
 	] satisfies [boolean, boolean, boolean, boolean];
 }
-function constArgumentsSection(): undefined {
+export function constArgumentsSection(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		byte(3),
@@ -2475,12 +2510,12 @@ function constArgumentsSection(): undefined {
 	print(v8);
 	return;
 }
-function hintsSection(): undefined {
+export function hintsSection(): undefined {
 	print(Fmt.compose(["before\n"], [], []));
 	print(Fmt.compose(["after\n"], [], []));
 	return;
 }
-function indexingSection(): undefined {
+export function indexingSection(): undefined {
 	let v!: Arguments;
 	const args: [number] = [U32.add(value(), 1, panicSite27)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];

@@ -1,0 +1,12 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+export type ConvRecord<Self> = {
+	"one"(arg0: Self): number;
+	"shared"(arg0: Self): number;
+};
+export type ConvObjectRecord<Self> = {
+	"one"(arg0: Self): number;
+	"shared"(arg0: Self): number;
+};

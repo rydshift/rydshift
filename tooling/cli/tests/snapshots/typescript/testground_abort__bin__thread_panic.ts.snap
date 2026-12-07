@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./thread_panic.std-locations.ts";
 import { island } from "./thread_panic.island.ts";
 import { Str, Fmt, print, Process, Island, abortOnPanic } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 abortOnPanic();
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {

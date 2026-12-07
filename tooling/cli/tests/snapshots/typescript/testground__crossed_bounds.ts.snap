@@ -27,23 +27,79 @@ function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_71309(base, by);
+	return closureOf$[crate]_76355(base, by);
 }
-function summing(values: number[]): Remade<{
+export function summing(values: number[]): Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> {
-	return closureOf$[crate]_71316(values);
+	return closureOf$[crate]_76362(values);
 }
-function seven(): number {
+export function seven(): number {
 	return 7;
 }
-function nine(): number {
+export function nine(): number {
 	return 9;
 }
-type Holder<F> = {
+export type ShownRecord<
+	Self,
+	F
+> = {
+	"show"(arg0: Self, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): RustStringType;
+	"paired"(arg0: Self, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"cloned"(arg0: Self, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): F;
+	"copied"(arg0: Self, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"label"(arg0: Self): number;
+};
+export type ShownObjectRecord<
+	Self,
+	F
+> = {
+	"show"(arg0: Self, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): RustStringType;
+	"paired"(arg0: Self, arg1: F, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"cloned"(arg0: Self, dictionary4: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): F;
+	"copied"(arg0: Self, dictionary4: {
+		readonly clone: (value: F) => F;
+	}, dictionary5: {
+		readonly clone: (value: F, at?: LocationType) => F;
+	} & {
+		"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+	}): number;
+	"label"(arg0: Self): number;
+};
+export type Holder<F> = {
 	0: F;
 	1: number;
 };
@@ -199,7 +255,7 @@ export function label<F extends {
 }["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
 	return self[1];
 }
-function shown<F extends {
+export function shown<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -252,7 +308,7 @@ function shown<F extends {
 		"label"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, dictionary2: {
@@ -321,7 +377,7 @@ function shown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(object_);
@@ -377,7 +433,7 @@ function shown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = object_;
@@ -433,7 +489,7 @@ function shown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(s);
@@ -490,7 +546,7 @@ function shown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(object_);
@@ -550,7 +606,7 @@ function shown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(object_);
@@ -661,7 +717,7 @@ function shown<F extends {
 		}
 	}
 }
-function boxedShown<F extends {
+export function boxedShown<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -714,7 +770,7 @@ function boxedShown<F extends {
 		"label"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, dictionary2: {
@@ -780,7 +836,7 @@ function boxedShown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(object_);
@@ -836,7 +892,7 @@ function boxedShown<F extends {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(object_);
@@ -876,7 +932,7 @@ function boxedShown<F extends {
 		}
 	}
 }
-function copied2<F extends {
+export function copied2<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -929,7 +985,7 @@ function copied2<F extends {
 		"label"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, dictionary2: {
@@ -990,7 +1046,7 @@ function copied2<F extends {
 			"label"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
@@ -1046,7 +1102,7 @@ function copied2<F extends {
 			"label"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
@@ -1103,7 +1159,7 @@ function copied2<F extends {
 			"label"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
@@ -1113,7 +1169,7 @@ function copied2<F extends {
 		dyn3.vtable.show(dyn3.data, dictionary3)
 	] satisfies [number, number, RustStringType];
 }
-function labelled<F extends {
+export function labelled<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -1166,7 +1222,7 @@ function labelled<F extends {
 		"label"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, drop0?: (value: F) => void): number {
@@ -1221,13 +1277,13 @@ function labelled<F extends {
 			"label"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
 	return dyn.vtable.label(dyn.data);
 }
-function made<F extends {
+export function made<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, label2: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -1280,7 +1336,7 @@ function made<F extends {
 		"label"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -1339,7 +1395,7 @@ function made<F extends {
 					"label"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -1355,6 +1411,7 @@ function made<F extends {
 					align: 4,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "i32",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1363,6 +1420,7 @@ function made<F extends {
 					hidesNiche: false,
 					copy: false,
 					freeze: [layout0],
+					dropFree: [layout0],
 					name: [
 						"testground::crossed_bounds::Holder<",
 						layout0,
@@ -1422,6 +1480,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1464,6 +1523,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1501,6 +1561,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<testground::crossed_bounds::offset::{{closure}}>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1550,6 +1611,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<fn() -> i32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1593,6 +1655,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<fn() -> i32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1647,6 +1710,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_bounds::Holder<fn() -> i32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1802,7 +1866,7 @@ export function main(): undefined {
 			"label"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = made<{
@@ -1812,6 +1876,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_bounds::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1951,7 +2016,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(given);
@@ -2089,7 +2154,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(given);
@@ -2228,7 +2293,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(given);
@@ -2416,7 +2481,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = made<{
@@ -2432,6 +2497,7 @@ export function main(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "fn() -> i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2571,7 +2637,7 @@ export function main(): undefined {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(copy);
@@ -2711,7 +2777,7 @@ export function main(): undefined {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(copy);
@@ -2757,6 +2823,7 @@ export function main(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2784,6 +2851,7 @@ export function main(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::crossed_bounds::Holder<testground::crossed_bounds::summing::{{closure}}>",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2797,6 +2865,7 @@ export function main(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2947,7 +3016,7 @@ export function main(): undefined {
 							"label"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> | undefined;
@@ -3086,7 +3155,7 @@ export function main(): undefined {
 									"label"(arg0: unknown): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = made<Remade<{
@@ -3096,6 +3165,7 @@ export function main(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3110,6 +3180,7 @@ export function main(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::crossed_bounds::summing::{{closure}}",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3246,7 +3317,7 @@ export function main(): undefined {
 									"label"(arg0: unknown): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(t);
@@ -3372,18 +3443,18 @@ export function impl0<F extends {
 	};
 	return record;
 }
-Island.registerValue("[crate]:2015", seven);
-Island.registerValue("[crate]:2016", nine);
-const closureOf$[crate]_71309 = (base2: number, by2: number): {
+Island.registerValue("[crate]:2264", seven);
+Island.registerValue("[crate]:2265", nine);
+const closureOf$[crate]_76355 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:71309", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:76355", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:71309", Island.of<[number, number]>({
+Island.registerClosure("[crate]:76355", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3391,8 +3462,8 @@ Island.registerClosure("[crate]:71309", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_71309);
-const closureOf$[crate]_71316 = (values2: number[]): Remade<{
+}), closureOf$[crate]_76355);
+const closureOf$[crate]_76362 = (values2: number[]): Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> => {
 	const make = (values3: number[]): Remade<{
@@ -3404,16 +3475,16 @@ const closureOf$[crate]_71316 = (values2: number[]): Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made2: [number[]] = Tuple.Clone<[number[]]>([Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))], [void 0], Location.stdAt(stdSite1)).clone([values3]);
-			return closureOf$[crate]_71316(made2[0]);
+			return closureOf$[crate]_76362(made2[0]);
 		});
 	};
-	return Island.closureMade("[crate]:71316", [values2], make(values2));
+	return Island.closureMade("[crate]:76362", [values2], make(values2));
 };
-Island.registerClosure("[crate]:71316", Island.of<[number[]]>({
+Island.registerClosure("[crate]:76362", Island.of<[number[]]>({
 	encode: (writer, value) => {
 		Island.ownedVec(Island.i32).encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.ownedVec(Island.i32).decode(reader)];
 	}
-}), closureOf$[crate]_71316);
+}), closureOf$[crate]_76362);

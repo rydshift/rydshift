@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, cell, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/boxes.rs", 21, 36);
 const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/boxes.rs", 88, 5);
@@ -49,7 +49,7 @@ type List = {
 } | {
 	readonly tag: "Nil";
 };
-export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: List, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	let __self1!: List;
@@ -91,10 +91,10 @@ function sum(list2: List): number {
 }
 type Tree = {
 	value: number;
-	left: Option<Tree>;
-	right: Option<Tree>;
+	left: OptionType<Tree>;
+	right: OptionType<Tree>;
 };
-export function fmt2(self: Tree, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Tree, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Tree", [
 		"value",
 		"left",
@@ -141,7 +141,7 @@ export function eq(self: Tree, other: Tree): boolean {
 		isEq: false
 	}.eq(self.right, other.right);
 }
-function insert(tree: Option<Tree>, value: number): Option<Tree> {
+function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 	let matched: boolean = false;
 	if (!matched && true && tree === null) {
 		matched = true;
@@ -155,19 +155,19 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 	if (!matched && true && tree !== null && (node = tree, true)) {
 		matched = true;
 		let here!: number;
-		let left!: Option<Tree>;
-		let right!: Option<Tree>;
+		let left!: OptionType<Tree>;
+		let right!: OptionType<Tree>;
 		const patternValue = node;
 		true && (here = patternValue.value, true) && (left = patternValue.left, true) && (right = patternValue.right, true);
 		const c: boolean = value < here;
-		let v3!: [Option<Tree>, Option<Tree>];
+		let v3!: [OptionType<Tree>, OptionType<Tree>];
 		if (c) {
-			v3 = [insert(left, value), right] satisfies [Option<Tree>, Option<Tree>];
+			v3 = [insert(left, value), right] satisfies [OptionType<Tree>, OptionType<Tree>];
 		} else {
-			v3 = [left, insert(right, value)] satisfies [Option<Tree>, Option<Tree>];
+			v3 = [left, insert(right, value)] satisfies [OptionType<Tree>, OptionType<Tree>];
 		}
-		let left2!: Option<Tree>;
-		let right2!: Option<Tree>;
+		let left2!: OptionType<Tree>;
+		let right2!: OptionType<Tree>;
 		const patternValue2 = v3;
 		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true);
 		return some({
@@ -178,7 +178,7 @@ function insert(tree: Option<Tree>, value: number): Option<Tree> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function inOrder(tree: Option<Tree>, into: number[]): undefined {
+function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
 	let node!: Tree;
 	if (true && tree !== null && (node = tree, true)) {
 		inOrder(node.left, into);
@@ -274,6 +274,7 @@ function leaked(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -303,6 +304,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -312,12 +314,13 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let first!: Ref<number>;
-	let patternValue: Option<Ref<number>> = Vec.firstMut(slice);
+	let patternValue: OptionType<Ref<number>> = Vec.firstMut(slice);
 	if (true && patternValue !== null && (first = patternValue, true)) {
 		first.v = 9;
 	}
@@ -341,6 +344,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -350,6 +354,7 @@ function leaked(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -371,20 +376,20 @@ function leaked(): undefined {
 	print(v4);
 	let calls: number = 0;
 	const make = (calls2: number): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
 			calls2 = U32.add(calls2, 1, panicSite2);
 			return calls2;
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite1)).clone([calls2]);
 			return make(made[0]);
 		});
 	};
 	const counting: Ref<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = cell(make(calls));
 	counting.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 	let v5!: Arguments;
@@ -420,7 +425,7 @@ function leaked(): undefined {
 	return;
 }
 function calledTwice(function_: Ref<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number {
 	function_.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
 	return function_.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
@@ -462,7 +467,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let tree: Option<Tree> = null;
+	let tree: OptionType<Tree> = null;
 	loop: for (const item of [
 		5,
 		2,
@@ -479,6 +484,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -499,7 +505,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const copy: Option<Tree> = Option.Clone({ clone: (value: Tree) => {
+	const copy: OptionType<Tree> = Option.Clone({ clone: (value: Tree) => {
 		return impl2.clone(value, Location.stdAt(stdSite0));
 	} }).clone(tree);
 	let v4!: Arguments;
@@ -550,6 +556,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -588,11 +595,11 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<number>, number, [number, string]] = [
+	const args13: [OptionType<number>, number, [number, string]] = [
 		some(3),
 		7,
 		[1, "a"] satisfies [number, string]
-	] satisfies [Option<number>, number, [number, string]];
+	] satisfies [OptionType<number>, number, [number, string]];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args13[1], I32.Display.fmt),
@@ -947,15 +954,15 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: List, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Tree, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Tree, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Tree, _at?: Location) => {
+export const impl2 = { clone: (arg0: Tree, _at?: LocationType): Tree => {
 	return clone(arg0);
 } };
-export const impl4 = { eq: (arg0: Tree, arg1: Tree, _at?: Location) => {
+export const impl4 = { eq: (arg0: Tree, arg1: Tree, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };

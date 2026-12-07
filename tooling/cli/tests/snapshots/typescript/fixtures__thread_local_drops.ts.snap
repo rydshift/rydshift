@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 13, 54);
 const panicSite1 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 58, 50);
 const panicSite2 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 59, 53);
@@ -16,7 +16,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 104
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue0(value: RefCell<Noisy>): void {
+function dropGlue0(value: RefCellType<Noisy>): void {
 	dropGlue1(RefCell.intoInner(value));
 }
 function dropGlue2(value: Maker): void {
@@ -32,12 +32,12 @@ type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
-	const second2: boolean = Result.isOk(LocalKey.tryWith(SECOND(), (second: RefCell<Noisy>): string => {
-		let tmp!: BorrowRef<Noisy> | undefined;
+	const second2: boolean = Result.isOk(LocalKey.tryWith(SECOND(), (second: RefCellType<Noisy>): string => {
+		let tmp!: BorrowRefType<Noisy> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite0);
+				const t: BorrowRefType<Noisy> = RefCell.borrow(second, panicSite0);
 				tmp = t;
 				return t.v[0];
 			} catch (thrown) {
@@ -124,12 +124,12 @@ export function drop_4(self: Maker): undefined {
 	return;
 }
 var FIRSTCell: {
-	v: LocalKey<RefCell<Noisy>>;
+	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function FIRST(): LocalKey<RefCell<Noisy>> {
+function FIRST(): LocalKeyType<RefCellType<Noisy>> {
 	if (FIRSTCell === void 0) {
-		FIRSTCell = { v: LocalKey.new((): RefCell<Noisy> => {
-			let v!: RefCell<Noisy>;
+		FIRSTCell = { v: LocalKey.new((): RefCellType<Noisy> => {
+			let v!: RefCellType<Noisy>;
 			v = RefCell.new({ 0: "first" } satisfies Noisy);
 			return v;
 		}, dropGlue0) };
@@ -137,12 +137,12 @@ function FIRST(): LocalKey<RefCell<Noisy>> {
 	return FIRSTCell.v;
 }
 var SECONDCell: {
-	v: LocalKey<RefCell<Noisy>>;
+	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function SECOND(): LocalKey<RefCell<Noisy>> {
+function SECOND(): LocalKeyType<RefCellType<Noisy>> {
 	if (SECONDCell === void 0) {
-		SECONDCell = { v: LocalKey.new((): RefCell<Noisy> => {
-			let v!: RefCell<Noisy>;
+		SECONDCell = { v: LocalKey.new((): RefCellType<Noisy> => {
+			let v!: RefCellType<Noisy>;
 			v = RefCell.new({ 0: "second" } satisfies Noisy);
 			return v;
 		}, dropGlue0) };
@@ -150,9 +150,9 @@ function SECOND(): LocalKey<RefCell<Noisy>> {
 	return SECONDCell.v;
 }
 var MAKERCell: {
-	v: LocalKey<Maker>;
+	v: LocalKeyType<Maker>;
 } | undefined;
-function MAKER(): LocalKey<Maker> {
+function MAKER(): LocalKeyType<Maker> {
 	if (MAKERCell === void 0) {
 		MAKERCell = { v: LocalKey.new((): Maker => {
 			let v!: Maker;
@@ -163,9 +163,9 @@ function MAKER(): LocalKey<Maker> {
 	return MAKERCell.v;
 }
 var LATECell: {
-	v: LocalKey<Late>;
+	v: LocalKeyType<Late>;
 } | undefined;
-function LATE(): LocalKey<Late> {
+function LATE(): LocalKeyType<Late> {
 	if (LATECell === void 0) {
 		LATECell = { v: LocalKey.newConstant((): Late => {
 			let v!: Late;
@@ -176,12 +176,12 @@ function LATE(): LocalKey<Late> {
 	return LATECell.v;
 }
 var COUNTCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKey<Cell<number>> {
+function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
-		COUNTCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		COUNTCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			v = Cell.new(0);
 			return v;
 		}) };
@@ -193,13 +193,13 @@ export function main(): undefined {
 		print(Fmt.compose(["made maker\n"], [], []));
 		return;
 	});
-	LocalKey.with(FIRST(), (first: RefCell<Noisy>): undefined => {
-		let tmp!: BorrowRef<Noisy> | undefined;
+	LocalKey.with(FIRST(), (first: RefCellType<Noisy>): undefined => {
+		let tmp!: BorrowRefType<Noisy> | undefined;
 		{
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const t: BorrowRef<Noisy> = RefCell.borrow(first, panicSite1);
+				const t: BorrowRefType<Noisy> = RefCell.borrow(first, panicSite1);
 				tmp = t;
 				const args: [string] = [t.v[0]] satisfies [string];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -233,13 +233,13 @@ export function main(): undefined {
 		}
 		return;
 	});
-	LocalKey.with(SECOND(), (second: RefCell<Noisy>): undefined => {
-		let tmp2!: BorrowRef<Noisy> | undefined;
+	LocalKey.with(SECOND(), (second: RefCellType<Noisy>): undefined => {
+		let tmp2!: BorrowRefType<Noisy> | undefined;
 		{
 			let unwound2 = false;
 			try {
 				let v2!: Arguments;
-				const t2: BorrowRef<Noisy> = RefCell.borrow(second, panicSite2);
+				const t2: BorrowRefType<Noisy> = RefCell.borrow(second, panicSite2);
 				tmp2 = t2;
 				const args3: [string] = [t2.v[0]] satisfies [string];
 				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -278,12 +278,12 @@ export function main(): undefined {
 	{
 		let unwound8 = false;
 		try {
-			const s: LocalKey<Cell<number>> = COUNT();
+			const s: LocalKeyType<CellType<number>> = COUNT();
 			live = false;
 			const capture2: Capture = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((count: number): number => {
 				return U32.saturatingAdd(count, 1);
 			}, (): void => {
@@ -313,12 +313,12 @@ export function main(): undefined {
 			{
 				let unwound7 = false;
 				try {
-					const s2: LocalKey<RefCell<Noisy>> = FIRST();
+					const s2: LocalKeyType<RefCellType<Noisy>> = FIRST();
 					live2 = false;
 					const capture4: Capture = capture3;
 					let owned2 = true;
 					const closure2: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = Closure.owning((first2: Noisy): undefined => {
 						let v4!: Arguments;
 						const args5: [string] = [first2[0]] satisfies [string];
@@ -363,12 +363,12 @@ export function main(): undefined {
 					{
 						let unwound6 = false;
 						try {
-							const s3: LocalKey<RefCell<Noisy>> = FIRST();
+							const s3: LocalKeyType<RefCellType<Noisy>> = FIRST();
 							live3 = false;
 							const capture6: Capture = capture5;
 							let owned3 = true;
 							const closure3: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"] = Closure.owning((first3: Noisy): undefined => {
 								first3[0] = "changed";
 								return;
@@ -460,13 +460,13 @@ export function main(): undefined {
 	}
 }
 export function panicCaseDroppedAfterAPanic(): undefined {
-	LocalKey.with(SECOND(), (second: RefCell<Noisy>): undefined => {
-		let tmp!: BorrowRef<Noisy> | undefined;
+	LocalKey.with(SECOND(), (second: RefCellType<Noisy>): undefined => {
+		let tmp!: BorrowRefType<Noisy> | undefined;
 		{
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const t: BorrowRef<Noisy> = RefCell.borrow(second, panicSite3);
+				const t: BorrowRefType<Noisy> = RefCell.borrow(second, panicSite3);
 				tmp = t;
 				const args: [string] = [t.v[0]] satisfies [string];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -500,13 +500,13 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		}
 		return;
 	});
-	LocalKey.with(FIRST(), (first: RefCell<Noisy>): undefined => {
-		let tmp2!: BorrowRef<Noisy> | undefined;
+	LocalKey.with(FIRST(), (first: RefCellType<Noisy>): undefined => {
+		let tmp2!: BorrowRefType<Noisy> | undefined;
 		{
 			let unwound2 = false;
 			try {
 				let v2!: Arguments;
-				const t2: BorrowRef<Noisy> = RefCell.borrow(first, panicSite4);
+				const t2: BorrowRefType<Noisy> = RefCell.borrow(first, panicSite4);
 				tmp2 = t2;
 				const args3: [string] = [t2.v[0]] satisfies [string];
 				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -549,12 +549,12 @@ export function panicCaseUpdateDropsClosure(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const s: LocalKey<Cell<number>> = COUNT();
+			const s: LocalKeyType<CellType<number>> = COUNT();
 			live = false;
 			const capture2: Capture = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_count: number): never => {
 				panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
 			}, (): void => {
@@ -603,12 +603,12 @@ export function panicCaseWithBorrowDropsClosure(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const s: LocalKey<RefCell<Noisy>> = FIRST();
+			const s: LocalKeyType<RefCellType<Noisy>> = FIRST();
 			live = false;
 			const capture2: Capture = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): never;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"] = Closure.owning((_first: Noisy): never => {
 				panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
 			}, (): void => {
@@ -658,12 +658,12 @@ export function panicCaseWithBorrowMutDropsClosure(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const s: LocalKey<RefCell<Noisy>> = FIRST();
+			const s: LocalKeyType<RefCellType<Noisy>> = FIRST();
 			live = false;
 			const capture2: Capture = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): never;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"] = Closure.owning((_first: Noisy): never => {
 				panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
 			}, (): void => {
@@ -707,8 +707,8 @@ export function panicCaseWithBorrowMutDropsClosure(): undefined {
 	}
 	return Never.unreachable();
 }
-Island.registerValue("[crate]:9158", FIRST());
-Island.registerValue("[crate]:9159", SECOND());
-Island.registerValue("[crate]:9160", MAKER());
-Island.registerValue("[crate]:9161", LATE());
-Island.registerValue("[crate]:9162", COUNT());
+Island.registerValue("[crate]:9730", FIRST());
+Island.registerValue("[crate]:9731", SECOND());
+Island.registerValue("[crate]:9732", MAKER());
+Island.registerValue("[crate]:9733", LATE());
+Island.registerValue("[crate]:9734", COUNT());

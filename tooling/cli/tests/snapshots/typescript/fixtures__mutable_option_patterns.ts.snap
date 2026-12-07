@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 18, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 19, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 25, 9);
@@ -21,7 +21,7 @@ type Point = {
 	across: number;
 	down: number;
 };
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["across", "down"], [self.across, self.down], [I32.Debug, I32.Debug]);
 }
 type Shape = {
@@ -32,7 +32,7 @@ type Shape = {
 	0: Point;
 	1: Point;
 };
-export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: Point;
 	if (!matched && true && self.tag === "Dot" && (__self0 = self[0], true)) {
@@ -47,7 +47,7 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpTuple(held: Ref<Option<[number, number]>>): undefined {
+function bumpTuple(held: Ref<OptionType<[number, number]>>): undefined {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
 	if (true && held.v !== null && true && (left = ref(() => {
@@ -64,7 +64,7 @@ function bumpTuple(held: Ref<Option<[number, number]>>): undefined {
 		return;
 	}
 }
-function bumpStruct(held: Ref<Option<Point>>): undefined {
+function bumpStruct(held: Ref<OptionType<Point>>): undefined {
 	let across!: Ref<number>;
 	let down!: Ref<number>;
 	if (true && held.v !== null && true && (across = fieldRef(held.v, "across"), true) && (down = fieldRef(held.v, "down"), true)) {
@@ -73,7 +73,7 @@ function bumpStruct(held: Ref<Option<Point>>): undefined {
 		return;
 	}
 }
-function bumpArray(held: Ref<Option<number[]>>): undefined {
+function bumpArray(held: Ref<OptionType<number[]>>): undefined {
 	let first!: Ref<number>;
 	let last!: Ref<number>;
 	if (true && held.v !== null && true && held.v.length >= 2 && (first = ref(() => {
@@ -90,11 +90,11 @@ function bumpArray(held: Ref<Option<number[]>>): undefined {
 		return;
 	}
 }
-function bumpNested(held: Ref<Option<Option<number>>>): string {
+function bumpNested(held: Ref<OptionType<OptionType<number>>>): string {
 	let matched: boolean = false;
 	let inner!: Ref<number>;
-	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<Option<number>>(held.v));
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) !== null && (inner = ref(() => {
+		return unwrapSome<number>(unwrapSome<OptionType<number>>(held.v));
 	}, (value: number) => {
 		return held.v = some(some(value));
 	}), true)) {
@@ -102,7 +102,7 @@ function bumpNested(held: Ref<Option<Option<number>>>): string {
 		inner.v = I32.add(inner.v, 1, panicSite6);
 		return "inner";
 	}
-	if (!matched && true && held.v !== null && true && unwrapSome<Option<number>>(held.v) === null) {
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) === null) {
 		matched = true;
 		return "empty";
 	}
@@ -112,24 +112,24 @@ function bumpNested(held: Ref<Option<Option<number>>>): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpMixed(held: Ref<Option<[number, Option<number>]>>): undefined {
+function bumpMixed(held: Ref<OptionType<[number, OptionType<number>]>>): undefined {
 	let count!: Ref<number>;
 	let inner!: Ref<number>;
 	if (true && held.v !== null && true && (count = ref(() => {
-		return unwrapSome<[number, Option<number>]>(held.v)[0];
+		return unwrapSome<[number, OptionType<number>]>(held.v)[0];
 	}, (value: number) => {
-		return unwrapSome<[number, Option<number>]>(held.v)[0] = value;
+		return unwrapSome<[number, OptionType<number>]>(held.v)[0] = value;
 	}), true) && true && held.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(held.v)[1]);
+		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(held.v)[1]);
 	}, (value2: number) => {
-		return unwrapSome<[number, Option<number>]>(held.v)[1] = some(value2);
+		return unwrapSome<[number, OptionType<number>]>(held.v)[1] = some(value2);
 	}), true)) {
 		count.v = I32.add(count.v, 1, panicSite7);
 		inner.v = I32.add(inner.v, count.v, panicSite8);
 		return;
 	}
 }
-function bumpShape(held: Ref<Option<Shape>>): undefined {
+function bumpShape(held: Ref<OptionType<Shape>>): undefined {
 	let matched: boolean = false;
 	let point!: Point;
 	if (!matched && true && held.v !== null && true && held.v.tag === "Dot" && (point = held.v[0], true)) {
@@ -151,7 +151,7 @@ function bumpShape(held: Ref<Option<Shape>>): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpWhole(held: Ref<Option<[number, number]>>): undefined {
+function bumpWhole(held: Ref<OptionType<[number, number]>>): undefined {
 	let pair!: Ref<[number, number]>;
 	if (true && held.v !== null && (pair = ref(() => {
 		return unwrapSome<[number, number]>(held.v);
@@ -166,20 +166,20 @@ function bumpWhole(held: Ref<Option<[number, number]>>): undefined {
 	}
 }
 export function main(): undefined {
-	let tuple: Option<[number, number]> = some([1, 2] satisfies [number, number]);
+	let tuple: OptionType<[number, number]> = some([1, 2] satisfies [number, number]);
 	bumpTuple(ref(() => {
 		return tuple;
-	}, (value: Option<[number, number]>) => {
+	}, (value: OptionType<[number, number]>) => {
 		tuple = value;
 	}));
-	let absent: Option<[number, number]> = null;
+	let absent: OptionType<[number, number]> = null;
 	bumpTuple(ref(() => {
 		return absent;
-	}, (value2: Option<[number, number]>) => {
+	}, (value2: OptionType<[number, number]>) => {
 		absent = value2;
 	}));
 	let v!: Arguments;
-	const args: [Option<[number, number]>] = [tuple] satisfies [Option<[number, number]>];
+	const args: [OptionType<[number, number]>] = [tuple] satisfies [OptionType<[number, number]>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -193,17 +193,17 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let point: Option<Point> = some({
+	let point: OptionType<Point> = some({
 		across: 1,
 		down: 2
 	} satisfies Point);
 	bumpStruct(ref(() => {
 		return point;
-	}, (value3: Option<Point>) => {
+	}, (value3: OptionType<Point>) => {
 		point = value3;
 	}));
 	let v2!: Arguments;
-	const args3: [Option<Point>] = [point] satisfies [Option<Point>];
+	const args3: [OptionType<Point>] = [point] satisfies [OptionType<Point>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -217,18 +217,18 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let row: Option<number[]> = some([
+	let row: OptionType<number[]> = some([
 		1,
 		2,
 		3
 	] satisfies number[]);
 	bumpArray(ref(() => {
 		return row;
-	}, (value4: Option<number[]>) => {
+	}, (value4: OptionType<number[]>) => {
 		row = value4;
 	}));
 	let v3!: Arguments;
-	const args5: [Option<number[]>] = [row] satisfies [Option<number[]>];
+	const args5: [OptionType<number[]>] = [row] satisfies [OptionType<number[]>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -242,31 +242,31 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let nested: Option<Option<number>> = some(some(4));
+	let nested: OptionType<OptionType<number>> = some(some(4));
 	const first: string = bumpNested(ref(() => {
 		return nested;
-	}, (value5: Option<Option<number>>) => {
+	}, (value5: OptionType<OptionType<number>>) => {
 		nested = value5;
 	}));
-	let hollow: Option<Option<number>> = some(null);
+	let hollow: OptionType<OptionType<number>> = some(null);
 	const second: string = bumpNested(ref(() => {
 		return hollow;
-	}, (value6: Option<Option<number>>) => {
+	}, (value6: OptionType<OptionType<number>>) => {
 		hollow = value6;
 	}));
-	let missing: Option<Option<number>> = null;
+	let missing: OptionType<OptionType<number>> = null;
 	const third: string = bumpNested(ref(() => {
 		return missing;
-	}, (value7: Option<Option<number>>) => {
+	}, (value7: OptionType<OptionType<number>>) => {
 		missing = value7;
 	}));
 	let v4!: Arguments;
-	const args7: [Option<Option<number>>, string, string, string] = [
+	const args7: [OptionType<OptionType<number>>, string, string, string] = [
 		nested,
 		first,
 		second,
 		third
-	] satisfies [Option<Option<number>>, string, string, string];
+	] satisfies [OptionType<OptionType<number>>, string, string, string];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(Option.Debug(I32.Debug)).fmt),
 		Fmt.arg(args7[1], Str.Display.fmt),
@@ -326,21 +326,21 @@ export function main(): undefined {
 		}
 	]);
 	print(v4);
-	let mixed: Option<[number, Option<number>]> = some([1, some(10)] satisfies [number, Option<number>]);
+	let mixed: OptionType<[number, OptionType<number>]> = some([1, some(10)] satisfies [number, OptionType<number>]);
 	bumpMixed(ref(() => {
 		return mixed;
-	}, (value8: Option<[number, Option<number>]>) => {
+	}, (value8: OptionType<[number, OptionType<number>]>) => {
 		mixed = value8;
 	}));
-	let unmatched: Option<[number, Option<number>]> = some([1, null] satisfies [number, Option<number>]);
+	let unmatched: OptionType<[number, OptionType<number>]> = some([1, null] satisfies [number, OptionType<number>]);
 	bumpMixed(ref(() => {
 		return unmatched;
-	}, (value9: Option<[number, Option<number>]>) => {
+	}, (value9: OptionType<[number, OptionType<number>]>) => {
 		unmatched = value9;
 	}));
 	let v5!: Arguments;
-	const args9: [Option<[number, Option<number>]>, Option<[number, Option<number>]>] = [mixed, unmatched] satisfies [Option<[number, Option<number>]>, Option<[number, Option<number>]>];
-	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt), Fmt.arg(args9[1], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	const args9: [OptionType<[number, OptionType<number>]>, OptionType<[number, OptionType<number>]>] = [mixed, unmatched] satisfies [OptionType<[number, OptionType<number>]>, OptionType<[number, OptionType<number>]>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Tuple.Debug<[number, OptionType<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt), Fmt.arg(args9[1], Option.Debug(Tuple.Debug<[number, OptionType<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
 		" ",
@@ -367,14 +367,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let dot: Option<Shape> = some(({
+	let dot: OptionType<Shape> = some(({
 		tag: "Dot",
 		0: {
 			across: 0,
 			down: 0
 		} satisfies Point
 	} satisfies Shape) as Shape);
-	let line: Option<Shape> = some(({
+	let line: OptionType<Shape> = some(({
 		tag: "Line",
 		0: {
 			across: 1,
@@ -387,16 +387,16 @@ export function main(): undefined {
 	} satisfies Shape) as Shape);
 	bumpShape(ref(() => {
 		return dot;
-	}, (value10: Option<Shape>) => {
+	}, (value10: OptionType<Shape>) => {
 		dot = value10;
 	}));
 	bumpShape(ref(() => {
 		return line;
-	}, (value11: Option<Shape>) => {
+	}, (value11: OptionType<Shape>) => {
 		line = value11;
 	}));
 	let v6!: Arguments;
-	const args11: [Option<Shape>, Option<Shape>] = [dot, line] satisfies [Option<Shape>, Option<Shape>];
+	const args11: [OptionType<Shape>, OptionType<Shape>] = [dot, line] satisfies [OptionType<Shape>, OptionType<Shape>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(impl1).fmt), Fmt.arg(args11[1], Option.Debug(impl1).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -424,14 +424,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let whole: Option<[number, number]> = some([1, 5] satisfies [number, number]);
+	let whole: OptionType<[number, number]> = some([1, 5] satisfies [number, number]);
 	bumpWhole(ref(() => {
 		return whole;
-	}, (value12: Option<[number, number]>) => {
+	}, (value12: OptionType<[number, number]>) => {
 		whole = value12;
 	}));
 	let v7!: Arguments;
-	const args13: [Option<[number, number]>] = [whole] satisfies [Option<[number, number]>];
+	const args13: [OptionType<[number, number]>] = [whole] satisfies [OptionType<[number, number]>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -447,9 +447,9 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

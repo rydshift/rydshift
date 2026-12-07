@@ -4,16 +4,18 @@ source: tooling/cli/tests/generated.rs
 import "./testground_islands.std-locations.ts";
 import { I16, I32, I64, I128, Isize, U8, U16, U32, U128, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, Option, Result, Tuple, Unit, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-const panicSite0 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 187, 8);
-const panicSite1 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 204, 29);
-const panicSite2 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 215, 51);
-const panicSite3 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 216, 42);
-const panicSite4 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 216, 41);
-const panicSite5 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 301, 13);
-const panicSite6 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 305, 20);
-const panicSite7 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 309, 16);
-function swapped(pair: [number, string]): [string, number] {
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 189, 8);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 206, 29);
+const panicSite2 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 217, 51);
+const panicSite3 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 218, 42);
+const panicSite4 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 218, 41);
+const panicSite5 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 318, 13);
+const panicSite6 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 322, 20);
+const panicSite7 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 326, 16);
+export function swapped(pair: [number, string]): [string, number] {
 	const call = Island.begin();
 	Island.of<[number, string]>({
 		encode: (writer, value) => {
@@ -24,7 +26,7 @@ function swapped(pair: [number, string]): [string, number] {
 			return [Island.u8.decode(reader), Island.string.decode(reader)];
 		}
 	}).encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:99", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2134", call);
 	const value2 = Island.of<[string, number]>({
 		encode: (writer2, value3) => {
 			Island.string.encode(writer2, value3[0]);
@@ -37,7 +39,7 @@ function swapped(pair: [number, string]): [string, number] {
 	Island.finish(answer);
 	return value2;
 }
-function sumOf(triple: [number, bigint, number]): bigint {
+export function sumOf(triple: [number, bigint, number]): bigint {
 	const call = Island.begin();
 	Island.of<[number, bigint, number]>({
 		encode: (writer, value) => {
@@ -53,16 +55,16 @@ function sumOf(triple: [number, bigint, number]): bigint {
 			];
 		}
 	}).encode(call, triple);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:100", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2135", call);
 	const value2 = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function divided(dividend: number, divisor: number): [number, number] {
+export function divided(dividend: number, divisor: number): [number, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, dividend);
 	Island.u32.encode(call, divisor);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:101", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2136", call);
 	const value = Island.of<[number, number]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -75,7 +77,7 @@ function divided(dividend: number, divisor: number): [number, number] {
 	Island.finish(answer);
 	return value;
 }
-function nested(value: [[boolean, string], [number, [number, string]]]): [string, [number, number], string, boolean] {
+export function nested(value: [[boolean, string], [number, [number, string]]]): [string, [number, number], string, boolean] {
 	const call = Island.begin();
 	Island.of<[[boolean, string], [number, [number, string]]]>({
 		encode: (writer, value2) => {
@@ -150,7 +152,7 @@ function nested(value: [[boolean, string], [number, [number, string]]]): [string
 			}).decode(reader)];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:102", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2137", call);
 	const value11 = Island.of<[string, [number, number], string, boolean]>({
 		encode: (writer10, value12) => {
 			Island.string.encode(writer10, value12[0]);
@@ -186,7 +188,7 @@ function nested(value: [[boolean, string], [number, [number, string]]]): [string
 	Island.finish(answer);
 	return value11;
 }
-function eight(value: [number, number, number, number, number, number, number, number]): [number, number, number, number, number, number, number, number] {
+export function eight(value: [number, number, number, number, number, number, number, number]): [number, number, number, number, number, number, number, number] {
 	const call = Island.begin();
 	Island.of<[number, number, number, number, number, number, number, number]>({
 		encode: (writer, value2) => {
@@ -212,7 +214,7 @@ function eight(value: [number, number, number, number, number, number, number, n
 			];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:103", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2138", call);
 	const value3 = Island.of<[number, number, number, number, number, number, number, number]>({
 		encode: (writer2, value4) => {
 			Island.u8.encode(writer2, value4[0]);
@@ -240,7 +242,7 @@ function eight(value: [number, number, number, number, number, number, number, n
 	Island.finish(answer);
 	return value3;
 }
-function withUnit(value: [undefined, number, undefined]): [number, undefined] {
+export function withUnit(value: [undefined, number, undefined]): [number, undefined] {
 	const call = Island.begin();
 	Island.of<[undefined, number, undefined]>({
 		encode: (writer, value2) => {
@@ -256,7 +258,7 @@ function withUnit(value: [undefined, number, undefined]): [number, undefined] {
 			];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:104", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2139", call);
 	const value3 = Island.of<[number, undefined]>({
 		encode: (writer2, value4) => {
 			Island.u8.encode(writer2, value4[0]);
@@ -269,7 +271,7 @@ function withUnit(value: [undefined, number, undefined]): [number, undefined] {
 	Island.finish(answer);
 	return value3;
 }
-function single(value: [string]): [number] {
+export function single(value: [string]): [number] {
 	const call = Island.begin();
 	Island.of<[string]>({
 		encode: (writer, value2) => {
@@ -279,7 +281,7 @@ function single(value: [string]): [number] {
 			return [Island.string.decode(reader)];
 		}
 	}).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:105", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2140", call);
 	const value3 = Island.of<[number]>({
 		encode: (writer2, value4) => {
 			Island.u32.encode(writer2, value4[0]);
@@ -291,46 +293,46 @@ function single(value: [string]): [number] {
 	Island.finish(answer);
 	return value3;
 }
-function rotated(values: number[]): number[] {
+export function rotated(values: number[]): number[] {
 	const call = Island.begin();
 	Island.array(Island.u8, 4).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:106", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2141", call);
 	const value = Island.array(Island.u8, 4).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function total(values: number[]): number {
+export function total(values: number[]): number {
 	const call = Island.begin();
 	Island.array(Island.u32, 5).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:107", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2142", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function grid(rows: number[][]): number[][] {
+export function grid(rows: number[][]): number[][] {
 	const call = Island.begin();
 	Island.array(Island.array(Island.u16, 2), 3).encode(call, rows);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:108", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2143", call);
 	const value = Island.array(Island.array(Island.u16, 3), 2).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function names(count: number): string[] {
+export function names(count: number): string[] {
 	const call = Island.begin();
 	Island.u8.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:109", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2144", call);
 	const value = Island.array(Island.string, 3).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function none(): number[] {
+export function none(): number[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:110", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2145", call);
 	const value = Island.array(Island.u8, 0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function pairs(values: [number, boolean][]): [boolean, number][] {
+export function pairs(values: [number, boolean][]): [boolean, number][] {
 	const call = Island.begin();
 	Island.array(Island.of<[number, boolean]>({
 		encode: (writer, value) => {
@@ -341,7 +343,7 @@ function pairs(values: [number, boolean][]): [boolean, number][] {
 			return [Island.u8.decode(reader), Island.bool.decode(reader)];
 		}
 	}), 2).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:111", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2146", call);
 	const value2 = Island.ownedVec(Island.of<[boolean, number]>({
 		encode: (writer2, value3) => {
 			Island.bool.encode(writer2, value3[0]);
@@ -354,26 +356,26 @@ function pairs(values: [number, boolean][]): [boolean, number][] {
 	Island.finish(answer);
 	return value2;
 }
-function squared(value: bigint): bigint {
+export function squared(value: bigint): bigint {
 	const call = Island.begin();
 	Island.u128.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:112", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2147", call);
 	const value2 = Island.u128.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function negated(value: bigint): bigint {
+export function negated(value: bigint): bigint {
 	const call = Island.begin();
 	Island.i128.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:113", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2148", call);
 	const value2 = Island.i128.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function widened(value: bigint): [bigint, bigint] {
+export function widened(value: bigint): [bigint, bigint] {
 	const call = Island.begin();
 	Island.u64.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:114", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2149", call);
 	const value2 = Island.of<[bigint, bigint]>({
 		encode: (writer, value3) => {
 			Island.u128.encode(writer, value3[0]);
@@ -386,67 +388,67 @@ function widened(value: bigint): [bigint, bigint] {
 	Island.finish(answer);
 	return value2;
 }
-function half(value: number): OptionType<number> {
+export function half(value: number): OptionType<number> {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:115", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2150", call);
 	const value2 = Island.option(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function orZero(value: OptionType<number>): number {
+export function orZero(value: OptionType<number>): number {
 	const call = Island.begin();
 	Island.option(Island.u32).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:116", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2151", call);
 	const value2 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function named(value: OptionType<string>): string {
+export function named(value: OptionType<string>): string {
 	const call = Island.begin();
 	Island.option(Island.text).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:117", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2152", call);
 	const value2 = Island.string.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function firstLetter(text: string): OptionType<string> {
+export function firstLetter(text: string): OptionType<string> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:118", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2153", call);
 	const value = Island.option(Island.char).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function deeper(value: OptionType<OptionType<boolean>>): OptionType<OptionType<boolean>> {
+export function deeper(value: OptionType<OptionType<boolean>>): OptionType<OptionType<boolean>> {
 	const call = Island.begin();
 	Island.option(Island.option(Island.bool)).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:119", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2154", call);
 	const value2 = Island.option(Island.option(Island.bool)).decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function ofNothing(present: boolean): OptionType<undefined> {
+export function ofNothing(present: boolean): OptionType<undefined> {
 	const call = Island.begin();
 	Island.bool.encode(call, present);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:120", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2155", call);
 	const value = Island.option(Island.unit).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function longest(words: OptionType<string>[]): OptionType<string> {
+export function longest(words: OptionType<string>[]): OptionType<string> {
 	const call = Island.begin();
 	Island.ownedVec(Island.option(Island.string)).encode(call, words);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:121", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2156", call);
 	const value = Island.option(Island.string).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function found(numbers: number[] | SliceMut<number>, wanted: number): OptionType<[number, number]> {
+export function found(numbers: number[] | SliceMut<number>, wanted: number): OptionType<[number, number]> {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, wanted);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:122", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2157", call);
 	const value = Island.option(Island.of<[number, number]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -459,42 +461,42 @@ function found(numbers: number[] | SliceMut<number>, wanted: number): OptionType
 	Island.finish(answer);
 	return value;
 }
-function parsed(text: string): ResultType<number, string> {
+export function parsed(text: string): ResultType<number, string> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:123", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2158", call);
 	const value = Island.result(Island.i32, Island.string).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function checked(value: number): ResultType<undefined, number> {
+export function checked(value: number): ResultType<undefined, number> {
 	const call = Island.begin();
 	Island.u8.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:124", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2159", call);
 	const value2 = Island.result(Island.unit, Island.u8).decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function both(value: ResultType<OptionType<number>, OptionType<string>>): ResultType<OptionType<string>, OptionType<number>> {
+export function both(value: ResultType<OptionType<number>, OptionType<string>>): ResultType<OptionType<string>, OptionType<number>> {
 	const call = Island.begin();
 	Island.result(Island.option(Island.u8), Island.option(Island.string)).encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:125", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2160", call);
 	const value2 = Island.result(Island.option(Island.string), Island.option(Island.u8)).decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function each(texts: string[] | SliceMut<string>): ResultType<number, string>[] {
+export function each(texts: string[] | SliceMut<string>): ResultType<number, string>[] {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, texts);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:126", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2161", call);
 	const value = Island.ownedVec(Island.result(Island.u16, Island.string)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function summed(texts: string[]): ResultType<number, [number, string]> {
+export function summed(texts: string[]): ResultType<number, [number, string]> {
 	const call = Island.begin();
 	Island.ownedVec(Island.string).encode(call, texts);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:127", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2162", call);
 	const value = Island.result(Island.u32, Island.of<[number, string]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -507,14 +509,14 @@ function summed(texts: string[]): ResultType<number, [number, string]> {
 	Island.finish(answer);
 	return value;
 }
-function doubled(text: string): ResultType<number, string> {
+export function doubled(text: string): ResultType<number, string> {
 	const try_: ResultType<number, string> = parsed(text);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(I32.mul(try_.value, 2, panicSite0));
 }
-function tuples(): undefined {
+export function tuples(): undefined {
 	let v!: Arguments;
 	const args: [[string, number], bigint, [number, number], [string, [number, number], string, boolean]] = [
 		swapped([7, "seven"] satisfies [number, string]),
@@ -870,7 +872,7 @@ function tuples(): undefined {
 	print(v5);
 	return;
 }
-function options(): undefined {
+export function options(): undefined {
 	let v!: Arguments;
 	const args: [OptionType<number>, OptionType<number>, number, number, string, string, OptionType<string>, OptionType<string>] = [
 		half(10),
@@ -1067,6 +1069,7 @@ function options(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "core::option::Option<alloc::string::String>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1088,6 +1091,7 @@ function options(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "core::option::Option<alloc::string::String>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -1332,6 +1336,7 @@ function options(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1376,6 +1381,7 @@ function options(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1450,7 +1456,60 @@ function options(): undefined {
 		return;
 	}
 }
+export function flowed(flow: ResultType<string, number>): ResultType<number, string> {
+	const call = Island.begin();
+	Island.result(Island.string, Island.u8).encode(call, flow);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2166", call);
+	const value = Island.result(Island.u32, Island.string).decode(answer);
+	Island.finish(answer);
+	return value;
+}
 export function main(): undefined {
+	let v!: Arguments;
+	const args: [ResultType<number, string>] = [flowed(ok("41"))] satisfies [ResultType<number, string>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.DebugControlFlow(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [ResultType<number, string>] = [flowed(ok("forty"))] satisfies [ResultType<number, string>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.DebugControlFlow(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [ResultType<number, string>] = [flowed(err(7))] satisfies [ResultType<number, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.DebugControlFlow(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
 	tuples();
 	options();
 	return;

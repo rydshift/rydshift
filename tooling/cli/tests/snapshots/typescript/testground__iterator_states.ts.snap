@@ -35,7 +35,7 @@ export function fmt<I>(self: Holder<I>, f: FormatterType, dictionary1: {
 }, drop0?: (value: I) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
 }
-function show<I>(name: string, value: I, dictionary1: {
+export function show<I>(name: string, value: I, dictionary1: {
 	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -100,7 +100,7 @@ function show<I>(name: string, value: I, dictionary1: {
 	print(v2);
 	return;
 }
-function stepped<
+export function stepped<
 	I,
 	Associated0 = unknown
 >(name: string, iterator: I, steps: number | bigint, dictionary1: {
@@ -230,6 +230,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

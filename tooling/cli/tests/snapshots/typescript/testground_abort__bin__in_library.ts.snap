@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./in_library.std-locations.ts";
 import { U8, U32, IntegerCrossing, Str, Fmt, print, Process, Vec, unwinding, abortOnPanic, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -10,7 +10,7 @@ const panicSite1 = Location.at("src/bin/in_library.rs", 29, 13);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {
@@ -64,6 +64,7 @@ function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -110,6 +111,7 @@ function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

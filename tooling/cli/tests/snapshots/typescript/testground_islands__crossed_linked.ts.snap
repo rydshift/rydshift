@@ -1,0 +1,470 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I8, U64, Usize, F64, Bool, Str, Fmt, print, Island, Vec, unwinding, Option, assignInPlace } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import { impl5, impl10 } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
+import { Spelled, measure, Described } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
+import type { Wrapped, Reading } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island as island2 } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/fixtures_islands_handle_dependency.island.ts";
+import { island } from "./testground_islands.island.ts";
+function dropGlue0(value: Spelled): void {
+	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:37", value);
+}
+function dropGlue1(value: Described): void {
+	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:50", value);
+}
+const islandCodec0 = Island.lazy<Wrapped<number>>(() => {
+	return Island.of<Wrapped<number>>({
+		encode: (writer, value2) => {
+			Island.f64.encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.f64.decode(reader) };
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Reading<number>>(() => {
+	return Island.of<Reading<number>>({
+		encode: (writer, value) => {
+			if (value.tag === "Missing") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Exact") {
+				Island.writeVariant(writer, 1);
+				Island.u32.encode(writer, value[0]);
+			} else {
+				Island.writeVariant(writer, 2);
+				Island.u32.encode(writer, value.low);
+				Island.u32.encode(writer, value.high);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Reading<number>>(reader, [
+				(reader2) => {
+					return { tag: "Missing" };
+				},
+				(reader3) => {
+					return {
+						tag: "Exact",
+						0: Island.u32.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Between",
+						low: Island.u32.decode(reader4),
+						high: Island.u32.decode(reader4)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Reading<bigint>>(() => {
+	return Island.of<Reading<bigint>>({
+		encode: (writer2, value3) => {
+			if (value3.tag === "Missing") {
+				Island.writeVariant(writer2, 0);
+			} else if (value3.tag === "Exact") {
+				Island.writeVariant(writer2, 1);
+				Island.u64.encode(writer2, value3[0]);
+			} else {
+				Island.writeVariant(writer2, 2);
+				Island.u64.encode(writer2, value3.low);
+				Island.u64.encode(writer2, value3.high);
+			}
+		},
+		decode: (reader5) => {
+			return Island.variant<Reading<bigint>>(reader5, [
+				(reader6) => {
+					return { tag: "Missing" };
+				},
+				(reader7) => {
+					return {
+						tag: "Exact",
+						0: Island.u64.decode(reader7)
+					};
+				},
+				(reader8) => {
+					return {
+						tag: "Between",
+						low: Island.u64.decode(reader8),
+						high: Island.u64.decode(reader8)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Wrapped<number>>(() => {
+	return Island.of<Wrapped<number>>({
+		encode: (writer2, value2) => {
+			Island.i8.encode(writer2, value2[0]);
+		},
+		decode: (reader2) => {
+			return { 0: Island.i8.decode(reader2) };
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Reading<Wrapped<number>>>(() => {
+	return Island.of<Reading<Wrapped<number>>>({
+		encode: (writer, value) => {
+			if (value.tag === "Missing") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Exact") {
+				Island.writeVariant(writer, 1);
+				islandCodec3.encode(writer, value[0]);
+			} else {
+				Island.writeVariant(writer, 2);
+				islandCodec3.encode(writer, value.low);
+				islandCodec3.encode(writer, value.high);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Reading<Wrapped<number>>>(reader, [
+				(reader3) => {
+					return { tag: "Missing" };
+				},
+				(reader4) => {
+					return {
+						tag: "Exact",
+						0: islandCodec3.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Between",
+						low: islandCodec3.decode(reader5),
+						high: islandCodec3.decode(reader5)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec5 = Island.lazy<Wrapped<OptionType<string>>>(() => {
+	return Island.of<Wrapped<OptionType<string>>>({
+		encode: (writer, value2) => {
+			Island.option(Island.string).encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.option(Island.string).decode(reader) };
+		}
+	});
+});
+export function doubled(value: Wrapped<number>): Wrapped<number> {
+	const call = Island.begin();
+	islandCodec0.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1957", call);
+	const value3 = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function widened(reading: Reading<number>): Reading<bigint> {
+	const call = Island.begin();
+	islandCodec1.encode(call, reading);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1958", call);
+	const value2 = islandCodec2.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function exact(readings: Reading<Wrapped<number>>[] | SliceMut<Reading<Wrapped<number>>>): Wrapped<number>[] {
+	const call = Island.begin();
+	Island.vec(islandCodec4).encode(call, readings);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1959", call);
+	const value3 = Island.ownedVec(islandCodec3).decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function bumped(value: Wrapped<OptionType<string>>): undefined {
+	const call = Island.begin();
+	islandCodec5.encode(call, value);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1960", call, (changed) => {
+		assignInPlace(value, islandCodec5.decode(changed));
+	});
+	Island.finish(answer);
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Wrapped<number>] = [doubled({ 0: 1.25 } satisfies Wrapped<number>)] satisfies [Wrapped<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl5<number>(F64.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean] = [F64.isNan(doubled({ 0: Number.NaN } satisfies Wrapped<number>)[0])] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Reading<bigint>] = [widened(({ tag: "Missing" } satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Reading<bigint>] = [widened(({
+		tag: "Exact",
+		0: 4294967295
+	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Reading<bigint>] = [widened(({
+		tag: "Between",
+		low: 4,
+		high: 9
+	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const readings: Reading<Wrapped<number>>[] = [
+		({
+			tag: "Exact",
+			0: { 0: -3 } satisfies Wrapped<number>
+		} satisfies Reading<Wrapped<number>>) as Reading<Wrapped<number>>,
+		({ tag: "Missing" } satisfies Reading<Wrapped<number>>) as Reading<Wrapped<number>>,
+		({
+			tag: "Between",
+			low: { 0: -128 } satisfies Wrapped<number>,
+			high: { 0: 127 } satisfies Wrapped<number>
+		} satisfies Reading<Wrapped<number>>) as Reading<Wrapped<number>>,
+		({
+			tag: "Exact",
+			0: { 0: 127 } satisfies Wrapped<number>
+		} satisfies Reading<Wrapped<number>>) as Reading<Wrapped<number>>
+	] satisfies Reading<Wrapped<number>>[];
+	let v6!: Arguments;
+	const args11: [Wrapped<number>[]] = [exact(readings)] satisfies [Wrapped<number>[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(impl5<number>(I8.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let held: Wrapped<OptionType<string>> = { 0: null } satisfies Wrapped<OptionType<string>>;
+	bumped(held);
+	bumped(held);
+	let v7!: Arguments;
+	const args13: [Wrapped<OptionType<string>>] = [held] satisfies [Wrapped<OptionType<string>>];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl5<OptionType<string>>(Option.Debug(Str.Debug)).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const bytes: number[] = [
+		115,
+		112,
+		101,
+		108,
+		108,
+		101,
+		100
+	].slice();
+	const spelled: Spelled = Spelled.make(bytes);
+	const tail: Spelled = Spelled.tail(spelled, 3);
+	let v8!: Arguments;
+	const args15: [string, string, number | bigint] = [
+		Spelled.text(spelled),
+		Spelled.text(tail),
+		measure(tail)
+	] satisfies [string, string, number | bigint];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Str.Display.fmt),
+		Fmt.arg(args15[1], Str.Display.fmt),
+		Fmt.arg(args15[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let boxed: Spelled = Spelled.boxed("loud");
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			Spelled.shout(boxed);
+			let v9!: Arguments;
+			const args17: [string, number | bigint] = [Spelled.text(boxed), measure(boxed)] satisfies [string, number | bigint];
+			const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+			live = false;
+			dropGlue0(boxed);
+			const described: Described = Described.boxed(7);
+			{
+				let unwound = false;
+				try {
+					let v10!: Arguments;
+					const args19: [string] = [Described.text(described)] satisfies [string];
+					const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+					v10 = Fmt.compose(["", "\n"], args20, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v10);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue1(described);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue1(described);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(boxed);
+				}
+			}
+		}
+	}
+}

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -270,7 +270,7 @@ extension crate {
             }
         }
 
-        public static func total<T0, Witness2: RydshiftMirror.IteratorWitness, DropT0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ bytes: T0, _ witness2: Witness2.Type, _ layout0: Layout0.Type, _ dropT0: DropT0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == T0, Witness2.Item == Swift.UInt8, DropT0.Value == T0 {
+        public static func total<T0, Witness2: RydshiftMirror.IteratorWitness, DropT0: RydshiftMirror.DropGlue>(_ bytes: T0, _ witness2: Witness2.Type, _ dropT0: DropT0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == T0, Witness2.Item == Swift.UInt8, DropT0.Value == T0 {
             var live_bytes: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let provided: RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt32>
@@ -1033,7 +1033,7 @@ extension crate {
             }
             do {
                 var value_7: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.generic_items.total(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (250 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.positional), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>.self, crate.generic_items._Layout0.self, crate.generic_items.drop_glue_0.self))
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.generic_items.total(RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8), (2 as Swift.UInt8), (250 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.positional), RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>.self, crate.generic_items.drop_glue_0.self))
                 let value_8: Swift.UInt32 = args_4._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_8, formatter_3)
@@ -1083,7 +1083,7 @@ extension crate {
                 let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Floating<Swift.Double>.Display.fmt(value_18, formatter_8)
                 }
-                let temporary_5: RydshiftMirror.RustString = try crate.generic_items.described(RydshiftMirror.DynDisplay(called_closure_8, value_19, crate.generic_items._Layout1.rust))
+                let temporary_5: RydshiftMirror.RustString = try crate.generic_items.described(RydshiftMirror.DynDisplay(called_closure_8, value_19, crate.generic_items._Layout0.rust))
                 let value_22: RydshiftMirror.RustString = temporary_5
                 let value_20: crate.generic_items.Crab = crab
                 let value_21 = { () throws(RydshiftMirror.Panic) -> () in
@@ -1091,7 +1091,7 @@ extension crate {
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.generic_items.impl4.fmt(value_20, formatter_9)
                 }
-                let temporary_6: RydshiftMirror.RustString = try crate.generic_items.described(RydshiftMirror.DynDisplay(called_closure_9, value_21, crate.generic_items._Layout2.rust))
+                let temporary_6: RydshiftMirror.RustString = try crate.generic_items.described(RydshiftMirror.DynDisplay(called_closure_9, value_21, crate.generic_items._Layout1.rust))
                 let args_10: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_22, temporary_6)
                 let value_23: RydshiftMirror.RustString = args_10.0
                 let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1127,8 +1127,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_27)
             }
             let nothing: Swift.Optional<RydshiftMirror.RustString> = try crate.generic_items.NOTHING(RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
-            let first: RydshiftMirror.Vec<Swift.UInt8> = try crate.generic_items.EMPTY(RydshiftMirror.TableItems.Of<crate.generic_items._Layout3>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
-            let second: RydshiftMirror.Vec<Swift.UInt8> = try crate.generic_items.EMPTY(RydshiftMirror.TableItems.Of<crate.generic_items._Layout3>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            let first: RydshiftMirror.Vec<Swift.UInt8> = try crate.generic_items.EMPTY(RydshiftMirror.TableItems.Of<crate.generic_items._Layout2>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+            let second: RydshiftMirror.Vec<Swift.UInt8> = try crate.generic_items.EMPTY(RydshiftMirror.TableItems.Of<crate.generic_items._Layout2>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
             try first.push((1 as Swift.UInt8))
             do {
                 var value_31: RydshiftMirror.Arguments
@@ -1300,7 +1300,7 @@ extension crate {
                 let value_78: crate.generic_items.Large = large
                 let value_79 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let args_30: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_items.object_size((crate.generic_items.Dyn_Sized2.Lent<crate.generic_items.impl12>(value_78, crate.generic_items._Layout4.rust, value_79) as any crate.generic_items.Object_Sized2)))
+                let args_30: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.generic_items.object_size((crate.generic_items.Dyn_Sized2.Lent<crate.generic_items.impl12>(value_78, crate.generic_items._Layout3.rust, value_79) as any crate.generic_items.Object_Sized2)))
                 let value_80: Swift.UInt = args_30._0
                 let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_36: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_80, formatter_36)
@@ -1394,33 +1394,15 @@ extension crate {
 
         public enum _Layout0: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
-                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
-            }
-
-            public static var layout: RydshiftMirror.SortLayout {
-                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
-            }
-
-            public static var discriminant: RydshiftMirror.DiscriminantLayout {
-                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
-            }
-
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("alloc::vec::into_iter::IntoIter<u8>")
-            }
-
-            public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3259609427206560117, high: 11580668873402461542)
-            }
-        }
-
-        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
-            public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
             }
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1436,13 +1418,17 @@ extension crate {
             }
         }
 
-        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
             }
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1458,13 +1444,17 @@ extension crate {
             }
         }
 
-        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
             }
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1480,13 +1470,17 @@ extension crate {
             }
         }
 
-        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
                     return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
             }
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

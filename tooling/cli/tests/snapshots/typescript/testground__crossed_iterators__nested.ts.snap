@@ -56,6 +56,18 @@ function dropGlue3<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
+export type GatheredRecord<
+	Self,
+	G
+> = {
+	"gathered"(arg0: Self, arg1: G): [number | bigint, G];
+};
+export type GatheredObjectRecord<
+	Self,
+	G
+> = {
+	"gathered"(arg0: Self, arg1: G): [number | bigint, G];
+};
 export function gathered<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: ArrayIter<F>[], drop0?: (value: F) => void): [number | bigint, ArrayIter<F>[]] {
@@ -83,7 +95,7 @@ export function gathered<F extends {
 		}
 	}
 }
-function gatheredWith<
+export function gatheredWith<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -361,6 +373,18 @@ function gatheredWith<
 		}
 	}
 }
+export type ClonerRecord<
+	Self,
+	G
+> = {
+	"clonedTwice"(arg0: Self, arg1: G): [G, G];
+};
+export type ClonerObjectRecord<
+	Self,
+	G
+> = {
+	"clonedTwice"(arg0: Self, arg1: G): [G, G];
+};
 export function clonedTwice<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: F, dictionary2: {
@@ -398,7 +422,7 @@ export function clonedTwice<F extends {
 	}
 	return [held, s] satisfies [F, F];
 }
-function twice<
+export function twice<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -424,9 +448,7 @@ function twice<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"clonedTwice"(arg0: I, arg1: F): [F, F];
-}, dictionary5: {
+}, dictionary3: ClonerRecord<I, F>, dictionary5: {
 	readonly clone: (value: F, at?: LocationType) => F;
 } & {
 	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
@@ -531,6 +553,30 @@ function twice<
 		}
 	}
 }
+export type KeeperRecord<
+	Self,
+	Associated0
+> = {
+	"kept"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	readonly kept_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Kept_drop?: ((value: Associated0) => void) | undefined;
+};
+export type KeeperObjectRecord<
+	Self,
+	Associated0
+> = {
+	"kept"(arg0: Self | Ref<Self>): OptionType<Associated0>;
+	readonly kept_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Kept_drop?: ((value: Associated0) => void) | undefined;
+};
 export function kept<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, dictionary2: {
@@ -540,7 +586,7 @@ export function kept<F extends {
 }, drop0?: (value: F) => void): OptionType<F> {
 	return Iter.next(self);
 }
-function keptTwice<
+export function keptTwice<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -677,6 +723,24 @@ function keptTwice<
 		}
 	}
 }
+export type AppliedRecord<Self> = {
+	"applied"(arg0: Self, arg1: {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]): number | bigint;
+	"each"(arg0: Self, arg1: {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]): number | bigint;
+	"mapped"(arg0: Self, arg1: {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"]): Self;
+	"chained"(arg0: Self): DynType<ErasedIteratorRecord<Self, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Self, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
 export function applied<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: {
@@ -760,7 +824,7 @@ export function chained<F extends {
 }["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): DynType<ErasedIteratorRecord<ArrayIter<F>, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<ArrayIter<F>, number | bigint>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -771,7 +835,7 @@ export function chained<F extends {
 			let v!: DynType<ErasedIteratorRecord<ArrayIter<F>, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<ArrayIter<F>, number | bigint>;
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -798,7 +862,7 @@ export function chained<F extends {
 				layout: Layouts.laid({
 					size: 32,
 					align: 8
-				}, false, true, [
+				}, false, true, false, [
 					"core::iter::sources::once::Once<alloc::vec::into_iter::IntoIter<",
 					layout0,
 					">>"
@@ -829,7 +893,7 @@ export function chained<F extends {
 		}
 	}
 }
-function countedItems<
+export function countedItems<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -881,7 +945,7 @@ function countedItems<
 		}
 	}
 }
-function appliedTo<
+export function appliedTo<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -907,24 +971,7 @@ function appliedTo<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"applied"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"each"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"mapped"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): I;
-	}["call"]): I;
-	"chained"(arg0: I): DynType<ErasedIteratorRecord<I, number | bigint> & {
-		readonly Iterator: ErasedIteratorRecord<I, number | bigint>;
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number] {
+}, dictionary3: AppliedRecord<I>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number] {
 	let live = true;
 	let live2 = true;
 	{
@@ -1031,7 +1078,7 @@ function appliedTo<
 							const held4: DynType<ErasedIteratorRecord<I, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<I, number | bigint>;
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = dictionary3.chained(mapped2);
@@ -1201,7 +1248,7 @@ function appliedTo<
 							const dyn: DynType<ErasedIteratorRecord<I, number | bigint> & {
 								readonly Iterator: ErasedIteratorRecord<I, number | bigint>;
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(held4);
@@ -1215,7 +1262,7 @@ function appliedTo<
 							{
 								let unwound10 = false;
 								try {
-									s5 = (Island.instanceValue("[crate]:73956:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+									s5 = (Island.instanceValue("[crate]:79002:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 										return (argument0: I): number | bigint => {
 											return countedItems(argument0, dictionary2, drop0);
 										};
@@ -1309,7 +1356,7 @@ function appliedTo<
 		}
 	}
 }
-function slicedPlaces<
+export function slicedPlaces<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1365,7 +1412,7 @@ function slicedPlaces<
 		}
 	}
 }
-function slicedBytes<T>(value: T, dictionary1: {
+export function slicedBytes<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): [number | bigint, number] {
 	{
@@ -1408,6 +1455,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1420,6 +1468,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1436,6 +1485,7 @@ export function nestedBounds(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1490,6 +1540,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1544,6 +1595,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1598,6 +1650,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1610,6 +1663,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1637,6 +1691,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1651,6 +1706,7 @@ export function nestedBounds(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1659,6 +1715,7 @@ export function nestedBounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1697,6 +1754,7 @@ export function slicedIterators(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1812,6 +1870,7 @@ export function slicedIterators(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1953,7 +2012,7 @@ export function impl3<F extends {
 	"chained"(arg0: ArrayIter<F>): DynType<ErasedIteratorRecord<ArrayIter<F>, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<ArrayIter<F>, number | bigint>;
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1977,7 +2036,7 @@ export function impl3<F extends {
 		chained: (arg0: ArrayIter<F>): DynType<ErasedIteratorRecord<ArrayIter<F>, number | bigint> & {
 			readonly Iterator: ErasedIteratorRecord<ArrayIter<F>, number | bigint>;
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> => {
@@ -2012,32 +2071,19 @@ export function impl3<F extends {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"applied"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"each"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"mapped"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): I;
-	}["call"]): I;
-	"chained"(arg0: I): DynType<ErasedIteratorRecord<I, number | bigint> & {
-		readonly Iterator: ErasedIteratorRecord<I, number | bigint>;
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:73956:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+}, dictionary3: AppliedRecord<I>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:79002:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"]];
-})(void 0 as never, void 0 as never, {
+})<ArrayIter<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>, {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, void 0 as never, {
 	next: (iterator: ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) => {
@@ -2061,6 +2107,7 @@ export function impl3<F extends {
 	align: 4,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "testground::crossed_iterators::offset::{{closure}}",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2075,6 +2122,7 @@ export function impl3<F extends {
 	},
 	copy: false,
 	freeze: true,
+	dropFree: false,
 	name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2083,11 +2131,12 @@ export function impl3<F extends {
 	align: 4,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "testground::crossed_iterators::offset::{{closure}}",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2196", function<
+Island.registerMaker("values:[crate]:2445", function<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2113,25 +2162,8 @@ Island.registerMaker("values:[crate]:2196", function<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"applied"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"each"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"]): number | bigint;
-	"mapped"(arg0: I, arg1: {
-		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): I;
-	}["call"]): I;
-	"chained"(arg0: I): DynType<ErasedIteratorRecord<I, number | bigint> & {
-		readonly Iterator: ErasedIteratorRecord<I, number | bigint>;
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:73956:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+}, dictionary3: AppliedRecord<I>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:79002:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};

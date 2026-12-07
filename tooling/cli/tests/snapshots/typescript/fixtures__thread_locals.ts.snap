@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Fmt, print, LocalKey, Island, Vec, unwinding, Result, Cell, RefCell, BorrowRef, AccessError, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, LocalKeyType, AccessErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/thread_locals.rs", 34, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/thread_locals.rs", 39, 36);
 const panicSite2 = Location.at("tooling/fixtures/src/thread_locals.rs", 42, 21);
@@ -13,12 +13,12 @@ const panicSite5 = Location.at("tooling/fixtures/src/thread_locals.rs", 54, 13);
 const panicSite6 = Location.at("tooling/fixtures/src/thread_locals.rs", 63, 34);
 const panicSite7 = Location.at("tooling/fixtures/src/thread_locals.rs", 70, 35);
 var COUNTERCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNTER(): LocalKey<Cell<number>> {
+function COUNTER(): LocalKeyType<CellType<number>> {
 	if (COUNTERCell === void 0) {
-		COUNTERCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		COUNTERCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			print(Fmt.compose(["COUNTER is made\n"], [], []));
 			v = Cell.new(1);
 			return v;
@@ -27,12 +27,12 @@ function COUNTER(): LocalKey<Cell<number>> {
 	return COUNTERCell.v;
 }
 var PRESETCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function PRESET(): LocalKey<Cell<number>> {
+function PRESET(): LocalKeyType<CellType<number>> {
 	if (PRESETCell === void 0) {
-		PRESETCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		PRESETCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			print(Fmt.compose(["PRESET is made\n"], [], []));
 			v = Cell.new(100);
 			return v;
@@ -41,12 +41,12 @@ function PRESET(): LocalKey<Cell<number>> {
 	return PRESETCell.v;
 }
 var DEPTHCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function DEPTH(): LocalKey<Cell<number>> {
+function DEPTH(): LocalKeyType<CellType<number>> {
 	if (DEPTHCell === void 0) {
-		DEPTHCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		DEPTHCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			v = Cell.new(0);
 			return v;
 		}) };
@@ -54,18 +54,19 @@ function DEPTH(): LocalKey<Cell<number>> {
 	return DEPTHCell.v;
 }
 var NAMESCell: {
-	v: LocalKey<RefCell<number[]>>;
+	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function NAMES(): LocalKey<RefCell<number[]>> {
+function NAMES(): LocalKeyType<RefCellType<number[]>> {
 	if (NAMESCell === void 0) {
-		NAMESCell = { v: LocalKey.new((): RefCell<number[]> => {
-			let v!: RefCell<number[]>;
+		NAMESCell = { v: LocalKey.new((): RefCellType<number[]> => {
+			let v!: RefCellType<number[]>;
 			print(Fmt.compose(["NAMES is made\n"], [], []));
 			v = RefCell.new(Vec.made([1, 2] satisfies number[], {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -76,12 +77,12 @@ function NAMES(): LocalKey<RefCell<number[]>> {
 	return NAMESCell.v;
 }
 var TOTALCell: {
-	v: LocalKey<RefCell<bigint>>;
+	v: LocalKeyType<RefCellType<bigint>>;
 } | undefined;
-function TOTAL(): LocalKey<RefCell<bigint>> {
+function TOTAL(): LocalKeyType<RefCellType<bigint>> {
 	if (TOTALCell === void 0) {
-		TOTALCell = { v: LocalKey.new((): RefCell<bigint> => {
-			let v!: RefCell<bigint>;
+		TOTALCell = { v: LocalKey.new((): RefCellType<bigint> => {
+			let v!: RefCellType<bigint>;
 			v = RefCell.new(10n);
 			return v;
 		}) };
@@ -89,17 +90,18 @@ function TOTAL(): LocalKey<RefCell<bigint>> {
 	return TOTALCell.v;
 }
 var GUARDEDCell: {
-	v: LocalKey<RefCell<number[]>>;
+	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function GUARDED(): LocalKey<RefCell<number[]>> {
+function GUARDED(): LocalKeyType<RefCellType<number[]>> {
 	if (GUARDEDCell === void 0) {
-		GUARDEDCell = { v: LocalKey.new((): RefCell<number[]> => {
-			let v!: RefCell<number[]>;
+		GUARDEDCell = { v: LocalKey.new((): RefCellType<number[]> => {
+			let v!: RefCellType<number[]>;
 			v = RefCell.new(Vec.made(Vec.new(), {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -220,11 +222,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const tried: Result<number, AccessError> = LocalKey.tryWith(COUNTER(), (counter: Cell<number>): number => {
+	const tried: ResultType<number, AccessErrorType> = LocalKey.tryWith(COUNTER(), (counter: CellType<number>): number => {
 		return U32.add(Cell.get(counter), 1, panicSite1);
 	});
 	let v8!: Arguments;
-	const args15: [Result<number, AccessError>] = [tried] satisfies [Result<number, AccessError>];
+	const args15: [ResultType<number, AccessErrorType>] = [tried] satisfies [ResultType<number, AccessErrorType>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(U32.Debug, AccessError.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["try_with gave ", "\n"], args16, [{
 		arg: 0,
@@ -238,7 +240,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const doubled: number = LocalKey.with(COUNTER(), (counter2: Cell<number>): number => {
+	const doubled: number = LocalKey.with(COUNTER(), (counter2: CellType<number>): number => {
 		Cell.set(counter2, U32.add(Cell.get(counter2), 4, panicSite2));
 		return U32.mul(Cell.get(counter2), 2, panicSite3);
 	});
@@ -273,10 +275,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const nested: number = LocalKey.with(COUNTER(), (counter3: Cell<number>): number => {
-		const s: LocalKey<Cell<number>> = DEPTH();
-		const counter4: Cell<number> = counter3;
-		return LocalKey.with(s, (depth: Cell<number>): number => {
+	const nested: number = LocalKey.with(COUNTER(), (counter3: CellType<number>): number => {
+		const s: LocalKeyType<CellType<number>> = DEPTH();
+		const counter4: CellType<number> = counter3;
+		return LocalKey.with(s, (depth: CellType<number>): number => {
 			Cell.set(depth, U32.add(Cell.get(depth), 1, panicSite4));
 			return U32.add(Cell.get(counter4), Cell.get(depth), panicSite5);
 		});
@@ -331,12 +333,12 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [number | bigint] = [LocalKey.with(NAMES(), (names3: RefCell<number[]>): number | bigint => {
-		let tmp!: BorrowRef<number[]> | undefined;
+	const args25: [number | bigint] = [LocalKey.with(NAMES(), (names3: RefCellType<number[]>): number | bigint => {
+		let tmp!: BorrowRefType<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(names3, panicSite6);
+				const t: BorrowRefType<number[]> = RefCell.borrow(names3, panicSite6);
 				tmp = t;
 				return IntegerCrossing.wideHybrid(Vec.len(t.v));
 			} catch (thrown) {
@@ -375,6 +377,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -398,6 +401,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -420,6 +424,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -521,9 +526,9 @@ export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
 	});
 	return;
 }
-Island.registerValue("[crate]:9168", COUNTER());
-Island.registerValue("[crate]:9169", PRESET());
-Island.registerValue("[crate]:9170", DEPTH());
-Island.registerValue("[crate]:9171", NAMES());
-Island.registerValue("[crate]:9172", TOTAL());
-Island.registerValue("[crate]:9173", GUARDED());
+Island.registerValue("[crate]:9740", COUNTER());
+Island.registerValue("[crate]:9741", PRESET());
+Island.registerValue("[crate]:9742", DEPTH());
+Island.registerValue("[crate]:9743", NAMES());
+Island.registerValue("[crate]:9744", TOTAL());
+Island.registerValue("[crate]:9745", GUARDED());

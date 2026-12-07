@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 13, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 27, 13);
@@ -11,7 +11,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/generic_callable_drops.rs",
 const panicSite3 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 54, 5);
 const panicSite4 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 60, 5);
 function dropGlue0<Call extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(value: Holder<Call>, drop0?: (value: Call) => void): void {
 	{
 		const dropped = value[0];
@@ -23,20 +23,20 @@ function dropGlue0<Call extends {
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue3(value: Option<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+function dropGlue3(value: OptionType<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>): void {
 	if (value !== null) {
 		Closure.drop(value);
 	}
 }
 function dropGlue2(value: DroppingHolder<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>): void {
 	let failure!: unknown;
 	try {
 		drop_2(value, (value: {
-			"call"(caller0?: Location, traitCaller?: Location): undefined;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 		}["call"]): void => {
 			Closure.drop(value);
 		});
@@ -53,7 +53,7 @@ function dropGlue2(value: DroppingHolder<{
 	}
 }
 function dropGlue4(value: Holder<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>): void {
 	Closure.drop(value[0]);
 }
@@ -83,7 +83,7 @@ type Holder<Call> = {
 };
 const Holder = {
 	run: function<Call extends {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
 		let moved = false;
 		{
@@ -140,7 +140,7 @@ const Holder = {
 		}
 	},
 	ignore: function<Call extends {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
 		{
 			let unwound = false;
@@ -162,18 +162,18 @@ const Holder = {
 	}
 };
 type DroppingHolder<Call> = {
-	0: Option<Call>;
+	0: OptionType<Call>;
 };
 export function drop_2<Call extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(self: DroppingHolder<Call>, drop0?: (value: Call) => void): undefined {
 	print(Fmt.compose(["dropping holder\n"], [], []));
 	let call!: Call;
 	let live = false;
 	const place: DroppingHolder<Call> = self;
-	let patternValue: Option<Call> = Option.take(ref(() => {
+	let patternValue: OptionType<Call> = Option.take(ref(() => {
 		return place[0];
-	}, (value: Option<Call>) => {
+	}, (value: OptionType<Call>) => {
 		place[0] = value;
 	}));
 	if (true && patternValue !== null && (call = unwrapSome<Call>(patternValue), live = true, true)) {
@@ -235,7 +235,7 @@ export function main(): undefined {
 			const loud2: Loud = loud;
 			let owned = true;
 			Holder.run<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>({ 0: Closure.owning((): undefined => {
 				owned = false;
 				dropGlue1(loud2);
@@ -245,9 +245,9 @@ export function main(): undefined {
 					dropGlue1(loud2);
 				}
 			}) } satisfies Holder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>, (value: {
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]): void => {
 				Closure.drop(value);
 			});
@@ -260,7 +260,7 @@ export function main(): undefined {
 					const ignored2: Loud = ignored;
 					let owned2 = true;
 					Holder.ignore<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>({ 0: Closure.owning((): undefined => {
 						owned2 = false;
 						dropGlue1(ignored2);
@@ -270,9 +270,9 @@ export function main(): undefined {
 							dropGlue1(ignored2);
 						}
 					}) } satisfies Holder<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>, (value: {
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]): void => {
 						Closure.drop(value);
 					});
@@ -293,7 +293,7 @@ export function main(): undefined {
 									dropGlue1(dropped2);
 								}
 							})) } satisfies DroppingHolder<{
-								"call"(caller0?: Location, traitCaller?: Location): undefined;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>);
 							print(Fmt.compose(["ran\n"], [], []));
 							return;
@@ -356,7 +356,7 @@ export function panicCaseGenericCallableDrop(): undefined {
 			const loud2: Loud = loud;
 			let owned = true;
 			Holder.run<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>({ 0: Closure.owning((): never => {
 				owned = false;
 				const _held: Loud = loud2;
@@ -381,9 +381,9 @@ export function panicCaseGenericCallableDrop(): undefined {
 					dropGlue1(loud2);
 				}
 			}) } satisfies Holder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>, (value: {
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]): void => {
 				Closure.drop(value);
 			});
@@ -415,7 +415,7 @@ export function panicCaseGenericCallableHolderDrop(): undefined {
 			const loud2: Loud = loud;
 			let owned = true;
 			const _holder: Holder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = { 0: Closure.owning((): undefined => {
 				owned = false;
 				dropGlue1(loud2);
@@ -425,7 +425,7 @@ export function panicCaseGenericCallableHolderDrop(): undefined {
 					dropGlue1(loud2);
 				}
 			}) } satisfies Holder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>;
 			{
 				let unwound = false;
@@ -471,7 +471,7 @@ export function panicCaseGenericCallableDestructor(): undefined {
 			const loud2: Loud = loud;
 			let owned = true;
 			const _holder: DroppingHolder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = { 0: some(Closure.owning((): undefined => {
 				owned = false;
 				dropGlue1(loud2);
@@ -481,7 +481,7 @@ export function panicCaseGenericCallableDestructor(): undefined {
 					dropGlue1(loud2);
 				}
 			})) } satisfies DroppingHolder<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>;
 			{
 				let unwound = false;

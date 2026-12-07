@@ -1474,7 +1474,13 @@ extension crate {
                         let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
                             return (nil as Swift.Optional<RydshiftMirror.DynError>)
                         }
-                        return Swift.Optional<RydshiftMirror.DynError>.`some`(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, value_2, crate.programs_shop._Layout2.rust))
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                            return RydshiftMirror.DynError.deprecatedDescription
+                        }
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                        }
+                        return Swift.Optional<RydshiftMirror.DynError>.`some`(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, called_closure_3, called_closure_4, value_2, crate.programs_shop._Layout2.rust, RydshiftMirror.DynError.Held(crate.programs_shop._Layout2.id(), shared: value_1)))
                     }
                     block_2: do {
                         if !(value._variant == (1 as Swift.Int)) {
@@ -1543,7 +1549,19 @@ extension crate {
                         let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
                             return try crate.programs_shop.impl16.source(value_4.value)
                         }
-                        return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, value_5, crate.programs_shop._Layout5.rust)))
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                            return RydshiftMirror.DynError.deprecatedDescription
+                        }
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return try crate.programs_shop.impl16.source(value_4.value)
+                        }
+                        let called_closure_5: () -> crate.programs_shop.AppError = { () -> crate.programs_shop.AppError in
+                            return value_4.value
+                        }
+                        let called_closure_6: (crate.programs_shop.AppError) -> () = { (written: crate.programs_shop.AppError) -> () in
+                            value_4.value = written
+                        }
+                        return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, called_closure_3, called_closure_4, value_5, crate.programs_shop._Layout5.rust, RydshiftMirror.DynError.Held(crate.programs_shop._Layout5.id(), place: RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6)))))
                     }
                     let value_6: (RydshiftMirror.Str, RydshiftMirror.Str) = value_3.okValue
                     let sku: RydshiftMirror.Str = value_6.0
@@ -1556,16 +1574,28 @@ extension crate {
                             let value_8: RydshiftMirror.Box<RydshiftMirror.ParseIntError> = RydshiftMirror.Box<RydshiftMirror.ParseIntError>(value_7.errValue)
                             let value_9 = { () throws(RydshiftMirror.Panic) -> () in
                             }
-                            let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.ParseIntError.Display.fmt(value_8.value, formatter_2)
                             }
-                            let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.ParseIntError.Debug.fmt(value_8.value, formatter_3)
                             }
-                            let called_closure_5: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            let called_closure_9: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
                                 return try RydshiftMirror.Sourceless<RydshiftMirror.ParseIntError.Debug, RydshiftMirror.ParseIntError.Display>.source(value_8.value)
                             }
-                            return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_3, called_closure_4, called_closure_5, value_9, crate.programs_shop._Layout6.rust)))
+                            let called_closure_10: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                                return try RydshiftMirror.Sourceless<RydshiftMirror.ParseIntError.Debug, RydshiftMirror.ParseIntError.Display>.description(value_8.value)
+                            }
+                            let called_closure_11: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                                return try RydshiftMirror.Sourceless<RydshiftMirror.ParseIntError.Debug, RydshiftMirror.ParseIntError.Display>.cause(value_8.value)
+                            }
+                            let called_closure_12: () -> RydshiftMirror.ParseIntError = { () -> RydshiftMirror.ParseIntError in
+                                return value_8.value
+                            }
+                            let called_closure_13: (RydshiftMirror.ParseIntError) -> () = { (written_1: RydshiftMirror.ParseIntError) -> () in
+                                value_8.value = written_1
+                            }
+                            return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_7, called_closure_8, called_closure_9, called_closure_10, called_closure_11, value_9, crate.programs_shop._Layout6.rust, RydshiftMirror.DynError.Held(crate.programs_shop._Layout6.id(), place: RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13)))))
                         }
                         try value_11.push((value_10, value_7.okValue))
                     }
@@ -1608,7 +1638,19 @@ extension crate {
                 let called_closure_5: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
                     return try crate.programs_shop.impl16.source(value_2.value)
                 }
-                return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_3, called_closure_4, called_closure_5, value_3, crate.programs_shop._Layout5.rust)))
+                let called_closure_6: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    return RydshiftMirror.DynError.deprecatedDescription
+                }
+                let called_closure_7: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                    return try crate.programs_shop.impl16.source(value_2.value)
+                }
+                let called_closure_8: () -> crate.programs_shop.AppError = { () -> crate.programs_shop.AppError in
+                    return value_2.value
+                }
+                let called_closure_9: (crate.programs_shop.AppError) -> () = { (written_1: crate.programs_shop.AppError) -> () in
+                    value_2.value = written_1
+                }
+                return .err(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_3, called_closure_4, called_closure_5, called_closure_6, called_closure_7, value_3, crate.programs_shop._Layout5.rust, RydshiftMirror.DynError.Held(crate.programs_shop._Layout5.id(), place: RydshiftMirror.MutRef(get: called_closure_8, set: called_closure_9)))))
             }
             return RydshiftMirror.RustResult<Swift.UInt64, RydshiftMirror.Box<RydshiftMirror.DynError>>.ok(value_1.okValue.total)
         }
@@ -1827,6 +1869,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1836,7 +1882,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17056052843937946737, high: 224495680844559073)
+                return RydshiftMirror.TypeId(low: 5474616559082176377, high: 6934210746261083733)
             }
         }
 
@@ -1849,6 +1895,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1858,7 +1908,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1099073108797210035, high: 13428570300872395890)
+                return RydshiftMirror.TypeId(low: 11879416897417346636, high: 12321521434008057150)
             }
         }
 
@@ -1871,6 +1921,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["Duplicate", "Unknown", "Insufficient"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128), (2 as Swift.UInt128)], negatives: [false, false, false])
             }
@@ -1880,7 +1934,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4032499428703753643, high: 3806508895816477329)
+                return RydshiftMirror.TypeId(low: 4011466686325252666, high: 3904999082079216393)
             }
         }
 
@@ -1893,6 +1947,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1902,7 +1960,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1044034439513381829, high: 9406636610556152755)
+                return RydshiftMirror.TypeId(low: 15569800027569909161, high: 6043024142055699305)
             }
         }
 
@@ -1915,6 +1973,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1924,7 +1986,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9751745659460229872, high: 2328445020844516127)
+                return RydshiftMirror.TypeId(low: 11036338648549669605, high: 10725989464785206834)
             }
         }
 
@@ -1937,6 +1999,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["Inventory", "Input"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
             }
@@ -1946,7 +2012,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11064561275360405562, high: 15939668111221476614)
+                return RydshiftMirror.TypeId(low: 17716242532211909001, high: 15941863502391264234)
             }
         }
 
@@ -1959,6 +2025,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1968,7 +2038,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7268089467358660039, high: 1106836843401311)
+                return RydshiftMirror.TypeId(low: 6651494886301418413, high: 1258263150801685656)
             }
         }
     }

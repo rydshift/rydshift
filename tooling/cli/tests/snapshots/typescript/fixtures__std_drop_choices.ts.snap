@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Bool, Str, Fmt, Closure, print, Cmp, some, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_choices.rs", 37, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_choices.rs", 60, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_choices.rs", 218, 13);
@@ -35,7 +35,7 @@ const Noisy = {
 		} satisfies Noisy;
 	}
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Noisy", [
 		"name",
 		"rank",
@@ -87,7 +87,7 @@ export function drop(self: Noisy): undefined {
 export function eq(self: Noisy, other: Noisy): boolean {
 	return self.rank === other.rank;
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
@@ -759,7 +759,7 @@ function byClosures(): undefined {
 			const held4: Noisy = Noisy.quiet("max_by low", 1);
 			let s2!: Noisy;
 			let s3!: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live3 = true;
 			{
@@ -767,7 +767,7 @@ function byClosures(): undefined {
 				try {
 					const held3: Noisy = Noisy.quiet("max_by high", 2);
 					let s!: {
-						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live2 = true;
 					{
@@ -820,7 +820,7 @@ function byClosures(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = s3;
 			let v!: Noisy;
 			{
@@ -866,7 +866,7 @@ function byClosures(): undefined {
 							const held8: Noisy = Noisy.quiet("min_by low", 1);
 							let s5!: Noisy;
 							let s6!: {
-								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"];
 							let live6 = true;
 							{
@@ -874,7 +874,7 @@ function byClosures(): undefined {
 								try {
 									const held7: Noisy = Noisy.quiet("min_by high", 2);
 									let s4!: {
-										"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+										"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 									}["call"];
 									let live5 = true;
 									{
@@ -927,7 +927,7 @@ function byClosures(): undefined {
 								}
 							}
 							const closure2: {
-								"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"] = s6;
 							let v3!: Noisy;
 							{
@@ -973,7 +973,7 @@ function byClosures(): undefined {
 											const held12: Noisy = Noisy.quiet("max_by_key low", 1);
 											let s8!: Noisy;
 											let s9!: {
-												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"];
 											let live9 = true;
 											{
@@ -981,7 +981,7 @@ function byClosures(): undefined {
 												try {
 													const held11: Noisy = Noisy.quiet("max_by_key high", 2);
 													let s7!: {
-														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"];
 													let live8 = true;
 													{
@@ -1034,7 +1034,7 @@ function byClosures(): undefined {
 												}
 											}
 											const closure3: {
-												"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"] = s9;
 											let v5!: Noisy;
 											{
@@ -1080,7 +1080,7 @@ function byClosures(): undefined {
 															const held16: Noisy = Noisy.quiet("min_by_key low", 1);
 															let s11!: Noisy;
 															let s12!: {
-																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"];
 															let live12 = true;
 															{
@@ -1088,7 +1088,7 @@ function byClosures(): undefined {
 																try {
 																	const held15: Noisy = Noisy.quiet("min_by_key high", 2);
 																	let s10!: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"];
 																	let live11 = true;
 																	{
@@ -1141,7 +1141,7 @@ function byClosures(): undefined {
 																}
 															}
 															const closure4: {
-																"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"] = s12;
 															let v7!: Noisy;
 															{
@@ -1182,7 +1182,7 @@ function byClosures(): undefined {
 																	const held18: Noisy = Noisy.quiet("keyed by value low", 1);
 																	let s14!: Noisy;
 																	let s15!: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																	}["call"];
 																	let live14 = true;
 																	{
@@ -1190,7 +1190,7 @@ function byClosures(): undefined {
 																		try {
 																			const held17: Noisy = Noisy.quiet("keyed by value high", 2);
 																			let s13!: {
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																			}["call"];
 																			let live13 = true;
 																			{
@@ -1780,7 +1780,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 			const held4: Noisy = Noisy.quiet("max_by left", 1);
 			let s2!: Noisy;
 			let s3!: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live3 = true;
 			{
@@ -1788,7 +1788,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 				try {
 					const held3: Noisy = Noisy.quiet("max_by right", 2);
 					let s!: {
-						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live2 = true;
 					{
@@ -1841,7 +1841,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = s3;
 			let v!: Noisy;
 			{
@@ -1903,7 +1903,7 @@ export function panicCaseMinByKeyKeyPanics(): undefined {
 			const held4: Noisy = Noisy.quiet("min_by_key left", 1);
 			let s2!: Noisy;
 			let s3!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live3 = true;
 			{
@@ -1911,7 +1911,7 @@ export function panicCaseMinByKeyKeyPanics(): undefined {
 				try {
 					const held3: Noisy = Noisy.quiet("min_by_key right", 2);
 					let s!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live2 = true;
 					{
@@ -1967,7 +1967,7 @@ export function panicCaseMinByKeyKeyPanics(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = s3;
 			let v!: Noisy;
 			{
@@ -2029,7 +2029,7 @@ export function panicCaseMaxByUnreturnedDropPanics(): undefined {
 			const held4: Noisy = Noisy.panicking("max_by low panics", 1);
 			let s2!: Noisy;
 			let s3!: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live3 = true;
 			{
@@ -2037,7 +2037,7 @@ export function panicCaseMaxByUnreturnedDropPanics(): undefined {
 				try {
 					const held3: Noisy = Noisy.quiet("max_by high returned", 2);
 					let s!: {
-						"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live2 = true;
 					{
@@ -2090,7 +2090,7 @@ export function panicCaseMaxByUnreturnedDropPanics(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Noisy, arg1: Noisy, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Noisy, arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = s3;
 			let v!: Noisy;
 			{
@@ -2143,15 +2143,15 @@ export function panicCaseMaxByUnreturnedDropPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl3 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl5 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl6 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl6 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };

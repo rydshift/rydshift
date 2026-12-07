@@ -67,7 +67,7 @@ function dropGlue5(value: DynType<{
 		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<unknown>>): void {
@@ -94,7 +94,7 @@ function dropGlue6(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -115,7 +115,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function each<F extends {
+export function each<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: F[], drop0?: (value: F) => void): [number, number | bigint] {
 	{
@@ -137,7 +137,7 @@ function each<F extends {
 		}
 	}
 }
-function boxed<F extends {
+export function boxed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
@@ -161,7 +161,7 @@ function boxed<F extends {
 		}
 	}
 }
-function keyed<F extends {
+export function keyed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): number {
 	{
@@ -183,13 +183,13 @@ function keyed<F extends {
 		}
 	}
 }
-function queued<F extends {
+export function queued<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: VecDequeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
-			return Iter.sum(Iter.map(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
+			return Iter.sum(Iter.map<F | Ref<F>, number>(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
 				return deref(function_)(panicSite3, Location.stdAt(stdSite1));
 			}), U8);
 		} catch (thrown) {
@@ -205,7 +205,7 @@ function queued<F extends {
 		}
 	}
 }
-function handedBack<F extends {
+export function handedBack<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
 	let live = true;
@@ -236,7 +236,7 @@ function handedBack<F extends {
 		}
 	}
 }
-function closureContainers(): undefined {
+export function closureContainers(): undefined {
 	const owned: Noisy = { 0: 1 } satisfies Noisy;
 	{
 		let unwound2 = false;
@@ -248,6 +248,7 @@ function closureContainers(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::held_callables::closure_containers::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -317,6 +318,7 @@ function closureContainers(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(u8, testground::held_callables::closure_containers::{{closure}})",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -354,6 +356,7 @@ function closureContainers(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: true,
 						name: "testground::held_callables::closure_containers::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -382,6 +385,7 @@ function closureContainers(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "testground::held_callables::closure_containers::{{closure}}",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -431,7 +435,33 @@ function closureContainers(): undefined {
 		}
 	}
 }
-type Tag = {
+export type NamedRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+	"sharedName"(arg0: RcValue<Self>): RustStringType;
+	"pinned"(arg0: Self | Ref<Self>): number | bigint;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export type NamedObjectRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+	"sharedName"(arg0: RcValue<Self>): RustStringType;
+	"pinned"(arg0: Self | Ref<Self>): number | bigint;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export type Tag = {
 	0: RustStringType;
 };
 export function fmt(self: Tag, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -509,6 +539,12 @@ export function sharedName(self: RcType<Tag>): RustStringType {
 export function pinned(self: Tag): number | bigint {
 	return IntegerCrossing.wideHybrid(RustString.len(self[0]));
 }
+export type DescribeRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
+export type DescribeObjectRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
 export function describe(self: DynType<{
 	"name"(arg0: unknown): RustStringType;
 	"sharedName"(arg0: unknown): RustStringType;
@@ -528,7 +564,7 @@ export function describe(self: DynType<{
 		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): RustStringType {
@@ -553,7 +589,7 @@ export function describe(self: DynType<{
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>] = [self] satisfies [DynType<{
@@ -575,7 +611,7 @@ export function describe(self: DynType<{
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>];
@@ -599,7 +635,7 @@ export function describe(self: DynType<{
 				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>, formatter: FormatterType): unknown;
@@ -618,31 +654,7 @@ export function describe(self: DynType<{
 	v = RustString.format(v2);
 	return v;
 }
-function genericName<T>(value: T, dictionary1: DynBound<T, {
-	"name"(arg0: T): RustStringType;
-	"sharedName"(arg0: RcValue<T>): RustStringType;
-	"pinned"(arg0: T | Ref<T>): number | bigint;
-	readonly Debug: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Display: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	};
-}, {
-	"name"(arg0: T): RustStringType;
-	"sharedName"(arg0: RcValue<T>): RustStringType;
-	"pinned"(arg0: T | Ref<T>): number | bigint;
-	readonly Debug: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Display: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	};
-}>, drop0?: (value: T) => void): RustStringType {
+export function genericName<T>(value: T, dictionary1: DynBound<T, NamedObjectRecord<T>, NamedRecord<T>>, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, T] = [dictionary1.name(value), value] satisfies [RustStringType, T];
@@ -694,12 +706,12 @@ function genericName<T>(value: T, dictionary1: DynBound<T, {
 	v = RustString.format(v2);
 	return v;
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	return RustString.toString(value, dictionary1);
 }
-function formattedObjects(): undefined {
+export function formattedObjects(): undefined {
 	const vt = impl3(impl1, impl2);
 	const shared: DynType<{
 		"name"(arg0: unknown): RustStringType;
@@ -720,7 +732,7 @@ function formattedObjects(): undefined {
 			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}, RcType<unknown>> = {
@@ -736,6 +748,7 @@ function formattedObjects(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::held_callables::Tag",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -770,7 +783,7 @@ function formattedObjects(): undefined {
 					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -786,6 +799,7 @@ function formattedObjects(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::held_callables::Tag",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -821,7 +835,7 @@ function formattedObjects(): undefined {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -837,6 +851,7 @@ function formattedObjects(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::held_callables::Tag",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -868,7 +883,7 @@ function formattedObjects(): undefined {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = shared;
@@ -892,7 +907,7 @@ function formattedObjects(): undefined {
 								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>>({
@@ -919,7 +934,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>): RustStringType => {
@@ -944,7 +959,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, RcType<unknown>>): RustStringType => {
@@ -969,7 +984,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>): number | bigint => {
@@ -994,7 +1009,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: FormatterType) => {
@@ -1019,7 +1034,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: FormatterType) => {
@@ -1044,7 +1059,7 @@ function formattedObjects(): undefined {
 								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>): void => {
@@ -1069,7 +1084,7 @@ function formattedObjects(): undefined {
 								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>>(boxed2, Dyn.Display as {
@@ -1092,7 +1107,7 @@ function formattedObjects(): undefined {
 									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>, formatter: FormatterType): unknown;
@@ -1115,7 +1130,7 @@ function formattedObjects(): undefined {
 								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>): void => {
@@ -1189,7 +1204,7 @@ function formattedObjects(): undefined {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(pinnedDyn);
@@ -1213,7 +1228,7 @@ function formattedObjects(): undefined {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = shared;
@@ -1236,7 +1251,7 @@ function formattedObjects(): undefined {
 							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = deref({
@@ -1298,7 +1313,7 @@ function formattedObjects(): undefined {
 		}
 	}
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -1317,7 +1332,7 @@ export function nextBack(self: Countdown): OptionType<number> {
 		return U8.add(value, 100, panicSite7);
 	});
 }
-function back<
+export function back<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -1368,7 +1383,7 @@ function back<
 		}
 	}
 }
-function length<
+export function length<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -1421,7 +1436,7 @@ function length<
 		}
 	}
 }
-function polled<
+export function polled<
 	F,
 	Associated0 = unknown
 >(future: F | Ref<F>, dictionary1: {
@@ -1431,7 +1446,7 @@ function polled<
 }, drop0?: (value: F) => void): PollType<Associated0> {
 	return dictionary1.poll(future, Context.fromWaker(Waker.noop()), panicSite8);
 }
-function boxedFuture(value: number): DynType<{
+export function boxedFuture(value: number): DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
@@ -1466,6 +1481,7 @@ function boxedFuture(value: number): DynType<{
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::held_callables::boxed_future::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1478,7 +1494,7 @@ function boxedFuture(value: number): DynType<{
 	};
 	return v;
 }
-function adaptedIterators(): undefined {
+export function adaptedIterators(): undefined {
 	const s: Countdown = { 0: 2 } satisfies Countdown;
 	const iterable = {
 		intoIter: (value: Countdown) => {
@@ -1513,6 +1529,7 @@ function adaptedIterators(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1551,6 +1568,7 @@ function adaptedIterators(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1593,6 +1611,7 @@ function adaptedIterators(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1807,6 +1826,7 @@ function adaptedIterators(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::held_callables::adapted_iterators::{{closure}}",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1865,6 +1885,7 @@ function adaptedIterators(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = u8>>>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1940,6 +1961,7 @@ function adaptedIterators(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "core::task::poll::Poll<u8>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([{
@@ -2122,6 +2144,7 @@ function adaptedIterators(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(u8, char)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2145,6 +2168,7 @@ function adaptedIterators(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(&u8, &char)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2173,6 +2197,7 @@ function adaptedIterators(): undefined {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "(&u8, &char)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2216,6 +2241,7 @@ function adaptedIterators(): undefined {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2310,7 +2336,7 @@ function adaptedIterators(): undefined {
 					let written: DynType<{
 						readonly FmtWrite: WriteRecord<unknown>;
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -2326,6 +2352,7 @@ function adaptedIterators(): undefined {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "alloc::string::String",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2342,7 +2369,7 @@ function adaptedIterators(): undefined {
 							const s15: DynType<{
 								readonly FmtWrite: WriteRecord<unknown>;
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = written;
@@ -2364,7 +2391,7 @@ function adaptedIterators(): undefined {
 								writeStr: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: string) => {
@@ -2373,7 +2400,7 @@ function adaptedIterators(): undefined {
 								writeChar: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: string) => {
@@ -2382,7 +2409,7 @@ function adaptedIterators(): undefined {
 								writeFmt: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>, operand: Arguments) => {
@@ -2507,7 +2534,7 @@ export const impl4 = { describe: (arg0: DynType<{
 		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): RustStringType => {

@@ -1,64 +1,64 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Range, ref, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, ParseIntError, TryFromIntError, CharTryFromError, Discriminant, BinaryHeap, PeekMut, Reverse, Iter, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Poll, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, ParseIntErrorType, TryFromIntErrorType, CharTryFromErrorType, BinaryHeapType, PeekMutType, RustStringType, ReverseType, PollType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_values_rest.rs", 24, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/std_values_rest.rs", 30, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/std_values_rest.rs", 83, 9);
 const panicSite3 = Location.at("tooling/fixtures/src/std_values_rest.rs", 94, 34);
 const panicSite4 = Location.at("tooling/fixtures/src/std_values_rest.rs", 98, 34);
 const panicSite5 = Location.at("tooling/fixtures/src/std_values_rest.rs", 144, 13);
-function dropGlue0(value: Option<BorrowRef<RustString>>): void {
+function dropGlue0(value: OptionType<BorrowRefType<RustStringType>>): void {
 	if (value !== null) {
 		BorrowRef.drop(value);
 	}
 }
-function dropGlue1(value: Option<BorrowRefMut<RustString>>): void {
+function dropGlue1(value: OptionType<BorrowRefMutType<RustStringType>>): void {
 	if (value !== null) {
 		BorrowRefMut.drop(value);
 	}
 }
-function dropGlue2(value: PoisonError<MutexGuard<RustString>>): void {
+function dropGlue2(value: PoisonErrorType<MutexGuardType<RustStringType>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue3(value: PoisonError<RwLockReadGuard<RustString>>): void {
+function dropGlue3(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: Option<RwLockReadGuard<RustString>>): void {
+function dropGlue4(value: OptionType<RwLockReadGuardType<RustStringType>>): void {
 	if (value !== null) {
 		RwLockReadGuard.drop(value);
 	}
 }
-function dropGlue5(value: PoisonError<RwLockWriteGuard<RustString>>): void {
+function dropGlue5(value: PoisonErrorType<RwLockWriteGuardType<RustStringType>>): void {
 	RwLockWriteGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue6(value: Option<PeekMut<number>>): void {
+function dropGlue6(value: OptionType<PeekMutType<number>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);
 	}
 }
-function dropGlue7(value: Option<RwLockWriteGuard<RustString>>): void {
+function dropGlue7(value: OptionType<RwLockWriteGuardType<RustStringType>>): void {
 	if (value !== null) {
 		RwLockWriteGuard.drop(value);
 	}
 }
-function dropGlue8(value: Option<MutexGuard<RustString>>): void {
+function dropGlue8(value: OptionType<MutexGuardType<RustStringType>>): void {
 	if (value !== null) {
 		MutexGuard.drop(value);
 	}
 }
-function dropGlue10(value: Rc<RustString>): void {
+function dropGlue10(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue9(value: Option<Rc<RustString>>): void {
+function dropGlue9(value: OptionType<RcType<RustStringType>>): void {
 	if (value !== null) {
 		dropGlue10(value);
 	}
 }
 type Name = {
-	0: RustString;
+	0: RustStringType;
 };
 export function deref(self: Name): string {
 	return self[0].text;
@@ -67,7 +67,7 @@ function doubled(value: number): number {
 	return U32.mul(value, 2, panicSite0);
 }
 function reversed(): undefined {
-	let ranked: Reverse<number> = Reverse.new(3);
+	let ranked: ReverseType<number> = Reverse.new(3);
 	let v!: Arguments;
 	const args: [number] = [ranked[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -85,7 +85,7 @@ function reversed(): undefined {
 	print(v);
 	ranked[0] = U8.add(ranked[0], 4, panicSite1);
 	let v2!: Arguments;
-	const args3: [number, Reverse<number>] = [ranked[0], ranked] satisfies [number, Reverse<number>];
+	const args3: [number, ReverseType<number>] = [ranked[0], ranked] satisfies [number, ReverseType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], Reverse.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -113,10 +113,10 @@ function reversed(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const named: Reverse<RustString> = Reverse.new(RustString.from("owned"));
-	const taken: RustString = named[0];
+	const named: ReverseType<RustStringType> = Reverse.new(RustString.from("owned"));
+	const taken: RustStringType = named[0];
 	let v3!: Arguments;
-	const args5: [RustString] = [taken] satisfies [RustString];
+	const args5: [RustStringType] = [taken] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -130,8 +130,8 @@ function reversed(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const original: Reverse<number> = Reverse.new(1);
-	let copied: Reverse<number> = Reverse.Clone(U8.Clone).clone(original);
+	const original: ReverseType<number> = Reverse.new(1);
+	let copied: ReverseType<number> = Reverse.Clone(U8.Clone).clone(original);
 	copied[0] = 9;
 	let v4!: Arguments;
 	const args7: [number, number] = [original[0], copied[0]] satisfies [number, number];
@@ -162,25 +162,26 @@ function reversed(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let pairs: Reverse<number>[] = [
+	let pairs: ReverseType<number>[] = [
 		Reverse.new(2),
 		Reverse.new(9),
 		Reverse.new(5)
-	] satisfies Reverse<number>[];
-	const slice: Reverse<number>[] = pairs;
+	] satisfies ReverseType<number>[];
+	const slice: ReverseType<number>[] = pairs;
 	Vec.sort(Vec.sliceMut(slice, 0, Vec.len(slice)), Reverse.PartialOrd(I32.PartialOrd), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::cmp::Reverse<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [number[]] = [Vec.map(pairs.map((element: Reverse<number>): Reverse<number> => {
+	const args9: [number[]] = [Vec.map(pairs.map((element: ReverseType<number>): ReverseType<number> => {
 		return Reverse.Clone(I32.Clone).clone(element);
-	}), (pair: Reverse<number>): number => {
+	}), (pair: ReverseType<number>): number => {
 		return pair[0];
 	})] satisfies [number[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -199,18 +200,18 @@ function reversed(): undefined {
 	return;
 }
 function polled(): undefined {
-	const variant: Poll<number> = {
+	const variant: PollType<number> = {
 		tag: "Ready",
 		0: 5
 	};
-	const ready: Poll<number> = variant;
-	const kept: Poll<number> = ready;
+	const ready: PollType<number> = variant;
+	const kept: PollType<number> = ready;
 	loop: for (const item of [
 		ready,
 		kept,
 		{ tag: "Pending" }
-	] satisfies Poll<number>[]) {
-		const poll: Poll<number> = item;
+	] satisfies PollType<number>[]) {
+		const poll: PollType<number> = item;
 		let matched: boolean = false;
 		let value!: number;
 		if (!matched && true && poll.tag === "Ready" && (value = poll[0], true)) {
@@ -315,50 +316,50 @@ function constants(): undefined {
 	return;
 }
 function dereferenced(): undefined {
-	const variant: Cow<string, RustString> = {
+	const variant: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "borrowed"
 	};
-	const text: Option<Cow<string, RustString>> = some(variant);
-	const variant2: Cow<string, RustString> = {
+	const text: OptionType<CowType<string, RustStringType>> = some(variant);
+	const variant2: CowType<string, RustStringType> = {
 		tag: "Owned",
 		0: RustString.from("owned")
 	};
-	const owned: Option<Cow<string, RustString>> = some(variant2);
-	const none: Option<Cow<string, RustString>> = null;
+	const owned: OptionType<CowType<string, RustStringType>> = some(variant2);
+	const none: OptionType<CowType<string, RustStringType>> = null;
 	let v!: Arguments;
-	const args: [Option<string>, Option<string>, Option<string>] = [
-		Option.map(text, (held: Cow<string, RustString>) => {
+	const args: [OptionType<string>, OptionType<string>, OptionType<string>] = [
+		Option.map(text, (held: CowType<string, RustStringType>) => {
 			return Cow.deref(held, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			});
 		}),
-		Option.map(owned, (held2: Cow<string, RustString>) => {
+		Option.map(owned, (held2: CowType<string, RustStringType>) => {
 			return Cow.deref(held2, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			});
 		}),
-		Option.map(none, (held3: Cow<string, RustString>) => {
+		Option.map(none, (held3: CowType<string, RustStringType>) => {
 			return Cow.deref(held3, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			});
 		})
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<string>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(Str.Debug).fmt),
@@ -405,14 +406,14 @@ function dereferenced(): undefined {
 		}
 	]);
 	print(v);
-	const name: Option<Name> = some({ 0: RustString.from("ada") } satisfies Name);
+	const name: OptionType<Name> = some({ 0: RustString.from("ada") } satisfies Name);
 	const length: number | bigint = Option.mapOr(Option.map(name, (held4: Name) => {
 		return impl0.deref(held4);
-	}), 0, pointed$[crate]_315787);
+	}), 0, pointed$[crate]_324600);
 	let v2!: Arguments;
-	const args3: [Option<string>, number | bigint] = [Option.map(name, (held5: Name) => {
+	const args3: [OptionType<string>, number | bigint] = [Option.map(name, (held5: Name) => {
 		return impl0.deref(held5);
-	}), length] satisfies [Option<string>, number | bigint];
+	}), length] satisfies [OptionType<string>, number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -440,11 +441,11 @@ function dereferenced(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const missing: Option<Name> = null;
+	const missing: OptionType<Name> = null;
 	let v3!: Arguments;
-	const args5: [Option<string>] = [Option.map(missing, (held6: Name) => {
+	const args5: [OptionType<string>] = [Option.map(missing, (held6: Name) => {
 		return impl0.deref(held6);
-	})] satisfies [Option<string>];
+	})] satisfies [OptionType<string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -458,9 +459,9 @@ function dereferenced(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const pinned: Option<number> = some(7);
+	const pinned: OptionType<number> = some(7);
 	let v4!: Arguments;
-	const args7: [Option<number>] = [Option.asDeref(pinned)] satisfies [Option<number>];
+	const args7: [OptionType<number>] = [Option.asDeref(pinned)] satisfies [OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -474,18 +475,18 @@ function dereferenced(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let pinnedMut: Option<number> = some(9);
+	let pinnedMut: OptionType<number> = some(9);
 	let number_!: Ref<number>;
-	let patternValue: Option<Ref<number>> = Option.asMut(ref(() => {
+	let patternValue: OptionType<Ref<number>> = Option.asMut(ref(() => {
 		return pinnedMut;
-	}, (value: Option<number>) => {
+	}, (value: OptionType<number>) => {
 		pinnedMut = value;
 	}), true);
 	if (true && patternValue !== null && (number_ = patternValue, true)) {
 		number_.v = U8.add(number_.v, 1, panicSite2);
 	}
 	let v5!: Arguments;
-	const args9: [Option<number>] = [Option.asDeref(pinnedMut)] satisfies [Option<number>];
+	const args9: [OptionType<number>] = [Option.asDeref(pinnedMut)] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -502,14 +503,14 @@ function dereferenced(): undefined {
 	return;
 }
 function dereferencedGuards(): undefined {
-	const shared: Option<Rc<RustString>> = some(Rc.new(RustString.from("arc")));
+	const shared: OptionType<RcType<RustStringType>> = some(Rc.new(RustString.from("arc")));
 	{
 		let unwound10 = false;
 		try {
 			let v!: Arguments;
-			const args: [Option<string>] = [Option.map(Option.map(shared, (shared2: Rc<RustString>) => {
+			const args: [OptionType<string>] = [Option.map(Option.map(shared, (shared2: RcType<RustStringType>) => {
 				return shared2.value;
-			}), pointed$[crate]_315927)] satisfies [Option<string>];
+			}), pointed$[crate]_324740)] satisfies [OptionType<string>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -523,15 +524,15 @@ function dereferencedGuards(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			const cell2: RefCell<RustString> = RefCell.new(RustString.from("cell"));
-			const borrowed: Option<BorrowRef<RustString>> = some(RefCell.borrow(cell2, panicSite3));
+			const cell2: RefCellType<RustStringType> = RefCell.new(RustString.from("cell"));
+			const borrowed: OptionType<BorrowRefType<RustStringType>> = some(RefCell.borrow(cell2, panicSite3));
 			{
 				let unwound = false;
 				try {
 					let v2!: Arguments;
-					const args3: [Option<string>] = [Option.map(Option.map(borrowed, (guard: BorrowRef<RustString>) => {
+					const args3: [OptionType<string>] = [Option.map(Option.map(borrowed, (guard: BorrowRefType<RustStringType>) => {
 						return guard.v;
-					}), pointed$[crate]_315965)] satisfies [Option<string>];
+					}), pointed$[crate]_324778)] satisfies [OptionType<string>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["", "\n"], args4, [{
 						arg: 0,
@@ -557,14 +558,14 @@ function dereferencedGuards(): undefined {
 					}
 				}
 			}
-			const borrowed2: Option<BorrowRefMut<RustString>> = some(RefCell.borrowMut(cell2, panicSite4));
+			const borrowed2: OptionType<BorrowRefMutType<RustStringType>> = some(RefCell.borrowMut(cell2, panicSite4));
 			{
 				let unwound2 = false;
 				try {
 					let v3!: Arguments;
-					const args5: [Option<string>] = [Option.map(Option.map(borrowed2, (guard2: BorrowRefMut<RustString>) => {
+					const args5: [OptionType<string>] = [Option.map(Option.map(borrowed2, (guard2: BorrowRefMutType<RustStringType>) => {
 						return guard2.v;
-					}), pointed$[crate]_316000)] satisfies [Option<string>];
+					}), pointed$[crate]_324813)] satisfies [OptionType<string>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["", "\n"], args6, [{
 						arg: 0,
@@ -590,9 +591,9 @@ function dereferencedGuards(): undefined {
 					}
 				}
 			}
-			const mutex: Mutex<RustString> = Mutex.new(RustString.from("mutex"));
-			const operand: Result<MutexGuard<RustString>, PoisonError<MutexGuard<RustString>>> = Mutex.lock(mutex);
-			let v4!: Option<MutexGuard<RustString>>;
+			const mutex: MutexType<RustStringType> = Mutex.new(RustString.from("mutex"));
+			const operand: ResultType<MutexGuardType<RustStringType>, PoisonErrorType<MutexGuardType<RustStringType>>> = Mutex.lock(mutex);
+			let v4!: OptionType<MutexGuardType<RustStringType>>;
 			{
 				let unwound3 = false;
 				try {
@@ -613,14 +614,14 @@ function dereferencedGuards(): undefined {
 					}
 				}
 			}
-			const locked: Option<MutexGuard<RustString>> = v4;
+			const locked: OptionType<MutexGuardType<RustStringType>> = v4;
 			{
 				let unwound9 = false;
 				try {
 					let v5!: Arguments;
-					const args7: [Option<string>] = [Option.map(Option.map(locked, (guard3: MutexGuard<RustString>) => {
+					const args7: [OptionType<string>] = [Option.map(Option.map(locked, (guard3: MutexGuardType<RustStringType>) => {
 						return guard3.v;
-					}), pointed$[crate]_316039)] satisfies [Option<string>];
+					}), pointed$[crate]_324852)] satisfies [OptionType<string>];
 					const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args8, [{
 						arg: 0,
@@ -634,9 +635,9 @@ function dereferencedGuards(): undefined {
 						debugHex: null
 					}]);
 					print(v5);
-					const lock: RwLock<RustString> = RwLock.new(RustString.from("rwlock"));
-					const operand2: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(lock);
-					let v6!: Option<RwLockReadGuard<RustString>>;
+					const lock: RwLockType<RustStringType> = RwLock.new(RustString.from("rwlock"));
+					const operand2: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(lock);
+					let v6!: OptionType<RwLockReadGuardType<RustStringType>>;
 					{
 						let unwound4 = false;
 						try {
@@ -657,14 +658,14 @@ function dereferencedGuards(): undefined {
 							}
 						}
 					}
-					const read: Option<RwLockReadGuard<RustString>> = v6;
+					const read: OptionType<RwLockReadGuardType<RustStringType>> = v6;
 					{
 						let unwound5 = false;
 						try {
 							let v7!: Arguments;
-							const args9: [Option<string>] = [Option.map(Option.map(read, (guard4: RwLockReadGuard<RustString>) => {
+							const args9: [OptionType<string>] = [Option.map(Option.map(read, (guard4: RwLockReadGuardType<RustStringType>) => {
 								return guard4.v;
-							}), pointed$[crate]_316077)] satisfies [Option<string>];
+							}), pointed$[crate]_324890)] satisfies [OptionType<string>];
 							const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 							v7 = Fmt.compose(["", "\n"], args10, [{
 								arg: 0,
@@ -690,8 +691,8 @@ function dereferencedGuards(): undefined {
 							}
 						}
 					}
-					const operand3: Result<RwLockWriteGuard<RustString>, PoisonError<RwLockWriteGuard<RustString>>> = RwLock.write(lock);
-					let v8!: Option<RwLockWriteGuard<RustString>>;
+					const operand3: ResultType<RwLockWriteGuardType<RustStringType>, PoisonErrorType<RwLockWriteGuardType<RustStringType>>> = RwLock.write(lock);
+					let v8!: OptionType<RwLockWriteGuardType<RustStringType>>;
 					{
 						let unwound6 = false;
 						try {
@@ -712,14 +713,14 @@ function dereferencedGuards(): undefined {
 							}
 						}
 					}
-					const write: Option<RwLockWriteGuard<RustString>> = v8;
+					const write: OptionType<RwLockWriteGuardType<RustStringType>> = v8;
 					{
 						let unwound8 = false;
 						try {
 							let v9!: Arguments;
-							const args11: [Option<string>] = [Option.map(Option.map(write, (guard5: RwLockWriteGuard<RustString>) => {
+							const args11: [OptionType<string>] = [Option.map(Option.map(write, (guard5: RwLockWriteGuardType<RustStringType>) => {
 								return guard5.v;
-							}), pointed$[crate]_316112)] satisfies [Option<string>];
+							}), pointed$[crate]_324925)] satisfies [OptionType<string>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 							v9 = Fmt.compose(["", "\n"], args12, [{
 								arg: 0,
@@ -733,7 +734,7 @@ function dereferencedGuards(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							let heap: BinaryHeap<number> = BinaryHeap.from([
+							let heap: BinaryHeapType<number> = BinaryHeap.from([
 								2,
 								7,
 								4
@@ -742,18 +743,19 @@ function dereferencedGuards(): undefined {
 								align: 1,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u8",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							const peeked: Option<PeekMut<number>> = BinaryHeap.peekMut(heap);
+							const peeked: OptionType<PeekMutType<number>> = BinaryHeap.peekMut(heap);
 							{
 								let unwound7 = false;
 								try {
 									let v10!: Arguments;
-									const args13: [Option<number>] = [Option.copied(Option.map(peeked, (guard6: PeekMut<number>) => {
+									const args13: [OptionType<number>] = [Option.copied(Option.map(peeked, (guard6: PeekMutType<number>) => {
 										return guard6.v;
-									}))] satisfies [Option<number>];
+									}))] satisfies [OptionType<number>];
 									const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 									v10 = Fmt.compose(["", "\n"], args14, [{
 										arg: 0,
@@ -818,15 +820,15 @@ function dereferencedGuards(): undefined {
 	}
 }
 function sums(): undefined {
-	const present: Option<number>[] = [
+	const present: OptionType<number>[] = [
 		some(2),
 		some(3),
 		some(4)
-	] satisfies Option<number>[];
-	const total: Option<number> = Iter.sumOptions(Iter.copied(Vec.iter(present)), U8);
-	const product: Option<number> = Iter.productOptions(Iter.copied(Vec.iter(present)), U8);
+	] satisfies OptionType<number>[];
+	const total: OptionType<number> = Iter.sumOptions(Iter.copied(Vec.iter(present)), U8);
+	const product: OptionType<number> = Iter.productOptions(Iter.copied(Vec.iter(present)), U8);
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [total, product] satisfies [Option<number>, Option<number>];
+	const args: [OptionType<number>, OptionType<number>] = [total, product] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -854,15 +856,15 @@ function sums(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const ended: Option<number>[] = [
+	const ended: OptionType<number>[] = [
 		some(250),
 		null,
 		some(250),
 		some(250)
-	] satisfies Option<number>[];
-	const endedTotal: Option<number> = Iter.sumOptions(Iter.copied(Vec.iter(ended)), U8);
+	] satisfies OptionType<number>[];
+	const endedTotal: OptionType<number> = Iter.sumOptions(Iter.copied(Vec.iter(ended)), U8);
 	let v2!: Arguments;
-	const args3: [Option<number>] = [endedTotal] satisfies [Option<number>];
+	const args3: [OptionType<number>] = [endedTotal] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -876,9 +878,9 @@ function sums(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const empty: Option<number> = Iter.sumOptions(Iter.empty<Option<number>>() satisfies ArrayIter<Option<number>>, F64);
+	const empty: OptionType<number> = Iter.sumOptions(Iter.empty<OptionType<number>>() satisfies ArrayIter<OptionType<number>>, F64);
 	let v3!: Arguments;
-	const args5: [Option<number>] = [empty] satisfies [Option<number>];
+	const args5: [OptionType<number>] = [empty] satisfies [OptionType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -892,15 +894,15 @@ function sums(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const parsed: Result<number, ParseIntError> = Iter.sumResults(Iter.map(Vec.iter([
+	const parsed: ResultType<number, ParseIntErrorType> = Iter.sumResults(Iter.map(Vec.iter([
 		"1",
 		"2",
 		"3"
-	] satisfies string[]), (text: string): Result<number, ParseIntError> => {
+	] satisfies string[]), (text: string): ResultType<number, ParseIntErrorType> => {
 		return I32.fromStr(text);
 	}), I32);
 	let v4!: Arguments;
-	const args7: [Result<number, ParseIntError>] = [parsed] satisfies [Result<number, ParseIntError>];
+	const args7: [ResultType<number, ParseIntErrorType>] = [parsed] satisfies [ResultType<number, ParseIntErrorType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -914,13 +916,13 @@ function sums(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const failed: Result<number, RustString> = Iter.productResults(Vec.intoIter<Result<number, RustString>>([
+	const failed: ResultType<number, RustStringType> = Iter.productResults(Vec.intoIter<ResultType<number, RustStringType>>([
 		ok(5),
 		err(RustString.from("first")),
 		err(RustString.from("second"))
-	] satisfies Result<number, RustString>[]), I32);
+	] satisfies ResultType<number, RustStringType>[]), I32);
 	let v5!: Arguments;
-	const args9: [Result<number, RustString>] = [failed] satisfies [Result<number, RustString>];
+	const args9: [ResultType<number, RustStringType>] = [failed] satisfies [ResultType<number, RustStringType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -935,12 +937,12 @@ function sums(): undefined {
 	}]);
 	print(v5);
 	let taken: number = 0;
-	const counted: Option<number> = Iter.sumOptions(Iter.map(Range.new<number>(1, 10), (value4: number): Option<number> => {
+	const counted: OptionType<number> = Iter.sumOptions(Iter.map(Range.new<number>(1, 10), (value4: number): OptionType<number> => {
 		taken = I32.add(taken, 1, panicSite5);
 		return value4 !== 3 ? some(value4) : null;
 	}), U32);
 	let v6!: Arguments;
-	const args11: [Option<number>, number] = [counted, taken] satisfies [Option<number>, number];
+	const args11: [OptionType<number>, number] = [counted, taken] satisfies [OptionType<number>, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -971,15 +973,15 @@ function sums(): undefined {
 	return;
 }
 function characters(): undefined {
-	const crab: Result<string, CharTryFromError> = Char.tryFromU32(129408);
-	const surrogate: Result<string, CharTryFromError> = Char.tryFromU32(55296);
-	const beyond: Result<string, CharTryFromError> = Char.tryFromU32(1114112);
+	const crab: ResultType<string, CharTryFromErrorType> = Char.tryFromU32(129408);
+	const surrogate: ResultType<string, CharTryFromErrorType> = Char.tryFromU32(55296);
+	const beyond: ResultType<string, CharTryFromErrorType> = Char.tryFromU32(1114112);
 	let v!: Arguments;
-	const args: [Result<string, CharTryFromError>, Result<string, CharTryFromError>, Result<string, CharTryFromError>] = [
+	const args: [ResultType<string, CharTryFromErrorType>, ResultType<string, CharTryFromErrorType>, ResultType<string, CharTryFromErrorType>] = [
 		crab,
 		surrogate,
 		beyond
-	] satisfies [Result<string, CharTryFromError>, Result<string, CharTryFromError>, Result<string, CharTryFromError>];
+	] satisfies [ResultType<string, CharTryFromErrorType>, ResultType<string, CharTryFromErrorType>, ResultType<string, CharTryFromErrorType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Result.Debug(Char.Debug, CharTryFromError.Debug).fmt),
 		Fmt.arg(args[1], Result.Debug(Char.Debug, CharTryFromError.Debug).fmt),
@@ -1026,10 +1028,10 @@ function characters(): undefined {
 		}
 	]);
 	print(v);
-	let error!: CharTryFromError;
+	let error!: CharTryFromErrorType;
 	if (true && !surrogate.ok && (error = surrogate.error, true)) {
 		let v2!: Arguments;
-		const args3: [CharTryFromError] = [error] satisfies [CharTryFromError];
+		const args3: [CharTryFromErrorType] = [error] satisfies [CharTryFromErrorType];
 		const args4: Argument[] = [Fmt.arg(args3[0], CharTryFromError.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["", "\n"], args4, [{
 			arg: 0,
@@ -1044,11 +1046,11 @@ function characters(): undefined {
 		}]);
 		print(v2);
 	}
-	const narrowed: Result<number, TryFromIntError> = U8.tryCast(300, "u16");
-	let error2!: TryFromIntError;
+	const narrowed: ResultType<number, TryFromIntErrorType> = U8.tryCast(300, "u16");
+	let error2!: TryFromIntErrorType;
 	if (true && !narrowed.ok && (error2 = narrowed.error, true)) {
 		let v3!: Arguments;
-		const args5: [TryFromIntError, Result<number, TryFromIntError>] = [error2, narrowed] satisfies [TryFromIntError, Result<number, TryFromIntError>];
+		const args5: [TryFromIntErrorType, ResultType<number, TryFromIntErrorType>] = [error2, narrowed] satisfies [TryFromIntErrorType, ResultType<number, TryFromIntErrorType>];
 		const args6: Argument[] = [Fmt.arg(args5[0], TryFromIntError.Display.fmt), Fmt.arg(args5[1], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"",
@@ -1090,14 +1092,14 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseOptionSumOverflows(): undefined {
-	const values: Option<number>[] = [
+	const values: OptionType<number>[] = [
 		some(200),
 		some(100),
 		null
-	] satisfies Option<number>[];
-	const total: Option<number> = Iter.sumOptions(Iter.copied(Vec.iter(values)), U8);
+	] satisfies OptionType<number>[];
+	const total: OptionType<number> = Iter.sumOptions(Iter.copied(Vec.iter(values)), U8);
 	let v!: Arguments;
-	const args: [Option<number>] = [total] satisfies [Option<number>];
+	const args: [OptionType<number>] = [total] satisfies [OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1113,48 +1115,48 @@ export function panicCaseOptionSumOverflows(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { deref: (arg0: Name) => {
+export const impl0 = { deref: (arg0: Name): string => {
 	return deref(arg0);
 } };
-const pointed$[crate]_315787: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+const pointed$[crate]_324600: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:315787", pointed$[crate]_315787);
-const pointed$[crate]_315927: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_: RustString): string => {
+Island.registerValue("[crate]:324600", pointed$[crate]_324600);
+const pointed$[crate]_324740: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_: RustStringType): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:315927", pointed$[crate]_315927);
-const pointed$[crate]_315965: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_2: RustString): string => {
+Island.registerValue("[crate]:324740", pointed$[crate]_324740);
+const pointed$[crate]_324778: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_2: RustStringType): string => {
 	return argument0_2.text;
 };
-Island.registerValue("[crate]:315965", pointed$[crate]_315965);
-const pointed$[crate]_316000: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_3: RustString): string => {
+Island.registerValue("[crate]:324778", pointed$[crate]_324778);
+const pointed$[crate]_324813: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_3: RustStringType): string => {
 	return argument0_3.text;
 };
-Island.registerValue("[crate]:316000", pointed$[crate]_316000);
-const pointed$[crate]_316039: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_4: RustString): string => {
+Island.registerValue("[crate]:324813", pointed$[crate]_324813);
+const pointed$[crate]_324852: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_4: RustStringType): string => {
 	return argument0_4.text;
 };
-Island.registerValue("[crate]:316039", pointed$[crate]_316039);
-const pointed$[crate]_316077: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_5: RustString): string => {
+Island.registerValue("[crate]:324852", pointed$[crate]_324852);
+const pointed$[crate]_324890: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_5: RustStringType): string => {
 	return argument0_5.text;
 };
-Island.registerValue("[crate]:316077", pointed$[crate]_316077);
-const pointed$[crate]_316112: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_6: RustString): string => {
+Island.registerValue("[crate]:324890", pointed$[crate]_324890);
+const pointed$[crate]_324925: {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_6: RustStringType): string => {
 	return argument0_6.text;
 };
-Island.registerValue("[crate]:316112", pointed$[crate]_316112);
+Island.registerValue("[crate]:324925", pointed$[crate]_324925);

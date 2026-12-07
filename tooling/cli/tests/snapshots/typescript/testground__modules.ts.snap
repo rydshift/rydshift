@@ -4,48 +4,47 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I32, I64, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
+import { TIMES } from "./modules/__rydshift_impl0_7tripled_6factor.ts";
 import { area as area3 } from "./modules/elsewhere.ts";
 import { describe as describe2 } from "./modules/first.ts";
-import { impl0 as impl0_2 } from "./modules/implementation.ts";
+import { impl0 as impl0_3 } from "./modules/implementation.ts";
 import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./modules/model.ts";
 import { valid } from "./modules/model/validation.ts";
 import { report } from "./modules/nested/first/second.ts";
 import { TABLE } from "./modules/second.ts";
-import { Meter, impl0, area, UNIT, reveal } from "./modules/shapes.ts";
+import { Meter, impl0 as impl0_2, area, UNIT, reveal } from "./modules/shapes.ts";
 import { area as area2, describe } from "./modules/shapes/round.ts";
 import { reach } from "./modules/shapes/round/deeper.ts";
 import { VERSION } from "./modules/utilities.ts";
 import { map, label } from "./modules/utilities/math.ts";
-import { impl0 as impl0_3 } from "./modules/utilities/math/detail.ts";
+import { impl0 as impl0_4 } from "./modules/utilities/math/detail.ts";
 import { headline } from "./modules/utilities/text.ts";
 import type { Level } from "./modules/elsewhere.ts";
-import type { Level as Level2 } from "./modules/model.ts";
+import type { Level as Level2, SummaryRecord } from "./modules/model.ts";
 import type { Label } from "./modules/utilities/math/detail.ts";
-const panicSite0 = Location.at("tooling/testground/src/modules.rs", 271, 5);
-const panicSite1 = Location.at("tooling/testground/src/modules.rs", 279, 5);
-const panicSite2 = Location.at("tooling/testground/src/modules.rs", 287, 16);
-const panicSite3 = Location.at("tooling/testground/src/modules.rs", 304, 9);
-const panicSite4 = Location.at("tooling/testground/src/modules.rs", 315, 9);
-const panicSite5 = Location.at("tooling/testground/src/modules.rs", 375, 42);
-function kindOf<T>(dictionary1: {
-	"summary"(arg0: T): RustStringType;
-	readonly KIND: () => string;
-}, drop0?: (value: T) => void): string {
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 272, 5);
+const panicSite1 = Location.at("tooling/testground/src/modules.rs", 280, 5);
+const panicSite2 = Location.at("tooling/testground/src/modules.rs", 288, 16);
+const panicSite3 = Location.at("tooling/testground/src/modules.rs", 305, 9);
+const panicSite4 = Location.at("tooling/testground/src/modules.rs", 316, 9);
+const panicSite5 = Location.at("tooling/testground/src/modules.rs", 329, 9);
+const panicSite6 = Location.at("tooling/testground/src/modules.rs", 388, 42);
+export function kindOf<T>(dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): string {
 	return dictionary1.KIND();
 }
-type Generator = {
+export type Generator = {
 	value: number;
 };
-function console(value: number): number {
+export function console(value: number): number {
 	return U32.add(value, 1, panicSite0);
 }
-function require(name: string): number | bigint {
+export function require(name: string): number | bigint {
 	return IntegerCrossing.wideHybrid(Str.len(name));
 }
-function new_(value: number): number {
+export function new_(value: number): number {
 	return I32.mul(value, 2, panicSite1);
 }
-function reserved(): undefined {
+export function reserved(): undefined {
 	const eval_: number = 2;
 	const arguments_: number = 3;
 	const undefined_: number = 5;
@@ -326,6 +325,12 @@ function reserved(): undefined {
 	print(v2);
 	return;
 }
+export type Gauge = {
+	0: number;
+};
+export const Gauge = { tripled: function(self: Gauge): number {
+	return U32.mul(self[0], TIMES(), panicSite5);
+} };
 export function main(): undefined {
 	let meter: Meter = Meter.make(7n);
 	let v!: Arguments;
@@ -425,12 +430,12 @@ export function main(): undefined {
 			print(v2);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v3!: Arguments;
 	const args5: [bigint, Meter] = [Meter.scaled(high), meter] satisfies [bigint, Meter];
-	const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
+	const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], impl0_2.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
 		" ",
@@ -625,7 +630,7 @@ export function main(): undefined {
 	loop2: for (const item2 of readings) {
 		const reading: Reading = item2;
 		let v6!: Arguments;
-		const args11: [RustStringType, boolean] = [headline<Reading>(reading, impl0_2), valid(reading)] satisfies [RustStringType, boolean];
+		const args11: [RustStringType, boolean] = [headline<Reading>(reading, impl0_3), valid(reading)] satisfies [RustStringType, boolean];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"",
@@ -658,16 +663,16 @@ export function main(): undefined {
 	const args13: [Reading, Label, string, number] = [
 		Reading.make("zero", ZERO(), ("Low" satisfies Level2) as Level2),
 		label("public"),
-		kindOf<Reading>(impl0_2),
+		kindOf<Reading>(impl0_3),
 		map<number, number, {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(21, (value: number): number => {
-			return I32.mul(value, 2, panicSite5);
+			return I32.mul(value, 2, panicSite6);
 		})
 	] satisfies [Reading, Label, string, number];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], impl4.fmt),
-		Fmt.arg(args13[1], impl0_3.fmt),
+		Fmt.arg(args13[1], impl0_4.fmt),
 		Fmt.arg(args13[2], Str.Display.fmt),
 		Fmt.arg(args13[3], I32.Display.fmt)
 	] satisfies Argument[];
@@ -806,5 +811,20 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	reserved();
+	let v10!: Arguments;
+	const args19: [number] = [Gauge.tripled({ 0: 5 } satisfies Gauge)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
 	return;
 }

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, FmtError, Hasher, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, RandomStateType, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 37, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 89, 76);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 91, 70);
@@ -17,7 +17,7 @@ function dropGlue1(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue2(value: Option<Noisy>): void {
+function dropGlue2(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -25,105 +25,105 @@ function dropGlue2(value: Option<Noisy>): void {
 function dropGlue4(value: [number, Noisy]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue3(value: Option<[number, Noisy]>): void {
+function dropGlue3(value: OptionType<[number, Noisy]>): void {
 	if (value !== null) {
 		dropGlue4(value);
 	}
 }
-function dropGlue5(value: HashMap<number, Noisy, RandomState>): void {
+function dropGlue5(value: HashMapType<number, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue6(value: HashSet<Noisy, RandomState>): void {
+function dropGlue6(value: HashSetType<Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry);
 	}
 }
-function dropGlue8(value: VecDeque<Noisy>): void {
+function dropGlue8(value: VecDequeType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue7(value: Option<VecDeque<Noisy>>): void {
+function dropGlue7(value: OptionType<VecDequeType<Noisy>>): void {
 	if (value !== null) {
 		dropGlue8(value);
 	}
 }
-function dropGlue9(value: Result<VecDeque<Noisy>, Noisy>): void {
+function dropGlue9(value: ResultType<VecDequeType<Noisy>, Noisy>): void {
 	if (value.ok) {
 		dropGlue8(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue11(value: BTreeSet<Noisy>): void {
+function dropGlue11(value: BTreeSetType<Noisy>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue10(value: Result<BTreeSet<Noisy>, Noisy>): void {
+function dropGlue10(value: ResultType<BTreeSetType<Noisy>, Noisy>): void {
 	if (value.ok) {
 		dropGlue11(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue12(value: Result<HashSet<Noisy, RandomState>, Noisy>): void {
+function dropGlue12(value: ResultType<HashSetType<Noisy, RandomStateType>, Noisy>): void {
 	if (value.ok) {
 		dropGlue6(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue14(value: BinaryHeap<Noisy>): void {
+function dropGlue14(value: BinaryHeapType<Noisy>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue13(value: Result<BinaryHeap<Noisy>, Noisy>): void {
+function dropGlue13(value: ResultType<BinaryHeapType<Noisy>, Noisy>): void {
 	if (value.ok) {
 		dropGlue14(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue16(value: HashMap<number, Noisy, RandomState>): void {
+function dropGlue16(value: HashMapType<number, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue15(value: Option<HashMap<number, Noisy, RandomState>>): void {
+function dropGlue15(value: OptionType<HashMapType<number, Noisy, RandomStateType>>): void {
 	if (value !== null) {
 		dropGlue16(value);
 	}
 }
-function dropGlue17(value: Option<HashSet<Noisy, RandomState>>): void {
+function dropGlue17(value: OptionType<HashSetType<Noisy, RandomStateType>>): void {
 	if (value !== null) {
 		dropGlue6(value);
 	}
 }
-function dropGlue19(value: BTreeMap<number, Noisy>): void {
+function dropGlue19(value: BTreeMapType<number, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue18(value: Option<BTreeMap<number, Noisy>>): void {
+function dropGlue18(value: OptionType<BTreeMapType<number, Noisy>>): void {
 	if (value !== null) {
 		dropGlue19(value);
 	}
 }
-function dropGlue20(value: Option<BTreeSet<Noisy>>): void {
+function dropGlue20(value: OptionType<BTreeSetType<Noisy>>): void {
 	if (value !== null) {
 		dropGlue11(value);
 	}
 }
-function dropGlue21(value: Option<BinaryHeap<Noisy>>): void {
+function dropGlue21(value: OptionType<BinaryHeapType<Noisy>>): void {
 	if (value !== null) {
 		dropGlue14(value);
 	}
 }
-function dropGlue22(value: Option<Noisy>[]): void {
+function dropGlue22(value: OptionType<Noisy>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue2(element);
 	});
@@ -146,7 +146,7 @@ const Noisy = {
 		} satisfies Noisy;
 	}
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "panic"], [self.name, self.panic], [Str.Debug, Bool.Debug]);
 }
 export function clone(self: Noisy): Noisy {
@@ -213,13 +213,13 @@ export function eq(self: Noisy, other: Noisy): boolean {
 		isEq: true
 	}.eq(self.name, other.name);
 }
-export function partialCmp(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self.name, other.name);
 }
-export function hash<H>(self: Noisy, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	Str.Hash.hash(self.name, state);
 	return;
 }
@@ -259,6 +259,7 @@ function repeats(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -319,6 +320,7 @@ function repeats(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_sequences::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -376,6 +378,7 @@ function repeats(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::std_drop_sequences::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -430,7 +433,7 @@ function repeats(): undefined {
 							{
 								let unwound14 = false;
 								try {
-									const first: Option<Noisy> = Iter.next(some2);
+									const first: OptionType<Noisy> = Iter.next(some2);
 									let live8 = true;
 									{
 										let unwound13 = false;
@@ -519,7 +522,7 @@ function repeats(): undefined {
 													}
 												}
 											}
-											const last: Option<Noisy> = Iter.last(Iter.repeatN(held6, s6, impl2, dropGlue0), dropGlue0, panicSite2);
+											const last: OptionType<Noisy> = Iter.last(Iter.repeatN(held6, s6, impl2, dropGlue0), dropGlue0, panicSite2);
 											let live11 = true;
 											{
 												let unwound12 = false;
@@ -570,7 +573,7 @@ function repeats(): undefined {
 													{
 														let unwound11 = false;
 														try {
-															const beyond: Option<Noisy> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue0);
+															const beyond: OptionType<Noisy> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue0);
 															{
 																let unwound10 = false;
 																try {
@@ -828,6 +831,7 @@ function iterators(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -836,7 +840,7 @@ function iterators(): undefined {
 	{
 		let unwound13 = false;
 		try {
-			const first: Option<Noisy> = Iter.next(values);
+			const first: OptionType<Noisy> = Iter.next(values);
 			let live4 = true;
 			{
 				let unwound12 = false;
@@ -863,7 +867,7 @@ function iterators(): undefined {
 					print(Fmt.compose(["vec iterator dropped\n"], [], []));
 					live4 = false;
 					dropGlue2(first);
-					let map: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+					let map: HashMapType<number, Noisy, RandomStateType> = HashMap.new(I32.Hash, {
 						...I32.PartialEq,
 						isEq: true
 					}, {
@@ -877,19 +881,20 @@ function iterators(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "(i32, fixtures::std_drop_sequences::Noisy)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+					}, HashMap.WIDE) satisfies HashMapType<number, Noisy, RandomStateType>;
 					let live5 = true;
 					{
 						let unwound11 = false;
 						try {
-							let tmp!: Option<Noisy> | undefined;
+							let tmp!: OptionType<Noisy> | undefined;
 							{
 								let unwound3 = false;
 								try {
-									const t: Option<Noisy> = HashMap.insert(map, 1, Noisy.quiet("map only value"), { value: dropGlue0 });
+									const t: OptionType<Noisy> = HashMap.insert(map, 1, Noisy.quiet("map only value"), { value: dropGlue0 });
 									tmp = t;
 								} catch (thrown3) {
 									unwound3 = true;
@@ -916,7 +921,7 @@ function iterators(): undefined {
 									print(Fmt.compose(["map iterator made\n"], [], []));
 									live6 = false;
 									Iter.drop(iterator);
-									let set: HashSet<Noisy, RandomState> = HashSet.new(impl8, {
+									let set: HashSetType<Noisy, RandomStateType> = HashSet.new(impl8, {
 										...impl4,
 										isEq: true
 									}, {
@@ -930,22 +935,23 @@ function iterators(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::std_drop_sequences::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, HashMap.WIDE) satisfies HashSet<Noisy, RandomState>;
+									}, HashMap.WIDE) satisfies HashSetType<Noisy, RandomStateType>;
 									let live7 = true;
 									{
 										let unwound9 = false;
 										try {
 											HashSet.insert(set, Noisy.quiet("set only element"), dropGlue0);
 											live7 = false;
-											let iterator2: Iter<Noisy> = HashSet.iter(set);
+											let iterator2: IterType<Noisy> = HashSet.iter(set);
 											let live8 = true;
 											{
 												let unwound8 = false;
 												try {
-													const taken: Option<Noisy> = Iter.next(iterator2);
+													const taken: OptionType<Noisy> = Iter.next(iterator2);
 													let live9 = true;
 													{
 														let unwound7 = false;
@@ -969,7 +975,7 @@ function iterators(): undefined {
 															Iter.drop(iterator2);
 															live9 = false;
 															dropGlue2(taken);
-															let map2: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+															let map2: HashMapType<number, Noisy, RandomStateType> = HashMap.new(I32.Hash, {
 																...I32.PartialEq,
 																isEq: true
 															}, {
@@ -983,19 +989,20 @@ function iterators(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "(i32, fixtures::std_drop_sequences::Noisy)",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-															}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+															}, HashMap.WIDE) satisfies HashMapType<number, Noisy, RandomStateType>;
 															let live10 = true;
 															{
 																let unwound6 = false;
 																try {
-																	let tmp2!: Option<Noisy> | undefined;
+																	let tmp2!: OptionType<Noisy> | undefined;
 																	{
 																		let unwound4 = false;
 																		try {
-																			const t2: Option<Noisy> = HashMap.insert(map2, 1, Noisy.quiet("map value left"), { value: dropGlue0 });
+																			const t2: OptionType<Noisy> = HashMap.insert(map2, 1, Noisy.quiet("map value left"), { value: dropGlue0 });
 																			tmp2 = t2;
 																		} catch (thrown4) {
 																			unwound4 = true;
@@ -1169,7 +1176,7 @@ function iterators(): undefined {
 		}
 	}
 }
-function items(stopAt: number | bigint): MapIter<[number | bigint, string], Option<Noisy>> {
+function items(stopAt: number | bigint): MapIter<[number | bigint, string], OptionType<Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
 		"gathered first",
 		"gathered second",
@@ -1178,9 +1185,9 @@ function items(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_305666(stopAt));
+	}), closureOf$[crate]_314439(stopAt));
 }
-function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Noisy, Noisy>> {
+function results(stopAt: number | bigint): MapIter<[number | bigint, string], ResultType<Noisy, Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
 		"gathered first",
 		"gathered second",
@@ -1189,17 +1196,17 @@ function results(stopAt: number | bigint): MapIter<[number | bigint, string], Re
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_305698(stopAt));
+	}), closureOf$[crate]_314471(stopAt));
 }
-function keyed(stopAt: number): MapIter<[number, string], Option<[number, Noisy]>> {
+function keyed(stopAt: number): MapIter<[number, string], OptionType<[number, Noisy]>> {
 	return Iter.map(Vec.intoIter<[number, string]>([
 		[0, "gathered first"] satisfies [number, string],
 		[1, "gathered second"] satisfies [number, string],
 		[2, "never reached"] satisfies [number, string]
-	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_305739(stopAt));
+	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_314512(stopAt));
 }
 function collections(): undefined {
-	const stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(2), {
+	const stopped: OptionType<VecDequeType<Noisy>> = Iter.collectOptionVecDeque(items(2), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1210,6 +1217,7 @@ function collections(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1232,7 +1240,7 @@ function collections(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			const stopped2: Option<BinaryHeap<Noisy>> = Iter.collectOptionBinaryHeap(items(2), impl6, {
+			const stopped2: OptionType<BinaryHeapType<Noisy>> = Iter.collectOptionBinaryHeap(items(2), impl6, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1243,6 +1251,7 @@ function collections(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_sequences::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1265,7 +1274,7 @@ function collections(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					const stopped3: Option<BTreeSet<Noisy>> = Iter.collectOptionBTreeSet(items(2), impl7, impl6, {
+					const stopped3: OptionType<BTreeSetType<Noisy>> = Iter.collectOptionBTreeSet(items(2), impl7, impl6, {
 						...impl4,
 						isEq: true
 					}, {
@@ -1279,6 +1288,7 @@ function collections(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::std_drop_sequences::Noisy",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1301,7 +1311,7 @@ function collections(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							const stopped4: Option<BTreeMap<number, Noisy>> = Iter.collectOptionBTreeMap(keyed(2), U8.Ord, {
+							const stopped4: OptionType<BTreeMapType<number, Noisy>> = Iter.collectOptionBTreeMap(keyed(2), U8.Ord, {
 								...U8.PartialEq,
 								isEq: true
 							}, {
@@ -1315,6 +1325,7 @@ function collections(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "(u8, fixtures::std_drop_sequences::Noisy)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1337,7 +1348,7 @@ function collections(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									const stopped5: Option<HashSet<Noisy, RandomState>> = Iter.collectOptionHashSet(items(1), impl8, {
+									const stopped5: OptionType<HashSetType<Noisy, RandomStateType>> = Iter.collectOptionHashSet(items(1), impl8, {
 										...impl4,
 										isEq: true
 									}, RandomState.Default, RandomState.BuildHasher, {
@@ -1351,6 +1362,7 @@ function collections(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::std_drop_sequences::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1373,7 +1385,7 @@ function collections(): undefined {
 												debugHex: null
 											}]);
 											print(v5);
-											const stopped6: Option<HashMap<number, Noisy, RandomState>> = Iter.collectOptionHashMap(keyed(1), U8.Hash, {
+											const stopped6: OptionType<HashMapType<number, Noisy, RandomStateType>> = Iter.collectOptionHashMap(keyed(1), U8.Hash, {
 												...U8.PartialEq,
 												isEq: true
 											}, RandomState.Default, RandomState.BuildHasher, {
@@ -1387,6 +1399,7 @@ function collections(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "(u8, fixtures::std_drop_sequences::Noisy)",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1409,7 +1422,7 @@ function collections(): undefined {
 														debugHex: null
 													}]);
 													print(v6);
-													const full: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(items(3), {
+													const full: OptionType<VecDequeType<Noisy>> = Iter.collectOptionVecDeque(items(3), {
 														size: 24,
 														align: 8,
 														niche: {
@@ -1420,6 +1433,7 @@ function collections(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "fixtures::std_drop_sequences::Noisy",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1429,7 +1443,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v7!: Arguments;
-															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_305940)] satisfies [number | bigint];
+															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_314713)] satisfies [number | bigint];
 															const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["deque gathered ", "\n"], args14, [{
 																arg: 0,
@@ -1445,7 +1459,7 @@ function collections(): undefined {
 															print(v7);
 															live = false;
 															dropGlue7(full);
-															const stopped7: Result<VecDeque<Noisy>, Noisy> = Iter.collectResultVecDeque(results(2), {
+															const stopped7: ResultType<VecDequeType<Noisy>, Noisy> = Iter.collectResultVecDeque(results(2), {
 																size: 24,
 																align: 8,
 																niche: {
@@ -1456,6 +1470,7 @@ function collections(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "fixtures::std_drop_sequences::Noisy",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1481,7 +1496,7 @@ function collections(): undefined {
 																	print(v8);
 																	live2 = false;
 																	dropGlue9(stopped7);
-																	const stopped8: Result<BTreeSet<Noisy>, Noisy> = Iter.collectResultBTreeSet(results(2), impl7, impl6, {
+																	const stopped8: ResultType<BTreeSetType<Noisy>, Noisy> = Iter.collectResultBTreeSet(results(2), impl7, impl6, {
 																		...impl4,
 																		isEq: true
 																	}, {
@@ -1495,6 +1510,7 @@ function collections(): undefined {
 																		},
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "fixtures::std_drop_sequences::Noisy",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1520,7 +1536,7 @@ function collections(): undefined {
 																			print(v9);
 																			live3 = false;
 																			dropGlue10(stopped8);
-																			const stopped9: Result<HashSet<Noisy, RandomState>, Noisy> = Iter.collectResultHashSet(results(1), impl8, {
+																			const stopped9: ResultType<HashSetType<Noisy, RandomStateType>, Noisy> = Iter.collectResultHashSet(results(1), impl8, {
 																				...impl4,
 																				isEq: true
 																			}, RandomState.Default, RandomState.BuildHasher, {
@@ -1534,6 +1550,7 @@ function collections(): undefined {
 																				},
 																				copy: false,
 																				freeze: true,
+																				dropFree: false,
 																				name: "fixtures::std_drop_sequences::Noisy",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1559,7 +1576,7 @@ function collections(): undefined {
 																					print(v10);
 																					live4 = false;
 																					dropGlue12(stopped9);
-																					const full2: Result<BinaryHeap<Noisy>, Noisy> = Iter.collectResultBinaryHeap(results(3), impl6, {
+																					const full2: ResultType<BinaryHeapType<Noisy>, Noisy> = Iter.collectResultBinaryHeap(results(3), impl6, {
 																						size: 24,
 																						align: 8,
 																						niche: {
@@ -1570,6 +1587,7 @@ function collections(): undefined {
 																						},
 																						copy: false,
 																						freeze: true,
+																						dropFree: false,
 																						name: "fixtures::std_drop_sequences::Noisy",
 																						identity: "[identity]",
 																						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1579,7 +1597,7 @@ function collections(): undefined {
 																						let unwound = false;
 																						try {
 																							let v11!: Arguments;
-																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_306066)] satisfies [number | bigint];
+																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_314839)] satisfies [number | bigint];
 																							const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																							v11 = Fmt.compose(["heap result gathered ", "\n"], args22, [{
 																								arg: 0,
@@ -1791,6 +1809,7 @@ export function panicCaseRepeatNOfNoneDropPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1848,6 +1867,7 @@ export function panicCaseRepeatDroppedValuePanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1951,6 +1971,7 @@ export function panicCaseVecIteratorRestDropPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::std_drop_sequences::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1959,7 +1980,7 @@ export function panicCaseVecIteratorRestDropPanics(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const _first: Option<Noisy> = Iter.next(values);
+			const _first: OptionType<Noisy> = Iter.next(values);
 			{
 				let unwound3 = false;
 				try {
@@ -1996,7 +2017,7 @@ export function panicCaseVecIteratorRestDropPanics(): undefined {
 	}
 }
 export function panicCaseMapIteratorRestDropPanics(): undefined {
-	let map: HashMap<number, Noisy, RandomState> = HashMap.new(I32.Hash, {
+	let map: HashMapType<number, Noisy, RandomStateType> = HashMap.new(I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -2010,19 +2031,20 @@ export function panicCaseMapIteratorRestDropPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, fixtures::std_drop_sequences::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, Noisy, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, Noisy, RandomStateType>;
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
-			let tmp!: Option<Noisy> | undefined;
+			let tmp!: OptionType<Noisy> | undefined;
 			{
 				let unwound = false;
 				try {
-					const t: Option<Noisy> = HashMap.insert(map, 1, Noisy.panicking("map left panics"), { value: dropGlue0 });
+					const t: OptionType<Noisy> = HashMap.insert(map, 1, Noisy.panicking("map left panics"), { value: dropGlue0 });
 					tmp = t;
 				} catch (thrown) {
 					unwound = true;
@@ -2083,8 +2105,8 @@ export function panicCaseMapIteratorRestDropPanics(): undefined {
 	}
 }
 export function panicCaseOptionCollectGatheredDropPanics(): undefined {
-	const held: Option<Noisy> = some(Noisy.panicking("gathered panics"));
-	let s!: Option<Noisy>;
+	const held: OptionType<Noisy> = some(Noisy.panicking("gathered panics"));
+	let s!: OptionType<Noisy>;
 	let live = true;
 	{
 		let unwound = false;
@@ -2107,17 +2129,17 @@ export function panicCaseOptionCollectGatheredDropPanics(): undefined {
 			}
 		}
 	}
-	const items2: Option<Noisy>[] = [
+	const items2: OptionType<Noisy>[] = [
 		held,
 		s,
 		null
-	] satisfies Option<Noisy>[];
+	] satisfies OptionType<Noisy>[];
 	let live2 = true;
 	{
 		let unwound3 = false;
 		try {
 			live2 = false;
-			const _stopped: Option<VecDeque<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Noisy>>(items2, dropGlue2), {
+			const _stopped: OptionType<VecDequeType<Noisy>> = Iter.collectOptionVecDeque(Vec.intoIter<OptionType<Noisy>>(items2, dropGlue2), {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2128,6 +2150,7 @@ export function panicCaseOptionCollectGatheredDropPanics(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_sequences::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2166,7 +2189,7 @@ export function panicCaseOptionCollectGatheredDropPanics(): undefined {
 	}
 }
 export function panicCaseResultCollectIteratorPanics(): undefined {
-	const items2: MapIter<string, Result<Noisy, Noisy>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): Result<Noisy, Noisy> => {
+	const items2: MapIter<string, ResultType<Noisy, Noisy>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): ResultType<Noisy, Noisy> => {
 		if ({
 			...RefRecord.sharedPartialEq({
 				...Str.PartialEq,
@@ -2183,7 +2206,7 @@ export function panicCaseResultCollectIteratorPanics(): undefined {
 		let unwound2 = false;
 		try {
 			live = false;
-			const _stopped: Result<BTreeSet<Noisy>, Noisy> = Iter.collectResultBTreeSet(items2, impl7, impl6, {
+			const _stopped: ResultType<BTreeSetType<Noisy>, Noisy> = Iter.collectResultBTreeSet(items2, impl7, impl6, {
 				...impl4,
 				isEq: true
 			}, {
@@ -2197,6 +2220,7 @@ export function panicCaseResultCollectIteratorPanics(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::std_drop_sequences::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2235,7 +2259,7 @@ export function panicCaseResultCollectIteratorPanics(): undefined {
 	}
 }
 export function panicCaseRepeatLastIsInfinite(): undefined {
-	const _last: Option<Noisy> = Iter.last(Iter.repeat(Noisy.quiet("repeated forever"), impl2, dropGlue0), dropGlue0, panicSite4);
+	const _last: OptionType<Noisy> = Iter.last(Iter.repeat(Noisy.quiet("repeated forever"), impl2, dropGlue0), dropGlue0, panicSite4);
 	{
 		let unwound = false;
 		try {
@@ -2253,29 +2277,29 @@ export function panicCaseRepeatLastIsInfinite(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Noisy, _at?: Location) => {
+export const impl2 = { clone: (arg0: Noisy, _at?: LocationType): Noisy => {
 	return clone(arg0);
 } };
-export const impl4 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl4 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl6 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl8 = { hash: <H>(arg0: Noisy, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl8 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const closureOf$[crate]_305666 = (stopAt2: number | bigint): {
-	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Noisy>;
+const closureOf$[crate]_314439 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:305666", [stopAt2], (parameter: [number | bigint, string]): Option<Noisy> => {
+	return Island.closureMade("[crate]:314439", [stopAt2], (parameter: [number | bigint, string]): OptionType<Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2287,19 +2311,19 @@ const closureOf$[crate]_305666 = (stopAt2: number | bigint): {
 		});
 	});
 };
-Island.registerClosure("[crate]:305666", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:314439", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_305666);
-const closureOf$[crate]_305698 = (stopAt2: number | bigint): {
-	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Noisy, Noisy>;
+}), closureOf$[crate]_314439);
+const closureOf$[crate]_314471 = (stopAt2: number | bigint): {
+	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): ResultType<Noisy, Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:305698", [stopAt2], (parameter: [number | bigint, string]): Result<Noisy, Noisy> => {
+	return Island.closureMade("[crate]:314471", [stopAt2], (parameter: [number | bigint, string]): ResultType<Noisy, Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2311,19 +2335,19 @@ const closureOf$[crate]_305698 = (stopAt2: number | bigint): {
 		}
 	});
 };
-Island.registerClosure("[crate]:305698", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:314471", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_305698);
-const closureOf$[crate]_305739 = (stopAt2: number): {
-	"call"(arg0: [number, string], caller0?: Location, traitCaller?: Location): Option<[number, Noisy]>;
+}), closureOf$[crate]_314471);
+const closureOf$[crate]_314512 = (stopAt2: number): {
+	"call"(arg0: [number, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<[number, Noisy]>;
 }["call"] => {
 	const stopAt3: number = stopAt2;
-	return Island.closureMade("[crate]:305739", [stopAt2], (parameter: [number, string]): Option<[number, Noisy]> => {
+	return Island.closureMade("[crate]:314512", [stopAt2], (parameter: [number, string]): OptionType<[number, Noisy]> => {
 		let index!: number;
 		let name!: string;
 		const patternValue = parameter;
@@ -2335,23 +2359,23 @@ const closureOf$[crate]_305739 = (stopAt2: number): {
 		});
 	});
 };
-Island.registerClosure("[crate]:305739", Island.of<[number]>({
+Island.registerClosure("[crate]:314512", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_305739);
-const pointed$[crate]_305940: {
-	"call"(arg0: VecDeque<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
-}["call"] = (argument0_: VecDeque<Noisy>): number | bigint => {
+}), closureOf$[crate]_314512);
+const pointed$[crate]_314713: {
+	"call"(arg0: VecDequeType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"] = (argument0_: VecDequeType<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
-Island.registerValue("[crate]:305940", pointed$[crate]_305940);
-const pointed$[crate]_306066: {
-	"call"(arg0: BinaryHeap<Noisy>, caller0?: Location, traitCaller?: Location): number | bigint;
-}["call"] = (argument0_2: BinaryHeap<Noisy>): number | bigint => {
+Island.registerValue("[crate]:314713", pointed$[crate]_314713);
+const pointed$[crate]_314839: {
+	"call"(arg0: BinaryHeapType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"] = (argument0_2: BinaryHeapType<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
-Island.registerValue("[crate]:306066", pointed$[crate]_306066);
+Island.registerValue("[crate]:314839", pointed$[crate]_314839);

@@ -6,11 +6,9 @@ import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { scale, label } from "./math.ts";
 import { impl0 } from "./math/detail.ts";
+import type { SummaryRecord } from "../model.ts";
 import type { Label } from "./math/detail.ts";
-export function headline<T>(value: T, dictionary1: {
-	"summary"(arg0: T): RustStringType;
-	readonly KIND: () => string;
-}, drop0?: (value: T) => void): RustStringType {
+export function headline<T>(value: T, dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, RustStringType, Label] = [

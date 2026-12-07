@@ -1,0 +1,131 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { Fmt, print, Island, unwinding, Location } from "@rydshift/mirror";
+import type { FormatterType, Handle, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_built.rs", 21, 31);
+export type Failure = Handle;
+export const Failure = {
+	message: function<Parameter0>(text: Parameter0, dictionary1: {
+		readonly into: (value: Parameter0, at?: LocationType) => string;
+	}, drop0?: (value: Parameter0) => void): Failure {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return failureMessage(dictionary1.into(text, panicSite0));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(text);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(text);
+						}
+					}
+				}
+			}
+		}
+	},
+	coded: function<Detail>(detail: Detail, code: number, dictionary1: {
+		"fmt"(value: Detail, formatter: FormatterType): unknown;
+	}, drop0?: (value: Detail) => void): Failure {
+		{
+			let unwound = false;
+			try {
+				let v!: string;
+				print(Fmt.compose(["detail first\n"], [], []));
+				v = Fmt.display(detail, dictionary1.fmt);
+				const s: string = v;
+				let v2!: number;
+				print(Fmt.compose(["code second\n"], [], []));
+				v2 = code;
+				return failureCoded(s, v2);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(detail);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(detail);
+					}
+				}
+			}
+		}
+	},
+	missing: function<Anything>(_: Anything, drop0?: (value: Anything) => void): Failure {
+		{
+			let unwound = false;
+			try {
+				return failureMissing();
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(_);
+					}
+				}
+			}
+		}
+	},
+	describe: function(self: Failure): string {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1691", call);
+		const value = Island.string.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+export function failureMessage(field0: string): Failure {
+	const call = Island.begin();
+	Island.string.encode(call, field0);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2939", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function failureCoded(field0: string, field1: number): Failure {
+	const call = Island.begin();
+	Island.string.encode(call, field0);
+	Island.u32.encode(call, field1);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2940", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function failureMissing(): Failure {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2941", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:1693");
+}

@@ -1,18 +1,18 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Bool, Str, RustString, Fmt, print, some, Option, Tuple, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 27, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 44, 9);
 type Key = {
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [RustString.Debug]);
 }
-export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return RustString.Hash.hash(self[0], state);
 }
 export function eq(self: Key, other: Key): boolean {
@@ -24,7 +24,7 @@ export function eq(self: Key, other: Key): boolean {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
@@ -33,9 +33,9 @@ export function cmp(self: Key, other: Key): OrderingType {
 export function borrow(self: Key): string {
 	return self[0].text;
 }
-type Stable = BuildHasherDefault;
+type Stable = BuildHasherDefaultType;
 export function main(): undefined {
-	let hashMap: HashMap<Key, number, BuildHasherDefault> = HashMap.Default<Key, number, BuildHasherDefault>(BuildHasherDefault.Default, impl1, {
+	let hashMap: HashMapType<Key, number, BuildHasherDefaultType> = HashMap.Default<Key, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl1, {
 		...impl3,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -51,13 +51,14 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::borrowed_collection_keys::Key, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<Key, number, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<Key, number, BuildHasherDefaultType>;
 	HashMap.insert(hashMap, { 0: RustString.toString("alpha", Str.Display) } satisfies Key, 10);
 	let v!: Arguments;
-	const args: [Option<number>, boolean] = [HashMap.getBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+	const args: [OptionType<number>, boolean] = [HashMap.getBorrowed(hashMap, "alpha", impl7, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -67,7 +68,7 @@ export function main(): undefined {
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
 		return DefaultHasher.Default.default();
-	}))] satisfies [Option<number>, boolean];
+	}))] satisfies [OptionType<number>, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -96,7 +97,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let value!: Ref<number>;
-	let patternValue: Option<Ref<number>> = HashMap.getMutBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+	let patternValue: OptionType<Ref<number>> = HashMap.getMutBorrowed(hashMap, "alpha", impl7, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -106,12 +107,12 @@ export function main(): undefined {
 		value.v = I32.add(value.v, 2, panicSite0);
 	}
 	let v2!: Arguments;
-	const args3: [Option<[Key, number]>] = [HashMap.removeEntryBorrowed(hashMap, "alpha", impl7, Str.Hash, {
+	const args3: [OptionType<[Key, number]>] = [HashMap.removeEntryBorrowed(hashMap, "alpha", impl7, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
 		return DefaultHasher.Default.default();
-	}))] satisfies [Option<[Key, number]>];
+	}))] satisfies [OptionType<[Key, number]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[Key, number]>([impl0, I32.Debug])).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -125,7 +126,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let hashSet: HashSet<Key, BuildHasherDefault> = HashSet.Default<Key, BuildHasherDefault>(BuildHasherDefault.Default, impl1, {
+	let hashSet: HashSetType<Key, BuildHasherDefaultType> = HashSet.Default<Key, BuildHasherDefaultType>(BuildHasherDefault.Default, impl1, {
 		...impl3,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -141,13 +142,14 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::borrowed_collection_keys::Key",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashSet<Key, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashSetType<Key, BuildHasherDefaultType>;
 	HashSet.insert(hashSet, { 0: RustString.toString("beta", Str.Display) } satisfies Key);
 	let v3!: Arguments;
-	const args5: [Option<Key>, boolean] = [HashSet.getBorrowed(hashSet, "beta", impl7, Str.Hash, {
+	const args5: [OptionType<Key>, boolean] = [HashSet.getBorrowed(hashSet, "beta", impl7, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -157,7 +159,7 @@ export function main(): undefined {
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
 		return DefaultHasher.Default.default();
-	}))] satisfies [Option<Key>, boolean];
+	}))] satisfies [OptionType<Key>, boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl0).fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -205,10 +207,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let treeMap: BTreeMap<Key, number> = BTreeMap.new(impl6) satisfies BTreeMap<Key, number>;
+	let treeMap: BTreeMapType<Key, number> = BTreeMap.new(impl6) satisfies BTreeMapType<Key, number>;
 	BTreeMap.insert(treeMap, { 0: RustString.toString("gamma", Str.Display) } satisfies Key, 20);
 	let v5!: Arguments;
-	const args9: [Option<number>, boolean] = [BTreeMap.getBorrowed(treeMap, "gamma", impl7, Str.Ord), BTreeMap.containsKeyBorrowed(treeMap, "delta", impl7, Str.Ord)] satisfies [Option<number>, boolean];
+	const args9: [OptionType<number>, boolean] = [BTreeMap.getBorrowed(treeMap, "gamma", impl7, Str.Ord), BTreeMap.containsKeyBorrowed(treeMap, "delta", impl7, Str.Ord)] satisfies [OptionType<number>, boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -237,12 +239,12 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let value2!: Ref<number>;
-	let patternValue2: Option<Ref<number>> = BTreeMap.getMutBorrowed(treeMap, "gamma", impl7, Str.Ord);
+	let patternValue2: OptionType<Ref<number>> = BTreeMap.getMutBorrowed(treeMap, "gamma", impl7, Str.Ord);
 	if (true && patternValue2 !== null && (value2 = patternValue2, true)) {
 		value2.v = I32.add(value2.v, 3, panicSite1);
 	}
 	let v6!: Arguments;
-	const args11: [Option<[Key, number]>] = [BTreeMap.removeEntryBorrowed(treeMap, "gamma", impl7, Str.Ord)] satisfies [Option<[Key, number]>];
+	const args11: [OptionType<[Key, number]>] = [BTreeMap.removeEntryBorrowed(treeMap, "gamma", impl7, Str.Ord)] satisfies [OptionType<[Key, number]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Tuple.Debug<[Key, number]>([impl0, I32.Debug])).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -256,10 +258,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let treeSet: BTreeSet<Key> = BTreeSet.new(impl6) satisfies BTreeSet<Key>;
+	let treeSet: BTreeSetType<Key> = BTreeSet.new(impl6) satisfies BTreeSetType<Key>;
 	BTreeSet.insert(treeSet, { 0: RustString.toString("delta", Str.Display) } satisfies Key);
 	let v7!: Arguments;
-	const args13: [Option<Key>, boolean] = [BTreeSet.getBorrowed(treeSet, "delta", impl7, Str.Ord), BTreeSet.containsBorrowed(treeSet, "delta", impl7, Str.Ord)] satisfies [Option<Key>, boolean];
+	const args13: [OptionType<Key>, boolean] = [BTreeSet.getBorrowed(treeSet, "delta", impl7, Str.Ord), BTreeSet.containsBorrowed(treeSet, "delta", impl7, Str.Ord)] satisfies [OptionType<Key>, boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -304,21 +306,21 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl1 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl3 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl3 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl6 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl7 = { borrow: (arg0: Key) => {
+export const impl7 = { borrow: (arg0: Key): string => {
 	return borrow(arg0);
 } };

@@ -4,14 +4,13 @@ source: tooling/cli/tests/generated.rs
 import "../testground.std-locations.ts";
 import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
-import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded, area as area2 } from "./shapes/round.ts";
 import type { Level } from "./elsewhere.ts";
-const panicSite0 = Location.at("tooling/testground/src/modules.rs", 93, 29);
-const panicSite1 = Location.at("tooling/testground/src/modules.rs", 49, 25);
-const panicSite2 = Location.at("tooling/testground/src/modules.rs", 49, 17);
-const panicSite3 = Location.at("tooling/testground/src/modules.rs", 53, 17);
-const panicSite4 = Location.at("tooling/testground/src/modules.rs", 33, 9);
+const panicSite0 = Location.at("tooling/testground/src/modules.rs", 94, 29);
+const panicSite1 = Location.at("tooling/testground/src/modules.rs", 50, 25);
+const panicSite2 = Location.at("tooling/testground/src/modules.rs", 50, 17);
+const panicSite3 = Location.at("tooling/testground/src/modules.rs", 54, 17);
+const panicSite4 = Location.at("tooling/testground/src/modules.rs", 34, 9);
 export type Meter = {
 	reading: bigint;
 	calls: number;
@@ -37,7 +36,7 @@ export const Meter = {
 		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [bigint, number, number] = [
-			Meter2.scaled(self),
+			Meter.scaled(self),
 			self.calls,
 			area2(1)
 		] satisfies [bigint, number, number];
@@ -112,7 +111,7 @@ export function UNIT(): number {
 	}
 	return UNITCell.v;
 }
-function hidden(): string {
+export function hidden(): string {
 	return "hidden";
 }
 export function reveal(): string {

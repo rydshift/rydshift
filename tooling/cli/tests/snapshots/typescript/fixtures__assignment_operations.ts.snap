@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, panicLiteral, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/assignment_operations.rs", 15, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/assignment_operations.rs", 16, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/assignment_operations.rs", 17, 5);
@@ -46,7 +46,7 @@ export type CalculationState = {
 	currentValue: number;
 	operationCount: number;
 	isActive: boolean;
-	lastResult: Option<number>;
+	lastResult: OptionType<number>;
 };
 export const CalculationState = {
 	newInstance: function(initialValue: number): CalculationState {
@@ -93,7 +93,7 @@ export const CalculationState = {
 		if (!matched) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const value2: Option<number> = some(previousValue);
+		const value2: OptionType<number> = some(previousValue);
 		self.lastResult = value2;
 		return self.currentValue;
 	},
@@ -142,6 +142,7 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -157,20 +158,20 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 	}
 	return resultList;
 }
-export function demonstrateTypeCasting(integerValue: number, floatValue: number, stringValue: RustString): RustString {
+export function demonstrateTypeCasting(integerValue: number, floatValue: number, stringValue: RustStringType): RustStringType {
 	const intToFloat: number = integerValue;
 	const floatToInt: number = I32.cast(floatValue, "f64");
 	const calculationResult: number = (intToFloat + floatValue) * 2;
 	const mixedCalculation: number = I32.add(integerValue, floatToInt, panicSite11) / 3;
 	const percentageValue: number = mixedCalculation / calculationResult * 100;
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [number, number, number, RustString] = [
+	const args: [number, number, number, RustStringType] = [
 		integerValue,
 		calculationResult,
 		percentageValue,
 		stringValue
-	] satisfies [number, number, number, RustString];
+	] satisfies [number, number, number, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
 		Fmt.arg(args[1], F64.Display.fmt),
@@ -294,6 +295,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -314,9 +316,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const castResult: RustString = demonstrateTypeCasting(42, 3.4, RustString.toString("test", Str.Display));
+	const castResult: RustStringType = demonstrateTypeCasting(42, 3.4, RustString.toString("test", Str.Display));
 	let v5!: Arguments;
-	const args9: [RustString] = [castResult] satisfies [RustString];
+	const args9: [RustStringType] = [castResult] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["Type casting result: ", "\n"], args10, [{
 		arg: 0,
@@ -389,6 +391,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -397,6 +400,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -420,6 +424,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -428,6 +433,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -451,6 +457,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -469,7 +476,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [RustString] = [demonstrateTypeCasting(-4, 2.5, RustString.new())] satisfies [RustString];
+	const args23: [RustStringType] = [demonstrateTypeCasting(-4, 2.5, RustString.new())] satisfies [RustStringType];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["demonstrate_type_casting(...) = ", "\n"], args24, [{
 		arg: 0,

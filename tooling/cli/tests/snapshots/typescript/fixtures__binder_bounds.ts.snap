@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, SortLayout, MapIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, FormatterType, RustStringType, SortLayout, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/binder_bounds.rs", 19, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/binder_bounds.rs", 19, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
@@ -51,7 +51,7 @@ function dropGlue1<
 function dropGlue3<
 	T,
 	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as Associated0;
@@ -64,7 +64,7 @@ function dropGlue3<
 function dropGlue2<
 	T,
 	Associated0
->(value: [number | bigint, Option<Associated0>], drop0?: (value: Associated0) => void): void {
+>(value: [number | bigint, OptionType<Associated0>], drop0?: (value: Associated0) => void): void {
 	dropGlue3(value[1], drop0);
 }
 function dropGlue4<
@@ -98,23 +98,40 @@ function dropGlue4<
 		throw continueUnwinding(failure);
 	}
 }
-function withShape<
-	Y,
-	F extends {
-		"call"(arg0: Associated0, caller0?: Location, traitCaller?: Location): R;
-	}["call"],
-	R,
-	Associated0 = unknown
->(value: Y, f: F, dictionary3: {
-	"shape"(arg0: Y, caller0?: Location): Associated0;
-	"described"(arg0: Y, caller0?: Location): RustString;
+export type ShapedRecord<
+	Self,
+	Associated0
+> = {
+	"shape"(arg0: Self, caller0?: LocationType): Associated0;
+	"described"(arg0: Self, caller0?: LocationType): RustStringType;
 	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Y) => void, drop1?: (value: F) => void, drop2?: (value: R) => void): R {
+};
+export type ShapedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"shape"(arg0: Self, caller0?: LocationType): Associated0;
+	"described"(arg0: Self, caller0?: LocationType): RustStringType;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+};
+function withShape<
+	Y,
+	F extends {
+		"call"(arg0: Associated0, caller0?: LocationType, traitCaller?: LocationType): R;
+	}["call"],
+	R,
+	Associated0 = unknown
+>(value: Y, f: F, dictionary3: ShapedRecord<Y, Associated0>, drop0?: (value: Y) => void, drop1?: (value: F) => void, drop2?: (value: R) => void): R {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -193,8 +210,8 @@ function withShape<
 export function shape(self: number): number {
 	return U16.mul(U16.cast(self, "u8"), 2, panicSite2);
 }
-export function described(self: number): RustString {
-	let v!: RustString;
+export function described(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -215,44 +232,26 @@ export function described(self: number): RustString {
 export function shape2<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
-	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, OptionType<Associated0>] {
+	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:31241:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
-	}["call"])] satisfies [number | bigint, Option<Associated0>];
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+	}["call"])] satisfies [number | bigint, OptionType<Associated0>];
 }
 export function described2<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): RustString {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	return withShape<T[], {
-		"call"(arg0: [number | bigint, Option<Associated0>], caller0?: Location, traitCaller?: Location): RustString;
-	}["call"], RustString, [number | bigint, Option<Associated0>]>(self, (shape4: [number | bigint, Option<Associated0>]): RustString => {
-		let v!: RustString;
+		"call"(arg0: [number | bigint, OptionType<Associated0>], caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], RustStringType, [number | bigint, OptionType<Associated0>]>(self, (shape4: [number | bigint, OptionType<Associated0>]): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [number | bigint, [number | bigint, Option<Associated0>]] = [N, shape4] satisfies [number | bigint, [number | bigint, Option<Associated0>]];
-		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number | bigint, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]).fmt)] satisfies Argument[];
+		const args: [number | bigint, [number | bigint, OptionType<Associated0>]] = [N, shape4] satisfies [number | bigint, [number | bigint, OptionType<Associated0>]];
+		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[number | bigint, OptionType<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" of ",
@@ -289,25 +288,7 @@ export function shape3<
 	Second,
 	Associated0 = unknown,
 	Associated1 = unknown
->(self: [First, Second], dictionary2: {
-	"shape"(arg0: First, caller0?: Location): Associated0;
-	"described"(arg0: First, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, dictionary3: {
-	"shape"(arg0: Second, caller0?: Location): Associated1;
-	"described"(arg0: Second, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated1, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): [Associated0, Associated1] {
+>(self: [First, Second], dictionary2: ShapedRecord<First, Associated0>, dictionary3: ShapedRecord<Second, Associated1>, drop0?: (value: First) => void, drop1?: (value: Second) => void): [Associated0, Associated1] {
 	const held: Associated0 = dictionary2.shape(self[0], panicSite3);
 	let s!: Associated1;
 	let live = true;
@@ -343,29 +324,11 @@ export function described3<
 	Second,
 	Associated0 = unknown,
 	Associated1 = unknown
->(self: [First, Second], dictionary2: {
-	"shape"(arg0: First, caller0?: Location): Associated0;
-	"described"(arg0: First, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, dictionary3: {
-	"shape"(arg0: Second, caller0?: Location): Associated1;
-	"described"(arg0: Second, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated1, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustString {
+>(self: [First, Second], dictionary2: ShapedRecord<First, Associated0>, dictionary3: ShapedRecord<Second, Associated1>, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustStringType {
 	return withShape<[First, Second], {
-		"call"(arg0: [Associated0, Associated1], caller0?: Location, traitCaller?: Location): RustString;
-	}["call"], RustString, [Associated0, Associated1]>(self, (shape4: [Associated0, Associated1]): RustString => {
-		let v!: RustString;
+		"call"(arg0: [Associated0, Associated1], caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], RustStringType, [Associated0, Associated1]>(self, (shape4: [Associated0, Associated1]): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [[Associated0, Associated1]] = [shape4] satisfies [[Associated0, Associated1]];
 		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0]).fmt)] satisfies Argument[];
@@ -389,17 +352,8 @@ export function described3<
 function shown<
 	T,
 	Associated0 = unknown
->(value: T, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+>(value: T, dictionary1: ShapedRecord<T, Associated0>, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let tmp!: Associated0 | undefined;
 	{
 		let unwound = false;
@@ -443,6 +397,66 @@ function shown<
 	}
 	return v;
 }
+export type SourceRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"bytes"(arg0: Self, caller0?: LocationType): Associated1;
+	readonly bytes_0: {
+		readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Associated1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated1, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated1, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Associated1, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Bytes_drop?: ((value: Associated1) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"bytes"(arg0: Self, caller0?: LocationType): Associated1;
+	readonly bytes_0: {
+		readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Associated1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated1, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Associated1, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated1, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Associated1, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Bytes_drop?: ((value: Associated1) => void) | undefined;
+};
 type Held = {
 	0: number[];
 };
@@ -453,31 +467,31 @@ function first<
 	S,
 	Associated0 = unknown
 >(source: S, dictionary1: {
-	"bytes"(arg0: S, caller0?: Location): Associated0;
+	"bytes"(arg0: S, caller0?: LocationType): Associated0;
 	readonly bytes_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<number>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<number>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<number>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: S) => void): Option<number> {
+}, drop0?: (value: S) => void): OptionType<number> {
 	let tmp!: Associated0 | undefined;
 	{
 		let unwound = false;
@@ -523,7 +537,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number | bigint, Option<number>]] = [shape2<number, number>([
+	const args3: [[number | bigint, OptionType<number>]] = [shape2<number, number>([
 		3,
 		4,
 		5
@@ -532,11 +546,12 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [[number | bigint, Option<number>]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)]).fmt)] satisfies Argument[];
+	})] satisfies [[number | bigint, OptionType<number>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, OptionType<number>]>([Usize.Debug, Option.Debug(U16.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -550,16 +565,17 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[number, [number | bigint, Option<number>]]] = [shape3<number, number[], number, [number | bigint, Option<number>]>([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl0, impl1(2, impl0, {
+	const args5: [[number, [number | bigint, OptionType<number>]]] = [shape3<number, number[], number, [number | bigint, OptionType<number>]>([1, [2, 6] satisfies number[]] satisfies [number, number[]], impl0, impl1(2, impl0, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [[number, [number | bigint, Option<number>]]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, [number | bigint, Option<number>]]>([U16.Debug, Tuple.Debug<[number | bigint, Option<number>]>([Usize.Debug, Option.Debug(U16.Debug)])]).fmt)] satisfies Argument[];
+	}))] satisfies [[number, [number | bigint, OptionType<number>]]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, [number | bigint, OptionType<number>]]>([U16.Debug, Tuple.Debug<[number | bigint, OptionType<number>]>([Usize.Debug, Option.Debug(U16.Debug)])]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -574,17 +590,18 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const repeat: number = 9;
-	const args7: [RustString] = [shown(Array.from({ length: 2 }, () => {
+	const args7: [RustStringType] = [shown(Array.from({ length: 2 }, () => {
 		return repeat;
 	}), impl1(2, impl0, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [RustString];
+	}))] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -599,7 +616,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString] = [shown([4, 8] satisfies [number, number], impl2(impl0, impl0))] satisfies [RustString];
+	const args9: [RustStringType] = [shown([4, 8] satisfies [number, number], impl2(impl0, impl0))] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -614,15 +631,16 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [described2<number, number>([3, 1] satisfies number[], 2, impl0, {
+	const args11: [RustStringType] = [described2<number, number>([3, 1] satisfies number[], 2, impl0, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -637,15 +655,16 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [RustString] = [described3([5, [7] satisfies number[]] satisfies [number, number[]], impl0, impl1(1, impl0, {
+	const args13: [RustStringType] = [described3([5, [7] satisfies number[]] satisfies [number, number[]], impl0, impl1(1, impl0, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [RustString];
+	}))] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -669,12 +688,13 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Held;
 	let v8!: Arguments;
-	const args15: [Option<number>] = [first<Held, MapIter<number, number>>(held, impl3)] satisfies [Option<number>];
+	const args15: [OptionType<number>] = [first<Held, MapIter<number, number>>(held, impl3)] satisfies [OptionType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -694,6 +714,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -714,10 +735,10 @@ export function main(): undefined {
 	return;
 }
 export const impl0 = {
-	shape: (arg0: number, caller0?: Location) => {
+	shape: (arg0: number, caller0?: LocationType): number => {
 		return shape(arg0);
 	},
-	described: (arg0: number, caller0?: Location) => {
+	described: (arg0: number, caller0?: LocationType): RustStringType => {
 		return described(arg0);
 	},
 	output_0: U16.Debug
@@ -725,36 +746,35 @@ export const impl0 = {
 export function impl1<
 	T,
 	Associated0 = unknown
->(N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
+>(N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): {
+	"shape"(arg0: T[], caller0?: LocationType): [number | bigint, OptionType<Associated0>];
+	"described"(arg0: T[], caller0?: LocationType): RustStringType;
 	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: [number | bigint, OptionType<Associated0>], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): {
-	"shape"(arg0: T[], caller0?: Location): [number | bigint, Option<Associated0>];
-	"described"(arg0: T[], caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: [number | bigint, Option<Associated0>], formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: [number | bigint, Option<Associated0>]) => void) | undefined;
+	readonly Output_drop?: ((value: [number | bigint, OptionType<Associated0>]) => void) | undefined;
 } {
 	const record = {
-		shape: (arg0: T[], caller0?: Location) => {
+		shape: (arg0: T[], caller0?: LocationType): [number | bigint, OptionType<Associated0>] => {
 			return shape2(arg0, N, dictionary1, layout0, drop0);
 		},
-		described: (arg0: T[], caller0?: Location) => {
+		described: (arg0: T[], caller0?: LocationType): RustStringType => {
 			return described2(arg0, N, dictionary1, layout0, drop0);
 		},
-		Output_drop: (value: [number | bigint, Option<Associated0>]): void => {
+		Output_drop: (value: [number | bigint, OptionType<Associated0>]): void => {
 			dropGlue2(value, dictionary1.Output_drop);
 		},
-		output_0: Tuple.Debug<[number | bigint, Option<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)])
+		output_0: (Tuple.Debug<[number | bigint, OptionType<Associated0>]>([Usize.Debug, Option.Debug(dictionary1.output_0)]) satisfies {
+			"fmt"(value: [number | bigint, OptionType<Associated0>], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) as {
+			"fmt"(value: [number | bigint, OptionType<Associated0>], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}
 	};
 	return record;
 }
@@ -763,53 +783,43 @@ export function impl2<
 	Second,
 	Associated0 = unknown,
 	Associated1 = unknown
->(dictionary2: {
-	"shape"(arg0: First, caller0?: Location): Associated0;
-	"described"(arg0: First, caller0?: Location): RustString;
+>(dictionary2: ShapedRecord<First, Associated0>, dictionary3: ShapedRecord<Second, Associated1>, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+	"shape"(arg0: [First, Second], caller0?: LocationType): [Associated0, Associated1];
+	"described"(arg0: [First, Second], caller0?: LocationType): RustStringType;
 	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, dictionary3: {
-	"shape"(arg0: Second, caller0?: Location): Associated1;
-	"described"(arg0: Second, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated1, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
-	"shape"(arg0: [First, Second], caller0?: Location): [Associated0, Associated1];
-	"described"(arg0: [First, Second], caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: [Associated0, Associated1], formatter: Formatter): unknown;
+		"fmt"(value: [Associated0, Associated1], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Output_drop?: ((value: [Associated0, Associated1]) => void) | undefined;
 } {
 	const record2 = {
-		shape: (arg0: [First, Second], caller0?: Location) => {
+		shape: (arg0: [First, Second], caller0?: LocationType): [Associated0, Associated1] => {
 			return shape3(arg0, dictionary2, dictionary3, drop0, drop1);
 		},
-		described: (arg0: [First, Second], caller0?: Location) => {
+		described: (arg0: [First, Second], caller0?: LocationType): RustStringType => {
 			return described3(arg0, dictionary2, dictionary3, drop0, drop1);
 		},
 		Output_drop: (value: [Associated0, Associated1]): void => {
 			dropGlue4(value, dictionary2.Output_drop, dictionary3.Output_drop);
 		},
-		output_0: Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0])
+		output_0: (Tuple.Debug<[Associated0, Associated1]>([dictionary2.output_0, dictionary3.output_0]) satisfies {
+			"fmt"(value: [Associated0, Associated1], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) as {
+			"fmt"(value: [Associated0, Associated1], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}
 	};
 	return record2;
 }
 export const impl3 = {
-	bytes: (arg0: Held, caller0?: Location) => {
+	bytes: (arg0: Held, caller0?: LocationType): MapIter<number, number> => {
 		return bytes(arg0);
 	},
-	bytes_0: {
+	bytes_0: ({
 		next: (iterator: MapIter<number, number>) => {
 			return Iter.next(iterator);
 		},
@@ -822,33 +832,67 @@ export const impl3 = {
 				});
 			});
 		}
+	} satisfies {
+		readonly next: (iterator: MapIter<number, number>, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: MapIter<number, number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: MapIter<number, number>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: MapIter<number, number>, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: MapIter<number, number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: MapIter<number, number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: MapIter<number, number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}) as {
+		readonly next: (iterator: MapIter<number, number>, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: MapIter<number, number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: MapIter<number, number>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: MapIter<number, number>, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: MapIter<number, number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: MapIter<number, number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: MapIter<number, number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: MapIter<number, number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
 	}
 };
 (function<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:31241:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 })(void 0 as never, 1, impl0, {
 	size: 1,
 	align: 1,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -856,28 +900,20 @@ export const impl3 = {
 (function<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:31241:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 })(void 0 as never, 2, impl0, {
 	size: 1,
 	align: 1,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -885,50 +921,33 @@ export const impl3 = {
 (function<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:31241:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 })(void 0 as never, 3, impl0, {
 	size: 1,
 	align: 1,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:1051", function<
+Island.registerMaker("values:[crate]:1058", function<
 	T,
 	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:30488:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:31241:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 } as never);

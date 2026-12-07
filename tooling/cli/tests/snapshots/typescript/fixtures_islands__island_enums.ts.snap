@@ -1,13 +1,105 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { U8, F32, F64, Bool, RustString, Fmt, Formatter, print, Island, Vec, panicLiteral, Option, RefRecord } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Direction>(() => {
+	return Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]);
+});
+const islandCodec1 = Island.lazy<Shape>(() => {
+	return Island.of<Shape>({
+		encode: (writer, value) => {
+			if (value.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value[0]);
+			} else if (value.tag === "Rectangle") {
+				Island.writeVariant(writer, 2);
+				Island.f32.encode(writer, value.width);
+				Island.f32.encode(writer, value.height);
+			} else {
+				Island.writeVariant(writer, 3);
+				Island.rustString.encode(writer, value[0]);
+				islandCodec0.encode(writer, value[1]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader4),
+						height: Island.f32.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Label",
+						0: Island.rustString.decode(reader5),
+						1: islandCodec0.decode(reader5)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Only>(() => {
+	return Island.of<Only>({
+		encode: (writer, value) => {
+			Island.writeVariant(writer, 0);
+			Island.u8.encode(writer, value.value);
+		},
+		decode: (reader) => {
+			return Island.variant<Only>(reader, [(reader2) => {
+				return {
+					tag: "One",
+					value: Island.u8.decode(reader2)
+				};
+			}]);
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Level>(() => {
+	return Island.names<Level>(["Low", "High"]);
+});
+const islandCodec4 = Island.lazy<Sign>(() => {
+	return Island.of<Sign>({
+		encode: (writer, value2) => {
+			islandCodec0.encode(writer, value2.facing);
+			islandCodec1.encode(writer, value2.shape);
+			Island.ownedVec(islandCodec3).encode(writer, value2.levels);
+		},
+		decode: (reader) => {
+			return {
+				facing: islandCodec0.decode(reader),
+				shape: islandCodec1.decode(reader),
+				levels: Island.ownedVec(islandCodec3).decode(reader)
+			};
+		}
+	});
+});
 type Direction = "North" | "East" | "South" | "West";
-export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "North") {
@@ -51,10 +143,10 @@ type Shape = {
 	height: number;
 } | {
 	readonly tag: "Label";
-	0: RustString;
+	0: RustStringType;
 	1: Direction;
 };
-export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -71,7 +163,7 @@ export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [F32.Debug, F32.Debug]);
 	}
-	let __self0_3!: RustString;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
 	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
 		matched = true;
@@ -103,7 +195,7 @@ export function clone2(self: Shape): Shape {
 			height: F32.Clone.clone(__self1)
 		} satisfies Shape) as Shape;
 	}
-	let __self0_3!: RustString;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
 	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
 		matched = true;
@@ -127,9 +219,9 @@ export function eq2(self: Shape, other: Shape): boolean {
 	let __self1!: number;
 	let __arg10_2!: number;
 	let __arg11!: number;
-	let __self0_3!: RustString;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
-	let __arg10_3!: RustString;
+	let __arg10_3!: RustStringType;
 	let __arg11_2!: Direction;
 	if (b) {
 		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
@@ -191,7 +283,7 @@ type Only = {
 	readonly tag: "One";
 	value: number;
 };
-export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Only, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "One" && (__self0 = self.value, true)) {
@@ -201,8 +293,8 @@ export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Level = "Low" | "High";
-export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Low") {
@@ -223,7 +315,7 @@ type Sign = {
 	shape: Shape;
 	levels: Level[];
 };
-export function fmt5(self: Sign, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Sign, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Sign", [
 		"facing",
 		"shape",
@@ -240,626 +332,92 @@ export function fmt5(self: Sign, f: Formatter): Result<undefined, FmtError> {
 }
 function turned(direction: Direction): Direction {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:51", call);
-	const value = Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).decode(answer);
+	islandCodec0.encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1168", call);
+	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function opposite(direction: Direction): Direction {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:52", call);
-	const value = Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).decode(answer);
+	islandCodec0.encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1169", call);
+	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function heading(degrees: number): Option<Direction> {
+function heading(degrees: number): OptionType<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:53", call);
-	const value = Island.option(Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	])).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1170", call);
+	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function area(shape: Shape): number {
 	const call = Island.begin();
-	Island.of<Shape>({
-		encode: (writer, value) => {
-			if (value.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value[0]);
-			} else if (value.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value.width);
-				Island.f32.encode(writer, value.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.rustString.encode(writer, value[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.rustString.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	}).encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:54", call);
+	islandCodec1.encode(call, shape);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1171", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
 function scaled(shape: Shape, factor: number): Shape {
 	const call = Island.begin();
-	Island.of<Shape>({
-		encode: (writer, value) => {
-			if (value.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value[0]);
-			} else if (value.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value.width);
-				Island.f32.encode(writer, value.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.rustString.encode(writer, value[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.rustString.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	}).encode(call, shape);
+	islandCodec1.encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:55", call);
-	const value2 = Island.of<Shape>({
-		encode: (writer2, value3) => {
-			if (value3.tag === "Empty") {
-				Island.writeVariant(writer2, 0);
-			} else if (value3.tag === "Circle") {
-				Island.writeVariant(writer2, 1);
-				Island.f64.encode(writer2, value3[0]);
-			} else if (value3.tag === "Rectangle") {
-				Island.writeVariant(writer2, 2);
-				Island.f32.encode(writer2, value3.width);
-				Island.f32.encode(writer2, value3.height);
-			} else {
-				Island.writeVariant(writer2, 3);
-				Island.rustString.encode(writer2, value3[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer2, value3[1]);
-			}
-		},
-		decode: (reader6) => {
-			return Island.variant<Shape>(reader6, [
-				(reader7) => {
-					return { tag: "Empty" };
-				},
-				(reader8) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader8)
-					};
-				},
-				(reader9) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader9),
-						height: Island.f32.decode(reader9)
-					};
-				},
-				(reader10) => {
-					return {
-						tag: "Label",
-						0: Island.rustString.decode(reader10),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader10)
-					};
-				}
-			]);
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1172", call);
+	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
-	return value2;
+	return value;
 }
 function everyShape(): Shape[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:56", call);
-	const value = Island.ownedVec(Island.of<Shape>({
-		encode: (writer, value2) => {
-			if (value2.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value2.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value2[0]);
-			} else if (value2.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value2.width);
-				Island.f32.encode(writer, value2.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.rustString.encode(writer, value2[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value2[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.rustString.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	})).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1173", call);
+	const value = Island.ownedVec(islandCodec1).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function bumped(only: Only): Only {
 	const call = Island.begin();
-	Island.of<Only>({
-		encode: (writer, value) => {
-			Island.writeVariant(writer, 0);
-			Island.u8.encode(writer, value.value);
-		},
-		decode: (reader) => {
-			return Island.variant<Only>(reader, [(reader2) => {
-				return {
-					tag: "One",
-					value: Island.u8.decode(reader2)
-				};
-			}]);
-		}
-	}).encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:57", call);
-	const value2 = Island.of<Only>({
-		encode: (writer2, value3) => {
-			Island.writeVariant(writer2, 0);
-			Island.u8.encode(writer2, value3.value);
-		},
-		decode: (reader3) => {
-			return Island.variant<Only>(reader3, [(reader4) => {
-				return {
-					tag: "One",
-					value: Island.u8.decode(reader4)
-				};
-			}]);
-		}
-	}).decode(answer);
+	islandCodec2.encode(call, only);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1174", call);
+	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
 function raised(level: Level): Level {
 	const call = Island.begin();
-	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:58", call);
-	const value = Island.names<Level>(["Low", "High"]).decode(answer);
+	islandCodec3.encode(call, level);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1175", call);
+	const value = islandCodec3.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function numberOf(level: Level): number {
 	const call = Island.begin();
-	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:59", call);
+	islandCodec3.encode(call, level);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1176", call);
 	const value = Island.u8.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function posted(facing: Direction, text: string): Sign {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, facing);
+	islandCodec0.encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:60", call);
-	const value = Island.of<Sign>({
-		encode: (writer, value2) => {
-			Island.names<Direction>([
-				"North",
-				"East",
-				"South",
-				"West"
-			]).encode(writer, value2.facing);
-			Island.of<Shape>({
-				encode: (writer2, value3) => {
-					if (value3.tag === "Empty") {
-						Island.writeVariant(writer2, 0);
-					} else if (value3.tag === "Circle") {
-						Island.writeVariant(writer2, 1);
-						Island.f64.encode(writer2, value3[0]);
-					} else if (value3.tag === "Rectangle") {
-						Island.writeVariant(writer2, 2);
-						Island.f32.encode(writer2, value3.width);
-						Island.f32.encode(writer2, value3.height);
-					} else {
-						Island.writeVariant(writer2, 3);
-						Island.rustString.encode(writer2, value3[0]);
-						Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).encode(writer2, value3[1]);
-					}
-				},
-				decode: (reader2) => {
-					return Island.variant<Shape>(reader2, [
-						(reader3) => {
-							return { tag: "Empty" };
-						},
-						(reader4) => {
-							return {
-								tag: "Circle",
-								0: Island.f64.decode(reader4)
-							};
-						},
-						(reader5) => {
-							return {
-								tag: "Rectangle",
-								width: Island.f32.decode(reader5),
-								height: Island.f32.decode(reader5)
-							};
-						},
-						(reader6) => {
-							return {
-								tag: "Label",
-								0: Island.rustString.decode(reader6),
-								1: Island.names<Direction>([
-									"North",
-									"East",
-									"South",
-									"West"
-								]).decode(reader6)
-							};
-						}
-					]);
-				}
-			}).encode(writer, value2.shape);
-			Island.ownedVec(Island.names<Level>(["Low", "High"])).encode(writer, value2.levels);
-		},
-		decode: (reader) => {
-			return {
-				facing: Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).decode(reader),
-				shape: Island.of<Shape>({
-					encode: (writer3, value4) => {
-						if (value4.tag === "Empty") {
-							Island.writeVariant(writer3, 0);
-						} else if (value4.tag === "Circle") {
-							Island.writeVariant(writer3, 1);
-							Island.f64.encode(writer3, value4[0]);
-						} else if (value4.tag === "Rectangle") {
-							Island.writeVariant(writer3, 2);
-							Island.f32.encode(writer3, value4.width);
-							Island.f32.encode(writer3, value4.height);
-						} else {
-							Island.writeVariant(writer3, 3);
-							Island.rustString.encode(writer3, value4[0]);
-							Island.names<Direction>([
-								"North",
-								"East",
-								"South",
-								"West"
-							]).encode(writer3, value4[1]);
-						}
-					},
-					decode: (reader7) => {
-						return Island.variant<Shape>(reader7, [
-							(reader8) => {
-								return { tag: "Empty" };
-							},
-							(reader9) => {
-								return {
-									tag: "Circle",
-									0: Island.f64.decode(reader9)
-								};
-							},
-							(reader10) => {
-								return {
-									tag: "Rectangle",
-									width: Island.f32.decode(reader10),
-									height: Island.f32.decode(reader10)
-								};
-							},
-							(reader11) => {
-								return {
-									tag: "Label",
-									0: Island.rustString.decode(reader11),
-									1: Island.names<Direction>([
-										"North",
-										"East",
-										"South",
-										"West"
-									]).decode(reader11)
-								};
-							}
-						]);
-					}
-				}).decode(reader),
-				levels: Island.ownedVec(Island.names<Level>(["Low", "High"])).decode(reader)
-			};
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1177", call);
+	const value = islandCodec4.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function read(sign: Sign): RustString {
+function read(sign: Sign): RustStringType {
 	const call = Island.begin();
-	Island.of<Sign>({
-		encode: (writer, value) => {
-			Island.names<Direction>([
-				"North",
-				"East",
-				"South",
-				"West"
-			]).encode(writer, value.facing);
-			Island.of<Shape>({
-				encode: (writer2, value2) => {
-					if (value2.tag === "Empty") {
-						Island.writeVariant(writer2, 0);
-					} else if (value2.tag === "Circle") {
-						Island.writeVariant(writer2, 1);
-						Island.f64.encode(writer2, value2[0]);
-					} else if (value2.tag === "Rectangle") {
-						Island.writeVariant(writer2, 2);
-						Island.f32.encode(writer2, value2.width);
-						Island.f32.encode(writer2, value2.height);
-					} else {
-						Island.writeVariant(writer2, 3);
-						Island.rustString.encode(writer2, value2[0]);
-						Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).encode(writer2, value2[1]);
-					}
-				},
-				decode: (reader2) => {
-					return Island.variant<Shape>(reader2, [
-						(reader3) => {
-							return { tag: "Empty" };
-						},
-						(reader4) => {
-							return {
-								tag: "Circle",
-								0: Island.f64.decode(reader4)
-							};
-						},
-						(reader5) => {
-							return {
-								tag: "Rectangle",
-								width: Island.f32.decode(reader5),
-								height: Island.f32.decode(reader5)
-							};
-						},
-						(reader6) => {
-							return {
-								tag: "Label",
-								0: Island.rustString.decode(reader6),
-								1: Island.names<Direction>([
-									"North",
-									"East",
-									"South",
-									"West"
-								]).decode(reader6)
-							};
-						}
-					]);
-				}
-			}).encode(writer, value.shape);
-			Island.ownedVec(Island.names<Level>(["Low", "High"])).encode(writer, value.levels);
-		},
-		decode: (reader) => {
-			return {
-				facing: Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).decode(reader),
-				shape: Island.of<Shape>({
-					encode: (writer3, value3) => {
-						if (value3.tag === "Empty") {
-							Island.writeVariant(writer3, 0);
-						} else if (value3.tag === "Circle") {
-							Island.writeVariant(writer3, 1);
-							Island.f64.encode(writer3, value3[0]);
-						} else if (value3.tag === "Rectangle") {
-							Island.writeVariant(writer3, 2);
-							Island.f32.encode(writer3, value3.width);
-							Island.f32.encode(writer3, value3.height);
-						} else {
-							Island.writeVariant(writer3, 3);
-							Island.rustString.encode(writer3, value3[0]);
-							Island.names<Direction>([
-								"North",
-								"East",
-								"South",
-								"West"
-							]).encode(writer3, value3[1]);
-						}
-					},
-					decode: (reader7) => {
-						return Island.variant<Shape>(reader7, [
-							(reader8) => {
-								return { tag: "Empty" };
-							},
-							(reader9) => {
-								return {
-									tag: "Circle",
-									0: Island.f64.decode(reader9)
-								};
-							},
-							(reader10) => {
-								return {
-									tag: "Rectangle",
-									width: Island.f32.decode(reader10),
-									height: Island.f32.decode(reader10)
-								};
-							},
-							(reader11) => {
-								return {
-									tag: "Label",
-									0: Island.rustString.decode(reader11),
-									1: Island.names<Direction>([
-										"North",
-										"East",
-										"South",
-										"West"
-									]).decode(reader11)
-								};
-							}
-						]);
-					}
-				}).decode(reader),
-				levels: Island.ownedVec(Island.names<Level>(["Low", "High"])).decode(reader)
-			};
-		}
-	}).encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:61", call);
-	const value4 = Island.rustString.decode(answer);
+	islandCodec4.encode(call, sign);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1178", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
-	return value4;
+	return value;
 }
 export function main(): undefined {
 	loop: for (const item of [
@@ -923,11 +481,11 @@ export function main(): undefined {
 		print(v);
 	}
 	let v2!: Arguments;
-	const args3: [Option<Direction>, Option<Direction>, Option<Direction>] = [
+	const args3: [OptionType<Direction>, OptionType<Direction>, OptionType<Direction>] = [
 		heading(0),
 		heading(270),
 		heading(45)
-	] satisfies [Option<Direction>, Option<Direction>, Option<Direction>];
+	] satisfies [OptionType<Direction>, OptionType<Direction>, OptionType<Direction>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(impl0).fmt),
 		Fmt.arg(args3[1], Option.Debug(impl0).fmt),
@@ -1087,12 +645,12 @@ export function main(): undefined {
 			}]);
 			print(v5);
 		}
-		let text!: RustString;
+		let text!: RustStringType;
 		let direction2!: Direction;
 		if (!matched && true && twice.tag === "Label" && (text = twice[0], true) && (direction2 = twice[1], true)) {
 			matched = true;
 			let v6!: Arguments;
-			const args11: [RustString, Direction] = [text, direction2] satisfies [RustString, Direction];
+			const args11: [RustStringType, Direction] = [text, direction2] satisfies [RustStringType, Direction];
 			const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], impl0.fmt)] satisfies Argument[];
 			v6 = Fmt.compose([
 				"  ",
@@ -1193,7 +751,7 @@ export function main(): undefined {
 	print(v9);
 	const sign: Sign = posted(("East" satisfies Direction) as Direction, "exit");
 	let v10!: Arguments;
-	const args19: [RustString] = [read(sign)] satisfies [RustString];
+	const args19: [RustStringType] = [read(sign)] satisfies [RustStringType];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["sign: ", "\n"], args20, [{
 		arg: 0,
@@ -1303,33 +861,33 @@ export function panicCaseOverflowInAVariant(): undefined {
 	} satisfies Only);
 	return;
 }
-export const impl0 = { fmt: (arg0: Direction, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Direction, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Direction, _at?: Location) => {
+export const impl2 = { clone: (arg0: Direction, _at?: LocationType): Direction => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Direction): Direction => {
 	return value;
 } };
-export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { clone: (arg0: Shape, _at?: Location) => {
+export const impl7 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 	return clone2(arg0);
 } };
-export const impl9 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl9 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl10 = { fmt: (arg0: Only, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Only, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl11 = { fmt: (arg0: Level, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Sign, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Sign, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };

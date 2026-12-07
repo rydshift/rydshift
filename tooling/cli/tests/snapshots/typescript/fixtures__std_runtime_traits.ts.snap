@@ -1,33 +1,33 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, print, unwinding, RefRecord, deref, Location, Waker } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FormatterType, WakerType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 8, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 34, 5);
 function cloned<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite0);
 }
 function copied<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	return dictionary1.clone(value);
 }
 function show<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
@@ -84,17 +84,17 @@ function showArguments(value: Arguments): undefined {
 	show<Arguments>(cloned<Arguments>(value, Fmt.Clone), Fmt.Debug, Fmt.Display);
 	return;
 }
-function showLocation(caller0: Location): undefined {
-	const location: Location = caller0;
-	show<Location>(copied<Location>(location, Location.Clone, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
-	show<Location>(cloned<Location>(location, RefRecord.cloneShared<Location>()), Location.Debug, RustString.unspecialized(Location.Display));
+function showLocation(caller0: LocationType): undefined {
+	const location: LocationType = caller0;
+	show<LocationType>(copied<LocationType>(location, Location.Clone, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));
+	show<LocationType>(cloned<LocationType>(location, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));
 	return;
 }
 export function main(): undefined {
 	showArguments(Fmt.compose(["fixed"], [], []));
 	showArguments(Fmt.compose(["value 7"], [], []));
 	showLocation(panicSite1);
-	const waker: Waker = cloned<Waker>(Waker.noop(), Waker.Clone);
+	const waker: WakerType = cloned<WakerType>(Waker.noop(), Waker.Clone);
 	Waker.wake(deref(waker));
 	print(Fmt.compose(["waker cloned\n"], [], []));
 	return;

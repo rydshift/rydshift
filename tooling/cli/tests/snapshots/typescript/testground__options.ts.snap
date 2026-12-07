@@ -24,11 +24,11 @@ const panicSite15 = Location.at("tooling/testground/src/options.rs", 343, 26);
 const panicSite16 = Location.at("tooling/testground/src/options.rs", 348, 26);
 const panicSite17 = Location.at("tooling/testground/src/options.rs", 353, 19);
 const panicSite18 = Location.at("tooling/testground/src/options.rs", 358, 19);
-type User = {
+export type User = {
 	name: RustStringType;
 	age: number;
 };
-type Wrapped = {
+export type Wrapped = {
 	0: number;
 };
 export function deref(self: Wrapped): number {
@@ -44,7 +44,7 @@ export function derefMut(self: Wrapped): Ref<number> {
 	});
 	return v;
 }
-function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
+export function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
 	"derefMut"(value: T | Ref<T>): Ref<number>;
 }, dictionary2: {
 	"deref"(value: T): number;
@@ -60,14 +60,14 @@ function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
 		return;
 	}
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let state: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, state);
 	return Hasher.finish(state);
 }
-function parse(text: string): ResultType<number, RustStringType> {
+export function parse(text: string): ResultType<number, RustStringType> {
 	return Result.mapErr(I32.fromStr(text), (error: ParseIntErrorType): RustStringType => {
 		let v!: RustStringType;
 		let v2!: Arguments;
@@ -102,7 +102,7 @@ function parse(text: string): ResultType<number, RustStringType> {
 		return v;
 	});
 }
-function both(first: OptionType<number>, second: OptionType<RustStringType>): RustStringType {
+export function both(first: OptionType<number>, second: OptionType<RustStringType>): RustStringType {
 	let patternValue: [OptionType<number>, OptionType<RustStringType>] = [first, second] satisfies [OptionType<number>, OptionType<RustStringType>];
 	let matched2: boolean = false;
 	let number_!: number;
@@ -189,7 +189,7 @@ function both(first: OptionType<number>, second: OptionType<RustStringType>): Ru
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function graded(result: ResultType<ResultType<number, RustStringType>, RustStringType>): RustStringType {
+export function graded(result: ResultType<ResultType<number, RustStringType>, RustStringType>): RustStringType {
 	let matched2: boolean = false;
 	let number_!: number;
 	if (!matched2 && true && result.ok && true && result.value.ok && (number_ = result.value.value, true)) {
@@ -270,7 +270,7 @@ function graded(result: ResultType<ResultType<number, RustStringType>, RustStrin
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function user(result: ResultType<OptionType<User>, [number, RustStringType]>): RustStringType {
+export function user(result: ResultType<OptionType<User>, [number, RustStringType]>): RustStringType {
 	let matched2: boolean = false;
 	let name!: RustStringType;
 	let age!: number;
@@ -350,7 +350,7 @@ function user(result: ResultType<OptionType<User>, [number, RustStringType]>): R
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function takeLike(held: Ref<OptionType<number>>): OptionType<number> {
+export function takeLike(held: Ref<OptionType<number>>): OptionType<number> {
 	let matched2: boolean = false;
 	if (!matched2 && true && held.v !== null && true) {
 		matched2 = true;
@@ -364,7 +364,7 @@ function takeLike(held: Ref<OptionType<number>>): OptionType<number> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function allPositive(values: number[]): ResultType<number, RustStringType> {
+export function allPositive(values: number[]): ResultType<number, RustStringType> {
 	loop: for (const item of values) {
 		const value: number = item;
 		if (value < 0) {
@@ -389,7 +389,7 @@ function allPositive(values: number[]): ResultType<number, RustStringType> {
 	}
 	return ok(Iter.sum(Vec.iter(values), I32));
 }
-function matched(): undefined {
+export function matched(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType, RustStringType] = [
 		both(some(1), some(RustString.from("two"))),
@@ -608,6 +608,7 @@ function matched(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -621,6 +622,7 @@ function matched(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -630,6 +632,7 @@ function matched(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -749,7 +752,7 @@ function matched(): undefined {
 	print(v6);
 	return;
 }
-function numbers(): undefined {
+export function numbers(): undefined {
 	const some2: OptionType<number> = Result.ok(I32.fromStr("2"));
 	const none: OptionType<number> = null;
 	let v!: Arguments;
@@ -1320,7 +1323,7 @@ function numbers(): undefined {
 	print(v9);
 	return;
 }
-function owned(): undefined {
+export function owned(): undefined {
 	loop: for (const item of [some(RustString.from("rust")), null] satisfies OptionType<RustStringType>[]) {
 		const value: OptionType<RustStringType> = item;
 		let v!: Arguments;
@@ -1329,7 +1332,7 @@ function owned(): undefined {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustStringType): OptionType<RustStringType> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_195102);
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_205469);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustStringType): boolean => {
 				return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
@@ -1419,6 +1422,7 @@ function owned(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1557,6 +1561,7 @@ function owned(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1570,6 +1575,7 @@ function owned(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1606,6 +1612,7 @@ function owned(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1635,6 +1642,7 @@ function owned(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1720,7 +1728,7 @@ function owned(): undefined {
 	print(v5);
 	return;
 }
-function results(): undefined {
+export function results(): undefined {
 	const good: ResultType<number, RustStringType> = parse("12");
 	const bad: ResultType<number, RustStringType> = parse("x1");
 	let v!: Arguments;
@@ -1837,6 +1845,7 @@ function results(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1965,6 +1974,7 @@ function results(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1980,6 +1990,7 @@ function results(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1989,6 +2000,7 @@ function results(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1998,6 +2010,7 @@ function results(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2169,6 +2182,7 @@ function results(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2195,6 +2209,7 @@ function results(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2300,9 +2315,9 @@ export const impl0 = { deref: (arg0: Wrapped): number => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>): Ref<number> => {
 	return derefMut(mirrorDeref(arg0));
 } };
-const pointed$[crate]_195102: {
+const pointed$[crate]_205469: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:195102", pointed$[crate]_195102);
+Island.registerValue("[crate]:205469", pointed$[crate]_205469);

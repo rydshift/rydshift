@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, Discriminant, BTreeMap, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, BTreeMapType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 31, 55);
 const panicSite1 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 44, 52);
 function charRanges(): undefined {
-	const letters: RustString = RustString.collectChars(RangeInclusive.chars("a", "e"));
+	const letters: RustStringType = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
 		size: 4,
 		align: 4,
@@ -19,12 +19,13 @@ function charRanges(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [RustString, string[]] = [letters, backwards] satisfies [RustString, string[]];
+	const args: [RustStringType, string[]] = [letters, backwards] satisfies [RustStringType, string[]];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"chars = ",
@@ -123,7 +124,7 @@ function charRanges(): undefined {
 		}
 	]);
 	print(v3);
-	let ages: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
+	let ages: BTreeMapType<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number>;
 	loop2: for (const item2 of [
 		["ann", 31] satisfies [string, number],
 		["bob", 25] satisfies [string, number],
@@ -155,6 +156,7 @@ function charRanges(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&&str, &i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -190,6 +192,7 @@ function charRanges(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&&str, &i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -225,6 +228,7 @@ function charRanges(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&&str, &i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -260,7 +264,7 @@ function charRanges(): undefined {
 	return;
 }
 function bounds(): undefined {
-	const digits: RangeInclusive<string> = RangeInclusive.chars("0", "9");
+	const digits: RangeInclusiveType<string> = RangeInclusive.chars("0", "9");
 	let v!: Arguments;
 	const args: [boolean, boolean] = [RangeInclusive.isEmptyWith(digits, Char.PartialOrd), RangeInclusive.containsWith(digits, "5", Char.PartialOrd)] satisfies [boolean, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
@@ -290,7 +294,7 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const empty: Range<string> = Range.chars("z", "a");
+	const empty: RangeType<string> = Range.chars("z", "a");
 	let v2!: Arguments;
 	const args3: [boolean, number | bigint] = [Range.isEmptyWith(empty, Char.PartialOrd), IntegerCrossing.wideHybrid(Iter.count(empty, void 0, panicSite0))] satisfies [boolean, number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
@@ -331,6 +335,7 @@ function bounds(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -371,6 +376,7 @@ function bounds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -390,9 +396,9 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let letters: RangeFrom<string> = RangeFrom.chars("a");
+	let letters: RangeFromType<string> = RangeFrom.chars("a");
 	let v5!: Arguments;
-	const args9: [Option<string>, Option<string>] = [Iter.next(letters), Iter.nth(letters, IntegerCrossing.narrowHybrid(2))] satisfies [Option<string>, Option<string>];
+	const args9: [OptionType<string>, OptionType<string>] = [Iter.next(letters), Iter.nth(letters, IntegerCrossing.narrowHybrid(2))] satisfies [OptionType<string>, OptionType<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args9[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"from = ",
@@ -420,9 +426,9 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const stepped: RustString = RustString.collectChars(Iter.stepBy(RangeInclusive.chars("a", "z"), IntegerCrossing.narrowHybrid(5)));
+	const stepped: RustStringType = RustString.collectChars(Iter.stepBy(RangeInclusive.chars("a", "z"), IntegerCrossing.narrowHybrid(5)));
 	let v6!: Arguments;
-	const args11: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite1)), stepped] satisfies [number | bigint, RustString];
+	const args11: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite1)), stepped] satisfies [number | bigint, RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[1], RustString.Display.fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"stepped = ",

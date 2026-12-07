@@ -38,6 +38,14 @@ extension crate {
 
             public typealias A = Swift.UInt32
 
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: inout crate.extended_ones.Log, _ iter: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
+                return try Self.extend(&this_place, iter, witness1)
+            }
+
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ iter: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
+                return try Self.extend(this_place, iter, witness1)
+            }
+
             public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ iter: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
                 return try Self.extend(&this_place.value, iter, witness1)
             }
@@ -103,6 +111,18 @@ extension crate {
                 }
             }
 
+            public static func extendOne(_ this_place: inout crate.extended_ones.Log, _ item: Swift.UInt32, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                return try Self.extendOne(&this_place, item)
+            }
+
+            public static func extendOne(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ item: Swift.UInt32, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                return try Self.extendOne(this_place, item)
+            }
+
+            public static func extendOne(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ item: Swift.UInt32, _ dropItem: Swift.Optional<(Swift.UInt32) throws(RydshiftMirror.Panic) -> ()>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                return try Self.extendOne(this_place, item, dropItem)
+            }
+
             public static func extendOne(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ item: Swift.UInt32, _ dropItem: Swift.Optional<(Swift.UInt32) throws(RydshiftMirror.Panic) -> ()>) throws(RydshiftMirror.Panic) -> () {
                 return try Self.extendOne(this_place, item)
             }
@@ -138,6 +158,14 @@ extension crate {
                     try value_3.push(value)
                 }
                 return
+            }
+
+            public static func extendReserve(_ this_place: inout crate.extended_ones.Log, _ additional: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                return try Self.extendReserve(&this_place, additional)
+            }
+
+            public static func extendReserve(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ additional: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                return try Self.extendReserve(this_place, additional)
             }
 
             public static func extendReserve(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Log>, _ additional: Swift.UInt) throws(RydshiftMirror.Panic) -> () {
@@ -206,6 +234,14 @@ extension crate {
             public typealias Value = crate.extended_ones.Plain
 
             public typealias A = Swift.UInt32
+
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: inout crate.extended_ones.Plain, _ iter: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
+                return try Self.extend(&this_place, iter, witness1)
+            }
+
+            public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Plain>, _ iter: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
+                return try Self.extend(this_place, iter, witness1)
+            }
 
             public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this_place: RydshiftMirror.MutRef<crate.extended_ones.Plain>, _ iter: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.UInt32 {
                 return try Self.extend(&this_place.value, iter, witness1)
@@ -413,7 +449,7 @@ extension crate {
                 let called_closure_1: (E) -> () = { (written: E) -> () in
                     target_1 = written
                 }
-                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.Elements(held[...], .coercible), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.extended_ones.Noisy, RydshiftMirror.Elements<crate.extended_ones.Noisy>>>.self)
+                try Witness1.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.Elements(held[...], .coercible), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.extended_ones.Noisy, RydshiftMirror.Elements<crate.extended_ones.Noisy>>>.self, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (76 as Swift.UInt32), column: (12 as Swift.UInt32)))
                 do {
                     var value: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<E> = RydshiftMirror.Tuple1(target_1)
@@ -442,8 +478,8 @@ extension crate {
         }
 
         public static func reserve_one<E, Witness1: RydshiftMirror.ExtendWitness, DropE: RydshiftMirror.DropGlue>(_ target: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == E, Witness1.A == Swift.UInt32, DropE.Value == E {
-            try Witness1.extendReserve(target, (3 as Swift.UInt))
-            try Witness1.extendOne(target, (7 as Swift.UInt32), nil)
+            try Witness1.extendReserve(target, (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (81 as Swift.UInt32), column: (12 as Swift.UInt32)))
+            try Witness1.extendOne(target, (7 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (82 as Swift.UInt32), column: (12 as Swift.UInt32)))
             return
         }
 
@@ -532,7 +568,7 @@ extension crate {
             }
             try RydshiftMirror.TupleExtend<RydshiftMirror.ExtendedField<crate.extended_ones.impl2, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.ExtendedField<RydshiftMirror.Vec<Swift.UInt32>.Extend, RydshiftMirror.NoGlue<Swift.UInt32>>>.extend(RydshiftMirror.MutRef(get: called_closure_10, set: { (written: (crate.extended_ones.Log, RydshiftMirror.Vec<Swift.UInt32>)) -> () in
                 pair = written
-            }), [((1 as Swift.UInt32), (2 as Swift.UInt32)), ((3 as Swift.UInt32), (4 as Swift.UInt32))], RydshiftMirror.Arrays<(Swift.UInt32, Swift.UInt32)>.IntoIteratorCopy.self)
+            }), [((1 as Swift.UInt32), (2 as Swift.UInt32)), ((3 as Swift.UInt32), (4 as Swift.UInt32))], RydshiftMirror.Arrays<(Swift.UInt32, Swift.UInt32)>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (99 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_21: RydshiftMirror.Arguments
                 let args_6: (crate.extended_ones.Log, RydshiftMirror.Vec<Swift.UInt32>, Swift.UInt) = (pair.0, pair.1, pair.1.capacity)
@@ -559,7 +595,7 @@ extension crate {
             }
             try RydshiftMirror.TupleExtend<RydshiftMirror.ExtendedField<crate.extended_ones.impl2, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.ExtendedField<RydshiftMirror.Vec<Swift.UInt32>.Extend, RydshiftMirror.NoGlue<Swift.UInt32>>>.extend(RydshiftMirror.MutRef(get: called_closure_14, set: { (written_1: (crate.extended_ones.Log, RydshiftMirror.Vec<Swift.UInt32>)) -> () in
                 pair = written_1
-            }), crate.extended_ones.Hinted((2 as Swift.UInt32)), RydshiftMirror.GluedIterable<crate.extended_ones.impl6, RydshiftMirror.NoGlue<crate.extended_ones.Hinted>>.self)
+            }), crate.extended_ones.Hinted((2 as Swift.UInt32)), RydshiftMirror.GluedIterable<crate.extended_ones.impl6, RydshiftMirror.NoGlue<crate.extended_ones.Hinted>>.self, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (101 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_27: RydshiftMirror.Arguments
                 let args_8: (crate.extended_ones.Log, RydshiftMirror.Vec<Swift.UInt32>, Swift.UInt) = (pair.0, pair.1, pair.1.capacity)
@@ -582,8 +618,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_27)
             }
             let vector: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-            try RydshiftMirror.Vec<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(vector), (5 as Swift.UInt))
-            try RydshiftMirror.Vec<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(vector), (1 as Swift.UInt32), nil)
+            try RydshiftMirror.Vec<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(vector), (5 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (104 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.Vec<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(vector), (1 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (105 as Swift.UInt32), column: (12 as Swift.UInt32)))
             do {
                 var value_33: RydshiftMirror.Arguments
                 let args_10: (Swift.UInt, RydshiftMirror.Vec<Swift.UInt32>) = (vector.capacity, vector)
@@ -601,10 +637,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_33)
             }
             let text: RydshiftMirror.RustString = RydshiftMirror.RustString()
-            try RydshiftMirror.RustString.ExtendChars.extendReserve(RydshiftMirror.MutRef.of(text), (9 as Swift.UInt))
-            try RydshiftMirror.RustString.ExtendChars.extendOne(RydshiftMirror.MutRef.of(text), ("a" as Swift.Unicode.Scalar), nil)
-            try RydshiftMirror.RustString.ExtendStrs.extendOne(RydshiftMirror.MutRef.of(text), RydshiftMirror.Str("bc"), nil)
-            try RydshiftMirror.RustString.ExtendStrs.extendReserve(RydshiftMirror.MutRef.of(text), (40 as Swift.UInt))
+            try RydshiftMirror.RustString.ExtendChars.extendReserve(RydshiftMirror.MutRef.of(text), (9 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (108 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.RustString.ExtendChars.extendOne(RydshiftMirror.MutRef.of(text), ("a" as Swift.Unicode.Scalar), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (109 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            try RydshiftMirror.RustString.ExtendStrs.extendOne(RydshiftMirror.MutRef.of(text), RydshiftMirror.Str("bc"), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (110 as Swift.UInt32), column: (10 as Swift.UInt32)))
+            try RydshiftMirror.RustString.ExtendStrs.extendReserve(RydshiftMirror.MutRef.of(text), (40 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (111 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_37: RydshiftMirror.Arguments
                 let args_12: (Swift.UInt, RydshiftMirror.RustString) = (text.capacity, text)
@@ -622,9 +658,9 @@ extension crate {
                 try RydshiftMirror.Io.print(value_37)
             }
             let map: RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.new(RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, (8 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(map), (5 as Swift.UInt))
-            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendOne(RydshiftMirror.MutRef.of(map), ((1 as Swift.UInt32), (2 as Swift.UInt32)), nil)
-            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(map), (12 as Swift.UInt))
+            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(map), (5 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (114 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendOne(RydshiftMirror.MutRef.of(map), ((1 as Swift.UInt32), (2 as Swift.UInt32)), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (115 as Swift.UInt32), column: (9 as Swift.UInt32)))
+            try RydshiftMirror.HashMap<Swift.UInt32, Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>, RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(map), (12 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_41: RydshiftMirror.Arguments
                 let args_14: (Swift.UInt, Swift.UInt) = (map.len, map.capacity)
@@ -642,8 +678,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_41)
             }
             let set: RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState>.new(RydshiftMirror.Integer<Swift.UInt32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, (4 as Swift.Int), RydshiftMirror.TableGroup.wide)
-            try RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(set), (20 as Swift.UInt))
-            try RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>>.extendOne(RydshiftMirror.MutRef.of(set), (4 as Swift.UInt32), nil)
+            try RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>>.extendReserve(RydshiftMirror.MutRef.of(set), (20 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (119 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.HashSet<Swift.UInt32, RydshiftMirror.RandomState>.Extend<RydshiftMirror.NoGlue<Swift.UInt32>>.extendOne(RydshiftMirror.MutRef.of(set), (4 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (120 as Swift.UInt32), column: (9 as Swift.UInt32)))
             do {
                 var value_45: RydshiftMirror.Arguments
                 let args_16: (Swift.UInt, Swift.UInt) = (set.len, set.capacity)
@@ -661,8 +697,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_45)
             }
             let deque: RydshiftMirror.VecDeque<Swift.UInt32> = RydshiftMirror.VecDeque<Swift.UInt32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-            try RydshiftMirror.VecDeque<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(deque), (6 as Swift.UInt))
-            try RydshiftMirror.VecDeque<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(deque), (1 as Swift.UInt32), nil)
+            try RydshiftMirror.VecDeque<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(deque), (6 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (123 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.VecDeque<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(deque), (1 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (124 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {
                 var value_49: RydshiftMirror.Arguments
                 let args_18: (Swift.UInt, RydshiftMirror.VecDeque<Swift.UInt32>) = (deque.capacity, deque)
@@ -680,8 +716,8 @@ extension crate {
                 try RydshiftMirror.Io.print(value_49)
             }
             let heap: RydshiftMirror.BinaryHeap<Swift.UInt32> = RydshiftMirror.BinaryHeap<Swift.UInt32>.new(RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
-            try RydshiftMirror.BinaryHeap<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(heap), (6 as Swift.UInt))
-            try RydshiftMirror.BinaryHeap<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(heap), (3 as Swift.UInt32), nil)
+            try RydshiftMirror.BinaryHeap<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(heap), (6 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (127 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.BinaryHeap<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(heap), (3 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (128 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_53: RydshiftMirror.Arguments
                 let args_20: (Swift.UInt, Swift.UInt) = (heap.len, heap.capacity)
@@ -699,10 +735,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_53)
             }
             let tree: RydshiftMirror.BTreeSet<Swift.UInt32> = RydshiftMirror.BTreeSet<Swift.UInt32>.new(RydshiftMirror.Integer<Swift.UInt32>.Ord.self)
-            try RydshiftMirror.BTreeSet<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(tree), (6 as Swift.UInt))
-            try RydshiftMirror.BTreeSet<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(tree), (3 as Swift.UInt32), nil)
+            try RydshiftMirror.BTreeSet<Swift.UInt32>.Extend.extendReserve(RydshiftMirror.MutRef.of(tree), (6 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (131 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            try RydshiftMirror.BTreeSet<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(tree), (3 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (132 as Swift.UInt32), column: (10 as Swift.UInt32)))
             let list: RydshiftMirror.LinkedList<Swift.UInt32> = RydshiftMirror.LinkedList<Swift.UInt32>()
-            try RydshiftMirror.LinkedList<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(list), (3 as Swift.UInt32), nil)
+            try RydshiftMirror.LinkedList<Swift.UInt32>.Extend.extendOne(RydshiftMirror.MutRef.of(list), (3 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (134 as Swift.UInt32), column: (10 as Swift.UInt32)))
             do {
                 var value_57: RydshiftMirror.Arguments
                 let args_22: (RydshiftMirror.BTreeSet<Swift.UInt32>, RydshiftMirror.LinkedList<Swift.UInt32>) = (tree, list)
@@ -741,7 +777,7 @@ extension crate {
             let called_closure_37: (crate.extended_ones.Plain) -> () = { (written_4: crate.extended_ones.Plain) -> () in
                 plain = written_4
             }
-            try crate.extended_ones.impl5.extendOne(RydshiftMirror.MutRef(get: called_closure_36, set: called_closure_37), (8 as Swift.UInt32), nil)
+            try crate.extended_ones.impl5.extendOne(RydshiftMirror.MutRef(get: called_closure_36, set: called_closure_37), (8 as Swift.UInt32), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (140 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {
                 var value_61: RydshiftMirror.Arguments
                 let args_24: (crate.extended_ones.Log, crate.extended_ones.Plain) = (log, plain)
@@ -764,13 +800,13 @@ extension crate {
             }
             try RydshiftMirror.TupleExtend<RydshiftMirror.ExtendedField<RydshiftMirror.Vec<Swift.UInt32>.Extend, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.ExtendedField<RydshiftMirror.RustString.ExtendChars, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>>.extendReserve(RydshiftMirror.MutRef(get: called_closure_40, set: { (written_5: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.RustString)) -> () in
                 tuple = written_5
-            }), (3 as Swift.UInt))
+            }), (3 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (143 as Swift.UInt32), column: (5 as Swift.UInt32)))
             let called_closure_41: () -> (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.RustString) = { () -> (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.RustString) in
                 return tuple
             }
             try RydshiftMirror.TupleExtend<RydshiftMirror.ExtendedField<RydshiftMirror.Vec<Swift.UInt32>.Extend, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.ExtendedField<RydshiftMirror.RustString.ExtendChars, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>>.extendOne(RydshiftMirror.MutRef(get: called_closure_41, set: { (written_6: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.RustString)) -> () in
                 tuple = written_6
-            }), ((1 as Swift.UInt32), ("x" as Swift.Unicode.Scalar)), nil)
+            }), ((1 as Swift.UInt32), ("x" as Swift.Unicode.Scalar)), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (144 as Swift.UInt32), column: (11 as Swift.UInt32)))
             do {
                 var value_65: RydshiftMirror.Arguments
                 let args_26: (Swift.UInt, Swift.UInt, (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.RustString)) = (tuple.0.capacity, tuple.1.capacity, tuple)
@@ -798,13 +834,13 @@ extension crate {
             }
             try RydshiftMirror.Unit.Extend.extendOne(RydshiftMirror.MutRef(get: called_closure_45, set: { (written_7: ()) -> () in
                 unit = written_7
-            }), (), nil)
+            }), (), nil, at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (147 as Swift.UInt32), column: (10 as Swift.UInt32)))
             let called_closure_46: () -> () = { () -> () in
                 return unit
             }
             try RydshiftMirror.Unit.Extend.extendReserve(RydshiftMirror.MutRef(get: called_closure_46, set: { (written_8: ()) -> () in
                 unit = written_8
-            }), (4 as Swift.UInt))
+            }), (4 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/extended_ones.rs", line: (148 as Swift.UInt32), column: (5 as Swift.UInt32)))
             do {
                 var value_71: RydshiftMirror.Arguments
                 let args_28: RydshiftMirror.Tuple1<()> = RydshiftMirror.Tuple1(unit)
@@ -895,6 +931,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -904,7 +944,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
 
@@ -915,6 +955,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

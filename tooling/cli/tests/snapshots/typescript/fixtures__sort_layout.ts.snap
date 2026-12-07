@@ -1,41 +1,43 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Destructor, print, Vec, unwinding, Discriminant } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Formatter, OrderingType, SortLayout, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, FormatterType, OrderingType, SortLayout, LocationType } from "@rydshift/mirror";
 function dropGlue0(value: Sorted<number>): void {
 	drop(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2], value[Destructor.RECORDS][3], value[Destructor.LAYOUTS][0]);
 }
 type Sorted<T> = {
 	0: T[];
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, {
-		readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 	}, {
-		readonly eq: (left: T, right: T, at?: Location) => boolean;
+		readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: T): undefined;
 	}];
 	readonly [Destructor.LAYOUTS]: [SortLayout];
 };
 export function drop<T>(self: Sorted<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sort(self[0], dictionary3, layout0);
 	let v!: Arguments;
@@ -66,6 +68,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -84,6 +87,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

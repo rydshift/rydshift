@@ -1,18 +1,18 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Fmt, Closure, print, Island, panicArguments, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 10, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 13, 43);
 const panicSite2 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 24, 23);
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
@@ -20,26 +20,26 @@ export function main(): undefined {
 	const offset: number = 4;
 	const offset2: number = offset;
 	const add: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (value: number): number => {
 		return U32.add(value, offset2, panicSite0);
 	};
 	let first!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let second!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let patternValue: [{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]] = twice<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(add, Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	true && (first = patternValue[0], true) && (second = patternValue[1], true);
 	let v!: Arguments;
@@ -72,24 +72,24 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const pointer: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_42089;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = pointed$[crate]_42883;
 	let third!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let fourth!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let patternValue2: [{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]] = twice<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(pointer, Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	true && (third = patternValue2[0], true) && (fourth = patternValue2[1], true);
 	let v2!: Arguments;
@@ -129,9 +129,9 @@ export function panicCaseNeverCopied(): undefined {
 	const _pair: [never, never] = twice(Never.unreachable(), Never.Clone, Never.Clone);
 	return Never.unreachable();
 }
-const pointed$[crate]_42089: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+const pointed$[crate]_42883: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value2: number): number => {
 	return U32.mul(value2, 3, panicSite1);
 };
-Island.registerValue("[crate]:42089", pointed$[crate]_42089);
+Island.registerValue("[crate]:42883", pointed$[crate]_42883);

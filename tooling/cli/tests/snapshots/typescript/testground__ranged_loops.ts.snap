@@ -165,7 +165,7 @@ function dropGlue7<T>(value: RangeType<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function looped<T>(range: RangeType<T>, dictionary1: {
+export function looped<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -206,6 +206,7 @@ function looped<T>(range: RangeType<T>, dictionary1: {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -285,7 +286,7 @@ function looped<T>(range: RangeType<T>, dictionary1: {
 		}
 	}
 }
-function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
+export function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -326,6 +327,7 @@ function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -405,7 +407,7 @@ function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 		}
 	}
 }
-function stepped<T>(range: RangeType<T>, dictionary1: {
+export function stepped<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -566,7 +568,7 @@ function stepped<T>(range: RangeType<T>, dictionary1: {
 		}
 	}
 }
-function taken<T>(range: RangeFromType<T>, dictionary1: {
+export function taken<T>(range: RangeFromType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -594,38 +596,14 @@ function taken<T>(range: RangeFromType<T>, dictionary1: {
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			const impl = dictionary2;
 			let provided!: TakeIter<T>;
 			const own = Reflect.get(impl, "take");
 			if (own !== void 0) {
 				live = false;
-				const held2: RangeFromType<T> = range;
-				let s2!: number;
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = IntegerCrossing.narrowHybrid(3);
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								dropGlue4(held2, drop0);
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								dropGlue4(held2, drop0);
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite1);
+				provided = own(range, 3, panicSite1);
 			} else {
 				live = false;
 				const held: RangeFromType<T> = range;
@@ -657,16 +635,16 @@ function taken<T>(range: RangeFromType<T>, dictionary1: {
 				}), s);
 			}
 			return Iter.collectVec(provided, drop0, layout0);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue4(range, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue4(range, drop0);
 				}
@@ -674,7 +652,7 @@ function taken<T>(range: RangeFromType<T>, dictionary1: {
 		}
 	}
 }
-function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
+export function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
 	readonly next: (iterator: RangeInclusiveType<T>, caller0?: LocationType) => OptionType<T>;
 	readonly sizeHint?: ((iterator: RangeInclusiveType<T>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: RangeInclusiveType<T>, caller0?: LocationType) => number | bigint) | undefined;
@@ -735,7 +713,7 @@ function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
 		}
 	}
 }
-function moved<T>(range: RangeType<T>, start: T, dictionary1: {
+export function moved<T>(range: RangeType<T>, start: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -748,7 +726,7 @@ function moved<T>(range: RangeType<T>, start: T, dictionary1: {
 	}
 	return;
 }
-function ends<T>(range: RangeType<T>, dictionary1: {
+export function ends<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -1082,6 +1060,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,0 +1,460 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { I64, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Island, Vec, some, Option, Tuple, Range, RangeFrom, assignInPlace, Discriminant, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, BTreeMapType, BTreeSetType, LocationType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_ordered.rs", 70, 25);
+export function totals(scores: BTreeMapType<string, number[]>): BTreeMapType<string, number> {
+	const call = Island.begin();
+	Island.btreeMap(Island.string, Island.ownedVec(Island.u32), Str.Ord).encode(call, scores);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1962", call);
+	const value = Island.btreeMap(Island.string, Island.u32, Str.Ord).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function distinct(values: number[] | SliceMut<number>): BTreeSetType<number> {
+	const call = Island.begin();
+	Island.vec(Island.u16).encode(call, values);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1963", call);
+	const value = Island.btreeSet(Island.u16, U16.Ord).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function counted(counts: BTreeMapType<[string, number], number>, word: string): undefined {
+	const call = Island.begin();
+	Island.btreeMap(Island.of<[string, number]>({
+		encode: (writer2, value2) => {
+			Island.char.encode(writer2, value2[0]);
+			Island.u8.encode(writer2, value2[1]);
+		},
+		decode: (reader2) => {
+			return [Island.char.decode(reader2), Island.u8.decode(reader2)];
+		}
+	}), Island.u32, Tuple.Ord<[string, number]>([Char.Ord, U8.Ord])).encode(call, counts);
+	Island.text.encode(call, word);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1964", call, (changed) => {
+		assignInPlace(counts, Island.btreeMap(Island.of<[string, number]>({
+			encode: (writer, value) => {
+				Island.char.encode(writer, value[0]);
+				Island.u8.encode(writer, value[1]);
+			},
+			decode: (reader) => {
+				return [Island.char.decode(reader), Island.u8.decode(reader)];
+			}
+		}), Island.u32, Tuple.Ord<[string, number]>([Char.Ord, U8.Ord])).decode(changed));
+	});
+	Island.finish(answer);
+}
+export function smallest(set: BTreeSetType<OptionType<bigint>>): OptionType<OptionType<bigint>> {
+	const call = Island.begin();
+	Island.btreeSet(Island.option(Island.i64), Option.Ord(I64.Ord)).encode(call, set);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1965", call);
+	const value = Island.option(Island.option(Island.i64)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function grouped(words: string[] | SliceMut<string>): BTreeMapType<number | bigint, BTreeSetType<string>> {
+	const call = Island.begin();
+	Island.vec(Island.string).encode(call, words);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1966", call);
+	const value = Island.btreeMap(Island.usize, Island.btreeSet(Island.string, Str.Ord), Usize.Ord).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let scores: BTreeMapType<string, number[]> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number[]>;
+	BTreeMap.insert(scores, "cy", Vec.made([10] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	BTreeMap.insert(scores, "ada", Vec.made([3, 4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	BTreeMap.insert(scores, "bo", Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
+	let answered: BTreeMapType<string, number> = totals(scores);
+	let v!: Arguments;
+	const args: [BTreeMapType<string, number>] = [answered] satisfies [BTreeMapType<string, number>];
+	const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(Str.Debug, U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	BTreeMap.insert(answered, "aa", 1);
+	BTreeMap.removeBorrowed(answered, "bo", { borrow: (value: string) => {
+		return value;
+	} }, Str.Ord);
+	let v2!: Arguments;
+	const args3: [OptionType<[string, number]>, number | bigint, BTreeMapType<string, number>] = [
+		Iter.next(BTreeMap.range(answered, RangeFrom.bounds<string>("b"), Str.PartialOrd, {
+			...Str.PartialEq,
+			isEq: true
+		})),
+		IntegerCrossing.wideHybrid(BTreeMap.len(answered)),
+		answered
+	] satisfies [OptionType<[string, number]>, number | bigint, BTreeMapType<string, number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], BTreeMap.Debug(Str.Debug, U32.Debug).fmt),
+		Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const set: BTreeSetType<number> = distinct([
+		5,
+		1,
+		5,
+		3
+	] satisfies number[]);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, BTreeSetType<number>] = [
+		BTreeSet.containsBorrowed(set, 3, { borrow: (value: number) => {
+			return value;
+		} }, U16.Ord),
+		BTreeSet.containsBorrowed(set, 4, { borrow: (value: number) => {
+			return value;
+		} }, U16.Ord),
+		set
+	] satisfies [boolean, boolean, BTreeSetType<number>];
+	const args6: Argument[] = [
+		Fmt.arg(args5[2], BTreeSet.Debug(U16.Debug).fmt),
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let counts: BTreeMapType<[string, number], number> = BTreeMap.new(Tuple.Ord<[string, number]>([Char.Ord, U8.Ord])) satisfies BTreeMapType<[string, number], number>;
+	BTreeMap.insert(counts, ["z", 0] satisfies [string, number], 7);
+	counted(counts, "abcab");
+	let v4!: Arguments;
+	const args7: [BTreeMapType<[string, number], number>] = [counts] satisfies [BTreeMapType<[string, number], number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], BTreeMap.Debug(Tuple.Debug<[string, number]>([Char.Debug, U8.Debug]), U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<OptionType<bigint>>] = [smallest(BTreeSet.from([
+		some(4n),
+		null,
+		some(-2n)
+	] satisfies OptionType<bigint>[], Option.Ord(I64.Ord), Option.PartialOrd(I64.PartialOrd), {
+		...Option.PartialEq({
+			...I64.PartialEq,
+			isEq: true
+		}),
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::option::Option<i64>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	}))] satisfies [OptionType<OptionType<bigint>>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Option.Debug(I64.Debug)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [OptionType<OptionType<bigint>>] = [smallest(BTreeSet.new(Option.Ord(I64.Ord)) satisfies BTreeSetType<OptionType<bigint>>)] satisfies [OptionType<OptionType<bigint>>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Option.Debug(I64.Debug)).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const many: number[] = Iter.collectVec(Iter.rev(Range.new<number>(0, 200)), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let wide: BTreeSetType<number> = distinct(many);
+	BTreeSet.insert(wide, 1e3);
+	BTreeSet.retain(wide, (value: number): boolean => {
+		return U16.rem(value, 7, panicSite0) !== 0;
+	});
+	let v7!: Arguments;
+	const args13: [number | bigint, OptionType<number>, OptionType<number>, number[]] = [
+		IntegerCrossing.wideHybrid(BTreeSet.len(wide)),
+		BTreeSet.first(wide),
+		BTreeSet.last(wide),
+		Iter.collectVec(BTreeSet.range(wide, Range.new<number>(97, 100), U16.PartialOrd, {
+			...U16.PartialEq,
+			isEq: true
+		}), void 0, {
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies [number | bigint, OptionType<number>, OptionType<number>, number[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], Usize.Display.fmt),
+		Fmt.arg(args13[1], Option.Debug(U16.Debug).fmt),
+		Fmt.arg(args13[2], Option.Debug(U16.Debug).fmt),
+		Fmt.arg(args13[3], Vec.Debug(U16.Debug).fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	const words: string[] = Iter.collectVec(Iter.map(Vec.intoIter<string>([
+		"pear",
+		"fig",
+		"plum",
+		"kiwi",
+		"apple",
+		"fig"
+	] satisfies string[], void 0, "positional"), pointed$[crate]_29216), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v8!: Arguments;
+	const args15: [BTreeMapType<number | bigint, BTreeSetType<string>>] = [grouped(words)] satisfies [BTreeMapType<number | bigint, BTreeSetType<string>>];
+	const args16: Argument[] = [Fmt.arg(args15[0], BTreeMap.Debug(Usize.Debug, BTreeSet.Debug(Str.Debug)).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+const pointed$[crate]_29216: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_: string): string => {
+	return argument0_;
+};
+Island.registerValue("[crate]:29216", pointed$[crate]_29216);

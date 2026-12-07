@@ -9,6 +9,8 @@ import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/wrapped_sums.rs", 25, 20);
 const panicSite1 = Location.at("tooling/testground/src/wrapped_sums.rs", 32, 20);
 const panicSite2 = Location.at("tooling/testground/src/wrapped_sums.rs", 39, 20);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 function dropGlue0(value: Money): void {
 	drop(value);
 }
@@ -45,7 +47,7 @@ function dropGlue6(value: Money[]): void {
 		dropGlue0(element);
 	});
 }
-type Money = {
+export type Money = {
 	0: bigint;
 };
 export function fmt(self: Money, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -498,7 +500,7 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-function louds(names: string[] | SliceMut<string>): Loud[] {
+export function louds(names: string[] | SliceMut<string>): Loud[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Loud => {
 		return { 0: name } satisfies Loud;
 	}), dropGlue1, {
@@ -512,12 +514,13 @@ function louds(names: string[] | SliceMut<string>): Loud[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function summed<T>(values: OptionType<T>[], dictionary1: {
+export function summed<T>(values: OptionType<T>[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<T>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -538,7 +541,7 @@ function summed<T>(values: OptionType<T>[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<T>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): T;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): T;
 }, drop0?: (value: T) => void): OptionType<T> {
 	let live = true;
 	{
@@ -547,7 +550,7 @@ function summed<T>(values: OptionType<T>[], dictionary1: {
 			live = false;
 			return Iter.shuntedSome<T, T>(Vec.intoIter<OptionType<T>>(values, (value: OptionType<T>): void => {
 				dropGlue2(value, drop0);
-			}), (payloads: IterType<T>) => {
+			}), (payloads: IterType<T>): T => {
 				return dictionary1.sum(payloads, {
 					next: (iterator: IterType<T>) => {
 						return Iter.next(iterator);
@@ -562,7 +565,7 @@ function summed<T>(values: OptionType<T>[], dictionary1: {
 						});
 					},
 					Item_drop: drop0
-				}, Iter.drop);
+				}, Location.stdAt(stdSite0), Iter.drop);
 			}, drop0);
 		} catch (thrown) {
 			unwound = true;
@@ -618,6 +621,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "core::option::Option<testground::wrapped_sums::Money>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -627,7 +631,7 @@ export function main(): undefined {
 			name: "Some",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	}), dropGlue4), (payloads: IterType<Money>) => {
+	}), dropGlue4), (payloads: IterType<Money>): Money => {
 		return impl2.sum(payloads, {
 			next: (iterator: IterType<Money>) => {
 				return Iter.next(iterator);
@@ -642,7 +646,7 @@ export function main(): undefined {
 				});
 			},
 			Item_drop: dropGlue0
-		}, Iter.drop);
+		}, Location.stdAt(stdSite0), Iter.drop);
 	}, dropGlue0);
 	let live2 = true;
 	{
@@ -731,6 +735,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "core::option::Option<testground::wrapped_sums::Money>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([{
@@ -740,7 +745,7 @@ export function main(): undefined {
 					name: "Some",
 					value: 1
 				}], Isize.Debug, Isize.Hash)
-			}), dropGlue4), (payloads: IterType<Money>) => {
+			}), dropGlue4), (payloads: IterType<Money>): Money => {
 				return impl2.sum(payloads, {
 					next: (iterator: IterType<Money>) => {
 						return Iter.next(iterator);
@@ -755,7 +760,7 @@ export function main(): undefined {
 						});
 					},
 					Item_drop: dropGlue0
-				}, Iter.drop);
+				}, Location.stdAt(stdSite0), Iter.drop);
 			}, dropGlue0);
 			{
 				let unwound19 = false;
@@ -841,6 +846,7 @@ export function main(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "core::result::Result<testground::wrapped_sums::Money, alloc::string::String>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([{
@@ -850,7 +856,7 @@ export function main(): undefined {
 							name: "Err",
 							value: 1
 						}], Isize.Debug, Isize.Hash)
-					}), dropGlue5), (payloads: IterType<Money>) => {
+					}), dropGlue5), (payloads: IterType<Money>): Money => {
 						return impl2.sum(payloads, {
 							next: (iterator: IterType<Money>) => {
 								return Iter.next(iterator);
@@ -865,7 +871,7 @@ export function main(): undefined {
 								});
 							},
 							Item_drop: dropGlue0
-						}, Iter.drop);
+						}, Location.stdAt(stdSite0), Iter.drop);
 					}, dropGlue0);
 					let live7 = true;
 					{
@@ -924,6 +930,7 @@ export function main(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "core::option::Option<testground::wrapped_sums::Money>",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([{
@@ -933,7 +940,7 @@ export function main(): undefined {
 									name: "Some",
 									value: 1
 								}], Isize.Debug, Isize.Hash)
-							}), dropGlue4), (payloads: IterType<Money>) => {
+							}), dropGlue4), (payloads: IterType<Money>): Money => {
 								return impl4.product(payloads, {
 									next: (iterator: IterType<Money>) => {
 										return Iter.next(iterator);
@@ -948,7 +955,7 @@ export function main(): undefined {
 										});
 									},
 									Item_drop: dropGlue0
-								}, Iter.drop);
+								}, Location.stdAt(stdSite1), Iter.drop);
 							}, dropGlue0);
 							let live9 = true;
 							{
@@ -1002,7 +1009,7 @@ export function main(): undefined {
 										try {
 											const borrowed: OptionType<Money> = Iter.shuntedSome<Money, Money>(Iter.map(Vec.iter(held8), (value: Money): OptionType<Money> => {
 												return some(value);
-											}), (payloads: IterType<Money>) => {
+											}), (payloads: IterType<Money>): Money => {
 												return impl3.sum(payloads, {
 													next: (iterator: IterType<Money>) => {
 														return Iter.next(iterator);
@@ -1016,7 +1023,7 @@ export function main(): undefined {
 															});
 														});
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											}, dropGlue0);
 											let live12 = true;
 											{
@@ -1045,13 +1052,13 @@ export function main(): undefined {
 														some(some(1)),
 														some(null),
 														some(some(2))
-													] satisfies OptionType<OptionType<number>>[], void 0, "positional"), (payloads: IterType<OptionType<number>>) => {
-														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>) => {
+													] satisfies OptionType<OptionType<number>>[], void 0, "positional"), (payloads: IterType<OptionType<number>>): OptionType<number> => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>): number => {
 															return Iter.sum(payloads, I32);
 														});
 													});
-													const outer: OptionType<OptionType<number>> = Iter.shuntedSome<OptionType<number>, OptionType<number>>(Vec.intoIter<OptionType<OptionType<number>>>([some(some(1)), null] satisfies OptionType<OptionType<number>>[], void 0, "positional"), (payloads: IterType<OptionType<number>>) => {
-														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>) => {
+													const outer: OptionType<OptionType<number>> = Iter.shuntedSome<OptionType<number>, OptionType<number>>(Vec.intoIter<OptionType<OptionType<number>>>([some(some(1)), null] satisfies OptionType<OptionType<number>>[], void 0, "positional"), (payloads: IterType<OptionType<number>>): OptionType<number> => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>): number => {
 															return Iter.sum(payloads, I32);
 														});
 													});
@@ -1066,6 +1073,7 @@ export function main(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "core::result::Result<core::option::Option<u8>, alloc::string::String>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([{
@@ -1075,13 +1083,13 @@ export function main(): undefined {
 															name: "Err",
 															value: 1
 														}], Isize.Debug, Isize.Hash)
-													})), (payloads: IterType<OptionType<number>>) => {
-														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>) => {
+													})), (payloads: IterType<OptionType<number>>): OptionType<number> => {
+														return Iter.shuntedSome<number, number>(payloads, (payloads: IterType<number>): number => {
 															return Iter.sum(payloads, U8);
 														});
 													});
-													const durations: OptionType<OptionType<DurationType>> = Iter.shuntedSome<OptionType<DurationType>, OptionType<DurationType>>(Vec.intoIter<OptionType<OptionType<DurationType>>>([some(some(Duration.fromMillis(1500n))), some(some(Duration.fromMillis(700n)))] satisfies OptionType<OptionType<DurationType>>[]), (payloads: IterType<OptionType<DurationType>>) => {
-														return Iter.shuntedSome<DurationType, DurationType>(payloads, (payloads: IterType<DurationType>) => {
+													const durations: OptionType<OptionType<DurationType>> = Iter.shuntedSome<OptionType<DurationType>, OptionType<DurationType>>(Vec.intoIter<OptionType<OptionType<DurationType>>>([some(some(Duration.fromMillis(1500n))), some(some(Duration.fromMillis(700n)))] satisfies OptionType<OptionType<DurationType>>[]), (payloads: IterType<OptionType<DurationType>>): OptionType<DurationType> => {
+														return Iter.shuntedSome<DurationType, DurationType>(payloads, (payloads: IterType<DurationType>): DurationType => {
 															return Duration.sum(payloads);
 														});
 													});
@@ -1313,6 +1321,7 @@ export function main(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "core::option::Option<testground::wrapped_sums::Money>",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([{
@@ -1370,6 +1379,7 @@ export function main(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "core::option::Option<testground::wrapped_sums::Money>",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([{
@@ -1423,6 +1433,7 @@ export function main(): undefined {
 														},
 														copy: true,
 														freeze: true,
+														dropFree: true,
 														name: "core::option::Option<f64>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([{
@@ -1452,7 +1463,7 @@ export function main(): undefined {
 														"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 														"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 														readonly Item_drop?: ((value: number) => void) | undefined;
-													}, dropTaken?: (value: Taken) => void): number => {
+													}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 														return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), F64);
 													} })] satisfies [OptionType<number>];
 													const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
@@ -1665,7 +1676,7 @@ export const impl2 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl3 = { sum: <I>(arg0: I, dictionary1: {
@@ -1689,7 +1700,7 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return sum2(arg0, dictionary1, drop0);
 } };
 export const impl4 = { product: <I>(arg0: I, dictionary1: {
@@ -1713,6 +1724,6 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return product(arg0, dictionary1, drop0);
 } };

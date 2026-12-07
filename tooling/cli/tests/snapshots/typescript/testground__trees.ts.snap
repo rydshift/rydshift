@@ -140,7 +140,7 @@ function dropGlue13(value: BTreeMapType<Loud, Brittle>): void {
 var COMPARISONSCell: {
 	v: number;
 } | undefined;
-function COMPARISONS(): {
+export function COMPARISONS(): {
 	v: number;
 } {
 	if (COMPARISONSCell === void 0) {
@@ -151,7 +151,7 @@ function COMPARISONS(): {
 var PANIC_ATCell: {
 	v: number;
 } | undefined;
-function PANIC_AT(): {
+export function PANIC_AT(): {
 	v: number;
 } {
 	if (PANIC_ATCell === void 0) {
@@ -159,19 +159,19 @@ function PANIC_AT(): {
 	}
 	return PANIC_ATCell;
 }
-function comparisons(): number {
+export function comparisons(): number {
 	return COMPARISONS().v;
 }
-function setComparisons(count: number): undefined {
+export function setComparisons(count: number): undefined {
 	COMPARISONS().v = count;
 	return;
 }
-function panicAfter(after: number): undefined {
+export function panicAfter(after: number): undefined {
 	const value: number = U32.add(COMPARISONS().v, after, panicSite0);
 	PANIC_AT().v = value;
 	return;
 }
-type Key = {
+export type Key = {
 	key: number;
 	id: number;
 };
@@ -208,7 +208,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite2);
+		return panicArguments(v2, panicSite2);
 	}
 	return U32.Ord.cmp(self.key, other.key);
 }
@@ -246,7 +246,7 @@ export function drop(self: Key): undefined {
 		return;
 	}
 }
-type Value = {
+export type Value = {
 	0: number;
 };
 export function fmt2(self: Value, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -272,13 +272,13 @@ export function drop_2(self: Value): undefined {
 		return;
 	}
 }
-function key(key2: number, id: number): Key {
+export function key(key2: number, id: number): Key {
 	return {
 		key: key2,
 		id
 	} satisfies Key;
 }
-function counted<Parameter0 extends {
+export function counted<Parameter0 extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(label: string, run: Parameter0, drop0?: (value: Parameter0) => void): undefined {
 	let live = true;
@@ -359,7 +359,7 @@ function counted<Parameter0 extends {
 		}
 	}
 }
-function scrambled(count: number): number[] {
+export function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), 1e3, panicSite4);
 	}), void 0, {
@@ -367,12 +367,13 @@ function scrambled(count: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function filled(count: number): BTreeMapType<Key, Value> {
+export function filled(count: number): BTreeMapType<Key, Value> {
 	return Iter.collectBTreeMap(Iter.map(Iter.zip(Vec.intoIter<number>(scrambled(count), void 0, "positional"), RangeFrom.new<number>(0, U32.MAX)), (parameter: [number, number]): [Key, Value] => {
 		let value!: number;
 		let id!: number;
@@ -411,6 +412,7 @@ function filled(count: number): BTreeMapType<Key, Value> {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::trees::Key, testground::trees::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -419,7 +421,7 @@ function filled(count: number): BTreeMapType<Key, Value> {
 		value: dropGlue1
 	});
 }
-function compared(): undefined {
+export function compared(): undefined {
 	let map: BTreeMapType<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMapType<Key, Value>;
 	{
 		let unwound27 = false;
@@ -611,6 +613,7 @@ function compared(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -804,6 +807,7 @@ function compared(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(testground::trees::Key, testground::trees::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1254,6 +1258,7 @@ function compared(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::trees::Key",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1271,6 +1276,7 @@ function compared(): undefined {
 								align: 4,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "testground::trees::Key",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1510,7 +1516,7 @@ function compared(): undefined {
 		}
 	}
 }
-function tree(): BTreeMapType<Loud, Loud> {
+export function tree(): BTreeMapType<Loud, Loud> {
 	const held: Loud = { 0: "key a" } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -1651,6 +1657,7 @@ function tree(): BTreeMapType<Loud, Loud> {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::kit::Loud, testground::kit::Loud)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1659,7 +1666,7 @@ function tree(): BTreeMapType<Loud, Loud> {
 		value: dropGlue6
 	});
 }
-function firstOf<
+export function firstOf<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
@@ -1705,7 +1712,7 @@ function firstOf<
 		}
 	}
 }
-function views(): undefined {
+export function views(): undefined {
 	let pairs: ArrayIter<[Loud, Loud]> = BTreeMap.intoIter(tree(), {
 		key: dropGlue6,
 		value: dropGlue6
@@ -1791,6 +1798,7 @@ function views(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(testground::kit::Loud, testground::kit::Loud)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2043,6 +2051,7 @@ function views(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::kit::Loud",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2106,6 +2115,7 @@ function views(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "(testground::kit::Loud, testground::kit::Loud)",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2126,6 +2136,7 @@ function views(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2190,6 +2201,7 @@ function views(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "(testground::kit::Loud, testground::kit::Loud)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2227,6 +2239,7 @@ function views(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "(i32, alloc::string::String)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2237,6 +2250,7 @@ function views(): undefined {
 														align: 8,
 														copy: true,
 														freeze: true,
+														dropFree: true,
 														name: "usize",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2255,6 +2269,7 @@ function views(): undefined {
 														},
 														copy: true,
 														freeze: true,
+														dropFree: true,
 														name: "(u32, char)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2555,6 +2570,7 @@ export function panicCaseAppendComparison(): undefined {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(testground::trees::Key, testground::trees::Value)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2731,6 +2747,7 @@ export function panicCaseOtherHalf(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::kit::Loud, testground::kit::Brittle)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

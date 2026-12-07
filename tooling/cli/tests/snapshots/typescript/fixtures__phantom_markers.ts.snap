@@ -1,11 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Formatter, print, some, Option } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
 type Marker = {};
-export function fmt(self: Marker, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
 export function clone(self: Marker): Marker {
@@ -15,8 +15,8 @@ type Tagged = {
 	id: number;
 	marker: undefined;
 };
-export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Tagged", ["id", "marker"], [self.id, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
+export function fmt2(self: Tagged, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Tagged", ["id", "marker"], [self.id, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "fixtures::phantom_markers::Marker" + ">");
 	} }]);
 }
@@ -30,7 +30,7 @@ export function clone2(self: Tagged): Tagged {
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [undefined] = [void 0] satisfies [undefined];
-	const args2: Argument[] = [Fmt.arg(args[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args2: Argument[] = [Fmt.arg(args[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "u8" + ">");
 	} }.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -47,7 +47,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [undefined] = [void 0] satisfies [undefined];
-	const args4: Argument[] = [Fmt.arg(args3[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args4: Argument[] = [Fmt.arg(args3[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "alloc::string::String" + ">");
 	} }.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -64,7 +64,7 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [undefined] = [void 0] satisfies [undefined];
-	const args6: Argument[] = [Fmt.arg(args5[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args6: Argument[] = [Fmt.arg(args5[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "alloc::vec::Vec<core::option::Option<i32>>" + ">");
 	} }.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -81,7 +81,7 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [undefined] = [void 0] satisfies [undefined];
-	const args8: Argument[] = [Fmt.arg(args7[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args8: Argument[] = [Fmt.arg(args7[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "&str" + ">");
 	} }.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -98,7 +98,7 @@ export function main(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [undefined] = [void 0] satisfies [undefined];
-	const args10: Argument[] = [Fmt.arg(args9[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args10: Argument[] = [Fmt.arg(args9[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "(u8, char)" + ">");
 	} }.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
@@ -115,7 +115,7 @@ export function main(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [undefined] = [void 0] satisfies [undefined];
-	const args12: Argument[] = [Fmt.arg(args11[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args12: Argument[] = [Fmt.arg(args11[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "[u16; 3]" + ">");
 	} }.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
@@ -132,7 +132,7 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [undefined] = [void 0] satisfies [undefined];
-	const args14: Argument[] = [Fmt.arg(args13[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args14: Argument[] = [Fmt.arg(args13[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "fixtures::phantom_markers::Marker" + ">");
 	} }.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -202,7 +202,7 @@ export function main(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [undefined] = [void 0] satisfies [undefined];
-	const args20: Argument[] = [Fmt.arg(args19[0], { fmt: (value: undefined, formatter: Formatter) => {
+	const args20: Argument[] = [Fmt.arg(args19[0], { fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "fixtures::phantom_markers::Marker" + ">");
 	} }.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["[", "]\n"], args20, [{
@@ -218,8 +218,8 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<undefined>] = [some(copied.marker)] satisfies [Option<undefined>];
-	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug({ fmt: (value: undefined, formatter: Formatter) => {
+	const args21: [OptionType<undefined>] = [some(copied.marker)] satisfies [OptionType<undefined>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug({ fmt: (value: undefined, formatter: FormatterType) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + "fixtures::phantom_markers::Marker" + ">");
 	} }).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
@@ -236,19 +236,19 @@ export function main(): undefined {
 	print(v11);
 	return;
 }
-export const impl0 = { fmt: (arg0: Marker, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Marker, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Marker, _at?: Location) => {
+export const impl2 = { clone: (arg0: Marker, _at?: LocationType): Marker => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Marker): Marker => {
 	return value;
 } };
-export const impl4 = { fmt: (arg0: Tagged, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Tagged, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl6 = { clone: (arg0: Tagged, _at?: Location) => {
+export const impl6 = { clone: (arg0: Tagged, _at?: LocationType): Tagged => {
 	return clone2(arg0);
 } };
 export const impl7 = { clone: (value: Tagged): Tagged => {

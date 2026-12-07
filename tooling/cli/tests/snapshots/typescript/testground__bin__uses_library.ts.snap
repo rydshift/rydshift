@@ -14,14 +14,14 @@ const panicSite4 = Location.at("tooling/testground/src/bin/uses_library.rs", 67,
 function dropGlue0(value: Logger): void {
 	drop(value);
 }
-type Plot = {
+export type Plot = {
 	width: number;
 	depth: number;
 };
 export function area(self: Plot): number {
 	return U32.mul(self.width, self.depth, panicSite0);
 }
-type Word = {
+export type Word = {
 	0: string;
 };
 export function produce(self: Word): number | bigint {
@@ -208,7 +208,7 @@ function main(): undefined {
 			print(v4);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	const plots: Plot[] = [{
@@ -231,6 +231,7 @@ function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::library::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -253,6 +254,7 @@ function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "uses_library::Plot",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -364,6 +366,7 @@ function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -378,6 +381,7 @@ function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "uses_library::Word",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -5,7 +5,7 @@ import "./testground_numbers.std-locations.ts";
 import { I16, I32, I64, I64Number, I128Number, U8, U32, U64, U64Number, U128, U128Number, IntegerCrossing, F64, Bool, Str, Fmt, format, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Duration, ParseIntError, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, DurationType, SliceMut, HashMapType, BTreeMapType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/numbers/src/held_numbers.rs", 64, 44);
-function narrow(dividend: number, divisor: number, left: number, right: number, small: number, by: number): string {
+export function narrow(dividend: number, divisor: number, left: number, right: number, small: number, by: number): string {
 	let v!: string;
 	let v2!: Arguments;
 	const args: [[number, number], [number, number, number, number], [number, number, number, number], [number, number, number, number, number], number] = [
@@ -121,7 +121,7 @@ function narrow(dividend: number, divisor: number, left: number, right: number, 
 	v = format(v2);
 	return v;
 }
-function compound(total2: number, values: number[] | SliceMut<number>): number {
+export function compound(total2: number, values: number[] | SliceMut<number>): number {
 	loop: for (const item of values) {
 		const value: number = item;
 		const target: Ref<number> = ref(() => {
@@ -136,7 +136,7 @@ function compound(total2: number, values: number[] | SliceMut<number>): number {
 	}
 	return total2;
 }
-function sums(left: number, right: number): [number, number, number, number, number] {
+export function sums(left: number, right: number): [number, number, number, number, number] {
 	return [
 		left + right,
 		left - right,
@@ -145,7 +145,7 @@ function sums(left: number, right: number): [number, number, number, number, num
 		left % right
 	] satisfies [number, number, number, number, number];
 }
-function signed(left: number, right: number): [number, number, number, number] {
+export function signed(left: number, right: number): [number, number, number, number] {
 	return [
 		left - right,
 		left * right,
@@ -153,20 +153,20 @@ function signed(left: number, right: number): [number, number, number, number] {
 		left % right
 	] satisfies [number, number, number, number];
 }
-function masks(left: number, right: number): [number, number, number] {
+export function masks(left: number, right: number): [number, number, number] {
 	return [
 		IntegerCrossing.rounded(U64.bitAnd(IntegerCrossing.bigU64(left), IntegerCrossing.bigU64(right))),
 		IntegerCrossing.rounded(U64.bitOr(IntegerCrossing.bigU64(left), IntegerCrossing.bigU64(right))),
 		IntegerCrossing.rounded(U64.bitXor(IntegerCrossing.bigU64(left), IntegerCrossing.bigU64(right)))
 	] satisfies [number, number, number];
 }
-function shifted(value: number, amount: number): [number, number] {
+export function shifted(value: number, amount: number): [number, number] {
 	return [IntegerCrossing.rounded(U64.wrappingShl(IntegerCrossing.bigU64(value), amount)), IntegerCrossing.rounded(U64.wrappingShr(IntegerCrossing.bigU64(value), amount))] satisfies [number, number];
 }
-function signedShifted(value: number, amount: number): [number, number] {
+export function signedShifted(value: number, amount: number): [number, number] {
 	return [IntegerCrossing.rounded(I64.wrappingShl(IntegerCrossing.bigI64(value), amount)), IntegerCrossing.rounded(I64.wrappingShr(IntegerCrossing.bigI64(value), amount))] satisfies [number, number];
 }
-function casts(value: number): [number, number, number, number] {
+export function casts(value: number): [number, number, number, number] {
 	return [
 		U32.cast(value, "i64"),
 		U8.cast(value, "i64"),
@@ -174,7 +174,7 @@ function casts(value: number): [number, number, number, number] {
 		value
 	] satisfies [number, number, number, number];
 }
-function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
+export function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -1178,6 +1178,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u64, i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1206,6 +1207,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u64, &i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1221,6 +1223,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u64, &i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1243,6 +1246,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i64, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1388,6 +1392,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1615,6 +1620,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1626,6 +1632,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1635,6 +1642,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(((u64, u64), u64), u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,0 +1,115 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.operator_supertraits {
+    public enum ranges {
+        public protocol Span {
+            associatedtype Value
+
+            associatedtype Bound1: RydshiftMirror.RangeBoundsWitness where Bound1.Value == Value, Bound1.Bounded == Swift.UInt32
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func has(_ param0: Value, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool
+        }
+
+        public enum Span_Glue<Witness: Span>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public enum impl0: crate.operator_supertraits.ranges.Span {
+            public typealias Value = RydshiftMirror.RustRange<Swift.UInt32>
+
+            public typealias Bound1 = RydshiftMirror.RustRange<Swift.UInt32>.RangeBounds
+
+            public static func _dropValue(_ dropped: RydshiftMirror.RustRange<Swift.UInt32>) throws(RydshiftMirror.Panic) -> () {
+            }
+        }
+
+        public enum impl1: crate.operator_supertraits.ranges.Span {
+            public typealias Value = RydshiftMirror.RustRangeFull
+
+            public typealias Bound1 = RydshiftMirror.RustRangeFull.RangeBounds<Swift.UInt32>
+
+            public static func _dropValue(_ dropped: RydshiftMirror.RustRangeFull) throws(RydshiftMirror.Panic) -> () {
+            }
+        }
+
+        public struct Own {
+            public init() {
+            }
+        }
+
+        public enum impl2: RydshiftMirror.RangeBoundsWitness {
+            public typealias Value = crate.operator_supertraits.ranges.Own
+
+            public typealias Bounded = Swift.UInt32
+
+            public static func startBound(_ this: crate.operator_supertraits.ranges.Own) throws(RydshiftMirror.Panic) -> RydshiftMirror.Bound<Swift.UInt32> {
+                return RydshiftMirror.Bound<Swift.UInt32>.Included((3 as Swift.UInt32))
+            }
+
+            public static func endBound(_ this: crate.operator_supertraits.ranges.Own) throws(RydshiftMirror.Panic) -> RydshiftMirror.Bound<Swift.UInt32> {
+                return RydshiftMirror.Bound<Swift.UInt32>.Unbounded
+            }
+        }
+
+        public enum impl3: crate.operator_supertraits.ranges.Span {
+            public typealias Value = crate.operator_supertraits.ranges.Own
+
+            public typealias Bound1 = crate.operator_supertraits.ranges.impl2
+
+            public static func _dropValue(_ dropped: crate.operator_supertraits.ranges.Own) throws(RydshiftMirror.Panic) -> () {
+            }
+        }
+
+        public static func span<Value_0, Witness1: crate.operator_supertraits.ranges.Span, DropValue_0: RydshiftMirror.DropGlue>(_ value: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            do {
+                var value_1: RydshiftMirror.Arguments
+                let args: (Swift.Bool, Swift.Bool, RydshiftMirror.Bound<Swift.UInt32>, RydshiftMirror.Bound<Swift.UInt32>) = (try Witness1.has(value, (2 as Swift.UInt32)), try Witness1.Bound1.contains(value, (9 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self), try Witness1.Bound1.startBound(value), try Witness1.Bound1.endBound(value))
+                let value_2: Swift.Bool = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_2, formatter)
+                }
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_3: Swift.Bool = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_3, formatter_1)
+                }
+                let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_5: RydshiftMirror.Bound<Swift.UInt32> = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Bound<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_5, formatter_2)
+                }
+                let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_7: RydshiftMirror.Bound<Swift.UInt32> = args.3
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Bound<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_7, formatter_3)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, value_8, RydshiftMirror.Argument(called_closure_3)]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_1)
+            }
+            return
+        }
+
+        public static func run() throws(RydshiftMirror.Panic) -> () {
+            try crate.operator_supertraits.ranges.span(RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (5 as Swift.UInt32)), crate.operator_supertraits.ranges.impl0.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRange<Swift.UInt32>>.self)
+            try crate.operator_supertraits.ranges.span(RydshiftMirror.RustRangeFull(), crate.operator_supertraits.ranges.impl1.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRangeFull>.self)
+            try crate.operator_supertraits.ranges.span(crate.operator_supertraits.ranges.Own(), crate.operator_supertraits.ranges.impl3.self, RydshiftMirror.NoGlue<crate.operator_supertraits.ranges.Own>.self)
+            return
+        }
+    }
+}
+
+extension crate.operator_supertraits.ranges.Span {
+    public static func has(_ this: Value, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool {
+        return try Self.Bound1.contains(this, value, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self)
+    }
+}

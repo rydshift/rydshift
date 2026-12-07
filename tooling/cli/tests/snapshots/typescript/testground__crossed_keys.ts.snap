@@ -129,22 +129,22 @@ function dropGlue13<F>(value: [Keyed<F>, number], drop0?: (value: F) => void): v
 var CALLSCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function CALLS(): AtomicType<number | bigint> {
+export function CALLS(): AtomicType<number | bigint> {
 	if (CALLSCell === void 0) {
 		CALLSCell = { v: Atomic.new(0, Usize) };
 	}
 	return CALLSCell.v;
 }
-function calls(): number | bigint {
+export function calls(): number | bigint {
 	return Atomic.swap(CALLS(), 0, AtomicOrdering.Relaxed);
 }
-type Fixed = BuildHasherDefaultType;
-function offset(base: number, by: number): {
+export type Fixed = BuildHasherDefaultType;
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_75555(base, by);
+	return closureOf$[crate]_80601(base, by);
 }
-type Keyed<F> = {
+export type Keyed<F> = {
 	id: number;
 	run: F;
 };
@@ -177,7 +177,7 @@ export function cmp<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => vo
 	Atomic.fetchAdd(CALLS(), 1, AtomicOrdering.Relaxed);
 	return U8.Ord.cmp(self.id, other.id);
 }
-function key(id: number, by: number): Keyed<{
+export function key(id: number, by: number): Keyed<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> {
 	return {
@@ -187,7 +187,7 @@ function key(id: number, by: number): Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 }
-function hashInsert<F extends {
+export function hashInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, value: number, drop0?: (value: F) => void): OptionType<number> {
 	let live = true;
@@ -216,7 +216,7 @@ function hashInsert<F extends {
 		}
 	}
 }
-function hashRemove<F extends {
+export function hashRemove<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, drop0?: (value: F) => void): OptionType<number> {
 	return HashMap.removeBorrowed(map, key2, { borrow: (value: Keyed<F>) => {
@@ -230,7 +230,7 @@ function hashRemove<F extends {
 		dropGlue1(value, drop0);
 	} });
 }
-function hashWritten<F extends {
+export function hashWritten<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, drop0?: (value: F) => void): number {
 	let total: number = 0;
@@ -245,7 +245,7 @@ function hashWritten<F extends {
 	}
 	return total;
 }
-function treeInsert<F extends {
+export function treeInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, value: number, drop0?: (value: F) => void): OptionType<number> {
 	let live = true;
@@ -274,7 +274,7 @@ function treeInsert<F extends {
 		}
 	}
 }
-function treeRemove<F extends {
+export function treeRemove<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, drop0?: (value: F) => void): OptionType<number> {
 	return BTreeMap.removeBorrowed(map, key2, { borrow: (value: Keyed<F>) => {
@@ -283,7 +283,7 @@ function treeRemove<F extends {
 		dropGlue3(value, drop0);
 	} });
 }
-function treeWritten<F extends {
+export function treeWritten<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, drop0?: (value: F) => void): number {
 	return Iter.sum(Iter.map(BTreeMap.iterMut(map), (parameter: [Keyed<F>, Ref<number>]): number => {
@@ -295,7 +295,7 @@ function treeWritten<F extends {
 		return key2.run(panicSite6, Location.stdAt(stdSite0));
 	}), I32);
 }
-function setRemoved<F extends {
+export function setRemoved<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(set: BTreeSetType<Keyed<F>>, key2: Keyed<F>, drop0?: (value: F) => void): boolean {
 	return BTreeSet.removeBorrowed(set, key2, { borrow: (value: Keyed<F>) => {
@@ -304,7 +304,7 @@ function setRemoved<F extends {
 		dropGlue4(value, drop0);
 	});
 }
-function lent(): undefined {
+export function lent(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -323,6 +323,7 @@ function lent(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -475,6 +476,7 @@ function lent(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -489,6 +491,7 @@ function lent(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -575,6 +578,7 @@ function lent(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -693,6 +697,7 @@ function lent(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -746,6 +751,7 @@ function lent(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -792,6 +798,7 @@ function lent(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -811,7 +818,7 @@ function lent(): undefined {
 	print(v12);
 	return;
 }
-function hashEntryOf<F extends {
+export function hashEntryOf<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, drop0?: (value: F) => void): EntryType<Keyed<F>, number> {
 	let live = true;
@@ -840,7 +847,7 @@ function hashEntryOf<F extends {
 		}
 	}
 }
-function treeEntryOf<F extends {
+export function treeEntryOf<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, drop0?: (value: F) => void): BTreeEntryType<Keyed<F>, number> {
 	let live = true;
@@ -869,7 +876,7 @@ function treeEntryOf<F extends {
 		}
 	}
 }
-function hashOrInsert<F extends {
+export function hashOrInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: EntryType<Keyed<F>, number>, value: number, drop0?: (value: F) => void): number {
 	let live = true;
@@ -895,7 +902,7 @@ function hashOrInsert<F extends {
 		}
 	}
 }
-function treeOrInsert<F extends {
+export function treeOrInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: BTreeEntryType<Keyed<F>, number>, value: number, drop0?: (value: F) => void): number {
 	let live = true;
@@ -922,7 +929,7 @@ function treeOrInsert<F extends {
 		}
 	}
 }
-function entries(): undefined {
+export function entries(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -941,6 +948,7 @@ function entries(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1044,6 +1052,7 @@ function entries(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1100,6 +1109,7 @@ function entries(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1133,7 +1143,7 @@ function entries(): undefined {
 	print(v4);
 	return;
 }
-function hashedTotal<F extends {
+export function hashedTotal<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, drop0?: (value: F) => void): number {
 	{
@@ -1159,7 +1169,7 @@ function hashedTotal<F extends {
 		}
 	}
 }
-function treeMade<F extends {
+export function treeMade<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(first: Keyed<F>, second: Keyed<F>, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -1208,6 +1218,7 @@ function treeMade<F extends {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1216,6 +1227,7 @@ function treeMade<F extends {
 						hidesNiche: false,
 						copy: false,
 						freeze: [layout0],
+						dropFree: [layout0],
 						name: [
 							"testground::crossed_keys::Keyed<",
 							layout0,
@@ -1226,6 +1238,7 @@ function treeMade<F extends {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1265,7 +1278,7 @@ function treeMade<F extends {
 		}
 	}
 }
-function moved(): undefined {
+export function moved(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -1284,6 +1297,7 @@ function moved(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::crossed_keys::Keyed<testground::crossed_keys::offset::{{closure}}>, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1335,6 +1349,7 @@ function moved(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_keys::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1375,6 +1390,7 @@ function moved(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8, i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1465,6 +1481,7 @@ export function impl1<F>(drop0?: (value: F) => void): {
 	readonly eq: (left: Keyed<F>, right: Keyed<F>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Keyed<F>): undefined;
 } {
 	const record2 = { eq: (arg0: Keyed<F>, arg1: Keyed<F>, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
@@ -1495,16 +1512,16 @@ export function impl5<F>(drop0?: (value: F) => void): {
 	} };
 	return record5;
 }
-const closureOf$[crate]_75555 = (base2: number, by2: number): {
+const closureOf$[crate]_80601 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:75555", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:80601", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:75555", Island.of<[number, number]>({
+Island.registerClosure("[crate]:80601", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1512,4 +1529,4 @@ Island.registerClosure("[crate]:75555", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_75555);
+}), closureOf$[crate]_80601);

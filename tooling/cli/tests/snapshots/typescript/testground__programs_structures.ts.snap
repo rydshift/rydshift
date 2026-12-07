@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, FormatterType, OrderingType, FmtErrorType, HashMapType, RustStringType, RandomStateType, Peekable, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_structures.rs", 31, 9);
 const panicSite1 = Location.at("tooling/testground/src/programs_structures.rs", 37, 13);
@@ -156,15 +156,15 @@ function dropGlue6(value: OptionType<RcType<RefCellType<Family>>>): void {
 		dropGlue7(value);
 	}
 }
-type Node = {
+export type Node = {
 	value: number;
 	next: OptionType<Node>;
 };
-type List = {
+export type List = {
 	head: OptionType<Node>;
 	len: number | bigint;
 };
-const List = {
+export const List = {
 	push: function(self: List, value: number): undefined {
 		const s: number = value;
 		const place: List = self;
@@ -231,7 +231,7 @@ export function default_(): List {
 		len: Usize.Default.default()
 	} satisfies List;
 }
-type Iter = {
+export type Iter = {
 	0: OptionType<Node>;
 };
 export function next(self: Iter): OptionType<number> {
@@ -241,7 +241,7 @@ export function next(self: Iter): OptionType<number> {
 		return node.value;
 	});
 }
-type IterMut = {
+export type IterMut = {
 	0: OptionType<Node>;
 };
 export function next2(self: IterMut): OptionType<Ref<number>> {
@@ -268,7 +268,7 @@ export function next2(self: IterMut): OptionType<Ref<number>> {
 		return v;
 	});
 }
-type IntoIter = {
+export type IntoIter = {
 	0: List;
 };
 export function next3(self: IntoIter): OptionType<number> {
@@ -288,13 +288,13 @@ export function intoIter2(self: List): IterMut {
 export function intoIter3(self: List): IntoIter {
 	return { 0: self } satisfies IntoIter;
 }
-type TreeNode<T> = {
+export type TreeNode<T> = {
 	value: T;
 	left: OptionType<TreeNode<T>>;
 	right: OptionType<TreeNode<T>>;
 };
-type Link<T> = OptionType<TreeNode<T>>;
-function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
+export type Link<T> = OptionType<TreeNode<T>>;
+export function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -302,6 +302,7 @@ function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	let live = true;
 	{
@@ -337,7 +338,7 @@ function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 						return false;
 					}
 					if (!matched2) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				}
 				if (!matched && true && link.v === null) {
@@ -354,7 +355,7 @@ function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 					return true;
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 			}
 		} catch (thrown) {
@@ -378,7 +379,7 @@ function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 		}
 	}
 }
-function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) => void): number | bigint {
+export function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) => void): number | bigint {
 	let node2!: TreeNode<T>;
 	if (!(true && node !== null && (node2 = node, true))) {
 		return 0;
@@ -387,7 +388,7 @@ function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) 
 	Vec.push(values, node2.value);
 	return Usize.add(1, Usize.max(left, walk<T>(Option.asDeref(node2.right), values, drop0)), panicSite2);
 }
-function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => void): OptionType<T> {
+export function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => void): OptionType<T> {
 	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
 		return Option.isNone(node.left);
 	})) {
@@ -458,7 +459,7 @@ function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => vo
 		}), drop0);
 	}
 }
-function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
+export function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -466,6 +467,7 @@ function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	let node!: TreeNode<T>;
 	if (!(true && link.v !== null && (node = link.v, true))) {
@@ -501,7 +503,7 @@ function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 		matched = true;
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let removed!: TreeNode<T>;
 	let live = false;
@@ -713,7 +715,7 @@ function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 				}
 			}
 			if (!matched2) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			return true;
 		} catch (thrown6) {
@@ -733,12 +735,12 @@ function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 		}
 	}
 }
-type Family = {
+export type Family = {
 	name: RustStringType;
 	parent: WeakType<RefCellType<Family>>;
 	children: RcType<RefCellType<Family>>[];
 };
-function family(name: string): RcType<RefCellType<Family>> {
+export function family(name: string): RcType<RefCellType<Family>> {
 	const s: RustStringType = RustString.from(name);
 	const held: WeakType<RefCellType<Family>> = Weak.new() satisfies WeakType<RefCellType<Family>>;
 	let s2!: RcType<RefCellType<Family>>[];
@@ -757,6 +759,7 @@ function family(name: string): RcType<RefCellType<Family>> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::rcs::rc::Rc<core::cell::RefCell<testground::programs_structures::Family>>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -784,7 +787,7 @@ function family(name: string): RcType<RefCellType<Family>> {
 		children: s2
 	} satisfies Family));
 }
-function adopt(parent: RcType<RefCellType<Family>>, child: RcType<RefCellType<Family>>): undefined {
+export function adopt(parent: RcType<RefCellType<Family>>, child: RcType<RefCellType<Family>>): undefined {
 	let tmp!: BorrowRefMutType<Family> | undefined;
 	{
 		let unwound2 = false;
@@ -858,7 +861,7 @@ function adopt(parent: RcType<RefCellType<Family>>, child: RcType<RefCellType<Fa
 	}
 	return;
 }
-function pathToRoot(start: RcType<RefCellType<Family>>): RustStringType[] {
+export function pathToRoot(start: RcType<RefCellType<Family>>): RustStringType[] {
 	let path: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -870,6 +873,7 @@ function pathToRoot(start: RcType<RefCellType<Family>>): RustStringType[] {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -998,7 +1002,7 @@ function pathToRoot(start: RcType<RefCellType<Family>>): RustStringType[] {
 		}
 	}
 }
-function structures(): undefined {
+export function structures(): undefined {
 	let list: List = impl0.default();
 	loop: for (const item of RangeInclusive.new<number>(1, 5, I32)) {
 		const value: number = item;
@@ -1012,6 +1016,7 @@ function structures(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1065,6 +1070,7 @@ function structures(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1119,6 +1125,7 @@ function structures(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1169,6 +1176,7 @@ function structures(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1253,6 +1261,7 @@ function structures(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1717,7 +1726,7 @@ function structures(): undefined {
 		}
 	}
 }
-type Token = {
+export type Token = {
 	readonly tag: "Number";
 	0: bigint;
 } | {
@@ -1862,7 +1871,7 @@ export function eq(self: Token, other: Token): boolean {
 	}
 	return b;
 }
-type ParseError = {
+export type ParseError = {
 	readonly tag: "Character";
 	character: string;
 	position: number | bigint;
@@ -2096,7 +2105,7 @@ export function fmt3(self: ParseError, formatter: FormatterType): ResultType<und
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function lex(source: string): ResultType<Token[], ParseError> {
+export function lex(source: string): ResultType<Token[], ParseError> {
 	const characters: string[] = MirrorIter.collectVec(Str.chars(source), void 0, {
 		size: 4,
 		align: 4,
@@ -2108,6 +2117,7 @@ function lex(source: string): ResultType<Token[], ParseError> {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2123,6 +2133,7 @@ function lex(source: string): ResultType<Token[], ParseError> {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::programs_structures::Token",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -2176,7 +2187,7 @@ function lex(source: string): ResultType<Token[], ParseError> {
 			if (!matched && true && Char.toU32("0") <= Char.toU32(character) && Char.toU32(character) <= Char.toU32("9")) {
 				matched = true;
 				loop2: while (true) {
-					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_233174)) {
+					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_245350)) {
 						position = Usize.add(position, 1, panicSite14);
 					} else {
 						break loop2;
@@ -2265,7 +2276,7 @@ function lex(source: string): ResultType<Token[], ParseError> {
 	}
 	return ok(tokens);
 }
-type Expr = {
+export type Expr = {
 	readonly tag: "Number";
 	0: bigint;
 } | {
@@ -2318,10 +2329,10 @@ export function fmt4(self: Expr, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Parser = {
+export type Parser = {
 	tokens: Peekable<Token>;
 };
-const Parser = {
+export const Parser = {
 	binary: function(self: Parser, operators: Token[], next4: {
 		"call"(arg0: Parser, caller0?: LocationType, traitCaller?: LocationType): ResultType<Expr, ParseError>;
 	}["call"]): ResultType<Expr, ParseError> {
@@ -2435,7 +2446,7 @@ const Parser = {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 };
-function evaluate(expression: Expr, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
+export function evaluate(expression: Expr, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && expression.tag === "Number" && (value = expression[0], true)) {
@@ -2511,13 +2522,13 @@ function evaluate(expression: Expr, environment: HashMapType<string, bigint, Ran
 		}
 		if (!matched2 && true) {
 			matched2 = true;
-			panicArguments(Fmt.compose(["internal error: entered unreachable code: the parser builds only binary operators"], [], []), panicSite23);
+			return panicArguments(Fmt.compose(["internal error: entered unreachable code: the parser builds only binary operators"], [], []), panicSite23);
 		}
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function calculate(source: string, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
+export function calculate(source: string, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
 	const try_: ResultType<Token[], ParseError> = lex(source);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -2538,7 +2549,7 @@ function calculate(source: string, environment: HashMapType<string, bigint, Rand
 	}
 	return evaluate(expression, environment);
 }
-function tokenizer(): undefined {
+export function tokenizer(): undefined {
 	const environment: HashMapType<string, bigint, RandomStateType> = HashMap.from([
 		["apples", 12n] satisfies [string, bigint],
 		["boxes", 4n] satisfies [string, bigint],
@@ -2560,6 +2571,7 @@ function tokenizer(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2635,6 +2647,7 @@ export function panicCaseParseError(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2654,7 +2667,7 @@ export function panicCaseParseError(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite24);
+		return panicArguments(v, panicSite24);
 	}
 }
 export const impl0 = { default: (): List => {
@@ -2705,17 +2718,25 @@ export const impl14 = { eq: (arg0: ParseError, arg1: ParseError, _at?: LocationT
 export const impl15 = { fmt: (arg0: ParseError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl16 = { source: (value: ParseError): null => {
-	return null;
-} };
+export const impl16 = {
+	source: (value: ParseError): null => {
+		return null;
+	},
+	description: (value: ParseError): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: ParseError) => {
+		return impl16.source(value);
+	}
+};
 export const impl17 = { fmt: (arg0: Expr, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-Island.registerValue("[crate]:6702", Parser.term);
-Island.registerValue("[crate]:6703", Parser.unary);
-const pointed$[crate]_233174: {
+Island.registerValue("[crate]:7322", Parser.term);
+Island.registerValue("[crate]:7323", Parser.unary);
+const pointed$[crate]_245350: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:233174", pointed$[crate]_233174);
+Island.registerValue("[crate]:245350", pointed$[crate]_245350);

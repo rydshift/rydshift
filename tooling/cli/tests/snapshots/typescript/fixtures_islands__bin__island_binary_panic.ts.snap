@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./island_binary_panic.std-locations.ts";
 import { U8, U32, Fmt, print, Process, panicArguments, unwinding, Discriminant, Location } from "@rydshift/mirror";
@@ -19,6 +19,7 @@ function checked(value: number): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -2,37 +2,47 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, TryLockErrorType, FormatterType, FmtErrorType, RustStringType, AssertUnwindSafeType, FutureType, ContextType, PollType, AtomicType, AtomicOrderingType, Remade, LocationType } from "@rydshift/mirror";
+import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Once, OnceState, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, AssertUnwindSafe, Unwind, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, OnceType, OnceStateType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, TryLockErrorType, FormatterType, FmtErrorType, RustStringType, AssertUnwindSafeType, FutureType, ContextType, PollType, AtomicType, AtomicOrderingType, Remade, LocationType } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_5 } from "./kit.ts";
-const panicSite0 = Location.at("tooling/testground/src/sync_state.rs", 39, 5);
+const panicSite0 = Location.at("tooling/testground/src/sync_state.rs", 41, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("tooling/testground/src/sync_state.rs", 46, 5);
+const panicSite1 = Location.at("tooling/testground/src/sync_state.rs", 48, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite2 = Location.at("tooling/testground/src/sync_state.rs", 50, 5);
-const panicSite3 = Location.at("tooling/testground/src/sync_state.rs", 54, 5);
-const panicSite4 = Location.at("tooling/testground/src/sync_state.rs", 61, 9);
-const panicSite5 = Location.at("tooling/testground/src/sync_state.rs", 66, 9);
-const panicSite6 = Location.at("tooling/testground/src/sync_state.rs", 88, 44);
-const panicSite7 = Location.at("tooling/testground/src/sync_state.rs", 89, 48);
-const panicSite8 = Location.at("tooling/testground/src/sync_state.rs", 90, 56);
-const panicSite9 = Location.at("tooling/testground/src/sync_state.rs", 101, 54);
-const panicSite10 = Location.at("tooling/testground/src/sync_state.rs", 121, 9);
+const panicSite2 = Location.at("tooling/testground/src/sync_state.rs", 52, 5);
+const panicSite3 = Location.at("tooling/testground/src/sync_state.rs", 56, 5);
+const panicSite4 = Location.at("tooling/testground/src/sync_state.rs", 63, 9);
+const panicSite5 = Location.at("tooling/testground/src/sync_state.rs", 68, 9);
+const panicSite6 = Location.at("tooling/testground/src/sync_state.rs", 92, 44);
+const panicSite7 = Location.at("tooling/testground/src/sync_state.rs", 93, 48);
+const panicSite8 = Location.at("tooling/testground/src/sync_state.rs", 94, 56);
+const panicSite9 = Location.at("tooling/testground/src/sync_state.rs", 105, 54);
+const panicSite10 = Location.at("tooling/testground/src/sync_state.rs", 125, 9);
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite11 = Location.at("tooling/testground/src/sync_state.rs", 177, 80);
-const panicSite12 = Location.at("tooling/testground/src/sync_state.rs", 178, 70);
-const panicSite13 = Location.at("tooling/testground/src/sync_state.rs", 230, 35);
-const panicSite14 = Location.at("tooling/testground/src/sync_state.rs", 255, 9);
-const panicSite15 = Location.at("tooling/testground/src/sync_state.rs", 276, 36);
-const panicSite16 = Location.at("tooling/testground/src/sync_state.rs", 285, 36);
-const panicSite17 = Location.at("tooling/testground/src/sync_state.rs", 289, 35);
-const panicSite18 = Location.at("tooling/testground/src/sync_state.rs", 338, 31);
-const panicSite19 = Location.at("tooling/testground/src/sync_state.rs", 339, 5);
-const panicSite20 = Location.at("tooling/testground/src/sync_state.rs", 346, 5);
-const panicSite21 = Location.at("tooling/testground/src/sync_state.rs", 352, 32);
-const panicSite22 = Location.at("tooling/testground/src/sync_state.rs", 353, 5);
-const panicSite23 = Location.at("tooling/testground/src/sync_state.rs", 359, 29);
-const panicSite24 = Location.at("tooling/testground/src/sync_state.rs", 360, 5);
+const panicSite11 = Location.at("tooling/testground/src/sync_state.rs", 181, 80);
+const panicSite12 = Location.at("tooling/testground/src/sync_state.rs", 182, 70);
+const panicSite13 = Location.at("tooling/testground/src/sync_state.rs", 234, 35);
+const panicSite14 = Location.at("tooling/testground/src/sync_state.rs", 259, 9);
+const panicSite15 = Location.at("tooling/testground/src/sync_state.rs", 280, 36);
+const panicSite16 = Location.at("tooling/testground/src/sync_state.rs", 289, 36);
+const panicSite17 = Location.at("tooling/testground/src/sync_state.rs", 293, 35);
+const panicSite18 = Location.at("tooling/testground/src/sync_state.rs", 307, 17);
+const panicSite19 = Location.at("tooling/testground/src/sync_state.rs", 311, 10);
+const panicSite20 = Location.at("tooling/testground/src/sync_state.rs", 312, 10);
+const panicSite21 = Location.at("tooling/testground/src/sync_state.rs", 321, 31);
+const panicSite22 = Location.at("tooling/testground/src/sync_state.rs", 321, 18);
+const panicSite23 = Location.at("tooling/testground/src/sync_state.rs", 344, 27);
+const panicSite24 = Location.at("tooling/testground/src/sync_state.rs", 344, 14);
+const panicSite25 = Location.at("tooling/testground/src/sync_state.rs", 348, 10);
+const panicSite26 = Location.at("tooling/testground/src/sync_state.rs", 355, 27);
+const panicSite27 = Location.at("tooling/testground/src/sync_state.rs", 355, 14);
+const panicSite28 = Location.at("tooling/testground/src/sync_state.rs", 398, 31);
+const panicSite29 = Location.at("tooling/testground/src/sync_state.rs", 399, 5);
+const panicSite30 = Location.at("tooling/testground/src/sync_state.rs", 406, 5);
+const panicSite31 = Location.at("tooling/testground/src/sync_state.rs", 412, 32);
+const panicSite32 = Location.at("tooling/testground/src/sync_state.rs", 413, 5);
+const panicSite33 = Location.at("tooling/testground/src/sync_state.rs", 419, 29);
+const panicSite34 = Location.at("tooling/testground/src/sync_state.rs", 420, 5);
 function dropGlue0(value: Loud): void {
 	drop_5(value);
 }
@@ -43,7 +53,7 @@ function dropGlue1(value: ResultType<never, DynType<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -90,22 +100,37 @@ function dropGlue9(value: ResultType<MutexGuardType<number[]>, TryLockErrorType<
 function dropGlue10(value: PoisonErrorType<RwLockReadGuardType<number>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue11(value: Witness): void {
+function dropGlue11(value: ResultType<undefined, DynType<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue12(value: Witness): void {
 	drop(value);
 }
-function dropGlue12(value: Locker): void {
+function dropGlue13(value: Locker): void {
 	drop_2(value);
 }
-function dropGlue13(value: Reader): void {
+function dropGlue14(value: Reader): void {
 	drop_3(value);
 }
-function dropGlue14(value: DebugWitness): void {
+function dropGlue15(value: DebugWitness): void {
 	drop_4(value);
 }
-type Marked = {
+export type Marked = {
 	0: number;
 };
-function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+export function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
 	let live = true;
 	{
 		let unwound = false;
@@ -133,10 +158,10 @@ function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): V
 		}
 	}
 }
-function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+export function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
 	return value;
 }
-function callDeref<
+export function callDeref<
 	Wrapped,
 	Callable extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -148,7 +173,7 @@ function callDeref<
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
 	return dictionary2.deref(wrapped)(input, panicSite0, Location.stdAt(stdSite0));
 }
-function callDerefMut<
+export function callDerefMut<
 	Wrapped,
 	Callable extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -162,13 +187,13 @@ function callDerefMut<
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
 	return deref(dictionary2.derefMut(wrapped))(input, panicSite1, Location.stdAt(stdSite1));
 }
-function plusFour(input: number): number {
+export function plusFour(input: number): number {
 	return U8.add(input, 4, panicSite2);
 }
-function plusFive(input: number): number {
+export function plusFive(input: number): number {
 	return U8.add(input, 5, panicSite3);
 }
-function unwindSafety(): undefined {
+export function unwindSafety(): undefined {
 	let place: number = 1;
 	const outcome: ResultType<never, DynType<{
 		readonly typeId: string;
@@ -177,12 +202,12 @@ function unwindSafety(): undefined {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
 		place = 7;
-		panicArguments(Fmt.compose(["caught after write"], [], []), panicSite4);
+		return panicArguments(Fmt.compose(["caught after write"], [], []), panicSite4);
 	})[0], {
 		literal: "[identity]",
 		formatted: "[identity]",
@@ -197,6 +222,7 @@ function unwindSafety(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -212,6 +238,7 @@ function unwindSafety(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -264,7 +291,7 @@ function unwindSafety(): undefined {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind(wrapped[0], {
@@ -281,6 +308,7 @@ function unwindSafety(): undefined {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -296,6 +324,7 @@ function unwindSafety(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -330,7 +359,7 @@ function unwindSafety(): undefined {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): number => {
@@ -349,6 +378,7 @@ function unwindSafety(): undefined {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -364,6 +394,7 @@ function unwindSafety(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -527,14 +558,22 @@ function unwindSafety(): undefined {
 				}
 			]);
 			print(v5);
-			let future: AssertUnwindSafeType<FutureType<number>> = AssertUnwindSafe.new(Future.ready(13));
-			let context: ContextType = Context.fromWaker(Waker.noop());
+			const asserted: AssertUnwindSafeType<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), (value: number): AssertUnwindSafeType<number> => {
+				return AssertUnwindSafe.new(value);
+			}), void 0, {
+				size: 1,
+				align: 1,
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "core::panic::unwind_safe::AssertUnwindSafe<u8>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
 			let v6!: Arguments;
-			const args7: [PollType<number>] = [{ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
-				return Future.Future.poll(value, deref(right), at);
-			} }.poll(future[0], context, panicSite6)] satisfies [PollType<number>];
-			const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(U8.Debug).fmt)] satisfies Argument[];
-			v6 = Fmt.compose(["", "\n"], args8, [{
+			const args7: [AssertUnwindSafeType<number>[]] = [asserted] satisfies [AssertUnwindSafeType<number>[]];
+			const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(AssertUnwindSafe.Debug(U8.Debug)).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["asserted ", "\n"], args8, [{
 				arg: 0,
 				fill: " ",
 				align: null,
@@ -546,6 +585,25 @@ function unwindSafety(): undefined {
 				debugHex: null
 			}]);
 			print(v6);
+			let future: AssertUnwindSafeType<FutureType<number>> = AssertUnwindSafe.new(Future.ready(13));
+			let context: ContextType = Context.fromWaker(Waker.noop());
+			let v7!: Arguments;
+			const args9: [PollType<number>] = [{ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+				return Future.Future.poll(value, deref(right), at);
+			} }.poll(future[0], context, panicSite6)] satisfies [PollType<number>];
+			const args10: Argument[] = [Fmt.arg(args9[0], Poll.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
 			const closure: AssertUnwindSafeType<{
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new((input: number): number => {
@@ -562,8 +620,8 @@ function unwindSafety(): undefined {
 			let functionMut: AssertUnwindSafeType<{
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFive);
-			let v7!: Arguments;
-			const args9: [number, number, number, number] = [
+			let v8!: Arguments;
+			const args11: [number, number, number, number] = [
 				callDeref<AssertUnwindSafeType<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>, {
@@ -613,19 +671,19 @@ function unwindSafety(): undefined {
 					return value[0];
 				} })
 			] satisfies [number, number, number, number];
-			const args10: Argument[] = [
-				Fmt.arg(args9[0], U8.Display.fmt),
-				Fmt.arg(args9[1], U8.Display.fmt),
-				Fmt.arg(args9[2], U8.Display.fmt),
-				Fmt.arg(args9[3], U8.Display.fmt)
+			const args12: Argument[] = [
+				Fmt.arg(args11[0], U8.Display.fmt),
+				Fmt.arg(args11[1], U8.Display.fmt),
+				Fmt.arg(args11[2], U8.Display.fmt),
+				Fmt.arg(args11[3], U8.Display.fmt)
 			] satisfies Argument[];
-			v7 = Fmt.compose([
+			v8 = Fmt.compose([
 				"",
 				" ",
 				" ",
 				" ",
 				"\n"
-			], args10, [
+			], args12, [
 				{
 					arg: 0,
 					fill: " ",
@@ -671,7 +729,7 @@ function unwindSafety(): undefined {
 					debugHex: null
 				}
 			]);
-			print(v7);
+			print(v8);
 			const readFunction: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = function_[0];
@@ -683,29 +741,29 @@ function unwindSafety(): undefined {
 			const readClosure: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = closureField[0];
-			let v8!: Arguments;
-			const args11: [number, number, number, number, number] = [
+			let v9!: Arguments;
+			const args13: [number, number, number, number, number] = [
 				readFunction(1),
 				readClosure(1),
 				function_[0](2),
 				function_[0](3),
 				closure[0](4)
 			] satisfies [number, number, number, number, number];
-			const args12: Argument[] = [
-				Fmt.arg(args11[0], U8.Display.fmt),
-				Fmt.arg(args11[1], U8.Display.fmt),
-				Fmt.arg(args11[2], U8.Display.fmt),
-				Fmt.arg(args11[3], U8.Display.fmt),
-				Fmt.arg(args11[4], U8.Display.fmt)
+			const args14: Argument[] = [
+				Fmt.arg(args13[0], U8.Display.fmt),
+				Fmt.arg(args13[1], U8.Display.fmt),
+				Fmt.arg(args13[2], U8.Display.fmt),
+				Fmt.arg(args13[3], U8.Display.fmt),
+				Fmt.arg(args13[4], U8.Display.fmt)
 			] satisfies Argument[];
-			v8 = Fmt.compose([
+			v9 = Fmt.compose([
 				"",
 				" ",
 				" ",
 				" ",
 				" ",
 				"\n"
-			], args12, [
+			], args14, [
 				{
 					arg: 0,
 					fill: " ",
@@ -762,7 +820,7 @@ function unwindSafety(): undefined {
 					debugHex: null
 				}
 			]);
-			print(v8);
+			print(v9);
 			let changed: AssertUnwindSafeType<{
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFour);
@@ -779,23 +837,23 @@ function unwindSafety(): undefined {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFive);
 			true && true && (inner = patternValue[0], true);
-			let v9!: Arguments;
-			const args13: [number, number, number] = [
+			let v10!: Arguments;
+			const args15: [number, number, number] = [
 				changed[0](1),
 				inner(1),
 				afterDeref
 			] satisfies [number, number, number];
-			const args14: Argument[] = [
-				Fmt.arg(args13[2], U8.Display.fmt),
-				Fmt.arg(args13[0], U8.Display.fmt),
-				Fmt.arg(args13[1], U8.Display.fmt)
+			const args16: Argument[] = [
+				Fmt.arg(args15[2], U8.Display.fmt),
+				Fmt.arg(args15[0], U8.Display.fmt),
+				Fmt.arg(args15[1], U8.Display.fmt)
 			] satisfies Argument[];
-			v9 = Fmt.compose([
+			v10 = Fmt.compose([
 				"",
 				" ",
 				" ",
 				"\n"
-			], args14, [
+			], args16, [
 				{
 					arg: 0,
 					fill: " ",
@@ -830,7 +888,7 @@ function unwindSafety(): undefined {
 					debugHex: null
 				}
 			]);
-			print(v9);
+			print(v10);
 			const marker: Loud = { 0: "asserted owning closure" } satisfies Loud;
 			let live = true;
 			{
@@ -842,10 +900,10 @@ function unwindSafety(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((input4: number): number => {
-							let v10!: Arguments;
-							const args15: [string] = [Loud.name(marker2)] satisfies [string];
-							const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
-							v10 = Fmt.compose(["capture ", "\n"], args16, [{
+							let v11!: Arguments;
+							const args17: [string] = [Loud.name(marker2)] satisfies [string];
+							const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+							v11 = Fmt.compose(["capture ", "\n"], args18, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -856,7 +914,7 @@ function unwindSafety(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v10);
+							print(v11);
 							return U8.add(input4, 7, panicSite10);
 						}, (): void => {
 							if (owned) {
@@ -875,8 +933,8 @@ function unwindSafety(): undefined {
 					{
 						let unwound3 = false;
 						try {
-							let v11!: Arguments;
-							const args17: [number, number] = [callDeref<AssertUnwindSafeType<Remade<{
+							let v12!: Arguments;
+							const args19: [number, number] = [callDeref<AssertUnwindSafeType<Remade<{
 								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>, Remade<{
 								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -929,12 +987,12 @@ function unwindSafety(): undefined {
 							}["call"]>): void => {
 								Closure.drop(value);
 							})] satisfies [number, number];
-							const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
-							v11 = Fmt.compose([
+							const args20: Argument[] = [Fmt.arg(args19[0], U8.Display.fmt), Fmt.arg(args19[1], U8.Display.fmt)] satisfies Argument[];
+							v12 = Fmt.compose([
 								"",
 								" ",
 								"\n"
-							], args18, [{
+							], args20, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -955,7 +1013,7 @@ function unwindSafety(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v11);
+							print(v12);
 							return;
 						} catch (thrown3) {
 							unwound3 = true;
@@ -1001,13 +1059,13 @@ function unwindSafety(): undefined {
 var COUNTERCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function COUNTER(): AtomicType<number | bigint> {
+export function COUNTER(): AtomicType<number | bigint> {
 	if (COUNTERCell === void 0) {
 		COUNTERCell = { v: Atomic.new(10, Usize) };
 	}
 	return COUNTERCell.v;
 }
-function atomics(): undefined {
+export function atomics(): undefined {
 	const byte: AtomicType<number> = Atomic.new(255, U8);
 	let v!: Arguments;
 	const args: [number, number, number, number] = [
@@ -1529,7 +1587,7 @@ function atomics(): undefined {
 	print(v10);
 	return;
 }
-function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
+export function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
 	let matched: boolean = false;
 	let poisoned!: PoisonErrorType<T>;
 	if (!matched && true && error.tag === "Poisoned" && (poisoned = error[0], true)) {
@@ -1543,7 +1601,7 @@ function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void):
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Witness = {
+export type Witness = {
 	0: MutexType<number>;
 };
 export function drop(self: Witness): undefined {
@@ -1661,7 +1719,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(self[0]);
 	let matched2: boolean = false;
@@ -1769,7 +1827,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v6!: Arguments;
 	const args11: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
@@ -1788,7 +1846,7 @@ export function drop(self: Witness): undefined {
 	print(v6);
 	return;
 }
-type Locker = {
+export type Locker = {
 	0: MutexType<number>;
 };
 export function drop_2(self: Locker): undefined {
@@ -1869,7 +1927,7 @@ export function drop_2(self: Locker): undefined {
 		}
 	}
 }
-type Reader = {
+export type Reader = {
 	0: RwLockType<number>;
 };
 export function drop_3(self: Reader): undefined {
@@ -1990,12 +2048,11 @@ export function drop_3(self: Reader): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type PanickyDebug = {};
+export type PanickyDebug = {};
 export function fmt(self: PanickyDebug, _formatter: FormatterType): ResultType<undefined, FmtErrorType> {
-	panicArguments(Fmt.compose(["debug panics"], [], []), panicSite14);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["debug panics"], [], []), panicSite14);
 }
-type DebugWitness = {
+export type DebugWitness = {
 	0: MutexType<PanickyDebug>;
 };
 export function drop_4(self: DebugWitness): undefined {
@@ -2035,7 +2092,7 @@ export function drop_4(self: DebugWitness): undefined {
 		}
 	}
 }
-function locks(): undefined {
+export function locks(): undefined {
 	let v!: Arguments;
 	const args: [boolean] = [Thread.panicking()] satisfies [boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
@@ -2056,6 +2113,7 @@ function locks(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2203,7 +2261,7 @@ function locks(): undefined {
 						}
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown3) {
 					unwound3 = true;
@@ -2384,11 +2442,563 @@ function locks(): undefined {
 	print(v10);
 	return;
 }
+var STARTEDCell: {
+	v: OnceType;
+} | undefined;
+export function STARTED(): OnceType {
+	if (STARTEDCell === void 0) {
+		STARTEDCell = { v: Once.new() };
+	}
+	return STARTEDCell.v;
+}
+export function told(state: OnceStateType): undefined {
+	let v!: Arguments;
+	const args: [boolean, OnceStateType] = [OnceState.isPoisoned(state), state] satisfies [boolean, OnceStateType];
+	const args2: Argument[] = [Fmt.arg(args[1], OnceState.Debug.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function once(): undefined {
+	loop: for (const item of ["first", "second"] satisfies string[]) {
+		const by: string = item;
+		Once.callOnce(STARTED(), (): undefined => {
+			let v!: Arguments;
+			const args: [string] = [by] satisfies [string];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["started by ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			return;
+		}, panicSite18);
+	}
+	const once2: OnceType = Once.new();
+	const unused: Loud = { 0: "unused" } satisfies Loud;
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			Once.callOnce(once2, (): undefined => {
+				print(Fmt.compose(["ran\n"], [], []));
+				return;
+			}, panicSite19);
+			const s: OnceType = once2;
+			live = false;
+			const make = (unused2: Loud): Remade<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]> => {
+				let owned = true;
+				return Closure.remade(Closure.owning((): undefined => {
+					let v2!: Arguments;
+					const args3: [string] = [Loud.name(unused2)] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["never with ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					return;
+				}, (): void => {
+					if (owned) {
+						dropGlue0(unused2);
+					}
+				}), (): Remade<{
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+				}["call"]> => {
+					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([unused2]);
+					return make(made[0]);
+				});
+			};
+			const closure: Remade<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]> = make(unused);
+			let v3!: undefined;
+			{
+				let unwound = false;
+				try {
+					v3 = Once.callOnce(s, closure, panicSite20, (value: Remade<{
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): void => {
+						Closure.drop(value);
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Closure.drop(closure);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Closure.drop(closure);
+					}
+				}
+			}
+			Once.wait(once2);
+			let v4!: Arguments;
+			const args5: [boolean, boolean, OnceType] = [
+				Once.isCompleted(once2),
+				Once.isCompleted(Once.Default.default()),
+				once2
+			] satisfies [boolean, boolean, OnceType];
+			const args6: Argument[] = [
+				Fmt.arg(args5[2], Once.Debug.fmt),
+				Fmt.arg(args5[0], Bool.Display.fmt),
+				Fmt.arg(args5[1], Bool.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args6, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v4);
+			const poisoned: OnceType = Once.new();
+			const caught: ResultType<undefined, DynType<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+				Once.callOnce(poisoned, (): never => {
+					return panicArguments(Fmt.compose(["in the closure"], [], []), panicSite21);
+				}, panicSite22);
+				return;
+			})[0], {
+				literal: "[identity]",
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
+			});
+			{
+				let unwound2 = false;
+				try {
+					let v5!: Arguments;
+					const args7: [boolean, boolean] = [Result.isErr(caught), Once.isCompleted(poisoned)] satisfies [boolean, boolean];
+					const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose([
+						"caught ",
+						" completed ",
+						"\n"
+					], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					Once.callOnceForce(poisoned, told);
+					Once.waitForce(poisoned);
+					Once.callOnceForce(Once.new(), told);
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue11(caught);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue11(caught);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					dropGlue0(unused);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					dropGlue0(unused);
+				}
+			}
+		}
+	}
+}
 export function main(): undefined {
 	unwindSafety();
 	atomics();
 	locks();
+	once();
 	return;
+}
+export function panicCaseOncePoisoned(): undefined {
+	const once2: OnceType = Once.new();
+	const caught: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+		Once.callOnce(once2, (): never => {
+			return panicArguments(Fmt.compose(["first"], [], []), panicSite23);
+		}, panicSite24);
+		return;
+	})[0], {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	{
+		let unwound3 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Result.isErr(caught)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const refused: Loud = { 0: "refused" } satisfies Loud;
+			let live = true;
+			{
+				let unwound2 = false;
+				try {
+					const s: OnceType = once2;
+					live = false;
+					const make = (refused2: Loud): Remade<{
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]> => {
+						let owned = true;
+						return Closure.remade(Closure.owning((): undefined => {
+							let v2!: Arguments;
+							const args3: [string] = [Loud.name(refused2)] satisfies [string];
+							const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["never with ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							return;
+						}, (): void => {
+							if (owned) {
+								dropGlue0(refused2);
+							}
+						}), (): Remade<{
+							"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]> => {
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([refused2]);
+							return make(made[0]);
+						});
+					};
+					const closure: Remade<{
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]> = make(refused);
+					let v3!: undefined;
+					{
+						let unwound = false;
+						try {
+							v3 = Once.callOnce(s, closure, panicSite25, (value: Remade<{
+								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+							}["call"]>): void => {
+								Closure.drop(value);
+							});
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								Closure.drop(closure);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								Closure.drop(closure);
+							}
+						}
+					}
+					return;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							dropGlue0(refused);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							dropGlue0(refused);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue11(caught);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue11(caught);
+			}
+		}
+	}
+}
+export function panicCaseOnceWaitPoisoned(): undefined {
+	const once2: OnceType = Once.new();
+	const caught: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+		Once.callOnce(once2, (): never => {
+			return panicArguments(Fmt.compose(["first"], [], []), panicSite26);
+		}, panicSite27);
+		return;
+	})[0], {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Result.isErr(caught)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			Once.wait(once2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue11(caught);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue11(caught);
+			}
+		}
+	}
 }
 export function panicCaseAtomicReleaseLoad(): undefined {
 	Atomic.load(Atomic.new(0, U8), AtomicOrdering.Release);
@@ -2425,7 +3035,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug, panicSite18);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite28);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2446,7 +3056,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite19);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite29);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -2462,12 +3072,12 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				dropGlue11(_witness);
+				dropGlue12(_witness);
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				dropGlue11(_witness);
+				dropGlue12(_witness);
 			}
 		}
 	}
@@ -2483,28 +3093,28 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite20);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite30);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue12(_locker);
+						dropGlue13(_locker);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue12(_locker);
+						dropGlue13(_locker);
 					}
 				}
 			}
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
-				dropGlue11(_witness);
+				dropGlue12(_witness);
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
-				dropGlue11(_witness);
+				dropGlue12(_witness);
 			}
 		}
 	}
@@ -2521,7 +3131,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug, panicSite21);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite31);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2542,7 +3152,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite22);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite32);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -2558,12 +3168,12 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				dropGlue13(_reader);
+				dropGlue14(_reader);
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				dropGlue13(_reader);
+				dropGlue14(_reader);
 			}
 		}
 	}
@@ -2580,7 +3190,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound = false;
 				try {
-					v = Result.unwrap(operand, PoisonError.Debug, panicSite23);
+					v = Result.unwrap(operand, PoisonError.Debug, panicSite33);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -2601,7 +3211,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite24);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite34);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -2617,12 +3227,12 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				dropGlue13(_reader);
+				dropGlue14(_reader);
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				dropGlue13(_reader);
+				dropGlue14(_reader);
 			}
 		}
 	}
@@ -2670,12 +3280,12 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue14(_witness);
+				dropGlue15(_witness);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue14(_witness);
+				dropGlue15(_witness);
 			}
 		}
 	}
@@ -2683,5 +3293,5 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 export const impl5 = { fmt: (arg0: PanickyDebug, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-Island.registerValue("[crate]:7747", plusFour);
-Island.registerValue("[crate]:7748", plusFive);
+Island.registerValue("[crate]:8628", plusFour);
+Island.registerValue("[crate]:8629", plusFive);

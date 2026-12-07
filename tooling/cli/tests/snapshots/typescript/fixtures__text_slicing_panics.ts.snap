@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Str, Fmt, print, Option, Range, RangeFrom, RangeTo, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 31);
 const panicSite1 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 44);
 const panicSite2 = Location.at("tooling/fixtures/src/text_slicing_panics.rs", 5, 57);
@@ -68,11 +68,11 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<string>, Option<string>] = [Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
+	const args3: [OptionType<string>, OptionType<string>] = [Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
 	})), Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed2) => {
 		return IntegerCrossing.narrowHybrid(crossed2);
-	}))] satisfies [Option<string>, Option<string>];
+	}))] satisfies [OptionType<string>, OptionType<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, Option, Tuple, RangeInclusive, Range, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/smart_pointers.rs", 13, 40);
 const panicSite1 = Location.at("tooling/fixtures/src/smart_pointers.rs", 29, 39);
 const panicSite2 = Location.at("tooling/fixtures/src/smart_pointers.rs", 30, 44);
@@ -15,13 +15,13 @@ const panicSite7 = Location.at("tooling/fixtures/src/smart_pointers.rs", 72, 25)
 const panicSite8 = Location.at("tooling/fixtures/src/smart_pointers.rs", 125, 48);
 const panicSite9 = Location.at("tooling/fixtures/src/smart_pointers.rs", 126, 14);
 const panicSite10 = Location.at("tooling/fixtures/src/smart_pointers.rs", 127, 48);
-function dropGlue0(value: Rc<RefCell<number>>): void {
+function dropGlue0(value: RcType<RefCellType<number>>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: Rc<number>): void {
+function dropGlue2(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: Option<Rc<number>>): void {
+function dropGlue1(value: OptionType<RcType<number>>): void {
 	if (value !== null) {
 		dropGlue2(value);
 	}
@@ -29,7 +29,7 @@ function dropGlue1(value: Option<Rc<number>>): void {
 function dropGlue3(value: DropNote): void {
 	drop(value);
 }
-function dropGlue4(value: Rc<number[]>): void {
+function dropGlue4(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
 export type List = {
@@ -53,7 +53,7 @@ export const List = { sum: function(self: List): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
-export function fmt(self: List, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: List, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	let __self1!: List;
@@ -100,7 +100,7 @@ export const Expression = { eval_: function(self: Expression): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
-export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Expression, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Value" && (__self0 = self[0], true)) {
@@ -122,7 +122,7 @@ export function fmt2(self: Expression, f: Formatter): Result<undefined, FmtError
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type Name = {
-	0: RustString;
+	0: RustStringType;
 };
 export function deref(self: Name): string {
 	return self[0].text;
@@ -149,19 +149,19 @@ export function drop(self: DropNote): undefined {
 	return;
 }
 export function sharedMutation(): [number, number] {
-	const shared: Rc<RefCell<number>> = Rc.new(RefCell.new(1));
+	const shared: RcType<RefCellType<number>> = Rc.new(RefCell.new(1));
 	{
 		let unwound4 = false;
 		try {
-			const clone: Rc<RefCell<number>> = Rc.Clone<RefCell<number>>().clone(shared);
+			const clone: RcType<RefCellType<number>> = Rc.Clone<RefCellType<number>>().clone(shared);
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: BorrowRefMut<number> | undefined;
+					let tmp!: BorrowRefMutType<number> | undefined;
 					{
 						let unwound = false;
 						try {
-							const t: BorrowRefMut<number> = RefCell.borrowMut(clone.value, panicSite3);
+							const t: BorrowRefMutType<number> = RefCell.borrowMut(clone.value, panicSite3);
 							tmp = t;
 							t.v = I32.add(t.v, 4, panicSite4);
 						} catch (thrown) {
@@ -181,11 +181,11 @@ export function sharedMutation(): [number, number] {
 						}
 					}
 					let v!: number;
-					let tmp2!: BorrowRef<number> | undefined;
+					let tmp2!: BorrowRefType<number> | undefined;
 					{
 						let unwound2 = false;
 						try {
-							const t2: BorrowRef<number> = RefCell.borrow(shared.value, panicSite5);
+							const t2: BorrowRefType<number> = RefCell.borrow(shared.value, panicSite5);
 							tmp2 = t2;
 							v = t2.v;
 						} catch (thrown2) {
@@ -232,28 +232,28 @@ export function sharedMutation(): [number, number] {
 	}
 }
 export function weakLifecycle(): [boolean, boolean] {
-	let weak!: Weak<number>;
+	let weak!: WeakType<number>;
 	let live = false;
 	{
 		let unwound4 = false;
 		try {
 			let before!: boolean;
-			const strong: Rc<number> = Rc.new(7);
+			const strong: RcType<number> = Rc.new(7);
 			{
 				let unwound2 = false;
 				try {
-					const old: Weak<number> = weak;
+					const old: WeakType<number> = weak;
 					const was = live;
 					weak = Rc.downgrade(strong);
 					live = true;
 					if (was) {
 						Weak.drop(old);
 					}
-					let tmp!: Option<Rc<number>> | undefined;
+					let tmp!: OptionType<RcType<number>> | undefined;
 					{
 						let unwound = false;
 						try {
-							const t: Option<Rc<number>> = Weak.upgrade(weak);
+							const t: OptionType<RcType<number>> = Weak.upgrade(weak);
 							tmp = t;
 							before = Option.isSome(t);
 						} catch (thrown) {
@@ -284,12 +284,12 @@ export function weakLifecycle(): [boolean, boolean] {
 					}
 				}
 			}
-			let tmp2!: Option<Rc<number>> | undefined;
+			let tmp2!: OptionType<RcType<number>> | undefined;
 			{
 				let unwound3 = false;
 				try {
 					const s: boolean = before;
-					const t2: Option<Rc<number>> = Weak.upgrade(weak);
+					const t2: OptionType<RcType<number>> = Weak.upgrade(weak);
 					tmp2 = t2;
 					return [s, Option.isSome(t2)] satisfies [boolean, boolean];
 				} catch (thrown3) {
@@ -326,12 +326,12 @@ export function weakLifecycle(): [boolean, boolean] {
 	}
 }
 export function panicCaseRefcellDoubleBorrow(): undefined {
-	const value: RefCell<number> = RefCell.new(1);
-	const _first: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite6);
+	const value: RefCellType<number> = RefCell.new(1);
+	const _first: BorrowRefMutType<number> = RefCell.borrowMut(value, panicSite6);
 	{
 		let unwound2 = false;
 		try {
-			const _second: BorrowRefMut<number> = RefCell.borrowMut(value, panicSite7);
+			const _second: BorrowRefMutType<number> = RefCell.borrowMut(value, panicSite7);
 			{
 				let unwound = false;
 				try {
@@ -546,7 +546,7 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	const shared: Rc<number> = Rc.new(10);
+	const shared: RcType<number> = Rc.new(10);
 	{
 		let unwound6 = false;
 		try {
@@ -565,7 +565,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			const clone: Rc<number> = Rc.Clone<number>().clone(shared);
+			const clone: RcType<number> = Rc.Clone<number>().clone(shared);
 			let live = true;
 			{
 				let unwound5 = false;
@@ -617,7 +617,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v7);
-					const cell2: Cell<number> = Cell.new(3);
+					const cell2: CellType<number> = Cell.new(3);
 					let v8!: Arguments;
 					const args15: [number] = [Cell.get(cell2)] satisfies [number];
 					const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
@@ -649,23 +649,24 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					const borrowed: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+					const borrowed: RefCellType<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
 						size: 4,
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}));
-					let tmp!: BorrowRef<number[]> | undefined;
+					let tmp!: BorrowRefType<number[]> | undefined;
 					{
 						let unwound = false;
 						try {
 							let v10!: Arguments;
-							const t: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite8);
+							const t: BorrowRefType<number[]> = RefCell.borrow(borrowed, panicSite8);
 							tmp = t;
-							const args19: [BorrowRef<number[]>] = [t] satisfies [BorrowRef<number[]>];
+							const args19: [BorrowRefType<number[]>] = [t] satisfies [BorrowRefType<number[]>];
 							const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 							v10 = Fmt.compose(["refcell borrow = ", "\n"], args20, [{
 								arg: 0,
@@ -695,11 +696,11 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp2!: BorrowRefMut<number[]> | undefined;
+					let tmp2!: BorrowRefMutType<number[]> | undefined;
 					{
 						let unwound2 = false;
 						try {
-							const t2: BorrowRefMut<number[]> = RefCell.borrowMut(borrowed, panicSite9);
+							const t2: BorrowRefMutType<number[]> = RefCell.borrowMut(borrowed, panicSite9);
 							tmp2 = t2;
 							Vec.push(t2.v, 3);
 						} catch (thrown2) {
@@ -718,14 +719,14 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp3!: BorrowRef<number[]> | undefined;
+					let tmp3!: BorrowRefType<number[]> | undefined;
 					{
 						let unwound3 = false;
 						try {
 							let v11!: Arguments;
-							const t3: BorrowRef<number[]> = RefCell.borrow(borrowed, panicSite10);
+							const t3: BorrowRefType<number[]> = RefCell.borrow(borrowed, panicSite10);
 							tmp3 = t3;
-							const args21: [BorrowRef<number[]>] = [t3] satisfies [BorrowRef<number[]>];
+							const args21: [BorrowRefType<number[]>] = [t3] satisfies [BorrowRefType<number[]>];
 							const args22: Argument[] = [Fmt.arg(args21[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 							v11 = Fmt.compose(["refcell mutate = ", "\n"], args22, [{
 								arg: 0,
@@ -755,7 +756,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const boxed: RustString = RustString.from("hello");
+					const boxed: RustStringType = RustString.from("hello");
 					let v12!: Arguments;
 					const args23: [number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(boxed))] satisfies [number | bigint];
 					const args24: Argument[] = [Fmt.arg(args23[0], Usize.Debug.fmt)] satisfies Argument[];
@@ -786,7 +787,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v13);
-					const vector: Rc<number[]> = Rc.new(Vec.made([
+					const vector: RcType<number[]> = Rc.new(Vec.made([
 						1,
 						2,
 						3
@@ -795,6 +796,7 @@ export function main(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -852,7 +854,7 @@ export function main(): undefined {
 							}]);
 							print(v16);
 							let v17!: Arguments;
-							const args33: [RustString] = [RustString.toUppercase(deref(name))] satisfies [RustString];
+							const args33: [RustStringType] = [RustString.toUppercase(deref(name))] satisfies [RustStringType];
 							const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt)] satisfies Argument[];
 							v17 = Fmt.compose(["user deref uppercase = ", "\n"], args34, [{
 								arg: 0,
@@ -942,12 +944,12 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: List, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: List, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Expression, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Expression, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl4 = { deref: (arg0: Name) => {
+export const impl4 = { deref: (arg0: Name): string => {
 	return deref(arg0);
 } };

@@ -55,11 +55,11 @@ const panicSite46 = Location.at("tooling/testground/src/operand_places.rs", 371,
 const panicSite47 = Location.at("tooling/testground/src/operand_places.rs", 372, 23);
 const panicSite48 = Location.at("tooling/testground/src/operand_places.rs", 373, 22);
 const panicSite49 = Location.at("tooling/testground/src/operand_places.rs", 374, 27);
-type Reading = {
+export type Reading = {
 	before: number;
 	after: number;
 };
-function pair(left: number, right: number): number {
+export function pair(left: number, right: number): number {
 	let v!: Arguments;
 	const args: [number, number] = [left, right] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -91,7 +91,7 @@ function pair(left: number, right: number): number {
 	print(v);
 	return I32.add(I32.mul(left, 10, panicSite0), right, panicSite0);
 }
-function lengths(before: number | bigint, after: number | bigint): number | bigint {
+export function lengths(before: number | bigint, after: number | bigint): number | bigint {
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [before, after] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -123,11 +123,11 @@ function lengths(before: number | bigint, after: number | bigint): number | bigi
 	print(v);
 	return Usize.sub(after, before, panicSite1);
 }
-function operandsBump(value: Ref<number>): number {
+export function operandsBump(value: Ref<number>): number {
 	value.v = I32.add(value.v, 1, panicSite2);
 	return value.v;
 }
-function operands(): undefined {
+export function operands(): undefined {
 	let count: number = 1;
 	const s: number = count;
 	let v!: number;
@@ -346,10 +346,10 @@ function operands(): undefined {
 	print(v11);
 	return;
 }
-type Log = {
+export type Log = {
 	0: RefCellType<string[]>;
 };
-const Log = {
+export const Log = {
 	note: function<T>(self: Log, label: string, value: T, drop0?: (value: T) => void): T {
 		let live = true;
 		{
@@ -455,7 +455,7 @@ const Log = {
 		return joined;
 	}
 };
-type Meters = {
+export type Meters = {
 	0: number;
 };
 export function fmt(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -470,14 +470,14 @@ export function addAssign(self: Meters, other: Meters): undefined {
 	self[0] = U32.add(self[0], value, panicSite10);
 	return;
 }
-type Pair = {
+export type Pair = {
 	first: number;
 	second: number;
 };
-function sum3(first: number, second: number, third: number): number {
+export function sum3(first: number, second: number, third: number): number {
 	return U32.add(U32.add(first, second, panicSite11), third, panicSite11);
 }
-function operandPlaces(): undefined {
+export function operandPlaces(): undefined {
 	const log: Log = { 0: RefCell.new(Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
@@ -489,6 +489,7 @@ function operandPlaces(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -742,6 +743,7 @@ function operandPlaces(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -879,7 +881,7 @@ function operandPlaces(): undefined {
 	print(v11);
 	return;
 }
-function step(log: CellType<number>, name: string, value: number | bigint): number | bigint {
+export function step(log: CellType<number>, name: string, value: number | bigint): number | bigint {
 	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite20), U32.cast(value, "usize"), panicSite20));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
@@ -898,7 +900,7 @@ function step(log: CellType<number>, name: string, value: number | bigint): numb
 	print(v);
 	return value;
 }
-function assignments(): undefined {
+export function assignments(): undefined {
 	const log: CellType<number> = Cell.new(0);
 	const repeat: number | bigint = 0;
 	let cells: (number | bigint)[] = Array.from({ length: 4 }, () => {
@@ -972,6 +974,7 @@ function assignments(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -986,6 +989,7 @@ function assignments(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<usize>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1023,30 +1027,30 @@ function assignments(): undefined {
 	print(v3);
 	return;
 }
-type Node = {
+export type Node = {
 	value: number;
 };
 export function fmt2(self: Node, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Node", ["value"], [self.value], [U8.Debug]);
 }
-function pick(slot: Ref<Node>, other: Node): undefined {
+export function pick(slot: Ref<Node>, other: Node): undefined {
 	slot.v = other;
 	return;
 }
-function advance(input: Ref<number[] | SliceMut<number>>): number {
+export function advance(input: Ref<number[] | SliceMut<number>>): number {
 	const first: number = Vec.index(input.v, IntegerCrossing.narrowHybrid(0), panicSite25);
 	const value: number[] | SliceMut<number> = Vec.indexRange(input.v, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite26);
 	input.v = value;
 	return first;
 }
-function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
+export function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
 	const taken: number[] | SliceMut<number> = Mem.replace(output, []);
 	Vec.indexMut(taken, IntegerCrossing.narrowHybrid(0), panicSite27).v = 9;
 	const value: number[] | SliceMut<number> = Vec.indexMutRange(taken, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite28);
 	output.v = value;
 	return;
 }
-function rebinding(): undefined {
+export function rebinding(): undefined {
 	const first: Node = { value: 1 } satisfies Node;
 	const second: Node = { value: 2 } satisfies Node;
 	let slot: Node = first;
@@ -1270,7 +1274,7 @@ function rebinding(): undefined {
 	print(v5);
 	return;
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Circle";
 	radius: number;
 } | {
@@ -1280,7 +1284,7 @@ type Shape = {
 } | {
 	readonly tag: "Empty";
 };
-const Shape = { grow: function(self: Shape, by: number): undefined {
+export const Shape = { grow: function(self: Shape, by: number): undefined {
 	let matched: boolean = false;
 	let radius!: Ref<number>;
 	if (!matched && true && self.tag === "Circle" && (radius = fieldRef(self, "radius"), true)) {
@@ -1321,17 +1325,17 @@ export function fmt3(self: Shape, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
 export function fmt4(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function bindingsBump(slot: Ref<OptionType<number>>): undefined {
+export function bindingsBump(slot: Ref<OptionType<number>>): undefined {
 	let value!: Ref<number>;
 	if (true && slot.v !== null && (value = ref(() => {
-		return unwrapSome<number>(slot.v);
+		return unwrapSome(slot.v);
 	}, (value2: number) => {
 		return slot.v = some(value2);
 	}), true)) {
@@ -1339,7 +1343,7 @@ function bindingsBump(slot: Ref<OptionType<number>>): undefined {
 		return;
 	}
 }
-function bindings(): undefined {
+export function bindings(): undefined {
 	let direct: number = 4;
 	let directBorrow!: Ref<number>;
 	directBorrow = ref(() => {
@@ -1418,7 +1422,7 @@ function bindings(): undefined {
 		count = value5;
 	});
 	if (true && patternValue2.v !== null && (value4 = ref(() => {
-		return unwrapSome<number>(patternValue2.v);
+		return unwrapSome(patternValue2.v);
 	}, (value6: number) => {
 		return patternValue2.v = some(value6);
 	}), true)) {
@@ -1468,7 +1472,7 @@ function bindings(): undefined {
 	let matched: boolean = false;
 	let value9!: Ref<number>;
 	if (!matched && true && owned !== null && (value9 = ref(() => {
-		return unwrapSome<number>(owned);
+		return unwrapSome(owned);
 	}, (value10: number) => {
 		return owned = some(value10);
 	}), true)) {
@@ -1479,7 +1483,7 @@ function bindings(): undefined {
 	}
 	let value11!: Ref<number>;
 	if (!matched && true && owned !== null && (value11 = ref(() => {
-		return unwrapSome<number>(owned);
+		return unwrapSome(owned);
 	}, (value12: number) => {
 		return owned = some(value12);
 	}), true)) {
@@ -1490,7 +1494,7 @@ function bindings(): undefined {
 		matched = true;
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v5!: Arguments;
 	const args9: [OptionType<number>] = [owned] satisfies [OptionType<number>];
@@ -1529,6 +1533,7 @@ function bindings(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::operand_places::Shape",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -1641,6 +1646,7 @@ function bindings(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1678,13 +1684,13 @@ function bindings(): undefined {
 		nested = value17;
 	});
 	if (true && patternValue6.v !== null && true && (outer = ref(() => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0];
+		return unwrapSome(patternValue6.v)[0];
 	}, (value18: number) => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0] = value18;
+		return unwrapSome(patternValue6.v)[0] = value18;
 	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1]);
+		return unwrapSome(unwrapSome(patternValue6.v)[1]);
 	}, (value19: number) => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1] = some(value19);
+		return unwrapSome(patternValue6.v)[1] = some(value19);
 	}), true)) {
 		outer.v = I32.mul(outer.v, 10, panicSite41);
 		inner.v = I32.mul(inner.v, 20, panicSite42);
@@ -1706,7 +1712,7 @@ function bindings(): undefined {
 	print(v10);
 	return;
 }
-function derefed<
+export function derefed<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -1754,7 +1760,7 @@ function derefed<
 		}
 	}
 }
-function viewed<T>(value: T, dictionary1: {
+export function viewed<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
@@ -1793,7 +1799,7 @@ function viewed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowed<T>(value: T, dictionary1: {
+export function borrowed<T>(value: T, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
@@ -1832,7 +1838,7 @@ function borrowed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function mutated<T>(value: T, dictionary1: {
+export function mutated<T>(value: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
@@ -1880,7 +1886,7 @@ function mutated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowedMut<T>(value: T, dictionary1: {
+export function borrowedMut<T>(value: T, dictionary1: {
 	"borrowMut"(value: T | Ref<T>): number[] | SliceMut<number>;
 }, dictionary2: {
 	"borrow"(value: T): number[] | SliceMut<number>;
@@ -1930,7 +1936,7 @@ function borrowedMut<T>(value: T, dictionary1: {
 		}
 	}
 }
-function reset<
+export function reset<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -2017,7 +2023,7 @@ function reset<
 		}
 	}
 }
-function resetBorrowed<
+export function resetBorrowed<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -2106,7 +2112,7 @@ function resetBorrowed<
 		}
 	}
 }
-function same<T>(value: T | Ref<T>, dictionary1: {
+export function same<T>(value: T | Ref<T>, dictionary1: {
 	"asMut"(value: T | Ref<T>): T | Ref<T>;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -2130,7 +2136,7 @@ function same<T>(value: T | Ref<T>, dictionary1: {
 	print(v);
 	return;
 }
-function viewedMut<
+export function viewedMut<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -2180,7 +2186,7 @@ function viewedMut<
 		}
 	}
 }
-function forwarded<
+export function forwarded<
 	T,
 	U
 >(value: T | Ref<T>, dictionary2: {
@@ -2211,7 +2217,7 @@ function forwarded<
 	print(v);
 	return;
 }
-function mutableViews(): undefined {
+export function mutableViews(): undefined {
 	let number_: number = 5;
 	derefed<Ref<number>, number>(ref(() => {
 		return number_;
@@ -2233,6 +2239,7 @@ function mutableViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2282,6 +2289,7 @@ function mutableViews(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

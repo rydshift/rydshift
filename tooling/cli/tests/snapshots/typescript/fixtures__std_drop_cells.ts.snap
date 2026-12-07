@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Str, Fmt, Closure, print, panicArguments, unwinding, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 21, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 34, 26);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 38, 51);
@@ -15,7 +15,7 @@ const panicSite7 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 69, 9);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-function dropGlue1(value: Cell<Loud>): void {
+function dropGlue1(value: CellType<Loud>): void {
 	dropGlue0(Cell.intoInner(value));
 }
 type Loud = {
@@ -63,25 +63,25 @@ export function drop(self: Loud): undefined {
 	}
 }
 export function main(): undefined {
-	const value: Cell<Loud> = Cell.new(Loud.make("old", false));
+	const value: CellType<Loud> = Cell.new(Loud.make("old", false));
 	{
 		let unwound8 = false;
 		try {
 			print(Fmt.compose(["set\n"], [], []));
 			Cell.set(value, Loud.make("new", false), dropGlue0);
 			print(Fmt.compose(["set done\n"], [], []));
-			const value2: RefCell<number> = RefCell.new(3);
+			const value2: RefCellType<number> = RefCell.new(3);
 			const capture: Loud = Loud.make("replace_with closure", false);
 			let live = true;
 			{
 				let unwound7 = false;
 				try {
-					const s: RefCell<number> = value2;
+					const s: RefCellType<number> = value2;
 					live = false;
 					const capture2: Loud = capture;
 					let owned = true;
 					const closure: {
-						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] = Closure.owning((held: Ref<number>): number => {
 						return U8.saturatingAdd(held.v, 1);
 					}, (): void => {
@@ -107,14 +107,14 @@ export function main(): undefined {
 						}
 					}
 					const previous: number = v;
-					let tmp!: BorrowRef<number> | undefined;
+					let tmp!: BorrowRefType<number> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							let v2!: Arguments;
-							const t: BorrowRef<number> = RefCell.borrow(value2, panicSite2);
+							const t: BorrowRefType<number> = RefCell.borrow(value2, panicSite2);
 							tmp = t;
-							const args: [BorrowRef<number>, number] = [t, previous] satisfies [BorrowRef<number>, number];
+							const args: [BorrowRefType<number>, number] = [t, previous] satisfies [BorrowRefType<number>, number];
 							const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
 							v2 = Fmt.compose([
 								"replaced ",
@@ -158,15 +158,15 @@ export function main(): undefined {
 							}
 						}
 					}
-					const value3: RefCell<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
+					const value3: RefCellType<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
 					const capture3: Loud = Loud.make("ref mut map closure", false);
 					let live2 = true;
 					{
 						let unwound6 = false;
 						try {
-							const held3: BorrowRefMut<[number, number]> = RefCell.borrowMut(value3, panicSite3);
+							const held3: BorrowRefMutType<[number, number]> = RefCell.borrowMut(value3, panicSite3);
 							let s2!: {
-								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+								"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 							}["call"];
 							let live3 = true;
 							{
@@ -207,9 +207,9 @@ export function main(): undefined {
 								}
 							}
 							const closure2: {
-								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+								"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 							}["call"] = s2;
-							let v4!: BorrowRefMut<number>;
+							let v4!: BorrowRefMutType<number>;
 							{
 								let unwound4 = false;
 								try {
@@ -226,12 +226,12 @@ export function main(): undefined {
 									}
 								}
 							}
-							const mapped: BorrowRefMut<number> = v4;
+							const mapped: BorrowRefMutType<number> = v4;
 							{
 								let unwound5 = false;
 								try {
 									let v5!: Arguments;
-									const args3: [BorrowRefMut<number>] = [mapped] satisfies [BorrowRefMut<number>];
+									const args3: [BorrowRefMutType<number>] = [mapped] satisfies [BorrowRefMutType<number>];
 									const args4: Argument[] = [Fmt.arg(args3[0], BorrowRefMut.Display(U8.Display).fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["mapped ", "\n"], args4, [{
 										arg: 0,
@@ -304,7 +304,7 @@ export function main(): undefined {
 	}
 }
 export function panicCaseCellSetDropsReplacementAsOldUnwinds(): undefined {
-	const value: Cell<Loud> = Cell.new(Loud.make("old panic", true));
+	const value: CellType<Loud> = Cell.new(Loud.make("old panic", true));
 	{
 		let unwound = false;
 		try {
@@ -325,18 +325,18 @@ export function panicCaseCellSetDropsReplacementAsOldUnwinds(): undefined {
 	}
 }
 export function panicCaseRefcellReplaceWithDropsClosure(): undefined {
-	const value: RefCell<number> = RefCell.new(7);
+	const value: RefCellType<number> = RefCell.new(7);
 	const capture: Loud = Loud.make("replace_with panic closure", false);
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			const s: RefCell<number> = value;
+			const s: RefCellType<number> = value;
 			live = false;
 			const capture2: Loud = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_held: Ref<number>): never => {
 				panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite4);
 			}, (): void => {
@@ -381,15 +381,15 @@ export function panicCaseRefcellReplaceWithDropsClosure(): undefined {
 	}
 }
 export function panicCaseRefMutMapDropsClosure(): undefined {
-	const value: RefCell<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
+	const value: RefCellType<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
 	const capture: Loud = Loud.make("ref mut map panic closure", false);
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const held: BorrowRefMut<[number, number]> = RefCell.borrowMut(value, panicSite6);
+			const held: BorrowRefMutType<[number, number]> = RefCell.borrowMut(value, panicSite6);
 			let s!: {
-				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+				"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 			}["call"];
 			let live2 = true;
 			{
@@ -423,9 +423,9 @@ export function panicCaseRefMutMapDropsClosure(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+				"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 			}["call"] = s;
-			let v!: BorrowRefMut<number>;
+			let v!: BorrowRefMutType<number>;
 			{
 				let unwound2 = false;
 				try {
@@ -442,7 +442,7 @@ export function panicCaseRefMutMapDropsClosure(): undefined {
 					}
 				}
 			}
-			const _mapped: BorrowRefMut<number> = v;
+			const _mapped: BorrowRefMutType<number> = v;
 			{
 				let unwound3 = false;
 				try {

@@ -41,10 +41,10 @@ function dropGlue4(value: Books): void {
 function dropGlue5(value: Failing): void {
 	drop_2(value);
 }
-type Shelf = {
+export type Shelf = {
 	books: number[];
 };
-type Books = {
+export type Books = {
 	books: number[];
 };
 export function next(self: Books): OptionType<number> {
@@ -71,7 +71,7 @@ export function drop(self: Books): undefined {
 export function intoIter(self: Shelf): Books {
 	return { books: self.books } satisfies Books;
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next2(self: Countdown): OptionType<number> {
@@ -83,18 +83,19 @@ export function next2(self: Countdown): OptionType<number> {
 	self[0] = value;
 	return some(self[0]);
 }
-function shelf(books: number[] | SliceMut<number>): Shelf {
+export function shelf(books: number[] | SliceMut<number>): Shelf {
 	return { books: Vec.made(Vec.toVec(books, U32.Clone), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Shelf;
 }
-function looped<
+export function looped<
 	J,
 	Associated0 = unknown
 >(values: J, dictionary1: {
@@ -177,7 +178,7 @@ function looped<
 		}
 	}
 }
-function gathered<
+export function gathered<
 	J,
 	Associated0 = unknown
 >(values: J, dictionary1: {
@@ -291,6 +292,7 @@ function gathered<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -316,7 +318,7 @@ function gathered<
 		}
 	}
 }
-function appended<
+export function appended<
 	J,
 	Associated0 = unknown
 >(values: J, dictionary1: {
@@ -359,6 +361,7 @@ function appended<
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -384,7 +387,7 @@ function appended<
 		}
 	}
 }
-function firstOf<
+export function firstOf<
 	J,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -469,7 +472,7 @@ function firstOf<
 		}
 	}
 }
-function nextProjected<
+export function nextProjected<
 	J,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -503,7 +506,7 @@ function nextProjected<
 }, drop0?: (value: J) => void): OptionType<Associated1> {
 	return Iter.next(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0));
 }
-function firstTick<
+export function firstTick<
 	J,
 	Associated0 = unknown
 >(values: J, dictionary1: {
@@ -624,7 +627,7 @@ function firstTick<
 		}
 	}
 }
-function addMut<
+export function addMut<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -706,7 +709,7 @@ function addMut<
 		}
 	}
 }
-function sumShared<
+export function sumShared<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -773,7 +776,7 @@ function sumShared<
 		}
 	}
 }
-function sumOwned<
+export function sumOwned<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -833,7 +836,7 @@ function sumOwned<
 					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 					return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 				} }, panicSite6);
 			} else {
@@ -862,12 +865,13 @@ function sumOwned<
 		}
 	}
 }
-function programsOwn(): undefined {
+export function programsOwn(): undefined {
 	let values: number[] = Vec.made([0] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -894,6 +898,7 @@ function programsOwn(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -914,6 +919,7 @@ function programsOwn(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -930,6 +936,7 @@ function programsOwn(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1022,6 +1029,7 @@ function programsOwn(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1203,6 +1211,7 @@ function programsOwn(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1219,6 +1228,7 @@ function programsOwn(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1362,6 +1372,7 @@ function programsOwn(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1471,6 +1482,7 @@ function programsOwn(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1482,6 +1494,7 @@ function programsOwn(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(i32, u32)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1520,6 +1533,7 @@ function programsOwn(): undefined {
 					align: 4,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u32",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1531,6 +1545,7 @@ function programsOwn(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1547,6 +1562,7 @@ function programsOwn(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::iterables::Shelf",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1557,6 +1573,7 @@ function programsOwn(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1679,6 +1696,7 @@ function programsOwn(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Tick",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1885,12 +1903,13 @@ function programsOwn(): undefined {
 		}
 	}
 }
-function kinds(): undefined {
+export function kinds(): undefined {
 	let vector: number[] = Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1919,6 +1938,7 @@ function kinds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1954,6 +1974,7 @@ function kinds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1973,6 +1994,7 @@ function kinds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2209,6 +2231,7 @@ function kinds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2218,6 +2241,7 @@ function kinds(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2317,12 +2341,12 @@ export function main(): undefined {
 	kinds();
 	return;
 }
-type Failing = {
+export type Failing = {
 	given: boolean;
 };
 export function next3(self: Failing): OptionType<number> {
 	if (!!self.given) {
-		panicArguments(Fmt.compose(["no second value"], [], []), panicSite10);
+		return panicArguments(Fmt.compose(["no second value"], [], []), panicSite10);
 	}
 	self.given = true;
 	return some(1);
@@ -2337,6 +2361,7 @@ export function panicCaseExtendNext(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

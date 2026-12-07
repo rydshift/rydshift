@@ -1,10 +1,22 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U16, U32, U64, IntegerCrossing, Fmt, print, Island, Vec, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Fmt, print, Island, Vec, Option, Discriminant } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Bytes>(() => {
+	return Island.of<Bytes>({
+		encode: (writer, value) => {
+			Island.ownedVec(Island.u8).encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.ownedVec(Island.u8).decode(reader) };
+		}
+	});
+});
 type Bytes = {
 	0: number[];
 };
@@ -13,15 +25,8 @@ const Bytes = { len: function(self: Bytes): number {
 } };
 function sum(bytes: Bytes): number {
 	const call = Island.begin();
-	Island.of<Bytes>({
-		encode: (writer, value) => {
-			Island.ownedVec(Island.u8).encode(writer, value[0]);
-		},
-		decode: (reader) => {
-			return { 0: Island.ownedVec(Island.u8).decode(reader) };
-		}
-	}).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:143", call);
+	islandCodec0.encode(call, bytes);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1518", call);
 	const value2 = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -29,7 +34,7 @@ function sum(bytes: Bytes): number {
 function firstWord(bytes: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:144", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1519", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -37,13 +42,22 @@ function firstWord(bytes: number[] | SliceMut<number>): bigint {
 function firstHalf(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:145", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1520", call);
 	const value = Island.u16.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function tableSum(scale: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:146", Island.u32.lower(scale)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1521", Island.u32.lower(scale)));
+}
+function position(needle: number, haystack: number[] | SliceMut<number>): OptionType<number | bigint> {
+	const call = Island.begin();
+	Island.u8.encode(call, needle);
+	Island.vec(Island.u8).encode(call, haystack);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1522", call);
+	const value = Island.option(Island.usize).decode(answer);
+	Island.finish(answer);
+	return value;
 }
 export function main(): undefined {
 	const bytes: Bytes = { 0: Vec.made([
@@ -56,6 +70,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -180,5 +195,72 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>] = [
+		position(99, [
+			97,
+			98,
+			99,
+			100
+		]),
+		position(122, [
+			97,
+			98,
+			99,
+			100
+		]),
+		position(97, [
+			97,
+			98,
+			99,
+			100
+		])
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args9[1], Option.Debug(Usize.Debug).fmt),
+		Fmt.arg(args9[2], Option.Debug(Usize.Debug).fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"position: ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
 	return;
 }

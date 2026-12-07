@@ -30,12 +30,12 @@ function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_82004(by);
+	return closureOf$[crate]_87050(by);
 }
-type Ranked<F> = {
+export type Ranked<F> = {
 	rank: number;
 	run: F;
 };
@@ -48,7 +48,7 @@ export function partialCmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value:
 export function cmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): OrderingType {
 	return U8.Ord.cmp(self.rank, other.rank);
 }
-function listed<F extends {
+export function listed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(lists: LinkedListType<F>[], function_: F, more: F, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -116,7 +116,7 @@ function listed<F extends {
 		}
 	}
 }
-function heaped<F extends {
+export function heaped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(heaps: BinaryHeapType<Ranked<F>>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -166,6 +166,7 @@ function heaped<F extends {
 						align: 1,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -174,6 +175,7 @@ function heaped<F extends {
 						hidesNiche: false,
 						copy: false,
 						freeze: [layout0],
+						dropFree: [layout0],
 						name: [
 							"testground::crossed_objects::placed_wrappers::Ranked<",
 							layout0,
@@ -232,7 +234,7 @@ function heaped<F extends {
 		}
 	}
 }
-function wrapped<F extends {
+export function wrapped<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(pairs: [ReverseType<F[]>, F[]][], function_: F, more: F, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -247,9 +249,9 @@ function wrapped<F extends {
 					let pinned!: F[];
 					let patternValue: OptionType<Ref<[ReverseType<F[]>, F[]]>> = Vec.firstMut(pairs);
 					if (true && patternValue !== null && true && (reversed = ref(() => {
-						return unwrapSome<Ref<[ReverseType<F[]>, F[]]>>(patternValue).v[0];
+						return unwrapSome(patternValue).v[0];
 					}, (value: ReverseType<F[]>) => {
-						return unwrapSome<Ref<[ReverseType<F[]>, F[]]>>(patternValue).v[0] = value;
+						return unwrapSome(patternValue).v[0] = value;
 					}), true) && (pinned = patternValue.v[1], true)) {
 						const s: F[] = reversed.v[0];
 						live = false;
@@ -300,7 +302,7 @@ function wrapped<F extends {
 		}
 	}
 }
-function owned<F extends {
+export function owned<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(cows: CowType<F[] | SliceMut<F>, F[]>[], function_: F, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -371,7 +373,7 @@ function owned<F extends {
 		}
 	}
 }
-function optional<F extends {
+export function optional<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(options: OptionType<F[]>[], function_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -407,7 +409,7 @@ function optional<F extends {
 		}
 	}
 }
-function applied<
+export function applied<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -517,6 +519,7 @@ function applied<
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -554,6 +557,7 @@ export function placedWrappers(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::collections::linked_list::LinkedList<testground::crossed_objects::placed_wrappers::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -597,6 +601,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -632,6 +637,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::Ranked<testground::crossed_objects::placed_wrappers::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -648,6 +654,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::collections::binary_heap::BinaryHeap<testground::crossed_objects::placed_wrappers::Ranked<testground::crossed_objects::placed_wrappers::step::{{closure}}>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -659,6 +666,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -675,6 +683,7 @@ export function placedWrappers(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -690,6 +699,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<(u8, u8)>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -720,6 +730,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -730,6 +741,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -752,6 +764,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(core::cmp::Reverse<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>, core::pin::Pin<alloc::boxed::Box<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -826,6 +839,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::vec::Vec<u8>, alloc::vec::Vec<u8>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -884,6 +898,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, [testground::crossed_objects::placed_wrappers::step::{{closure}}]>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -903,6 +918,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -962,6 +978,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -990,6 +1007,7 @@ export function placedWrappers(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1006,6 +1024,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "core::option::Option<alloc::vec::Vec<testground::crossed_objects::placed_wrappers::step::{{closure}}>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1059,6 +1078,7 @@ export function placedWrappers(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "core::option::Option<alloc::vec::Vec<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1090,6 +1110,7 @@ export function impl0<F>(drop0?: (value: F) => void): {
 	readonly eq: (left: Ranked<F>, right: Ranked<F>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Ranked<F>): undefined;
 } {
 	const record = { eq: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
@@ -1112,19 +1133,19 @@ export function impl3<F>(drop0?: (value: F) => void): {
 	} };
 	return record3;
 }
-const closureOf$[crate]_82004 = (by2: number): {
+const closureOf$[crate]_87050 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:82004", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:87050", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:82004", Island.of<[number]>({
+Island.registerClosure("[crate]:87050", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_82004);
+}), closureOf$[crate]_87050);

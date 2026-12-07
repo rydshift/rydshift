@@ -1,23 +1,23 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Island, Cmp, Option, Range, ref, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Iter, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_strings.rs", 3, 10);
 const panicSite1 = Location.at("tooling/fixtures/src/std_strings.rs", 5, 44);
 const panicSite2 = Location.at("tooling/fixtures/src/std_strings.rs", 8, 21);
 const panicSite3 = Location.at("tooling/fixtures/src/std_strings.rs", 11, 34);
 export function main(): undefined {
-	let text: RustString = RustString.from("héllo wörld");
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("héllo wörld");
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.insertStr(string_.v, IntegerCrossing.narrowHybrid(0), ">> ", panicSite0);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -32,22 +32,22 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
-	const stringMutation: [RustString, Option<string>] = RustString.pop(string_2.v);
+	const stringMutation: [RustStringType, OptionType<string>] = RustString.pop(string_2.v);
 	string_2.v = stringMutation[0];
-	const s: Option<string> = stringMutation[1];
-	const string_3: Ref<RustString> = ref(() => {
+	const s: OptionType<string> = stringMutation[1];
+	const string_3: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
-	const stringMutation2: [RustString, string] = RustString.remove(string_3.v, IntegerCrossing.narrowHybrid(0), panicSite1);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_3.v, IntegerCrossing.narrowHybrid(0), panicSite1);
 	string_3.v = stringMutation2[0];
-	const args3: [Option<string>, string] = [s, stringMutation2[1]] satisfies [Option<string>, string];
+	const args3: [OptionType<string>, string] = [s, stringMutation2[1]] satisfies [OptionType<string>, string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args3[1], Char.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -75,9 +75,9 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	});
 	string_4.v = RustString.retain(string_4.v, (character: string): boolean => {
@@ -87,7 +87,7 @@ export function main(): undefined {
 		}, character, "l");
 	});
 	let v3!: Arguments;
-	const args5: [RustString] = [text] satisfies [RustString];
+	const args5: [RustStringType] = [text] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -101,16 +101,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text = value5;
 	});
-	const stringMutation3: [RustString, RustString] = RustString.splitOff(string_5.v, IntegerCrossing.narrowHybrid(5), panicSite2);
+	const stringMutation3: [RustStringType, RustStringType] = RustString.splitOff(string_5.v, IntegerCrossing.narrowHybrid(5), panicSite2);
 	string_5.v = stringMutation3[0];
-	const tail: RustString = stringMutation3[1];
+	const tail: RustStringType = stringMutation3[1];
 	let v4!: Arguments;
-	const args7: [RustString, RustString] = [text, tail] satisfies [RustString, RustString];
+	const args7: [RustStringType, RustStringType] = [text, tail] satisfies [RustStringType, RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"[",
@@ -138,19 +138,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let source: RustString = RustString.from("abcdefgh");
-	const string_6: Ref<RustString> = ref(() => {
+	let source: RustStringType = RustString.from("abcdefgh");
+	const string_6: Ref<RustStringType> = ref(() => {
 		return source;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		source = value6;
 	});
-	const stringMutation4: [RustString, Iter<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(Range.new<number | bigint>(2, 5), (crossed) => {
+	const stringMutation4: [RustStringType, IterType<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(Range.new<number | bigint>(2, 5), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
 	}), panicSite3);
 	string_6.v = stringMutation4[0];
-	const drained: RustString = RustString.collectChars(stringMutation4[1]);
+	const drained: RustStringType = RustString.collectChars(stringMutation4[1]);
 	let v5!: Arguments;
-	const args9: [RustString, RustString] = [drained, source] satisfies [RustString, RustString];
+	const args9: [RustStringType, RustStringType] = [drained, source] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"[",
@@ -178,16 +178,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let empty: RustString = RustString.new();
+	let empty: RustStringType = RustString.new();
 	let v6!: Arguments;
-	const string_7: Ref<RustString> = ref(() => {
+	const string_7: Ref<RustStringType> = ref(() => {
 		return empty;
-	}, (value7: RustString) => {
+	}, (value7: RustStringType) => {
 		empty = value7;
 	});
-	const stringMutation5: [RustString, Option<string>] = RustString.pop(string_7.v);
+	const stringMutation5: [RustStringType, OptionType<string>] = RustString.pop(string_7.v);
 	string_7.v = stringMutation5[0];
-	const args11: [Option<string>] = [stringMutation5[1]] satisfies [Option<string>];
+	const args11: [OptionType<string>] = [stringMutation5[1]] satisfies [OptionType<string>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -201,16 +201,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const string_8: Ref<RustString> = ref(() => {
+	const string_8: Ref<RustStringType> = ref(() => {
 		return empty;
-	}, (value8: RustString) => {
+	}, (value8: RustStringType) => {
 		empty = value8;
 	});
 	string_8.v = RustString.push(string_8.v, "z");
 	let v7!: Arguments;
 	const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Str.len(RustString.lentStr(ref(() => {
 		return empty;
-	}, (value9: RustString) => {
+	}, (value9: RustStringType) => {
 		empty = value9;
 	})).v))] satisfies [number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
@@ -256,7 +256,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_313254), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_322067), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -287,11 +287,11 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Option<string>, Option<string>, Option<string>] = [
+	const args19: [OptionType<string>, OptionType<string>, OptionType<string>] = [
 		Char.fromU32(65),
 		Char.fromU32(55296),
 		Char.fromU32(128512)
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<string>];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args19[1], Option.Debug(Char.Debug).fmt),
@@ -339,7 +339,7 @@ export function main(): undefined {
 	]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<string>, Option<string>] = [Char.fromDigit(7, 10), Char.fromDigit(11, 16)] satisfies [Option<string>, Option<string>];
+	const args21: [OptionType<string>, OptionType<string>] = [Char.fromDigit(7, 10), Char.fromDigit(11, 16)] satisfies [OptionType<string>, OptionType<string>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args21[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
@@ -369,9 +369,9 @@ export function main(): undefined {
 	print(v11);
 	return;
 }
-const pointed$[crate]_313254: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+const pointed$[crate]_322067: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:313254", pointed$[crate]_313254);
+Island.registerValue("[crate]:322067", pointed$[crate]_322067);

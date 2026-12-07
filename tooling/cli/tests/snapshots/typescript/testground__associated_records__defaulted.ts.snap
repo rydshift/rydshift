@@ -1,0 +1,510 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { U8, IntegerCrossing, Char, RustString, Fmt, Formatter, print, Island, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, deref, Discriminant, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/associated_records/defaulted.rs", 37, 23);
+function dropGlue0<
+	Read,
+	Associated0
+>(value: ResultType<number, Associated0>, drop0?: (value: Associated0) => void): void {
+	if (value.ok) {} else {
+		{
+			const dropped = value.error;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"nextByte"(arg0: Self | Ref<Self>): ResultType<number, Associated0>;
+	readonly error_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"nextByte"(arg0: Self | Ref<Self>): ResultType<number, Associated0>;
+	readonly error_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ReadableRecord<Self> = {
+	"fromByte"(arg0: number): Self;
+	"readFrom"<
+		Read,
+		Associated0 = unknown
+	>(arg0: Read | Ref<Read>, dictionary3: SourceRecord<Read, Associated0>, required0: SortLayout, drop1?: (value: Read) => void): ResultType<Self, Associated0>;
+	"readPair"<
+		Read,
+		Associated0 = unknown
+	>(arg0: Read | Ref<Read>, dictionary3: SourceRecord<Read, Associated0>, required0: SortLayout, drop1?: (value: Read) => void): ResultType<[Self, Self], Associated0>;
+};
+export function readFrom<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): ResultType<Self, Associated0> {
+	const held: ResultType<number, Associated0> = dictionary3.nextByte(source);
+	let s!: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+				return (argument0: number): Self => {
+					return dictionary1.fromByte(argument0);
+				};
+			}) as unknown) as {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+			}["call"];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held, dictionary3.Error_drop);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held, dictionary3.Error_drop);
+				}
+			}
+		}
+	}
+	return Result.map(held, s);
+}
+export function readPair<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): ResultType<[Self, Self], Associated0> {
+	const try_: ResultType<Self, Associated0> = dictionary1.readFrom(source, dictionary3, layout0, drop1);
+	if (!try_.ok) {
+		return err(try_.error);
+	}
+	const held: Self = try_.value;
+	let s!: Self;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const try_2: ResultType<Self, Associated0> = dictionary1.readFrom(source, dictionary3, layout0, drop1);
+			if (!try_2.ok) {
+				return err(try_2.error);
+			}
+			s = try_2.value;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return ok([held, s] satisfies [Self, Self]);
+}
+export type Bytes = {
+	0: number[];
+};
+export type Ended = {};
+export function fmt(self: Ended, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Ended");
+}
+export function nextByte(self: Bytes): ResultType<number, Ended> {
+	if (Vec.isEmpty(self[0])) {
+		return err({} satisfies Ended);
+	} else {
+		return ok(Vec.remove(self[0], IntegerCrossing.narrowHybrid(0), panicSite0));
+	}
+}
+export type Counted = {
+	0: number;
+};
+export function nextByte2(self: Counted): ResultType<number, RustStringType> {
+	let patternValue: OptionType<number> = U8.checkedSub(self[0], 1);
+	let matched: boolean = false;
+	let left!: number;
+	if (!matched && true && patternValue !== null && (left = patternValue, true)) {
+		matched = true;
+		self[0] = left;
+		return ok(U8.saturatingAdd(97, left));
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return err(RustString.from("counted out"));
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export type Letter = {
+	0: string;
+};
+export function fmt2(self: Letter, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Letter", [self[0]], [Char.Debug]);
+}
+export function fromByte(byte: number): Letter {
+	return { 0: Char.fromU8(byte) } satisfies Letter;
+}
+export function readThrough<
+	Value,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary2: ReadableRecord<Value>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, drop0?: (value: Value) => void, drop1?: (value: Read) => void): ResultType<[Value, Value], Associated0> {
+	return dictionary2.readPair(source, dictionary3, layout0, drop1);
+}
+export function defaultedMethods(): undefined {
+	let bytes: Bytes = { 0: Vec.made(Vec.toVec([
+		120,
+		121,
+		122
+	], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Bytes;
+	let v!: Arguments;
+	const args: [ResultType<string, Ended>] = [Result.map(readFrom<Letter, Bytes, Ended>(bytes, impl4, impl1, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "testground::associated_records::defaulted::Letter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::associated_records::defaulted::Bytes",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), (letter: Letter): string => {
+		return letter[0];
+	})] satisfies [ResultType<string, Ended>];
+	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Char.Debug, impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [ResultType<[Letter, Letter], Ended>] = [readPair<Letter, Bytes, Ended>(bytes, impl4, impl1, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::associated_records::defaulted::Bytes",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [ResultType<[Letter, Letter], Ended>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Tuple.Debug<[Letter, Letter]>([impl3, impl3]), impl0).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [ResultType<[Letter, Letter], Ended>] = [readThrough<Letter, Bytes, Ended>({ 0: Vec.made(Vec.toVec([112, 113], U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Bytes, impl4, impl1, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::associated_records::defaulted::Bytes",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [ResultType<[Letter, Letter], Ended>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Tuple.Debug<[Letter, Letter]>([impl3, impl3]), impl0).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let counted: Counted = { 0: 3 } satisfies Counted;
+	let v4!: Arguments;
+	const args7: [ResultType<[Letter, Letter], RustStringType>] = [readThrough<Letter, Counted, RustStringType>(counted, impl4, impl2, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "testground::associated_records::defaulted::Counted",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [ResultType<[Letter, Letter], RustStringType>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Tuple.Debug<[Letter, Letter]>([impl3, impl3]), RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [ResultType<[Letter, Letter], RustStringType>] = [readThrough<Letter, Counted, RustStringType>(counted, impl4, impl2, {
+		size: 1,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "testground::associated_records::defaulted::Counted",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [ResultType<[Letter, Letter], RustStringType>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Tuple.Debug<[Letter, Letter]>([impl3, impl3]), RustString.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export const impl0 = { fmt: (arg0: Ended, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = {
+	nextByte: (arg0: Bytes | Ref<Bytes>): ResultType<number, Ended> => {
+		return nextByte(deref(arg0));
+	},
+	error_0: impl0
+};
+export const impl2 = {
+	nextByte: (arg0: Counted | Ref<Counted>): ResultType<number, RustStringType> => {
+		return nextByte2(deref(arg0));
+	},
+	error_0: RustString.Debug
+};
+export const impl3 = { fmt: (arg0: Letter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = {
+	fromByte: (arg0: number): Letter => {
+		return fromByte(arg0);
+	},
+	readFrom: <
+		Read,
+		Associated0 = unknown
+	>(arg0: Read | Ref<Read>, dictionary1: SourceRecord<Read, Associated0>, required0: SortLayout, drop0?: (value: Read) => void): ResultType<Letter, Associated0> => {
+		return readFrom<Letter, Read, Associated0>(arg0, impl4, dictionary1, {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::associated_records::defaulted::Letter",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, required0, void 0, drop0);
+	},
+	readPair: <
+		Read,
+		Associated0 = unknown
+	>(arg0: Read | Ref<Read>, dictionary1: SourceRecord<Read, Associated0>, required0: SortLayout, drop0?: (value: Read) => void): ResultType<[Letter, Letter], Associated0> => {
+		return readPair<Letter, Read, Associated0>(arg0, impl4, dictionary1, required0, void 0, drop0);
+	}
+};
+(function<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
+	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: number): Self => {
+			return dictionary1.fromByte(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"]];
+})<Letter, Counted, RustStringType>(void 0 as never, impl4, impl2, {
+	size: 4,
+	align: 4,
+	niche: {
+		offset: 0,
+		bytes: 4,
+		start: 0n,
+		end: 1114111n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::associated_records::defaulted::Letter",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 1,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::associated_records::defaulted::Counted",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
+	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: number): Self => {
+			return dictionary1.fromByte(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"]];
+})<Letter, Bytes, Ended>(void 0 as never, impl4, impl1, {
+	size: 4,
+	align: 4,
+	niche: {
+		offset: 0,
+		bytes: 4,
+		start: 0n,
+		end: 1114111n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::associated_records::defaulted::Letter",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "testground::associated_records::defaulted::Bytes",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:444", function<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
+	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: number): Self => {
+			return dictionary1.fromByte(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"]];
+} as never);

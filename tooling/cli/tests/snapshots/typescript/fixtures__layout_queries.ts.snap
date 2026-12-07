@@ -1,9 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Isize, U8, Usize, Fmt, Dyn, print, some, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, RustLayout, SortLayout, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, RustLayout, SortLayout, LocationType } from "@rydshift/mirror";
+export type MarkerRecord<Self> = {
+	"marker"(arg0: Self, caller0?: LocationType): number;
+};
+export type MarkerObjectRecord<Self> = {
+	"marker"(arg0: Self, caller0?: LocationType): number;
+};
 export function marker(self: bigint): number {
 	return 7;
 }
@@ -33,14 +39,14 @@ function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): 
 		Dyn.layoutOfValue(layout0, value).align
 	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 }
-function dynamic(value: Dyn<{
-	"marker"(arg0: unknown, caller0?: Location): number;
+function dynamic(value: DynType<{
+	"marker"(arg0: unknown, caller0?: LocationType): number;
 } & {
 	readonly Marker: {
-		"marker"(arg0: unknown, caller0?: Location): number;
+		"marker"(arg0: unknown, caller0?: LocationType): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): [number | bigint, number | bigint] {
@@ -52,6 +58,7 @@ function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): numb
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -60,6 +67,7 @@ function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): numb
 		hidesNiche: false,
 		copy: false,
 		freeze: [layout0],
+		dropFree: [layout0],
 		name: [
 			"fixtures::layout_queries::GenericRecord<",
 			layout0,
@@ -76,6 +84,7 @@ function inner(): number | bigint {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -91,6 +100,7 @@ function inner2(): number | bigint {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -98,13 +108,14 @@ function inner2(): number | bigint {
 }
 export function main(): undefined {
 	const throughClosure: {
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"] = (): number | bigint => {
 		return {
 			size: 2,
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -116,6 +127,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::layout_queries::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -124,6 +136,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::layout_queries::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -196,6 +209,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::layout_queries::Choice",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -223,6 +237,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::layout_queries::Choice",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -277,6 +292,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, u32, u16)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -311,6 +327,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u16; 5]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -334,11 +351,12 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[number | bigint, number | bigint, number | bigint, number | bigint]] = [generic<Option<number>>(some(9), {
+	const args11: [[number | bigint, number | bigint, number | bigint, number | bigint]] = [generic<OptionType<number>>(some(9), {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<&u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -373,6 +391,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -381,6 +400,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -417,6 +437,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<&u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -465,6 +486,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -542,6 +564,6 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-export const impl0 = { marker: (arg0: bigint, caller0?: Location) => {
+export const impl0 = { marker: (arg0: bigint, caller0?: LocationType): number => {
 	return marker(arg0);
 } };

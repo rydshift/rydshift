@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { U32, RustString, Fmt, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { OFFSET, describeShort } from "./second.ts";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_module_cycles.rs", 6, 30);
 var BASECell: {
@@ -24,14 +24,14 @@ export function DOUBLED(): number {
 	}
 	return DOUBLEDCell.v;
 }
-export function describe(): RustString {
-	let v!: RustString;
+export function describe(): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [number, number, RustString] = [
+	const args: [number, number, RustStringType] = [
 		BASE(),
 		DOUBLED(),
 		describeShort()
-	] satisfies [number, number, RustString];
+	] satisfies [number, number, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], U32.Display.fmt),
 		Fmt.arg(args[1], U32.Display.fmt),

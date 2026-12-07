@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/console_test.rs", 23, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/console_test.rs", 24, 28);
 export function testBasicPrintln(): undefined {
@@ -255,9 +255,9 @@ export function testComplexFormatting(): undefined {
 	return;
 }
 export type User = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
-	email: RustString;
+	email: RustStringType;
 };
 export function testPrintlnWithStructs(): undefined {
 	const user: User = {
@@ -266,11 +266,11 @@ export function testPrintlnWithStructs(): undefined {
 		email: RustString.toString("charlie@example.com", Str.Display)
 	} satisfies User;
 	let v!: Arguments;
-	const args: [RustString, number, RustString] = [
+	const args: [RustStringType, number, RustStringType] = [
 		user.name,
 		user.age,
 		user.email
-	] satisfies [RustString, number, RustString];
+	] satisfies [RustStringType, number, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
@@ -342,6 +342,7 @@ export function testPrintlnWithArraysAndVectors(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -420,8 +421,8 @@ export function testPrintlnWithArraysAndVectors(): undefined {
 }
 export function testDebugOutput(): undefined {
 	const point: [number, number] = [10, 20] satisfies [number, number];
-	const maybeValue: Option<number> = some(42);
-	const result: Result<RustString, RustString> = ok(RustString.toString("success", Str.Display));
+	const maybeValue: OptionType<number> = some(42);
+	const result: ResultType<RustStringType, RustStringType> = ok(RustString.toString("success", Str.Display));
 	let v!: Arguments;
 	const args: [[number, number]] = [point] satisfies [[number, number]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -438,7 +439,7 @@ export function testDebugOutput(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number>] = [maybeValue] satisfies [Option<number>];
+	const args3: [OptionType<number>] = [maybeValue] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["Maybe value: ", "\n"], args4, [{
 		arg: 0,
@@ -453,7 +454,7 @@ export function testDebugOutput(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<RustString, RustString>] = [result] satisfies [Result<RustString, RustString>];
+	const args5: [ResultType<RustStringType, RustStringType>] = [result] satisfies [ResultType<RustStringType, RustStringType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["Result: ", "\n"], args6, [{
 		arg: 0,

@@ -191,7 +191,7 @@ function dropGlue8(value: DynType<{
 function dropGlue10(value: RcType<Later>): void {
 	Rc.drop(value);
 }
-type Later = {
+export type Later = {
 	remaining: number;
 	polls: number;
 };
@@ -210,13 +210,13 @@ export function poll(self: Later, context: ContextType): PollType<number> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function later(remaining: number): Later {
+export function later(remaining: number): Later {
 	return {
 		remaining,
 		polls: 0
 	} satisfies Later;
 }
-function blockOn<
+export function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -317,7 +317,7 @@ function blockOn<
 		}
 	}
 }
-function add(left: number, right: number): FutureType<number> {
+export function add(left: number, right: number): FutureType<number> {
 	const left2: number = left;
 	const right2: number = right;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
@@ -342,7 +342,7 @@ function add(left: number, right: number): FutureType<number> {
 		}
 	});
 }
-function sumTo(limit: number): FutureType<number> {
+export function sumTo(limit: number): FutureType<number> {
 	const limit2: number = limit;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const limit3: number = limit2;
@@ -399,7 +399,7 @@ function sumTo(limit: number): FutureType<number> {
 		}
 	});
 }
-function chosen(flag: boolean): FutureType<string> {
+export function chosen(flag: boolean): FutureType<string> {
 	const flag2: boolean = flag;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, string, ContextType> {
 		const flag3: boolean = flag2;
@@ -432,7 +432,7 @@ function chosen(flag: boolean): FutureType<string> {
 						polled2[0];
 					}
 					if (!matched3) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					v3 = "yes";
 				} else {
@@ -485,7 +485,7 @@ function chosen(flag: boolean): FutureType<string> {
 		}
 	});
 }
-function matched(value: OptionType<number>): FutureType<number> {
+export function matched(value: OptionType<number>): FutureType<number> {
 	const value2: OptionType<number> = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: OptionType<number> = value2;
@@ -523,7 +523,7 @@ function matched(value: OptionType<number>): FutureType<number> {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 }
-function suspended(name: string): FutureType<number> {
+export function suspended(name: string): FutureType<number> {
 	const name2: string = name;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const name3: string = name2;
@@ -586,7 +586,7 @@ function suspended(name: string): FutureType<number> {
 							polled[0];
 						}
 						if (!matched2) {
-							panicLiteral("internal error: entered unreachable code: no match arm matched");
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 						borrowed.v = U32.add(borrowed.v, 1, panicSite8);
 						let v2!: Arguments;
@@ -645,14 +645,14 @@ function suspended(name: string): FutureType<number> {
 		}
 	});
 }
-type Record = {
+export type Record = {
 	value: number;
 	other: number;
 };
-type Borrowed = {
+export type Borrowed = {
 	value: Ref<number>;
 };
-function borrows(): FutureType<undefined> {
+export function borrows(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let local: number = 3;
 		const borrowed: Ref<number> = ref(() => {
@@ -676,7 +676,7 @@ function borrows(): FutureType<undefined> {
 			polled[0];
 		}
 		if (!matched2) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		borrowed.v = I32.add(borrowed.v, 4, panicSite9);
 		let record: Record = {
@@ -705,7 +705,7 @@ function borrows(): FutureType<undefined> {
 			polled2[0];
 		}
 		if (!matched3) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		field.v = U32.mul(field.v, 2, panicSite10);
 		const text: RustStringType = RustString.from("shared");
@@ -727,7 +727,7 @@ function borrows(): FutureType<undefined> {
 			polled3[0];
 		}
 		if (!matched4) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v!: Arguments;
 		const args: [number, number, number | bigint, number, RustStringType, number | bigint] = [
@@ -845,7 +845,7 @@ function borrows(): FutureType<undefined> {
 			polled4[0];
 		}
 		if (!matched5) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const place2: Ref<number> = held.value;
 		place2.v = U32.add(place2.v, 6, panicSite11);
@@ -873,7 +873,7 @@ function borrows(): FutureType<undefined> {
 				polled5[0];
 			}
 			if (!matched6) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			running.v = I32.add(running.v, amount, panicSite12);
 			let v2!: Arguments;
@@ -938,7 +938,7 @@ function borrows(): FutureType<undefined> {
 		return;
 	});
 }
-function make(label: string): FutureType<number | bigint> {
+export function make(label: string): FutureType<number | bigint> {
 	const captured: Loud = { 0: label } satisfies Loud;
 	let live = true;
 	{
@@ -1035,7 +1035,7 @@ function make(label: string): FutureType<number | bigint> {
 		}
 	}
 }
-function takes(value: Loud): FutureType<number | bigint> {
+export function takes(value: Loud): FutureType<number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -1118,7 +1118,7 @@ function takes(value: Loud): FutureType<number | bigint> {
 		}
 	}
 }
-function captures(): undefined {
+export function captures(): undefined {
 	let v!: Arguments;
 	const args: [number | bigint] = [blockOn<FutureType<number | bigint>, number | bigint>(make("awaited"), { poll: (value: FutureType<number | bigint> | Ref<FutureType<number | bigint>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
@@ -1293,7 +1293,7 @@ function captures(): undefined {
 		}
 	}
 }
-type BoxFuture<T> = DynType<{
+export type BoxFuture<T> = DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
@@ -1304,7 +1304,7 @@ type BoxFuture<T> = DynType<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>;
-function countdown(name: string, remaining: number, value: number): FutureType<RustStringType> {
+export function countdown(name: string, remaining: number, value: number): FutureType<RustStringType> {
 	const name2: string = name;
 	const remaining2: number = remaining;
 	const value2: number = value;
@@ -1328,7 +1328,7 @@ function countdown(name: string, remaining: number, value: number): FutureType<R
 			polled[0];
 		}
 		if (!matched2) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v!: RustStringType;
 		let v2!: Arguments;
@@ -1363,7 +1363,7 @@ function countdown(name: string, remaining: number, value: number): FutureType<R
 		return v;
 	});
 }
-function doubled(value: number): FutureType<number> {
+export function doubled(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
@@ -1383,12 +1383,12 @@ function doubled(value: number): FutureType<number> {
 			polled[0];
 		}
 		if (!matched2) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return I32.mul(value3, 2, panicSite13);
 	});
 }
-function pipeline(value: number): FutureType<RustStringType> {
+export function pipeline(value: number): FutureType<RustStringType> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, RustStringType, ContextType> {
 		const value3: number = value2;
@@ -1434,7 +1434,7 @@ function pipeline(value: number): FutureType<RustStringType> {
 			polled2[0];
 		}
 		if (!matched3) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v2!: RustStringType;
 		let v3!: Arguments;
@@ -1480,7 +1480,7 @@ function pipeline(value: number): FutureType<RustStringType> {
 		return v2;
 	});
 }
-function join<
+export function join<
 	A,
 	B,
 	Associated0 = unknown,
@@ -1812,7 +1812,7 @@ function join<
 		}
 	}
 }
-function runAll<T>(futures: DynType<{
+export function runAll<T>(futures: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
@@ -1887,7 +1887,7 @@ function runAll<T>(futures: DynType<{
 										index = Usize.add(index, 1, panicSite21);
 									}
 									if (!matched2) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 								} else {
 									break loop2;
@@ -1928,7 +1928,7 @@ function runAll<T>(futures: DynType<{
 		}
 	}
 }
-function executor(): undefined {
+export function executor(): undefined {
 	const s4: unknown = Vec.new() satisfies unknown;
 	const vt = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
@@ -1950,6 +1950,7 @@ function executor(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::futures::countdown::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2006,6 +2007,7 @@ function executor(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::futures::countdown::{{closure}}",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2041,6 +2043,7 @@ function executor(): undefined {
 							align: 8,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::futures::countdown::{{closure}}",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2122,6 +2125,7 @@ function executor(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2143,6 +2147,7 @@ function executor(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2181,6 +2186,7 @@ function executor(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::futures::pipeline::{{closure}}",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2248,7 +2254,7 @@ function executor(): undefined {
 								polled[0];
 							}
 							if (!matched2) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							return RustString.from("block:done");
 						}),
@@ -2257,6 +2263,7 @@ function executor(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::futures::executor::{{closure}}",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2304,7 +2311,7 @@ function executor(): undefined {
 										polled2[0];
 									}
 									if (!matched3) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let v2!: RustStringType;
 									let v3!: Arguments;
@@ -2329,6 +2336,7 @@ function executor(): undefined {
 									align: 8,
 									copy: false,
 									freeze: true,
+									dropFree: false,
 									name: "testground::futures::executor::{{closure}}",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2410,6 +2418,7 @@ function executor(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2431,6 +2440,7 @@ function executor(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2473,6 +2483,7 @@ function executor(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::futures::join<testground::futures::doubled::{{closure}}, testground::futures::doubled::{{closure}}>::{{closure}}",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2516,6 +2527,7 @@ function executor(): undefined {
 									align: 4,
 									copy: false,
 									freeze: true,
+									dropFree: false,
 									name: "testground::futures::join<testground::futures::executor::{{closure}}, testground::futures::executor::{{closure}}>::{{closure}}",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2574,6 +2586,7 @@ function executor(): undefined {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = (i32, i32)>>>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2589,6 +2602,7 @@ function executor(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "(i32, i32)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2656,7 +2670,7 @@ function executor(): undefined {
 		}
 	}
 }
-function sharedFutures(): undefined {
+export function sharedFutures(): undefined {
 	const vt = impl0;
 	const counted: DynType<{
 		"poll"(value: unknown, right: ContextType): PollType<number>;
@@ -2675,6 +2689,7 @@ function sharedFutures(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::futures::Later",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2744,6 +2759,7 @@ function sharedFutures(): undefined {
 											align: 1,
 											copy: false,
 											freeze: true,
+											dropFree: true,
 											name: "testground::futures::Later",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2874,6 +2890,7 @@ function sharedFutures(): undefined {
 													align: 1,
 													copy: false,
 													freeze: true,
+													dropFree: true,
 													name: "testground::futures::Later",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3010,6 +3027,7 @@ function sharedFutures(): undefined {
 															align: 1,
 															copy: false,
 															freeze: true,
+															dropFree: false,
 															name: "testground::futures::shared_futures::{{closure}}",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3133,6 +3151,7 @@ function sharedFutures(): undefined {
 																			align: 8,
 																			copy: false,
 																			freeze: true,
+																			dropFree: false,
 																			name: "testground::futures::shared_futures::{{closure}}",
 																			identity: "[identity]",
 																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3834,7 +3853,7 @@ export function mainFuture(): FutureType<undefined> {
 										polled10[0];
 									}
 									if (!matched11) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									return IntegerCrossing.wideHybrid(Str.len(Loud.name(inner)));
 								} catch (thrown7) {
@@ -3932,7 +3951,7 @@ export function mainFuture(): FutureType<undefined> {
 									polled12[0];
 								}
 								if (!matched13) {
-									panicLiteral("internal error: entered unreachable code: no match arm matched");
+									return panicLiteral("internal error: entered unreachable code: no match arm matched");
 								}
 								live = false;
 								dropGlue0(first);
@@ -4035,7 +4054,7 @@ export function panicCaseAfterAnAwaitFuture(): FutureType<undefined> {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v2, panicSite34);
+					return panicArguments(v2, panicSite34);
 				}
 				return;
 			} catch (thrown) {
@@ -4056,7 +4075,7 @@ export function panicCaseAfterAnAwait(): Promise<undefined> {
 	return Future.promise(panicCaseAfterAnAwaitFuture());
 }
 export function panicCaseBorrowLiveAfterSuspension(): undefined {
-	blockOn(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, never, ContextType> {
+	return blockOn(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, never, ContextType> {
 		const outer: Loud = { 0: "panic outer" } satisfies Loud;
 		{
 			let unwound2 = false;
@@ -4087,7 +4106,7 @@ export function panicCaseBorrowLiveAfterSuspension(): undefined {
 							polled[0];
 						}
 						if (!matched2) {
-							panicLiteral("internal error: entered unreachable code: no match arm matched");
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 						borrowed.v = I32.add(borrowed.v, 2, panicSite35);
 						let v!: Arguments;
@@ -4142,7 +4161,7 @@ export function panicCaseBorrowLiveAfterSuspension(): undefined {
 							}
 						]);
 						print(v);
-						panicArguments(Fmt.compose(["panic with async borrow"], [], []), panicSite36);
+						return panicArguments(Fmt.compose(["panic with async borrow"], [], []), panicSite36);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -4186,6 +4205,7 @@ export function panicCaseAsyncAssertion(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::futures::countdown::{{closure}}",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4216,6 +4236,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = alloc::string::String>>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4230,6 +4251,7 @@ export function panicCaseAsyncAssertion(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4248,11 +4270,11 @@ export function panicCaseAsyncAssertion(): undefined {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(RustString.Debug), Vec.Debug(Str.Debug), panicSite37);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(RustString.Debug), Vec.Debug(Str.Debug), panicSite37);
 		}
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }

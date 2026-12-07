@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -394,22 +394,22 @@ extension crate {
         public protocol Parts {
             associatedtype Value
 
-            associatedtype _Associated8990_Part
+            associatedtype _Associated9433_Part
 
-            associatedtype _Associated8990_PartBound0: RydshiftMirror.OrdWitness where _Associated8990_PartBound0.Value == Self._Associated8990_Part
+            associatedtype _Associated9433_PartBound0: RydshiftMirror.OrdWitness where _Associated9433_PartBound0.Value == Self._Associated9433_Part
 
-            associatedtype _Associated8990_PartBound1: RydshiftMirror.PartialOrdWitness where _Associated8990_PartBound1.Value == Self._Associated8990_Part, _Associated8990_PartBound1.Other == Self._Associated8990_Part
+            associatedtype _Associated9433_PartBound1: RydshiftMirror.PartialOrdWitness where _Associated9433_PartBound1.Value == Self._Associated9433_Part, _Associated9433_PartBound1.Other == Self._Associated9433_Part
 
-            associatedtype _Associated8990_PartBound2: RydshiftMirror.PartialEqWitness where _Associated8990_PartBound2.Value == Self._Associated8990_Part, _Associated8990_PartBound2.Other == Self._Associated8990_Part
+            associatedtype _Associated9433_PartBound2: RydshiftMirror.PartialEqWitness where _Associated9433_PartBound2.Value == Self._Associated9433_Part, _Associated9433_PartBound2.Other == Self._Associated9433_Part
 
-            static func _drop_Associated8990_Part(_ param0: _Associated8990_Part) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9433_Part(_ param0: _Associated9433_Part) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Parts__Associated8990_Part_Glue<Witness: Parts>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated8990_Part
+        public enum Parts__Associated9433_Part_Glue<Witness: Parts>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9433_Part
 
-            public static func drop(_ value: Witness._Associated8990_Part) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated8990_Part(value)
+            public static func drop(_ value: Witness._Associated9433_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9433_Part(value)
             }
         }
 
@@ -692,15 +692,15 @@ extension crate {
         public enum impl11: crate.supertrait_paths.Parts {
             public typealias Value = crate.supertrait_paths.Cube
 
-            public typealias _Associated8990_Part = Swift.Int32
+            public typealias _Associated9433_Part = Swift.Int32
 
-            public typealias _Associated8990_PartBound0 = RydshiftMirror.Integer<Swift.Int32>.Ord
+            public typealias _Associated9433_PartBound0 = RydshiftMirror.Integer<Swift.Int32>.Ord
 
-            public typealias _Associated8990_PartBound1 = RydshiftMirror.Integer<Swift.Int32>.PartialOrd
+            public typealias _Associated9433_PartBound1 = RydshiftMirror.Integer<Swift.Int32>.PartialOrd
 
-            public typealias _Associated8990_PartBound2 = RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>
+            public typealias _Associated9433_PartBound2 = RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>
 
-            public static func _drop_Associated8990_Part(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9433_Part(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
@@ -765,20 +765,20 @@ extension crate {
             return value
         }
 
-        public static func inherited_projection<T, Witness1: crate.supertrait_paths.Detailed, DropT: RydshiftMirror.DropGlue>(_ part: Witness1.Bound1._Associated8990_Part, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness1.Bound1._Associated8990_Part where Witness1.Value == T, DropT.Value == T {
+        public static func inherited_projection<T, Witness1: crate.supertrait_paths.Detailed, DropT: RydshiftMirror.DropGlue>(_ part: Witness1.Bound1._Associated9433_Part, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness1.Bound1._Associated9433_Part where Witness1.Value == T, DropT.Value == T {
             var live_part: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_part = false
-                let result: Witness1.Bound1._Associated8990_Part = part
+                let result: Witness1.Bound1._Associated9433_Part = part
                 if RydshiftMirror.Live.holds(live_part) {
                     live_part = false
-                    try Witness1.Bound1._drop_Associated8990_Part(part)
+                    try Witness1.Bound1._drop_Associated9433_Part(part)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_part) {
-                        try Witness1.Bound1._drop_Associated8990_Part(part)
+                        try Witness1.Bound1._drop_Associated9433_Part(part)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -786,25 +786,25 @@ extension crate {
             }
         }
 
-        public static func inherited_order<Container, Witness1: crate.supertrait_paths.Parts, DropContainer: RydshiftMirror.DropGlue>(_ left: Witness1._Associated8990_Part, _ right: Witness1._Associated8990_Part, _ witness1: Witness1.Type, _ dropContainer: DropContainer.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == Container, DropContainer.Value == Container {
+        public static func inherited_order<Container, Witness1: crate.supertrait_paths.Parts, DropContainer: RydshiftMirror.DropGlue>(_ left: Witness1._Associated9433_Part, _ right: Witness1._Associated9433_Part, _ witness1: Witness1.Type, _ dropContainer: DropContainer.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == Container, DropContainer.Value == Container {
             var live_left: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Bool = try Witness1._Associated8990_PartBound0.Comparing.lt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (99 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.Bool = try Witness1._Associated9433_PartBound0.Comparing.lt(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/supertrait_paths.rs", line: (99 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
-                        try Witness1._drop_Associated8990_Part(right)
+                        try Witness1._drop_Associated9433_Part(right)
                     }
                     if RydshiftMirror.Live.holds(live_left) {
                         live_left = false
-                        try Witness1._drop_Associated8990_Part(left)
+                        try Witness1._drop_Associated9433_Part(left)
                     }
                     return result
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_right) {
-                            try Witness1._drop_Associated8990_Part(right)
+                            try Witness1._drop_Associated9433_Part(right)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -813,7 +813,7 @@ extension crate {
             } catch let panic_1 {
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_left) {
-                        try Witness1._drop_Associated8990_Part(left)
+                        try Witness1._drop_Associated9433_Part(left)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)

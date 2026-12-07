@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Never, Location, Future } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Location, Future } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, RustStringType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 import { drop, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -16,11 +16,11 @@ function dropGlue0(value: Loud): void {
 function dropGlue1(value: Pair): void {
 	dropGlue0(value.left);
 }
-type Pair = {
+export type Pair = {
 	left: Loud;
 	count: number;
 };
-function consume(value: Loud): undefined {
+export function consume(value: Loud): undefined {
 	{
 		let unwound = false;
 		try {
@@ -53,7 +53,7 @@ function consume(value: Loud): undefined {
 		}
 	}
 }
-function take(value: Loud, count2: number): undefined {
+export function take(value: Loud, count2: number): undefined {
 	{
 		let unwound = false;
 		try {
@@ -100,7 +100,7 @@ function take(value: Loud, count2: number): undefined {
 		}
 	}
 }
-function takeTwo(left: Loud, right: Loud, count2: number): undefined {
+export function takeTwo(left: Loud, right: Loud, count2: number): undefined {
 	{
 		let unwound2 = false;
 		try {
@@ -185,7 +185,7 @@ function takeTwo(left: Loud, right: Loud, count2: number): undefined {
 		}
 	}
 }
-function takeBorrowed(value: Loud, borrowed: Loud, count2: number): undefined {
+export function takeBorrowed(value: Loud, borrowed: Loud, count2: number): undefined {
 	{
 		let unwound = false;
 		try {
@@ -255,7 +255,7 @@ function takeBorrowed(value: Loud, borrowed: Loud, count2: number): undefined {
 		}
 	}
 }
-function count(value: number): number {
+export function count(value: number): number {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -273,7 +273,7 @@ function count(value: number): number {
 	print(v);
 	return value;
 }
-function chosen(value: number): boolean {
+export function chosen(value: number): boolean {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -291,24 +291,22 @@ function chosen(value: number): boolean {
 	print(v);
 	return value > 1;
 }
-function boom(): number {
+export function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
 }
-function failing(): Loud {
+export function failing(): Loud {
 	print(Fmt.compose(["failing\n"], [], []));
-	panicArguments(Fmt.compose(["no value"], [], []), panicSite1);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["no value"], [], []), panicSite1);
 }
-function fallible(fail: boolean): ResultType<number, RustStringType> {
+export function fallible(fail: boolean): ResultType<number, RustStringType> {
 	if (fail) {
 		return err(RustString.from("failed"));
 	} else {
 		return ok(7);
 	}
 }
-function paths(code: number, flag: boolean): undefined {
+export function paths(code: number, flag: boolean): undefined {
 	const value: Loud = { 0: "branch" } satisfies Loud;
 	let live = true;
 	{
@@ -351,7 +349,7 @@ function paths(code: number, flag: boolean): undefined {
 						matched = true;
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					const value3: Loud = { 0: "short" } satisfies Loud;
 					let live3 = true;
@@ -573,7 +571,7 @@ function paths(code: number, flag: boolean): undefined {
 		}
 	}
 }
-function parameter(value: Loud, pass: boolean): undefined {
+export function parameter(value: Loud, pass: boolean): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -615,7 +613,7 @@ function parameter(value: Loud, pass: boolean): undefined {
 		}
 	}
 }
-function choose(flag: boolean): Loud {
+export function choose(flag: boolean): Loud {
 	const left: Loud = { 0: "left" } satisfies Loud;
 	let live = true;
 	{
@@ -666,7 +664,7 @@ function choose(flag: boolean): Loud {
 		}
 	}
 }
-function initializedLate(flag: boolean): Loud {
+export function initializedLate(flag: boolean): Loud {
 	let value!: Loud;
 	let live = false;
 	{
@@ -723,7 +721,7 @@ function initializedLate(flag: boolean): Loud {
 		}
 	}
 }
-function early(flag: boolean): number {
+export function early(flag: boolean): number {
 	const value: Loud = { 0: "early" } satisfies Loud;
 	let live = true;
 	{
@@ -752,7 +750,7 @@ function early(flag: boolean): number {
 		}
 	}
 }
-function loops(): undefined {
+export function loops(): undefined {
 	loop: for (const item of Range.new<number>(0, 3)) {
 		const round: number = item;
 		const value: Loud = { 0: "loop" } satisfies Loud;
@@ -933,7 +931,7 @@ function loops(): undefined {
 		}
 	}
 }
-function operands(fail: boolean): ResultType<number, RustStringType> {
+export function operands(fail: boolean): ResultType<number, RustStringType> {
 	const value: Loud = { 0: "held" } satisfies Loud;
 	let live = true;
 	{
@@ -1146,7 +1144,7 @@ function operands(fail: boolean): ResultType<number, RustStringType> {
 		}
 	}
 }
-function laterOperands(): undefined {
+export function laterOperands(): undefined {
 	const held: Loud = { 0: "first" } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -1311,7 +1309,7 @@ function laterOperands(): undefined {
 		}
 	}
 }
-function overwrite(value: Loud): undefined {
+export function overwrite(value: Loud): undefined {
 	const value2: Loud = made("through a reference");
 	{
 		let unwound = false;
@@ -1331,7 +1329,7 @@ function overwrite(value: Loud): undefined {
 	}
 	return;
 }
-function assignments(): undefined {
+export function assignments(): undefined {
 	let value: Loud = made("old");
 	{
 		let unwound2 = false;

@@ -1,0 +1,249 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, unwinding, Option, Tuple, RangeFrom, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, Handle, HandleElements } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_rows.rs", 68, 21);
+function dropGlue0(value: Tag): void {
+	Island.release(island, "rydshift:lib:testground_islands:drop:1981", value);
+}
+function dropGlue1(value: Tag[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+export type Tag = Handle;
+export const Tag = {
+	make: function(name: string): Tag {
+		const call = Island.begin();
+		Island.text.encode(call, name);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1983", call);
+		const value = Island.handle.decode(answer);
+		Island.finish(answer);
+		return value;
+	},
+	name: function(self: Tag): string {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1984", call);
+		const value = Island.string.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+export function markAll(tags: HandleElements): number | bigint {
+	const call = Island.begin();
+	Island.handleElements.encode(call, tags);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1987", call);
+	const value = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function described(tags: HandleElements): string[] {
+	const call = Island.begin();
+	Island.handleElements.encode(call, tags);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1988", call);
+	const value = Island.ownedVec(Island.string).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function rest(tags: Tag[] | SliceMut<Tag>): Tag[] | SliceMut<Tag> {
+	return Option.unwrapOr(Vec.getRange(tags, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	})), []);
+}
+export function seenTwice(names: string[] | SliceMut<string>): [number | bigint, string[]] {
+	const call = Island.begin();
+	Island.vec(Island.text).encode(call, names);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1990", call);
+	const value = Island.of<[number | bigint, string[]]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.ownedVec(Island.string).encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.usize.decode(reader), Island.ownedVec(Island.string).decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function reordered(): string[] {
+	const s4: unknown = Vec.new() satisfies unknown;
+	const held2: Tag = Tag.make("b");
+	let s2!: Tag;
+	let s3!: Tag;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			const held: Tag = Tag.make("a");
+			let s!: Tag;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					s = Tag.make("c");
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue0(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue0(held);
+						}
+					}
+				}
+			}
+			s2 = held;
+			s3 = s;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held2);
+				}
+			}
+		}
+	}
+	let row: Tag[] = Vec.made([
+		held2,
+		s2,
+		s3
+	] satisfies Tag[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground_islands::crossed_rows::Tag",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound4 = false;
+		try {
+			Vec.reverse(row);
+			const first: Tag = Vec.remove(row, IntegerCrossing.narrowHybrid(0), panicSite0);
+			{
+				let unwound3 = false;
+				try {
+					let names: string[] = Iter.collectVec(Iter.map(Vec.iter(row), Tag.name), void 0, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: false,
+						name: "alloc::string::String",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					Vec.push(names, Tag.name(first));
+					return names;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue0(first);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue0(first);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(row);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(row);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[number | bigint, string[]]] = [seenTwice([
+		"x",
+		"y",
+		"z"
+	] satisfies string[])] satisfies [[number | bigint, string[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, string[]]>([Usize.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number | bigint, string[]]] = [seenTwice([] satisfies string[])] satisfies [[number | bigint, string[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, string[]]>([Usize.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string[]] = [reordered()] satisfies [string[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

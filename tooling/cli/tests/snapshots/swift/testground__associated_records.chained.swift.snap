@@ -1,0 +1,803 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.associated_records {
+    public enum chained {
+        public protocol Writer {
+            associatedtype Value
+
+            associatedtype _Associated259_Error
+
+            associatedtype _Associated259_ErrorBound0: RydshiftMirror.DebugWitness where _Associated259_ErrorBound0.Value == Self._Associated259_Error
+
+            associatedtype _Associated260_Sequence
+
+            associatedtype _Associated260_SequenceBound0: crate.associated_records.chained.SequenceWriter where _Associated260_SequenceBound0.Value == Self._Associated260_Sequence, _Associated260_SequenceBound0._Associated263_Error == Self._Associated259_Error
+
+            static func _drop_Associated259_Error(_ param0: _Associated259_Error) throws(RydshiftMirror.Panic) -> ()
+
+            static func _drop_Associated260_Sequence(_ param0: _Associated260_Sequence) throws(RydshiftMirror.Panic) -> ()
+
+            static func begin(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated260_Sequence
+        }
+
+        public enum Writer__Associated259_Error_Glue<Witness: Writer>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated259_Error
+
+            public static func drop(_ value: Witness._Associated259_Error) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated259_Error(value)
+            }
+        }
+
+        public enum Writer__Associated260_Sequence_Glue<Witness: Writer>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated260_Sequence
+
+            public static func drop(_ value: Witness._Associated260_Sequence) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated260_Sequence(value)
+            }
+        }
+
+        public protocol Object_Writer<_Associated259_Error, _Associated260_Sequence>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated259_Error
+
+            associatedtype _Associated260_Sequence
+
+            associatedtype _Associated259_ErrorBound0: RydshiftMirror.DebugWitness where _Associated259_ErrorBound0.Value == _Associated259_Error
+
+            associatedtype _Associated260_SequenceBound0: crate.associated_records.chained.SequenceWriter where _Associated260_SequenceBound0.Value == _Associated260_Sequence, _Associated260_SequenceBound0._Associated263_Error == _Associated259_Error
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Writer {
+            public struct Boxed<ObjectImplWitness: crate.associated_records.chained.Writer>: Object_Writer {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated259_Error = ObjectImplWitness._Associated259_Error
+
+                public typealias _Associated260_Sequence = ObjectImplWitness._Associated260_Sequence
+
+                public typealias _Associated259_ErrorBound0 = ObjectImplWitness._Associated259_ErrorBound0
+
+                public typealias _Associated260_SequenceBound0 = ObjectImplWitness._Associated260_SequenceBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_records.chained.Writer>: Object_Writer {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated259_Error = ObjectImplWitness._Associated259_Error
+
+                public typealias _Associated260_Sequence = ObjectImplWitness._Associated260_Sequence
+
+                public typealias _Associated259_ErrorBound0 = ObjectImplWitness._Associated259_ErrorBound0
+
+                public typealias _Associated260_SequenceBound0 = ObjectImplWitness._Associated260_SequenceBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_records.chained.Writer>: Object_Writer {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated259_Error = ObjectImplWitness._Associated259_Error
+
+                public typealias _Associated260_Sequence = ObjectImplWitness._Associated260_Sequence
+
+                public typealias _Associated259_ErrorBound0 = ObjectImplWitness._Associated259_ErrorBound0
+
+                public typealias _Associated260_SequenceBound0 = ObjectImplWitness._Associated260_SequenceBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedDrop1: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound1_0: crate.associated_records.chained.SequenceWriter>: crate.associated_records.chained.Writer where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedDrop1.Value == ObjectAssociated1, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound1_0.Value == ObjectAssociated1, ObjectAssociatedBound1_0._Associated263_Error == ObjectAssociated0 {
+                public typealias Value = any crate.associated_records.chained.Object_Writer<ObjectAssociated0, ObjectAssociated1>
+
+                public typealias _Associated259_Error = ObjectAssociated0
+
+                public static func _drop_Associated259_Error(_ param0: _Associated259_Error) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias _Associated259_ErrorBound0 = ObjectAssociatedBound0_0
+
+                public typealias _Associated260_Sequence = ObjectAssociated1
+
+                public static func _drop_Associated260_Sequence(_ param0: _Associated260_Sequence) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop1.drop(param0)
+                }
+
+                public typealias _Associated260_SequenceBound0 = ObjectAssociatedBound1_0
+
+                public static func begin(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated260_Sequence {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public protocol SequenceWriter {
+            associatedtype Value
+
+            associatedtype _Associated263_Error
+
+            associatedtype _Associated263_ErrorBound0: RydshiftMirror.DebugWitness where _Associated263_ErrorBound0.Value == Self._Associated263_Error
+
+            static func _drop_Associated263_Error(_ param0: _Associated263_Error) throws(RydshiftMirror.Panic) -> ()
+
+            static func element(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Self._Associated263_Error>
+        }
+
+        public enum SequenceWriter__Associated263_Error_Glue<Witness: SequenceWriter>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated263_Error
+
+            public static func drop(_ value: Witness._Associated263_Error) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated263_Error(value)
+            }
+        }
+
+        public protocol Object_SequenceWriter<_Associated263_Error>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated263_Error
+
+            associatedtype _Associated263_ErrorBound0: RydshiftMirror.DebugWitness where _Associated263_ErrorBound0.Value == _Associated263_Error
+
+            func SequenceWriter_element(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), _Associated263_Error>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_SequenceWriter {
+            public struct Boxed<ObjectImplWitness: crate.associated_records.chained.SequenceWriter>: Object_SequenceWriter {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated263_Error = ObjectImplWitness._Associated263_Error
+
+                public typealias _Associated263_ErrorBound0 = ObjectImplWitness._Associated263_ErrorBound0
+
+                public func SequenceWriter_element(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), _Associated263_Error> {
+                    return try ObjectImplWitness.element(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }), param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_records.chained.SequenceWriter>: Object_SequenceWriter {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated263_Error = ObjectImplWitness._Associated263_Error
+
+                public typealias _Associated263_ErrorBound0 = ObjectImplWitness._Associated263_ErrorBound0
+
+                public func SequenceWriter_element(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), _Associated263_Error> {
+                    return try ObjectImplWitness.element(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_records.chained.SequenceWriter>: Object_SequenceWriter {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated263_Error = ObjectImplWitness._Associated263_Error
+
+                public typealias _Associated263_ErrorBound0 = ObjectImplWitness._Associated263_ErrorBound0
+
+                public func SequenceWriter_element(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), _Associated263_Error> {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness>: crate.associated_records.chained.SequenceWriter where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.associated_records.chained.Object_SequenceWriter<ObjectAssociated0>
+
+                public typealias _Associated263_Error = ObjectAssociated0
+
+                public static func _drop_Associated263_Error(_ param0: _Associated263_Error) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias _Associated263_ErrorBound0 = ObjectAssociatedBound0_0
+
+                public static func element(_ param0: RydshiftMirror.MutRef<any crate.associated_records.chained.Object_SequenceWriter<ObjectAssociated0>>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), ObjectAssociated0> {
+                    return try param0.value.SequenceWriter_element(param1)
+                }
+            }
+        }
+
+        public protocol Counting {
+            associatedtype Value
+
+            associatedtype _Associated266_Count
+
+            associatedtype _Associated266_CountBound0: RydshiftMirror.DebugWitness where _Associated266_CountBound0.Value == Self._Associated266_Count
+
+            associatedtype Bound1: RydshiftMirror.IteratorWitness where Bound1.Value == Value, Bound1.Item == Self._Associated266_Count
+
+            static func _drop_Associated266_Count(_ param0: _Associated266_Count) throws(RydshiftMirror.Panic) -> ()
+        }
+
+        public enum Counting__Associated266_Count_Glue<Witness: Counting>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated266_Count
+
+            public static func drop(_ value: Witness._Associated266_Count) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated266_Count(value)
+            }
+        }
+
+        public protocol Object_Counting<_Associated266_Count, Item>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated266_Count
+
+            associatedtype Item
+
+            associatedtype _Associated266_CountBound0: RydshiftMirror.DebugWitness where _Associated266_CountBound0.Value == _Associated266_Count
+
+            func borrowedIterator() -> RydshiftMirror.Iter<Item>
+
+            func heldIterator() -> RydshiftMirror.Iter<Item>
+
+            func owningIterator() -> RydshiftMirror.Iter<Item>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Counting {
+            public struct Boxed<ObjectImplWitness: crate.associated_records.chained.Counting>: Object_Counting {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated266_Count = ObjectImplWitness._Associated266_Count
+
+                public typealias Item = ObjectImplWitness.Bound1.Item
+
+                public typealias _Associated266_CountBound0 = ObjectImplWitness._Associated266_CountBound0
+
+                public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Bound1.Value) -> () in
+                        self.value.value = newValue
+                    })))
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Bound1.Value) -> () in
+                        self.value.value = newValue
+                    }), reachesOwn: true))
+                }
+
+                public func owningIterator() -> RydshiftMirror.Iter<Item> {
+                    let called_closure_0: (ObjectImplWitness.Bound1.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: ObjectImplWitness.Bound1.Value) throws(RydshiftMirror.Panic) -> () in
+                        try ObjectImplWitness.Bound1._dropValue(dropped)
+                    }
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.SteppedOwning<ObjectImplWitness.Bound1>(self.value.value, called_closure_0))
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.associated_records.chained.Counting>: Object_Counting {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated266_Count = ObjectImplWitness._Associated266_Count
+
+                public typealias Item = ObjectImplWitness.Bound1.Item
+
+                public typealias _Associated266_CountBound0 = ObjectImplWitness._Associated266_CountBound0
+
+                public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(self.value))
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
+                    return RydshiftMirror.ObjectSafe(RydshiftMirror.Borrowed<ObjectImplWitness.Bound1>(self.value, reachesOwn: true))
+                }
+
+                public func owningIterator() -> RydshiftMirror.Iter<Item> {
+                    Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.associated_records.chained.Counting>: Object_Counting {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated266_Count = ObjectImplWitness._Associated266_Count
+
+                public typealias Item = ObjectImplWitness.Bound1.Item
+
+                public typealias _Associated266_CountBound0 = ObjectImplWitness._Associated266_CountBound0
+
+                public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
+                    Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
+                }
+
+                public func heldIterator() -> RydshiftMirror.Iter<Item> {
+                    Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
+                }
+
+                public func owningIterator() -> RydshiftMirror.Iter<Item> {
+                    Swift.fatalError("an iterator object used through a pointer that cannot provide its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness>: crate.associated_records.chained.Counting where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.associated_records.chained.Object_Counting<ObjectAssociated0, ObjectAssociated0>
+
+                public typealias _Associated266_Count = ObjectAssociated0
+
+                public static func _drop_Associated266_Count(_ param0: _Associated266_Count) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias _Associated266_CountBound0 = ObjectAssociatedBound0_0
+
+                public typealias Item = ObjectAssociated0
+
+                public static func _dropItem(_ param0: Item) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias Bound1 = RydshiftMirror.IteratingObject<IteratorView<ObjectAssociated0, ObjectAssociated0>>
+            }
+
+            public enum IteratorView<_Associated266_Count, Item>: RydshiftMirror.IteratorObjectView {
+                public typealias Value = any crate.associated_records.chained.Object_Counting<_Associated266_Count, Item>
+
+                public static func held(_ object: any crate.associated_records.chained.Object_Counting<_Associated266_Count, Item>) -> RydshiftMirror.Iter<Item> {
+                    return object.heldIterator()
+                }
+
+                public static func owning(_ object: any crate.associated_records.chained.Object_Counting<_Associated266_Count, Item>) -> RydshiftMirror.Iter<Item> {
+                    return object.owningIterator()
+                }
+            }
+        }
+
+        public struct Text {
+            public init() {
+            }
+        }
+
+        public struct TextSequence {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: crate.associated_records.chained.Writer {
+            public typealias Value = crate.associated_records.chained.Text
+
+            public typealias _Associated259_Error = RydshiftMirror.RustString
+
+            public typealias _Associated259_ErrorBound0 = RydshiftMirror.RustString.Debug
+
+            public static func _drop_Associated259_Error(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated260_Sequence = crate.associated_records.chained.TextSequence
+
+            public typealias _Associated260_SequenceBound0 = crate.associated_records.chained.impl1
+
+            public static func _drop_Associated260_Sequence(_ dropped: crate.associated_records.chained.TextSequence) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func begin(_ this: crate.associated_records.chained.Text) throws(RydshiftMirror.Panic) -> crate.associated_records.chained.TextSequence {
+                return crate.associated_records.chained.TextSequence((0 as Swift.UInt32))
+            }
+        }
+
+        public enum impl1: crate.associated_records.chained.SequenceWriter {
+            public typealias Value = crate.associated_records.chained.TextSequence
+
+            public typealias _Associated263_Error = RydshiftMirror.RustString
+
+            public typealias _Associated263_ErrorBound0 = RydshiftMirror.RustString.Debug
+
+            public static func _drop_Associated263_Error(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func element(_ this: RydshiftMirror.MutRef<crate.associated_records.chained.TextSequence>, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.RustString> {
+                if value == (13 as Swift.UInt32) {
+                    do {
+                        var value_1: RydshiftMirror.RustString
+                        var value_2: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this.value._0)
+                        let value_3: Swift.UInt32 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_3, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unlucky after "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                        value_1 = try RydshiftMirror.RustString.format(value_2)
+                        return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.err(value_1)
+                    }
+                }
+                do {
+                    let value_4: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.saturatingAdd(this.value._0, value)
+                    let value_5 = this
+                    value_5.value._0 = value_4
+                }
+                return RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.ok(())
+            }
+        }
+
+        public static func written<Writing, Witness1: crate.associated_records.chained.Writer, DropWriting: RydshiftMirror.DropGlue>(_ writer: Writing, _ numbers: Swift.ArraySlice<Swift.UInt32>, _ witness1: Witness1.Type, _ dropWriting: DropWriting.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), Witness1._Associated259_Error> where Witness1.Value == Writing, DropWriting.Value == Writing {
+            var live_writer: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_writer = false
+                var sequence: Witness1._Associated260_Sequence = try Witness1.begin(writer)
+                var live_sequence: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    block: for number: Swift.UInt32 in numbers {
+                        do {
+                            let called_closure_0: () -> Witness1._Associated260_Sequence = { () -> Witness1._Associated260_Sequence in
+                                return sequence
+                            }
+                            let called_closure_1: (Witness1._Associated260_Sequence) -> () = { (written: Witness1._Associated260_Sequence) -> () in
+                                sequence = written
+                            }
+                            let value: RydshiftMirror.RustResult<(), Witness1._Associated259_Error> = try Witness1._Associated260_SequenceBound0.element(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), number)
+                            if !value.isOk {
+                                if RydshiftMirror.Live.holds(live_sequence) {
+                                    live_sequence = false
+                                    try Witness1._drop_Associated260_Sequence(sequence)
+                                }
+                                if RydshiftMirror.Live.holds(live_writer) {
+                                    live_writer = false
+                                    try DropWriting.drop(writer)
+                                }
+                                return .err(value.errValue)
+                            }
+                        }
+                    }
+                    let result: RydshiftMirror.RustResult<(), Witness1._Associated259_Error> = RydshiftMirror.RustResult<(), Witness1._Associated259_Error>.ok(())
+                    if RydshiftMirror.Live.holds(live_sequence) {
+                        live_sequence = false
+                        try Witness1._drop_Associated260_Sequence(sequence)
+                    }
+                    if RydshiftMirror.Live.holds(live_writer) {
+                        live_writer = false
+                        try DropWriting.drop(writer)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_sequence) {
+                            try Witness1._drop_Associated260_Sequence(sequence)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_writer) {
+                        try DropWriting.drop(writer)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                throw panic_1
+            }
+        }
+
+        public struct Countdown {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl2: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.associated_records.chained.Countdown
+
+            public typealias Item = Swift.UInt8
+
+            public static func _dropItem(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.associated_records.chained.Countdown) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.associated_records.chained.Countdown>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> {
+                return try Self.next(&this.value)
+            }
+
+            public static func next(_ this: inout crate.associated_records.chained.Countdown) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> {
+                do {
+                    let value: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.checkedSub(this._0, (1 as Swift.UInt8))
+                    if value == nil {
+                        return nil
+                    }
+                    let value_1: Swift.UInt8 = value!
+                    this._0 = value_1
+                }
+                return Swift.Optional<Swift.UInt8>.`some`(this._0)
+            }
+        }
+
+        public enum impl3: crate.associated_records.chained.Counting {
+            public typealias Value = crate.associated_records.chained.Countdown
+
+            public typealias _Associated266_Count = Swift.UInt8
+
+            public typealias _Associated266_CountBound0 = RydshiftMirror.Integer<Swift.UInt8>.Debug
+
+            public static func _drop_Associated266_Count(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound1 = crate.associated_records.chained.impl2
+        }
+
+        public static func counts<Source, Witness1: crate.associated_records.chained.Counting, DropSource: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ source: Source, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropSource: DropSource.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1._Associated266_Count> where Witness1.Value == Source, DropSource.Value == Source, DropItem1.Value == Witness1.Bound1.Item {
+            var live_source: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let provided: RydshiftMirror.Vec<Witness1._Associated266_Count>
+                if Witness1.Bound1.owns(.collect) {
+                    live_source = false
+                    provided = try Witness1.Bound1.collect(source, RydshiftMirror.Vec<Witness1._Associated266_Count>.FromIterator<Layout0>.self, crate.associated_records.chained.drop_glue_0<Witness1._Associated266_Count, crate.associated_records.chained.Counting__Associated266_Count_Glue<Witness1>>.self, RydshiftMirror.Location(file: "tooling/testground/src/associated_records/chained.rs", line: (72 as Swift.UInt32), column: (12 as Swift.UInt32)))
+                } else {
+                    live_source = false
+                    let called_closure_0: (Source) throws(RydshiftMirror.Panic) -> () = { (dropped: Source) throws(RydshiftMirror.Panic) -> () in
+                        try DropSource.drop(dropped)
+                    }
+                    let called_closure_1: (Witness1.Bound1.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
+                        try DropItem1.drop(dropped)
+                    }
+                    provided = try RydshiftMirror.SteppedOwning<Witness1.Bound1>(source, called_closure_0).dropping(called_closure_1).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
+                }
+                let result: RydshiftMirror.Vec<Witness1._Associated266_Count> = provided
+                if RydshiftMirror.Live.holds(live_source) {
+                    live_source = false
+                    try DropSource.drop(source)
+                }
+                return result
+            } catch let panic {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_source) {
+                        try DropSource.drop(source)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                throw panic
+            }
+        }
+
+        public static func chained_equalities() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.associated_records.chained.written(crate.associated_records.chained.Text(), [(1 as Swift.UInt32), (2 as Swift.UInt32)][...], crate.associated_records.chained.impl0.self, RydshiftMirror.NoGlue<crate.associated_records.chained.Text>.self)
+                let value_1: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = temporary
+                let temporary_1: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = try crate.associated_records.chained.written(crate.associated_records.chained.Text(), [(5 as Swift.UInt32), (13 as Swift.UInt32)][...], crate.associated_records.chained.impl0.self, RydshiftMirror.NoGlue<crate.associated_records.chained.Text>.self)
+                let args: (RydshiftMirror.RustResult<(), RydshiftMirror.RustString>, RydshiftMirror.RustResult<(), RydshiftMirror.RustString>) = (value_1, temporary_1)
+                let value_2: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.Debug<RydshiftMirror.Unit.Debug, RydshiftMirror.RustString.Debug>.fmt(value_2, formatter)
+                }
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_3: RydshiftMirror.RustResult<(), RydshiftMirror.RustString> = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<(), RydshiftMirror.RustString>.Debug<RydshiftMirror.Unit.Debug, RydshiftMirror.RustString.Debug>.fmt(value_3, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_5: RydshiftMirror.Arguments
+                let temporary_2: RydshiftMirror.Vec<Swift.UInt8> = try crate.associated_records.chained.counts(crate.associated_records.chained.Countdown((3 as Swift.UInt8)), crate.associated_records.chained.impl3.self, RydshiftMirror.TableItems.Of<crate.associated_records.chained._Layout0>.self, RydshiftMirror.NoGlue<crate.associated_records.chained.Countdown>.self, RydshiftMirror.NoGlue<Swift.UInt8>.self)
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.Tuple1(temporary_2)
+                let value_6: RydshiftMirror.Vec<Swift.UInt8> = args_2._0
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_6, formatter_2)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_5)
+            }
+            return
+        }
+
+        public enum drop_glue_0<Projected0, DropProjected0: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropProjected0.Value == Projected0 {
+            public typealias Value = RydshiftMirror.Vec<Projected0>
+
+            public static func drop(_ value: RydshiftMirror.Vec<Projected0>) throws(RydshiftMirror.Panic) -> () {
+                let called_closure_0: (Projected0) throws(RydshiftMirror.Panic) -> () = { (element: Projected0) throws(RydshiftMirror.Panic) -> () in
+                    try DropProjected0.drop(element)
+                }
+                try RydshiftMirror.Panics.dropAll(value.elements, called_closure_0)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (1 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("u8")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 2823067676338150437, high: 14965850988436846767)
+            }
+        }
+    }
+}

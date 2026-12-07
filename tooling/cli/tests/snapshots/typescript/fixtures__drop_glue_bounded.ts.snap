@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, F64, Char, Str, RustString, Fmt, Destructor, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Range, fieldRef, RefRecord, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, RangeType, Ref, FormatterType, RustStringType, ReverseType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_glue_bounded.rs", 42, 25);
 function dropGlue0<T>(value: Guard<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
@@ -69,7 +69,7 @@ function dropGlue2<T>(value: Holder<T>, drop0?: (value: T) => void): void {
 function dropGlue4(value: Noisy): void {
 	drop_4(value);
 }
-function dropGlue5(value: Range<Noisy>): void {
+function dropGlue5(value: RangeType<Noisy>): void {
 	let failure!: unknown;
 	try {
 		dropGlue4(value.start);
@@ -99,10 +99,10 @@ function dropGlue9(value: Guard<number>[]): void {
 		dropGlue8(element);
 	});
 }
-function dropGlue11(value: Guard<RustString>): void {
+function dropGlue11(value: Guard<RustStringType>): void {
 	drop(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue10(value: Holder<RustString>): void {
+function dropGlue10(value: Holder<RustStringType>): void {
 	let failure!: unknown;
 	try {
 		dropGlue1(value.fixed);
@@ -130,11 +130,11 @@ function dropGlue14(value: Pair<string, number>): void {
 export type Guard<T> = {
 	0: T;
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	}];
 };
 export function drop<T>(self: Guard<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): undefined {
 	let v!: Arguments;
 	const args: [T] = [self[0]] satisfies [T];
@@ -153,8 +153,14 @@ export function drop<T>(self: Guard<T>, dictionary1: {
 	print(v);
 	return;
 }
-export function describe(self: number): RustString {
-	let v!: RustString;
+export type DescribeRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type DescribeObjectRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export function describe(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -179,35 +185,29 @@ export type Pair<
 	first: A;
 	second: B;
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: B, formatter: Formatter): unknown;
+		"fmt"(value: B, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}, DynBound<B, {
-		"describe"(arg0: B, caller0?: Location): RustString;
-	}, {
-		"describe"(arg0: B, caller0?: Location): RustString;
-	}>, {
-		"fmt"(value: A, formatter: Formatter): unknown;
+	}, DynBound<B, DescribeObjectRecord<B>, DescribeRecord<B>>, {
+		"fmt"(value: A, formatter: FormatterType): unknown;
 	}];
 };
 export function drop_2<
 	B,
 	A
 >(self: Pair<A, B>, dictionary2: {
-	"fmt"(value: B, formatter: Formatter): unknown;
+	"fmt"(value: B, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary3: {
-	"describe"(arg0: B, caller0?: Location): RustString;
-}, dictionary4: {
-	"fmt"(value: A, formatter: Formatter): unknown;
+}, dictionary3: DescribeRecord<B>, dictionary4: {
+	"fmt"(value: A, formatter: FormatterType): unknown;
 }, drop0?: (value: B) => void, drop1?: (value: A) => void): undefined {
 	let v!: Arguments;
-	const args: [A, B, RustString] = [
+	const args: [A, B, RustStringType] = [
 		self.first,
 		self.second,
 		dictionary3.describe(self.second, panicSite0)
-	] satisfies [A, B, RustString];
+	] satisfies [A, B, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], dictionary4.fmt),
 		Fmt.arg(args[1], dictionary2.fmt),
@@ -259,7 +259,7 @@ export function drop_2<
 export type Slot<T> = {
 	readonly tag: "Empty";
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}];
@@ -267,13 +267,13 @@ export type Slot<T> = {
 	readonly tag: "Full";
 	0: T;
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}];
 };
 export function drop_3<T>(self: Slot<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -331,7 +331,7 @@ export function drop_4(self: Noisy): undefined {
 	return;
 }
 function genericGuard<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
@@ -381,11 +381,11 @@ function genericGuard<T>(value: T, dictionary1: {
 	}
 }
 function genericHolder<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Holder<T> {
 	let live = true;
 	{
@@ -498,7 +498,7 @@ function genericHolder<T>(value: T, dictionary1: {
 		}
 	}
 }
-function reversed(wrapped: Reverse<Noisy>): number {
+function reversed(wrapped: ReverseType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -539,7 +539,7 @@ function reversed(wrapped: Reverse<Noisy>): number {
 		}
 	}
 }
-function destructured(wrapped: Reverse<Noisy>): number {
+function destructured(wrapped: ReverseType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -581,7 +581,7 @@ function destructured(wrapped: Reverse<Noisy>): number {
 		}
 	}
 }
-function rangeStart(range: Range<Noisy>): number {
+function rangeStart(range: RangeType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -669,11 +669,12 @@ export function main(): undefined {
 		}
 	}
 	genericGuard<string>("x", Char.Display);
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_88216), dropGlue8, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_90805), dropGlue8, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_glue_bounded::Guard<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -684,7 +685,7 @@ export function main(): undefined {
 		try {
 			live = false;
 			dropGlue9(guards);
-			const holder: Holder<RustString> = genericHolder<RustString>(RustString.from("own"), RustString.Display, RustString.Clone);
+			const holder: Holder<RustStringType> = genericHolder<RustStringType>(RustString.from("own"), RustString.Display, RustString.Clone);
 			let live2 = true;
 			{
 				let unwound7 = false;
@@ -710,6 +711,7 @@ export function main(): undefined {
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "i32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -865,15 +867,15 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl1 = { describe: (arg0: number, caller0?: Location) => {
+export const impl1 = { describe: (arg0: number, caller0?: LocationType): RustStringType => {
 	return describe(arg0);
 } };
-const pointed$[crate]_88216: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
+const pointed$[crate]_90805: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
 		0: argument0,
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:88216", pointed$[crate]_88216);
+Island.registerValue("[crate]:90805", pointed$[crate]_90805);

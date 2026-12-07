@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -366,6 +366,10 @@ extension crate.program_values {
 
             public typealias A = crate.program_values.Adder
 
+            public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
+                return try Self.sum(items, witness1)
+            }
+
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ items: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
                 var live_items: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -408,16 +412,20 @@ extension crate.program_values {
 
             public typealias A = crate.program_values.Adder
 
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
+                return try Self.fromIter(items, witness1)
+            }
+
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ items: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
                 var live_items: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let provided: crate.program_values.Adder
                     if Witness1.IntoIterBound0.owns(.sum) {
                         live_items = false
-                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(items), crate.program_values.conversions.impl3.self, RydshiftMirror.NoGlue<crate.program_values.Adder>.self, RydshiftMirror.Location(file: "tooling/testground/src/program_values/conversions.rs", line: (103 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(items), crate.program_values.conversions.impl3.self, RydshiftMirror.NoGlue<crate.program_values.Adder>.self, RydshiftMirror.StdLocations.current.iterators.sumSum)
                     } else {
                         live_items = false
-                        provided = try crate.program_values.conversions.impl3.sum(try Witness1.intoIter(items), Witness1.IntoIterBound0.self)
+                        provided = try crate.program_values.conversions.impl3.sum(try Witness1.intoIter(items), Witness1.IntoIterBound0.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
                     }
                     let result: crate.program_values.Adder = provided
                     if RydshiftMirror.Live.holds(live_items) {
@@ -446,7 +454,7 @@ extension crate.program_values {
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary = .`some`(try Witness2.sum(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.IteratingAs<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.Elements<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>>.self))
+                    temporary = .`some`(try Witness2.sum(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.IteratingAs<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.Elements<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum))
                     let result: Swift.UInt32 = try temporary!.call((1 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/testground/src/program_values/conversions.rs", line: (108 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     if case .`some`(let dropped) = temporary {
                         temporary = nil
@@ -493,7 +501,7 @@ extension crate.program_values {
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.drop()
                     }
-                    temporary = .`some`(try Witness2.fromIter(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.Elements<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>>>.self))
+                    temporary = .`some`(try Witness2.fromIter(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.Elements<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter))
                     let result: Swift.UInt32 = try temporary!.call((1 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/testground/src/program_values/conversions.rs", line: (112 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     if case .`some`(let dropped) = temporary {
                         temporary = nil

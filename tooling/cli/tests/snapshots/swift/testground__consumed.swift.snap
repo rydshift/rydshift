@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -87,6 +87,10 @@ extension crate {
 
             public typealias A = Swift.UInt
 
+            public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.consumed.First where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.sum(iter, witness1)
+            }
+
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.consumed.First where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var iter_1: I = iter
                 var live_iter_1: Swift.Bool = true
@@ -132,6 +136,10 @@ extension crate {
 
             public typealias A = crate.kit.Loud
 
+            public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.consumed.First where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
+                return try Self.sum(iter, witness1)
+            }
+
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.consumed.First where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
                 var live_iter: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -176,6 +184,10 @@ extension crate {
             public typealias Value = crate.consumed.Checked
 
             public typealias A = Swift.UInt
+
+            public static func product<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.consumed.Checked where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.product(iter, witness1)
+            }
 
             public static func product<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.consumed.Checked where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var live_iter: Swift.Bool = true
@@ -289,7 +301,7 @@ extension crate {
             var live_names: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_names = false
-                let result: S = try Witness1.sum(try crate.consumed.lengths(names), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self)
+                let result: S = try Witness1.sum(try crate.consumed.lengths(names), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
                 if RydshiftMirror.Live.holds(live_names) {
                     live_names = false
                     let called_closure_0: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (element: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
@@ -316,7 +328,7 @@ extension crate {
             var live_names: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_names = false
-                let result: P = try Witness1.product(try crate.consumed.lengths(names), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self)
+                let result: P = try Witness1.product(try crate.consumed.lengths(names), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self, at: RydshiftMirror.StdLocations.current.iterators.productProduct)
                 if RydshiftMirror.Live.holds(live_names) {
                     live_names = false
                     let called_closure_0: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (element: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
@@ -348,7 +360,7 @@ extension crate {
                 try value.drop()
             }
             let total: Swift.UInt = try RydshiftMirror.Panics.withCleanup(called_closure_0, called_closure_1)
-            let first: crate.consumed.First = try crate.consumed.impl2.sum(try crate.consumed.lengths(try crate.consumed.louds([RydshiftMirror.Str("xy"), RydshiftMirror.Str("z"), RydshiftMirror.Str("uvw")][...])), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self)
+            let first: crate.consumed.First = try crate.consumed.impl2.sum(try crate.consumed.lengths(try crate.consumed.louds([RydshiftMirror.Str("xy"), RydshiftMirror.Str("z"), RydshiftMirror.Str("uvw")][...])), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
             let bound: crate.consumed.First = try crate.consumed.summed(try crate.consumed.louds([RydshiftMirror.Str("p"), RydshiftMirror.Str("qr"), RydshiftMirror.Str("s")][...]), crate.consumed.impl2.self, RydshiftMirror.NoGlue<crate.consumed.First>.self)
             let std_bound: Swift.UInt = try crate.consumed.summed(try crate.consumed.louds([RydshiftMirror.Str("k"), RydshiftMirror.Str("lm")][...]), RydshiftMirror.IntegerSum<RydshiftMirror.Integer<Swift.UInt>.Add>.self, RydshiftMirror.NoGlue<Swift.UInt>.self)
             do {
@@ -405,11 +417,11 @@ extension crate {
                     throw panic
                 }
             }
-            let names: crate.consumed.First = try crate.consumed.impl2.sum(RydshiftMirror.SteppedOwning<crate.consumed.impl0>(operand_8!, called_closure_6).dropping(called_closure_7).map(called_closure_8), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self)
+            let names: crate.consumed.First = try crate.consumed.impl2.sum(RydshiftMirror.SteppedOwning<crate.consumed.impl0>(operand_8!, called_closure_6).dropping(called_closure_7).map(called_closure_8), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
             let held: RydshiftMirror.Vec<crate.kit.Loud> = try crate.consumed.louds([RydshiftMirror.Str("one"), RydshiftMirror.Str("two")][...])
             var live_held: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let counted: crate.consumed.First = try crate.consumed.impl3.sum(RydshiftMirror.Elements(held.elements[...], .coercible), RydshiftMirror.IteratingAs<crate.kit.Loud, RydshiftMirror.Elements<crate.kit.Loud>>.self)
+                let counted: crate.consumed.First = try crate.consumed.impl3.sum(RydshiftMirror.Elements(held.elements[...], .coercible), RydshiftMirror.IteratingAs<crate.kit.Loud, RydshiftMirror.Elements<crate.kit.Loud>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
                 do {
                     var value_9: RydshiftMirror.Arguments
                     let args_2: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (product._0, names._0, counted._0, std_product)
@@ -2147,7 +2159,7 @@ extension crate {
                     throw panic
                 }
             }
-            let product: crate.consumed.Checked = try crate.consumed.impl4.product(RydshiftMirror.SteppedOwning<crate.consumed.impl0>(operand!, called_closure_0).dropping(called_closure_1).map(called_closure_2), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self)
+            let product: crate.consumed.Checked = try crate.consumed.impl4.product(RydshiftMirror.SteppedOwning<crate.consumed.impl0>(operand!, called_closure_0).dropping(called_closure_1).map(called_closure_2), RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>.self, at: RydshiftMirror.StdLocations.current.iterators.productProduct)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(product._0)

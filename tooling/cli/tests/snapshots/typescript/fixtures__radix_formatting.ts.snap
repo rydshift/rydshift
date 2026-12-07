@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, F32, F64, RustString, Fmt, print, Vec, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, FormatterType, SliceMut, RustStringType } from "@rydshift/mirror";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number, number] = [
@@ -388,7 +388,7 @@ export function main(): undefined {
 	print(v9);
 	integerExponents();
 	let v10!: Arguments;
-	const args19: [RustString] = [hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [RustString];
+	const args19: [RustStringType] = [hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [RustStringType];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -618,11 +618,11 @@ function integerExponents(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [exponents<bigint>([
+	const args7: [RustStringType] = [exponents<bigint>([
 		10n,
 		1000000n,
 		123n
-	] satisfies bigint[], U64.LowerExp)] satisfies [RustString];
+	] satisfies bigint[], U64.LowerExp)] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -639,10 +639,10 @@ function integerExponents(): undefined {
 	return;
 }
 function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
-		let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -670,18 +670,19 @@ function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ", { borrow: (value: RustString) => {
+	}), " ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
 function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
-		let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -709,10 +710,11 @@ function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ", { borrow: (value: RustString) => {
+	}), " ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import RydshiftIsland_fixtures_islands
@@ -9,9 +9,9 @@ extension crate {
         public static func roomy() throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<()>, RydshiftMirror.RustString) {
             let writer = RydshiftMirror.Island.begin()
             let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_16()
+                rydshift_lib_fixtures_islands_island_1045()
             }
-            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
             let value: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<()>, RydshiftMirror.RustString) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32), RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u8), RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.unit), RydshiftMirror.IslandCodecs.string).decode(&reader)
             try reader.finish()
             return value
@@ -22,9 +22,9 @@ extension crate {
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32).encode(words, &writer)
             try RydshiftMirror.IslandCodecs.string.encode(text, &writer)
             let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_17()
+                rydshift_lib_fixtures_islands_island_1046()
             }
-            var reader = try RydshiftMirror.Island.send(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
             let value: (Swift.UInt64, Swift.UInt64) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.u64, RydshiftMirror.IslandCodecs.u64).decode(&reader)
             try reader.finish()
             return value
@@ -39,9 +39,9 @@ extension crate {
                 _ = text.replace(with: try RydshiftMirror.IslandCodecs.string.decode(&changed))
             }
             let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_18()
+                rydshift_lib_fixtures_islands_island_1047()
             }
-            var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), writer, called_closure_0, receive)
+            var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
             let value: (Swift.UInt64, Swift.UInt64) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.u64, RydshiftMirror.IslandCodecs.u64).decode(&reader)
             try reader.finish()
             return value

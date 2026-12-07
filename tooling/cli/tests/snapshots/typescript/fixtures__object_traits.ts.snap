@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, SliceMut, SortLayout } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, SliceMut, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/object_traits.rs", 45, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/object_traits.rs", 45, 26);
 const panicSite2 = Location.at("tooling/fixtures/src/object_traits.rs", 45, 9);
@@ -11,16 +11,16 @@ const panicSite3 = Location.at("tooling/fixtures/src/object_traits.rs", 90, 9);
 const panicSite4 = Location.at("tooling/fixtures/src/object_traits.rs", 98, 9);
 const panicSite5 = Location.at("tooling/fixtures/src/object_traits.rs", 111, 11);
 const panicSite6 = Location.at("tooling/fixtures/src/object_traits.rs", 127, 55);
-function dropGlue0(value: Dyn<{
-	"get"(arg0: unknown, caller0?: Location): number;
-	"count"(arg0: unknown, caller0?: Location): number | bigint;
+function dropGlue0(value: DynType<{
+	"get"(arg0: unknown, caller0?: LocationType): number;
+	"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 } & {
 	readonly Source: {
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -28,16 +28,16 @@ function dropGlue0(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue1(value: Dyn<{
-	"area"(arg0: unknown, caller0?: Location): number;
-	"name"(arg0: unknown, caller0?: Location): RustString;
+function dropGlue1(value: DynType<{
+	"area"(arg0: unknown, caller0?: LocationType): number;
+	"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 } & {
 	readonly Shape: {
-		"area"(arg0: unknown, caller0?: Location): number;
-		"name"(arg0: unknown, caller0?: Location): RustString;
+		"area"(arg0: unknown, caller0?: LocationType): number;
+		"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -45,18 +45,26 @@ function dropGlue1(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"get"(arg0: Self, caller0?: LocationType): Associated0;
+	"count"(arg0: Self, caller0?: LocationType): number | bigint;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"get"(arg0: Self, caller0?: LocationType): Associated0;
+	"count"(arg0: Self, caller0?: LocationType): number | bigint;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 export function count<
 	Self,
 	Associated0 = unknown
->(self: Self, dictionary1: DynBound<Self, {
-	"get"(arg0: Self, caller0?: Location): Associated0;
-	"count"(arg0: Self, caller0?: Location): number | bigint;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, {
-	"get"(arg0: Self, caller0?: Location): Associated0;
-	"count"(arg0: Self, caller0?: Location): number | bigint;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}>, drop0?: (value: Self) => void): number | bigint {
+>(self: Self, dictionary1: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>, drop0?: (value: Self) => void): number | bigint {
 	return 1;
 }
 type One = {};
@@ -64,27 +72,32 @@ export function get(self: One): number {
 	return 1;
 }
 type Words = {
-	0: RustString[];
+	0: RustStringType[];
 };
-export function get2(self: Words): RustString {
-	return RustString.joinBorrowed(self[0], " ", { borrow: (value: RustString) => {
+export function get2(self: Words): RustStringType {
+	return RustString.joinBorrowed(self[0], " ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
 export function count2(self: Words): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
 }
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self, caller0?: LocationType): number;
+	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
+		readonly into: (value: T, at?: LocationType) => number;
+	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: T) => void): number;
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self, caller0?: LocationType): number;
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
+};
 export function scaled<
 	Self,
 	T
->(self: Self, by: T, dictionary1: {
-	"area"(arg0: Self, caller0?: Location): number;
-	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly into: (value: T, at?: Location) => number;
-	}, required0: SortLayout, caller0?: Location, drop1?: (value: T) => void): number;
-	"name"(arg0: Self, caller0?: Location): RustString;
-}, dictionary3: {
-	readonly into: (value: T, at?: Location) => number;
+>(self: Self, by: T, dictionary1: ShapeRecord<Self>, dictionary3: {
+	readonly into: (value: T, at?: LocationType) => number;
 }, drop0?: (value: Self) => void, drop1?: (value: T) => void): number {
 	let live = true;
 	{
@@ -114,21 +127,48 @@ export function scaled<
 		}
 	}
 }
-export function name<Self>(self: Self, dictionary1: DynBound<Self, {
-	"area"(arg0: Self, caller0?: Location): number;
-	"name"(arg0: Self, caller0?: Location): RustString;
-}, {
-	"area"(arg0: Self, caller0?: Location): number;
-	"scaled"<T>(arg0: Self, arg1: T, dictionary3: {
-		readonly into: (value: T, at?: Location) => number;
-	}, required0: SortLayout, caller0?: Location, drop1?: (value: T) => void): number;
-	"name"(arg0: Self, caller0?: Location): RustString;
-}>, drop0?: (value: Self) => void): RustString {
+export function name<Self>(self: Self, dictionary1: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
 	return RustString.from("shape");
 }
+export type ParentRecord<
+	Self,
+	Value,
+	Associated0
+> = {
+	"parent"(arg0: Self, arg1: Value): Associated0;
+	readonly Answer_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ParentObjectRecord<
+	Self,
+	Value,
+	Associated0
+> = {
+	"parent"(arg0: Self, arg1: Value): Associated0;
+	readonly Answer_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ChildRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parent: DynBound<Self, {
+		"parent"(arg0: Self, arg1: number): RustStringType;
+		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
+	}, {
+		"parent"(arg0: Self, arg1: number): RustStringType;
+		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
+	}>;
+};
+export type ChildObjectRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parent: DynBound<Self, {
+		"parent"(arg0: Self, arg1: number): RustStringType;
+		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
+	}, {
+		"parent"(arg0: Self, arg1: number): RustStringType;
+		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
+	}>;
+};
 type Family = {};
-export function parent(self: Family, value: number): RustString {
-	let v!: RustString;
+export function parent(self: Family, value: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -151,17 +191,17 @@ export function child(self: Family): string {
 }
 function inheritedObjectMembers(): undefined {
 	const vt = impl3(impl2);
-	const child2: Dyn<{
+	const child2: DynType<{
 		"child"(arg0: unknown): string;
 	} & {
 		readonly Child: {
 			"child"(arg0: unknown): string;
 		};
 		readonly Parent: {
-			"parent"(arg0: unknown, arg1: number): RustString;
+			"parent"(arg0: unknown, arg1: number): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -171,6 +211,7 @@ function inheritedObjectMembers(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::object_traits::Family",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -182,36 +223,36 @@ function inheritedObjectMembers(): undefined {
 		}
 	};
 	let v!: Arguments;
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"child"(arg0: unknown): string;
 	} & {
 		readonly Child: {
 			"child"(arg0: unknown): string;
 		};
 		readonly Parent: {
-			"parent"(arg0: unknown, arg1: number): RustString;
+			"parent"(arg0: unknown, arg1: number): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(child2);
 	const s: string = dyn.vtable.child(dyn.data);
-	const dyn2: Dyn<{
+	const dyn2: DynType<{
 		"child"(arg0: unknown): string;
 	} & {
 		readonly Child: {
 			"child"(arg0: unknown): string;
 		};
 		readonly Parent: {
-			"parent"(arg0: unknown, arg1: number): RustString;
+			"parent"(arg0: unknown, arg1: number): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(child2);
-	const args: [string, RustString] = [s, dyn2.vtable.Parent.parent(dyn2.data, 7)] satisfies [string, RustString];
+	const args: [string, RustStringType] = [s, dyn2.vtable.Parent.parent(dyn2.data, 7)] satisfies [string, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -240,14 +281,14 @@ function inheritedObjectMembers(): undefined {
 	}]);
 	print(v);
 	const dyn3 = child2;
-	const parent2: Dyn<{
-		"parent"(arg0: unknown, arg1: number): RustString;
+	const parent2: DynType<{
+		"parent"(arg0: unknown, arg1: number): RustStringType;
 	} & {
 		readonly Parent: {
-			"parent"(arg0: unknown, arg1: number): RustString;
+			"parent"(arg0: unknown, arg1: number): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Dyn.viewed(dyn3, {
@@ -255,18 +296,18 @@ function inheritedObjectMembers(): undefined {
 		...dyn3.vtable.Parent
 	});
 	let v2!: Arguments;
-	const dyn4: Dyn<{
-		"parent"(arg0: unknown, arg1: number): RustString;
+	const dyn4: DynType<{
+		"parent"(arg0: unknown, arg1: number): RustStringType;
 	} & {
 		readonly Parent: {
-			"parent"(arg0: unknown, arg1: number): RustString;
+			"parent"(arg0: unknown, arg1: number): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(parent2);
-	const args3: [RustString] = [dyn4.vtable.parent(dyn4.data, 8)] satisfies [RustString];
+	const args3: [RustStringType] = [dyn4.vtable.parent(dyn4.data, 8)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["upcast ", "\n"], args4, [{
 		arg: 0,
@@ -294,88 +335,79 @@ type Circle = {
 export function area2(self: Circle): number {
 	return U32.mul(U32.mul(3, self[0], panicSite4), self[0], panicSite4);
 }
-export function name2(self: Circle): RustString {
+export function name2(self: Circle): RustStringType {
 	return RustString.from("circle");
 }
-function total(sources: Dyn<{
-	"get"(arg0: unknown, caller0?: Location): number;
-	"count"(arg0: unknown, caller0?: Location): number | bigint;
+function total(sources: DynType<{
+	"get"(arg0: unknown, caller0?: LocationType): number;
+	"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 } & {
 	readonly Source: {
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>[] | SliceMut<Dyn<{
-	"get"(arg0: unknown, caller0?: Location): number;
-	"count"(arg0: unknown, caller0?: Location): number | bigint;
+}>[] | SliceMut<DynType<{
+	"get"(arg0: unknown, caller0?: LocationType): number;
+	"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 } & {
 	readonly Source: {
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): number {
-	return Iter.sum(Iter.map(Vec.iter(sources), (source: Dyn<{
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+	return Iter.sum(Iter.map(Vec.iter(sources), (source: DynType<{
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown, caller0?: Location): number;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+			"get"(arg0: unknown, caller0?: LocationType): number;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>): number => {
-		const dyn: Dyn<{
-			"get"(arg0: unknown, caller0?: Location): number;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+		const dyn: DynType<{
+			"get"(arg0: unknown, caller0?: LocationType): number;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		} & {
 			readonly Source: {
-				"get"(arg0: unknown, caller0?: Location): number;
-				"count"(arg0: unknown, caller0?: Location): number | bigint;
+				"get"(arg0: unknown, caller0?: LocationType): number;
+				"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(source);
 		return U32.cast(dyn.vtable.get(dyn.data, void 0), "u8");
 	}), U32);
 }
-function genericArea<T>(shape: T, dictionary1: DynBound<T, {
-	"area"(arg0: T, caller0?: Location): number;
-	"name"(arg0: T, caller0?: Location): RustString;
-}, {
-	"area"(arg0: T, caller0?: Location): number;
-	"scaled"<T_>(arg0: T, arg1: T_, dictionary3: {
-		readonly into: (value: T_, at?: Location) => number;
-	}, required0: SortLayout, caller0?: Location, drop1?: (value: T_) => void): number;
-	"name"(arg0: T, caller0?: Location): RustString;
-}>, drop0?: (value: T) => void): number {
+function genericArea<T>(shape: T, dictionary1: DynBound<T, ShapeObjectRecord<T>, ShapeRecord<T>>, drop0?: (value: T) => void): number {
 	return dictionary1.area(shape, panicSite5);
 }
 export function main(): undefined {
 	inheritedObjectMembers();
 	const vt = impl0;
-	const one: Dyn<{
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+	const one: DynType<{
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown, caller0?: Location): number;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+			"get"(arg0: unknown, caller0?: LocationType): number;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -385,6 +417,7 @@ export function main(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::object_traits::One",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -395,30 +428,30 @@ export function main(): undefined {
 		}
 	};
 	let v!: Arguments;
-	const dyn: Dyn<{
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+	const dyn: DynType<{
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown, caller0?: Location): number;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+			"get"(arg0: unknown, caller0?: LocationType): number;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(one);
 	const s: number = dyn.vtable.get(dyn.data, void 0);
-	const dyn2: Dyn<{
-		"get"(arg0: unknown, caller0?: Location): number;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+	const dyn2: DynType<{
+		"get"(arg0: unknown, caller0?: LocationType): number;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown, caller0?: Location): number;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+			"get"(arg0: unknown, caller0?: LocationType): number;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(one);
@@ -451,20 +484,20 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const vt2 = impl1;
-	const words: Dyn<{
-		"get"(arg0: unknown, caller0?: Location): RustString;
-		"count"(arg0: unknown, caller0?: Location): number | bigint;
+	const words: DynType<{
+		"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+		"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 	} & {
 		readonly Source: {
-			"get"(arg0: unknown, caller0?: Location): RustString;
-			"count"(arg0: unknown, caller0?: Location): number | bigint;
+			"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+			"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
-		data: { 0: Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustString[], {
+		data: { 0: Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustStringType[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -475,6 +508,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -490,6 +524,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures::object_traits::Words",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -503,34 +538,34 @@ export function main(): undefined {
 		let unwound5 = false;
 		try {
 			let v2!: Arguments;
-			const dyn3: Dyn<{
-				"get"(arg0: unknown, caller0?: Location): RustString;
-				"count"(arg0: unknown, caller0?: Location): number | bigint;
+			const dyn3: DynType<{
+				"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+				"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 			} & {
 				readonly Source: {
-					"get"(arg0: unknown, caller0?: Location): RustString;
-					"count"(arg0: unknown, caller0?: Location): number | bigint;
+					"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+					"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(words);
-			const s2: RustString = dyn3.vtable.get(dyn3.data, void 0);
-			const dyn4: Dyn<{
-				"get"(arg0: unknown, caller0?: Location): RustString;
-				"count"(arg0: unknown, caller0?: Location): number | bigint;
+			const s2: RustStringType = dyn3.vtable.get(dyn3.data, void 0);
+			const dyn4: DynType<{
+				"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+				"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 			} & {
 				readonly Source: {
-					"get"(arg0: unknown, caller0?: Location): RustString;
-					"count"(arg0: unknown, caller0?: Location): number | bigint;
+					"get"(arg0: unknown, caller0?: LocationType): RustStringType;
+					"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(words);
-			const args3: [RustString, number | bigint] = [s2, dyn4.vtable.count(dyn4.data, void 0)] satisfies [RustString, number | bigint];
+			const args3: [RustStringType, number | bigint] = [s2, dyn4.vtable.count(dyn4.data, void 0)] satisfies [RustStringType, number | bigint];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -558,16 +593,16 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			let tmp!: Dyn<{
-				"get"(arg0: unknown, caller0?: Location): number;
-				"count"(arg0: unknown, caller0?: Location): number | bigint;
+			let tmp!: DynType<{
+				"get"(arg0: unknown, caller0?: LocationType): number;
+				"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 			} & {
 				readonly Source: {
-					"get"(arg0: unknown, caller0?: Location): number;
-					"count"(arg0: unknown, caller0?: Location): number | bigint;
+					"get"(arg0: unknown, caller0?: LocationType): number;
+					"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[] | undefined;
@@ -576,16 +611,16 @@ export function main(): undefined {
 				try {
 					let v3!: Arguments;
 					const vt3 = impl0;
-					const held: Dyn<{
-						"get"(arg0: unknown, caller0?: Location): number;
-						"count"(arg0: unknown, caller0?: Location): number | bigint;
+					const held: DynType<{
+						"get"(arg0: unknown, caller0?: LocationType): number;
+						"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 					} & {
 						readonly Source: {
-							"get"(arg0: unknown, caller0?: Location): number;
-							"count"(arg0: unknown, caller0?: Location): number | bigint;
+							"get"(arg0: unknown, caller0?: LocationType): number;
+							"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -595,6 +630,7 @@ export function main(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures::object_traits::One",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -604,16 +640,16 @@ export function main(): undefined {
 							Source: vt3
 						}
 					};
-					let s3!: Dyn<{
-						"get"(arg0: unknown, caller0?: Location): number;
-						"count"(arg0: unknown, caller0?: Location): number | bigint;
+					let s3!: DynType<{
+						"get"(arg0: unknown, caller0?: LocationType): number;
+						"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 					} & {
 						readonly Source: {
-							"get"(arg0: unknown, caller0?: Location): number;
-							"count"(arg0: unknown, caller0?: Location): number | bigint;
+							"get"(arg0: unknown, caller0?: LocationType): number;
+							"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
@@ -629,6 +665,7 @@ export function main(): undefined {
 									align: 1,
 									copy: false,
 									freeze: true,
+									dropFree: true,
 									name: "fixtures::object_traits::One",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -655,28 +692,28 @@ export function main(): undefined {
 							}
 						}
 					}
-					const t: Dyn<{
-						"get"(arg0: unknown, caller0?: Location): number;
-						"count"(arg0: unknown, caller0?: Location): number | bigint;
+					const t: DynType<{
+						"get"(arg0: unknown, caller0?: LocationType): number;
+						"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 					} & {
 						readonly Source: {
-							"get"(arg0: unknown, caller0?: Location): number;
-							"count"(arg0: unknown, caller0?: Location): number | bigint;
+							"get"(arg0: unknown, caller0?: LocationType): number;
+							"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>[] = [held, s3] satisfies Dyn<{
-						"get"(arg0: unknown, caller0?: Location): number;
-						"count"(arg0: unknown, caller0?: Location): number | bigint;
+					}>[] = [held, s3] satisfies DynType<{
+						"get"(arg0: unknown, caller0?: LocationType): number;
+						"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 					} & {
 						readonly Source: {
-							"get"(arg0: unknown, caller0?: Location): number;
-							"count"(arg0: unknown, caller0?: Location): number | bigint;
+							"get"(arg0: unknown, caller0?: LocationType): number;
+							"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>[];
@@ -713,16 +750,16 @@ export function main(): undefined {
 			}
 			const s5: unknown = Vec.new() satisfies unknown;
 			const vt5 = impl4;
-			const held2: Dyn<{
-				"area"(arg0: unknown, caller0?: Location): number;
-				"name"(arg0: unknown, caller0?: Location): RustString;
+			const held2: DynType<{
+				"area"(arg0: unknown, caller0?: LocationType): number;
+				"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown, caller0?: Location): number;
-					"name"(arg0: unknown, caller0?: Location): RustString;
+					"area"(arg0: unknown, caller0?: LocationType): number;
+					"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -732,6 +769,7 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::object_traits::Square",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -741,16 +779,16 @@ export function main(): undefined {
 					Shape: vt5
 				}
 			};
-			let s4!: Dyn<{
-				"area"(arg0: unknown, caller0?: Location): number;
-				"name"(arg0: unknown, caller0?: Location): RustString;
+			let s4!: DynType<{
+				"area"(arg0: unknown, caller0?: LocationType): number;
+				"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown, caller0?: Location): number;
-					"name"(arg0: unknown, caller0?: Location): RustString;
+					"area"(arg0: unknown, caller0?: LocationType): number;
+					"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -766,6 +804,7 @@ export function main(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures::object_traits::Circle",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -792,28 +831,28 @@ export function main(): undefined {
 					}
 				}
 			}
-			const shapes: Dyn<{
-				"area"(arg0: unknown, caller0?: Location): number;
-				"name"(arg0: unknown, caller0?: Location): RustString;
+			const shapes: DynType<{
+				"area"(arg0: unknown, caller0?: LocationType): number;
+				"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown, caller0?: Location): number;
-					"name"(arg0: unknown, caller0?: Location): RustString;
+					"area"(arg0: unknown, caller0?: LocationType): number;
+					"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>[] = Vec.made([held2, s4] satisfies Dyn<{
-				"area"(arg0: unknown, caller0?: Location): number;
-				"name"(arg0: unknown, caller0?: Location): RustString;
+			}>[] = Vec.made([held2, s4] satisfies DynType<{
+				"area"(arg0: unknown, caller0?: LocationType): number;
+				"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 			} & {
 				readonly Shape: {
-					"area"(arg0: unknown, caller0?: Location): number;
-					"name"(arg0: unknown, caller0?: Location): RustString;
+					"area"(arg0: unknown, caller0?: LocationType): number;
+					"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
@@ -827,6 +866,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::boxed::Box<dyn fixtures::object_traits::Shape>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -835,48 +875,48 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					loop: for (const item of shapes) {
-						const shape: Dyn<{
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+						const shape: DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown, caller0?: Location): number;
-								"name"(arg0: unknown, caller0?: Location): RustString;
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
 						let v4!: Arguments;
-						const dyn5: Dyn<{
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+						const dyn5: DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown, caller0?: Location): number;
-								"name"(arg0: unknown, caller0?: Location): RustString;
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(shape);
-						const s6: RustString = dyn5.vtable.name(dyn5.data, void 0);
-						const dyn6: Dyn<{
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+						const s6: RustStringType = dyn5.vtable.name(dyn5.data, void 0);
+						const dyn6: DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown, caller0?: Location): number;
-								"name"(arg0: unknown, caller0?: Location): RustString;
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(shape);
-						const args7: [RustString, number] = [s6, dyn6.vtable.area(dyn6.data, void 0)] satisfies [RustString, number];
+						const args7: [RustStringType, number] = [s6, dyn6.vtable.area(dyn6.data, void 0)] satisfies [RustStringType, number];
 						const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], U32.Display.fmt)] satisfies Argument[];
 						v4 = Fmt.compose([
 							"",
@@ -906,59 +946,59 @@ export function main(): undefined {
 						print(v4);
 					}
 					let v5!: Arguments;
-					const args9: [number] = [genericArea<Dyn<{
-						"area"(arg0: unknown, caller0?: Location): number;
-						"name"(arg0: unknown, caller0?: Location): RustString;
+					const args9: [number] = [genericArea<DynType<{
+						"area"(arg0: unknown, caller0?: LocationType): number;
+						"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 					} & {
 						readonly Shape: {
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>>(Vec.index(shapes, 0, panicSite6), {
-						area: (arg0: Dyn<{
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+						area: (arg0: DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown, caller0?: Location): number;
-								"name"(arg0: unknown, caller0?: Location): RustString;
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}>, caller0?: Location): number => {
+						}>, caller0?: LocationType): number => {
 							return arg0.vtable.area(arg0.data, caller0);
 						},
-						name: (arg0: Dyn<{
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+						name: (arg0: DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						} & {
 							readonly Shape: {
-								"area"(arg0: unknown, caller0?: Location): number;
-								"name"(arg0: unknown, caller0?: Location): RustString;
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}>, caller0?: Location): RustString => {
+						}>, caller0?: LocationType): RustStringType => {
 							return arg0.vtable.name(arg0.data, caller0);
 						}
-					}, (value: Dyn<{
-						"area"(arg0: unknown, caller0?: Location): number;
-						"name"(arg0: unknown, caller0?: Location): RustString;
+					}, (value: DynType<{
+						"area"(arg0: unknown, caller0?: LocationType): number;
+						"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 					} & {
 						readonly Shape: {
-							"area"(arg0: unknown, caller0?: Location): number;
-							"name"(arg0: unknown, caller0?: Location): RustString;
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
@@ -978,7 +1018,7 @@ export function main(): undefined {
 					}]);
 					print(v5);
 					let v6!: Arguments;
-					const args11: [number] = [scaled<Square, number>({ 0: 3 } satisfies Square, 2, impl4, { into: (value: number, at?: Location) => {
+					const args11: [number] = [scaled<Square, number>({ 0: 3 } satisfies Square, 2, impl4, { into: (value: number, at?: LocationType) => {
 						return U32.cast(value, "u8");
 					} })] satisfies [number];
 					const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
@@ -1021,36 +1061,36 @@ export function main(): undefined {
 	}
 }
 export const impl0 = {
-	get: (arg0: One, caller0?: Location) => {
+	get: (arg0: One, caller0?: LocationType): number => {
 		return get(arg0);
 	},
-	count: (arg0: One, caller0?: Location) => {
+	count: (arg0: One, caller0?: LocationType): number | bigint => {
 		return count<One, number>(arg0, impl0);
 	}
 };
 export const impl1 = {
-	get: (arg0: Words, caller0?: Location) => {
+	get: (arg0: Words, caller0?: LocationType): RustStringType => {
 		return get2(arg0);
 	},
-	count: (arg0: Words, caller0?: Location) => {
+	count: (arg0: Words, caller0?: LocationType): number | bigint => {
 		return count2(arg0);
 	}
 };
-export const impl2 = { parent: (arg0: Family, arg1: number) => {
+export const impl2 = { parent: (arg0: Family, arg1: number): RustStringType => {
 	return parent(arg0, arg1);
 } };
 export function impl3(supertrait0: {
-	"parent"(arg0: Family, arg1: number): RustString;
-	readonly Answer_drop?: ((value: RustString) => void) | undefined;
+	"parent"(arg0: Family, arg1: number): RustStringType;
+	readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
 }): {
 	"child"(arg0: Family): string;
 	readonly parent: {
-		"parent"(arg0: Family, arg1: number): RustString;
-		readonly Answer_drop?: ((value: RustString) => void) | undefined;
+		"parent"(arg0: Family, arg1: number): RustStringType;
+		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
 	};
 } {
 	const record = {
-		child: (arg0: Family) => {
+		child: (arg0: Family): string => {
 			return child(arg0);
 		},
 		parent: supertrait0
@@ -1058,28 +1098,28 @@ export function impl3(supertrait0: {
 	return record;
 }
 export const impl4 = {
-	area: (arg0: Square, caller0?: Location) => {
+	area: (arg0: Square, caller0?: LocationType): number => {
 		return area(arg0);
 	},
 	scaled: <T>(arg0: Square, arg1: T, dictionary1: {
-		readonly into: (value: T, at?: Location) => number;
-	}, required0: SortLayout, caller0?: Location, drop0?: (value: T) => void): number => {
+		readonly into: (value: T, at?: LocationType) => number;
+	}, required0: SortLayout, caller0?: LocationType, drop0?: (value: T) => void): number => {
 		return scaled<Square, T>(arg0, arg1, impl4, dictionary1, void 0, drop0);
 	},
-	name: (arg0: Square, caller0?: Location) => {
+	name: (arg0: Square, caller0?: LocationType): RustStringType => {
 		return name<Square>(arg0, impl4);
 	}
 };
 export const impl5 = {
-	area: (arg0: Circle, caller0?: Location) => {
+	area: (arg0: Circle, caller0?: LocationType): number => {
 		return area2(arg0);
 	},
-	name: (arg0: Circle, caller0?: Location) => {
+	name: (arg0: Circle, caller0?: LocationType): RustStringType => {
 		return name2(arg0);
 	},
 	scaled: <T>(arg0: Circle, arg1: T, dictionary1: {
-		readonly into: (value: T, at?: Location) => number;
-	}, required0: SortLayout, caller0?: Location, drop0?: (value: T) => void): number => {
+		readonly into: (value: T, at?: LocationType) => number;
+	}, required0: SortLayout, caller0?: LocationType, drop0?: (value: T) => void): number => {
 		return scaled<Circle, T>(arg0, arg1, impl5, dictionary1, void 0, drop0);
 	}
 };

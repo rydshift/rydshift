@@ -21,6 +21,10 @@ extension crate.associated_records {
 
             public typealias A = T
 
+            public static func sum<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
+                return try Self.sum(items, witness2)
+            }
+
             public static func sum<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
                 var live_items: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -60,6 +64,10 @@ extension crate.associated_records {
             public typealias Value = crate.associated_records.walked.Tally
 
             public typealias A = T
+
+            public static func product<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
+                return try Self.product(items, witness2)
+            }
 
             public static func product<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
                 var live_items: Swift.Bool = true
@@ -700,7 +708,7 @@ extension crate.associated_records {
                         }
                         provided = RydshiftMirror.SteppedOwning<Witness1.IntoIterBound0>(operand_1!, called_closure_0).dropping(called_closure_1).skip((1 as Swift.UInt)).dropping(called_closure_2)
                     }
-                    let result: P = try Witness2.fromIter(provided, RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Witness1.Item, RydshiftMirror.SkipIter<Witness1.Item>>>.self)
+                    let result: P = try Witness2.fromIter(provided, RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Witness1.Item, RydshiftMirror.SkipIter<Witness1.Item>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                     if RydshiftMirror.Live.holds(live_part) {
                         live_part = false
                         try DropP.drop(part)
@@ -723,7 +731,7 @@ extension crate.associated_records {
                     do {
                         let value: RydshiftMirror.MutRef<P> = part
                         live_more = false
-                        try Witness2.extend(value, more, Witness1.self)
+                        try Witness2.extend(value, more, Witness1.self, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (110 as Swift.UInt32), column: (14 as Swift.UInt32)))
                     }
                     if RydshiftMirror.Live.holds(live_more) {
                         live_more = false
@@ -746,18 +754,18 @@ extension crate.associated_records {
                 do throws(RydshiftMirror.Panic) {
                     let provided: crate.associated_records.walked.Tally
                     if Witness1.IntoIterBound0.owns(.sum) {
-                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness3.self, RydshiftMirror.NoGlue<crate.associated_records.walked.Tally>.self, RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (118 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                        provided = try Witness1.IntoIterBound0.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness3.self, RydshiftMirror.NoGlue<crate.associated_records.walked.Tally>.self, RydshiftMirror.StdLocations.current.iterators.sumSum)
                     } else {
-                        provided = try Witness3.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness1.IntoIterBound0.self)
+                        provided = try Witness3.sum(try Witness1.intoIter(try Witness2.clone(part, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (118 as Swift.UInt32), column: (34 as Swift.UInt32)))), Witness1.IntoIterBound0.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
                     }
                     let summed: crate.associated_records.walked.Tally = provided
                     let provided_1: crate.associated_records.walked.Tally
                     if Witness1.IntoIterBound0.owns(.product) {
                         live_part = false
-                        provided_1 = try Witness1.IntoIterBound0.product(try Witness1.intoIter(part), Witness4.self, RydshiftMirror.NoGlue<crate.associated_records.walked.Tally>.self, RydshiftMirror.Location(file: "tooling/testground/src/associated_records/walked.rs", line: (119 as Swift.UInt32), column: (50 as Swift.UInt32)))
+                        provided_1 = try Witness1.IntoIterBound0.product(try Witness1.intoIter(part), Witness4.self, RydshiftMirror.NoGlue<crate.associated_records.walked.Tally>.self, RydshiftMirror.StdLocations.current.iterators.productProduct)
                     } else {
                         live_part = false
-                        provided_1 = try Witness4.product(try Witness1.intoIter(part), Witness1.IntoIterBound0.self)
+                        provided_1 = try Witness4.product(try Witness1.intoIter(part), Witness1.IntoIterBound0.self, at: RydshiftMirror.StdLocations.current.iterators.productProduct)
                     }
                     let multiplied: crate.associated_records.walked.Tally = provided_1
                     var value: RydshiftMirror.RustString
@@ -999,51 +1007,51 @@ extension crate.associated_records {
         public protocol Walked {
             associatedtype Value
 
-            associatedtype _Associated926_Part
+            associatedtype _Associated997_Part
 
-            associatedtype _Associated926_PartBound0: RydshiftMirror.DebugWitness where _Associated926_PartBound0.Value == Self._Associated926_Part
+            associatedtype _Associated997_PartBound0: RydshiftMirror.DebugWitness where _Associated997_PartBound0.Value == Self._Associated997_Part
 
-            associatedtype _Associated926_PartBound1: RydshiftMirror.CloneWitness where _Associated926_PartBound1.Value == Self._Associated926_Part
+            associatedtype _Associated997_PartBound1: RydshiftMirror.CloneWitness where _Associated997_PartBound1.Value == Self._Associated997_Part
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
-            static func _drop_Associated926_Part(_ param0: _Associated926_Part) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated997_Part(_ param0: _Associated997_Part) throws(RydshiftMirror.Panic) -> ()
 
-            static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated926_Part
+            static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated997_Part
 
-            static func walk(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            static func walk(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            static func step(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            static func step(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            static func walker(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated926_Part>>>
+            static func walker(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated997_Part>>>
 
-            static func stepper(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated926_Part>>>
+            static func stepper(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated997_Part>>>
         }
 
-        public enum Walked__Associated926_Part_Glue<Witness: Walked>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated926_Part
+        public enum Walked__Associated997_Part_Glue<Witness: Walked>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated997_Part
 
-            public static func drop(_ value: Witness._Associated926_Part) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated926_Part(value)
+            public static func drop(_ value: Witness._Associated997_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated997_Part(value)
             }
         }
 
-        public protocol Object_Walked<_Associated926_Part>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated926_Part
+        public protocol Object_Walked<_Associated997_Part>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated997_Part
 
-            associatedtype _Associated926_PartBound0: RydshiftMirror.DebugWitness where _Associated926_PartBound0.Value == _Associated926_Part
+            associatedtype _Associated997_PartBound0: RydshiftMirror.DebugWitness where _Associated997_PartBound0.Value == _Associated997_Part
 
-            associatedtype _Associated926_PartBound1: RydshiftMirror.CloneWitness where _Associated926_PartBound1.Value == _Associated926_Part
+            associatedtype _Associated997_PartBound1: RydshiftMirror.CloneWitness where _Associated997_PartBound1.Value == _Associated997_Part
 
-            func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated926_Part
+            func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part
 
-            func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>>
+            func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>>
 
-            func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>>
+            func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -1066,29 +1074,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated926_Part = ObjectImplWitness._Associated926_Part
+                public typealias _Associated997_Part = ObjectImplWitness._Associated997_Part
 
-                public typealias _Associated926_PartBound0 = ObjectImplWitness._Associated926_PartBound0
+                public typealias _Associated997_PartBound0 = ObjectImplWitness._Associated997_PartBound0
 
-                public typealias _Associated926_PartBound1 = ObjectImplWitness._Associated926_PartBound1
+                public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated926_Part {
+                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>> {
+                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>> {
+                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value.value)
                 }
 
@@ -1118,29 +1126,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated926_Part = ObjectImplWitness._Associated926_Part
+                public typealias _Associated997_Part = ObjectImplWitness._Associated997_Part
 
-                public typealias _Associated926_PartBound0 = ObjectImplWitness._Associated926_PartBound0
+                public typealias _Associated997_PartBound0 = ObjectImplWitness._Associated997_PartBound0
 
-                public typealias _Associated926_PartBound1 = ObjectImplWitness._Associated926_PartBound1
+                public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated926_Part {
+                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>> {
+                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>> {
+                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value.value)
                 }
 
@@ -1170,29 +1178,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated926_Part = ObjectImplWitness._Associated926_Part
+                public typealias _Associated997_Part = ObjectImplWitness._Associated997_Part
 
-                public typealias _Associated926_PartBound0 = ObjectImplWitness._Associated926_PartBound0
+                public typealias _Associated997_PartBound0 = ObjectImplWitness._Associated997_PartBound0
 
-                public typealias _Associated926_PartBound1 = ObjectImplWitness._Associated926_PartBound1
+                public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated926_Part {
+                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated926_Part>>> {
+                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated926_Part>>> {
+                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value)
                 }
 
@@ -1212,15 +1220,15 @@ extension crate.associated_records {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound0_1: RydshiftMirror.CloneWitness>: crate.associated_records.walked.Walked where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0 {
                 public typealias Value = any crate.associated_records.walked.Object_Walked<ObjectAssociated0>
 
-                public typealias _Associated926_Part = ObjectAssociated0
+                public typealias _Associated997_Part = ObjectAssociated0
 
-                public static func _drop_Associated926_Part(_ param0: _Associated926_Part) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated997_Part(_ param0: _Associated997_Part) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated926_PartBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated997_PartBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated926_PartBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated997_PartBound1 = ObjectAssociatedBound0_1
 
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
@@ -1245,10 +1253,10 @@ extension crate.associated_records {
                 }
             }
 
-            public enum Debug<_Associated926_Part>: RydshiftMirror.DebugWitness {
-                public typealias Value = any crate.associated_records.walked.Object_Walked<_Associated926_Part>
+            public enum Debug<_Associated997_Part>: RydshiftMirror.DebugWitness {
+                public typealias Value = any crate.associated_records.walked.Object_Walked<_Associated997_Part>
 
-                public static func fmt(_ value: any crate.associated_records.walked.Object_Walked<_Associated926_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                public static func fmt(_ value: any crate.associated_records.walked.Object_Walked<_Associated997_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                     return try value.Debug_fmt(formatter)
                 }
             }
@@ -1257,171 +1265,171 @@ extension crate.associated_records {
         public protocol Walking {
             associatedtype Value
 
-            static func __Associated933_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated1004_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
-            static func __Associated933_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.walked.Walked.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
+            static func __Associated1004_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.walked.Walked.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
 
             static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V
         }
 
-        public enum Walking__Associated933_Held_Glue<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Walking__Associated1004_Held_Glue<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness3.__Associated933_Held_glue(Drop_Own0.self)
+                    return Witness3.__Associated1004_Held_glue(Drop_Own0.self)
             }
         }
 
-        public enum Walking__Associated933_Held_Bound0<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.walked.Walked where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Walking__Associated1004_Held_Bound0<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.walked.Walked where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
-            public typealias _Associated926_Part = Any
+            public typealias _Associated997_Part = Any
 
-            public typealias _Associated926_PartBound0 = Walking__Associated933_Held_Bound0__Associated926_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated997_PartBound0 = Walking__Associated1004_Held_Bound0__Associated997_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias _Associated926_PartBound1 = Walking__Associated933_Held_Bound0__Associated926_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated997_PartBound1 = Walking__Associated1004_Held_Bound0__Associated997_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias Bound1 = Walking__Associated933_Held_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias Bound1 = Walking__Associated1004_Held_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public static func _drop_Associated926_Part(_ param0: _Associated926_Part) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated997_Part(_ param0: _Associated997_Part) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated926_Part((param0 as? Opened._Associated926_Part)!)
+                    return try Opened._drop_Associated997_Part((param0 as? Opened._Associated997_Part)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated926_Part {
-                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated926_Part {
-                    let given: Opened._Associated926_Part = try Opened.part((param0 as? Opened.Value)!, param1)
+            public static func part(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Self._Associated997_Part {
+                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Self._Associated997_Part {
+                    let given: Opened._Associated997_Part = try Opened.part((param0 as? Opened.Value)!, param1)
                     return given
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func walk(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            public static func walk(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    let called_closure_0: (RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_0: (RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_1: (RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_1: (RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_2: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                        let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                            return (part as? Opened._Associated926_Part)!
+                    let called_closure_2: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                        let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                            return (part as? Opened._Associated997_Part)!
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_3: (RydshiftMirror.Vec<Opened._Associated926_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) -> RydshiftMirror.Vec<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_3: (RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_4: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                        let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                            return (part as? Opened._Associated926_Part)!
+                    let called_closure_4: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                        let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                            return (part as? Opened._Associated997_Part)!
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_5: (RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_5: (RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
                         return part.crossed(called_closure_0)
                     }
-                    let called_closure_6: (RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_6: (RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
                         return part.crossed(called_closure_0)
                     }
-                    return try Opened.walk((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Opened._Associated926_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated926_Part, Any>>>(original: param1, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: called_closure_3, Walker_extended_back1: called_closure_4, Walker_extended_param2: called_closure_5, Walker_tallied_param1: called_closure_6) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated926_Part>>))
+                    return try Opened.walk((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: called_closure_3, Walker_extended_back1: called_closure_4, Walker_extended_param2: called_closure_5, Walker_tallied_param1: called_closure_6) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func step(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated926_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            public static func step(_ param0: Value, _ param1: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    let called_closure_0: (crate.associated_records.walked.Drip<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Any> = { (part: crate.associated_records.walked.Drip<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Any> in
-                        let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                    let called_closure_0: (crate.associated_records.walked.Drip<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Any> = { (part: crate.associated_records.walked.Drip<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Any> in
+                        let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                             return part
                         }
-                        return Walking__Associated933_Held_Bound0_recast_crate_associated_records_walked_Drip(part, called_closure_0)
+                        return Walking__Associated1004_Held_Bound0_recast_crate_associated_records_walked_Drip(part, called_closure_0)
                     }
-                    return try Opened.step((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Opened._Associated926_Part>, crate.associated_records.walked.Drip<Any>, Walking__Associated933_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Opened._Associated926_Part, Any>>>(original: param1, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated926_Part>>))
+                    return try Opened.step((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Opened._Associated997_Part>, crate.associated_records.walked.Drip<Any>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func walker(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated926_Part>>> {
-                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated926_Part>>> {
-                    let given: RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated926_Part>>> = try Opened.walker((param0 as? Opened.Value)!)
-                    let called_closure_0: (any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated926_Part>>) -> any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> = { (part: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated926_Part>>) -> any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+            public static func walker(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated997_Part>>> {
+                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Self._Associated997_Part>>> {
+                    let given: RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>> = try Opened.walker((param0 as? Opened.Value)!)
+                    let called_closure_0: (any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>) -> any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> = { (part: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>) -> any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> in
+                        let called_closure_0: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+                        let called_closure_1: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_2: (RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                        let called_closure_2: (RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                                 return part
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_3: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+                        let called_closure_3: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_4: (RydshiftMirror.Vec<Opened._Associated926_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated926_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated926_Part) -> Any = { (part: Opened._Associated926_Part) -> Any in
+                        let called_closure_4: (RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
+                            let called_closure_0: (Opened._Associated997_Part) -> Any = { (part: Opened._Associated997_Part) -> Any in
                                 return part
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_5: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+                        let called_closure_5: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
-                        let called_closure_6: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+                        let called_closure_6: (RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> = { (part: RydshiftMirror.Vec<Any>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
                             return part.crossed(called_closure_0)
                         }
-                        return (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated926_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated926_Part>>>(original: part, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: called_closure_3, Walker_extended_back1: called_closure_4, Walker_extended_param2: called_closure_5, Walker_tallied_param1: called_closure_6) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>)
+                        return (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: called_closure_3, Walker_extended_back1: called_closure_4, Walker_extended_param2: called_closure_5, Walker_tallied_param1: called_closure_6) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>)
                     }
                     return given.crossed(called_closure_0)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func stepper(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated926_Part>>> {
-                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated926_Part>>> {
-                    let given: RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated926_Part>>> = try Opened.stepper((param0 as? Opened.Value)!)
-                    let called_closure_0: (any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated926_Part>>) -> any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>> = { (part: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated926_Part>>) -> any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>> in
-                        let called_closure_0: (crate.associated_records.walked.Drip<Any>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Opened._Associated926_Part> = { (part: crate.associated_records.walked.Drip<Any>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Opened._Associated926_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated926_Part = { (part: Any) -> Opened._Associated926_Part in
-                                return (part as? Opened._Associated926_Part)!
+            public static func stepper(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated997_Part>>> {
+                func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Self._Associated997_Part>>> {
+                    let given: RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>> = try Opened.stepper((param0 as? Opened.Value)!)
+                    let called_closure_0: (any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>) -> any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>> = { (part: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>) -> any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>> in
+                        let called_closure_0: (crate.associated_records.walked.Drip<Any>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Opened._Associated997_Part> = { (part: crate.associated_records.walked.Drip<Any>) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Drip<Opened._Associated997_Part> in
+                            let called_closure_0: (Any) -> Opened._Associated997_Part = { (part: Any) -> Opened._Associated997_Part in
+                                return (part as? Opened._Associated997_Part)!
                             }
-                            return Walking__Associated933_Held_Bound0_recast_crate_associated_records_walked_Drip(part, called_closure_0)
+                            return Walking__Associated1004_Held_Bound0_recast_crate_associated_records_walked_Drip(part, called_closure_0)
                         }
-                        return (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.Drip<Opened._Associated926_Part>, Walking__Associated933_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Any, Opened._Associated926_Part>>>(original: part, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>)
+                        return (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.Drip<Opened._Associated997_Part>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>)
                     }
                     return given.crossed(called_closure_0)
                 }
@@ -1429,51 +1437,51 @@ extension crate.associated_records {
             }
 
             public static var _erasedImpl: any crate.associated_records.walked.Walked.Type {
-                    return Witness3.__Associated933_Held_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
+                    return Witness3.__Associated1004_Held_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
             }
         }
 
-        public enum Walking__Associated933_Held_Bound0__Associated926_PartBound0<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Walking__Associated1004_Held_Bound0__Associated997_PartBound0<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
-                        return Opened._Associated926_PartBound0.self
+                        return Opened._Associated997_PartBound0.self
                     }
-                    return opened(Walking__Associated933_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Walking__Associated1004_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Walking__Associated933_Held_Bound0__Associated926_PartBound1<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Walking__Associated1004_Held_Bound0__Associated997_PartBound1<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.CloneWitness.Type {
                     func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) -> any RydshiftMirror.CloneWitness.Type {
-                        return Opened._Associated926_PartBound1.self
+                        return Opened._Associated997_PartBound1.self
                     }
-                    return opened(Walking__Associated933_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Walking__Associated1004_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Walking__Associated933_Held_Bound0_Bound1<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Walking__Associated1004_Held_Bound0_Bound1<Witness3: Walking, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.walked.Walked>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
                         return Opened.Bound1.self
                     }
-                    return opened(Walking__Associated933_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Walking__Associated1004_Held_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public static func Walking__Associated933_Held_Bound0_recast_crate_associated_records_walked_Drip<From0, To0>(_ held: crate.associated_records.walked.Drip<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.walked.Drip<To0> {
+        public static func Walking__Associated1004_Held_Bound0_recast_crate_associated_records_walked_Drip<From0, To0>(_ held: crate.associated_records.walked.Drip<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.walked.Drip<To0> {
             let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
                 return part0(part)
             }
             return crate.associated_records.walked.Drip<To0>(held._0.crossed(called_closure_0))
         }
 
-        public static func Walking__Associated933_Held_Bound0_place_crate_associated_records_walked_Drip<From0, To0>(_ held: crate.associated_records.walked.Drip<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.walked.Drip<To0> {
+        public static func Walking__Associated1004_Held_Bound0_place_crate_associated_records_walked_Drip<From0, To0>(_ held: crate.associated_records.walked.Drip<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.walked.Drip<To0> {
             let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
                 return part0(part)
             }
@@ -1483,7 +1491,7 @@ extension crate.associated_records {
             return crate.associated_records.walked.Drip<To0>(held._0.placed(called_closure_0, called_closure_1))
         }
 
-        public enum Walking__Associated933_Held_Bound0_Recaster_crate_associated_records_walked_Drip<Part0: RydshiftMirror.Recaster>: RydshiftMirror.Recaster {
+        public enum Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<Part0: RydshiftMirror.Recaster>: RydshiftMirror.Recaster {
             public typealias Held = crate.associated_records.walked.Drip<Part0.Held>
 
             public typealias Target = crate.associated_records.walked.Drip<Part0.Target>
@@ -1492,14 +1500,14 @@ extension crate.associated_records {
                 let called_closure_0: (Part0.Held) -> Part0.Target = { (part: Part0.Held) -> Part0.Target in
                     return Part0.made(part)
                 }
-                return Walking__Associated933_Held_Bound0_recast_crate_associated_records_walked_Drip(held, called_closure_0)
+                return Walking__Associated1004_Held_Bound0_recast_crate_associated_records_walked_Drip(held, called_closure_0)
             }
 
             public static func back(_ target: crate.associated_records.walked.Drip<Part0.Target>) -> crate.associated_records.walked.Drip<Part0.Held> {
                 let called_closure_0: (Part0.Target) -> Part0.Held = { (part: Part0.Target) -> Part0.Held in
                     return Part0.back(part)
                 }
-                return Walking__Associated933_Held_Bound0_recast_crate_associated_records_walked_Drip(target, called_closure_0)
+                return Walking__Associated1004_Held_Bound0_recast_crate_associated_records_walked_Drip(target, called_closure_0)
             }
 
             public static func placed(_ held: crate.associated_records.walked.Drip<Part0.Held>) -> crate.associated_records.walked.Drip<Part0.Target> {
@@ -1509,7 +1517,7 @@ extension crate.associated_records {
                 let called_closure_1: (Part0.Target) -> Part0.Held = { (part: Part0.Target) -> Part0.Held in
                     return Part0.back(part)
                 }
-                return Walking__Associated933_Held_Bound0_place_crate_associated_records_walked_Drip(held, called_closure_0, called_closure_1)
+                return Walking__Associated1004_Held_Bound0_place_crate_associated_records_walked_Drip(held, called_closure_0, called_closure_1)
             }
 
             public static func placedBack(_ target: crate.associated_records.walked.Drip<Part0.Target>) -> crate.associated_records.walked.Drip<Part0.Held> {
@@ -1519,7 +1527,7 @@ extension crate.associated_records {
                 let called_closure_1: (Part0.Held) -> Part0.Target = { (part: Part0.Held) -> Part0.Target in
                     return Part0.made(part)
                 }
-                return Walking__Associated933_Held_Bound0_place_crate_associated_records_walked_Drip(target, called_closure_0, called_closure_1)
+                return Walking__Associated1004_Held_Bound0_place_crate_associated_records_walked_Drip(target, called_closure_0, called_closure_1)
             }
         }
 
@@ -1550,13 +1558,13 @@ extension crate.associated_records {
         public enum impl8<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TypeLayoutKind, DropV: RydshiftMirror.DropGlue>: crate.associated_records.walked.Walked where Witness1.Value == V, Witness2.Value == V, DropV.Value == V {
             public typealias Value = crate.associated_records.walked.Holder<V>
 
-            public typealias _Associated926_Part = (V, Swift.UInt8)
+            public typealias _Associated997_Part = (V, Swift.UInt8)
 
-            public typealias _Associated926_PartBound0 = RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>
+            public typealias _Associated997_PartBound0 = RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>
 
-            public typealias _Associated926_PartBound1 = RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>
+            public typealias _Associated997_PartBound1 = RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>
 
-            public static func _drop_Associated926_Part(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated997_Part(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
                 try DropV.drop(dropped.0)
             }
 
@@ -1748,11 +1756,11 @@ extension crate.associated_records {
         public enum impl9: crate.associated_records.walked.Walking {
             public typealias Value = crate.associated_records.walked.Holding
 
-            public static func __Associated933_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated1004_Held_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_records.walked.drop_glue_3<_Own0, Drop_Own0>.self
             }
 
-            public static func __Associated933_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.walked.Walked.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+            public static func __Associated1004_Held_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.walked.Walked.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
                 return crate.associated_records.walked.impl8<_Own0, Witness1, Witness2, Required0, Drop_Own0>.self
             }
 
@@ -1791,47 +1799,47 @@ extension crate.associated_records {
                 let value: crate.associated_records.walked.Plain = crate.associated_records.walked.Plain()
                 let value_1 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let walk: RydshiftMirror.RustString = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.walk(value_2, (crate.associated_records.walked.Dyn_Walker.Lent<crate.associated_records.walked.impl5<RydshiftMirror.Vec<Any>, crate.associated_records.walked.drop_glue_4<Any, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>>(value, crate.associated_records.walked._Layout1.rust, value_1) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>))
+                let walk: RydshiftMirror.RustString = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.walk(value_2, (crate.associated_records.walked.Dyn_Walker.Lent<crate.associated_records.walked.impl5<RydshiftMirror.Vec<Any>, crate.associated_records.walked.drop_glue_4<Any, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>>(value, crate.associated_records.walked._Layout1.rust, value_1) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>))
                 let value_5: Any = held
                 let value_3: crate.associated_records.walked.Plain = crate.associated_records.walked.Plain()
                 let value_4 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let step: RydshiftMirror.RustString = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.step(value_5, (crate.associated_records.walked.Dyn_Stepper.Lent<crate.associated_records.walked.impl6<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.drop_glue_5<Any, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>>(value_3, crate.associated_records.walked._Layout1.rust, value_4) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>))
-                let walker: RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>> = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.walker(held)
+                let step: RydshiftMirror.RustString = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.step(value_5, (crate.associated_records.walked.Dyn_Stepper.Lent<crate.associated_records.walked.impl6<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.drop_glue_5<Any, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>>(value_3, crate.associated_records.walked._Layout1.rust, value_4) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>))
+                let walker: RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>> = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.walker(held)
                 var live_walker: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let value_8: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> = walker.value
                     let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>>(nil)
-                    var operand: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (8 as Swift.UInt8)))
+                    var operand: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (8 as Swift.UInt8)))
                     var value_6: Any
                     do throws(RydshiftMirror.Panic) {
-                        value_6 = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (9 as Swift.UInt8))
+                        value_6 = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (9 as Swift.UInt8))
                     } catch let panic {
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if case .`some`(let dropped) = operand {
                                 operand = nil
-                                try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(dropped)
+                                try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(dropped)
                             }
                         }
                         RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                         throw panic
                     }
-                    let parts: RydshiftMirror.Vec<Any> = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.gathered(value_8, RydshiftMirror.Vec<Any>(elements: [operand!, value_6], growth: RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.FromIterator<Layout0>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
+                    let parts: RydshiftMirror.Vec<Any> = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.gathered(value_8, RydshiftMirror.Vec<Any>(elements: [operand!, value_6], growth: RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.FromIterator<Layout0>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
                     var live_parts: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
                             let value_11: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> = walker.value
                             let value_12: RydshiftMirror.Vec<Any> = parts
                             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>>(nil)
-                            var operand_4: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (10 as Swift.UInt8)))
+                            var operand_4: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (10 as Swift.UInt8)))
                             var value_9: Any
                             do throws(RydshiftMirror.Panic) {
-                                value_9 = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (11 as Swift.UInt8))
+                                value_9 = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (11 as Swift.UInt8))
                             } catch let panic_1 {
                                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if case .`some`(let dropped_1) = operand_4 {
                                         operand_4 = nil
-                                        try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(dropped_1)
+                                        try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(dropped_1)
                                     }
                                 }
                                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
@@ -1846,39 +1854,39 @@ extension crate.associated_records {
                             let called_closure_4: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Any> = { (replacing: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Any> in
                                 return value_12.replace(with: replacing)
                             }
-                            try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.extended(value_11, RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3, exchange: called_closure_4), RydshiftMirror.Vec<Any>(elements: [operand_4!, value_9], growth: RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.Extend.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
+                            try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.extended(value_11, RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3, exchange: called_closure_4), RydshiftMirror.Vec<Any>(elements: [operand_4!, value_9], growth: RydshiftMirror.VecGrowth(Layout0.self)), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.Extend.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
                         }
-                        let stepper: RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>> = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.stepper(held)
+                        let stepper: RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>> = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.stepper(held)
                         var live_stepper: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             var value_13: RydshiftMirror.RustString
                             var value_14: RydshiftMirror.Arguments
                             let called_closure_5: (Any) throws(RydshiftMirror.Panic) -> () = { (dropped: Any) throws(RydshiftMirror.Panic) -> () in
-                                try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(dropped)
+                                try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(dropped)
                             }
-                            let temporary: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.walked(walker.value, try parts.clone(crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound1.self, called_closure_5), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.Debug<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound0>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
+                            let temporary: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.walked(walker.value, try parts.clone(crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound1.self, called_closure_5), RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.Debug<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound0>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
                             let value_16: RydshiftMirror.RustString = temporary
                             let value_15: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>> = walker.value
                             live_parts = false
-                            let temporary_1: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.tallied(value_15, parts, RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.CloneDropping<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound1, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl0<Any, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl1<Any, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
+                            let temporary_1: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Walker.Witness<RydshiftMirror.Vec<Any>>.tallied(value_15, parts, RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.Vec<Any>.CloneDropping<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound1, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl0<Any, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl1<Any, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<Any>.IntoIteratorDropping<crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>>.self, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
                             let value_20: RydshiftMirror.RustString = temporary_1
                             let value_19: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>> = stepper.value
                             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<Any>>>(nil)
-                            var operand_10: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (12 as Swift.UInt8)))
+                            var operand_10: Swift.Optional<Any> = .`some`(try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (12 as Swift.UInt8)))
                             var value_17: Any
                             do throws(RydshiftMirror.Panic) {
-                                value_17 = try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (13 as Swift.UInt8))
+                                value_17 = try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>.part(held, (13 as Swift.UInt8))
                             } catch let panic_2 {
                                 let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if case .`some`(let dropped_2) = operand_10 {
                                         operand_10 = nil
-                                        try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(dropped_2)
+                                        try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(dropped_2)
                                     }
                                 }
                                 RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
                                 throw panic_2
                             }
-                            let temporary_2: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Stepper.Witness<crate.associated_records.walked.Drip<Any>>.stepped(value_19, crate.associated_records.walked.Drip<Any>(RydshiftMirror.Vec<Any>(elements: [operand_10!, value_17], growth: RydshiftMirror.VecGrowth(Layout0.self))), crate.associated_records.walked.impl4<Any, crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound0, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl3<Any, crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound1, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl2<Any, crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound0, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated926_PartBound0.self, crate.associated_records.walked.Walked__Associated926_Part_Glue<crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
+                            let temporary_2: RydshiftMirror.RustString = try crate.associated_records.walked.Dyn_Stepper.Witness<crate.associated_records.walked.Drip<Any>>.stepped(value_19, crate.associated_records.walked.Drip<Any>(RydshiftMirror.Vec<Any>(elements: [operand_10!, value_17], growth: RydshiftMirror.VecGrowth(Layout0.self))), crate.associated_records.walked.impl4<Any, crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound0, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl3<Any, crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound1, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.impl2<Any, crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound0, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>>.self, crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._Associated997_PartBound0.self, crate.associated_records.walked.Walked__Associated997_Part_Glue<crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>>.self)
                             let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_16, value_20, temporary_2, walk, step)
                             let value_21: RydshiftMirror.RustString = args.3
                             let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1915,7 +1923,7 @@ extension crate.associated_records {
                             if RydshiftMirror.Live.holds(live_parts) {
                                 live_parts = false
                                 let called_closure_12: (Any) throws(RydshiftMirror.Panic) -> () = { (element: Any) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(element)
+                                    try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(element)
                                 }
                                 try RydshiftMirror.Panics.dropAll(parts.elements, called_closure_12)
                             }
@@ -1925,7 +1933,7 @@ extension crate.associated_records {
                             }
                             if RydshiftMirror.Live.holds(live_held) {
                                 live_held = false
-                                try crate.associated_records.walked.Walking__Associated933_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
+                                try crate.associated_records.walked.Walking__Associated1004_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
                             }
                             return result
                         } catch let panic_3 {
@@ -1941,7 +1949,7 @@ extension crate.associated_records {
                         let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_parts) {
                                 let called_closure_0: (Any) throws(RydshiftMirror.Panic) -> () = { (element: Any) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.associated_records.walked.Walking__Associated933_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated926_Part(element)
+                                    try crate.associated_records.walked.Walking__Associated1004_Held_Bound0<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>, RydshiftMirror.Str.Debug, RydshiftMirror.Copied<RydshiftMirror.Str>, crate.associated_records.walked._Layout2>._drop_Associated997_Part(element)
                                 }
                                 try RydshiftMirror.Panics.dropAll(parts.elements, called_closure_0)
                             }
@@ -1961,7 +1969,7 @@ extension crate.associated_records {
             } catch let panic_6 {
                 let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_held) {
-                        try crate.associated_records.walked.Walking__Associated933_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
+                        try crate.associated_records.walked.Walking__Associated1004_Held_Glue<Witness1, RydshiftMirror.Str, RydshiftMirror.NoGlue<RydshiftMirror.Str>>.drop(held)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_6, called_closure_16)
@@ -2129,6 +2137,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2151,6 +2163,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2160,7 +2176,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5687680043502754762, high: 8738124380037897562)
+                return RydshiftMirror.TypeId(low: 9974535189259504428, high: 568217628644069512)
             }
         }
 
@@ -2171,6 +2187,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -2195,6 +2215,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2215,6 +2239,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: Part0.layout.copy && Part1.layout.copy, freeze: Part0.layout.freeze && Part1.layout.freeze)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree && Part1.dropFree
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

@@ -1,11 +1,19 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import RydshiftIsland_testground_islands
 
 extension crate {
     public enum island_held_state {
+        public struct Tally {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+        }
+
         public struct Entry {
             public var _handle: RydshiftMirror.IslandHandle
 
@@ -23,11 +31,11 @@ extension crate {
 
             public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
                 var place: Self = value
-                try crate.island_held_state.impl1.drop(&place)
+                try crate.island_held_state.impl2.drop(&place)
             }
         }
 
-        public enum impl1 {
+        public enum impl2 {
             public typealias Value = crate.island_held_state.Noisy
 
             public static func drop(_ this: inout crate.island_held_state.Noisy) throws(RydshiftMirror.Panic) -> () {
@@ -46,11 +54,61 @@ extension crate {
             }
         }
 
+        public struct Level {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.island_held_state.Level
+
+            public static func clone(_ this: crate.island_held_state.Level, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_held_state.Level {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.island_held_state.Level) throws(RydshiftMirror.Panic) -> crate.island_held_state.Level {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_held_state.Level, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_held_state.Level {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_held_state.Level) throws(RydshiftMirror.Panic) -> crate.island_held_state.Level {
+                return this
+            }
+        }
+
+        public enum impl6: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.island_held_state.Level
+
+            public static func copy(_ value: crate.island_held_state.Level) -> crate.island_held_state.Level {
+                return crate.island_held_state.Level(value._0)
+            }
+        }
+
+        public enum impl8: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.island_held_state.Level
+
+            public typealias Other = crate.island_held_state.Level
+
+            public static func eq(_ this: crate.island_held_state.Level, _ other: crate.island_held_state.Level, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.island_held_state.Level, _ other: crate.island_held_state.Level) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this._0 == other._0
+            }
+        }
+
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_testground_islands_island_421()
+                rydshift_lib_testground_islands_island_1973()
             }
-            try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
     }
 }

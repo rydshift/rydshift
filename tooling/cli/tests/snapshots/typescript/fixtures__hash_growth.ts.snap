@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Island, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, HashDrain, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, FmtErrorType, HashMapType, HashSetType, EntryType, HasherType, RandomStateType, HashDrain, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/hash_growth.rs", 20, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/hash_growth.rs", 23, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/hash_growth.rs", 37, 20);
@@ -21,17 +21,17 @@ function dropGlue0(value: Key): void {
 function dropGlue1(value: Value): void {
 	drop_2(value);
 }
-function dropGlue2(value: Option<Value>): void {
+function dropGlue2(value: OptionType<Value>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: Entry<Key, Value>): void {
+function dropGlue3(value: EntryType<Key, Value>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue4(value: HashMap<Key, Value, RandomState>): void {
+function dropGlue4(value: HashMapType<Key, Value, RandomStateType>): void {
 	for (const entry of value) {
 		let failure3!: unknown;
 		try {
@@ -125,13 +125,13 @@ type Key = {
 	key: number;
 	id: number;
 };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Key", ["key", "id"], [self.key, self.id], [U32.Debug, U32.Debug]);
 }
 export function eq(self: Key, other: Key): boolean {
 	return self.key === other.key;
 }
-export function hash<H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	hashed();
 	U32.Hash.hash(self.key, state);
 	return;
@@ -173,7 +173,7 @@ export function drop(self: Key): undefined {
 type Tiny = {
 	0: number;
 };
-export function fmt2(self: Tiny, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Tiny, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tiny", [self[0]], [U8.Debug]);
 }
 export function eq2(self: Tiny, other: Tiny): boolean {
@@ -182,7 +182,7 @@ export function eq2(self: Tiny, other: Tiny): boolean {
 export function assertFieldsAreEq(self: Tiny): undefined {
 	return;
 }
-export function hash2<H>(self: Tiny, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash2<H>(self: Tiny, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	hashed();
 	U8.Hash.hash(self[0], state);
 	return;
@@ -190,7 +190,7 @@ export function hash2<H>(self: Tiny, state: Hasher, drop0?: (value: Hasher) => v
 type Value = {
 	0: number;
 };
-export function fmt3(self: Value, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Value, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
 }
 export function drop_2(self: Value): undefined {
@@ -214,7 +214,7 @@ export function drop_2(self: Value): undefined {
 	}
 }
 function counted<Parameter0 extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(label: string, run: Parameter0, drop0?: (value: Parameter0) => void): undefined {
 	let live = true;
 	{
@@ -294,7 +294,7 @@ function counted<Parameter0 extends {
 		}
 	}
 }
-function sorted(map: HashMap<Key, Value, RandomState>): number[] {
+function sorted(map: HashMapType<Key, Value, RandomStateType>): number[] {
 	let keys: number[] = Iter.collectVec(Iter.map(HashMap.keys(map), (key: Key): number => {
 		return key.key;
 	}), void 0, {
@@ -302,6 +302,7 @@ function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -311,6 +312,7 @@ function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -319,7 +321,7 @@ function sorted(map: HashMap<Key, Value, RandomState>): number[] {
 }
 export function main(): undefined {
 	reset();
-	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+	let map: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 		...impl1,
 		isEq: true
 	}, {
@@ -327,23 +329,24 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 	{
 		let unwound35 = false;
 		try {
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("inserts", (): undefined => {
 				loop: for (const item of Range.new<number>(0, 100)) {
 					const key: number = item;
-					let tmp!: Option<Value> | undefined;
+					let tmp!: OptionType<Value> | undefined;
 					{
 						let unwound2 = false;
 						try {
-							const s: HashMap<Key, Value, RandomState> = map;
+							const s: HashMapType<Key, Value, RandomStateType> = map;
 							const held: Key = {
 								key,
 								id: key
@@ -371,7 +374,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t: Option<Value> = HashMap.insert(s, held, s2, {
+							const t: OptionType<Value> = HashMap.insert(s, held, s2, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -396,15 +399,15 @@ export function main(): undefined {
 				return;
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("repeats", (): undefined => {
 				loop2: for (const item2 of Range.new<number>(0, 20)) {
 					const key2: number = item2;
-					let tmp2!: Option<Value> | undefined;
+					let tmp2!: OptionType<Value> | undefined;
 					{
 						let unwound4 = false;
 						try {
-							const s3: HashMap<Key, Value, RandomState> = map;
+							const s3: HashMapType<Key, Value, RandomStateType> = map;
 							const held2: Key = {
 								key: key2,
 								id: key2
@@ -432,7 +435,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t2: Option<Value> = HashMap.insert(s3, held2, s4, {
+							const t2: OptionType<Value> = HashMap.insert(s3, held2, s4, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -457,19 +460,19 @@ export function main(): undefined {
 				return;
 			});
 			const make2 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
-					const s6: Range<number> = Range.new<number>(0, 150);
+					const s6: RangeType<number> = Range.new<number>(0, 150);
 					const make = (): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						return Closure.remade((key3: number): boolean => {
 							let tmp3!: Key | undefined;
 							{
 								let unwound5 = false;
 								try {
-									const s5: HashMap<Key, Value, RandomState> = map;
+									const s5: HashMapType<Key, Value, RandomStateType> = map;
 									const t3: Key = {
 										key: key3,
 										id: 0
@@ -498,7 +501,7 @@ export function main(): undefined {
 								}
 							}
 						}, (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 							return make();
@@ -522,21 +525,21 @@ export function main(): undefined {
 					print(v);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make2();
 				});
 			};
 			counted<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("gets", make2());
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("entries", (): undefined => {
 				loop3: for (const item3 of Range.new<number>(200, 260)) {
 					const key4: number = item3;
-					const held3: Entry<Key, Value> = HashMap.entry(map, {
+					const held3: EntryType<Key, Value> = HashMap.entry(map, {
 						key: key4,
 						id: key4
 					} satisfies Key, {
@@ -586,22 +589,22 @@ export function main(): undefined {
 				return;
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("removals", (): undefined => {
 				loop4: for (const item4 of Range.new<number>(0, 40)) {
 					const key5: number = item4;
 					let tmp4!: Key | undefined;
-					let tmp5!: Option<Value> | undefined;
+					let tmp5!: OptionType<Value> | undefined;
 					{
 						let unwound7 = false;
 						try {
-							const s8: HashMap<Key, Value, RandomState> = map;
+							const s8: HashMapType<Key, Value, RandomStateType> = map;
 							const t4: Key = {
 								key: key5,
 								id: 0
 							} satisfies Key;
 							tmp4 = t4;
-							const t5: Option<Value> = HashMap.removeBorrowed(s8, t4, { borrow: (value: Key) => {
+							const t5: OptionType<Value> = HashMap.removeBorrowed(s8, t4, { borrow: (value: Key) => {
 								return value;
 							} }, impl3, {
 								...impl1,
@@ -661,9 +664,9 @@ export function main(): undefined {
 				return;
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small refill", (): undefined => {
-				let refilled: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+				let refilled: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 					...impl1,
 					isEq: true
 				}, {
@@ -671,20 +674,21 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+				}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 				{
 					let unwound13 = false;
 					try {
 						loop5: for (const item5 of Range.new<number>(0, 12)) {
 							const key6: number = item5;
-							let tmp6!: Option<Value> | undefined;
+							let tmp6!: OptionType<Value> | undefined;
 							{
 								let unwound9 = false;
 								try {
-									const s9: HashMap<Key, Value, RandomState> = refilled;
+									const s9: HashMapType<Key, Value, RandomStateType> = refilled;
 									const held4: Key = {
 										key: key6,
 										id: key6
@@ -712,7 +716,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									const t6: Option<Value> = HashMap.insert(s9, held4, s10, {
+									const t6: OptionType<Value> = HashMap.insert(s9, held4, s10, {
 										key: dropGlue0,
 										value: dropGlue1
 									});
@@ -737,17 +741,17 @@ export function main(): undefined {
 						loop6: for (const item6 of Range.new<number>(0, 8)) {
 							const key7: number = item6;
 							let tmp7!: Key | undefined;
-							let tmp8!: Option<Value> | undefined;
+							let tmp8!: OptionType<Value> | undefined;
 							{
 								let unwound10 = false;
 								try {
-									const s11: HashMap<Key, Value, RandomState> = refilled;
+									const s11: HashMapType<Key, Value, RandomStateType> = refilled;
 									const t7: Key = {
 										key: key7,
 										id: 0
 									} satisfies Key;
 									tmp7 = t7;
-									const t8: Option<Value> = HashMap.removeBorrowed(s11, t7, { borrow: (value: Key) => {
+									const t8: OptionType<Value> = HashMap.removeBorrowed(s11, t7, { borrow: (value: Key) => {
 										return value;
 									} }, impl3, {
 										...impl1,
@@ -806,11 +810,11 @@ export function main(): undefined {
 						}
 						loop7: for (const item7 of Range.new<number>(20, 40)) {
 							const key8: number = item7;
-							let tmp9!: Option<Value> | undefined;
+							let tmp9!: OptionType<Value> | undefined;
 							{
 								let unwound12 = false;
 								try {
-									const s12: HashMap<Key, Value, RandomState> = refilled;
+									const s12: HashMapType<Key, Value, RandomStateType> = refilled;
 									const held5: Key = {
 										key: key8,
 										id: key8
@@ -838,7 +842,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									const t9: Option<Value> = HashMap.insert(s12, held5, s13, {
+									const t9: OptionType<Value> = HashMap.insert(s12, held5, s13, {
 										key: dropGlue0,
 										value: dropGlue1
 									});
@@ -890,9 +894,9 @@ export function main(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("clone and grow", (): undefined => {
-				let copy: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+				let copy: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 					...impl1,
 					isEq: true
 				}, {
@@ -900,14 +904,15 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+				}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 				{
 					let unwound17 = false;
 					try {
-						const s15: HashMap<Key, Value, RandomState> = copy;
+						const s15: HashMapType<Key, Value, RandomStateType> = copy;
 						const held6: HashDrain<[Key, Value]> = HashMap.drain(map, dropGlue5);
 						let s14!: number;
 						let live6 = true;
@@ -938,11 +943,11 @@ export function main(): undefined {
 						});
 						loop8: for (const item8 of Range.new<number>(300, 340)) {
 							const key9: number = item8;
-							let tmp10!: Option<Value> | undefined;
+							let tmp10!: OptionType<Value> | undefined;
 							{
 								let unwound16 = false;
 								try {
-									const s16: HashMap<Key, Value, RandomState> = copy;
+									const s16: HashMapType<Key, Value, RandomStateType> = copy;
 									const held7: Key = {
 										key: key9,
 										id: key9
@@ -970,7 +975,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									const t10: Option<Value> = HashMap.insert(s16, held7, s17, {
+									const t10: OptionType<Value> = HashMap.insert(s16, held7, s17, {
 										key: dropGlue0,
 										value: dropGlue1
 									});
@@ -1036,9 +1041,9 @@ export function main(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("with capacity", (): undefined => {
-				let sized: HashMap<Key, Value, RandomState> = HashMap.withCapacity(50, impl3, {
+				let sized: HashMapType<Key, Value, RandomStateType> = HashMap.withCapacity(50, impl3, {
 					...impl1,
 					isEq: true
 				}, {
@@ -1046,6 +1051,7 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1055,11 +1061,11 @@ export function main(): undefined {
 					try {
 						loop9: for (const item9 of Range.new<number>(0, 60)) {
 							const key10: number = item9;
-							let tmp11!: Option<Value> | undefined;
+							let tmp11!: OptionType<Value> | undefined;
 							{
 								let unwound19 = false;
 								try {
-									const s18: HashMap<Key, Value, RandomState> = sized;
+									const s18: HashMapType<Key, Value, RandomStateType> = sized;
 									const held8: Key = {
 										key: key10,
 										id: key10
@@ -1087,7 +1093,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									const t11: Option<Value> = HashMap.insert(s18, held8, s19, {
+									const t11: OptionType<Value> = HashMap.insert(s18, held8, s19, {
 										key: dropGlue0,
 										value: dropGlue1
 									});
@@ -1139,9 +1145,9 @@ export function main(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("collected", (): undefined => {
-				const built: HashMap<Key, Value, RandomState> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 70), (key11: number): [Key, Value] => {
+				const built: HashMapType<Key, Value, RandomStateType> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 70), (key11: number): [Key, Value] => {
 					const held9: Key = {
 						key: U32.rem(key11, 50, panicSite6),
 						id: key11
@@ -1178,6 +1184,7 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1189,7 +1196,7 @@ export function main(): undefined {
 					let unwound22 = false;
 					try {
 						let v6!: Arguments;
-						const args11: [number | bigint, Option<number>] = [IntegerCrossing.wideHybrid(HashMap.len(built)), Vec.last(sorted(built))] satisfies [number | bigint, Option<number>];
+						const args11: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(HashMap.len(built)), Vec.last(sorted(built))] satisfies [number | bigint, OptionType<number>];
 						const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 						v6 = Fmt.compose([
 							"collected ",
@@ -1232,9 +1239,9 @@ export function main(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small entries", (): undefined => {
-				let tiny: HashSet<Tiny, RandomState> = HashSet.new(impl9, {
+				let tiny: HashSetType<Tiny, RandomStateType> = HashSet.new(impl9, {
 					...impl7,
 					isEq: true
 				}, {
@@ -1242,10 +1249,11 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::hash_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, HashMap.WIDE) satisfies HashSet<Tiny, RandomState>;
+				}, HashMap.WIDE) satisfies HashSetType<Tiny, RandomStateType>;
 				loop10: for (const item10 of Range.new<number>(0, 40)) {
 					const byte: number = item10;
 					HashSet.insert(tiny, { 0: byte } satisfies Tiny);
@@ -1268,9 +1276,9 @@ export function main(): undefined {
 				return;
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_123312), impl9, {
+				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_127451), impl9, {
 					...impl7,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1278,11 +1286,12 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::hash_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_123319), impl9, {
+				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_127458), impl9, {
 					...impl7,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1290,11 +1299,12 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::hash_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_123326), impl9, {
+				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_127465), impl9, {
 					...impl7,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1302,6 +1312,7 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::hash_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1366,7 +1377,7 @@ export function main(): undefined {
 				print(v9);
 				return;
 			});
-			let small: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+			let small: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 				...impl1,
 				isEq: true
 			}, {
@@ -1374,18 +1385,19 @@ export function main(): undefined {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+			}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 			{
 				let unwound34 = false;
 				try {
-					let tmp12!: Option<Value> | undefined;
+					let tmp12!: OptionType<Value> | undefined;
 					{
 						let unwound24 = false;
 						try {
-							const s21: HashMap<Key, Value, RandomState> = small;
+							const s21: HashMapType<Key, Value, RandomStateType> = small;
 							const held10: Key = {
 								key: 1,
 								id: 1001
@@ -1413,7 +1425,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t12: Option<Value> = HashMap.insert(s21, held10, s22, {
+							const t12: OptionType<Value> = HashMap.insert(s21, held10, s22, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -1434,11 +1446,11 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp13!: Option<Value> | undefined;
+					let tmp13!: OptionType<Value> | undefined;
 					{
 						let unwound26 = false;
 						try {
-							const s23: HashMap<Key, Value, RandomState> = small;
+							const s23: HashMapType<Key, Value, RandomStateType> = small;
 							const held11: Key = {
 								key: 2,
 								id: 1002
@@ -1466,7 +1478,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t13: Option<Value> = HashMap.insert(s23, held11, s24, {
+							const t13: OptionType<Value> = HashMap.insert(s23, held11, s24, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -1488,7 +1500,7 @@ export function main(): undefined {
 						}
 					}
 					let v10!: Arguments;
-					const held12: Entry<Key, Value> = HashMap.entry(small, {
+					const held12: EntryType<Key, Value> = HashMap.entry(small, {
 						key: 1,
 						id: 1003
 					} satisfies Key, {
@@ -1533,7 +1545,7 @@ export function main(): undefined {
 					}]);
 					print(v10);
 					let v11!: Arguments;
-					const s26: HashMap<Key, Value, RandomState> = small;
+					const s26: HashMapType<Key, Value, RandomStateType> = small;
 					const held13: Key = {
 						key: 2,
 						id: 1005
@@ -1561,12 +1573,12 @@ export function main(): undefined {
 							}
 						}
 					}
-					const held14: Option<Value> = HashMap.insert(s26, held13, s27, {
+					const held14: OptionType<Value> = HashMap.insert(s26, held13, s27, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s28!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live14 = true;
 					{
@@ -1607,7 +1619,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const args21: [Option<number>] = [Option.map(held14, s28)] satisfies [Option<number>];
+					const args21: [OptionType<number>] = [Option.map(held14, s28)] satisfies [OptionType<number>];
 					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v11 = Fmt.compose(["insert ", "\n"], args22, [{
 						arg: 0,
@@ -1626,13 +1638,13 @@ export function main(): undefined {
 						let unwound33 = false;
 						try {
 							let v12!: Arguments;
-							const s29: HashMap<Key, Value, RandomState> = small;
+							const s29: HashMapType<Key, Value, RandomStateType> = small;
 							const t14: Key = {
 								key: 1,
 								id: 0
 							} satisfies Key;
 							tmp14 = t14;
-							const held15: Option<Value> = HashMap.removeBorrowed(s29, t14, { borrow: (value: Key) => {
+							const held15: OptionType<Value> = HashMap.removeBorrowed(s29, t14, { borrow: (value: Key) => {
 								return value;
 							} }, impl3, {
 								...impl1,
@@ -1642,7 +1654,7 @@ export function main(): undefined {
 								value: dropGlue1
 							});
 							let s30!: {
-								"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live15 = true;
 							{
@@ -1683,7 +1695,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const args23: [Option<number>] = [Option.map(held15, s30)] satisfies [Option<number>];
+							const args23: [OptionType<number>] = [Option.map(held15, s30)] satisfies [OptionType<number>];
 							const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v12 = Fmt.compose(["removed ", "\n"], args24, [{
 								arg: 0,
@@ -1756,7 +1768,7 @@ export function main(): undefined {
 }
 export function panicCaseHashPanics(): undefined {
 	reset();
-	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+	let map: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 		...impl1,
 		isEq: true
 	}, {
@@ -1764,18 +1776,19 @@ export function panicCaseHashPanics(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 	{
 		let unwound5 = false;
 		try {
-			let tmp!: Option<Value> | undefined;
+			let tmp!: OptionType<Value> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Key, Value, RandomState> = map;
+					const s: HashMapType<Key, Value, RandomStateType> = map;
 					const held: Key = {
 						key: 1,
 						id: 1001
@@ -1803,7 +1816,7 @@ export function panicCaseHashPanics(): undefined {
 							}
 						}
 					}
-					const t: Option<Value> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Value> = HashMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1825,11 +1838,11 @@ export function panicCaseHashPanics(): undefined {
 				}
 			}
 			panicAfter(1);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: HashMap<Key, Value, RandomState> = map;
+					const s3: HashMapType<Key, Value, RandomStateType> = map;
 					const held2: Key = {
 						key: 7,
 						id: 1500
@@ -1857,7 +1870,7 @@ export function panicCaseHashPanics(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = HashMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = HashMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1894,7 +1907,7 @@ export function panicCaseHashPanics(): undefined {
 }
 export function panicCaseRehashPanics(): undefined {
 	reset();
-	let map: HashMap<Key, Value, RandomState> = HashMap.new(impl3, {
+	let map: HashMapType<Key, Value, RandomStateType> = HashMap.new(impl3, {
 		...impl1,
 		isEq: true
 	}, {
@@ -1902,20 +1915,21 @@ export function panicCaseRehashPanics(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hash_growth::Key, fixtures::hash_growth::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Key, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Key, Value, RandomStateType>;
 	{
 		let unwound5 = false;
 		try {
 			loop: for (const item of Range.new<number>(0, 3)) {
 				const key: number = item;
-				let tmp!: Option<Value> | undefined;
+				let tmp!: OptionType<Value> | undefined;
 				{
 					let unwound2 = false;
 					try {
-						const s: HashMap<Key, Value, RandomState> = map;
+						const s: HashMapType<Key, Value, RandomStateType> = map;
 						const held: Key = {
 							key,
 							id: key
@@ -1943,7 +1957,7 @@ export function panicCaseRehashPanics(): undefined {
 								}
 							}
 						}
-						const t: Option<Value> = HashMap.insert(s, held, s2, {
+						const t: OptionType<Value> = HashMap.insert(s, held, s2, {
 							key: dropGlue0,
 							value: dropGlue1
 						});
@@ -1966,11 +1980,11 @@ export function panicCaseRehashPanics(): undefined {
 				}
 			}
 			panicAfter(2);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: HashMap<Key, Value, RandomState> = map;
+					const s3: HashMapType<Key, Value, RandomStateType> = map;
 					const held2: Key = {
 						key: 9,
 						id: 1009
@@ -1998,7 +2012,7 @@ export function panicCaseRehashPanics(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = HashMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = HashMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -2033,42 +2047,42 @@ export function panicCaseRehashPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { hash: <H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl3 = { hash: <H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl5 = { fmt: (arg0: Tiny, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Tiny, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Tiny, arg1: Tiny, _at?: Location) => {
+export const impl7 = { eq: (arg0: Tiny, arg1: Tiny, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl9 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl9 = { hash: <H>(arg0: Tiny, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
-export const impl10 = { fmt: (arg0: Value, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Value, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-const pointed$[crate]_123312: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+const pointed$[crate]_127451: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:123312", pointed$[crate]_123312);
-const pointed$[crate]_123319: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+Island.registerValue("[crate]:127451", pointed$[crate]_127451);
+const pointed$[crate]_127458: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:123319", pointed$[crate]_123319);
-const pointed$[crate]_123326: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+Island.registerValue("[crate]:127458", pointed$[crate]_127458);
+const pointed$[crate]_127465: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:123326", pointed$[crate]_123326);
+Island.registerValue("[crate]:127465", pointed$[crate]_127465);

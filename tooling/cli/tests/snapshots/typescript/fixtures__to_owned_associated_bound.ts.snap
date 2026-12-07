@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Str, RustString, Fmt, print, panicArguments, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 13, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 23, 24);
 type Borrowed = {
@@ -50,13 +50,13 @@ function made<
 	return dictionary1.toOwned(value);
 }
 export function main(): undefined {
-	const owned: RustString = RustString.from("owned");
+	const owned: RustStringType = RustString.from("owned");
 	let v!: Arguments;
-	const args: [string] = [borrowed<string, RustString>(owned, {
+	const args: [string] = [borrowed<string, RustStringType>(owned, {
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	})] satisfies [string];
@@ -106,19 +106,19 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLocalBorrow(): undefined {
-	const variant: Cow<Borrowed, Owned> = {
+	const variant: CowType<Borrowed, Owned> = {
 		tag: "Owned",
 		0: { 0: { 0: 0 } satisfies Borrowed } satisfies Owned
 	};
-	const cow: Cow<Borrowed, Owned> = variant;
+	const cow: CowType<Borrowed, Owned> = variant;
 	Cow.deref(cow, impl1);
 	return;
 }
-export const impl0 = { borrow: (arg0: Owned) => {
+export const impl0 = { borrow: (arg0: Owned): Borrowed => {
 	return borrow(arg0);
 } };
 export const impl1 = {
-	toOwned: (arg0: Borrowed) => {
+	toOwned: (arg0: Borrowed): Owned => {
 		return toOwned(arg0);
 	},
 	owned_0: impl0

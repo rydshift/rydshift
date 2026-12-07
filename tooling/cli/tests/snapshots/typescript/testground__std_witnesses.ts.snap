@@ -8,17 +8,18 @@ import { impl30, impl32, impl35, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_witnesses.rs", 21, 24);
 const panicSite1 = Location.at("tooling/testground/src/std_witnesses.rs", 25, 24);
-const panicSite2 = Location.at("tooling/testground/src/std_witnesses.rs", 38, 11);
-const panicSite3 = Location.at("tooling/testground/src/std_witnesses.rs", 48, 5);
-const panicSite4 = Location.at("tooling/testground/src/std_witnesses.rs", 62, 23);
-const panicSite5 = Location.at("tooling/testground/src/std_witnesses.rs", 120, 19);
-const panicSite6 = Location.at("tooling/testground/src/std_witnesses.rs", 121, 19);
-const panicSite7 = Location.at("tooling/testground/src/std_witnesses.rs", 139, 47);
-const panicSite8 = Location.at("tooling/testground/src/std_witnesses.rs", 203, 9);
-const panicSite9 = Location.at("tooling/testground/src/std_witnesses.rs", 222, 9);
-const panicSite10 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 15);
-const panicSite11 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 27);
-const panicSite12 = Location.at("tooling/testground/src/std_witnesses.rs", 292, 17);
+const panicSite2 = Location.at("tooling/testground/src/std_witnesses.rs", 29, 16);
+const panicSite3 = Location.at("tooling/testground/src/std_witnesses.rs", 38, 11);
+const panicSite4 = Location.at("tooling/testground/src/std_witnesses.rs", 48, 5);
+const panicSite5 = Location.at("tooling/testground/src/std_witnesses.rs", 62, 23);
+const panicSite6 = Location.at("tooling/testground/src/std_witnesses.rs", 120, 19);
+const panicSite7 = Location.at("tooling/testground/src/std_witnesses.rs", 121, 19);
+const panicSite8 = Location.at("tooling/testground/src/std_witnesses.rs", 139, 47);
+const panicSite9 = Location.at("tooling/testground/src/std_witnesses.rs", 203, 9);
+const panicSite10 = Location.at("tooling/testground/src/std_witnesses.rs", 222, 9);
+const panicSite11 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 15);
+const panicSite12 = Location.at("tooling/testground/src/std_witnesses.rs", 266, 27);
+const panicSite13 = Location.at("tooling/testground/src/std_witnesses.rs", 292, 17);
 function dropGlue0<
 	I,
 	Associated0
@@ -79,7 +80,7 @@ function dropGlue10(value: DynType<{
 		"total"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -87,7 +88,7 @@ function dropGlue10(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function listed<
+export function listed<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -156,7 +157,7 @@ function listed<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Associated1) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): Associated1[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): Associated1[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
 				} }, panicSite0, (value: Associated1[]): void => {
 					dropGlue0(value, dictionary1.Item_drop);
@@ -187,7 +188,7 @@ function listed<
 		}
 	}
 }
-function counted<
+export function counted<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -246,7 +247,7 @@ function counted<
 		}
 	}
 }
-function extended<
+export function extended<
 	T,
 	C
 >(collection: C, values: T[], dictionary2: {
@@ -278,9 +279,9 @@ function extended<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: C | Ref<C>, item: T): undefined;
-	"extendReserve"?(value: C | Ref<C>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: C | Ref<C>, item: T, at?: LocationType): undefined;
+	"extendReserve"?(value: C | Ref<C>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: T) => void, drop1?: (value: C) => void): C {
 	let live = true;
 	let live2 = true;
@@ -319,7 +320,7 @@ function extended<
 							Iter.drop(value);
 						},
 						Item_drop: drop0
-					}, (value: T[]): void => {
+					}, panicSite2, (value: T[]): void => {
 						dropGlue1(value, drop0);
 					});
 					live = false;
@@ -361,26 +362,26 @@ function extended<
 		}
 	}
 }
-function made<T>(dictionary1: {
+export function made<T>(dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.default();
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
-	return dictionary1.clone(value, panicSite2);
+	return dictionary1.clone(value, panicSite3);
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function read<T>(lent2: T, dictionary1: {
+export function read<T>(lent2: T, dictionary1: {
 	"deref"(value: T): number;
 } & {
 	readonly Target_drop?: ((value: number) => void) | undefined;
@@ -388,7 +389,7 @@ function read<T>(lent2: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return I32.mul(dictionary1.deref(lent2), 10, panicSite3);
+			return I32.mul(dictionary1.deref(lent2), 10, panicSite4);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -406,7 +407,7 @@ function read<T>(lent2: T, dictionary1: {
 		}
 	}
 }
-function sorted<T>(values: T[], dictionary1: {
+export function sorted<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -414,6 +415,7 @@ function sorted<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
@@ -439,7 +441,7 @@ function sorted<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function witnesses(): undefined {
+export function witnesses(): undefined {
 	const vector: number[] = Vec.made([
 		1,
 		2,
@@ -449,6 +451,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -484,6 +487,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -517,11 +521,12 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		listed(Vec.indexRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite4), {
+		listed(Vec.indexRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite5), {
 			intoIter: (value: number[] | SliceMut<number>) => {
 				return Vec.iter<number>(value);
 			},
@@ -550,6 +555,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -632,6 +638,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -665,6 +672,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -674,6 +682,7 @@ function witnesses(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -706,6 +715,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -766,6 +776,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -778,6 +789,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -796,6 +808,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -850,6 +863,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -883,6 +897,7 @@ function witnesses(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(&i32, &&str)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -946,6 +961,7 @@ function witnesses(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -964,6 +980,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -998,6 +1015,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1018,6 +1036,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1050,6 +1069,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&i32, &char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1079,6 +1099,7 @@ function witnesses(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&i32, &char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1140,6 +1161,7 @@ function witnesses(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1205,6 +1227,7 @@ function witnesses(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "char",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1237,7 +1260,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended2: Ref<RustStringType> = value;
 					RustString.extendChars(extended2, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -1256,6 +1279,7 @@ function witnesses(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&char",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1288,7 +1312,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended3: Ref<RustStringType> = value;
 					RustString.extendChars(extended3, Iter.cloned(Iter.from(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)), Char.Clone));
 				},
@@ -1307,6 +1331,7 @@ function witnesses(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1338,7 +1363,7 @@ function witnesses(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: string) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				const extended4: Ref<RustStringType> = value;
 				RustString.extendStrs(extended4, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			} });
@@ -1353,6 +1378,7 @@ function witnesses(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1384,7 +1410,7 @@ function witnesses(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: RustStringType) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				const extended5: Ref<RustStringType> = value;
 				RustString.extendStrings(extended5, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			} });
@@ -1488,6 +1514,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1496,6 +1523,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1528,7 +1556,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					VecDeque.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: VecDequeType<number>, additional: number | bigint) => {
@@ -1539,6 +1567,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1551,6 +1580,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1583,7 +1613,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					BinaryHeap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: BinaryHeapType<number>, additional: number | bigint) => {
@@ -1626,6 +1656,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1634,6 +1665,7 @@ function witnesses(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1665,7 +1697,7 @@ function witnesses(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: number) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				BTreeSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			} }), extended<[number, string], BTreeMapType<number, string>>(BTreeMap.new(I32.Ord) satisfies BTreeMapType<number, string>, Vec.made([[1, "a"] satisfies [number, string], [1, "b"] satisfies [number, string]] satisfies [number, string][], {
 				size: 24,
@@ -1678,6 +1710,7 @@ function witnesses(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(i32, &str)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1709,7 +1742,7 @@ function witnesses(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				BTreeMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			} })] satisfies [BTreeSetType<number>, BTreeMapType<number, string>];
 			const args16: Argument[] = [Fmt.arg(args15[0], BTreeSet.Debug(I32.Debug).fmt), Fmt.arg(args15[1], BTreeMap.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
@@ -1747,6 +1780,7 @@ function witnesses(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1761,6 +1795,7 @@ function witnesses(): undefined {
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Tick",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1811,7 +1846,7 @@ function witnesses(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Tick) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dropGlue3);
 				},
 				extendReserve: (value: HashSetType<Tick, RandomStateType>, additional: number | bigint) => {
@@ -1847,6 +1882,7 @@ function witnesses(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "(i32, testground::kit::Tick)",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1861,6 +1897,7 @@ function witnesses(): undefined {
 								align: 4,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "(i32, testground::kit::Tick)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1911,7 +1948,7 @@ function witnesses(): undefined {
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: [number, Tick]) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): undefined => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 							HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), { value: dropGlue3 });
 						},
 						extendReserve: (value: HashMapType<number, Tick, RandomStateType>, additional: number | bigint) => {
@@ -1949,6 +1986,7 @@ function witnesses(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1963,6 +2001,7 @@ function witnesses(): undefined {
 								},
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "&i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1995,7 +2034,7 @@ function witnesses(): undefined {
 									};
 									readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 									readonly Item_drop?: ((value: number) => void) | undefined;
-								}, dropTaken?: (value: Taken) => void): undefined => {
+								}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 									Vec.extend(deref(value), Iter.cloned(Iter.from(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)), I32.Clone));
 								},
 								extendReserve: (value: number[], additional: number | bigint) => {
@@ -2007,6 +2046,7 @@ function witnesses(): undefined {
 								align: 1,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "()",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2038,7 +2078,7 @@ function witnesses(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: undefined) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): undefined => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 								Iter.extendUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 							} });
 							let v11!: Arguments;
@@ -2160,12 +2200,12 @@ function witnesses(): undefined {
 											const cell2: RefCellType<number> = RefCell.new(4);
 											let v13!: Arguments;
 											const args25: [number, number, number] = [
-												read<BorrowRefType<number>>(RefCell.borrow(cell2, panicSite5), { deref: (value: BorrowRefType<number>) => {
+												read<BorrowRefType<number>>(RefCell.borrow(cell2, panicSite6), { deref: (value: BorrowRefType<number>) => {
 													return value.v;
 												} }, (value: BorrowRefType<number>): void => {
 													BorrowRef.drop(value);
 												}),
-												read<BorrowRefMutType<number>>(RefCell.borrowMut(cell2, panicSite6), { deref: (value: BorrowRefMutType<number>) => {
+												read<BorrowRefMutType<number>>(RefCell.borrowMut(cell2, panicSite7), { deref: (value: BorrowRefMutType<number>) => {
 													return value.v;
 												} }, (value: BorrowRefMutType<number>): void => {
 													BorrowRefMut.drop(value);
@@ -2225,6 +2265,7 @@ function witnesses(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2278,6 +2319,7 @@ function witnesses(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2295,6 +2337,7 @@ function witnesses(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "alloc::string::String",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2311,6 +2354,7 @@ function witnesses(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2331,6 +2375,7 @@ function witnesses(): undefined {
 													},
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "&i32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2340,10 +2385,11 @@ function witnesses(): undefined {
 													align: 4,
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "i32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-												})), Iter.cloneArray<number>()), void 0, panicSite7))
+												})), Iter.cloneArray<number>()), void 0, panicSite8))
 											] satisfies [number[], number[], number | bigint];
 											const args30: Argument[] = [
 												Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt),
@@ -2404,6 +2450,7 @@ function witnesses(): undefined {
 													},
 													copy: false,
 													freeze: true,
+													dropFree: false,
 													name: "alloc::string::String",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2419,6 +2466,7 @@ function witnesses(): undefined {
 													},
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "&i32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2437,6 +2485,7 @@ function witnesses(): undefined {
 													},
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "&i32",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2497,6 +2546,7 @@ function witnesses(): undefined {
 												align: 4,
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2511,6 +2561,7 @@ function witnesses(): undefined {
 												},
 												copy: true,
 												freeze: true,
+												dropFree: true,
 												name: "&i32",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2613,7 +2664,7 @@ function witnesses(): undefined {
 		}
 	}
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Dot";
 } | {
 	readonly tag: "Line";
@@ -2788,7 +2839,7 @@ export function eq(self: Shape, other: Shape): boolean {
 export function partialCmp(self: Shape, other: Shape): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
-type Shown = {
+export type Shown = {
 	0: number;
 };
 export function fmt2(self: Shown, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -2809,63 +2860,76 @@ export function fmt2(self: Shown, formatter: FormatterType): ResultType<undefine
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Keyed = {
+export type Keyed = {
 	0: number;
 };
 export function hash2<H>(self: Keyed, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self[0], state);
 	return;
 }
+export type GrowRecord<Self> = {
+	"grow"(arg0: Self | Ref<Self>): undefined;
+};
+export type GrowObjectRecord<Self> = {
+	"grow"(arg0: Self | Ref<Self>): undefined;
+};
 export function grow(self: number[]): undefined {
 	Vec.push(self, 9);
 	return;
 }
-type Tally = {
+export type CounterRecord<Self> = {
+	"bump"(arg0: Self | Ref<Self>, arg1: number): undefined;
+	"total"(arg0: Self): number;
+};
+export type CounterObjectRecord<Self> = {
+	"bump"(arg0: Self | Ref<Self>, arg1: number): undefined;
+	"total"(arg0: Self): number;
+};
+export type Tally = {
 	0: number;
 };
 export function bump(self: Tally, by: number): undefined {
-	self[0] = U32.add(self[0], by, panicSite8);
+	self[0] = U32.add(self[0], by, panicSite9);
 	return;
 }
 export function total(self: Tally): number {
 	return self[0];
 }
-function pushOne(values: number[]): undefined {
+export function pushOne(values: number[]): undefined {
 	Vec.push(values, 1);
 	return;
 }
-function forward(values: number[]): undefined {
+export function forward(values: number[]): undefined {
 	pushOne(values);
 	Vec.push(values, 2);
 	return;
 }
-function double(values: number[] | SliceMut<number>): undefined {
+export function double(values: number[] | SliceMut<number>): undefined {
 	loop: for (const item of Vec.iterMut(values)) {
 		const value: Ref<number> = item;
-		value.v = I32.mul(value.v, 2, panicSite9);
+		value.v = I32.mul(value.v, 2, panicSite10);
 	}
 	return;
 }
-function fill(map: HashMapType<number, number[], RandomStateType>, key: number): undefined {
+export function fill(map: HashMapType<number, number[], RandomStateType>, key: number): undefined {
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(map, key), Vec.Default<number>({
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), key);
 	return;
 }
-function growTwice<G>(grown: G | Ref<G>, dictionary1: {
-	"grow"(arg0: G | Ref<G>): undefined;
-}, drop0?: (value: G) => void): undefined {
+export function growTwice<G>(grown: G | Ref<G>, dictionary1: GrowRecord<G>, drop0?: (value: G) => void): undefined {
 	dictionary1.grow(grown);
 	dictionary1.grow(grown);
 	return;
 }
-function show<T>(value: T, dictionary1: {
+export function show<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -2888,7 +2952,7 @@ function show<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function bumpObject(counter: DynType<{
+export function bumpObject(counter: DynType<{
 	"bump"(arg0: unknown, arg1: number): undefined;
 	"total"(arg0: unknown): number;
 } & {
@@ -2897,7 +2961,7 @@ function bumpObject(counter: DynType<{
 		"total"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -2910,19 +2974,20 @@ function bumpObject(counter: DynType<{
 			"total"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(counter);
 	dyn.vtable.bump(Dyn.place(dyn), 2);
 	return;
 }
-function lent(): undefined {
+export function lent(): undefined {
 	let values: number[] = Vec.made([0] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2949,6 +3014,7 @@ function lent(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3035,6 +3101,7 @@ function lent(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::std_witnesses::Shape",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -3085,7 +3152,7 @@ function lent(): undefined {
 	const args7: [RustStringType, Shape, boolean] = [
 		show<Shape[]>(shapes, Vec.Debug(impl1)),
 		impl2.default(),
-		Cmp.lt(impl8, Vec.index(shapes, 1, panicSite10), Vec.index(shapes, 2, panicSite11))
+		Cmp.lt(impl8, Vec.index(shapes, 1, panicSite11), Vec.index(shapes, 2, panicSite12))
 	] satisfies [RustStringType, Shape, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
@@ -3138,6 +3205,7 @@ function lent(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3157,6 +3225,7 @@ function lent(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u8, alloc::vec::Vec<u8>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3225,6 +3294,7 @@ function lent(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::std_witnesses::Tally",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3244,7 +3314,7 @@ function lent(): undefined {
 			"total"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -3254,6 +3324,7 @@ function lent(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::std_witnesses::Tally",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3275,7 +3346,7 @@ function lent(): undefined {
 					"total"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -3292,7 +3363,7 @@ function lent(): undefined {
 					"total"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[] = Vec.made([{
@@ -3302,6 +3373,7 @@ function lent(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::std_witnesses::Tally",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3319,7 +3391,7 @@ function lent(): undefined {
 					"total"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[], {
@@ -3333,6 +3405,7 @@ function lent(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::boxed::Box<dyn testground::std_witnesses::Counter>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3350,7 +3423,7 @@ function lent(): undefined {
 								"total"(arg0: unknown): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
@@ -3363,7 +3436,7 @@ function lent(): undefined {
 								"total"(arg0: unknown): number;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = deref(counter);
@@ -3380,7 +3453,7 @@ function lent(): undefined {
 							"total"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
@@ -3395,10 +3468,10 @@ function lent(): undefined {
 							"total"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}> = deref(Vec.index(counters, 0, panicSite12));
+					}> = deref(Vec.index(counters, 0, panicSite13));
 					const args13: [number, number, number] = [
 						s3,
 						s4,

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, deref, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, RustStringType, RandomStateType, Peekable, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterators.rs", 13, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/iterators.rs", 25, 22);
 const panicSite2 = Location.at("tooling/fixtures/src/iterators.rs", 32, 28);
@@ -28,10 +28,10 @@ export function clone(self: Counter): Counter {
 		end: I32.Clone.clone(self.end)
 	} satisfies Counter;
 }
-export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["current", "end"], [self.current, self.end], [I32.Debug, I32.Debug]);
 }
-export function next(self: Counter): Option<number> {
+export function next(self: Counter): OptionType<number> {
 	if (self.current < self.end) {
 		const value: number = self.current;
 		self.current = I32.add(self.current, 1, panicSite0);
@@ -46,6 +46,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -59,6 +60,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -101,6 +103,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -126,6 +129,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -149,7 +153,7 @@ export function main(): undefined {
 		2,
 		3,
 		4
-	] satisfies number[], void 0, "positional"), (value5: number): Option<number> => {
+	] satisfies number[], void 0, "positional"), (value5: number): OptionType<number> => {
 		if (I32.rem(value5, 2, panicSite4) === 0) {
 			return some(I32.mul(value5, 10, panicSite5));
 		} else {
@@ -160,6 +164,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -193,6 +198,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -226,6 +232,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -249,6 +256,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -272,6 +280,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -295,6 +304,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -320,6 +330,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -345,6 +356,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -368,6 +380,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -391,6 +404,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -410,7 +424,7 @@ export function main(): undefined {
 	print(v14);
 	let peekable: Peekable<number> = Iter.peekable(Vec.intoIter<number>([2, 4] satisfies number[], void 0, "positional"));
 	let v15!: Arguments;
-	const args29: [Option<number>] = [Iter.peek(peekable)] satisfies [Option<number>];
+	const args29: [OptionType<number>] = [Iter.peek(peekable)] satisfies [OptionType<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["peek = ", "\n"], args30, [{
 		arg: 0,
@@ -425,7 +439,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [Option<number>] = [Iter.next(peekable)] satisfies [Option<number>];
+	const args31: [OptionType<number>] = [Iter.next(peekable)] satisfies [OptionType<number>];
 	const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["peek next = ", "\n"], args32, [{
 		arg: 0,
@@ -450,6 +464,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -473,6 +488,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -481,6 +497,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -489,6 +506,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -507,7 +525,7 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [number[]] = [Iter.collectVec(Iter.scanRef<number, number, number>(Range.new<number>(1, 5), 0, (state: Ref<number>, value9: number): Option<number> => {
+	const args37: [number[]] = [Iter.collectVec(Iter.scanRef<number, number, number>(Range.new<number>(1, 5), 0, (state: Ref<number>, value9: number): OptionType<number> => {
 		state.v = I32.add(state.v, value9, panicSite7);
 		return some(state.v);
 	}), void 0, {
@@ -515,6 +533,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -595,7 +614,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [Option<number>, Option<number>] = [Iter.min(Vec.intoIter<number>([
+	const args47: [OptionType<number>, OptionType<number>] = [Iter.min(Vec.intoIter<number>([
 		3,
 		1,
 		4,
@@ -605,7 +624,7 @@ export function main(): undefined {
 		1,
 		4,
 		4
-	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd)] satisfies [Option<number>, Option<number>];
+	] satisfies number[], void 0, "positional"), I32.Ord, I32.PartialOrd)] satisfies [OptionType<number>, OptionType<number>];
 	const args48: Argument[] = [Fmt.arg(args47[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args47[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v24 = Fmt.compose([
 		"min max = ",
@@ -634,13 +653,13 @@ export function main(): undefined {
 	}]);
 	print(v24);
 	let v25!: Arguments;
-	const args49: [Option<string>] = [Iter.minByKey(Vec.intoIter<string>([
+	const args49: [OptionType<string>] = [Iter.minByKey(Vec.intoIter<string>([
 		"bbb",
 		"a",
 		"cc"
 	] satisfies string[], void 0, "positional"), (text: string): number | bigint => {
 		return IntegerCrossing.wideHybrid(Str.len(text));
-	}, Usize.Ord, Usize.PartialOrd)] satisfies [Option<string>];
+	}, Usize.Ord, Usize.PartialOrd)] satisfies [OptionType<string>];
 	const args50: Argument[] = [Fmt.arg(args49[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["min_by_key = ", "\n"], args50, [{
 		arg: 0,
@@ -655,13 +674,13 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [Option<number>] = [Iter.maxBy(Vec.intoIter<number>([
+	const args51: [OptionType<number>] = [Iter.maxBy(Vec.intoIter<number>([
 		1,
 		4,
 		2
 	] satisfies number[], void 0, "positional"), (left: number, right: number): OrderingType => {
 		return I32.Ord.cmp(left, right);
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args52: Argument[] = [Fmt.arg(args51[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["max_by = ", "\n"], args52, [{
 		arg: 0,
@@ -676,11 +695,11 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [Option<number | bigint>] = [Option.map(Iter.position(Range.new<number>(5, 10), (value11: number): boolean => {
+	const args53: [OptionType<number | bigint>] = [Option.map(Iter.position(Range.new<number>(5, 10), (value11: number): boolean => {
 		return value11 === 8;
 	}), (crossed3) => {
 		return IntegerCrossing.wideHybrid(crossed3);
-	})] satisfies [Option<number | bigint>];
+	})] satisfies [OptionType<number | bigint>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["position = ", "\n"], args54, [{
 		arg: 0,
@@ -729,9 +748,9 @@ export function main(): undefined {
 	}]);
 	print(v29);
 	let v30!: Arguments;
-	const args59: [Option<number>] = [Iter.find(Range.new<number>(0, 10), (value14: number): boolean => {
+	const args59: [OptionType<number>] = [Iter.find(Range.new<number>(0, 10), (value14: number): boolean => {
 		return I32.mul(value14, value14, panicSite10) > 20;
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args60: Argument[] = [Fmt.arg(args59[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v30 = Fmt.compose(["find = ", "\n"], args60, [{
 		arg: 0,
@@ -746,7 +765,7 @@ export function main(): undefined {
 	}]);
 	print(v30);
 	let v31!: Arguments;
-	const args61: [Option<number>] = [Iter.last(Range.new<number>(0, 4), void 0, panicSite11)] satisfies [Option<number>];
+	const args61: [OptionType<number>] = [Iter.last(Range.new<number>(0, 4), void 0, panicSite11)] satisfies [OptionType<number>];
 	const args62: Argument[] = [Fmt.arg(args61[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v31 = Fmt.compose(["last = ", "\n"], args62, [{
 		arg: 0,
@@ -761,7 +780,7 @@ export function main(): undefined {
 	}]);
 	print(v31);
 	let v32!: Arguments;
-	const args63: [Option<number>] = [Iter.nth(Range.new<number>(10, 20), IntegerCrossing.narrowHybrid(3))] satisfies [Option<number>];
+	const args63: [OptionType<number>] = [Iter.nth(Range.new<number>(10, 20), IntegerCrossing.narrowHybrid(3))] satisfies [OptionType<number>];
 	const args64: Argument[] = [Fmt.arg(args63[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v32 = Fmt.compose(["nth = ", "\n"], args64, [{
 		arg: 0,
@@ -781,6 +800,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -799,12 +819,12 @@ export function main(): undefined {
 	}]);
 	print(v33);
 	let v34!: Arguments;
-	const args67: [RustString] = [RustString.collectChars(Vec.intoIter<string>([
+	const args67: [RustStringType] = [RustString.collectChars(Vec.intoIter<string>([
 		"R",
 		"u",
 		"s",
 		"t"
-	] satisfies string[], void 0, "positional"))] satisfies [RustString];
+	] satisfies string[], void 0, "positional"))] satisfies [RustStringType];
 	const args68: Argument[] = [Fmt.arg(args67[0], RustString.Debug.fmt)] satisfies Argument[];
 	v34 = Fmt.compose(["collect string = ", "\n"], args68, [{
 		arg: 0,
@@ -818,7 +838,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v34);
-	const map: HashMap<number, string, RandomState> = Iter.collectHashMap(Vec.intoIter<[number, string]>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], void 0, "positional"), I32.Hash, {
+	const map: HashMapType<number, string, RandomStateType> = Iter.collectHashMap(Vec.intoIter<[number, string]>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], void 0, "positional"), I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -832,6 +852,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -847,6 +868,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -862,6 +884,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -882,15 +905,16 @@ export function main(): undefined {
 	}]);
 	print(v35);
 	let v36!: Arguments;
-	const args71: [Option<number[]>] = [Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), some(2)] satisfies Option<number>[], void 0, "positional"), void 0, {
+	const args71: [OptionType<number[]>] = [Iter.collectOptionVec(Vec.intoIter<OptionType<number>>([some(1), some(2)] satisfies OptionType<number>[], void 0, "positional"), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Option<number[]>];
+	})] satisfies [OptionType<number[]>];
 	const args72: Argument[] = [Fmt.arg(args71[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v36 = Fmt.compose(["collect option = ", "\n"], args72, [{
 		arg: 0,
@@ -905,15 +929,16 @@ export function main(): undefined {
 	}]);
 	print(v36);
 	let v37!: Arguments;
-	const args73: [Result<number[], string>] = [Iter.collectResultVec(Vec.intoIter<Result<number, string>>([ok(1), err("bad")] satisfies Result<number, string>[]), void 0, {
+	const args73: [ResultType<number[], string>] = [Iter.collectResultVec(Vec.intoIter<ResultType<number, string>>([ok(1), err("bad")] satisfies ResultType<number, string>[]), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Result<number[], string>];
+	})] satisfies [ResultType<number[], string>];
 	const args74: Argument[] = [Fmt.arg(args73[0], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
 	v37 = Fmt.compose(["collect result = ", "\n"], args74, [{
 		arg: 0,
@@ -933,6 +958,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -956,6 +982,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -979,6 +1006,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -997,7 +1025,7 @@ export function main(): undefined {
 	}]);
 	print(v40);
 	let v41!: Arguments;
-	const args81: [RustString] = [RustString.collectChars(Iter.rev(Str.chars("a🦀b")))] satisfies [RustString];
+	const args81: [RustStringType] = [RustString.collectChars(Iter.rev(Str.chars("a🦀b")))] satisfies [RustStringType];
 	const args82: Argument[] = [Fmt.arg(args81[0], RustString.Debug.fmt)] satisfies Argument[];
 	v41 = Fmt.compose(["chars rev = ", "\n"], args82, [{
 		arg: 0,
@@ -1020,6 +1048,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1030,6 +1059,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1060,6 +1090,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1090,6 +1121,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1138,6 +1170,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1157,12 +1190,12 @@ export function main(): undefined {
 	print(v46);
 	return;
 }
-export const impl0 = { clone: (arg0: Counter, _at?: Location) => {
+export const impl0 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { next: (arg0: Counter | Ref<Counter>) => {
+export const impl2 = { next: (arg0: Counter | Ref<Counter>): OptionType<number> => {
 	return next(deref(arg0));
 } };

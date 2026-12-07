@@ -1,0 +1,958 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_destructors {
+        public struct Noisy {
+            public var name: RydshiftMirror.RustString
+
+            public var touched: Swift.UInt32
+
+            public init(name: RydshiftMirror.RustString, touched: Swift.UInt32) {
+                self.name = name
+                self.touched = touched
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.crossed_destructors.impl2.drop(&place)
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_destructors.Noisy> {
+                func encode(_ value: crate.crossed_destructors.Noisy, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try RydshiftMirror.IslandCodecs.string.encode(value.name, &writer)
+                    try RydshiftMirror.IslandCodecs.u32.encode(value.touched, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Noisy {
+                    let field0 = try RydshiftMirror.IslandCodecs.string.decode(&reader)
+                    let field1 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
+                    return crate.crossed_destructors.Noisy(name: field0, touched: field1)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_destructors.Noisy
+
+            public static func fmt(_ this: crate.crossed_destructors.Noisy, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.RustString = this.name
+                let value_1: Swift.UInt32 = this.touched
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Noisy"), [(RydshiftMirror.Str("name"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("touched"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum impl2 {
+            public typealias Value = crate.crossed_destructors.Noisy
+
+            public static func drop(_ this: inout crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.RustString, Swift.UInt32) = (this.name, this.touched)
+                    let value_1: RydshiftMirror.RustString = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: Swift.UInt32 = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropping "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" touched "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public struct Pair {
+            public var first: crate.crossed_destructors.Noisy
+
+            public var second: crate.crossed_destructors.Noisy
+
+            public init(first: crate.crossed_destructors.Noisy, second: crate.crossed_destructors.Noisy) {
+                self.first = first
+                self.second = second
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                do throws(RydshiftMirror.Panic) {
+                    try crate.crossed_destructors.impl4.drop(&place)
+                } catch let dropping {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.crossed_destructors.Noisy._drop(place.first)
+                        try crate.crossed_destructors.Noisy._drop(place.second)
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                    throw dropping
+                }
+                do throws(RydshiftMirror.Panic) {
+                    try crate.crossed_destructors.Noisy._drop(place.first)
+                } catch let dropping {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try crate.crossed_destructors.Noisy._drop(place.second)
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                    throw dropping
+                }
+                try crate.crossed_destructors.Noisy._drop(place.second)
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_destructors.Pair> {
+                func encode(_ value: crate.crossed_destructors.Pair, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try crate.crossed_destructors.Noisy._islandCodec().encode(value.first, &writer)
+                    try crate.crossed_destructors.Noisy._islandCodec().encode(value.second, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Pair {
+                    let field0 = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
+                    let field1 = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
+                    return crate.crossed_destructors.Pair(first: field0, second: field1)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_destructors.Pair
+
+            public static func fmt(_ this: crate.crossed_destructors.Pair, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.crossed_destructors.Noisy = this.first
+                let value_1: crate.crossed_destructors.Noisy = this.second
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.crossed_destructors.impl0.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.crossed_destructors.impl0.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Pair"), [(RydshiftMirror.Str("first"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("second"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum impl4 {
+            public typealias Value = crate.crossed_destructors.Pair
+
+            public static func drop(_ this: inout crate.crossed_destructors.Pair) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (this.first.name, this.second.name)
+                    let value_1: RydshiftMirror.RustString = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: RydshiftMirror.RustString = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropping the pair of "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" and "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public enum Held {
+            case Nothing
+            case One(crate.crossed_destructors.Noisy)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Nothing = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .One = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Nothing = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .One = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _One_0: crate.crossed_destructors.Noisy {
+                get {
+                    if case .One(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .One(_) = self {
+                        self = .One(newValue)
+                    }
+                }
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                do throws(RydshiftMirror.Panic) {
+                    try crate.crossed_destructors.impl6.drop(&place)
+                } catch let dropping {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .One(let field0) = place {
+                            try crate.crossed_destructors.Noisy._drop(field0)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                    throw dropping
+                }
+                if case .One(let field0) = place {
+                    try crate.crossed_destructors.Noisy._drop(field0)
+                }
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_destructors.Held> {
+                func encode(_ value: crate.crossed_destructors.Held, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    if case .Nothing = value {
+                        writer.variant((0 as Swift.UInt32))
+                        return
+                    }
+                    if case .One(let field0) = value {
+                        writer.variant((1 as Swift.UInt32))
+                        try crate.crossed_destructors.Noisy._islandCodec().encode(field0, &writer)
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Held {
+                    let index = try reader.variant()
+                    if index == (0 as Swift.UInt32) {
+                        return crate.crossed_destructors.Held.Nothing
+                    }
+                    if index == (1 as Swift.UInt32) {
+                        let field0 = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
+                        return crate.crossed_destructors.Held.One(field0)
+                    }
+                    RydshiftMirror.Island.broken("the island's answer names a variant its enum does not have")
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl5: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_destructors.Held
+
+            public static func fmt(_ this: crate.crossed_destructors.Held, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.crossed_destructors.Held = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        return try f.writeStr(RydshiftMirror.Str("Nothing"))
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0: crate.crossed_destructors.Noisy = value._One_0
+                        let value_1: crate.crossed_destructors.Noisy = __self_0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.crossed_destructors.impl0.fmt(value_1, formatter)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("One"), [RydshiftMirror.DynDebug(called_closure_0)])
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum impl6 {
+            public typealias Value = crate.crossed_destructors.Held
+
+            public static func drop(_ this_place: inout crate.crossed_destructors.Held) throws(RydshiftMirror.Panic) -> () {
+                var this_held: crate.crossed_destructors.Held = this_place
+                defer {
+                    this_place = this_held
+                }
+                let called_closure_0: () -> crate.crossed_destructors.Held = { () -> crate.crossed_destructors.Held in
+                    return this_held
+                }
+                let called_closure_1: (crate.crossed_destructors.Held) -> () = { (written: crate.crossed_destructors.Held) -> () in
+                    this_held = written
+                }
+                let this: RydshiftMirror.MutRef<crate.crossed_destructors.Held> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                let value: RydshiftMirror.MutRef<crate.crossed_destructors.Held> = this
+                block: do {
+                    block_1: do {
+                        if !(value.value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("dropping nothing held\n")))
+                        return
+                    }
+                    block_2: do {
+                        if !(value.value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let called_closure_2: () -> crate.crossed_destructors.Noisy = { () -> crate.crossed_destructors.Noisy in
+                            return value.value._One_0
+                        }
+                        let called_closure_3: (crate.crossed_destructors.Noisy) -> () = { (written_1: crate.crossed_destructors.Noisy) -> () in
+                            value.value._One_0 = written_1
+                        }
+                        let noisy: RydshiftMirror.MutRef<crate.crossed_destructors.Noisy> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                        do {
+                            var value_1: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(noisy.value.name)
+                            let value_2: RydshiftMirror.RustString = args._0
+                            let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                            value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropping what holds "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_1)
+                        }
+                        return
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public static func consumed(_ noisy: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1049()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: Swift.UInt = try RydshiftMirror.IslandCodecs.usize.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func read(_ noisy: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1050()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func touched(_ noisy: inout crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
+            func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
+                noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&changed)
+            }
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1051()
+            }
+            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            try reader.finish()
+        }
+
+        public static func replaced(_ noisy: inout crate.crossed_destructors.Noisy, _ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> () {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
+            try RydshiftMirror.IslandCodecs.text.encode(name, &writer)
+            func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
+                noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&changed)
+            }
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1052()
+            }
+            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            try reader.finish()
+        }
+
+        public static func made(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Noisy {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.text.encode(name, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1053()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: crate.crossed_destructors.Noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func passed(_ noisy: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Noisy {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1054()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: crate.crossed_destructors.Noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func paired(_ first: RydshiftMirror.Str, _ second: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Pair {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.text.encode(first, &writer)
+            try RydshiftMirror.IslandCodecs.text.encode(second, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1055()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: crate.crossed_destructors.Pair = try crate.crossed_destructors.Pair._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func split(_ pair: crate.crossed_destructors.Pair) throws(RydshiftMirror.Panic) -> () {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Pair._islandCodec().encode(pair, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1056()
+            }
+            let reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            try reader.finish()
+        }
+
+        public static func counted(_ all: Swift.ArraySlice<crate.crossed_destructors.Noisy>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.slice(crate.crossed_destructors.Noisy._islandCodec()).encode(all, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1057()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func kept(_ all: RydshiftMirror.Vec<crate.crossed_destructors.Noisy>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.crossed_destructors.Noisy> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.vec(crate.crossed_destructors.Noisy._islandCodec()).encode(all, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1058()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: RydshiftMirror.Vec<crate.crossed_destructors.Noisy> = try RydshiftMirror.IslandCodecs.vec(crate.crossed_destructors.Noisy._islandCodec()).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func holds(_ held: crate.crossed_destructors.Held) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Held._islandCodec().encode(held, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1059()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func emptied(_ held: crate.crossed_destructors.Held) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Held {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_destructors.Held._islandCodec().encode(held, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1060()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: crate.crossed_destructors.Held = try crate.crossed_destructors.Held._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func maybe(_ name: Swift.Optional<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.crossed_destructors.Noisy> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.text).encode(name, &writer)
+            let called_closure_0: () -> () = { () -> () in
+                rydshift_lib_testground_islands_island_1061()
+            }
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            let value: Swift.Optional<crate.crossed_destructors.Noisy> = try RydshiftMirror.IslandCodecs.option(crate.crossed_destructors.Noisy._islandCodec()).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.crossed_destructors.consumed(try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("given"))))
+                let value_1: Swift.UInt = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("consumed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            var lent: crate.crossed_destructors.Noisy = try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("lent"))
+            var live_lent: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value_2: RydshiftMirror.Arguments
+                    let temporary: RydshiftMirror.RustString = try crate.crossed_destructors.read(lent)
+                    let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                    let value_3: RydshiftMirror.RustString = args_2._0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("read: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_2)
+                }
+                do {
+                    let called_closure_2: () -> crate.crossed_destructors.Noisy = { () -> crate.crossed_destructors.Noisy in
+                        return lent
+                    }
+                    let called_closure_3: (crate.crossed_destructors.Noisy) -> () = { (written: crate.crossed_destructors.Noisy) -> () in
+                        lent = written
+                    }
+                    let value_4 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                    try crate.crossed_destructors.touched(&value_4.value)
+                }
+                do {
+                    let called_closure_4: () -> crate.crossed_destructors.Noisy = { () -> crate.crossed_destructors.Noisy in
+                        return lent
+                    }
+                    let called_closure_5: (crate.crossed_destructors.Noisy) -> () = { (written_1: crate.crossed_destructors.Noisy) -> () in
+                        lent = written_1
+                    }
+                    let value_5 = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                    try crate.crossed_destructors.touched(&value_5.value)
+                }
+                do {
+                    var value_6: RydshiftMirror.Arguments
+                    let temporary_1: RydshiftMirror.RustString = try crate.crossed_destructors.read(lent)
+                    let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                    let value_7: RydshiftMirror.RustString = args_4._0
+                    let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_2)
+                    }
+                    let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                    value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("read: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                    try RydshiftMirror.Io.print(value_6)
+                }
+                do {
+                    let called_closure_7: () -> crate.crossed_destructors.Noisy = { () -> crate.crossed_destructors.Noisy in
+                        return lent
+                    }
+                    let called_closure_8: (crate.crossed_destructors.Noisy) -> () = { (written_2: crate.crossed_destructors.Noisy) -> () in
+                        lent = written_2
+                    }
+                    let value_8 = RydshiftMirror.MutRef(get: called_closure_7, set: called_closure_8)
+                    try crate.crossed_destructors.replaced(&value_8.value, RydshiftMirror.Str("replacement"))
+                }
+                do {
+                    var value_9: RydshiftMirror.Arguments
+                    let temporary_2: RydshiftMirror.RustString = try crate.crossed_destructors.read(lent)
+                    let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
+                    let value_10: RydshiftMirror.RustString = args_6._0
+                    let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_10, formatter_3)
+                    }
+                    let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_9)]
+                    value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("read: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                    try RydshiftMirror.Io.print(value_9)
+                }
+                do {
+                    live_lent = false
+                    let value_11: crate.crossed_destructors.Noisy = lent
+                    try crate.crossed_destructors.Noisy._drop(value_11)
+                }
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("the program dropped the lent one\n")))
+                let back: crate.crossed_destructors.Noisy = try crate.crossed_destructors.made(RydshiftMirror.Str("made"))
+                var live_back: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_12: RydshiftMirror.Arguments
+                        let args_8: RydshiftMirror.Tuple1<crate.crossed_destructors.Noisy> = RydshiftMirror.Tuple1(back)
+                        let value_13: crate.crossed_destructors.Noisy = args_8._0
+                        let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.crossed_destructors.impl0.fmt(value_13, formatter_4)
+                        }
+                        let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_10)]
+                        value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("made: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                        try RydshiftMirror.Io.print(value_12)
+                    }
+                    live_back = false
+                    let back_1: crate.crossed_destructors.Noisy = try crate.crossed_destructors.passed(back)
+                    var live_back_1: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_14: RydshiftMirror.Arguments
+                            let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(back_1.name)
+                            let value_15: RydshiftMirror.RustString = args_10._0
+                            let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_15, formatter_5)
+                            }
+                            let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_11)]
+                            value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("passed back: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                            try RydshiftMirror.Io.print(value_14)
+                        }
+                        do {
+                            live_back_1 = false
+                            let value_16: crate.crossed_destructors.Noisy = back_1
+                            try crate.crossed_destructors.Noisy._drop(value_16)
+                        }
+                        let pair: crate.crossed_destructors.Pair = try crate.crossed_destructors.paired(RydshiftMirror.Str("left"), RydshiftMirror.Str("right"))
+                        var live_pair: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            do {
+                                var value_17: RydshiftMirror.Arguments
+                                let args_12: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (pair.first.name, pair.second.name)
+                                let value_18: RydshiftMirror.RustString = args_12.0
+                                let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_18, formatter_6)
+                                }
+                                let value_20: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_12)
+                                let value_19: RydshiftMirror.RustString = args_12.1
+                                let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.RustString.Display.fmt(value_19, formatter_7)
+                                }
+                                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_20, RydshiftMirror.Argument(called_closure_13)]
+                                value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("paired: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                                try RydshiftMirror.Io.print(value_17)
+                            }
+                            live_pair = false
+                            try crate.crossed_destructors.split(pair)
+                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("split\n")))
+                            let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.crossed_destructors.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.crossed_destructors.Noisy>>>(nil)
+                            var operand_3: Swift.Optional<crate.crossed_destructors.Noisy> = .`some`(try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("a")))
+                            var value_21: crate.crossed_destructors.Noisy
+                            do throws(RydshiftMirror.Panic) {
+                                value_21 = try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("b"))
+                            } catch let panic {
+                                let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped) = operand_3 {
+                                        operand_3 = nil
+                                        try crate.crossed_destructors.Noisy._drop(dropped)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_14)
+                                throw panic
+                            }
+                            var operand_4: Swift.Optional<crate.crossed_destructors.Noisy> = .`some`(value_21)
+                            var value_22: crate.crossed_destructors.Noisy
+                            do throws(RydshiftMirror.Panic) {
+                                value_22 = try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("c"))
+                            } catch let panic_1 {
+                                let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    do throws(RydshiftMirror.Panic) {
+                                        if case .`some`(let dropped_1) = operand_4 {
+                                            operand_4 = nil
+                                            try crate.crossed_destructors.Noisy._drop(dropped_1)
+                                        }
+                                    } catch let dropping {
+                                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_2) = operand_3 {
+                                                operand_3 = nil
+                                                try crate.crossed_destructors.Noisy._drop(dropped_2)
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(dropping, called_closure_0)
+                                        throw dropping
+                                    }
+                                    if case .`some`(let dropped_2) = operand_3 {
+                                        operand_3 = nil
+                                        try crate.crossed_destructors.Noisy._drop(dropped_2)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_15)
+                                throw panic_1
+                            }
+                            let all: RydshiftMirror.Vec<crate.crossed_destructors.Noisy> = RydshiftMirror.Vec<crate.crossed_destructors.Noisy>(elements: [operand_3!, operand_4!, value_22], growth: RydshiftMirror.VecGrowth(size: (32 as Swift.Int), align: (8 as Swift.Int)))
+                            var live_all: Swift.Bool = true
+                            do throws(RydshiftMirror.Panic) {
+                                block: do {
+                                    block_1: do {
+                                        let value_24: Swift.Optional<RydshiftMirror.MutRef<crate.crossed_destructors.Noisy>> = RydshiftMirror.MutSlice(vector: all).getMut((1 as Swift.UInt))
+                                        if !(value_24 != nil) {
+                                            break block_1
+                                        }
+                                        let second: RydshiftMirror.MutRef<crate.crossed_destructors.Noisy> = value_24!
+                                        do {
+                                            let value_25 = second
+                                            try crate.crossed_destructors.touched(&value_25.value)
+                                        }
+                                        break block
+                                    }
+                                }
+                                do {
+                                    var value_26: RydshiftMirror.Arguments
+                                    let args_14: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.crossed_destructors.counted(all.elements[...]))
+                                    let value_27: Swift.UInt32 = args_14._0
+                                    let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_27, formatter_8)
+                                    }
+                                    let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_16)]
+                                    value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("counted: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                                    try RydshiftMirror.Io.print(value_26)
+                                }
+                                live_all = false
+                                let all_1: RydshiftMirror.Vec<crate.crossed_destructors.Noisy> = try crate.crossed_destructors.kept(all)
+                                var live_all_1: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        var value_28: RydshiftMirror.Arguments
+                                        let called_closure_17: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (noisy: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                            return noisy.name
+                                        }
+                                        let temporary_3: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Elements(all_1.elements[...], .coercible).map(called_closure_17).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                        let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_3)
+                                        let value_29: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_16._0
+                                        let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                            return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_29, formatter_9)
+                                        }
+                                        let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_18)]
+                                        value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("kept: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                                        try RydshiftMirror.Io.print(value_28)
+                                    }
+                                    do {
+                                        live_all_1 = false
+                                        let value_30: RydshiftMirror.Vec<crate.crossed_destructors.Noisy> = all_1
+                                        let called_closure_19: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.crossed_destructors.Noisy._drop(element)
+                                        }
+                                        try RydshiftMirror.Panics.dropAll(value_30.elements, called_closure_19)
+                                    }
+                                    let held: crate.crossed_destructors.Held = crate.crossed_destructors.Held.One(try crate.crossed_destructors.Noisy.new(RydshiftMirror.Str("inside")))
+                                    var live_held: Swift.Bool = true
+                                    do throws(RydshiftMirror.Panic) {
+                                        do {
+                                            var value_31: RydshiftMirror.Arguments
+                                            let args_18: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.crossed_destructors.holds(held))
+                                            let value_32: Swift.Bool = args_18._0
+                                            let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                return try RydshiftMirror.Boolean.Display.fmt(value_32, formatter_10)
+                                            }
+                                            let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_20)]
+                                            value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("holds: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                                            try RydshiftMirror.Io.print(value_31)
+                                        }
+                                        live_held = false
+                                        let held_1: crate.crossed_destructors.Held = try crate.crossed_destructors.emptied(held)
+                                        var live_held_1: Swift.Bool = true
+                                        do throws(RydshiftMirror.Panic) {
+                                            do {
+                                                var value_33: RydshiftMirror.Arguments
+                                                let args_20: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try crate.crossed_destructors.holds(held_1))
+                                                let value_34: Swift.Bool = args_20._0
+                                                let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Boolean.Display.fmt(value_34, formatter_11)
+                                                }
+                                                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_21)]
+                                                value_33 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("holds: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                                try RydshiftMirror.Io.print(value_33)
+                                            }
+                                            do {
+                                                live_held_1 = false
+                                                let value_35: crate.crossed_destructors.Held = held_1
+                                                try crate.crossed_destructors.Held._drop(value_35)
+                                            }
+                                            do {
+                                                var value_36: RydshiftMirror.Arguments
+                                                let operand_10: Swift.Optional<Swift.Optional<crate.crossed_destructors.Noisy>> = .`some`(try crate.crossed_destructors.maybe(Swift.Optional<RydshiftMirror.Str>.`some`(RydshiftMirror.Str("perhaps"))))
+                                                let called_closure_22: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (noisy_1: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                                                    var live_noisy_1: Swift.Bool = true
+                                                    do throws(RydshiftMirror.Panic) {
+                                                        let result: Swift.UInt32 = noisy_1.touched
+                                                        if RydshiftMirror.Live.holds(live_noisy_1) {
+                                                            live_noisy_1 = false
+                                                            try crate.crossed_destructors.Noisy._drop(noisy_1)
+                                                        }
+                                                        return result
+                                                    } catch let panic_2 {
+                                                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                            if RydshiftMirror.Live.holds(live_noisy_1) {
+                                                                try crate.crossed_destructors.Noisy._drop(noisy_1)
+                                                            }
+                                                        }
+                                                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_0)
+                                                        throw panic_2
+                                                    }
+                                                }
+                                                let args_22: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_10!.map(called_closure_22))
+                                                let value_37: Swift.Optional<Swift.UInt32> = args_22._0
+                                                let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_37, formatter_12)
+                                                }
+                                                let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_23)]
+                                                value_36 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("maybe: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_23)
+                                                try RydshiftMirror.Io.print(value_36)
+                                            }
+                                            do {
+                                                var temporary_4: Swift.Optional<Swift.Optional<crate.crossed_destructors.Noisy>> = nil
+                                                do throws(RydshiftMirror.Panic) {
+                                                    var value_38: RydshiftMirror.Arguments
+                                                    temporary_4 = .`some`(try crate.crossed_destructors.maybe(Swift.Optional<RydshiftMirror.Str>.none))
+                                                    let args_24: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(temporary_4!.isSome)
+                                                    let value_39: Swift.Bool = args_24._0
+                                                    let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                                        return try RydshiftMirror.Boolean.Debug.fmt(value_39, formatter_13)
+                                                    }
+                                                    let args_25: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_24)]
+                                                    value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("maybe: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
+                                                    try RydshiftMirror.Io.print(value_38)
+                                                } catch let panic_3 {
+                                                    let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                        if case .`some`(let dropped_3) = temporary_4 {
+                                                            temporary_4 = nil
+                                                            if case .`some`(let payload) = dropped_3 {
+                                                                try crate.crossed_destructors.Noisy._drop(payload)
+                                                            }
+                                                        }
+                                                    }
+                                                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_25)
+                                                    throw panic_3
+                                                }
+                                                if case .`some`(let dropped_3) = temporary_4 {
+                                                    temporary_4 = nil
+                                                    if case .`some`(let payload) = dropped_3 {
+                                                        try crate.crossed_destructors.Noisy._drop(payload)
+                                                    }
+                                                }
+                                            }
+                                            try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+                                            if RydshiftMirror.Live.holds(live_held_1) {
+                                                live_held_1 = false
+                                                try crate.crossed_destructors.Held._drop(held_1)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_held) {
+                                                live_held = false
+                                                try crate.crossed_destructors.Held._drop(held)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_all_1) {
+                                                live_all_1 = false
+                                                let called_closure_26: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.crossed_destructors.Noisy._drop(element)
+                                                }
+                                                try RydshiftMirror.Panics.dropAll(all_1.elements, called_closure_26)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_all) {
+                                                live_all = false
+                                                let called_closure_27: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.crossed_destructors.Noisy._drop(element)
+                                                }
+                                                try RydshiftMirror.Panics.dropAll(all.elements, called_closure_27)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_pair) {
+                                                live_pair = false
+                                                try crate.crossed_destructors.Pair._drop(pair)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_back_1) {
+                                                live_back_1 = false
+                                                try crate.crossed_destructors.Noisy._drop(back_1)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_back) {
+                                                live_back = false
+                                                try crate.crossed_destructors.Noisy._drop(back)
+                                            }
+                                            if RydshiftMirror.Live.holds(live_lent) {
+                                                live_lent = false
+                                                try crate.crossed_destructors.Noisy._drop(lent)
+                                            }
+                                            return
+                                        } catch let panic_4 {
+                                            let called_closure_28: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                if RydshiftMirror.Live.holds(live_held_1) {
+                                                    try crate.crossed_destructors.Held._drop(held_1)
+                                                }
+                                            }
+                                            RydshiftMirror.Panics.unwinding(panic_4, called_closure_28)
+                                            throw panic_4
+                                        }
+                                    } catch let panic_5 {
+                                        let called_closure_29: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if RydshiftMirror.Live.holds(live_held) {
+                                                try crate.crossed_destructors.Held._drop(held)
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_5, called_closure_29)
+                                        throw panic_5
+                                    }
+                                } catch let panic_6 {
+                                    let called_closure_30: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_all_1) {
+                                            let called_closure_0: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.crossed_destructors.Noisy._drop(element)
+                                            }
+                                            try RydshiftMirror.Panics.dropAll(all_1.elements, called_closure_0)
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_6, called_closure_30)
+                                    throw panic_6
+                                }
+                            } catch let panic_7 {
+                                let called_closure_31: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if RydshiftMirror.Live.holds(live_all) {
+                                        let called_closure_0: (crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () = { (element: crate.crossed_destructors.Noisy) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.crossed_destructors.Noisy._drop(element)
+                                        }
+                                        try RydshiftMirror.Panics.dropAll(all.elements, called_closure_0)
+                                    }
+                                }
+                                RydshiftMirror.Panics.unwinding(panic_7, called_closure_31)
+                                throw panic_7
+                            }
+                        } catch let panic_8 {
+                            let called_closure_32: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_pair) {
+                                    try crate.crossed_destructors.Pair._drop(pair)
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_8, called_closure_32)
+                            throw panic_8
+                        }
+                    } catch let panic_9 {
+                        let called_closure_33: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_back_1) {
+                                try crate.crossed_destructors.Noisy._drop(back_1)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_9, called_closure_33)
+                        throw panic_9
+                    }
+                } catch let panic_10 {
+                    let called_closure_34: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_back) {
+                            try crate.crossed_destructors.Noisy._drop(back)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_10, called_closure_34)
+                    throw panic_10
+                }
+            } catch let panic_11 {
+                let called_closure_35: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_lent) {
+                        try crate.crossed_destructors.Noisy._drop(lent)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_11, called_closure_35)
+                throw panic_11
+            }
+        }
+    }
+}
+
+extension crate.crossed_destructors.Noisy {
+    public static func new(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.crossed_destructors.Noisy {
+        return crate.crossed_destructors.Noisy(name: RydshiftMirror.RustString(name), touched: (0 as Swift.UInt32))
+    }
+}

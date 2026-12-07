@@ -51,7 +51,7 @@ function dropGlue3(value: Tick[]): void {
 		dropGlue0(element);
 	});
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -67,7 +67,7 @@ export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErr
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type SearchKey = {
+export type SearchKey = {
 	0: number;
 };
 export function assertFieldsAreEq(self: SearchKey): undefined {
@@ -100,7 +100,7 @@ export function drop(self: SearchKey): undefined {
 	print(v);
 	return;
 }
-function shape(values2: number[] | SliceMut<number>): RustStringType {
+export function shape(values2: number[] | SliceMut<number>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && values2.length === 0) {
 		matched = true;
@@ -240,7 +240,7 @@ function shape(values2: number[] | SliceMut<number>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function doubled(N: number | bigint): (number | bigint)[] {
+export function doubled(N: number | bigint): (number | bigint)[] {
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number | bigint => {
 		return Usize.mul(index, 2, panicSite0);
 	}, (call) => {
@@ -249,7 +249,7 @@ function doubled(N: number | bigint): (number | bigint)[] {
 		};
 	}));
 }
-function arrays(): undefined {
+export function arrays(): undefined {
 	loop: for (const item of [
 		Vec.indexRange([] satisfies number[], RangeFull.new(), panicSite1),
 		[1] satisfies number[],
@@ -297,6 +297,7 @@ function arrays(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -656,7 +657,7 @@ function arrays(): undefined {
 		}
 	}
 }
-function vectors(): undefined {
+export function vectors(): undefined {
 	let points: Point[] = Vec.made([
 		{
 			x: 1,
@@ -675,6 +676,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::slices::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -711,6 +713,7 @@ function vectors(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -720,6 +723,7 @@ function vectors(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -729,6 +733,7 @@ function vectors(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -744,6 +749,7 @@ function vectors(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -859,6 +865,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -870,6 +877,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -994,6 +1002,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1060,6 +1069,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1108,6 +1118,7 @@ function vectors(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1175,6 +1186,7 @@ function vectors(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1213,7 +1225,7 @@ function vectors(): undefined {
 	print(v12);
 	return;
 }
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		1,
 		2,
@@ -1225,18 +1237,19 @@ function values(): number[] {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function span(start: number | bigint, end: number | bigint): RangeType<number | bigint> {
+export function span(start: number | bigint, end: number | bigint): RangeType<number | bigint> {
 	return Range.new<number | bigint>(start, end);
 }
-function spanInclusive(start: number | bigint, end: number | bigint): RangeInclusiveType<number | bigint> {
+export function spanInclusive(start: number | bigint, end: number | bigint): RangeInclusiveType<number | bigint> {
 	return RangeInclusive.new<number | bigint>(start, end, Usize);
 }
-function ranges(): undefined {
+export function ranges(): undefined {
 	let spent: RangeInclusiveType<number | bigint> = RangeInclusive.new<number | bigint>(1, 2, Usize);
 	Iter.next(spent);
 	Iter.next(spent);
@@ -1300,6 +1313,7 @@ function ranges(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1463,7 +1477,7 @@ export function main(): undefined {
 export function panicCaseFromFnDropsMade(): undefined {
 	const _ticks: Tick[] = Vec.fromFn(4, Closure.crossed((index: number | bigint): Tick => {
 		if (index === 2) {
-			panicArguments(Fmt.compose(["the third"], [], []), panicSite15);
+			return panicArguments(Fmt.compose(["the third"], [], []), panicSite15);
 		}
 		return { 0: Result.unwrapOr(U8.tryCast(index, "usize"), 0) } satisfies Tick;
 	}, (call) => {
@@ -1546,6 +1560,7 @@ export function panicCaseDequeDrain(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

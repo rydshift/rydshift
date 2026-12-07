@@ -12,7 +12,7 @@ const panicSite2 = Location.at("tooling/testground/src/crossed_iterators/interle
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function drop(self: Loud): undefined {
@@ -33,6 +33,12 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
+export type ConsumesRecord<Self> = {
+	"consumed"(arg0: Self): number;
+};
+export type ConsumesObjectRecord<Self> = {
+	"consumed"(arg0: Self): number;
+};
 export function consumed<
 	I,
 	F extends {
@@ -198,10 +204,20 @@ export function consumed<
 		}
 	}
 }
-type Consumer = {};
-export function consume<T>(self: Consumer, with_: T, dictionary1: {
-	"consumed"(arg0: T): number;
-}, drop0?: (value: T) => void): number {
+export type ConsumersRecord<
+	Self,
+	T
+> = {
+	"consume"(arg0: Self, arg1: T, dictionary3: ConsumesRecord<T>): number;
+};
+export type ConsumersObjectRecord<
+	Self,
+	T
+> = {
+	"consume"(arg0: Self, arg1: T, dictionary3: ConsumesRecord<T>): number;
+};
+export type Consumer = {};
+export function consume<T>(self: Consumer, with_: T, dictionary1: ConsumesRecord<T>, drop0?: (value: T) => void): number {
 	let live = true;
 	{
 		let unwound = false;
@@ -229,6 +245,19 @@ export function consume<T>(self: Consumer, with_: T, dictionary1: {
 		}
 	}
 }
+export type ConsumedRecord<Self> = {
+	"consumer"(arg0: Self): DynType<{
+		"consume"(arg0: unknown, arg1: Self, dictionary3: ConsumesRecord<Self>): number;
+	} & {
+		readonly Consumers: {
+			"consume"(arg0: unknown, arg1: Self, dictionary3: ConsumesRecord<Self>): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
 export function consumer<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
@@ -242,7 +271,7 @@ export function consumer<F extends {
 		}): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -257,7 +286,7 @@ export function consumer<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -271,6 +300,7 @@ export function consumer<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_iterators::interleaved::Consumer",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -282,7 +312,7 @@ export function consumer<F extends {
 	};
 	return v;
 }
-function consumedOf<
+export function consumedOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -308,25 +338,7 @@ function consumedOf<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"consumer"(arg0: I): DynType<{
-		"consume"(arg0: unknown, arg1: I, dictionary3: {
-			"consumed"(arg0: I): number;
-		}): number;
-	} & {
-		readonly Consumers: {
-			"consume"(arg0: unknown, arg1: I, dictionary3: {
-				"consumed"(arg0: I): number;
-			}): number;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, dictionary4: {
-	"consumed"(arg0: I): number;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
+}, dictionary3: ConsumedRecord<I>, dictionary4: ConsumesRecord<I>, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -335,17 +347,13 @@ function consumedOf<
 				let unwound2 = false;
 				try {
 					const consumer2: DynType<{
-						"consume"(arg0: unknown, arg1: I, dictionary3: {
-							"consumed"(arg0: I): number;
-						}): number;
+						"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 					} & {
 						readonly Consumers: {
-							"consume"(arg0: unknown, arg1: I, dictionary3: {
-								"consumed"(arg0: I): number;
-							}): number;
+							"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = dictionary3.consumer(items);
@@ -355,33 +363,25 @@ function consumedOf<
 							const called: number = first(panicSite2, Location.stdAt(stdSite0));
 							const s2: number = called;
 							const s: DynType<{
-								"consume"(arg0: unknown, arg1: I, dictionary3: {
-									"consumed"(arg0: I): number;
-								}): number;
+								"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 							} & {
 								readonly Consumers: {
-									"consume"(arg0: unknown, arg1: I, dictionary3: {
-										"consumed"(arg0: I): number;
-									}): number;
+									"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = consumer2;
 							live = false;
 							const dyn: DynType<{
-								"consume"(arg0: unknown, arg1: I, dictionary3: {
-									"consumed"(arg0: I): number;
-								}): number;
+								"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 							} & {
 								readonly Consumers: {
-									"consume"(arg0: unknown, arg1: I, dictionary3: {
-										"consumed"(arg0: I): number;
-									}): number;
+									"consume"(arg0: unknown, arg1: I, dictionary3: ConsumesRecord<I>): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(s);
@@ -435,14 +435,14 @@ function consumedOf<
 		}
 	}
 }
-function loud(value: number, nested: OptionType<number>): {
+export function loud(value: number, nested: OptionType<number>): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Loud = { 0: value } satisfies Loud;
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_73637(nested, held[0]);
+			return closureOf$[crate]_78683(nested, held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -477,6 +477,7 @@ export function interleavedCrossings(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::interleaved::loud::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -510,10 +511,15 @@ export function interleavedCrossings(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::interleaved::loud::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl1({
+	}), impl1<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -572,22 +578,16 @@ export function impl1<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, drop0?: (value: I) => void, drop1?: (value: F) => void): {
-	"consumed"(arg0: I): number;
-} {
+}, drop0?: (value: I) => void, drop1?: (value: F) => void): ConsumesRecord<I> {
 	const record = { consumed: (arg0: I): number => {
 		return consumed(arg0, dictionary0, drop0, drop1);
 	} };
 	return record;
 }
 export function impl2<T>(drop0?: (value: T) => void): {
-	"consume"(arg0: Consumer, arg1: T, dictionary3: {
-		"consumed"(arg0: T): number;
-	}): number;
+	"consume"(arg0: Consumer, arg1: T, dictionary3: ConsumesRecord<T>): number;
 } {
-	const record2 = { consume: (arg0: Consumer, arg1: T, dictionary1: {
-		"consumed"(arg0: T): number;
-	}): number => {
+	const record2 = { consume: (arg0: Consumer, arg1: T, dictionary1: ConsumesRecord<T>): number => {
 		return consume<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
@@ -606,7 +606,7 @@ export function impl3<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -622,7 +622,7 @@ export function impl3<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> => {
@@ -630,12 +630,12 @@ export function impl3<F extends {
 	} };
 	return record3;
 }
-const closureOf$[crate]_73637 = (nested2: OptionType<number>, held2: number): {
+const closureOf$[crate]_78683 = (nested2: OptionType<number>, held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const nested3: OptionType<number> = nested2;
 	const held3: number = held2;
-	return Island.closureMade("[crate]:73637", [nested2, held2], (): number => {
+	return Island.closureMade("[crate]:78683", [nested2, held2], (): number => {
 		let base!: number;
 		if (true && nested3 !== null && (base = nested3, true)) {
 			let called!: number;
@@ -653,6 +653,7 @@ const closureOf$[crate]_73637 = (nested2: OptionType<number>, held2: number): {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_iterators::offset::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -680,10 +681,15 @@ const closureOf$[crate]_73637 = (nested2: OptionType<number>, held2: number): {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "testground::crossed_iterators::offset::{{closure}}",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}), impl1({
+			}), impl1<ArrayIter<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>, {
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>({
 				next: (iterator: ArrayIter<{
 					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
@@ -735,7 +741,7 @@ const closureOf$[crate]_73637 = (nested2: OptionType<number>, held2: number): {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:73637", Island.of<[OptionType<number>, number]>({
+Island.registerClosure("[crate]:78683", Island.of<[OptionType<number>, number]>({
 	encode: (writer, value2) => {
 		Island.option(Island.i32).encode(writer, value2[0]);
 		Island.i32.encode(writer, value2[1]);
@@ -743,4 +749,4 @@ Island.registerClosure("[crate]:73637", Island.of<[OptionType<number>, number]>(
 	decode: (reader) => {
 		return [Island.option(Island.i32).decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_73637);
+}), closureOf$[crate]_78683);

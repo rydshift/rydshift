@@ -61,7 +61,7 @@ function dropGlue5(value: [Counted, Value]): void {
 		throw continueUnwinding(failure2);
 	}
 }
-type Tiny = {
+export type Tiny = {
 	0: number;
 };
 export function fmt(self: Tiny, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -78,7 +78,7 @@ export function hash<H>(self: Tiny, state: HasherType, drop0?: (value: HasherTyp
 	U8.Hash.hash(self[0], state);
 	return;
 }
-function growth(): undefined {
+export function growth(): undefined {
 	reset();
 	let map: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 		...impl17,
@@ -88,6 +88,7 @@ function growth(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -324,6 +325,7 @@ function growth(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -470,6 +472,7 @@ function growth(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -592,6 +595,7 @@ function growth(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -682,6 +686,7 @@ function growth(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -724,7 +729,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269236), impl4, {
+				const tiny: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_285441), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -732,6 +737,7 @@ function growth(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::table_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -756,7 +762,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269273), impl4, {
+				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_285478), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -764,11 +770,12 @@ function growth(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::table_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269280), impl4, {
+				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_285485), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -776,11 +783,12 @@ function growth(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::table_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269287), impl4, {
+				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_285492), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -788,6 +796,7 @@ function growth(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::table_growth::Tiny",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -868,6 +877,7 @@ function growth(): undefined {
 				align: 8,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1199,6 +1209,7 @@ function growth(): undefined {
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u64",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1208,6 +1219,7 @@ function growth(): undefined {
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u64",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1267,6 +1279,7 @@ export function panicCaseInsertHash(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1399,6 +1412,7 @@ export function panicCaseGrowthHash(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1533,27 +1547,27 @@ export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: LocationType): boolean
 export const impl4 = { hash: <H>(arg0: Tiny, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const pointed$[crate]_269236: {
+const pointed$[crate]_285441: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269236", pointed$[crate]_269236);
-const pointed$[crate]_269273: {
+Island.registerValue("[crate]:285441", pointed$[crate]_285441);
+const pointed$[crate]_285478: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269273", pointed$[crate]_269273);
-const pointed$[crate]_269280: {
+Island.registerValue("[crate]:285478", pointed$[crate]_285478);
+const pointed$[crate]_285485: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269280", pointed$[crate]_269280);
-const pointed$[crate]_269287: {
+Island.registerValue("[crate]:285485", pointed$[crate]_285485);
+const pointed$[crate]_285492: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269287", pointed$[crate]_269287);
+Island.registerValue("[crate]:285492", pointed$[crate]_285492);

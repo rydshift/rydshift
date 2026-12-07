@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, some, Option, Tuple, RangeInclusive, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, Peekable, MapIter, ZipIter, ChainIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeInclusiveType, FormatterType, OrderingType, FmtErrorType, RustStringType, Peekable, MapIter, ZipIter, ChainIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_steps.rs", 58, 57);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_steps.rs", 69, 15);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_steps.rs", 70, 28);
@@ -14,7 +14,7 @@ const panicSite6 = Location.at("tooling/fixtures/src/iterator_steps.rs", 94, 49)
 type Key = {
 	0: number;
 };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [I32.Debug]);
 }
 export function clone(self: Key): Key {
@@ -27,7 +27,7 @@ export function eq(self: Key, other: Key): boolean {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function lt(self: Key, other: Key): boolean {
@@ -149,6 +149,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, &i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -170,11 +171,11 @@ export function main(): undefined {
 	print(v);
 	let pairs: ZipIter<number, number> = Iter.zip(Iter.map(Vec.iter(left), shown), Vec.iter(right));
 	let v2!: Arguments;
-	const args3: [Option<[number, number]>, Option<[number, number]>, Option<[number, number]>] = [
+	const args3: [OptionType<[number, number]>, OptionType<[number, number]>, OptionType<[number, number]>] = [
 		Iter.nextBack(pairs),
 		Iter.next(pairs),
 		Iter.next(pairs)
-	] satisfies [Option<[number, number]>, Option<[number, number]>, Option<[number, number]>];
+	] satisfies [OptionType<[number, number]>, OptionType<[number, number]>, OptionType<[number, number]>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt),
 		Fmt.arg(args3[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt),
@@ -230,6 +231,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -238,6 +240,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -246,6 +249,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -284,11 +288,11 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<Key>] = [Iter.max(Vec.intoIter<Key>([
+	const args9: [OptionType<Key>] = [Iter.max(Vec.intoIter<Key>([
 		{ 0: 3 } satisfies Key,
 		{ 0: 1 } satisfies Key,
 		{ 0: 3 } satisfies Key
-	] satisfies Key[], void 0, "positional"), impl8, impl7)] satisfies [Option<Key>];
+	] satisfies Key[], void 0, "positional"), impl8, impl7)] satisfies [OptionType<Key>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -303,11 +307,11 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<Key>] = [Iter.min(Vec.intoIter<Key>([
+	const args11: [OptionType<Key>] = [Iter.min(Vec.intoIter<Key>([
 		{ 0: 3 } satisfies Key,
 		{ 0: 1 } satisfies Key,
 		{ 0: 1 } satisfies Key
-	] satisfies Key[], void 0, "positional"), impl8, impl7)] satisfies [Option<Key>];
+	] satisfies Key[], void 0, "positional"), impl8, impl7)] satisfies [OptionType<Key>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -322,9 +326,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<number>] = [Iter.maxByKey(Vec.iter(left), (value2: number): Key => {
+	const args13: [OptionType<number>] = [Iter.maxByKey(Vec.iter(left), (value2: number): Key => {
 		return { 0: I32.rem(value2, 3, panicSite0) } satisfies Key;
-	}, impl8, impl7)] satisfies [Option<number>];
+	}, impl8, impl7)] satisfies [OptionType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -338,11 +342,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let range: RangeInclusive<number> = RangeInclusive.new<number>(0, 5, I32);
+	let range: RangeInclusiveType<number> = RangeInclusive.new<number>(0, 5, I32);
 	let v8!: Arguments;
-	const args15: [Option<number>, RangeInclusive<number>] = [Iter.find(Iter.byRef(range), (value3: number): boolean => {
+	const args15: [OptionType<number>, RangeInclusiveType<number>] = [Iter.find(Iter.byRef(range), (value3: number): boolean => {
 		return value3 === 5;
-	}), range] satisfies [Option<number>, RangeInclusive<number>];
+	}), range] satisfies [OptionType<number>, RangeInclusiveType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args15[1], RangeInclusive.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -376,12 +380,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v9!: Arguments;
-	const args17: [Option<number>, number[]] = [Iter.next(source), taken] satisfies [Option<number>, number[]];
+	const args17: [OptionType<number>, number[]] = [Iter.next(source), taken] satisfies [OptionType<number>, number[]];
 	const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -415,6 +420,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -434,11 +440,11 @@ export function main(): undefined {
 	print(v10);
 	let chain: ChainIter<number> = Iter.chain(Range.new<number>(0, 3), Range.new<number>(10, 13));
 	let v11!: Arguments;
-	const args21: [Option<number>, Option<number>, number | bigint] = [
+	const args21: [OptionType<number>, OptionType<number>, number | bigint] = [
 		Iter.nth(chain, IntegerCrossing.narrowHybrid(3)),
 		Iter.last(chain, void 0, panicSite1),
 		IntegerCrossing.wideHybrid(Iter.count(Iter.chain(Range.new<number>(0, 3), Range.new<number>(5, 9)), void 0, panicSite2))
-	] satisfies [Option<number>, Option<number>, number | bigint];
+	] satisfies [OptionType<number>, OptionType<number>, number | bigint];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt),
@@ -491,6 +497,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -500,6 +507,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -509,6 +517,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -519,19 +528,20 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
-	const args23: [[number | bigint, Option<number | bigint>], number[]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), (crossed) => {
+	const args23: [[number | bigint, OptionType<number | bigint>], number[]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	}), flat] satisfies [[number | bigint, Option<number | bigint>], number[]];
-	const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), flat] satisfies [[number | bigint, OptionType<number | bigint>], number[]];
+	const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args23[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",
 		" ",
@@ -558,20 +568,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const options: Option<number>[] = [
+	const options: OptionType<number>[] = [
 		some(1),
 		null,
 		some(3)
-	] satisfies Option<number>[];
+	] satisfies OptionType<number>[];
 	let v13!: Arguments;
-	const args25: [[number | bigint, Option<number | bigint>], number | bigint] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), (crossed4) => {
+	const args25: [[number | bigint, OptionType<number | bigint>], number | bigint] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flattenInto<OptionType<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), (crossed4) => {
 		return IntegerCrossing.wideHybrid(crossed4);
 	}, (crossed5) => {
 		return Option.map(crossed5, (crossed6) => {
 			return IntegerCrossing.wideHybrid(crossed6);
 		});
-	}), IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite3))] satisfies [[number | bigint, Option<number | bigint>], number | bigint];
-	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args25[1], Usize.Debug.fmt)] satisfies Argument[];
+	}), IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<OptionType<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite3))] satisfies [[number | bigint, OptionType<number | bigint>], number | bigint];
+	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args25[1], Usize.Debug.fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"",
 		" ",
@@ -604,7 +614,7 @@ export function main(): undefined {
 		3
 	] satisfies number[]));
 	let v14!: Arguments;
-	const args27: [Option<number>] = [Iter.peek(peek)] satisfies [Option<number>];
+	const args27: [OptionType<number>] = [Iter.peek(peek)] satisfies [OptionType<number>];
 	const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args28, [{
 		arg: 0,
@@ -619,9 +629,9 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [Option<number>] = [Iter.nextIf(peek, (value5: number): boolean => {
+	const args29: [OptionType<number>] = [Iter.nextIf(peek, (value5: number): boolean => {
 		return value5 === 1;
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -636,7 +646,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [Option<number>] = [Iter.nextBack(peek)] satisfies [Option<number>];
+	const args31: [OptionType<number>] = [Iter.nextBack(peek)] satisfies [OptionType<number>];
 	const args32: Argument[] = [Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args32, [{
 		arg: 0,
@@ -696,11 +706,11 @@ export function main(): undefined {
 		return U64.mul(value8, value8, panicSite6);
 	});
 	let v19!: Arguments;
-	const args37: [Option<number | bigint>, Option<bigint>] = [Option.map(Iter.position(squares, (value9: bigint): boolean => {
+	const args37: [OptionType<number | bigint>, OptionType<bigint>] = [Option.map(Iter.position(squares, (value9: bigint): boolean => {
 		return value9 > 50n;
 	}), (crossed9) => {
 		return IntegerCrossing.wideHybrid(crossed9);
-	}), Iter.next(squares)] satisfies [Option<number | bigint>, Option<bigint>];
+	}), Iter.next(squares)] satisfies [OptionType<number | bigint>, OptionType<bigint>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args37[1], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose([
 		"",
@@ -734,6 +744,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -752,12 +763,12 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [RustString] = [RustString.collectChars(Iter.rev(Iter.filter(Str.chars("a,b,,c"), (character: string): boolean => {
+	const args41: [RustStringType] = [RustString.collectChars(Iter.rev(Iter.filter(Str.chars("a,b,,c"), (character: string): boolean => {
 		return Cmp.ne({
 			...Char.PartialEq,
 			isEq: true
 		}, character, ",");
-	})))] satisfies [RustString];
+	})))] satisfies [RustStringType];
 	const args42: Argument[] = [Fmt.arg(args41[0], RustString.Debug.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args42, [{
 		arg: 0,
@@ -773,27 +784,27 @@ export function main(): undefined {
 	print(v21);
 	return;
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Key, _at?: Location) => {
+export const impl2 = { clone: (arg0: Key, _at?: LocationType): Key => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Key): Key => {
 	const copy: Key = value;
 	return { 0: copy[0] } satisfies Key;
 } };
-export const impl5 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl5 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl7 = {
-	partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp(arg0, arg1);
 	},
-	lt: (arg0: Key, arg1: Key, _at?: Location) => {
+	lt: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 		return lt(arg0, arg1);
 	}
 };
-export const impl8 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl8 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };

@@ -2,12 +2,237 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, I128, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, I128, Isize, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
-import { Circle, impl0 as impl0_2, grown, radius } from "./crossed_types/shapes.ts";
+import { Circle, impl0 as impl0_2, grown as grown2, radius } from "./crossed_types/shapes.ts";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-type Direction = "North" | "East" | "South" | "West";
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const islandCodec0 = Island.lazy<Direction>(() => {
+	return Island.names<Direction>([
+		"North",
+		"East",
+		"South",
+		"West"
+	]);
+});
+const islandCodec1 = Island.lazy<Shape>(() => {
+	return Island.of<Shape>({
+		encode: (writer, value) => {
+			if (value.tag === "Empty") {
+				Island.writeVariant(writer, 0);
+			} else if (value.tag === "Circle") {
+				Island.writeVariant(writer, 1);
+				Island.f64.encode(writer, value[0]);
+			} else if (value.tag === "Rectangle") {
+				Island.writeVariant(writer, 2);
+				Island.f32.encode(writer, value.width);
+				Island.f32.encode(writer, value.height);
+			} else {
+				Island.writeVariant(writer, 3);
+				Island.string.encode(writer, value[0]);
+				islandCodec0.encode(writer, value[1]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Shape>(reader, [
+				(reader2) => {
+					return { tag: "Empty" };
+				},
+				(reader3) => {
+					return {
+						tag: "Circle",
+						0: Island.f64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Rectangle",
+						width: Island.f32.decode(reader4),
+						height: Island.f32.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Label",
+						0: Island.string.decode(reader5),
+						1: islandCodec0.decode(reader5)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Only>(() => {
+	return Island.of<Only>({
+		encode: (writer, value) => {
+			Island.writeVariant(writer, 0);
+			Island.u8.encode(writer, value.value);
+		},
+		decode: (reader) => {
+			return Island.variant<Only>(reader, [(reader2) => {
+				return {
+					tag: "One",
+					value: Island.u8.decode(reader2)
+				};
+			}]);
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Level>(() => {
+	return Island.names<Level>(["Low", "High"]);
+});
+const islandCodec4 = Island.lazy<Sign>(() => {
+	return Island.of<Sign>({
+		encode: (writer, value2) => {
+			islandCodec0.encode(writer, value2.facing);
+			islandCodec1.encode(writer, value2.shape);
+			Island.ownedVec(islandCodec3).encode(writer, value2.levels);
+		},
+		decode: (reader) => {
+			return {
+				facing: islandCodec0.decode(reader),
+				shape: islandCodec1.decode(reader),
+				levels: Island.ownedVec(islandCodec3).decode(reader)
+			};
+		}
+	});
+});
+const islandCodec5 = Island.lazy<Point>(() => {
+	return Island.of<Point>({
+		encode: (writer, value) => {
+			Island.i32.encode(writer, value.x);
+			Island.i32.encode(writer, value.y);
+		},
+		decode: (reader) => {
+			return {
+				x: Island.i32.decode(reader),
+				y: Island.i32.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec6 = Island.lazy<Label>(() => {
+	return Island.of<Label>({
+		encode: (writer, value) => {
+			Island.string.encode(writer, value.text);
+			islandCodec5.encode(writer, value.at);
+			Island.ownedVec(Island.string).encode(writer, value.tags);
+			Island.option(Island.f64).encode(writer, value.weight);
+		},
+		decode: (reader) => {
+			return {
+				text: Island.string.decode(reader),
+				at: islandCodec5.decode(reader),
+				tags: Island.ownedVec(Island.string).decode(reader),
+				weight: Island.option(Island.f64).decode(reader)
+			};
+		}
+	});
+});
+const islandCodec7 = Island.lazy<Pair>(() => {
+	return Island.of<Pair>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value[0]);
+			Island.bool.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return {
+				0: Island.u8.decode(reader),
+				1: Island.bool.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec8 = Island.lazy<Marker>(() => {
+	return Island.of<Marker>({
+		encode: (writer2, value2) => {},
+		decode: (reader2) => {
+			return {};
+		}
+	});
+});
+const islandCodec9 = Island.lazy<Wide>(() => {
+	return Island.of<Wide>({
+		encode: (writer, value2) => {
+			Island.u64.encode(writer, value2.low);
+			Island.i128.encode(writer, value2.high);
+			Island.char.encode(writer, value2.letter);
+			Island.of<[number, number[]]>({
+				encode: (writer2, value3) => {
+					Island.u16.encode(writer2, value3[0]);
+					Island.array(Island.u8, 3).encode(writer2, value3[1]);
+				},
+				decode: (reader2) => {
+					return [Island.u16.decode(reader2), Island.array(Island.u8, 3).decode(reader2)];
+				}
+			}).encode(writer, value2.parts);
+		},
+		decode: (reader) => {
+			return {
+				low: Island.u64.decode(reader),
+				high: Island.i128.decode(reader),
+				letter: Island.char.decode(reader),
+				parts: Island.of<[number, number[]]>({
+					encode: (writer3, value4) => {
+						Island.u16.encode(writer3, value4[0]);
+						Island.array(Island.u8, 3).encode(writer3, value4[1]);
+					},
+					decode: (reader3) => {
+						return [Island.u16.decode(reader3), Island.array(Island.u8, 3).decode(reader3)];
+					}
+				}).decode(reader)
+			};
+		}
+	});
+});
+const islandCodec10 = Island.lazy<Chain>(() => {
+	return Island.recursive<Chain>((own) => {
+		return Island.of<Chain>({
+			encode: (writer, value2) => {
+				Island.string.encode(writer, value2.label);
+				Island.option(own).encode(writer, value2.next);
+			},
+			decode: (reader) => {
+				return {
+					label: Island.string.decode(reader),
+					next: Island.option(own).decode(reader)
+				};
+			}
+		});
+	});
+});
+const islandCodec11 = Island.lazy<Tree>(() => {
+	return Island.recursive<Tree>((own) => {
+		return Island.of<Tree>({
+			encode: (writer, value2) => {
+				if (value2.tag === "Leaf") {
+					Island.writeVariant(writer, 0);
+					Island.u32.encode(writer, value2[0]);
+				} else {
+					Island.writeVariant(writer, 1);
+					Island.ownedVec(own).encode(writer, value2[0]);
+				}
+			},
+			decode: (reader) => {
+				return Island.variant<Tree>(reader, [(reader2) => {
+					return {
+						tag: "Leaf",
+						0: Island.u32.decode(reader2)
+					};
+				}, (reader3) => {
+					return {
+						tag: "Branch",
+						0: Island.ownedVec(own).decode(reader3)
+					};
+				}]);
+			}
+		});
+	});
+});
+export type Direction = "North" | "East" | "South" | "West";
 export function clone(self: Direction): Direction {
 	return self;
 }
@@ -42,7 +267,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_2: Direction = other;
 	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -189,7 +414,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-type Only = {
+export type Only = {
 	readonly tag: "One";
 	value: number;
 };
@@ -202,7 +427,7 @@ export function fmt3(self: Only, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = "Low" | "High";
+export type Level = "Low" | "High";
 export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -220,7 +445,7 @@ export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Sign = {
+export type Sign = {
 	facing: Direction;
 	shape: Shape;
 	levels: Level[];
@@ -240,628 +465,94 @@ export function fmt5(self: Sign, f: FormatterType): ResultType<undefined, FmtErr
 		Vec.Debug(impl11)
 	]);
 }
-function turned(direction: Direction): Direction {
+export function turned(direction: Direction): Direction {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:172", call);
-	const value = Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).decode(answer);
+	islandCodec0.encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2243", call);
+	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function opposite(direction: Direction): Direction {
+export function opposite(direction: Direction): Direction {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:173", call);
-	const value = Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).decode(answer);
+	islandCodec0.encode(call, direction);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2244", call);
+	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function heading(degrees: number): OptionType<Direction> {
+export function heading(degrees: number): OptionType<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:174", call);
-	const value = Island.option(Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	])).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2245", call);
+	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function area(shape: Shape): number {
+export function area(shape: Shape): number {
 	const call = Island.begin();
-	Island.of<Shape>({
-		encode: (writer, value) => {
-			if (value.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value[0]);
-			} else if (value.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value.width);
-				Island.f32.encode(writer, value.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.string.encode(writer, value[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.string.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	}).encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:175", call);
+	islandCodec1.encode(call, shape);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2246", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function scaled(shape: Shape, factor: number): Shape {
+export function scaled(shape: Shape, factor: number): Shape {
 	const call = Island.begin();
-	Island.of<Shape>({
-		encode: (writer, value) => {
-			if (value.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value[0]);
-			} else if (value.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value.width);
-				Island.f32.encode(writer, value.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.string.encode(writer, value[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.string.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	}).encode(call, shape);
+	islandCodec1.encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:176", call);
-	const value2 = Island.of<Shape>({
-		encode: (writer2, value3) => {
-			if (value3.tag === "Empty") {
-				Island.writeVariant(writer2, 0);
-			} else if (value3.tag === "Circle") {
-				Island.writeVariant(writer2, 1);
-				Island.f64.encode(writer2, value3[0]);
-			} else if (value3.tag === "Rectangle") {
-				Island.writeVariant(writer2, 2);
-				Island.f32.encode(writer2, value3.width);
-				Island.f32.encode(writer2, value3.height);
-			} else {
-				Island.writeVariant(writer2, 3);
-				Island.string.encode(writer2, value3[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer2, value3[1]);
-			}
-		},
-		decode: (reader6) => {
-			return Island.variant<Shape>(reader6, [
-				(reader7) => {
-					return { tag: "Empty" };
-				},
-				(reader8) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader8)
-					};
-				},
-				(reader9) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader9),
-						height: Island.f32.decode(reader9)
-					};
-				},
-				(reader10) => {
-					return {
-						tag: "Label",
-						0: Island.string.decode(reader10),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader10)
-					};
-				}
-			]);
-		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value2;
-}
-function everyShape(): Shape[] {
-	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:177", call);
-	const value = Island.ownedVec(Island.of<Shape>({
-		encode: (writer, value2) => {
-			if (value2.tag === "Empty") {
-				Island.writeVariant(writer, 0);
-			} else if (value2.tag === "Circle") {
-				Island.writeVariant(writer, 1);
-				Island.f64.encode(writer, value2[0]);
-			} else if (value2.tag === "Rectangle") {
-				Island.writeVariant(writer, 2);
-				Island.f32.encode(writer, value2.width);
-				Island.f32.encode(writer, value2.height);
-			} else {
-				Island.writeVariant(writer, 3);
-				Island.string.encode(writer, value2[0]);
-				Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).encode(writer, value2[1]);
-			}
-		},
-		decode: (reader) => {
-			return Island.variant<Shape>(reader, [
-				(reader2) => {
-					return { tag: "Empty" };
-				},
-				(reader3) => {
-					return {
-						tag: "Circle",
-						0: Island.f64.decode(reader3)
-					};
-				},
-				(reader4) => {
-					return {
-						tag: "Rectangle",
-						width: Island.f32.decode(reader4),
-						height: Island.f32.decode(reader4)
-					};
-				},
-				(reader5) => {
-					return {
-						tag: "Label",
-						0: Island.string.decode(reader5),
-						1: Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).decode(reader5)
-					};
-				}
-			]);
-		}
-	})).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2247", call);
+	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function bumped(only: Only): Only {
+export function everyShape(): Shape[] {
 	const call = Island.begin();
-	Island.of<Only>({
-		encode: (writer, value) => {
-			Island.writeVariant(writer, 0);
-			Island.u8.encode(writer, value.value);
-		},
-		decode: (reader) => {
-			return Island.variant<Only>(reader, [(reader2) => {
-				return {
-					tag: "One",
-					value: Island.u8.decode(reader2)
-				};
-			}]);
-		}
-	}).encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:178", call);
-	const value2 = Island.of<Only>({
-		encode: (writer2, value3) => {
-			Island.writeVariant(writer2, 0);
-			Island.u8.encode(writer2, value3.value);
-		},
-		decode: (reader3) => {
-			return Island.variant<Only>(reader3, [(reader4) => {
-				return {
-					tag: "One",
-					value: Island.u8.decode(reader4)
-				};
-			}]);
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2248", call);
+	const value = Island.ownedVec(islandCodec1).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function bumped(only: Only): Only {
+	const call = Island.begin();
+	islandCodec2.encode(call, only);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2249", call);
+	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function raised(level: Level): [Level, number] {
+export function raised(level: Level): [Level, number] {
 	const call = Island.begin();
-	Island.names<Level>(["Low", "High"]).encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:179", call);
+	islandCodec3.encode(call, level);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2250", call);
 	const value = Island.of<[Level, number]>({
 		encode: (writer, value2) => {
-			Island.names<Level>(["Low", "High"]).encode(writer, value2[0]);
+			islandCodec3.encode(writer, value2[0]);
 			Island.u8.encode(writer, value2[1]);
 		},
 		decode: (reader) => {
-			return [Island.names<Level>(["Low", "High"]).decode(reader), Island.u8.decode(reader)];
+			return [islandCodec3.decode(reader), Island.u8.decode(reader)];
 		}
 	}).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function posted(facing: Direction, text: string): Sign {
+export function posted(facing: Direction, text: string): Sign {
 	const call = Island.begin();
-	Island.names<Direction>([
-		"North",
-		"East",
-		"South",
-		"West"
-	]).encode(call, facing);
+	islandCodec0.encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:180", call);
-	const value = Island.of<Sign>({
-		encode: (writer, value2) => {
-			Island.names<Direction>([
-				"North",
-				"East",
-				"South",
-				"West"
-			]).encode(writer, value2.facing);
-			Island.of<Shape>({
-				encode: (writer2, value3) => {
-					if (value3.tag === "Empty") {
-						Island.writeVariant(writer2, 0);
-					} else if (value3.tag === "Circle") {
-						Island.writeVariant(writer2, 1);
-						Island.f64.encode(writer2, value3[0]);
-					} else if (value3.tag === "Rectangle") {
-						Island.writeVariant(writer2, 2);
-						Island.f32.encode(writer2, value3.width);
-						Island.f32.encode(writer2, value3.height);
-					} else {
-						Island.writeVariant(writer2, 3);
-						Island.string.encode(writer2, value3[0]);
-						Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).encode(writer2, value3[1]);
-					}
-				},
-				decode: (reader2) => {
-					return Island.variant<Shape>(reader2, [
-						(reader3) => {
-							return { tag: "Empty" };
-						},
-						(reader4) => {
-							return {
-								tag: "Circle",
-								0: Island.f64.decode(reader4)
-							};
-						},
-						(reader5) => {
-							return {
-								tag: "Rectangle",
-								width: Island.f32.decode(reader5),
-								height: Island.f32.decode(reader5)
-							};
-						},
-						(reader6) => {
-							return {
-								tag: "Label",
-								0: Island.string.decode(reader6),
-								1: Island.names<Direction>([
-									"North",
-									"East",
-									"South",
-									"West"
-								]).decode(reader6)
-							};
-						}
-					]);
-				}
-			}).encode(writer, value2.shape);
-			Island.ownedVec(Island.names<Level>(["Low", "High"])).encode(writer, value2.levels);
-		},
-		decode: (reader) => {
-			return {
-				facing: Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).decode(reader),
-				shape: Island.of<Shape>({
-					encode: (writer3, value4) => {
-						if (value4.tag === "Empty") {
-							Island.writeVariant(writer3, 0);
-						} else if (value4.tag === "Circle") {
-							Island.writeVariant(writer3, 1);
-							Island.f64.encode(writer3, value4[0]);
-						} else if (value4.tag === "Rectangle") {
-							Island.writeVariant(writer3, 2);
-							Island.f32.encode(writer3, value4.width);
-							Island.f32.encode(writer3, value4.height);
-						} else {
-							Island.writeVariant(writer3, 3);
-							Island.string.encode(writer3, value4[0]);
-							Island.names<Direction>([
-								"North",
-								"East",
-								"South",
-								"West"
-							]).encode(writer3, value4[1]);
-						}
-					},
-					decode: (reader7) => {
-						return Island.variant<Shape>(reader7, [
-							(reader8) => {
-								return { tag: "Empty" };
-							},
-							(reader9) => {
-								return {
-									tag: "Circle",
-									0: Island.f64.decode(reader9)
-								};
-							},
-							(reader10) => {
-								return {
-									tag: "Rectangle",
-									width: Island.f32.decode(reader10),
-									height: Island.f32.decode(reader10)
-								};
-							},
-							(reader11) => {
-								return {
-									tag: "Label",
-									0: Island.string.decode(reader11),
-									1: Island.names<Direction>([
-										"North",
-										"East",
-										"South",
-										"West"
-									]).decode(reader11)
-								};
-							}
-						]);
-					}
-				}).decode(reader),
-				levels: Island.ownedVec(Island.names<Level>(["Low", "High"])).decode(reader)
-			};
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2251", call);
+	const value = islandCodec4.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function read(sign: Sign): string {
+export function read(sign: Sign): string {
 	const call = Island.begin();
-	Island.of<Sign>({
-		encode: (writer, value) => {
-			Island.names<Direction>([
-				"North",
-				"East",
-				"South",
-				"West"
-			]).encode(writer, value.facing);
-			Island.of<Shape>({
-				encode: (writer2, value2) => {
-					if (value2.tag === "Empty") {
-						Island.writeVariant(writer2, 0);
-					} else if (value2.tag === "Circle") {
-						Island.writeVariant(writer2, 1);
-						Island.f64.encode(writer2, value2[0]);
-					} else if (value2.tag === "Rectangle") {
-						Island.writeVariant(writer2, 2);
-						Island.f32.encode(writer2, value2.width);
-						Island.f32.encode(writer2, value2.height);
-					} else {
-						Island.writeVariant(writer2, 3);
-						Island.string.encode(writer2, value2[0]);
-						Island.names<Direction>([
-							"North",
-							"East",
-							"South",
-							"West"
-						]).encode(writer2, value2[1]);
-					}
-				},
-				decode: (reader2) => {
-					return Island.variant<Shape>(reader2, [
-						(reader3) => {
-							return { tag: "Empty" };
-						},
-						(reader4) => {
-							return {
-								tag: "Circle",
-								0: Island.f64.decode(reader4)
-							};
-						},
-						(reader5) => {
-							return {
-								tag: "Rectangle",
-								width: Island.f32.decode(reader5),
-								height: Island.f32.decode(reader5)
-							};
-						},
-						(reader6) => {
-							return {
-								tag: "Label",
-								0: Island.string.decode(reader6),
-								1: Island.names<Direction>([
-									"North",
-									"East",
-									"South",
-									"West"
-								]).decode(reader6)
-							};
-						}
-					]);
-				}
-			}).encode(writer, value.shape);
-			Island.ownedVec(Island.names<Level>(["Low", "High"])).encode(writer, value.levels);
-		},
-		decode: (reader) => {
-			return {
-				facing: Island.names<Direction>([
-					"North",
-					"East",
-					"South",
-					"West"
-				]).decode(reader),
-				shape: Island.of<Shape>({
-					encode: (writer3, value3) => {
-						if (value3.tag === "Empty") {
-							Island.writeVariant(writer3, 0);
-						} else if (value3.tag === "Circle") {
-							Island.writeVariant(writer3, 1);
-							Island.f64.encode(writer3, value3[0]);
-						} else if (value3.tag === "Rectangle") {
-							Island.writeVariant(writer3, 2);
-							Island.f32.encode(writer3, value3.width);
-							Island.f32.encode(writer3, value3.height);
-						} else {
-							Island.writeVariant(writer3, 3);
-							Island.string.encode(writer3, value3[0]);
-							Island.names<Direction>([
-								"North",
-								"East",
-								"South",
-								"West"
-							]).encode(writer3, value3[1]);
-						}
-					},
-					decode: (reader7) => {
-						return Island.variant<Shape>(reader7, [
-							(reader8) => {
-								return { tag: "Empty" };
-							},
-							(reader9) => {
-								return {
-									tag: "Circle",
-									0: Island.f64.decode(reader9)
-								};
-							},
-							(reader10) => {
-								return {
-									tag: "Rectangle",
-									width: Island.f32.decode(reader10),
-									height: Island.f32.decode(reader10)
-								};
-							},
-							(reader11) => {
-								return {
-									tag: "Label",
-									0: Island.string.decode(reader11),
-									1: Island.names<Direction>([
-										"North",
-										"East",
-										"South",
-										"West"
-									]).decode(reader11)
-								};
-							}
-						]);
-					}
-				}).decode(reader),
-				levels: Island.ownedVec(Island.names<Level>(["Low", "High"])).decode(reader)
-			};
-		}
-	}).encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:181", call);
-	const value4 = Island.string.decode(answer);
+	islandCodec4.encode(call, sign);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2252", call);
+	const value = Island.string.decode(answer);
 	Island.finish(answer);
-	return value4;
+	return value;
 }
 export type Point = {
 	x: number;
@@ -879,7 +570,7 @@ export function fmt6(self: Point, f: FormatterType): ResultType<undefined, FmtEr
 export function eq3(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type Label = {
+export type Label = {
 	text: string;
 	at: Point;
 	tags: string[];
@@ -911,7 +602,7 @@ export function fmt7(self: Label, f: FormatterType): ResultType<undefined, FmtEr
 		Option.Debug(F64.Debug)
 	]);
 }
-type Pair = {
+export type Pair = {
 	0: number;
 	1: boolean;
 };
@@ -925,11 +616,11 @@ export function clone5(self: Pair): Pair {
 export function fmt8(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Pair", [self[0], self[1]], [U8.Debug, Bool.Debug]);
 }
-type Marker = {};
+export type Marker = {};
 export function fmt9(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
-type Wide = {
+export type Wide = {
 	low: bigint;
 	high: bigint;
 	letter: string;
@@ -953,347 +644,84 @@ export function fmt10(self: Wide, f: FormatterType): ResultType<undefined, FmtEr
 		Tuple.Debug<[number, number[]]>([U16.Debug, Vec.Debug(U8.Debug)])
 	]);
 }
-function moved(point: Point, byX: number, byY: number): Point {
+export function moved(point: Point, byX: number, byY: number): Point {
 	const call = Island.begin();
-	Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	}).encode(call, point);
+	islandCodec5.encode(call, point);
 	Island.i32.encode(call, byX);
 	Island.i32.encode(call, byY);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:208", call);
-	const value2 = Island.of<Point>({
-		encode: (writer2, value3) => {
-			Island.i32.encode(writer2, value3.x);
-			Island.i32.encode(writer2, value3.y);
-		},
-		decode: (reader2) => {
-			return {
-				x: Island.i32.decode(reader2),
-				y: Island.i32.decode(reader2)
-			};
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2279", call);
+	const value2 = islandCodec5.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function distance(from: Point, to: Point): number {
+export function distance(from: Point, to: Point): number {
 	const call = Island.begin();
-	Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	}).encode(call, from);
-	Island.of<Point>({
-		encode: (writer2, value2) => {
-			Island.i32.encode(writer2, value2.x);
-			Island.i32.encode(writer2, value2.y);
-		},
-		decode: (reader2) => {
-			return {
-				x: Island.i32.decode(reader2),
-				y: Island.i32.decode(reader2)
-			};
-		}
-	}).encode(call, to);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:209", call);
-	const value3 = Island.u32.decode(answer);
+	islandCodec5.encode(call, from);
+	islandCodec5.encode(call, to);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2280", call);
+	const value = Island.u32.decode(answer);
 	Island.finish(answer);
-	return value3;
+	return value;
 }
-function tagged(label: Label, tag: string): Label {
+export function tagged(label: Label, tag: string): Label {
 	const call = Island.begin();
-	Island.of<Label>({
-		encode: (writer, value) => {
-			Island.string.encode(writer, value.text);
-			Island.of<Point>({
-				encode: (writer2, value2) => {
-					Island.i32.encode(writer2, value2.x);
-					Island.i32.encode(writer2, value2.y);
-				},
-				decode: (reader2) => {
-					return {
-						x: Island.i32.decode(reader2),
-						y: Island.i32.decode(reader2)
-					};
-				}
-			}).encode(writer, value.at);
-			Island.ownedVec(Island.string).encode(writer, value.tags);
-			Island.option(Island.f64).encode(writer, value.weight);
-		},
-		decode: (reader) => {
-			return {
-				text: Island.string.decode(reader),
-				at: Island.of<Point>({
-					encode: (writer3, value3) => {
-						Island.i32.encode(writer3, value3.x);
-						Island.i32.encode(writer3, value3.y);
-					},
-					decode: (reader3) => {
-						return {
-							x: Island.i32.decode(reader3),
-							y: Island.i32.decode(reader3)
-						};
-					}
-				}).decode(reader),
-				tags: Island.ownedVec(Island.string).decode(reader),
-				weight: Island.option(Island.f64).decode(reader)
-			};
-		}
-	}).encode(call, label);
+	islandCodec6.encode(call, label);
 	Island.text.encode(call, tag);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:210", call);
-	const value4 = Island.of<Label>({
-		encode: (writer4, value5) => {
-			Island.string.encode(writer4, value5.text);
-			Island.of<Point>({
-				encode: (writer5, value6) => {
-					Island.i32.encode(writer5, value6.x);
-					Island.i32.encode(writer5, value6.y);
-				},
-				decode: (reader5) => {
-					return {
-						x: Island.i32.decode(reader5),
-						y: Island.i32.decode(reader5)
-					};
-				}
-			}).encode(writer4, value5.at);
-			Island.ownedVec(Island.string).encode(writer4, value5.tags);
-			Island.option(Island.f64).encode(writer4, value5.weight);
-		},
-		decode: (reader4) => {
-			return {
-				text: Island.string.decode(reader4),
-				at: Island.of<Point>({
-					encode: (writer6, value7) => {
-						Island.i32.encode(writer6, value7.x);
-						Island.i32.encode(writer6, value7.y);
-					},
-					decode: (reader6) => {
-						return {
-							x: Island.i32.decode(reader6),
-							y: Island.i32.decode(reader6)
-						};
-					}
-				}).decode(reader4),
-				tags: Island.ownedVec(Island.string).decode(reader4),
-				weight: Island.option(Island.f64).decode(reader4)
-			};
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2281", call);
+	const value2 = islandCodec6.decode(answer);
 	Island.finish(answer);
-	return value4;
+	return value2;
 }
-function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
+export function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
 	const call = Island.begin();
-	Island.of<Pair>({
-		encode: (writer, value) => {
-			Island.u8.encode(writer, value[0]);
-			Island.bool.encode(writer, value[1]);
-		},
-		decode: (reader) => {
-			return {
-				0: Island.u8.decode(reader),
-				1: Island.bool.decode(reader)
-			};
-		}
-	}).encode(call, pair);
-	Island.of<Marker>({
-		encode: (writer2, value2) => {},
-		decode: (reader2) => {
-			return {};
-		}
-	}).encode(call, marker);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:211", call);
+	islandCodec7.encode(call, pair);
+	islandCodec8.encode(call, marker);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2282", call);
 	const value3 = Island.of<[Pair, Marker]>({
 		encode: (writer3, value4) => {
-			Island.of<Pair>({
-				encode: (writer4, value5) => {
-					Island.u8.encode(writer4, value5[0]);
-					Island.bool.encode(writer4, value5[1]);
-				},
-				decode: (reader4) => {
-					return {
-						0: Island.u8.decode(reader4),
-						1: Island.bool.decode(reader4)
-					};
-				}
-			}).encode(writer3, value4[0]);
-			Island.of<Marker>({
-				encode: (writer5, value6) => {},
-				decode: (reader5) => {
-					return {};
-				}
-			}).encode(writer3, value4[1]);
+			islandCodec7.encode(writer3, value4[0]);
+			islandCodec8.encode(writer3, value4[1]);
 		},
 		decode: (reader3) => {
-			return [Island.of<Pair>({
-				encode: (writer6, value7) => {
-					Island.u8.encode(writer6, value7[0]);
-					Island.bool.encode(writer6, value7[1]);
-				},
-				decode: (reader6) => {
-					return {
-						0: Island.u8.decode(reader6),
-						1: Island.bool.decode(reader6)
-					};
-				}
-			}).decode(reader3), Island.of<Marker>({
-				encode: (writer7, value8) => {},
-				decode: (reader7) => {
-					return {};
-				}
-			}).decode(reader3)];
+			return [islandCodec7.decode(reader3), islandCodec8.decode(reader3)];
 		}
 	}).decode(answer);
 	Island.finish(answer);
 	return value3;
 }
-function wide(low: bigint): Wide {
+export function wide(low: bigint): Wide {
 	const call = Island.begin();
 	Island.u64.encode(call, low);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:212", call);
-	const value = Island.of<Wide>({
-		encode: (writer, value2) => {
-			Island.u64.encode(writer, value2.low);
-			Island.i128.encode(writer, value2.high);
-			Island.char.encode(writer, value2.letter);
-			Island.of<[number, number[]]>({
-				encode: (writer2, value3) => {
-					Island.u16.encode(writer2, value3[0]);
-					Island.array(Island.u8, 3).encode(writer2, value3[1]);
-				},
-				decode: (reader2) => {
-					return [Island.u16.decode(reader2), Island.array(Island.u8, 3).decode(reader2)];
-				}
-			}).encode(writer, value2.parts);
-		},
-		decode: (reader) => {
-			return {
-				low: Island.u64.decode(reader),
-				high: Island.i128.decode(reader),
-				letter: Island.char.decode(reader),
-				parts: Island.of<[number, number[]]>({
-					encode: (writer3, value4) => {
-						Island.u16.encode(writer3, value4[0]);
-						Island.array(Island.u8, 3).encode(writer3, value4[1]);
-					},
-					decode: (reader3) => {
-						return [Island.u16.decode(reader3), Island.array(Island.u8, 3).decode(reader3)];
-					}
-				}).decode(reader)
-			};
-		}
-	}).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2283", call);
+	const value = islandCodec9.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
+export function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
 	const call = Island.begin();
-	Island.vec(Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
+	Island.vec(islandCodec5).encode(call, points);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2284", call);
+	const value = Island.option(Island.of<[Point, Point]>({
+		encode: (writer, value2) => {
+			islandCodec5.encode(writer, value2[0]);
+			islandCodec5.encode(writer, value2[1]);
 		},
 		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	})).encode(call, points);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:213", call);
-	const value2 = Island.option(Island.of<[Point, Point]>({
-		encode: (writer2, value3) => {
-			Island.of<Point>({
-				encode: (writer3, value4) => {
-					Island.i32.encode(writer3, value4.x);
-					Island.i32.encode(writer3, value4.y);
-				},
-				decode: (reader3) => {
-					return {
-						x: Island.i32.decode(reader3),
-						y: Island.i32.decode(reader3)
-					};
-				}
-			}).encode(writer2, value3[0]);
-			Island.of<Point>({
-				encode: (writer4, value5) => {
-					Island.i32.encode(writer4, value5.x);
-					Island.i32.encode(writer4, value5.y);
-				},
-				decode: (reader4) => {
-					return {
-						x: Island.i32.decode(reader4),
-						y: Island.i32.decode(reader4)
-					};
-				}
-			}).encode(writer2, value3[1]);
-		},
-		decode: (reader2) => {
-			return [Island.of<Point>({
-				encode: (writer5, value6) => {
-					Island.i32.encode(writer5, value6.x);
-					Island.i32.encode(writer5, value6.y);
-				},
-				decode: (reader5) => {
-					return {
-						x: Island.i32.decode(reader5),
-						y: Island.i32.decode(reader5)
-					};
-				}
-			}).decode(reader2), Island.of<Point>({
-				encode: (writer6, value7) => {
-					Island.i32.encode(writer6, value7.x);
-					Island.i32.encode(writer6, value7.y);
-				},
-				decode: (reader6) => {
-					return {
-						x: Island.i32.decode(reader6),
-						y: Island.i32.decode(reader6)
-					};
-				}
-			}).decode(reader2)];
+			return [islandCodec5.decode(reader), islandCodec5.decode(reader)];
 		}
 	})).decode(answer);
 	Island.finish(answer);
-	return value2;
+	return value;
 }
-function path(steps: number): Point[] {
+export function path(steps: number): Point[] {
 	const call = Island.begin();
 	Island.u8.encode(call, steps);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:214", call);
-	const value = Island.ownedVec(Island.of<Point>({
-		encode: (writer, value2) => {
-			Island.i32.encode(writer, value2.x);
-			Island.i32.encode(writer, value2.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	})).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2285", call);
+	const value = Island.ownedVec(islandCodec5).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function enums(): undefined {
+export function enums(): undefined {
 	const directions: Direction[] = [
 		("North" satisfies Direction) as Direction,
 		("East" satisfies Direction) as Direction,
@@ -1483,7 +911,7 @@ function enums(): undefined {
 			print(v5);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let value!: number;
@@ -1666,7 +1094,7 @@ function enums(): undefined {
 	print(v8);
 	return;
 }
-function structs(): undefined {
+export function structs(): undefined {
 	const start: Point = moved({
 		x: 0,
 		y: 0
@@ -1686,6 +1114,7 @@ function structs(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1815,6 +1244,7 @@ function structs(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2023,7 +1453,7 @@ function structs(): undefined {
 		}
 	]);
 	print(v3);
-	const circle: Circle = grown(Circle.make(there, 2), 5);
+	const circle: Circle = grown2(Circle.make(there, 2), 5);
 	let v4!: Arguments;
 	const args7: [number, Point, boolean, Circle] = [
 		radius(circle),
@@ -2095,9 +1525,231 @@ function structs(): undefined {
 	print(v4);
 	return;
 }
+export type Chain = {
+	label: string;
+	next: OptionType<Chain>;
+};
+export function fmt11(self: Chain, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Chain", ["label", "next"], [self.label, self.next], [Str.Debug, Option.Debug(impl25)]);
+}
+export function clone6(self: Chain): Chain {
+	return {
+		label: Str.Clone.clone(self.label),
+		next: Option.Clone({ clone: (value: Chain) => {
+			return impl26.clone(value, Location.stdAt(stdSite1));
+		} }).clone(self.next)
+	} satisfies Chain;
+}
+export type Tree = {
+	readonly tag: "Leaf";
+	0: number;
+} | {
+	readonly tag: "Branch";
+	0: Tree[];
+};
+export function fmt12(self: Tree, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Leaf" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Leaf", [__self0], [U32.Debug]);
+	}
+	let __self0_2!: Tree[];
+	if (!matched && true && self.tag === "Branch" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Branch", [__self0_2], [Vec.Debug(impl27)]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function chained(labels: string[] | SliceMut<string>): OptionType<Chain> {
+	const call = Island.begin();
+	Island.vec(Island.string).encode(call, labels);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2296", call);
+	const value = Island.option(islandCodec10).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function chainLength(chain: Chain): number {
+	const call = Island.begin();
+	islandCodec10.encode(call, chain);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2297", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function grown(depth: number): Tree {
+	const call = Island.begin();
+	Island.u8.encode(call, depth);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2298", call);
+	const value = islandCodec11.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function total(tree: Tree): bigint {
+	const call = Island.begin();
+	islandCodec11.encode(call, tree);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2299", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function holdingThemselves(): undefined {
+	const labels: string[] = Vec.made([
+		"a",
+		"b",
+		"c"
+	] satisfies string[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const chain: OptionType<Chain> = chained(labels);
+	let v!: Arguments;
+	const args: [OptionType<string>, OptionType<Chain>] = [Option.map(Option.asRef(chain), (first: Chain): string => {
+		return first.label;
+	}), chain] satisfies [OptionType<string>, OptionType<Chain>];
+	const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(impl25).fmt), Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"chained: ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<number>, OptionType<number>] = [Option.map(Option.asRef(chain), chainLength), Option.map(Option.asRef(chained([] satisfies string[])), chainLength)] satisfies [OptionType<number>, OptionType<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"chain length: ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const tree: Tree = grown(2);
+	let v3!: Arguments;
+	const args5: [Tree] = [tree] satisfies [Tree];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl27.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["grown: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [bigint, bigint] = [total(tree), total(({
+		tag: "Branch",
+		0: Vec.made(Vec.new(), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 18446744073709551615n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground_islands::crossed_types::Tree",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([{
+				name: "Leaf",
+				value: 0
+			}, {
+				name: "Branch",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}) satisfies Tree[]
+	} satisfies Tree) as Tree)] satisfies [bigint, bigint];
+	const args8: Argument[] = [Fmt.arg(args7[0], U64.Display.fmt), Fmt.arg(args7[1], U64.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"total: ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
 export function main(): undefined {
 	enums();
 	structs();
+	holdingThemselves();
 	return;
 }
 export function panicCaseOverflowInAVariant(): undefined {
@@ -2177,4 +1829,13 @@ export const impl23 = { fmt: (arg0: Marker, arg1: FormatterType): ResultType<und
 } };
 export const impl24 = { fmt: (arg0: Wide, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt10(arg0, arg1);
+} };
+export const impl25 = { fmt: (arg0: Chain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt11(arg0, arg1);
+} };
+export const impl26 = { clone: (arg0: Chain, _at?: LocationType): Chain => {
+	return clone6(arg0);
+} };
+export const impl27 = { fmt: (arg0: Tree, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt12(arg0, arg1);
 } };

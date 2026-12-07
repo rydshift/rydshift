@@ -1,10 +1,17 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, Usize, Char, Fmt, print, Tuple, Discriminant, Layouts, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, TypeLambda, SortLayout } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/associated_generic_defaults.rs", 27, 12);
+export type PairingRecord<
+	Self,
+	Tag,
+	Associated0 extends TypeLambda
+> = {
+	"pairLayout"<Value>(arg0: Self, required0: SortLayout, caller0?: LocationType, drop2?: (value: Value) => void): number | bigint;
+};
 export type Triple<
 	Left,
 	Middle,
@@ -26,23 +33,20 @@ function pairSize<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
->(dictionary2: {
-	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
-}, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+>(dictionary2: PairingRecord<Paired, Tag, Associated0>, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return layout0.size;
 }
 function layoutThrough<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
->(paired: Paired, dictionary2: {
-	"pairLayout"<Value>(arg0: Paired, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
-}, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
+>(paired: Paired, dictionary2: PairingRecord<Paired, Tag, Associated0>, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return dictionary2.pairLayout(paired, {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -64,6 +68,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -72,6 +77,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -81,6 +87,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -90,6 +97,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -98,6 +106,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -203,9 +212,9 @@ export function impl0<
 	Middle,
 	Other
 >(layout0: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void): {
-	"pairLayout"<Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: Location, drop2?: (value: Value) => void): number | bigint;
+	"pairLayout"<Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: LocationType, drop2?: (value: Value) => void): number | bigint;
 } {
-	const record = { pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: Location, drop3?: (value: Value) => void): number | bigint => {
+	const record = { pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: LocationType, drop3?: (value: Value) => void): number | bigint => {
 		return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
 	} };
 	return record;

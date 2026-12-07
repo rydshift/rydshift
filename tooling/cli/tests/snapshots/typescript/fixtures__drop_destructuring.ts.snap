@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 22, 30);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 16);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 34);
@@ -228,6 +228,7 @@ function pairs(start: number): [Noisy, Noisy][] {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::drop_destructuring::Noisy, fixtures::drop_destructuring::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -858,6 +859,7 @@ function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::drop_destructuring::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2279,7 +2281,7 @@ function returned(pairs2: [Noisy, Noisy][], stop2: number): number {
 		}
 	}
 }
-function questioned(pairs2: [Noisy, Noisy][], floor: number): Option<number> {
+function questioned(pairs2: [Noisy, Noisy][], floor: number): OptionType<number> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -2308,7 +2310,7 @@ function questioned(pairs2: [Noisy, Noisy][], floor: number): Option<number> {
 								{
 									let unwound = false;
 									try {
-										const try_: Option<number> = U8.checkedSub(left[0], floor);
+										const try_: OptionType<number> = U8.checkedSub(left[0], floor);
 										if (try_ === null) {
 											return null;
 										}
@@ -2752,6 +2754,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::drop_destructuring::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3096,7 +3099,7 @@ export function main(): undefined {
 							print(v5);
 							print(Fmt.compose(["closure\n"], [], []));
 							const closure: {
-								"call"(arg0: [Noisy, Noisy], arg1: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: [Noisy, Noisy], arg1: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"] = (parameter2: [Noisy, Noisy], last: Noisy): undefined => {
 								let moved = false;
 								moved = true;
@@ -3403,7 +3406,7 @@ export function main(): undefined {
 									print(Fmt.compose(["adapter closure\n"], [], []));
 									const held19: ArrayIter<[Noisy, Noisy]> = Vec.intoIter<[Noisy, Noisy]>(pairs(130), dropGlue1);
 									let s22!: {
-										"call"(arg0: [Noisy, Noisy], caller0?: Location, traitCaller?: Location): Noisy;
+										"call"(arg0: [Noisy, Noisy], caller0?: LocationType, traitCaller?: LocationType): Noisy;
 									}["call"];
 									let live24 = true;
 									{
@@ -3485,6 +3488,7 @@ export function main(): undefined {
 										align: 1,
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "fixtures::drop_destructuring::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3536,7 +3540,7 @@ export function main(): undefined {
 											print(v10);
 											print(Fmt.compose(["questioned\n"], [], []));
 											let v11!: Arguments;
-											const args21: [Option<number>] = [questioned(pairs(190), 191)] satisfies [Option<number>];
+											const args21: [OptionType<number>] = [questioned(pairs(190), 191)] satisfies [OptionType<number>];
 											const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 											v11 = Fmt.compose(["questioned ", "\n"], args22, [{
 												arg: 0,
@@ -3551,7 +3555,7 @@ export function main(): undefined {
 											}]);
 											print(v11);
 											let v12!: Arguments;
-											const args23: [Option<number>] = [questioned(pairs(200), 200)] satisfies [Option<number>];
+											const args23: [OptionType<number>] = [questioned(pairs(200), 200)] satisfies [OptionType<number>];
 											const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 											v12 = Fmt.compose(["questioned ", "\n"], args24, [{
 												arg: 0,

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -57,7 +57,7 @@ extension crate.modules {
 extension crate.modules.shapes.Meter {
     public static func level(_ this: crate.modules.shapes.Meter) throws(RydshiftMirror.Panic) -> crate.modules.elsewhere.Level {
         if this.reading > (10 as Swift.Int64) {
-            return crate.modules.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (93 as Swift.UInt32), column: (29 as Swift.UInt32))))
+            return crate.modules.elsewhere.Level.High(try RydshiftMirror.Integer<Swift.Int64>.sub(this.reading, (10 as Swift.Int64), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (94 as Swift.UInt32), column: (29 as Swift.UInt32))))
         } else {
             return crate.modules.elsewhere.Level.Low
         }

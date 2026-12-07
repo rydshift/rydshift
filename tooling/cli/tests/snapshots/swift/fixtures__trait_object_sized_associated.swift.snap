@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -8,18 +8,18 @@ extension crate {
         public protocol Visible {
             associatedtype Value
 
-            associatedtype _Associated9412_Hidden
+            associatedtype _Associated9932_Hidden
 
-            static func _drop_Associated9412_Hidden(_ param0: _Associated9412_Hidden) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9932_Hidden(_ param0: _Associated9932_Hidden) throws(RydshiftMirror.Panic) -> ()
 
             static func value(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt8
         }
 
-        public enum Visible__Associated9412_Hidden_Glue<Witness: Visible>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated9412_Hidden
+        public enum Visible__Associated9932_Hidden_Glue<Witness: Visible>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9932_Hidden
 
-            public static func drop(_ value: Witness._Associated9412_Hidden) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated9412_Hidden(value)
+            public static func drop(_ value: Witness._Associated9932_Hidden) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9932_Hidden(value)
             }
         }
 
@@ -122,9 +122,9 @@ extension crate {
         public enum impl0: crate.trait_object_sized_associated.Visible {
             public typealias Value = crate.trait_object_sized_associated.Number
 
-            public typealias _Associated9412_Hidden = RydshiftMirror.RustString
+            public typealias _Associated9932_Hidden = RydshiftMirror.RustString
 
-            public static func _drop_Associated9412_Hidden(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9932_Hidden(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value(_ this: crate.trait_object_sized_associated.Number) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -161,6 +161,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Result, Tuple, ref, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, FilterIter, Remade } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, FutureType, ContextType, WakerType, PollType, FilterIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/ultra_complex.rs", 33, 33);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/ultra_complex.rs", 7, 10);
@@ -158,7 +158,7 @@ function dropGlue1<T>(value: Expr<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure3);
 	}
 }
-function dropGlue3(value: Rc<RefCell<RustString[]>>): void {
+function dropGlue3(value: RcType<RefCellType<RustStringType[]>>): void {
 	Rc.drop(value);
 }
 function dropGlue2(value: Tracker): void {
@@ -177,25 +177,25 @@ function dropGlue2(value: Tracker): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue5(value: Rc<RefCell<number>>): void {
+function dropGlue5(value: RcType<RefCellType<number>>): void {
 	Rc.drop(value);
 }
 function dropGlue4(value: SharedState): void {
 	dropGlue5(value.inner);
 }
-function dropGlue6(value: Dyn<{
+function dropGlue6(value: DynType<{
 	"area"(arg0: unknown): number;
 } & {
 	readonly Shape: {
 		"area"(arg0: unknown): number;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -219,21 +219,21 @@ type Expr<T> = {
 	0: Expr<T>;
 } | {
 	readonly tag: "Var";
-	0: RustString;
+	0: RustStringType;
 };
 const Expr = {
 	map: function<
 		T,
 		U,
 		F extends {
-			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 		}["call"]
 	>(self: Expr<T>, f: F, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => T;
 	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
@@ -266,14 +266,14 @@ const Expr = {
 		T,
 		U,
 		F extends {
-			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 		}["call"]
 	>(self: Expr<T>, f: F | Ref<F>, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => T;
 	}, drop0?: (value: U) => void, drop1?: (value: F) => void): Expr<U> {
@@ -362,7 +362,7 @@ const Expr = {
 				0: Expr.mapWith<T, U, F>(expression, f, dictionary1, dictionary2, dictionary3, drop0, drop1)
 			} satisfies Expr<U>) as Expr<U>;
 		}
-		let name!: RustString;
+		let name!: RustStringType;
 		if (!matched && true && self.tag === "Var" && (name = self[0], true)) {
 			matched = true;
 			return ({
@@ -374,9 +374,9 @@ const Expr = {
 	}
 };
 export function clone<T>(self: Expr<T>, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Expr<T> {
 	let matched: boolean = false;
 	let __self0!: T;
@@ -473,7 +473,7 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 			} }.clone(__self0_4)
 		} satisfies Expr<T>) as Expr<T>;
 	}
-	let __self0_5!: RustString;
+	let __self0_5!: RustStringType;
 	if (!matched && true && self.tag === "Var" && (__self0_5 = self[0], true)) {
 		matched = true;
 		return ({
@@ -483,11 +483,11 @@ export function clone<T>(self: Expr<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt<T>(self: Expr<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt<T>(self: Expr<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: T;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
@@ -511,15 +511,29 @@ export function fmt<T>(self: Expr<T>, f: Formatter, dictionary1: {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Neg", [__self0_4], [impl1<T>(dictionary1, drop0)]);
 	}
-	let __self0_5!: RustString;
+	let __self0_5!: RustStringType;
 	if (!matched && true && self.tag === "Var" && (__self0_5 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Var", [__self0_5], [RustString.Debug]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function toOutput(self: number): RustString {
-	let v!: RustString;
+export type ToOutputRecord<
+	Self,
+	Associated0
+> = {
+	"toOutput"(arg0: Self): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ToOutputObjectRecord<
+	Self,
+	Associated0
+> = {
+	"toOutput"(arg0: Self): Associated0;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+};
+export function toOutput(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -538,18 +552,18 @@ export function toOutput(self: number): RustString {
 	return v;
 }
 export function toOutput2<T>(self: T[], dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	return RustString.joinBorrowed(Iter.collectVec(Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(self)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), (parameter: [number | bigint, T]): RustString => {
+	}), (parameter: [number | bigint, T]): RustStringType => {
 		let i!: number | bigint;
 		let v!: T;
 		const patternValue = parameter;
 		true && (i = patternValue[0], true) && (v = patternValue[1], true);
-		let v2!: RustString;
+		let v2!: RustStringType;
 		let v3!: Arguments;
 		const args: [number | bigint, T] = [i, v] satisfies [number | bigint, T];
 		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(dictionary1).fmt)] satisfies Argument[];
@@ -591,32 +605,45 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), ", ", { borrow: (value: RustString) => {
+	}), ", ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
+export type ContainerRecord<
+	Self,
+	Associated0
+> = {
+	"len"(arg0: Self): number | bigint;
+	"get"(arg0: Self, arg1: number | bigint): OptionType<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ContainerObjectRecord<
+	Self,
+	Associated0
+> = {
+	"len"(arg0: Self): number | bigint;
+	"get"(arg0: Self, arg1: number | bigint): OptionType<Associated0>;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 export function len<T>(self: T[], drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(self));
 }
-export function get<T>(self: T[], idx: number | bigint, drop0?: (value: T) => void): Option<T> {
+export function get<T>(self: T[], idx: number | bigint, drop0?: (value: T) => void): OptionType<T> {
 	return Vec.get(self, IntegerCrossing.narrowHybrid(idx));
 }
 function describeContainer<
 	C,
 	Associated0 = unknown
->(c: C, dictionary1: {
-	"len"(arg0: C): number | bigint;
-	"get"(arg0: C, arg1: number | bigint): Option<Associated0>;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, dictionary2: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+>(c: C, dictionary1: ContainerRecord<C, Associated0>, dictionary2: {
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: C) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: C) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint] = [dictionary1.len(c)] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -632,16 +659,16 @@ function describeContainer<
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	let s: RustString = v;
+	let s: RustStringType = v;
 	let first!: Associated0;
-	let patternValue: Option<Associated0> = dictionary1.get(c, 0);
+	let patternValue: OptionType<Associated0> = dictionary1.get(c, 0);
 	if (true && patternValue !== null && (first = unwrapSome<Associated0>(patternValue), true)) {
-		const s2: Ref<RustString> = ref(() => {
+		const s2: Ref<RustStringType> = ref(() => {
 			return s;
-		}, (value: RustString) => {
+		}, (value: RustStringType) => {
 			s = value;
 		});
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [Associated0] = [first] satisfies [Associated0];
 		const args4: Argument[] = [Fmt.arg(args3[0], dictionary2.fmt)] satisfies Argument[];
@@ -657,22 +684,38 @@ function describeContainer<
 			debugHex: null
 		}]);
 		v3 = RustString.format(v4);
-		const string_: Ref<RustString> = s2;
+		const string_: Ref<RustStringType> = s2;
 		string_.v = RustString.pushStr(string_.v, v3.text);
 	}
 	return s;
 }
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
 type Circle = {
 	r: number;
 };
-export function fmt2(self: Circle, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Circle, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Circle", ["r"], [self.r], [F64.Debug]);
 }
 type Rect = {
 	w: number;
 	h: number;
 };
-export function fmt3(self: Rect, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Rect, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Rect", ["w", "h"], [self.w, self.h], [F64.Debug, F64.Debug]);
 }
 export function area(self: Circle): number {
@@ -681,66 +724,66 @@ export function area(self: Circle): number {
 export function area2(self: Rect): number {
 	return self.w * self.h;
 }
-function totalArea(shapes: Dyn<{
+function totalArea(shapes: DynType<{
 	"area"(arg0: unknown): number;
 } & {
 	readonly Shape: {
 		"area"(arg0: unknown): number;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>[] | SliceMut<Dyn<{
+}>[] | SliceMut<DynType<{
 	"area"(arg0: unknown): number;
 } & {
 	readonly Shape: {
 		"area"(arg0: unknown): number;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): number {
-	return Iter.sum(Iter.map(Vec.iter(shapes), (s: Dyn<{
+	return Iter.sum(Iter.map(Vec.iter(shapes), (s: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>): number => {
-		const dyn: Dyn<{
+		const dyn: DynType<{
 			"area"(arg0: unknown): number;
 		} & {
 			readonly Shape: {
 				"area"(arg0: unknown): number;
 			};
 			readonly Debug: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			} & {
 				readonly trustedRandomAccess?: boolean | undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(s);
@@ -750,7 +793,7 @@ function totalArea(shapes: Dyn<{
 function closureWeirdness(): number | bigint {
 	let counter: number | bigint = 0;
 	let f: {
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"] = (): number | bigint => {
 		counter = Usize.add(counter, 1, panicSite2);
 		return counter;
@@ -758,48 +801,48 @@ function closureWeirdness(): number | bigint {
 	const a: number | bigint = ref(() => {
 		return f;
 	}, (value: {
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"]) => {
 		f = value;
 	}).v();
 	const b: number | bigint = ref(() => {
 		return f;
 	}, (value2: {
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"]) => {
 		f = value2;
 	}).v();
-	const captured: RustString = RustString.from("move me");
-	const make = (captured2: RustString, counter2: number | bigint): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+	const captured: RustStringType = RustString.from("move me");
+	const make = (captured2: RustStringType, counter2: number | bigint): Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"]> => {
 		return Closure.remade((): number | bigint => {
 			return Usize.add(IntegerCrossing.wideHybrid(RustString.len(captured2)), counter2, panicSite3);
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 		}["call"]> => {
-			const made: [RustString, number | bigint] = Tuple.Clone<[RustString, number | bigint]>([RustString.Clone, Usize.Clone], [void 0, void 0], Location.stdAt(stdSite2)).clone([captured2, counter2]);
+			const made: [RustStringType, number | bigint] = Tuple.Clone<[RustStringType, number | bigint]>([RustString.Clone, Usize.Clone], [void 0, void 0], Location.stdAt(stdSite2)).clone([captured2, counter2]);
 			return make(made[0], made[1]);
 		});
 	};
 	const g: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"]> = make(captured, counter);
 	return Usize.add(Usize.add(a, b, panicSite4), g(), panicSite4);
 }
 type SharedState = {
-	inner: Rc<RefCell<number>>;
+	inner: RcType<RefCellType<number>>;
 };
 const SharedState = {
 	make: function(): SharedState {
 		return { inner: Rc.new(RefCell.new(0)) } satisfies SharedState;
 	},
 	inc: function(self: SharedState): undefined {
-		let tmp!: BorrowRefMut<number> | undefined;
+		let tmp!: BorrowRefMutType<number> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRefMut<number> = RefCell.borrowMut(self.inner.value, panicSite5);
+				const t: BorrowRefMutType<number> = RefCell.borrowMut(self.inner.value, panicSite5);
 				tmp = t;
 				t.v = I32.add(t.v, 1, panicSite6);
 			} catch (thrown) {
@@ -821,11 +864,11 @@ const SharedState = {
 		return;
 	},
 	get: function(self: SharedState): number {
-		let tmp!: BorrowRef<number> | undefined;
+		let tmp!: BorrowRefType<number> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number> = RefCell.borrow(self.inner.value, panicSite7);
+				const t: BorrowRefType<number> = RefCell.borrow(self.inner.value, panicSite7);
 				tmp = t;
 				return t.v;
 			} catch (thrown) {
@@ -847,21 +890,21 @@ const SharedState = {
 	}
 };
 export function clone2(self: SharedState): SharedState {
-	return { inner: Rc.Clone<RefCell<number>>().clone(self.inner) } satisfies SharedState;
+	return { inner: Rc.Clone<RefCellType<number>>().clone(self.inner) } satisfies SharedState;
 }
 type Tracker = {
 	label: string;
-	log: Rc<RefCell<RustString[]>>;
+	log: RcType<RefCellType<RustStringType[]>>;
 };
 export function drop(self: Tracker): undefined {
-	let tmp!: BorrowRefMut<RustString[]> | undefined;
+	let tmp!: BorrowRefMutType<RustStringType[]> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRefMut<RustString[]> = RefCell.borrowMut(self.log.value, panicSite8);
+			const t: BorrowRefMutType<RustStringType[]> = RefCell.borrowMut(self.log.value, panicSite8);
 			tmp = t;
-			const s: RustString[] = t.v;
-			let v!: RustString;
+			const s: RustStringType[] = t.v;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [string] = [self.label] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -896,21 +939,21 @@ export function drop(self: Tracker): undefined {
 	}
 	return;
 }
-function scopedDropExample(log: Rc<RefCell<RustString[]>>): undefined {
+function scopedDropExample(log: RcType<RefCellType<RustStringType[]>>): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
 			const _t1: Tracker = {
 				label: "inner-1",
-				log: Rc.Clone<RefCell<RustString[]>>().clone(log)
+				log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 			} satisfies Tracker;
 			{
 				let unwound2 = false;
 				try {
 					const _t2: Tracker = {
 						label: "inner-2",
-						log: Rc.Clone<RefCell<RustString[]>>().clone(log)
+						log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 					} satisfies Tracker;
 					{
 						let unwound = false;
@@ -976,32 +1019,32 @@ function scopedDropExample(log: Rc<RefCell<RustString[]>>): undefined {
 		}
 	}
 }
-function asyncAdd(x: number, y: number): Future<number> {
+function asyncAdd(x: number, y: number): FutureType<number> {
 	const x2: number = x;
 	const y2: number = y;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const x3: number = x2;
 		const y3: number = y2;
 		return I32.add(x3, y3, panicSite9);
 	});
 }
-function asyncChain(xs: number[]): Future<number> {
+function asyncChain(xs: number[]): FutureType<number> {
 	const xs2: number[] = xs;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const xs3: number[] = xs2;
 		let v!: number;
-		let patternValue: Future<number> = asyncAdd(Iter.sum(Vec.iter(xs3), I32), 10);
+		let patternValue: FutureType<number> = asyncAdd(Iter.sum(Vec.iter(xs3), I32), 10);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<number>) => {
+				}, (value: FutureType<number>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite10);
 				if (polled.tag !== "Pending") {
@@ -1015,18 +1058,18 @@ function asyncChain(xs: number[]): Future<number> {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const sum1: number = v;
-		let patternValue2: Future<number> = asyncAdd(sum1, I32.cast(IntegerCrossing.wideHybrid(Vec.len(xs3)), "usize"));
+		let patternValue2: FutureType<number> = asyncAdd(sum1, I32.cast(IntegerCrossing.wideHybrid(Vec.len(xs3)), "usize"));
 		let matched2: boolean = false;
-		let __awaitee2!: Future<number>;
+		let __awaitee2!: FutureType<number>;
 		if (!matched2 && (__awaitee2 = patternValue2, true)) {
 			matched2 = true;
-			let polled2!: Poll<number>;
+			let polled2!: PollType<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
-				}, (value2: Future<number>) => {
+				}, (value2: FutureType<number>) => {
 					__awaitee2 = value2;
 				}), _taskContext, panicSite11);
 				if (polled2.tag !== "Pending") {
@@ -1039,11 +1082,11 @@ function asyncChain(xs: number[]): Future<number> {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 }
-function evenLenStrings(v: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(v), closureOf$[crate]_337986());
+function evenLenStrings(v: RustStringType[]): FilterIter<RustStringType> {
+	return Iter.filter(Vec.intoIter<RustStringType>(v), closureOf$[crate]_350435());
 }
 function evenLenInts(v: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_338006());
+	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_350455());
 }
 function labelledLoops(xs: number[] | SliceMut<number>): number {
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(xs)), (crossed) => {
@@ -1072,9 +1115,9 @@ function labelledLoops(xs: number[] | SliceMut<number>): number {
 	}
 	return Iter.sum(Vec.iter(xs), I32);
 }
-function parseAndSum(xs: string[] | SliceMut<string>): Result<number, RustString> {
-	return Result.map(Iter.collectResultVec(Iter.map(Vec.iter(xs), (s: string): Result<number, RustString> => {
-		return Result.mapErr(I32.fromStr(s), (e: ParseIntError): RustString => {
+function parseAndSum(xs: string[] | SliceMut<string>): ResultType<number, RustStringType> {
+	return Result.map(Iter.collectResultVec(Iter.map(Vec.iter(xs), (s: string): ResultType<number, RustStringType> => {
+		return Result.mapErr(I32.fromStr(s), (e: ParseIntErrorType): RustStringType => {
 			return RustString.toString(e, ParseIntError.Display);
 		});
 	}), void 0, {
@@ -1082,6 +1125,7 @@ function parseAndSum(xs: string[] | SliceMut<string>): Result<number, RustString
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1104,6 +1148,7 @@ function inferenceFun(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1116,7 +1161,7 @@ export function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -1124,8 +1169,8 @@ export function blockOn<
 	{
 		let unwound3 = false;
 		try {
-			const waker: Waker = Waker.noop();
-			let context: Context = Context.fromWaker(waker);
+			const waker: WakerType = Waker.noop();
+			let context: ContextType = Context.fromWaker(waker);
 			let pinned!: F;
 			let live2 = false;
 			{
@@ -1142,7 +1187,7 @@ export function blockOn<
 					});
 					let pinnedFuture: F | Ref<F> = v;
 					loop: while (true) {
-						let patternValue: Poll<Associated0> = dictionary1.poll(pinnedFuture, context, panicSite18);
+						let patternValue: PollType<Associated0> = dictionary1.poll(pinnedFuture, context, panicSite18);
 						let matched: boolean = false;
 						let output!: Associated0;
 						let live3 = false;
@@ -1242,7 +1287,7 @@ export function main(): undefined {
 		} satisfies Expr<number>) as Expr<number>
 	} satisfies Expr<number>) as Expr<number>;
 	const exprDoubled: Expr<number> = Expr.map<number, number, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<number>(I32.Clone).clone(expr), (x: number): number => {
 		return I32.mul(x, 2, panicSite19);
 	}, I32.Clone, I32.Clone, I32.Default);
@@ -1323,12 +1368,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [RustString] = [toOutput2<number>(nums, I32.Display)] satisfies [RustString];
+	const args7: [RustStringType] = [toOutput2<number>(nums, I32.Display)] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["nums to_output: ", "\n"], args8, [{
 		arg: 0,
@@ -1343,7 +1389,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString] = [toOutput(7)] satisfies [RustString];
+	const args9: [RustStringType] = [toOutput(7)] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["7.to_output() = ", "\n"], args10, [{
 		arg: 0,
@@ -1358,7 +1404,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [describeContainer<number[], number>(nums, impl5<number>(), I32.Debug)] satisfies [RustString];
+	const args11: [RustStringType] = [describeContainer<number[], number>(nums, impl5<number>(), I32.Debug)] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["describe_container(nums): ", "\n"], args12, [{
 		arg: 0,
@@ -1374,19 +1420,19 @@ export function main(): undefined {
 	print(v6);
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl8(impl6);
-	const held: Dyn<{
+	const held: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1396,6 +1442,7 @@ export function main(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::ultra_complex::Circle",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1406,19 +1453,19 @@ export function main(): undefined {
 			Debug: impl6
 		}
 	};
-	let s!: Dyn<{
+	let s!: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1437,6 +1484,7 @@ export function main(): undefined {
 					align: 8,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures::ultra_complex::Rect",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1464,34 +1512,34 @@ export function main(): undefined {
 			}
 		}
 	}
-	const shapes: Dyn<{
+	const shapes: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>[] = Vec.made([held, s] satisfies Dyn<{
+	}>[] = Vec.made([held, s] satisfies DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -1505,6 +1553,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn fixtures::ultra_complex::Shape>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1567,7 +1616,7 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							const log: Rc<RefCell<RustString[]>> = Rc.new(RefCell.new(Vec.made(Vec.new(), {
+							const log: RcType<RefCellType<RustStringType[]>> = Rc.new(RefCell.new(Vec.made(Vec.new(), {
 								size: 24,
 								align: 8,
 								niche: {
@@ -1578,22 +1627,23 @@ export function main(): undefined {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "alloc::string::String",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}) satisfies RustString[]));
+							}) satisfies RustStringType[]));
 							{
 								let unwound3 = false;
 								try {
-									scopedDropExample(Rc.Clone<RefCell<RustString[]>>().clone(log));
-									let tmp!: BorrowRef<RustString[]> | undefined;
+									scopedDropExample(Rc.Clone<RefCellType<RustStringType[]>>().clone(log));
+									let tmp!: BorrowRefType<RustStringType[]> | undefined;
 									{
 										let unwound2 = false;
 										try {
 											let v10!: Arguments;
-											const t: BorrowRef<RustString[]> = RefCell.borrow(log.value, panicSite20);
+											const t: BorrowRefType<RustStringType[]> = RefCell.borrow(log.value, panicSite20);
 											tmp = t;
-											const args19: [BorrowRef<RustString[]>] = [t] satisfies [BorrowRef<RustString[]>];
+											const args19: [BorrowRefType<RustStringType[]>] = [t] satisfies [BorrowRefType<RustStringType[]>];
 											const args20: Argument[] = [Fmt.arg(args19[0], BorrowRef.Debug(Vec.Debug(RustString.Debug)).fmt)] satisfies Argument[];
 											v10 = Fmt.compose(["drop log: ", "\n"], args20, [{
 												arg: 0,
@@ -1624,7 +1674,7 @@ export function main(): undefined {
 										}
 									}
 									let v11!: Arguments;
-									const args21: [number] = [blockOn<Future<number>, number>(asyncAdd(2, 3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									const args21: [number] = [blockOn<FutureType<number>, number>(asyncAdd(2, 3), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 										return Future.Future.poll(value, deref(right), at);
 									} })] satisfies [number];
 									const args22: Argument[] = [Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1641,7 +1691,7 @@ export function main(): undefined {
 									}]);
 									print(v11);
 									let v12!: Arguments;
-									const args23: [number] = [blockOn<Future<number>, number>(asyncChain(Vec.made([
+									const args23: [number] = [blockOn<FutureType<number>, number>(asyncChain(Vec.made([
 										1,
 										2,
 										3,
@@ -1651,10 +1701,11 @@ export function main(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									})), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+									})), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 										return Future.Future.poll(value, deref(right), at);
 									} })] satisfies [number];
 									const args24: Argument[] = [Fmt.arg(args23[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1671,14 +1722,14 @@ export function main(): undefined {
 									}]);
 									print(v12);
 									let v13!: Arguments;
-									let v14!: RustString;
-									const value: Option<number> = some(5);
+									let v14!: RustStringType;
+									const value: OptionType<number> = some(5);
 									let matched: boolean = false;
 									let x2!: number;
 									if (!matched && true && value !== null && (x2 = value, true)) {
 										if (x2 > 10) {
 											matched = true;
-											let v15!: RustString;
+											let v15!: RustStringType;
 											let v16!: Arguments;
 											const args25: [number] = [x2] satisfies [number];
 											const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt)] satisfies Argument[];
@@ -1700,7 +1751,7 @@ export function main(): undefined {
 									let x3!: number;
 									if (!matched && true && value !== null && true && (x3 = value, true) && true && 1 <= value && value <= 10) {
 										matched = true;
-										let v17!: RustString;
+										let v17!: RustStringType;
 										let v18!: Arguments;
 										const args27: [number] = [x3] satisfies [number];
 										const args28: Argument[] = [Fmt.arg(args27[0], I32.Display.fmt)] satisfies Argument[];
@@ -1729,7 +1780,7 @@ export function main(): undefined {
 									if (!matched) {
 										v14 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									const args29: [RustString] = [v14] satisfies [RustString];
+									const args29: [RustStringType] = [v14] satisfies [RustStringType];
 									const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
 									v13 = Fmt.compose(["weird_match(Some(5))  = ", "\n"], args30, [{
 										arg: 0,
@@ -1744,14 +1795,14 @@ export function main(): undefined {
 									}]);
 									print(v13);
 									let v19!: Arguments;
-									let v20!: RustString;
-									const value2: Option<number> = some(20);
+									let v20!: RustStringType;
+									const value2: OptionType<number> = some(20);
 									let matched2: boolean = false;
 									let x4!: number;
 									if (!matched2 && true && value2 !== null && (x4 = value2, true)) {
 										if (x4 > 10) {
 											matched2 = true;
-											let v21!: RustString;
+											let v21!: RustStringType;
 											let v22!: Arguments;
 											const args31: [number] = [x4] satisfies [number];
 											const args32: Argument[] = [Fmt.arg(args31[0], I32.Display.fmt)] satisfies Argument[];
@@ -1773,7 +1824,7 @@ export function main(): undefined {
 									let x5!: number;
 									if (!matched2 && true && value2 !== null && true && (x5 = value2, true) && true && 1 <= value2 && value2 <= 10) {
 										matched2 = true;
-										let v23!: RustString;
+										let v23!: RustStringType;
 										let v24!: Arguments;
 										const args33: [number] = [x5] satisfies [number];
 										const args34: Argument[] = [Fmt.arg(args33[0], I32.Display.fmt)] satisfies Argument[];
@@ -1802,7 +1853,7 @@ export function main(): undefined {
 									if (!matched2) {
 										v20 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									const args35: [RustString] = [v20] satisfies [RustString];
+									const args35: [RustStringType] = [v20] satisfies [RustStringType];
 									const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
 									v19 = Fmt.compose(["weird_match(Some(20)) = ", "\n"], args36, [{
 										arg: 0,
@@ -1817,14 +1868,14 @@ export function main(): undefined {
 									}]);
 									print(v19);
 									let v25!: Arguments;
-									let v26!: RustString;
-									const value3: Option<number> = null;
+									let v26!: RustStringType;
+									const value3: OptionType<number> = null;
 									let matched3: boolean = false;
 									let x6!: number;
 									if (!matched3 && true && value3 !== null && (x6 = value3, true)) {
 										if (x6 > 10) {
 											matched3 = true;
-											let v27!: RustString;
+											let v27!: RustStringType;
 											let v28!: Arguments;
 											const args37: [number] = [x6] satisfies [number];
 											const args38: Argument[] = [Fmt.arg(args37[0], I32.Display.fmt)] satisfies Argument[];
@@ -1846,7 +1897,7 @@ export function main(): undefined {
 									let x7!: number;
 									if (!matched3 && true && value3 !== null && true && (x7 = value3, true) && true && 1 <= value3 && value3 <= 10) {
 										matched3 = true;
-										let v29!: RustString;
+										let v29!: RustStringType;
 										let v30!: Arguments;
 										const args39: [number] = [x7] satisfies [number];
 										const args40: Argument[] = [Fmt.arg(args39[0], I32.Display.fmt)] satisfies Argument[];
@@ -1875,7 +1926,7 @@ export function main(): undefined {
 									if (!matched3) {
 										v26 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									const args41: [RustString] = [v26] satisfies [RustString];
+									const args41: [RustStringType] = [v26] satisfies [RustStringType];
 									const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
 									v25 = Fmt.compose(["weird_match(None)     = ", "\n"], args42, [{
 										arg: 0,
@@ -1889,11 +1940,11 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v25);
-									const strs: RustString[] = Vec.made([
+									const strs: RustStringType[] = Vec.made([
 										RustString.toString("hi", Str.Display),
 										RustString.toString("hello", Str.Display),
 										RustString.toString("rust", Str.Display)
-									] satisfies RustString[], {
+									] satisfies RustStringType[], {
 										size: 24,
 										align: 8,
 										niche: {
@@ -1904,6 +1955,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "alloc::string::String",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1918,12 +1970,13 @@ export function main(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v31!: Arguments;
-									const args43: [RustString[]] = [Iter.collectVec(evenLenStrings(strs), void 0, {
+									const args43: [RustStringType[]] = [Iter.collectVec(evenLenStrings(strs), void 0, {
 										size: 24,
 										align: 8,
 										niche: {
@@ -1934,10 +1987,11 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "alloc::string::String",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									})] satisfies [RustString[]];
+									})] satisfies [RustStringType[]];
 									const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 									v31 = Fmt.compose(["even_len_strings: ", "\n"], args44, [{
 										arg: 0,
@@ -1957,6 +2011,7 @@ export function main(): undefined {
 										align: 4,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "i32",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1994,7 +2049,7 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v33);
-									let patternValue: Result<number, RustString> = parseAndSum([
+									let patternValue: ResultType<number, RustStringType> = parseAndSum([
 										"1",
 										"2",
 										"3"
@@ -2019,11 +2074,11 @@ export function main(): undefined {
 										}]);
 										print(v34);
 									}
-									let e!: RustString;
+									let e!: RustStringType;
 									if (!matched4 && true && !patternValue.ok && (e = patternValue.error, true)) {
 										matched4 = true;
 										let v35!: Arguments;
-										const args51: [RustString] = [e] satisfies [RustString];
+										const args51: [RustStringType] = [e] satisfies [RustStringType];
 										const args52: Argument[] = [Fmt.arg(args51[0], RustString.Display.fmt)] satisfies Argument[];
 										v35 = Fmt.compose(["parse_and_sum err = ", "\n"], args52, [{
 											arg: 0,
@@ -2042,7 +2097,7 @@ export function main(): undefined {
 										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let v36!: Arguments;
-									const args53: [Result<number, RustString>] = [parseAndSum(["1", "bad"] satisfies string[])] satisfies [Result<number, RustString>];
+									const args53: [ResultType<number, RustStringType>] = [parseAndSum(["1", "bad"] satisfies string[])] satisfies [ResultType<number, RustStringType>];
 									const args54: Argument[] = [Fmt.arg(args53[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 									v36 = Fmt.compose(["parse_and_sum error = ", "\n"], args54, [{
 										arg: 0,
@@ -2108,83 +2163,83 @@ export function main(): undefined {
 	}
 }
 export function impl0<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Expr<T>, at?: Location) => Expr<T>;
+	readonly clone: (value: Expr<T>, at?: LocationType) => Expr<T>;
 } & {
-	"cloneFrom"?(target: Expr<T>, source: Expr<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Expr<T>, source: Expr<T>, at?: LocationType): undefined;
 } {
-	const record = { clone: (arg0: Expr<T>, _at?: Location) => {
+	const record = { clone: (arg0: Expr<T>, _at?: LocationType): Expr<T> => {
 		return clone<T>(arg0, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl1<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Expr<T>, formatter: Formatter): unknown;
+	"fmt"(value: Expr<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Expr<T>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Expr<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
 }
-export const impl3 = { toOutput: (arg0: number) => {
+export const impl3 = { toOutput: (arg0: number): RustStringType => {
 	return toOutput(arg0);
 } };
 export function impl4<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
-	"toOutput"(arg0: T[]): RustString;
-	readonly Output_drop?: ((value: RustString) => void) | undefined;
+	"toOutput"(arg0: T[]): RustStringType;
+	readonly Output_drop?: ((value: RustStringType) => void) | undefined;
 } {
-	const record3 = { toOutput: (arg0: T[]) => {
+	const record3 = { toOutput: (arg0: T[]): RustStringType => {
 		return toOutput2<T>(arg0, dictionary1, drop0);
 	} };
 	return record3;
 }
 export function impl5<T>(drop0?: (value: T) => void): {
 	"len"(arg0: T[]): number | bigint;
-	"get"(arg0: T[], arg1: number | bigint): Option<T>;
+	"get"(arg0: T[], arg1: number | bigint): OptionType<T>;
 	readonly Item_drop?: ((value: T) => void) | undefined;
 } {
 	const record4 = {
-		len: (arg0: T[]) => {
+		len: (arg0: T[]): number | bigint => {
 			return len<T>(arg0, drop0);
 		},
-		get: (arg0: T[], arg1: number | bigint) => {
+		get: (arg0: T[], arg1: number | bigint): OptionType<T> => {
 			return get<T>(arg0, arg1, drop0);
 		},
 		Item_drop: drop0
 	};
 	return record4;
 }
-export const impl6 = { fmt: (arg0: Circle, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Circle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { fmt: (arg0: Rect, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Rect, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
 export function impl8(supertrait0: {
-	"fmt"(value: Circle, formatter: Formatter): unknown;
+	"fmt"(value: Circle, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
 	"area"(arg0: Circle): number;
 	readonly Debug: {
-		"fmt"(value: Circle, formatter: Formatter): unknown;
+		"fmt"(value: Circle, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
 	const record5 = {
-		area: (arg0: Circle) => {
+		area: (arg0: Circle): number => {
 			return area(arg0);
 		},
 		Debug: supertrait0
@@ -2192,51 +2247,51 @@ export function impl8(supertrait0: {
 	return record5;
 }
 export function impl9(supertrait0: {
-	"fmt"(value: Rect, formatter: Formatter): unknown;
+	"fmt"(value: Rect, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
 	"area"(arg0: Rect): number;
 	readonly Debug: {
-		"fmt"(value: Rect, formatter: Formatter): unknown;
+		"fmt"(value: Rect, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
 	const record6 = {
-		area: (arg0: Rect) => {
+		area: (arg0: Rect): number => {
 			return area2(arg0);
 		},
 		Debug: supertrait0
 	};
 	return record6;
 }
-export const impl10 = { clone: (arg0: SharedState, _at?: Location) => {
+export const impl10 = { clone: (arg0: SharedState, _at?: LocationType): SharedState => {
 	return clone2(arg0);
 } };
-const closureOf$[crate]_337986 = (): {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
+const closureOf$[crate]_350435 = (): {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:337986", [], (x: RustString): boolean => {
+	return Island.closureMade("[crate]:350435", [], (x: RustStringType): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, RustString.Display))), 2, panicSite12) === 0;
 	});
 };
-Island.registerClosure("[crate]:337986", Island.of<[]>({
+Island.registerClosure("[crate]:350435", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_337986);
-const closureOf$[crate]_338006 = (): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+}), closureOf$[crate]_350435);
+const closureOf$[crate]_350455 = (): {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:338006", [], (x: number): boolean => {
+	return Island.closureMade("[crate]:350455", [], (x: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, I32.Display))), 2, panicSite13) === 0;
 	});
 };
-Island.registerClosure("[crate]:338006", Island.of<[]>({
+Island.registerClosure("[crate]:350455", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_338006);
+}), closureOf$[crate]_350455);

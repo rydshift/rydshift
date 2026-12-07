@@ -1,9 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { Island } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:556");
+	Island.call(island, "rydshift:lib:testground_islands:island:2884");
 }

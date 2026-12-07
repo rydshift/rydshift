@@ -1,19 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, ref, RefRecord, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/text_boundaries.rs", 11, 22);
-const panicSite1 = Location.at("tooling/fixtures/src/text_boundaries.rs", 51, 53);
-const panicSite2 = Location.at("tooling/fixtures/src/text_boundaries.rs", 54, 11);
-const panicSite3 = Location.at("tooling/fixtures/src/text_boundaries.rs", 55, 11);
-const panicSite4 = Location.at("tooling/fixtures/src/text_boundaries.rs", 57, 11);
-const panicSite5 = Location.at("tooling/fixtures/src/text_boundaries.rs", 58, 38);
-const panicSite6 = Location.at("tooling/fixtures/src/text_boundaries.rs", 91, 15);
-const panicSite7 = Location.at("tooling/fixtures/src/text_boundaries.rs", 92, 25);
+import { U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, RustStringType, TextIter } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/text_boundaries.rs", 12, 22);
+const panicSite1 = Location.at("tooling/fixtures/src/text_boundaries.rs", 52, 53);
+const panicSite2 = Location.at("tooling/fixtures/src/text_boundaries.rs", 55, 11);
+const panicSite3 = Location.at("tooling/fixtures/src/text_boundaries.rs", 56, 11);
+const panicSite4 = Location.at("tooling/fixtures/src/text_boundaries.rs", 58, 11);
+const panicSite5 = Location.at("tooling/fixtures/src/text_boundaries.rs", 59, 38);
+const panicSite6 = Location.at("tooling/fixtures/src/text_boundaries.rs", 93, 15);
+const panicSite7 = Location.at("tooling/fixtures/src/text_boundaries.rs", 94, 25);
+const panicSite8 = Location.at("tooling/fixtures/src/text_boundaries.rs", 107, 43);
 export function main(): undefined {
-	const text: RustString = RustString.from("aé🦀ź");
+	const text: RustStringType = RustString.from("aé🦀ź");
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint, [number | bigint, string][]] = [
 		IntegerCrossing.wideHybrid(RustString.len(text)),
@@ -33,6 +34,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(usize, char)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -85,11 +87,11 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number | bigint>, Option<number | bigint>] = [Option.map(Str.find(text.text, "z"), (crossed3) => {
+	const args3: [OptionType<number | bigint>, OptionType<number | bigint>] = [Option.map(Str.find(text.text, "z"), (crossed3) => {
 		return IntegerCrossing.wideHybrid(crossed3);
 	}), Option.map(Str.find(text.text, "🦀"), (crossed4) => {
 		return IntegerCrossing.wideHybrid(crossed4);
-	})] satisfies [Option<number | bigint>, Option<number | bigint>];
+	})] satisfies [OptionType<number | bigint>, OptionType<number | bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -118,7 +120,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<string>, Option<string>, Option<string>] = [
+	const args5: [OptionType<string>, OptionType<string>, OptionType<string>] = [
 		Str.getRange(text.text, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed5) => {
 			return IntegerCrossing.narrowHybrid(crossed5);
 		})),
@@ -128,7 +130,7 @@ export function main(): undefined {
 		Str.getRange(text.text, IntegerCrossing.range(Range.new<number | bigint>(3, 5), (crossed7) => {
 			return IntegerCrossing.narrowHybrid(crossed7);
 		}))
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<string>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt),
@@ -238,8 +240,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args13: [RustString[]] = [Iter.collectVec(Iter.map(Str.bytes(text.text), (byte: number): RustString => {
-		let v7!: RustString;
+	const args13: [RustStringType[]] = [Iter.collectVec(Iter.map(Str.bytes(text.text), (byte: number): RustStringType => {
+		let v7!: RustStringType;
 		let v8!: Arguments;
 		const args11: [number] = [byte] satisfies [number];
 		const args12: Argument[] = [Fmt.arg(args11[0], U8.LowerHex.fmt)] satisfies Argument[];
@@ -267,10 +269,11 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[]];
+	})] satisfies [RustStringType[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -285,7 +288,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v9!: Arguments;
-	const args15: [RustString] = [RustString.collectChars(Iter.rev(Str.chars(text.text)))] satisfies [RustString];
+	const args15: [RustStringType] = [RustString.collectChars(Iter.rev(Str.chars(text.text)))] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -300,7 +303,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args17: [RustString] = [text] satisfies [RustString];
+	const args17: [RustStringType] = [text] satisfies [RustStringType];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"[",
@@ -375,6 +378,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -450,11 +454,11 @@ export function main(): undefined {
 	]);
 	print(v12);
 	let v13!: Arguments;
-	const args23: [Option<string>, Option<string>, Option<string>] = [
+	const args23: [OptionType<string>, OptionType<string>, OptionType<string>] = [
 		Char.fromU32(55295),
 		Char.fromU32(57343),
 		Char.fromU32(57344)
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<string>];
 	const args24: Argument[] = [
 		Fmt.arg(args23[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args23[1], Option.Debug(Char.Debug).fmt),
@@ -502,7 +506,7 @@ export function main(): undefined {
 	]);
 	print(v13);
 	let v14!: Arguments;
-	const args25: [Option<string>, Option<string>] = [Char.fromU32(1114111), Char.fromU32(1114112)] satisfies [Option<string>, Option<string>];
+	const args25: [OptionType<string>, OptionType<string>] = [Char.fromU32(1114111), Char.fromU32(1114112)] satisfies [OptionType<string>, OptionType<string>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args25[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",
@@ -559,39 +563,39 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	let owned: RustString = RustString.withCapacity(1);
-	const string_: Ref<RustString> = ref(() => {
+	let owned: RustStringType = RustString.withCapacity(1);
+	const string_: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		owned = value;
 	});
 	string_.v = RustString.push(string_.v, crab);
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		owned = value2;
 	});
 	string_2.v = RustString.insert(string_2.v, IntegerCrossing.narrowHybrid(0), "é", panicSite2);
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		owned = value3;
 	});
 	string_3.v = RustString.insertStr(string_3.v, IntegerCrossing.narrowHybrid(2), "-+", panicSite3);
 	let v16!: Arguments;
 	const s: number | bigint = IntegerCrossing.wideHybrid(RustString.len(owned));
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		owned = value4;
 	});
-	const stringMutation: [RustString, Option<string>] = RustString.pop(string_4.v);
+	const stringMutation: [RustStringType, OptionType<string>] = RustString.pop(string_4.v);
 	string_4.v = stringMutation[0];
-	const args29: [number | bigint, Option<string>, RustString] = [
+	const args29: [number | bigint, OptionType<string>, RustStringType] = [
 		s,
 		stringMutation[1],
 		owned
-	] satisfies [number | bigint, Option<string>, RustString];
+	] satisfies [number | bigint, OptionType<string>, RustStringType];
 	const args30: Argument[] = [
 		Fmt.arg(args29[2], RustString.Debug.fmt),
 		Fmt.arg(args29[0], Usize.Display.fmt),
@@ -638,21 +642,21 @@ export function main(): undefined {
 		}
 	]);
 	print(v16);
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		owned = value5;
 	});
 	string_5.v = RustString.truncate(string_5.v, IntegerCrossing.narrowCountHybrid(2), panicSite4);
 	let v17!: Arguments;
-	const string_6: Ref<RustString> = ref(() => {
+	const string_6: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		owned = value6;
 	});
-	const stringMutation2: [RustString, string] = RustString.remove(string_6.v, IntegerCrossing.narrowHybrid(0), panicSite5);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_6.v, IntegerCrossing.narrowHybrid(0), panicSite5);
 	string_6.v = stringMutation2[0];
-	const args31: [string, RustString] = [stringMutation2[1], owned] satisfies [string, RustString];
+	const args31: [string, RustStringType] = [stringMutation2[1], owned] satisfies [string, RustStringType];
 	const args32: Argument[] = [Fmt.arg(args31[1], RustString.Debug.fmt), Fmt.arg(args31[0], Char.Debug.fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
@@ -693,6 +697,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -722,6 +727,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -740,7 +746,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args37: [string, Option<string>] = [Str.trimMatches(words, "🦀"), Str.stripPrefix(words, "🦀")] satisfies [string, Option<string>];
+	const args37: [string, OptionType<string>] = [Str.trimMatches(words, "🦀"), Str.stripPrefix(words, "🦀")] satisfies [string, OptionType<string>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Str.Debug.fmt), Fmt.arg(args37[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose([
 		"",
@@ -769,7 +775,7 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args39: [RustString] = [RustString.replacen(words, "🦀", "*", IntegerCrossing.narrowHybrid(2))] satisfies [RustString];
+	const args39: [RustStringType] = [RustString.replacen(words, "🦀", "*", IntegerCrossing.narrowHybrid(2))] satisfies [RustStringType];
 	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
@@ -795,6 +801,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -813,7 +820,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args43: [RustString, RustString] = [RustString.toLowercase("Á"), RustString.toUppercase("ß")] satisfies [RustString, RustString];
+	const args43: [RustStringType, RustStringType] = [RustString.toLowercase("Á"), RustString.toUppercase("ß")] satisfies [RustStringType, RustStringType];
 	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt), Fmt.arg(args43[1], RustString.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose([
 		"",
@@ -893,6 +900,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -908,6 +916,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -927,14 +936,268 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v26);
+	encoded();
 	return;
 }
 export function panicCaseSliceInsideAWideCharacter(): undefined {
-	const text: RustString = RustString.from("a🦀");
+	const text: RustStringType = RustString.from("a🦀");
 	const end: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(RustString.len(text)), 1, panicSite6);
 	let v!: Arguments;
 	const args: [string] = [Str.sliceRange(text.text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, end)), panicSite7)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function encoded(): undefined {
+	const repeat: number = 0;
+	let buffer: number[] = Array.from({ length: 4 }, () => {
+		return repeat;
+	});
+	loop: for (const item of [
+		"a",
+		"é",
+		"€",
+		"🦀"
+	] satisfies string[]) {
+		const character: string = item;
+		const s: string = character;
+		const slice: number[] = buffer;
+		const text: Ref<string> = Char.encodeUtf8(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
+		let v!: Arguments;
+		const args: [number | bigint, Ref<string>] = [IntegerCrossing.wideHybrid(Str.len(text.v)), text] satisfies [number | bigint, Ref<string>];
+		const args2: Argument[] = [Fmt.arg(args[1], RefRecord.fmt(Str.Display).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" "
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [number[]] = [buffer] satisfies [number[]];
+		const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let longer: number[] = Vec.made(Vec.fromElem(46, IntegerCrossing.narrowHybrid(6), U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const text2: Ref<string> = Char.encodeUtf8("q", Vec.indexMutRange(longer, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(2, Usize.MAX)), panicSite8));
+	const string_: Ref<string> = text2;
+	string_.v = Str.toAsciiUppercase(string_.v);
+	let v3!: Arguments;
+	const args5: [Ref<string>] = [text2] satisfies [Ref<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], RefRecord.fmt(Str.Display).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", " "], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [longer] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let written: RustStringType = RustString.new();
+	const s2: Ref<RustStringType> = ref(() => {
+		return written;
+	}, (value: RustStringType) => {
+		written = value;
+	});
+	const repeat2: number = 0;
+	const slice2: number[] = Array.from({ length: 4 }, () => {
+		return repeat2;
+	});
+	const string_2: Ref<RustStringType> = s2;
+	string_2.v = RustString.pushStr(string_2.v, Char.encodeUtf8("ß", Vec.sliceMut(slice2, 0, Vec.len(slice2))).v);
+	let v5!: Arguments;
+	const args9: [RustStringType] = [written] satisfies [RustStringType];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let characters: TextIter<string> = Str.chars("aé🦀z");
+	let v6!: Arguments;
+	const args11: [string] = [Str.charsAsStr(characters)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Iter.next(characters);
+	Iter.nextBack(characters);
+	let v7!: Arguments;
+	const args13: [string, string] = [Str.charsAsStr(characters), Str.charsAsStr(Iter.cloneText<string>().clone(characters))] satisfies [string, string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt), Fmt.arg(args13[1], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop2: while (true) {
+		if (Option.isSome(Iter.next(characters))) {} else {
+			break loop2;
+		}
+	}
+	let v8!: Arguments;
+	const args15: [string] = [Str.charsAsStr(characters)] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const value2: RustStringType = RustString.from("one");
+	const slice3: RustStringType[] | SliceMut<RustStringType> = Vec.fromRef(value2);
+	let v9!: Arguments;
+	const args17: [number | bigint, RustStringType[] | SliceMut<RustStringType>] = [IntegerCrossing.wideHybrid(Vec.len(slice3)), slice3] satisfies [number | bigint, RustStringType[] | SliceMut<RustStringType>];
+	const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export function panicCaseEncodeIntoAShortBuffer(): undefined {
+	const repeat: number = 0;
+	let buffer: number[] = Array.from({ length: 1 }, () => {
+		return repeat;
+	});
+	let v!: Arguments;
+	const slice: number[] = buffer;
+	const args: [Ref<string>] = [Char.encodeUtf8("ß", Vec.sliceMut(slice, 0, Vec.len(slice)))] satisfies [Ref<string>];
+	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(Str.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",

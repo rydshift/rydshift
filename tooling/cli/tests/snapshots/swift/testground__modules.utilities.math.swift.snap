@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -15,7 +15,7 @@ extension crate.modules.utilities {
                     live_value = false
                     let value_1 = operand!
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> U = { () throws(RydshiftMirror.Panic) -> U in
-                        return try value_1.call(value, RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (177 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                        return try value_1.call(value, RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (178 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         try value_1.drop()
@@ -51,7 +51,7 @@ extension crate.modules.utilities {
         }
 
         public static func scale(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (181 as Swift.UInt32), column: (13 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (182 as Swift.UInt32), column: (13 as Swift.UInt32)))
         }
 
         public static func label(_ value: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.modules.utilities.math.detail.Label {

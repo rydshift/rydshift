@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 3, 12);
 const panicSite1 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 13, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 14, 12);
@@ -70,6 +70,7 @@ function forControls(): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -92,6 +93,7 @@ function loopControls(): [number[], number] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -147,6 +149,7 @@ function labeledFor(stop2: number): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -169,6 +172,7 @@ function labeledWhile(stop2: number): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -201,6 +205,7 @@ function labeledLoop(stop2: number): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -228,6 +233,7 @@ function labeledContinue(): [number, number][] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -255,85 +261,85 @@ function blockExpression(value: number): number {
 	const computed: number = v;
 	return I32.add(computed, 10, panicSite22);
 }
-function optionLet(left: Option<number>, right: Option<number>): Option<number> {
-	const try_: Option<number> = left;
+function optionLet(left: OptionType<number>, right: OptionType<number>): OptionType<number> {
+	const try_: OptionType<number> = left;
 	if (try_ === null) {
 		return null;
 	}
 	const left2: number = unwrapSome<number>(try_);
-	const try_2: Option<number> = right;
+	const try_2: OptionType<number> = right;
 	if (try_2 === null) {
 		return null;
 	}
 	const right2: number = unwrapSome<number>(try_2);
 	return some(I32.add(left2, right2, panicSite23));
 }
-function optionNested(value: Option<number>): Option<number> {
-	const try_: Option<number> = value;
+function optionNested(value: OptionType<number>): OptionType<number> {
+	const try_: OptionType<number> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(I32.add(unwrapSome<number>(try_), 1, panicSite24));
 }
-function optionMethod(value: Option<RustString>): Option<number | bigint> {
-	const try_: Option<RustString> = value;
+function optionMethod(value: OptionType<RustStringType>): OptionType<number | bigint> {
+	const try_: OptionType<RustStringType> = value;
 	if (try_ === null) {
 		return null;
 	}
-	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustString>(try_).text))));
+	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustStringType>(try_).text))));
 }
-function optionStatement(value: Option<undefined>): Option<string> {
-	const try_: Option<undefined> = value;
+function optionStatement(value: OptionType<undefined>): OptionType<string> {
+	const try_: OptionType<undefined> = value;
 	if (try_ === null) {
 		return null;
 	}
 	unwrapSome<undefined>(try_);
 	return some("continued");
 }
-function parseNumber(source: string): Result<number, RustString> {
-	return Result.mapErr(I32.fromStr(source), (error: ParseIntError): RustString => {
+function parseNumber(source: string): ResultType<number, RustStringType> {
+	return Result.mapErr(I32.fromStr(source), (error: ParseIntErrorType): RustStringType => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
-function resultLet(source: string): Result<number, RustString> {
-	const try_: Result<number, RustString> = parseNumber(source);
+function resultLet(source: string): ResultType<number, RustStringType> {
+	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const value: number = try_.value;
 	return ok(I32.mul(value, 2, panicSite25));
 }
-function resultNested(source: string): Result<number, RustString> {
-	const try_: Result<number, RustString> = parseNumber(source);
+function resultNested(source: string): ResultType<number, RustStringType> {
+	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(I32.add(try_.value, 1, panicSite26));
 }
-function resultMethod(source: string): Result<RustString, RustString> {
-	const try_: Result<number, RustString> = parseNumber(source);
+function resultMethod(source: string): ResultType<RustStringType, RustStringType> {
+	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(RustString.toString(try_.value, I32.Display));
 }
-function resultStatement(source: string): Result<string, RustString> {
-	const try_: Result<number, RustString> = parseNumber(source);
+function resultStatement(source: string): ResultType<string, RustStringType> {
+	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
 	return ok("continued");
 }
-function twoMapped(left: string, right: string): Result<number, RustString> {
-	const try_: Result<number, RustString> = Result.mapErr(I32.fromStr(left), (_: ParseIntError): RustString => {
+function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
+	const try_: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(left), (_: ParseIntErrorType): RustStringType => {
 		return RustString.toString("left", Str.Display);
 	});
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const left2: number = try_.value;
-	const try_2: Result<number, RustString> = Result.mapErr(I32.fromStr(right), (_2: ParseIntError): RustString => {
+	const try_2: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(right), (_2: ParseIntErrorType): RustStringType => {
 		return RustString.toString("right", Str.Display);
 	});
 	if (!try_2.ok) {
@@ -578,14 +584,14 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	loop: for (const item of [
-		[some(1), some(2)] satisfies [Option<number>, Option<number>],
-		[null, some(2)] satisfies [Option<number>, Option<number>],
-		[some(1), null] satisfies [Option<number>, Option<number>]
-	] satisfies [Option<number>, Option<number>][]) {
-		const pair: [Option<number>, Option<number>] = item;
+		[some(1), some(2)] satisfies [OptionType<number>, OptionType<number>],
+		[null, some(2)] satisfies [OptionType<number>, OptionType<number>],
+		[some(1), null] satisfies [OptionType<number>, OptionType<number>]
+	] satisfies [OptionType<number>, OptionType<number>][]) {
+		const pair: [OptionType<number>, OptionType<number>] = item;
 		let v16!: Arguments;
-		const args31: [Option<number>, [Option<number>, Option<number>]] = [optionLet(pair[0], pair[1]), pair] satisfies [Option<number>, [Option<number>, Option<number>]];
-		const args32: Argument[] = [Fmt.arg(args31[1], Tuple.Debug<[Option<number>, Option<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+		const args31: [OptionType<number>, [OptionType<number>, OptionType<number>]] = [optionLet(pair[0], pair[1]), pair] satisfies [OptionType<number>, [OptionType<number>, OptionType<number>]];
+		const args32: Argument[] = [Fmt.arg(args31[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 		v16 = Fmt.compose([
 			"option let ",
 			" = ",
@@ -614,7 +620,7 @@ export function main(): undefined {
 		print(v16);
 	}
 	let v17!: Arguments;
-	const args33: [Option<number>] = [optionNested(some(4))] satisfies [Option<number>];
+	const args33: [OptionType<number>] = [optionNested(some(4))] satisfies [OptionType<number>];
 	const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["option nested some = ", "\n"], args34, [{
 		arg: 0,
@@ -629,7 +635,7 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [Option<number>] = [optionNested(null)] satisfies [Option<number>];
+	const args35: [OptionType<number>] = [optionNested(null)] satisfies [OptionType<number>];
 	const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["option nested none = ", "\n"], args36, [{
 		arg: 0,
@@ -644,7 +650,7 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [Option<number | bigint>] = [optionMethod(some(RustString.toString(" hi ", Str.Display)))] satisfies [Option<number | bigint>];
+	const args37: [OptionType<number | bigint>] = [optionMethod(some(RustString.toString(" hi ", Str.Display)))] satisfies [OptionType<number | bigint>];
 	const args38: Argument[] = [Fmt.arg(args37[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["option method = ", "\n"], args38, [{
 		arg: 0,
@@ -659,7 +665,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [Option<number | bigint>] = [optionMethod(null)] satisfies [Option<number | bigint>];
+	const args39: [OptionType<number | bigint>] = [optionMethod(null)] satisfies [OptionType<number | bigint>];
 	const args40: Argument[] = [Fmt.arg(args39[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["option method none = ", "\n"], args40, [{
 		arg: 0,
@@ -674,7 +680,7 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [Option<string>] = [optionStatement(some(void 0))] satisfies [Option<string>];
+	const args41: [OptionType<string>] = [optionStatement(some(void 0))] satisfies [OptionType<string>];
 	const args42: Argument[] = [Fmt.arg(args41[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["option statement some = ", "\n"], args42, [{
 		arg: 0,
@@ -689,7 +695,7 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [Option<string>] = [optionStatement(null)] satisfies [Option<string>];
+	const args43: [OptionType<string>] = [optionStatement(null)] satisfies [OptionType<string>];
 	const args44: Argument[] = [Fmt.arg(args43[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["option statement none = ", "\n"], args44, [{
 		arg: 0,
@@ -712,7 +718,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const source: string = item2;
 		let v23!: Arguments;
-		const args45: [Result<number, RustString>, string] = [resultLet(source), source] satisfies [Result<number, RustString>, string];
+		const args45: [ResultType<number, RustStringType>, string] = [resultLet(source), source] satisfies [ResultType<number, RustStringType>, string];
 		const args46: Argument[] = [Fmt.arg(args45[1], Str.Debug.fmt), Fmt.arg(args45[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v23 = Fmt.compose([
 			"result let ",
@@ -741,7 +747,7 @@ export function main(): undefined {
 		}]);
 		print(v23);
 		let v24!: Arguments;
-		const args47: [Result<number, RustString>, string] = [resultNested(source), source] satisfies [Result<number, RustString>, string];
+		const args47: [ResultType<number, RustStringType>, string] = [resultNested(source), source] satisfies [ResultType<number, RustStringType>, string];
 		const args48: Argument[] = [Fmt.arg(args47[1], Str.Debug.fmt), Fmt.arg(args47[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v24 = Fmt.compose([
 			"result nested ",
@@ -770,7 +776,7 @@ export function main(): undefined {
 		}]);
 		print(v24);
 		let v25!: Arguments;
-		const args49: [Result<RustString, RustString>, string] = [resultMethod(source), source] satisfies [Result<RustString, RustString>, string];
+		const args49: [ResultType<RustStringType, RustStringType>, string] = [resultMethod(source), source] satisfies [ResultType<RustStringType, RustStringType>, string];
 		const args50: Argument[] = [Fmt.arg(args49[1], Str.Debug.fmt), Fmt.arg(args49[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v25 = Fmt.compose([
 			"result method ",
@@ -799,7 +805,7 @@ export function main(): undefined {
 		}]);
 		print(v25);
 		let v26!: Arguments;
-		const args51: [Result<string, RustString>, string] = [resultStatement(source), source] satisfies [Result<string, RustString>, string];
+		const args51: [ResultType<string, RustStringType>, string] = [resultStatement(source), source] satisfies [ResultType<string, RustStringType>, string];
 		const args52: Argument[] = [Fmt.arg(args51[1], Str.Debug.fmt), Fmt.arg(args51[0], Result.Debug(Str.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v26 = Fmt.compose([
 			"result statement ",
@@ -835,7 +841,7 @@ export function main(): undefined {
 	] satisfies [string, string][]) {
 		const pair2: [string, string] = item3;
 		let v27!: Arguments;
-		const args53: [Result<number, RustString>, [string, string]] = [twoMapped(pair2[0], pair2[1]), pair2] satisfies [Result<number, RustString>, [string, string]];
+		const args53: [ResultType<number, RustStringType>, [string, string]] = [twoMapped(pair2[0], pair2[1]), pair2] satisfies [ResultType<number, RustStringType>, [string, string]];
 		const args54: Argument[] = [Fmt.arg(args53[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args53[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v27 = Fmt.compose([
 			"two mapped ",

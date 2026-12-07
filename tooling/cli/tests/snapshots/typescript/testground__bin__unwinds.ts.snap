@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./unwinds.std-locations.ts";
 import { I32, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
@@ -30,7 +30,7 @@ function check(value: number): number {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite0);
+				return panicArguments(v, panicSite0);
 			}
 			return value;
 		} catch (thrown) {

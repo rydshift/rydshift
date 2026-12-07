@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, panicArguments, unwinding, Location } from "@rydshift/mirror";
@@ -29,14 +29,22 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
+export type RunRecord<
+	Self,
+	Item
+> = {
+	"run"(arg0: Item, arg1: boolean): undefined;
+};
+export type RunObjectRecord<
+	Self,
+	Item
+> = {
+	"run"(arg0: Item, arg1: boolean): undefined;
+};
 export function run<
 	Self,
 	Item
->(item: Item, panicFirst: boolean, dictionary2: DynBound<Self, {
-	"run"(arg0: Item, arg1: boolean): undefined;
-}, {
-	"run"(arg0: Item, arg1: boolean): undefined;
-}>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
+>(item: Item, panicFirst: boolean, dictionary2: DynBound<Self, RunObjectRecord<Self, Item>, RunRecord<Self, Item>>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -83,7 +91,7 @@ export function panicCaseTraitDefaultGenericDrop(): undefined {
 export function impl1<Item>(drop0?: (value: Item) => void): {
 	"run"(arg0: Item, arg1: boolean): undefined;
 } {
-	const record = { run: (arg0: Item, arg1: boolean) => {
+	const record = { run: (arg0: Item, arg1: boolean): undefined => {
 		return run<undefined, Item>(arg0, arg1, record, void 0, drop0);
 	} };
 	return record;

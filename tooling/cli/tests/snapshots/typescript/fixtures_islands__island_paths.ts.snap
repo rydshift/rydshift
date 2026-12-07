@@ -1,0 +1,303 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, assignInPlace, OsStr, Path } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+function joined(base: number[], name: string): number[] {
+	const call = Island.begin();
+	Island.osBytes.encode(call, base);
+	Island.text.encode(call, name);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1770", call);
+	const value = Island.osBuffer.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function extensionOf(path: number[]): OptionType<RustStringType> {
+	const call = Island.begin();
+	Island.osBytes.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1771", call);
+	const value = Island.option(Island.rustString).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function parentOf(path: number[]): OptionType<number[]> {
+	const call = Island.begin();
+	Island.osBytes.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1772", call);
+	const value = Island.option(Island.osBytes).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function renamed(path: number[], extension: string): boolean {
+	const call = Island.begin();
+	Island.osBuffer.encode(call, path);
+	Island.text.encode(call, extension);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1773", call, (changed) => {
+		assignInPlace(path, Island.osBuffer.decode(changed));
+	});
+	const value = Island.bool.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function named(text: number[]): number[] {
+	const call = Island.begin();
+	Island.osBytes.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1774", call);
+	const value = Island.osBuffer.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function components(path: number[]): RustStringType[] {
+	const call = Island.begin();
+	Island.osBuffer.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1775", call);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function unspoken(): number[] {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1776", call);
+	const value = Island.osBuffer.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	const base: number[] = OsStr.ofText("/srv/data");
+	let file: number[] = joined(base, "report.txt");
+	let v!: Arguments;
+	const args: [number[], boolean] = [file, IntegerCrossing.wideHybrid(OsStr.capacity(file)) >= IntegerCrossing.wideHybrid(OsStr.len(file))] satisfies [number[], boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], OsStr.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<RustStringType>, OptionType<RustStringType>] = [extensionOf(file), extensionOf(OsStr.ofText("plain"))] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [OptionType<number[]>, OptionType<number[]>] = [parentOf(file), parentOf(OsStr.ofText("/"))] satisfies [OptionType<number[]>, OptionType<number[]>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Path.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Path.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [boolean, number[]] = [renamed(file, "csv"), file] satisfies [boolean, number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], OsStr.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	Path.push(file, OsStr.ofText("deeper"));
+	let v5!: Arguments;
+	const args9: [number[]] = [file] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], OsStr.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[]] = [named(OsStr.ofText("notes"))] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], OsStr.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [RustStringType[]] = [components(OsStr.toOsString(OsStr.ofText("a/./b/../c/")))] satisfies [RustStringType[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const strange: number[] = unspoken();
+	let v8!: Arguments;
+	const args15: [number[], OptionType<number[]>, boolean] = [
+		strange,
+		Path.fileName(strange),
+		Option.isNone(OsStr.toStr(strange))
+	] satisfies [number[], OptionType<number[]>, boolean];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Path.Debug.fmt),
+		Fmt.arg(args15[1], Option.Debug(OsStr.Debug).fmt),
+		Fmt.arg(args15[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [OptionType<number[]>] = [parentOf(strange)] satisfies [OptionType<number[]>];
+	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Path.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}

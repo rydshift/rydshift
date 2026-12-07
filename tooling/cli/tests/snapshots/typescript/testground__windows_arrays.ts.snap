@@ -55,7 +55,7 @@ function dropGlue6(value: ResultType<RcType<number[]>, RcType<number[]>>): void 
 		dropGlue0(value.error);
 	}
 }
-function windows(): undefined {
+export function windows(): undefined {
 	let values: number[] = [
 		1,
 		2,
@@ -245,7 +245,7 @@ function windows(): undefined {
 	print(v6);
 	return;
 }
-function flattened(): undefined {
+export function flattened(): undefined {
 	let grid: number[][] = [
 		[1, 2] satisfies number[],
 		[3, 4] satisfies number[],
@@ -320,7 +320,7 @@ function flattened(): undefined {
 	print(v2);
 	return;
 }
-function converted(): undefined {
+export function converted(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -330,6 +330,7 @@ function converted(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -381,6 +382,7 @@ function converted(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -589,13 +591,14 @@ function converted(): undefined {
 										}
 									}
 									if (!matched) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const other: RcType<number[]> = Rc.new(Vec.made([1] satisfies number[], {
 										size: 1,
 										align: 1,
 										copy: true,
 										freeze: true,
+										dropFree: true,
 										name: "u8",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -807,7 +810,7 @@ export function main(): undefined {
 	converted();
 	return;
 }
-function chunksOf(values: number[] | SliceMut<number>, N: number | bigint): number | bigint {
+export function chunksOf(values: number[] | SliceMut<number>, N: number | bigint): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(Vec.asChunks(values, IntegerCrossing.narrowHybrid(N), panicSite17)[0]));
 }
 export function panicCaseAsChunksZero(): undefined {

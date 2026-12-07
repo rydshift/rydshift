@@ -1,0 +1,1874 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, FormatterType, SliceMut, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_shared.rs", 135, 9);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_shared.rs", 139, 1);
+function dropGlue0(value: RcType<number>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: RcType<string>): void {
+	Rc.drop(value);
+}
+function dropGlue1(value: OptionType<RcType<string>>): void {
+	if (value !== null) {
+		dropGlue2(value);
+	}
+}
+function dropGlue4(value: RcType<number>): void {
+	Rc.drop(value);
+}
+function dropGlue3(value: OptionType<RcType<number>>): void {
+	if (value !== null) {
+		dropGlue4(value);
+	}
+}
+function dropGlue5(value: RcType<Point>): void {
+	Rc.drop(value);
+}
+function dropGlue6(value: OptionType<RcType<Point>>): void {
+	if (value !== null) {
+		dropGlue5(value);
+	}
+}
+function dropGlue7(value: Labelled): void {
+	dropGlue2(value.label);
+}
+function dropGlue8(value: Holder): void {
+	dropGlue0(value[0]);
+}
+function dropGlue9(value: Shelf): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:1926", value);
+}
+function dropGlue10(value: OptionType<RcType<number>>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue11(value: RcType<number>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue12(value: RcType<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue13(value: OptionType<RcType<number>>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element);
+	});
+}
+function dropGlue14(value: RcType<RustStringType>): void {
+	Rc.drop(value);
+}
+const islandCodec0 = Island.lazy<Point>(() => {
+	return Island.of<Point>({
+		encode: (writer, value) => {
+			Island.i32.encode(writer, value.x);
+			Island.i32.encode(writer, value.y);
+		},
+		decode: (reader) => {
+			return {
+				x: Island.i32.decode(reader),
+				y: Island.i32.decode(reader)
+			};
+		}
+	});
+});
+type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export function clone(self: Point): Point {
+	return {
+		x: I32.Clone.clone(self.x),
+		y: I32.Clone.clone(self.y)
+	} satisfies Point;
+}
+export function eq(self: Point, other: Point): boolean {
+	return self.x === other.x && self.y === other.y;
+}
+type Labelled = {
+	label: RcType<string>;
+	line: number;
+};
+export function fmt2(self: Labelled, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Labelled", ["label", "line"], [self.label, self.line], [Rc.Debug(Str.Debug), U32.Debug]);
+}
+function counted(shared: RcType<RustStringType>): number | bigint {
+	const call = Island.begin();
+	Island.shared(island, Island.rustString).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1906", call);
+	const value = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function countedLent(shared: RcType<string>): [number | bigint, number | bigint] {
+	const call = Island.begin();
+	Island.lending(Island.shared(island, Island.text)).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1907", call);
+	const value = Island.of<[number | bigint, number | bigint]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.usize.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.usize.decode(reader), Island.usize.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function passed(shared: RcType<Point>): RcType<Point> {
+	const call = Island.begin();
+	Island.shared(island, islandCodec0).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1908", call);
+	const value2 = Island.shared(island, islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function twice(x: number, y: number): [RcType<Point>, RcType<Point>] {
+	const call = Island.begin();
+	Island.i32.encode(call, x);
+	Island.i32.encode(call, y);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1909", call);
+	const value = Island.of<[RcType<Point>, RcType<Point>]>({
+		encode: (writer, value2) => {
+			Island.shared(island, islandCodec0).encode(writer, value2[0]);
+			Island.shared(island, islandCodec0).encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.shared(island, islandCodec0).decode(reader), Island.shared(island, islandCodec0).decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function movedOver(shared: RcType<Point>): RcType<Point> {
+	const call = Island.begin();
+	Island.shared(island, islandCodec0).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1910", call);
+	const value = Island.shared(island, islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function unwrapped(shared: RcType<Point>): OptionType<Point> {
+	const call = Island.begin();
+	Island.shared(island, islandCodec0).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1911", call);
+	const value = Island.option(islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function dropped(shared: RcType<Point>): undefined {
+	const call = Island.begin();
+	Island.shared(island, islandCodec0).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1912", call);
+	Island.finish(answer);
+}
+function countedHeld(counts: OptionType<RcType<number>>[]): [number | bigint, number] {
+	const call = Island.begin();
+	Island.ownedVec(Island.option(Island.shared(island, Island.u8))).encode(call, counts);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1913", call);
+	const value = Island.of<[number | bigint, number]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.u32.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.usize.decode(reader), Island.u32.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function summed(numbers: RcType<number[]>): number {
+	const call = Island.begin();
+	Island.shared(island, Island.vec(Island.u32)).encode(call, numbers);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1914", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function labelOf(labelled2: Labelled): RustStringType {
+	const call = Island.begin();
+	Island.lending(Island.of<Labelled>({
+		encode: (writer, value) => {
+			Island.shared(island, Island.text).encode(writer, value.label);
+			Island.u32.encode(writer, value.line);
+		},
+		decode: (reader) => {
+			return {
+				label: Island.shared(island, Island.text).decode(reader),
+				line: Island.u32.decode(reader)
+			};
+		}
+	})).encode(call, labelled2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1915", call);
+	const value2 = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function labelled(text: string, line: number): Labelled {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	Island.u32.encode(call, line);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1916", call);
+	const value = Island.of<Labelled>({
+		encode: (writer, value2) => {
+			Island.shared(island, Island.text).encode(writer, value2.label);
+			Island.u32.encode(writer, value2.line);
+		},
+		decode: (reader) => {
+			return {
+				label: Island.shared(island, Island.text).decode(reader),
+				line: Island.u32.decode(reader)
+			};
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type SourceRecord<Self> = {
+	"current"(arg0: Self, caller0?: LocationType): RcType<number>;
+	"seen"(arg0: Self, arg1: RcType<number>, caller0?: LocationType): number | bigint;
+};
+export type SourceObjectRecord<Self> = {
+	"current"(arg0: Self, caller0?: LocationType): RcType<number>;
+	"seen"(arg0: Self, arg1: RcType<number>, caller0?: LocationType): number | bigint;
+};
+type Holder = {
+	0: RcType<number>;
+};
+export function current(self: Holder): RcType<number> {
+	return self[0];
+}
+export function seen(self: Holder, value: RcType<number>): number | bigint {
+	const clone2: RcType<number> = Rc.Clone<number>().clone(value);
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const count: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(value));
+			live = false;
+			dropGlue0(clone2);
+			return Usize.add(Usize.add(Usize.mul(count, 10, panicSite0), IntegerCrossing.wideHybrid(Rc.weakCount(value)), panicSite0), Result.unwrapOr(Usize.tryCast(self[0].value, "u32"), 0), panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(clone2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(clone2);
+				}
+			}
+		}
+	}
+}
+function through<S>(source: S, dictionary1: SourceRecord<S>, drop0?: (value: S) => void): [number, number | bigint, number | bigint] {
+	const forwarded = (argument0_: S): RcType<number> => {
+		return dictionary1.current(argument0_, panicSite1);
+	};
+	const forwarded2 = (argument0_3: S, argument1_: RcType<number>): number | bigint => {
+		return dictionary1.seen(argument0_3, argument1_, panicSite1);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		Island.lending(Island.shared(island, Island.u32)).encode(output, forwarded(argument0_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = Island.proxyRead(held, receiver2);
+		const argument1_2 = Island.lending(Island.shared(island, Island.u32)).decode(input2);
+		Island.finish(input2);
+		Island.usize.encode(output2, forwarded2(argument0_4, argument1_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<S, S | Ref<S>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, source);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1924", call);
+		const value2 = Island.of<[number, number | bigint, number | bigint]>({
+			encode: (writer, value3) => {
+				Island.u32.encode(writer, value3[0]);
+				Island.usize.encode(writer, value3[1]);
+				Island.usize.encode(writer, value3[2]);
+			},
+			decode: (reader) => {
+				return [
+					Island.u32.decode(reader),
+					Island.usize.decode(reader),
+					Island.usize.decode(reader)
+				];
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value2;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+function firstListed(values: RcType<number>[] | SliceMut<RcType<number>>): OptionType<RcType<number>> {
+	const call = Island.begin();
+	Island.lending(Island.vec(Island.shared(island, Island.u32))).encode(call, values);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1925", call);
+	const value = Island.option(Island.lending(Island.shared(island, Island.u32))).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type Shelf = Handle;
+function shelved(value: number): Shelf {
+	const call = Island.begin();
+	Island.u32.encode(call, value);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1927", call);
+	const value2 = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function onShelf(shelf: Shelf): RcType<number> {
+	const call = Island.begin();
+	Island.handle.encode(call, shelf);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1928", call);
+	const value = Island.lending(Island.shared(island, Island.u32)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	const shared: RcType<RustStringType> = Rc.new(RustString.from("shared"));
+	let live = true;
+	{
+		let unwound34 = false;
+		try {
+			const kept: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(shared);
+			let live2 = true;
+			{
+				let unwound33 = false;
+				try {
+					let v!: Arguments;
+					live = false;
+					const args: [number | bigint] = [counted(shared)] satisfies [number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["counted: ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					let v2!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(kept))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["after: ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					let v3!: Arguments;
+					live2 = false;
+					const args5: [number | bigint] = [counted(kept)] satisfies [number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["counted alone: ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const text: RcType<string> = Rc.new("lent text");
+					{
+						let unwound32 = false;
+						try {
+							const weak: WeakType<string> = Rc.downgrade(text);
+							{
+								let unwound31 = false;
+								try {
+									let v4!: Arguments;
+									const args7: [[number | bigint, number | bigint]] = [countedLent(text)] satisfies [[number | bigint, number | bigint]];
+									const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["counted lent: ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									let tmp!: OptionType<RcType<string>> | undefined;
+									{
+										let unwound = false;
+										try {
+											let v5!: Arguments;
+											const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(text));
+											const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(text));
+											const t: OptionType<RcType<string>> = Weak.upgrade(weak);
+											tmp = t;
+											const args9: [number | bigint, number | bigint, boolean] = [
+												s,
+												s2,
+												Option.isSome(t)
+											] satisfies [number | bigint, number | bigint, boolean];
+											const args10: Argument[] = [
+												Fmt.arg(args9[0], Usize.Display.fmt),
+												Fmt.arg(args9[1], Usize.Display.fmt),
+												Fmt.arg(args9[2], Bool.Display.fmt)
+											] satisfies Argument[];
+											v5 = Fmt.compose([
+												"after lending: ",
+												" ",
+												" ",
+												"\n"
+											], args10, [
+												{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 1,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												},
+												{
+													arg: 2,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}
+											]);
+											print(v5);
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (tmp !== void 0) {
+													dropGlue1(tmp);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (tmp !== void 0) {
+													dropGlue1(tmp);
+												}
+											}
+										}
+									}
+									const one: RcType<number> = Rc.new(5);
+									{
+										let unwound30 = false;
+										try {
+											const s6: unknown = Vec.new() satisfies unknown;
+											const held2: OptionType<RcType<number>> = some(Rc.Clone<number>().clone(one));
+											let s4!: OptionType<RcType<number>>;
+											let s5!: OptionType<RcType<number>>;
+											let live4 = true;
+											{
+												let unwound3 = false;
+												try {
+													const held: OptionType<RcType<number>> = null;
+													let s3!: OptionType<RcType<number>>;
+													let live3 = true;
+													{
+														let unwound2 = false;
+														try {
+															s3 = some(Rc.Clone<number>().clone(one));
+															live3 = false;
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live3) {
+																	dropGlue3(held);
+																}
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																if (live3) {
+																	dropGlue3(held);
+																}
+															}
+														}
+													}
+													s4 = held;
+													s5 = s3;
+													live4 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live4) {
+															dropGlue3(held2);
+														}
+													});
+													throw thrown3;
+												} finally {
+													if (!unwound3) {
+														if (live4) {
+															dropGlue3(held2);
+														}
+													}
+												}
+											}
+											const held3: OptionType<RcType<number>>[] = Vec.made([
+												held2,
+												s4,
+												s5
+											] satisfies OptionType<RcType<number>>[], {
+												size: 8,
+												align: 8,
+												copy: false,
+												freeze: true,
+												dropFree: false,
+												name: "core::option::Option<alloc::rcs::rc::Rc<u8>>",
+												identity: "[identity]",
+												discriminant: Discriminant.reader([{
+													name: "None",
+													value: 0
+												}, {
+													name: "Some",
+													value: 1
+												}], Isize.Debug, Isize.Hash)
+											});
+											let live5 = true;
+											{
+												let unwound29 = false;
+												try {
+													let v6!: Arguments;
+													live5 = false;
+													const args11: [[number | bigint, number], number | bigint] = [countedHeld(held3), IntegerCrossing.wideHybrid(Rc.strongCount(one))] satisfies [[number | bigint, number], number | bigint];
+													const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number | bigint, number]>([Usize.Debug, U32.Debug]).fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+													v6 = Fmt.compose([
+														"counted held: ",
+														" ",
+														"\n"
+													], args12, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v6);
+													const point: RcType<Point> = Rc.new({
+														x: 1,
+														y: 2
+													} satisfies Point);
+													let live6 = true;
+													{
+														let unwound28 = false;
+														try {
+															const back: RcType<Point> = passed(Rc.Clone<Point>().clone(point));
+															let live7 = true;
+															{
+																let unwound27 = false;
+																try {
+																	let v7!: Arguments;
+																	const args13: [boolean, number | bigint] = [Rc.ptrEq(point, back), IntegerCrossing.wideHybrid(Rc.strongCount(point))] satisfies [boolean, number | bigint];
+																	const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt), Fmt.arg(args13[1], Usize.Display.fmt)] satisfies Argument[];
+																	v7 = Fmt.compose([
+																		"same allocation: ",
+																		" counted ",
+																		"\n"
+																	], args14, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v7);
+																	live7 = false;
+																	dropGlue5(back);
+																	let first!: RcType<Point>;
+																	let second!: RcType<Point>;
+																	let live8 = false;
+																	const patternValue = twice(3, 4);
+																	true && (first = patternValue[0], true) && (second = patternValue[1], live8 = true, true);
+																	{
+																		let unwound26 = false;
+																		try {
+																			let v8!: Arguments;
+																			const args15: [RcType<Point>, boolean, number | bigint] = [
+																				first,
+																				Rc.ptrEq(first, second),
+																				IntegerCrossing.wideHybrid(Rc.strongCount(first))
+																			] satisfies [RcType<Point>, boolean, number | bigint];
+																			const args16: Argument[] = [
+																				Fmt.arg(args15[0], Rc.Debug(impl0).fmt),
+																				Fmt.arg(args15[1], Bool.Display.fmt),
+																				Fmt.arg(args15[2], Usize.Display.fmt)
+																			] satisfies Argument[];
+																			v8 = Fmt.compose([
+																				"given twice: ",
+																				" ",
+																				" ",
+																				"\n"
+																			], args16, [
+																				{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 1,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 2,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}
+																			]);
+																			print(v8);
+																			live8 = false;
+																			dropGlue5(second);
+																			const sharedPoint: RcType<Point> = movedOver(Rc.Clone<Point>().clone(point));
+																			let live9 = true;
+																			{
+																				let unwound25 = false;
+																				try {
+																					let v9!: Arguments;
+																					const args17: [RcType<Point>] = [sharedPoint] satisfies [RcType<Point>];
+																					const args18: Argument[] = [Fmt.arg(args17[0], Rc.Debug(impl0).fmt)] satisfies Argument[];
+																					v9 = Fmt.compose(["while shared: ", "\n"], args18, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v9);
+																					live9 = false;
+																					dropGlue5(sharedPoint);
+																					live6 = false;
+																					const alone: RcType<Point> = movedOver(point);
+																					let live10 = true;
+																					{
+																						let unwound24 = false;
+																						try {
+																							let v10!: Arguments;
+																							const args19: [RcType<Point>, number | bigint] = [alone, IntegerCrossing.wideHybrid(Rc.strongCount(alone))] satisfies [RcType<Point>, number | bigint];
+																							const args20: Argument[] = [Fmt.arg(args19[0], Rc.Debug(impl0).fmt), Fmt.arg(args19[1], Usize.Display.fmt)] satisfies Argument[];
+																							v10 = Fmt.compose([
+																								"moved alone: ",
+																								" counted ",
+																								"\n"
+																							], args20, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}, {
+																								arg: 1,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v10);
+																							live10 = false;
+																							let alone2: RcType<Point> = alone;
+																							let live11 = true;
+																							{
+																								let unwound23 = false;
+																								try {
+																									let changed!: Point;
+																									let patternValue2: OptionType<Point> = Rc.getMut(alone2);
+																									if (true && patternValue2 !== null && (changed = patternValue2, true)) {
+																										changed.y = -1;
+																									}
+																									live11 = false;
+																									const again: RcType<Point> = passed(alone2);
+																									let live12 = true;
+																									{
+																										let unwound22 = false;
+																										try {
+																											let v11!: Arguments;
+																											const args21: [RcType<Point>] = [again] satisfies [RcType<Point>];
+																											const args22: Argument[] = [Fmt.arg(args21[0], Rc.Debug(impl0).fmt)] satisfies Argument[];
+																											v11 = Fmt.compose(["changed by the program: ", "\n"], args22, [{
+																												arg: 0,
+																												fill: " ",
+																												align: null,
+																												sign: null,
+																												alternate: false,
+																												zeroPad: false,
+																												width: null,
+																												precision: null,
+																												debugHex: null
+																											}]);
+																											print(v11);
+																											const kept2: RcType<Point> = Rc.Clone<Point>().clone(again);
+																											let live13 = true;
+																											{
+																												let unwound21 = false;
+																												try {
+																													let v12!: Arguments;
+																													const args23: [OptionType<Point>] = [unwrapped(Rc.Clone<Point>().clone(again))] satisfies [OptionType<Point>];
+																													const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+																													v12 = Fmt.compose(["unwrapped while kept: ", "\n"], args24, [{
+																														arg: 0,
+																														fill: " ",
+																														align: null,
+																														sign: null,
+																														alternate: false,
+																														zeroPad: false,
+																														width: null,
+																														precision: null,
+																														debugHex: null
+																													}]);
+																													print(v12);
+																													live13 = false;
+																													dropGlue5(kept2);
+																													let v13!: Arguments;
+																													live12 = false;
+																													const args25: [OptionType<Point>] = [unwrapped(again)] satisfies [OptionType<Point>];
+																													const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(impl0).fmt)] satisfies Argument[];
+																													v13 = Fmt.compose(["unwrapped alone: ", "\n"], args26, [{
+																														arg: 0,
+																														fill: " ",
+																														align: null,
+																														sign: null,
+																														alternate: false,
+																														zeroPad: false,
+																														width: null,
+																														precision: null,
+																														debugHex: null
+																													}]);
+																													print(v13);
+																													const watched: RcType<Point> = Rc.new({
+																														x: 7,
+																														y: 8
+																													} satisfies Point);
+																													let live14 = true;
+																													{
+																														let unwound20 = false;
+																														try {
+																															const weak2: WeakType<Point> = Rc.downgrade(watched);
+																															{
+																																let unwound19 = false;
+																																try {
+																																	live14 = false;
+																																	const returned: RcType<Point> = passed(watched);
+																																	let live15 = true;
+																																	{
+																																		let unwound18 = false;
+																																		try {
+																																			let tmp2!: OptionType<RcType<Point>> | undefined;
+																																			{
+																																				let unwound4 = false;
+																																				try {
+																																					let v14!: Arguments;
+																																					const t2: OptionType<RcType<Point>> = Weak.upgrade(weak2);
+																																					tmp2 = t2;
+																																					const args27: [OptionType<RcType<Point>>] = [t2] satisfies [OptionType<RcType<Point>>];
+																																					const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(Rc.Debug(impl0)).fmt)] satisfies Argument[];
+																																					v14 = Fmt.compose(["upgraded while the program holds it: ", "\n"], args28, [{
+																																						arg: 0,
+																																						fill: " ",
+																																						align: null,
+																																						sign: null,
+																																						alternate: false,
+																																						zeroPad: false,
+																																						width: null,
+																																						precision: null,
+																																						debugHex: null
+																																					}]);
+																																					print(v14);
+																																				} catch (thrown4) {
+																																					unwound4 = true;
+																																					unwinding(thrown4, () => {
+																																						if (tmp2 !== void 0) {
+																																							dropGlue6(tmp2);
+																																						}
+																																					});
+																																					throw thrown4;
+																																				} finally {
+																																					if (!unwound4) {
+																																						if (tmp2 !== void 0) {
+																																							dropGlue6(tmp2);
+																																						}
+																																					}
+																																				}
+																																			}
+																																			live15 = false;
+																																			dropped(returned);
+																																			let tmp3!: OptionType<RcType<Point>> | undefined;
+																																			{
+																																				let unwound5 = false;
+																																				try {
+																																					let v15!: Arguments;
+																																					const t3: OptionType<RcType<Point>> = Weak.upgrade(weak2);
+																																					tmp3 = t3;
+																																					const args29: [OptionType<RcType<Point>>] = [t3] satisfies [OptionType<RcType<Point>>];
+																																					const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(Rc.Debug(impl0)).fmt)] satisfies Argument[];
+																																					v15 = Fmt.compose(["upgraded once dropped: ", "\n"], args30, [{
+																																						arg: 0,
+																																						fill: " ",
+																																						align: null,
+																																						sign: null,
+																																						alternate: false,
+																																						zeroPad: false,
+																																						width: null,
+																																						precision: null,
+																																						debugHex: null
+																																					}]);
+																																					print(v15);
+																																				} catch (thrown5) {
+																																					unwound5 = true;
+																																					unwinding(thrown5, () => {
+																																						if (tmp3 !== void 0) {
+																																							dropGlue6(tmp3);
+																																						}
+																																					});
+																																					throw thrown5;
+																																				} finally {
+																																					if (!unwound5) {
+																																						if (tmp3 !== void 0) {
+																																							dropGlue6(tmp3);
+																																						}
+																																					}
+																																				}
+																																			}
+																																			let v16!: Arguments;
+																																			const args31: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Weak.strongCount(weak2)), IntegerCrossing.wideHybrid(Weak.weakCount(weak2))] satisfies [number | bigint, number | bigint];
+																																			const args32: Argument[] = [Fmt.arg(args31[0], Usize.Display.fmt), Fmt.arg(args31[1], Usize.Display.fmt)] satisfies Argument[];
+																																			v16 = Fmt.compose([
+																																				"weak counts: ",
+																																				" ",
+																																				"\n"
+																																			], args32, [{
+																																				arg: 0,
+																																				fill: " ",
+																																				align: null,
+																																				sign: null,
+																																				alternate: false,
+																																				zeroPad: false,
+																																				width: null,
+																																				precision: null,
+																																				debugHex: null
+																																			}, {
+																																				arg: 1,
+																																				fill: " ",
+																																				align: null,
+																																				sign: null,
+																																				alternate: false,
+																																				zeroPad: false,
+																																				width: null,
+																																				precision: null,
+																																				debugHex: null
+																																			}]);
+																																			print(v16);
+																																			const numbers: RcType<number[]> = Rc.new(Vec.made([
+																																				1,
+																																				2,
+																																				3
+																																			] satisfies number[], {
+																																				size: 4,
+																																				align: 4,
+																																				copy: true,
+																																				freeze: true,
+																																				dropFree: true,
+																																				name: "u32",
+																																				identity: "[identity]",
+																																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																			}));
+																																			{
+																																				let unwound17 = false;
+																																				try {
+																																					let v17!: Arguments;
+																																					const args33: [number] = [summed(Rc.Clone<number[]>().clone(numbers))] satisfies [number];
+																																					const args34: Argument[] = [Fmt.arg(args33[0], U32.Display.fmt)] satisfies Argument[];
+																																					v17 = Fmt.compose(["summed: ", "\n"], args34, [{
+																																						arg: 0,
+																																						fill: " ",
+																																						align: null,
+																																						sign: null,
+																																						alternate: false,
+																																						zeroPad: false,
+																																						width: null,
+																																						precision: null,
+																																						debugHex: null
+																																					}]);
+																																					print(v17);
+																																					let v18!: Arguments;
+																																					const args35: [RcType<number[]>, number | bigint] = [numbers, IntegerCrossing.wideHybrid(Rc.strongCount(numbers))] satisfies [RcType<number[]>, number | bigint];
+																																					const args36: Argument[] = [Fmt.arg(args35[0], Rc.Debug(Vec.Debug(U32.Debug)).fmt), Fmt.arg(args35[1], Usize.Display.fmt)] satisfies Argument[];
+																																					v18 = Fmt.compose([
+																																						"numbers: ",
+																																						" ",
+																																						"\n"
+																																					], args36, [{
+																																						arg: 0,
+																																						fill: " ",
+																																						align: null,
+																																						sign: null,
+																																						alternate: false,
+																																						zeroPad: false,
+																																						width: null,
+																																						precision: null,
+																																						debugHex: null
+																																					}, {
+																																						arg: 1,
+																																						fill: " ",
+																																						align: null,
+																																						sign: null,
+																																						alternate: false,
+																																						zeroPad: false,
+																																						width: null,
+																																						precision: null,
+																																						debugHex: null
+																																					}]);
+																																					print(v18);
+																																					const label: Labelled = labelled("an error", 12);
+																																					let live16 = true;
+																																					{
+																																						let unwound16 = false;
+																																						try {
+																																							const held4: RcType<string> = Rc.Clone<string>().clone(label.label);
+																																							{
+																																								let unwound15 = false;
+																																								try {
+																																									let v19!: Arguments;
+																																									const args37: [RustStringType] = [labelOf(label)] satisfies [RustStringType];
+																																									const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt)] satisfies Argument[];
+																																									v19 = Fmt.compose(["label: ", "\n"], args38, [{
+																																										arg: 0,
+																																										fill: " ",
+																																										align: null,
+																																										sign: null,
+																																										alternate: false,
+																																										zeroPad: false,
+																																										width: null,
+																																										precision: null,
+																																										debugHex: null
+																																									}]);
+																																									print(v19);
+																																									let v20!: Arguments;
+																																									const args39: [number | bigint, number] = [IntegerCrossing.wideHybrid(Rc.strongCount(held4)), label.line] satisfies [number | bigint, number];
+																																									const args40: Argument[] = [Fmt.arg(args39[0], Usize.Display.fmt), Fmt.arg(args39[1], U32.Display.fmt)] satisfies Argument[];
+																																									v20 = Fmt.compose([
+																																										"label after: ",
+																																										" ",
+																																										"\n"
+																																									], args40, [{
+																																										arg: 0,
+																																										fill: " ",
+																																										align: null,
+																																										sign: null,
+																																										alternate: false,
+																																										zeroPad: false,
+																																										width: null,
+																																										precision: null,
+																																										debugHex: null
+																																									}, {
+																																										arg: 1,
+																																										fill: " ",
+																																										align: null,
+																																										sign: null,
+																																										alternate: false,
+																																										zeroPad: false,
+																																										width: null,
+																																										precision: null,
+																																										debugHex: null
+																																									}]);
+																																									print(v20);
+																																									live16 = false;
+																																									dropGlue7(label);
+																																									let v21!: Arguments;
+																																									const args41: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(held4))] satisfies [number | bigint];
+																																									const args42: Argument[] = [Fmt.arg(args41[0], Usize.Display.fmt)] satisfies Argument[];
+																																									v21 = Fmt.compose(["label alone: ", "\n"], args42, [{
+																																										arg: 0,
+																																										fill: " ",
+																																										align: null,
+																																										sign: null,
+																																										alternate: false,
+																																										zeroPad: false,
+																																										width: null,
+																																										precision: null,
+																																										debugHex: null
+																																									}]);
+																																									print(v21);
+																																									const holder: Holder = { 0: Rc.new(5) } satisfies Holder;
+																																									{
+																																										let unwound14 = false;
+																																										try {
+																																											const watcher: WeakType<number> = Rc.downgrade(holder[0]);
+																																											{
+																																												let unwound13 = false;
+																																												try {
+																																													let v22!: Arguments;
+																																													const args43: [[number, number | bigint, number | bigint]] = [through<Holder>(holder, impl5, dropGlue8)] satisfies [[number, number | bigint, number | bigint]];
+																																													const args44: Argument[] = [Fmt.arg(args43[0], Tuple.Debug<[number, number | bigint, number | bigint]>([
+																																														U32.Debug,
+																																														Usize.Debug,
+																																														Usize.Debug
+																																													]).fmt)] satisfies Argument[];
+																																													v22 = Fmt.compose(["through: ", "\n"], args44, [{
+																																														arg: 0,
+																																														fill: " ",
+																																														align: null,
+																																														sign: null,
+																																														alternate: false,
+																																														zeroPad: false,
+																																														width: null,
+																																														precision: null,
+																																														debugHex: null
+																																													}]);
+																																													print(v22);
+																																													let v23!: Arguments;
+																																													const args45: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(holder[0])), IntegerCrossing.wideHybrid(Weak.weakCount(watcher))] satisfies [number | bigint, number | bigint];
+																																													const args46: Argument[] = [Fmt.arg(args45[0], Usize.Display.fmt), Fmt.arg(args45[1], Usize.Display.fmt)] satisfies Argument[];
+																																													v23 = Fmt.compose([
+																																														"holder after: ",
+																																														" ",
+																																														"\n"
+																																													], args46, [{
+																																														arg: 0,
+																																														fill: " ",
+																																														align: null,
+																																														sign: null,
+																																														alternate: false,
+																																														zeroPad: false,
+																																														width: null,
+																																														precision: null,
+																																														debugHex: null
+																																													}, {
+																																														arg: 1,
+																																														fill: " ",
+																																														align: null,
+																																														sign: null,
+																																														alternate: false,
+																																														zeroPad: false,
+																																														width: null,
+																																														precision: null,
+																																														debugHex: null
+																																													}]);
+																																													print(v23);
+																																													const held5: RcType<number> = Rc.new(2);
+																																													let s7!: RcType<number>;
+																																													let live17 = true;
+																																													{
+																																														let unwound6 = false;
+																																														try {
+																																															s7 = Rc.new(3);
+																																															live17 = false;
+																																														} catch (thrown6) {
+																																															unwound6 = true;
+																																															unwinding(thrown6, () => {
+																																																if (live17) {
+																																																	dropGlue0(held5);
+																																																}
+																																															});
+																																															throw thrown6;
+																																														} finally {
+																																															if (!unwound6) {
+																																																if (live17) {
+																																																	dropGlue0(held5);
+																																																}
+																																															}
+																																														}
+																																													}
+																																													const listed: RcType<number>[] = [held5, s7] satisfies RcType<number>[];
+																																													{
+																																														let unwound12 = false;
+																																														try {
+																																															let found!: RcType<number>;
+																																															let patternValue3: OptionType<RcType<number>> = firstListed(listed);
+																																															if (true && patternValue3 !== null && (found = patternValue3, true)) {
+																																																const taken: RcType<number> = Rc.Clone<number>().clone(found);
+																																																{
+																																																	let unwound7 = false;
+																																																	try {
+																																																		let v24!: Arguments;
+																																																		const args47: [RcType<number>, number | bigint, boolean] = [
+																																																			found,
+																																																			IntegerCrossing.wideHybrid(Rc.strongCount(found)),
+																																																			Option.isSomeAnd(Vec.first(listed), (own: RcType<number>): boolean => {
+																																																				return Rc.ptrEq(own, taken);
+																																																			})
+																																																		] satisfies [RcType<number>, number | bigint, boolean];
+																																																		const args48: Argument[] = [
+																																																			Fmt.arg(args47[0], RustString.unspecialized(Rc.Display(U32.Display)).fmt),
+																																																			Fmt.arg(args47[1], Usize.Display.fmt),
+																																																			Fmt.arg(args47[2], Bool.Display.fmt)
+																																																		] satisfies Argument[];
+																																																		v24 = Fmt.compose([
+																																																			"first listed: ",
+																																																			" ",
+																																																			" ",
+																																																			"\n"
+																																																		], args48, [
+																																																			{
+																																																				arg: 0,
+																																																				fill: " ",
+																																																				align: null,
+																																																				sign: null,
+																																																				alternate: false,
+																																																				zeroPad: false,
+																																																				width: null,
+																																																				precision: null,
+																																																				debugHex: null
+																																																			},
+																																																			{
+																																																				arg: 1,
+																																																				fill: " ",
+																																																				align: null,
+																																																				sign: null,
+																																																				alternate: false,
+																																																				zeroPad: false,
+																																																				width: null,
+																																																				precision: null,
+																																																				debugHex: null
+																																																			},
+																																																			{
+																																																				arg: 2,
+																																																				fill: " ",
+																																																				align: null,
+																																																				sign: null,
+																																																				alternate: false,
+																																																				zeroPad: false,
+																																																				width: null,
+																																																				precision: null,
+																																																				debugHex: null
+																																																			}
+																																																		]);
+																																																		print(v24);
+																																																	} catch (thrown7) {
+																																																		unwound7 = true;
+																																																		unwinding(thrown7, () => {
+																																																			dropGlue0(taken);
+																																																		});
+																																																		throw thrown7;
+																																																	} finally {
+																																																		if (!unwound7) {
+																																																			dropGlue0(taken);
+																																																		}
+																																																	}
+																																																}
+																																															}
+																																															let v25!: Arguments;
+																																															const args49: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(listed), pointed$[crate]_31569), void 0, {
+																																																size: 8,
+																																																align: 8,
+																																																copy: true,
+																																																freeze: true,
+																																																dropFree: true,
+																																																name: "usize",
+																																																identity: "[identity]",
+																																																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																																															})] satisfies [(number | bigint)[]];
+																																															const args50: Argument[] = [Fmt.arg(args49[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+																																															v25 = Fmt.compose(["listed after: ", "\n"], args50, [{
+																																																arg: 0,
+																																																fill: " ",
+																																																align: null,
+																																																sign: null,
+																																																alternate: false,
+																																																zeroPad: false,
+																																																width: null,
+																																																precision: null,
+																																																debugHex: null
+																																															}]);
+																																															print(v25);
+																																															const shelf: Shelf = shelved(4);
+																																															let live18 = true;
+																																															{
+																																																let unwound11 = false;
+																																																try {
+																																																	const taken2: RcType<number> = Rc.Clone<number>().clone(onShelf(shelf));
+																																																	let live19 = true;
+																																																	{
+																																																		let unwound10 = false;
+																																																		try {
+																																																			let v26!: Arguments;
+																																																			const args51: [RcType<number>, number | bigint] = [taken2, IntegerCrossing.wideHybrid(Rc.strongCount(onShelf(shelf)))] satisfies [RcType<number>, number | bigint];
+																																																			const args52: Argument[] = [Fmt.arg(args51[0], Rc.Display(U32.Display).fmt), Fmt.arg(args51[1], Usize.Display.fmt)] satisfies Argument[];
+																																																			v26 = Fmt.compose([
+																																																				"shelved: ",
+																																																				" ",
+																																																				"\n"
+																																																			], args52, [{
+																																																				arg: 0,
+																																																				fill: " ",
+																																																				align: null,
+																																																				sign: null,
+																																																				alternate: false,
+																																																				zeroPad: false,
+																																																				width: null,
+																																																				precision: null,
+																																																				debugHex: null
+																																																			}, {
+																																																				arg: 1,
+																																																				fill: " ",
+																																																				align: null,
+																																																				sign: null,
+																																																				alternate: false,
+																																																				zeroPad: false,
+																																																				width: null,
+																																																				precision: null,
+																																																				debugHex: null
+																																																			}]);
+																																																			print(v26);
+																																																			live19 = false;
+																																																			dropGlue0(taken2);
+																																																			const weakShelf: WeakType<number> = Rc.downgrade(onShelf(shelf));
+																																																			{
+																																																				let unwound9 = false;
+																																																				try {
+																																																					let v27!: Arguments;
+																																																					const args53: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(onShelf(shelf))), IntegerCrossing.wideHybrid(Rc.weakCount(onShelf(shelf)))] satisfies [number | bigint, number | bigint];
+																																																					const args54: Argument[] = [Fmt.arg(args53[0], Usize.Display.fmt), Fmt.arg(args53[1], Usize.Display.fmt)] satisfies Argument[];
+																																																					v27 = Fmt.compose([
+																																																						"shelved alone: ",
+																																																						" ",
+																																																						"\n"
+																																																					], args54, [{
+																																																						arg: 0,
+																																																						fill: " ",
+																																																						align: null,
+																																																						sign: null,
+																																																						alternate: false,
+																																																						zeroPad: false,
+																																																						width: null,
+																																																						precision: null,
+																																																						debugHex: null
+																																																					}, {
+																																																						arg: 1,
+																																																						fill: " ",
+																																																						align: null,
+																																																						sign: null,
+																																																						alternate: false,
+																																																						zeroPad: false,
+																																																						width: null,
+																																																						precision: null,
+																																																						debugHex: null
+																																																					}]);
+																																																					print(v27);
+																																																					live18 = false;
+																																																					dropGlue9(shelf);
+																																																					let tmp4!: OptionType<RcType<number>> | undefined;
+																																																					{
+																																																						let unwound8 = false;
+																																																						try {
+																																																							let v28!: Arguments;
+																																																							const t4: OptionType<RcType<number>> = Weak.upgrade(weakShelf);
+																																																							tmp4 = t4;
+																																																							const args55: [boolean, number | bigint, number | bigint] = [
+																																																								Option.isNone(t4),
+																																																								IntegerCrossing.wideHybrid(Weak.strongCount(weakShelf)),
+																																																								IntegerCrossing.wideHybrid(Weak.weakCount(weakShelf))
+																																																							] satisfies [boolean, number | bigint, number | bigint];
+																																																							const args56: Argument[] = [
+																																																								Fmt.arg(args55[0], Bool.Display.fmt),
+																																																								Fmt.arg(args55[1], Usize.Display.fmt),
+																																																								Fmt.arg(args55[2], Usize.Display.fmt)
+																																																							] satisfies Argument[];
+																																																							v28 = Fmt.compose([
+																																																								"shelf dropped: ",
+																																																								" ",
+																																																								" ",
+																																																								"\n"
+																																																							], args56, [
+																																																								{
+																																																									arg: 0,
+																																																									fill: " ",
+																																																									align: null,
+																																																									sign: null,
+																																																									alternate: false,
+																																																									zeroPad: false,
+																																																									width: null,
+																																																									precision: null,
+																																																									debugHex: null
+																																																								},
+																																																								{
+																																																									arg: 1,
+																																																									fill: " ",
+																																																									align: null,
+																																																									sign: null,
+																																																									alternate: false,
+																																																									zeroPad: false,
+																																																									width: null,
+																																																									precision: null,
+																																																									debugHex: null
+																																																								},
+																																																								{
+																																																									arg: 2,
+																																																									fill: " ",
+																																																									align: null,
+																																																									sign: null,
+																																																									alternate: false,
+																																																									zeroPad: false,
+																																																									width: null,
+																																																									precision: null,
+																																																									debugHex: null
+																																																								}
+																																																							]);
+																																																							print(v28);
+																																																						} catch (thrown8) {
+																																																							unwound8 = true;
+																																																							unwinding(thrown8, () => {
+																																																								if (tmp4 !== void 0) {
+																																																									dropGlue10(tmp4);
+																																																								}
+																																																							});
+																																																							throw thrown8;
+																																																						} finally {
+																																																							if (!unwound8) {
+																																																								if (tmp4 !== void 0) {
+																																																									dropGlue10(tmp4);
+																																																								}
+																																																							}
+																																																						}
+																																																					}
+																																																					return;
+																																																				} catch (thrown9) {
+																																																					unwound9 = true;
+																																																					unwinding(thrown9, () => {
+																																																						Weak.drop(weakShelf);
+																																																					});
+																																																					throw thrown9;
+																																																				} finally {
+																																																					if (!unwound9) {
+																																																						Weak.drop(weakShelf);
+																																																					}
+																																																				}
+																																																			}
+																																																		} catch (thrown10) {
+																																																			unwound10 = true;
+																																																			unwinding(thrown10, () => {
+																																																				if (live19) {
+																																																					dropGlue0(taken2);
+																																																				}
+																																																			});
+																																																			throw thrown10;
+																																																		} finally {
+																																																			if (!unwound10) {
+																																																				if (live19) {
+																																																					dropGlue0(taken2);
+																																																				}
+																																																			}
+																																																		}
+																																																	}
+																																																} catch (thrown11) {
+																																																	unwound11 = true;
+																																																	unwinding(thrown11, () => {
+																																																		if (live18) {
+																																																			dropGlue9(shelf);
+																																																		}
+																																																	});
+																																																	throw thrown11;
+																																																} finally {
+																																																	if (!unwound11) {
+																																																		if (live18) {
+																																																			dropGlue9(shelf);
+																																																		}
+																																																	}
+																																																}
+																																															}
+																																														} catch (thrown12) {
+																																															unwound12 = true;
+																																															unwinding(thrown12, () => {
+																																																dropGlue11(listed);
+																																															});
+																																															throw thrown12;
+																																														} finally {
+																																															if (!unwound12) {
+																																																dropGlue11(listed);
+																																															}
+																																														}
+																																													}
+																																												} catch (thrown13) {
+																																													unwound13 = true;
+																																													unwinding(thrown13, () => {
+																																														Weak.drop(watcher);
+																																													});
+																																													throw thrown13;
+																																												} finally {
+																																													if (!unwound13) {
+																																														Weak.drop(watcher);
+																																													}
+																																												}
+																																											}
+																																										} catch (thrown14) {
+																																											unwound14 = true;
+																																											unwinding(thrown14, () => {
+																																												dropGlue8(holder);
+																																											});
+																																											throw thrown14;
+																																										} finally {
+																																											if (!unwound14) {
+																																												dropGlue8(holder);
+																																											}
+																																										}
+																																									}
+																																								} catch (thrown15) {
+																																									unwound15 = true;
+																																									unwinding(thrown15, () => {
+																																										dropGlue2(held4);
+																																									});
+																																									throw thrown15;
+																																								} finally {
+																																									if (!unwound15) {
+																																										dropGlue2(held4);
+																																									}
+																																								}
+																																							}
+																																						} catch (thrown16) {
+																																							unwound16 = true;
+																																							unwinding(thrown16, () => {
+																																								if (live16) {
+																																									dropGlue7(label);
+																																								}
+																																							});
+																																							throw thrown16;
+																																						} finally {
+																																							if (!unwound16) {
+																																								if (live16) {
+																																									dropGlue7(label);
+																																								}
+																																							}
+																																						}
+																																					}
+																																				} catch (thrown17) {
+																																					unwound17 = true;
+																																					unwinding(thrown17, () => {
+																																						dropGlue12(numbers);
+																																					});
+																																					throw thrown17;
+																																				} finally {
+																																					if (!unwound17) {
+																																						dropGlue12(numbers);
+																																					}
+																																				}
+																																			}
+																																		} catch (thrown18) {
+																																			unwound18 = true;
+																																			unwinding(thrown18, () => {
+																																				if (live15) {
+																																					dropGlue5(returned);
+																																				}
+																																			});
+																																			throw thrown18;
+																																		} finally {
+																																			if (!unwound18) {
+																																				if (live15) {
+																																					dropGlue5(returned);
+																																				}
+																																			}
+																																		}
+																																	}
+																																} catch (thrown19) {
+																																	unwound19 = true;
+																																	unwinding(thrown19, () => {
+																																		Weak.drop(weak2);
+																																	});
+																																	throw thrown19;
+																																} finally {
+																																	if (!unwound19) {
+																																		Weak.drop(weak2);
+																																	}
+																																}
+																															}
+																														} catch (thrown20) {
+																															unwound20 = true;
+																															unwinding(thrown20, () => {
+																																if (live14) {
+																																	dropGlue5(watched);
+																																}
+																															});
+																															throw thrown20;
+																														} finally {
+																															if (!unwound20) {
+																																if (live14) {
+																																	dropGlue5(watched);
+																																}
+																															}
+																														}
+																													}
+																												} catch (thrown21) {
+																													unwound21 = true;
+																													unwinding(thrown21, () => {
+																														if (live13) {
+																															dropGlue5(kept2);
+																														}
+																													});
+																													throw thrown21;
+																												} finally {
+																													if (!unwound21) {
+																														if (live13) {
+																															dropGlue5(kept2);
+																														}
+																													}
+																												}
+																											}
+																										} catch (thrown22) {
+																											unwound22 = true;
+																											unwinding(thrown22, () => {
+																												if (live12) {
+																													dropGlue5(again);
+																												}
+																											});
+																											throw thrown22;
+																										} finally {
+																											if (!unwound22) {
+																												if (live12) {
+																													dropGlue5(again);
+																												}
+																											}
+																										}
+																									}
+																								} catch (thrown23) {
+																									unwound23 = true;
+																									unwinding(thrown23, () => {
+																										if (live11) {
+																											dropGlue5(alone2);
+																										}
+																									});
+																									throw thrown23;
+																								} finally {
+																									if (!unwound23) {
+																										if (live11) {
+																											dropGlue5(alone2);
+																										}
+																									}
+																								}
+																							}
+																						} catch (thrown24) {
+																							unwound24 = true;
+																							unwinding(thrown24, () => {
+																								if (live10) {
+																									dropGlue5(alone);
+																								}
+																							});
+																							throw thrown24;
+																						} finally {
+																							if (!unwound24) {
+																								if (live10) {
+																									dropGlue5(alone);
+																								}
+																							}
+																						}
+																					}
+																				} catch (thrown25) {
+																					unwound25 = true;
+																					unwinding(thrown25, () => {
+																						if (live9) {
+																							dropGlue5(sharedPoint);
+																						}
+																					});
+																					throw thrown25;
+																				} finally {
+																					if (!unwound25) {
+																						if (live9) {
+																							dropGlue5(sharedPoint);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown26) {
+																			unwound26 = true;
+																			unwinding(thrown26, () => {
+																				let failure!: unknown;
+																				try {
+																					if (live8) {
+																						dropGlue5(second);
+																					}
+																				} catch (error) {
+																					failure = continued(failure, error);
+																				}
+																				try {
+																					dropGlue5(first);
+																				} catch (error2) {
+																					failure = continued(failure, error2);
+																				}
+																				if (failure !== void 0) {
+																					throw continueUnwinding(failure);
+																				}
+																			});
+																			throw thrown26;
+																		} finally {
+																			if (!unwound26) {
+																				let failure!: unknown;
+																				try {
+																					if (live8) {
+																						dropGlue5(second);
+																					}
+																				} catch (error) {
+																					failure = continued(failure, error);
+																				}
+																				try {
+																					dropGlue5(first);
+																				} catch (error2) {
+																					failure = continued(failure, error2);
+																				}
+																				if (failure !== void 0) {
+																					throw continueUnwinding(failure);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown27) {
+																	unwound27 = true;
+																	unwinding(thrown27, () => {
+																		if (live7) {
+																			dropGlue5(back);
+																		}
+																	});
+																	throw thrown27;
+																} finally {
+																	if (!unwound27) {
+																		if (live7) {
+																			dropGlue5(back);
+																		}
+																	}
+																}
+															}
+														} catch (thrown28) {
+															unwound28 = true;
+															unwinding(thrown28, () => {
+																if (live6) {
+																	dropGlue5(point);
+																}
+															});
+															throw thrown28;
+														} finally {
+															if (!unwound28) {
+																if (live6) {
+																	dropGlue5(point);
+																}
+															}
+														}
+													}
+												} catch (thrown29) {
+													unwound29 = true;
+													unwinding(thrown29, () => {
+														if (live5) {
+															dropGlue13(held3);
+														}
+													});
+													throw thrown29;
+												} finally {
+													if (!unwound29) {
+														if (live5) {
+															dropGlue13(held3);
+														}
+													}
+												}
+											}
+										} catch (thrown30) {
+											unwound30 = true;
+											unwinding(thrown30, () => {
+												dropGlue4(one);
+											});
+											throw thrown30;
+										} finally {
+											if (!unwound30) {
+												dropGlue4(one);
+											}
+										}
+									}
+								} catch (thrown31) {
+									unwound31 = true;
+									unwinding(thrown31, () => {
+										Weak.drop(weak);
+									});
+									throw thrown31;
+								} finally {
+									if (!unwound31) {
+										Weak.drop(weak);
+									}
+								}
+							}
+						} catch (thrown32) {
+							unwound32 = true;
+							unwinding(thrown32, () => {
+								dropGlue2(text);
+							});
+							throw thrown32;
+						} finally {
+							if (!unwound32) {
+								dropGlue2(text);
+							}
+						}
+					}
+				} catch (thrown33) {
+					unwound33 = true;
+					unwinding(thrown33, () => {
+						if (live2) {
+							dropGlue14(kept);
+						}
+					});
+					throw thrown33;
+				} finally {
+					if (!unwound33) {
+						if (live2) {
+							dropGlue14(kept);
+						}
+					}
+				}
+			}
+		} catch (thrown34) {
+			unwound34 = true;
+			unwinding(thrown34, () => {
+				if (live) {
+					dropGlue14(shared);
+				}
+			});
+			throw thrown34;
+		} finally {
+			if (!unwound34) {
+				if (live) {
+					dropGlue14(shared);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Point, _at?: LocationType): Point => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Labelled, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = {
+	current: (arg0: Holder, caller0?: LocationType): RcType<number> => {
+		return current(arg0);
+	},
+	seen: (arg0: Holder, arg1: RcType<number>, caller0?: LocationType): number | bigint => {
+		return seen(arg0, arg1);
+	}
+};
+const pointed$[crate]_31569: {
+	"call"(arg0: RcType<number>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"] = (argument0_: RcType<number>): number | bigint => {
+	return IntegerCrossing.wideHybrid(Rc.strongCount(argument0_));
+};
+Island.registerValue("[crate]:31569", pointed$[crate]_31569);

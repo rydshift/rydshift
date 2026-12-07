@@ -17,7 +17,7 @@ function dropGlue1(value: DynType<{
 		"base"(arg0: unknown): bigint;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<unknown>>): void {
@@ -30,7 +30,7 @@ function dropGlue1(value: DynType<{
 	}
 }
 function dropGlue2(value: DynType<{
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<unknown>>): void {
@@ -42,10 +42,22 @@ function dropGlue2(value: DynType<{
 		});
 	}
 }
+export type PickerRecord<Self> = {
+	"label"(arg0: Self): string;
+	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, Self, string, Ref<string>> & {
+		readonly Output_drop?: ((value: string) => void) | undefined;
+	};
+};
+export type PickerObjectRecord<Self> = {
+	"label"(arg0: Self): string;
+	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, Self, string, Ref<string>> & {
+		readonly Output_drop?: ((value: string) => void) | undefined;
+	};
+};
 export function label(self: RangeType<number | bigint>): string {
 	return "p";
 }
-type Loud = {
+export type Loud = {
 	0: bigint;
 };
 export function neg(self: Loud): bigint {
@@ -84,80 +96,199 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
+export type NegatedRecord<Self> = {
+	"base"(arg0: Self): bigint;
+	readonly Neg: {
+		readonly neg: (value: Self, at?: LocationType) => bigint;
+	} & {
+		readonly Output_drop?: ((value: bigint) => void) | undefined;
+	};
+};
+export type NegatedObjectRecord<Self> = {
+	"base"(arg0: Self): bigint;
+	readonly Neg: {
+		readonly neg: (value: Self, at?: LocationType) => bigint;
+	} & {
+		readonly Output_drop?: ((value: bigint) => void) | undefined;
+	};
+};
 export function base(self: Loud): bigint {
 	return self[0];
 }
+export type LessenedRecord<Self> = {
+	"half"(arg0: Self): number;
+	readonly Sub: {
+		readonly sub: (left: Self, right: number, at?: LocationType) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+};
+export type LessenedObjectRecord<Self> = {
+	"half"(arg0: Self): number;
+	readonly Sub: {
+		readonly sub: (left: Self, right: number, at?: LocationType) => number;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	};
+};
 export function half(self: number): number {
 	return U8.div(self, 2, panicSite1);
 }
+export type FlippedRecord<
+	Self,
+	Associated0
+> = {
+	"held"(arg0: Self): boolean;
+	readonly Not: {
+		readonly not: (value: Self, at?: LocationType) => Associated0;
+	} & {
+		readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export type FlippedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"held"(arg0: Self): boolean;
+	readonly Not: {
+		readonly not: (value: Self, at?: LocationType) => Associated0;
+	} & {
+		readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
 export function held(self: boolean): boolean {
 	return self;
 }
+export type EndedRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Termination: {
+		readonly report: (value: Self) => number;
+	};
+};
+export type EndedObjectRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Termination: {
+		readonly report: (value: Self) => number;
+	};
+};
 export function code(self: number): number {
 	return 1;
 }
+export type ListedRecord<Self> = {
+	"count"(arg0: Self): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: Self) => ArrayIter<string>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: string) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: string) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<string>) => void) | undefined;
+	};
+};
+export type ListedObjectRecord<Self> = {
+	"count"(arg0: Self): number | bigint;
+	readonly IntoIterator: {
+		readonly intoIter: (value: Self) => ArrayIter<string>;
+		readonly intoIter_0: {
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: string) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: string) => void) | undefined;
+		readonly IntoIter_drop?: ((value: ArrayIter<string>) => void) | undefined;
+	};
+};
 export function count(self: string[]): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(self));
 }
-function size<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+export type DeepRecord<Self> = {
+	readonly listed: DynBound<Self, ListedObjectRecord<Self>, ListedRecord<Self>>;
+};
+export type DeepObjectRecord<Self> = {
+	readonly listed: DynBound<Self, ListedObjectRecord<Self>, ListedRecord<Self>>;
+};
+export function size<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function picked<I>(index: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, unknown, unknown>, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
+export function picked<
+	I,
+	Associated0 = unknown
+>(index: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>> & {
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
 	return size<I>(index, layout0, drop0);
 }
-function labeled<P>(picker: P, dictionary1: DynBound<P, {
-	"label"(arg0: P): string;
-	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, P, string, Ref<string>>;
-}, {
-	"label"(arg0: P): string;
-	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, P, string, Ref<string>>;
-}>, layout0: SortLayout, drop0?: (value: P) => void): [string, number | bigint] {
-	return [dictionary1.label(picker), picked<P>(picker, dictionary1.SliceIndex, layout0, drop0)] satisfies [string, number | bigint];
+export function labeled<P>(picker: P, dictionary1: DynBound<P, PickerObjectRecord<P>, PickerRecord<P>>, layout0: SortLayout, drop0?: (value: P) => void): [string, number | bigint] {
+	return [dictionary1.label(picker), picked(picker, dictionary1.SliceIndex, layout0, drop0)] satisfies [string, number | bigint];
 }
-function negatable<T>(value: T, dictionary1: {
+export function negatable<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => bigint;
 } & {
 	readonly Output_drop?: ((value: bigint) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return size<T>(value, layout0, drop0);
 }
-function based<T>(value: T, dictionary1: DynBound<T, {
-	"base"(arg0: T): bigint;
-	readonly Neg: {
-		readonly neg: (value: T, at?: LocationType) => bigint;
-	} & {
-		readonly Output_drop?: ((value: bigint) => void) | undefined;
-	};
-}, {
-	"base"(arg0: T): bigint;
-	readonly Neg: {
-		readonly neg: (value: T, at?: LocationType) => bigint;
-	} & {
-		readonly Output_drop?: ((value: bigint) => void) | undefined;
-	};
-}>, layout0: SortLayout, drop0?: (value: T) => void): [bigint, number | bigint] {
+export function based<T>(value: T, dictionary1: DynBound<T, NegatedObjectRecord<T>, NegatedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): [bigint, number | bigint] {
 	return [dictionary1.base(value), negatable<T>(value, dictionary1.Neg, layout0, drop0)] satisfies [bigint, number | bigint];
 }
-function lessened<T>(value: T, dictionary1: {
+export function lessened<T>(value: T, dictionary1: {
 	readonly sub: (left: T, right: number, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return size<T>(value, layout0, drop0);
 }
-function flippable<T>(value: T, dictionary1: {
+export function flippable<T>(value: T, dictionary1: {
 	readonly not: (value: T, at?: LocationType) => boolean;
 } & {
 	readonly Output_drop?: ((value: boolean) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return size<T>(value, layout0, drop0);
 }
-function ending<T>(value: T, dictionary1: {
+export function ending<T>(value: T, dictionary1: {
 	readonly report: (value: T) => number;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return size<T>(value, layout0, drop0);
 }
-function stepped<
+export function stepped<
 	T,
 	Associated0 = unknown
 >(value: T, iterator: Associated0, dictionary1: {
@@ -228,7 +359,7 @@ function stepped<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): RustStringType => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): RustStringType => {
 					return RustString.collectChars(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				} }, panicSite2);
 			} else {
@@ -285,67 +416,7 @@ function stepped<
 		}
 	}
 }
-function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound<T, {
-	"count"(arg0: T): number | bigint;
-	readonly IntoIterator: {
-		readonly intoIter: (value: T) => ArrayIter<string>;
-		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
-			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: string) => void) | undefined;
-		};
-		readonly Item_drop?: ((value: string) => void) | undefined;
-	} & {
-		readonly Item_drop?: ((value: string) => void) | undefined;
-		readonly IntoIter_drop?: ((value: ArrayIter<string>) => void) | undefined;
-	};
-}, {
-	"count"(arg0: T): number | bigint;
-	readonly IntoIterator: {
-		readonly intoIter: (value: T) => ArrayIter<string>;
-		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
-			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: string) => void) | undefined;
-		};
-		readonly Item_drop?: ((value: string) => void) | undefined;
-	} & {
-		readonly Item_drop?: ((value: string) => void) | undefined;
-		readonly IntoIter_drop?: ((value: ArrayIter<string>) => void) | undefined;
-	};
-}>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+export function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound<T, ListedObjectRecord<T>, ListedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, RustStringType] = [dictionary1.count(value), stepped<T, ArrayIter<string>>(value, iterator, dictionary1.IntoIterator, layout0, drop0)] satisfies [number | bigint, RustStringType];
@@ -400,7 +471,7 @@ export function main(): undefined {
 			"label"(arg0: unknown): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -410,6 +481,7 @@ export function main(): undefined {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "core::ops::range::Range<usize>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -431,7 +503,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(picker);
@@ -442,7 +514,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>>(picker, {
@@ -453,7 +525,7 @@ export function main(): undefined {
 						"label"(arg0: unknown): string;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>): string => {
@@ -478,6 +550,7 @@ export function main(): undefined {
 				align: 1,
 				copy: false,
 				freeze: false,
+				dropFree: false,
 				name: "dyn testground::holding_objects::Picker",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -488,7 +561,7 @@ export function main(): undefined {
 					"label"(arg0: unknown): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
@@ -524,7 +597,7 @@ export function main(): undefined {
 			live = false;
 			const dyn2 = picker;
 			const pickerUp: DynType<{
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = Dyn.viewed(dyn2, { ...dyn2.vtable });
@@ -532,11 +605,7 @@ export function main(): undefined {
 				let unwound6 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number | bigint] = [picked<DynType<{
-						[Dyn.DROP_GLUE]?(value: unknown): void;
-						readonly [Dyn.COPY_KEY]?: string;
-						readonly [Dyn.PLACED]?: boolean;
-					}>>(pickerUp, {
+					const args3: [number | bigint] = [picked(pickerUp, {
 						get: (): never => {
 							throw new TypeError("rydshift: a trait object's `SliceIndex` method, which Rust cannot call on an unsized value");
 						},
@@ -554,11 +623,12 @@ export function main(): undefined {
 						align: 1,
 						copy: false,
 						freeze: false,
+						dropFree: false,
 						name: "dyn core::slice::index::SliceIndex<str, Output = str>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, (value: DynType<{
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
@@ -585,7 +655,7 @@ export function main(): undefined {
 							"base"(arg0: unknown): bigint;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -595,6 +665,7 @@ export function main(): undefined {
 							align: 8,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::holding_objects::Loud",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -617,7 +688,7 @@ export function main(): undefined {
 									"base"(arg0: unknown): bigint;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>>(loud, {
@@ -628,7 +699,7 @@ export function main(): undefined {
 										"base"(arg0: unknown): bigint;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}>): bigint => {
@@ -642,6 +713,7 @@ export function main(): undefined {
 								align: 1,
 								copy: false,
 								freeze: false,
+								dropFree: false,
 								name: "dyn testground::holding_objects::Negated",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -652,7 +724,7 @@ export function main(): undefined {
 									"base"(arg0: unknown): bigint;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>): void => {
@@ -674,7 +746,7 @@ export function main(): undefined {
 							live2 = false;
 							const dyn3 = loud;
 							const loudUp: DynType<{
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = Dyn.viewed(dyn3, { ...dyn3.vtable });
@@ -684,7 +756,7 @@ export function main(): undefined {
 								try {
 									let v4!: Arguments;
 									const args7: [number | bigint] = [negatable<DynType<{
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>>(loudUp, { neg: (): never => {
@@ -694,11 +766,12 @@ export function main(): undefined {
 										align: 1,
 										copy: false,
 										freeze: false,
+										dropFree: false,
 										name: "dyn core::ops::arith::Neg<Output = i64>",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, (value: DynType<{
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>): void => {
@@ -727,7 +800,7 @@ export function main(): undefined {
 											"base"(arg0: unknown): bigint;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}, RcType<unknown>> = {
@@ -737,6 +810,7 @@ export function main(): undefined {
 											align: 8,
 											copy: false,
 											freeze: true,
+											dropFree: false,
 											name: "testground::holding_objects::Loud",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -758,7 +832,7 @@ export function main(): undefined {
 													"base"(arg0: unknown): bigint;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}, RcType<unknown>> = shared;
@@ -768,7 +842,7 @@ export function main(): undefined {
 												vtable: fat.vtable
 											};
 											const sharedUp: DynType<{
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}, RcType<unknown>> = Dyn.viewed(dyn4, { ...dyn4.vtable });
@@ -780,12 +854,12 @@ export function main(): undefined {
 													dropGlue1(shared);
 													let v5!: Arguments;
 													const fat2: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}, RcType<unknown>> = sharedUp;
 													const args9: [number | bigint] = [negatable<DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>>({
@@ -799,11 +873,12 @@ export function main(): undefined {
 														align: 1,
 														copy: false,
 														freeze: false,
+														dropFree: false,
 														name: "dyn core::ops::arith::Neg<Output = i64>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, (value: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>): void => {
@@ -832,7 +907,7 @@ export function main(): undefined {
 															"half"(arg0: unknown): number;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = {
@@ -842,6 +917,7 @@ export function main(): undefined {
 															align: 1,
 															copy: true,
 															freeze: true,
+															dropFree: true,
 															name: "u8",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -854,7 +930,7 @@ export function main(): undefined {
 													};
 													const dyn5 = lessenedValue;
 													const lessenedUp: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn5, { ...dyn5.vtable });
@@ -866,12 +942,12 @@ export function main(): undefined {
 															"half"(arg0: unknown): number;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(lessenedValue);
 													const args11: [number, number | bigint] = [dyn6.vtable.half(dyn6.data), lessened<DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>>(lessenedUp, { sub: (): never => {
@@ -881,11 +957,12 @@ export function main(): undefined {
 														align: 1,
 														copy: false,
 														freeze: false,
+														dropFree: false,
 														name: "dyn core::ops::arith::Sub<u8, Output = u8>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, (value: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>): void => {
@@ -926,7 +1003,7 @@ export function main(): undefined {
 															"held"(arg0: unknown): boolean;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = {
@@ -942,6 +1019,7 @@ export function main(): undefined {
 															},
 															copy: true,
 															freeze: true,
+															dropFree: true,
 															name: "bool",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -954,7 +1032,7 @@ export function main(): undefined {
 													};
 													const dyn7 = flipped;
 													const flippedUp: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn7, { ...dyn7.vtable });
@@ -966,12 +1044,12 @@ export function main(): undefined {
 															"held"(arg0: unknown): boolean;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(flipped);
 													const args13: [boolean, number | bigint] = [dyn8.vtable.held(dyn8.data), flippable<DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>>(flippedUp, { not: (): never => {
@@ -981,11 +1059,12 @@ export function main(): undefined {
 														align: 1,
 														copy: false,
 														freeze: false,
+														dropFree: false,
 														name: "dyn core::ops::bit::Not<Output = bool>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, (value: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>): void => {
@@ -1026,7 +1105,7 @@ export function main(): undefined {
 															"code"(arg0: unknown): number;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = {
@@ -1036,6 +1115,7 @@ export function main(): undefined {
 															align: 1,
 															copy: true,
 															freeze: true,
+															dropFree: true,
 															name: "std::process::ExitCode",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1048,7 +1128,7 @@ export function main(): undefined {
 													};
 													const dyn9 = ended;
 													const endedUp: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn9, { ...dyn9.vtable });
@@ -1060,12 +1140,12 @@ export function main(): undefined {
 															"code"(arg0: unknown): number;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(ended);
 													const args15: [number, number | bigint] = [dyn10.vtable.code(dyn10.data), ending<DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>>(endedUp, { report: (): never => {
@@ -1075,11 +1155,12 @@ export function main(): undefined {
 														align: 1,
 														copy: false,
 														freeze: false,
+														dropFree: false,
 														name: "dyn std::process::Termination",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, (value: DynType<{
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}>): void => {
@@ -1137,7 +1218,7 @@ export function main(): undefined {
 															"count"(arg0: unknown): number | bigint;
 														};
 													} & {
-														[Dyn.DROP_GLUE]?(value: unknown): void;
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = {
@@ -1152,6 +1233,7 @@ export function main(): undefined {
 															},
 															copy: true,
 															freeze: true,
+															dropFree: true,
 															name: "char",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1167,6 +1249,7 @@ export function main(): undefined {
 															},
 															copy: false,
 															freeze: true,
+															dropFree: false,
 															name: "alloc::vec::Vec<char>",
 															identity: "[identity]",
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1205,7 +1288,7 @@ export function main(): undefined {
 																	"count"(arg0: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}>>(deep, Vec.intoIter<string>(Vec.made(["c"] satisfies string[], {
@@ -1219,6 +1302,7 @@ export function main(): undefined {
 																},
 																copy: true,
 																freeze: true,
+																dropFree: true,
 																name: "char",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1229,7 +1313,7 @@ export function main(): undefined {
 																		"count"(arg0: unknown): number | bigint;
 																	};
 																} & {
-																	[Dyn.DROP_GLUE]?(value: unknown): void;
+																	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																	readonly [Dyn.COPY_KEY]?: string;
 																	readonly [Dyn.PLACED]?: boolean;
 																}>): number | bigint => {
@@ -1259,6 +1343,7 @@ export function main(): undefined {
 																align: 1,
 																copy: false,
 																freeze: false,
+																dropFree: false,
 																name: "dyn testground::holding_objects::Deep",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1268,7 +1353,7 @@ export function main(): undefined {
 																	"count"(arg0: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}>): void => {
@@ -1295,7 +1380,7 @@ export function main(): undefined {
 																	"count"(arg0: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}> = Dyn.viewed(dyn11, {
@@ -1310,7 +1395,7 @@ export function main(): undefined {
 																	"count"(arg0: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}>>(listed, Vec.intoIter<string>(Vec.made(["d", "e"] satisfies string[], {
@@ -1324,6 +1409,7 @@ export function main(): undefined {
 																},
 																copy: true,
 																freeze: true,
+																dropFree: true,
 																name: "char",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1335,7 +1421,7 @@ export function main(): undefined {
 																		"count"(arg0: unknown): number | bigint;
 																	};
 																} & {
-																	[Dyn.DROP_GLUE]?(value: unknown): void;
+																	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																	readonly [Dyn.COPY_KEY]?: string;
 																	readonly [Dyn.PLACED]?: boolean;
 																}>): number | bigint => {
@@ -1365,6 +1451,7 @@ export function main(): undefined {
 																align: 1,
 																copy: false,
 																freeze: false,
+																dropFree: false,
 																name: "dyn testground::holding_objects::Listed",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1375,7 +1462,7 @@ export function main(): undefined {
 																	"count"(arg0: unknown): number | bigint;
 																};
 															} & {
-																[Dyn.DROP_GLUE]?(value: unknown): void;
+																readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
 															}>): void => {
@@ -1500,9 +1587,13 @@ export function main(): undefined {
 		}
 	}
 }
-export function impl0(supertrait0: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>>): {
+export function impl0(supertrait0: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>> & {
+	readonly Output_drop?: ((value: string) => void) | undefined;
+}): {
 	"label"(arg0: RangeType<number | bigint>): string;
-	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>>;
+	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>> & {
+		readonly Output_drop?: ((value: string) => void) | undefined;
+	};
 } {
 	const record = {
 		label: (arg0: RangeType<number | bigint>): string => {

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./cleanup_abort.std-locations.ts";
 import { Fmt, Process, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
@@ -21,7 +21,7 @@ function main(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), panicSite0);
+							return panicArguments(Fmt.compose(["first panic"], [], []), panicSite0);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

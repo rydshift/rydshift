@@ -1,0 +1,2769 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U32, U64, IntegerCrossing, Bool, Str, Fmt, format, print, Island, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Result, ref, deref, assignInPlace, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import type { MarkedRecord } from "./crossed_generics/marked.ts";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 69, 9);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 77, 9);
+const panicSite2 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 89, 20);
+const panicSite3 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 121, 34);
+const panicSite4 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 143, 1);
+const panicSite5 = Location.at("[rust-src]/library/core/src/cmp.rs", 261, 5);
+const panicSite6 = Location.at("[rust-src]/library/core/src/cmp.rs", 278, 5);
+const panicSite7 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 159, 1);
+const panicSite8 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 165, 1);
+const panicSite9 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 212, 14);
+const panicSite10 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 223, 1);
+const panicSite11 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 231, 1);
+const panicSite12 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 237, 1);
+const panicSite13 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 251, 1);
+const panicSite14 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 287, 1);
+const panicSite15 = Location.at("[rust-src]/library/core/src/cmp.rs", 1487, 5);
+const panicSite16 = Location.at("[rust-src]/library/core/src/cmp.rs", 1502, 5);
+const panicSite17 = Location.at("[rust-src]/library/core/src/cmp.rs", 1520, 5);
+const panicSite18 = Location.at("[rust-src]/library/core/src/cmp.rs", 1538, 5);
+const panicSite19 = Location.at("[rust-src]/library/core/src/cmp.rs", 1556, 5);
+const panicSite20 = Location.at("tooling/testground/islands/src/crossed_generics.rs", 323, 1);
+function dropGlue0(value: Coins): void {
+	drop(value);
+}
+function dropGlue2(value: Noted<Coins>): void {
+	dropGlue0(value.held);
+}
+function dropGlue1(value: ResultType<Noted<Coins>, string>): void {
+	if (value.ok) {
+		dropGlue2(value.value);
+	} else {}
+}
+function dropGlue3(value: OptionType<Coins>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue4(value: Dial): void {
+	drop_2(value);
+}
+const islandCodec0 = Island.lazy<Noted<number>>(() => {
+	return Island.of<Noted<number>>({
+		encode: (writer, value) => {
+			Island.u32.encode(writer, value.held);
+			Island.string.encode(writer, value.note);
+		},
+		decode: (reader) => {
+			return {
+				held: Island.u32.decode(reader),
+				note: Island.string.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Noted<bigint>>(() => {
+	return Island.of<Noted<bigint>>({
+		encode: (writer2, value3) => {
+			Island.u64.encode(writer2, value3.held);
+			Island.string.encode(writer2, value3.note);
+		},
+		decode: (reader2) => {
+			return {
+				held: Island.u64.decode(reader2),
+				note: Island.string.decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Tag>(() => {
+	return Island.of<Tag>({
+		encode: (writer, value2) => {
+			Island.string.encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.string.decode(reader) };
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Byte>(() => {
+	return Island.of<Byte>({
+		encode: (writer4, value4) => {
+			Island.u8.encode(writer4, value4.value);
+		},
+		decode: (reader4) => {
+			return { value: Island.u8.decode(reader4) };
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Ranges<Byte>>(() => {
+	return Island.of<Ranges<Byte>>({
+		encode: (writer2, value2) => {
+			Island.ownedVec(Island.of<[Byte, Byte]>({
+				encode: (writer3, value3) => {
+					islandCodec3.encode(writer3, value3[0]);
+					islandCodec3.encode(writer3, value3[1]);
+				},
+				decode: (reader3) => {
+					return [islandCodec3.decode(reader3), islandCodec3.decode(reader3)];
+				}
+			})).encode(writer2, value2.ranges);
+		},
+		decode: (reader2) => {
+			return { ranges: Island.ownedVec(Island.of<[Byte, Byte]>({
+				encode: (writer5, value5) => {
+					islandCodec3.encode(writer5, value5[0]);
+					islandCodec3.encode(writer5, value5[1]);
+				},
+				decode: (reader5) => {
+					return [islandCodec3.decode(reader5), islandCodec3.decode(reader5)];
+				}
+			})).decode(reader2) };
+		}
+	});
+});
+const islandCodec5 = Island.lazy<Letter>(() => {
+	return Island.of<Letter>({
+		encode: (writer8, value8) => {
+			Island.char.encode(writer8, value8.value);
+		},
+		decode: (reader8) => {
+			return { value: Island.char.decode(reader8) };
+		}
+	});
+});
+const islandCodec6 = Island.lazy<Ranges<Letter>>(() => {
+	return Island.of<Ranges<Letter>>({
+		encode: (writer6, value6) => {
+			Island.ownedVec(Island.of<[Letter, Letter]>({
+				encode: (writer7, value7) => {
+					islandCodec5.encode(writer7, value7[0]);
+					islandCodec5.encode(writer7, value7[1]);
+				},
+				decode: (reader7) => {
+					return [islandCodec5.decode(reader7), islandCodec5.decode(reader7)];
+				}
+			})).encode(writer6, value6.ranges);
+		},
+		decode: (reader6) => {
+			return { ranges: Island.ownedVec(Island.of<[Letter, Letter]>({
+				encode: (writer9, value9) => {
+					islandCodec5.encode(writer9, value9[0]);
+					islandCodec5.encode(writer9, value9[1]);
+				},
+				decode: (reader9) => {
+					return [islandCodec5.decode(reader9), islandCodec5.decode(reader9)];
+				}
+			})).decode(reader6) };
+		}
+	});
+});
+const islandCodec7 = Island.lazy<Classes>(() => {
+	return Island.of<Classes>({
+		encode: (writer, value) => {
+			islandCodec4.encode(writer, value.bytes);
+			islandCodec6.encode(writer, value.letters);
+		},
+		decode: (reader) => {
+			return {
+				bytes: islandCodec4.decode(reader),
+				letters: islandCodec6.decode(reader)
+			};
+		}
+	});
+});
+export type TallyRecord<Self> = {
+	"total"(arg0: Self, caller0?: LocationType): number;
+	"add"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): undefined;
+	"named"(arg0: Self, arg1: string, caller0?: LocationType): string;
+	"intoTotal"(arg0: Self, caller0?: LocationType): bigint;
+	"zero"(caller0?: LocationType): Self;
+	"split"(arg0: Self, caller0?: LocationType): Self;
+	readonly PartialEq: {
+		readonly eq: (left: Self, right: Self, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Self): undefined;
+	};
+};
+export type Coins = {
+	count: number;
+	label: string;
+};
+export function fmt(self: Coins, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Coins", ["count", "label"], [self.count, self.label], [U32.Debug, Str.Debug]);
+}
+export function eq(self: Coins, other: Coins): boolean {
+	return self.count === other.count && {
+		...Str.PartialEq,
+		isEq: true
+	}.eq(self.label, other.label);
+}
+export function drop(self: Coins): undefined {
+	let v!: Arguments;
+	const args: [string, number] = [self.label, self.count] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"dropped ",
+		" at ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function eq2(self: number, other: Coins): boolean {
+	return self === other.count;
+}
+export function partialCmp(self: number, other: Coins): OptionType<OrderingType> {
+	let v!: Arguments;
+	const args: [string, number] = [other.label, self] satisfies [string, number];
+	const args2: Argument[] = [Fmt.arg(args[1], U32.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"comparing ",
+		" with ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return U32.PartialOrd.partialCmp(self, other.count);
+}
+export function total(self: Coins): number {
+	return self.count;
+}
+export function add(self: Coins, amount: number): undefined {
+	self.count = U32.add(self.count, amount, panicSite0);
+	return;
+}
+export function named(self: Coins, prefix: string): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string, number, string] = [
+		self.label,
+		self.count,
+		prefix
+	] satisfies [string, number, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Str.Display.fmt),
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" of ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = format(v2);
+	return v;
+}
+export function intoTotal(self: Coins): bigint {
+	{
+		let unwound = false;
+		try {
+			return U64.mul(U64.cast(self.count, "u32"), 100n, panicSite1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(self);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(self);
+			}
+		}
+	}
+}
+export function zero(): Coins {
+	return {
+		count: 0,
+		label: "zero"
+	} satisfies Coins;
+}
+export function split(self: Coins): Coins {
+	const s: number = U32.div(self.count, 2, panicSite2);
+	let v!: string;
+	let v2!: Arguments;
+	const args: [string] = [self.label] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["half of ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return {
+		count: s,
+		label: v
+	} satisfies Coins;
+}
+export type Marks = {
+	0: number[];
+};
+export function fmt2(self: Marks, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Marks", [self[0]], [Vec.Debug(U8.Debug)]);
+}
+export function eq3(self: Marks, other: Marks): boolean {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0])) === IntegerCrossing.wideHybrid(Vec.len(other[0]));
+}
+export function ne(self: Marks, other: Marks): boolean {
+	print(Fmt.compose(["marks compared unequal\n"], [], []));
+	return IntegerCrossing.wideHybrid(Vec.len(self[0])) !== IntegerCrossing.wideHybrid(Vec.len(other[0]));
+}
+export function total2(self: Marks): number {
+	return Iter.sum(Iter.map(Vec.iter(self[0]), (mark2: number): number => {
+		return U32.cast(mark2, "u8");
+	}), U32);
+}
+export function add2(self: Marks, amount: number): undefined {
+	Vec.push(self[0], Result.unwrapOr(U8.tryCast(U32.rem(amount, 256, panicSite3), "u32"), 255));
+	return;
+}
+export function named2(self: Marks, prefix: string): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number[], string] = [self[0], prefix] satisfies [number[], string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" marks ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function intoTotal2(self: Marks): bigint {
+	return U64.cast(total2(self), "u32");
+}
+export function zero2(): Marks {
+	return { 0: Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[] } satisfies Marks;
+}
+export function split2(self: Marks): Marks {
+	return { 0: Iter.collectVec(Iter.copied(Iter.stepBy(Vec.iter(self[0]), IntegerCrossing.narrowHybrid(2))), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Marks;
+}
+export function combined<Counted>(first: Counted, second: Counted | Ref<Counted>, third: Counted, dictionary1: TallyRecord<Counted>, drop0?: (value: Counted) => void): Counted {
+	const forwarded = (argument0_: Counted): number => {
+		return dictionary1.total(argument0_, panicSite4);
+	};
+	const forwarded2 = (argument0_3: Counted | Ref<Counted>, argument1_: number): undefined => {
+		return dictionary1.add(argument0_3, argument1_, panicSite4);
+	};
+	const forwarded3 = (argument0_5: Counted, argument1_3: string): string => {
+		return dictionary1.named(argument0_5, argument1_3, panicSite4);
+	};
+	const forwarded4 = (argument0_7: Counted): bigint => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.intoTotal(argument0_7, panicSite4);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (): Counted => {
+		return dictionary1.zero(panicSite4);
+	};
+	const forwarded6 = (argument0_9: Counted): Counted => {
+		return dictionary1.split(argument0_9, panicSite4);
+	};
+	const forwarded7 = (argument0_11: Counted, argument1_5: Counted): boolean => {
+		return dictionary1.PartialEq.eq(argument0_11, argument1_5, panicSite5);
+	};
+	const forwarded8 = (argument0_13: Counted, argument1_7: Counted): boolean => {
+		return Cmp.ne(dictionary1.PartialEq, argument0_13, argument1_7, panicSite6);
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyRead(held, receiver);
+			Island.finish(input);
+			Island.u32.encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held, receiver2);
+			const argument1_2 = Island.u32.decode(input2);
+			Island.finish(input2);
+			Island.unit.encode(output2, forwarded2(argument0_4, argument1_2));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held, receiver3);
+			const argument1_4 = Island.text.decode(input3);
+			Island.finish(input3);
+			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_8 = Island.proxyMoved(held, receiver4);
+			Island.finish(input4);
+			Island.u64.encode(output4, forwarded4(argument0_8));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			Island.finish(input5);
+			Island.proxyOwned(held, output5, forwarded5());
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_10 = Island.proxyRead(held, receiver6);
+			Island.finish(input6);
+			Island.proxyOwned(held, output6, forwarded6(argument0_10));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_12 = Island.proxyRead(held, receiver7);
+			const argument1_6 = Island.proxyRead(held, input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_12, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_14 = Island.proxyRead(held, receiver8);
+			const argument1_8 = Island.proxyRead(held, input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_14, argument1_8));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Counted, Counted | Ref<Counted>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, first);
+		Island.proxyMutable(held, call, second);
+		Island.proxyShared(held, call, third);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1872", call);
+		const value2 = Island.proxyMoved(held, answer);
+		Island.finish(answer);
+		return value2;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function paired<
+	Left,
+	Right
+>(left: Left, right: Right, dictionary2: TallyRecord<Left>, dictionary3: TallyRecord<Right>, drop0?: (value: Left) => void, drop1?: (value: Right) => void): string {
+	const forwarded = (argument0_: Left): number => {
+		return dictionary2.total(argument0_, panicSite7);
+	};
+	const forwarded2 = (argument0_3: Left | Ref<Left>, argument1_: number): undefined => {
+		return dictionary2.add(argument0_3, argument1_, panicSite7);
+	};
+	const forwarded3 = (argument0_5: Left, argument1_3: string): string => {
+		return dictionary2.named(argument0_5, argument1_3, panicSite7);
+	};
+	const forwarded4 = (argument0_7: Left): bigint => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary2.intoTotal(argument0_7, panicSite7);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (): Left => {
+		return dictionary2.zero(panicSite7);
+	};
+	const forwarded6 = (argument0_9: Left): Left => {
+		return dictionary2.split(argument0_9, panicSite7);
+	};
+	const forwarded7 = (argument0_11: Left, argument1_5: Left): boolean => {
+		return dictionary2.PartialEq.eq(argument0_11, argument1_5, panicSite5);
+	};
+	const forwarded8 = (argument0_13: Left, argument1_7: Left): boolean => {
+		return Cmp.ne(dictionary2.PartialEq, argument0_13, argument1_7, panicSite6);
+	};
+	const forwarded9 = (argument0_15: Right): number => {
+		return dictionary3.total(argument0_15, panicSite7);
+	};
+	const forwarded10 = (argument0_17: Right | Ref<Right>, argument1_9: number): undefined => {
+		return dictionary3.add(argument0_17, argument1_9, panicSite7);
+	};
+	const forwarded11 = (argument0_19: Right, argument1_11: string): string => {
+		return dictionary3.named(argument0_19, argument1_11, panicSite7);
+	};
+	const forwarded12 = (argument0_21: Right): bigint => {
+		let live2 = true;
+		{
+			let unwound2 = false;
+			try {
+				live2 = false;
+				return dictionary3.intoTotal(argument0_21, panicSite7);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (live2) {
+						if (drop1 !== void 0) {
+							drop1(argument0_21);
+						}
+					}
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (live2) {
+						if (drop1 !== void 0) {
+							drop1(argument0_21);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded13 = (): Right => {
+		return dictionary3.zero(panicSite7);
+	};
+	const forwarded14 = (argument0_23: Right): Right => {
+		return dictionary3.split(argument0_23, panicSite7);
+	};
+	const forwarded15 = (argument0_25: Right, argument1_13: Right): boolean => {
+		return dictionary3.PartialEq.eq(argument0_25, argument1_13, panicSite5);
+	};
+	const forwarded16 = (argument0_27: Right, argument1_15: Right): boolean => {
+		return Cmp.ne(dictionary3.PartialEq, argument0_27, argument1_15, panicSite6);
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyRead(held, receiver);
+			Island.finish(input);
+			Island.u32.encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held, receiver2);
+			const argument1_2 = Island.u32.decode(input2);
+			Island.finish(input2);
+			Island.unit.encode(output2, forwarded2(argument0_4, argument1_2));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held, receiver3);
+			const argument1_4 = Island.text.decode(input3);
+			Island.finish(input3);
+			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_8 = Island.proxyMoved(held, receiver4);
+			Island.finish(input4);
+			Island.u64.encode(output4, forwarded4(argument0_8));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			Island.finish(input5);
+			Island.proxyOwned(held, output5, forwarded5());
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_10 = Island.proxyRead(held, receiver6);
+			Island.finish(input6);
+			Island.proxyOwned(held, output6, forwarded6(argument0_10));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_12 = Island.proxyRead(held, receiver7);
+			const argument1_6 = Island.proxyRead(held, input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_12, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_14 = Island.proxyRead(held, receiver8);
+			const argument1_8 = Island.proxyRead(held, input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_14, argument1_8));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_16 = Island.proxyRead(held2, receiver9);
+			Island.finish(input9);
+			Island.u32.encode(output9, forwarded9(argument0_16));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_18 = Island.proxyChanged(held2, receiver10);
+			const argument1_10 = Island.u32.decode(input10);
+			Island.finish(input10);
+			Island.unit.encode(output10, forwarded10(argument0_18, argument1_10));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_20 = Island.proxyRead(held2, receiver11);
+			const argument1_12 = Island.text.decode(input11);
+			Island.finish(input11);
+			Island.string.encode(output11, forwarded11(argument0_20, argument1_12));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_22 = Island.proxyMoved(held2, receiver12);
+			Island.finish(input12);
+			Island.u64.encode(output12, forwarded12(argument0_22));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			Island.finish(input13);
+			Island.proxyOwned(held2, output13, forwarded13());
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_24 = Island.proxyRead(held2, receiver14);
+			Island.finish(input14);
+			Island.proxyOwned(held2, output14, forwarded14(argument0_24));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_26 = Island.proxyRead(held2, receiver15);
+			const argument1_14 = Island.proxyRead(held2, input15);
+			Island.finish(input15);
+			Island.bool.encode(output15, forwarded15(argument0_26, argument1_14));
+			return void 0;
+		},
+		(receiver16, input16, output16) => {
+			const argument0_28 = Island.proxyRead(held2, receiver16);
+			const argument1_16 = Island.proxyRead(held2, input16);
+			Island.finish(input16);
+			Island.bool.encode(output16, forwarded16(argument0_28, argument1_16));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Left, Left | Ref<Left>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	const held2 = Island.proxySlot<Right, Right | Ref<Right>>(proxies, (get2, set2) => {
+		return ref(get2, set2);
+	}, (reference2) => {
+		return deref(reference2);
+	}, (value2) => {
+		if (drop1 !== void 0) {
+			drop1(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, left);
+		Island.proxyShared(held2, call, right);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1873", call);
+		const value3 = Island.string.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function checked<Parameter0>(value: Parameter0 | Ref<Parameter0>, amount: number, dictionary1: TallyRecord<Parameter0>, drop0?: (value: Parameter0) => void): number {
+	const forwarded = (argument0_: Parameter0): number => {
+		return dictionary1.total(argument0_, panicSite8);
+	};
+	const forwarded2 = (argument0_3: Parameter0 | Ref<Parameter0>, argument1_: number): undefined => {
+		return dictionary1.add(argument0_3, argument1_, panicSite8);
+	};
+	const forwarded3 = (argument0_5: Parameter0, argument1_3: string): string => {
+		return dictionary1.named(argument0_5, argument1_3, panicSite8);
+	};
+	const forwarded4 = (argument0_7: Parameter0): bigint => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.intoTotal(argument0_7, panicSite8);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (): Parameter0 => {
+		return dictionary1.zero(panicSite8);
+	};
+	const forwarded6 = (argument0_9: Parameter0): Parameter0 => {
+		return dictionary1.split(argument0_9, panicSite8);
+	};
+	const forwarded7 = (argument0_11: Parameter0, argument1_5: Parameter0): boolean => {
+		return dictionary1.PartialEq.eq(argument0_11, argument1_5, panicSite5);
+	};
+	const forwarded8 = (argument0_13: Parameter0, argument1_7: Parameter0): boolean => {
+		return Cmp.ne(dictionary1.PartialEq, argument0_13, argument1_7, panicSite6);
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyRead(held, receiver);
+			Island.finish(input);
+			Island.u32.encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held, receiver2);
+			const argument1_2 = Island.u32.decode(input2);
+			Island.finish(input2);
+			Island.unit.encode(output2, forwarded2(argument0_4, argument1_2));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held, receiver3);
+			const argument1_4 = Island.text.decode(input3);
+			Island.finish(input3);
+			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_8 = Island.proxyMoved(held, receiver4);
+			Island.finish(input4);
+			Island.u64.encode(output4, forwarded4(argument0_8));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			Island.finish(input5);
+			Island.proxyOwned(held, output5, forwarded5());
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_10 = Island.proxyRead(held, receiver6);
+			Island.finish(input6);
+			Island.proxyOwned(held, output6, forwarded6(argument0_10));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_12 = Island.proxyRead(held, receiver7);
+			const argument1_6 = Island.proxyRead(held, input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_12, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_14 = Island.proxyRead(held, receiver8);
+			const argument1_8 = Island.proxyRead(held, input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_14, argument1_8));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Parameter0, Parameter0 | Ref<Parameter0>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyMutable(held, call, value);
+		Island.u32.encode(call, amount);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1874", call);
+		const value3 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type GaugeRecord<Self> = {
+	"level"(arg0: Self, caller0?: LocationType): number;
+};
+export type GaugeObjectRecord<Self> = {
+	"level"(arg0: Self, caller0?: LocationType): number;
+};
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"reading"(arg0: Self, arg1: number, caller0?: LocationType): Associated0;
+	readonly reading_0: DynBound<Associated0, GaugeObjectRecord<Associated0>, GaugeRecord<Associated0>>;
+	readonly Reading_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"reading"(arg0: Self, arg1: number, caller0?: LocationType): Associated0;
+	readonly reading_0: DynBound<Associated0, GaugeObjectRecord<Associated0>, GaugeRecord<Associated0>>;
+	readonly Reading_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LabelledRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): string;
+};
+export type LabelledObjectRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): string;
+};
+export type Dial = {
+	0: number;
+};
+export function fmt3(self: Dial, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Dial", [self[0]], [U32.Debug]);
+}
+export function drop_2(self: Dial): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dial at ", " dropped\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function level(self: Dial): number {
+	return self[0];
+}
+export type Meter = {
+	base: number;
+};
+export function reading(self: Meter, scale: number): Dial {
+	return { 0: U32.mul(self.base, scale, panicSite9) } satisfies Dial;
+}
+export function label(self: Meter): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self.base] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["meter at ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+export function surveyed<
+	Parameter0,
+	Associated0 = unknown
+>(source: Parameter0, dictionary1: SourceRecord<Parameter0, Associated0>, drop0?: (value: Parameter0) => void): number {
+	const forwarded = (argument0_: Parameter0, argument1_: number): Associated0 => {
+		return dictionary1.reading(argument0_, argument1_, panicSite10);
+	};
+	const forwarded2 = (argument0_3: Associated0): number => {
+		return dictionary1.reading_0.level(argument0_3, panicSite10);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = Island.u32.decode(input);
+		Island.finish(input);
+		Island.proxyOwned(held2, output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = Island.proxyRead(held2, receiver2);
+		Island.finish(input2);
+		Island.u32.encode(output2, forwarded2(argument0_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Parameter0, Parameter0 | Ref<Parameter0>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	const held2 = Island.proxySlot<Associated0, Associated0 | Ref<Associated0>>(proxies, (get2, set2) => {
+		return ref(get2, set2);
+	}, (reference2) => {
+		return deref(reference2);
+	}, (value2) => {
+		if (dictionary1.Reading_drop !== void 0) {
+			dictionary1.Reading_drop(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, source);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1895", call);
+		const value3 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function readOut<
+	Sourced,
+	Associated0 = unknown
+>(source: Sourced, dictionary1: SourceRecord<Sourced, Associated0>, drop0?: (value: Sourced) => void): Associated0 {
+	const forwarded = (argument0_: Sourced, argument1_: number): Associated0 => {
+		return dictionary1.reading(argument0_, argument1_, panicSite11);
+	};
+	const forwarded2 = (argument0_3: Associated0): number => {
+		return dictionary1.reading_0.level(argument0_3, panicSite11);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = Island.u32.decode(input);
+		Island.finish(input);
+		Island.proxyOwned(held2, output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = Island.proxyRead(held2, receiver2);
+		Island.finish(input2);
+		Island.u32.encode(output2, forwarded2(argument0_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Sourced, Sourced | Ref<Sourced>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	const held2 = Island.proxySlot<Associated0, Associated0 | Ref<Associated0>>(proxies, (get2, set2) => {
+		return ref(get2, set2);
+	}, (reference2) => {
+		return deref(reference2);
+	}, (value2) => {
+		if (dictionary1.Reading_drop !== void 0) {
+			dictionary1.Reading_drop(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, source);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1896", call);
+		const value3 = Island.proxyMoved(held2, answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function labelled<Labels>(value: Labels, prefix: string, dictionary1: LabelledRecord<Labels>, drop0?: (value: Labels) => void): string {
+	const forwarded = (argument0_: Labels): string => {
+		return dictionary1.label(argument0_, panicSite12);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		Island.string.encode(output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Labels, Labels | Ref<Labels>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, value);
+		Island.text.encode(call, prefix);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1897", call);
+		const value3 = Island.string.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type Noted<Held> = {
+	held: Held;
+	note: string;
+};
+export function fmt4<Held>(self: Noted<Held>, f: FormatterType, dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Noted", ["held", "note"], [self.held, self.note], [dictionary1, Str.Debug]);
+}
+export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>, third: Noted<Counted>, dictionary1: TallyRecord<Counted>, drop0?: (value: Counted) => void): [OptionType<Counted>, ResultType<Noted<Counted>, string>] {
+	const forwarded = (argument0_: Counted): number => {
+		return dictionary1.total(argument0_, panicSite13);
+	};
+	const forwarded2 = (argument0_3: Counted | Ref<Counted>, argument1_: number): undefined => {
+		return dictionary1.add(argument0_3, argument1_, panicSite13);
+	};
+	const forwarded3 = (argument0_5: Counted, argument1_3: string): string => {
+		return dictionary1.named(argument0_5, argument1_3, panicSite13);
+	};
+	const forwarded4 = (argument0_7: Counted): bigint => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.intoTotal(argument0_7, panicSite13);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (): Counted => {
+		return dictionary1.zero(panicSite13);
+	};
+	const forwarded6 = (argument0_9: Counted): Counted => {
+		return dictionary1.split(argument0_9, panicSite13);
+	};
+	const forwarded7 = (argument0_11: Counted, argument1_5: Counted): boolean => {
+		return dictionary1.PartialEq.eq(argument0_11, argument1_5, panicSite5);
+	};
+	const forwarded8 = (argument0_13: Counted, argument1_7: Counted): boolean => {
+		return Cmp.ne(dictionary1.PartialEq, argument0_13, argument1_7, panicSite6);
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyRead(held, receiver);
+			Island.finish(input);
+			Island.u32.encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held, receiver2);
+			const argument1_2 = Island.u32.decode(input2);
+			Island.finish(input2);
+			Island.unit.encode(output2, forwarded2(argument0_4, argument1_2));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held, receiver3);
+			const argument1_4 = Island.text.decode(input3);
+			Island.finish(input3);
+			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_8 = Island.proxyMoved(held, receiver4);
+			Island.finish(input4);
+			Island.u64.encode(output4, forwarded4(argument0_8));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			Island.finish(input5);
+			Island.proxyOwned(held, output5, forwarded5());
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_10 = Island.proxyRead(held, receiver6);
+			Island.finish(input6);
+			Island.proxyOwned(held, output6, forwarded6(argument0_10));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_12 = Island.proxyRead(held, receiver7);
+			const argument1_6 = Island.proxyRead(held, input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_12, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_14 = Island.proxyRead(held, receiver8);
+			const argument1_8 = Island.proxyRead(held, input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_14, argument1_8));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Counted, Counted | Ref<Counted>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.of<Noted<Counted>>({
+			encode: (writer, value2) => {
+				held.moving.encode(writer, value2.held);
+				Island.string.encode(writer, value2.note);
+			},
+			decode: (reader) => {
+				return {
+					held: held.moving.decode(reader),
+					note: Island.string.decode(reader)
+				};
+			}
+		}).encode(call, first);
+		Island.of<Noted<Counted>>({
+			encode: (writer2, value3) => {
+				held.reading.encode(writer2, value3.held);
+				Island.string.encode(writer2, value3.note);
+			},
+			decode: (reader2) => {
+				return {
+					held: held.reading.decode(reader2),
+					note: Island.string.decode(reader2)
+				};
+			}
+		}).encode(call, second);
+		Island.of<Noted<Counted>>({
+			encode: (writer4, value5) => {
+				held.moving.encode(writer4, value5.held);
+				Island.string.encode(writer4, value5.note);
+			},
+			decode: (reader4) => {
+				return {
+					held: held.moving.decode(reader4),
+					note: Island.string.decode(reader4)
+				};
+			}
+		}).encode(call, third);
+		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1901", call, (changed) => {
+			assignInPlace(third, Island.of<Noted<Counted>>({
+				encode: (writer3, value4) => {
+					held.moving.encode(writer3, value4.held);
+					Island.string.encode(writer3, value4.note);
+				},
+				decode: (reader3) => {
+					return {
+						held: held.moving.decode(reader3),
+						note: Island.string.decode(reader3)
+					};
+				}
+			}).decode(changed));
+		});
+		const value6 = Island.of<[OptionType<Counted>, ResultType<Noted<Counted>, string>]>({
+			encode: (writer5, value7) => {
+				Island.option(held.moving).encode(writer5, value7[0]);
+				Island.result(Island.of<Noted<Counted>>({
+					encode: (writer6, value8) => {
+						held.moving.encode(writer6, value8.held);
+						Island.string.encode(writer6, value8.note);
+					},
+					decode: (reader6) => {
+						return {
+							held: held.moving.decode(reader6),
+							note: Island.string.decode(reader6)
+						};
+					}
+				}), Island.string).encode(writer5, value7[1]);
+			},
+			decode: (reader5) => {
+				return [Island.option(held.moving).decode(reader5), Island.result(Island.of<Noted<Counted>>({
+					encode: (writer7, value9) => {
+						held.moving.encode(writer7, value9.held);
+						Island.string.encode(writer7, value9.note);
+					},
+					decode: (reader7) => {
+						return {
+							held: held.moving.decode(reader7),
+							note: Island.string.decode(reader7)
+						};
+					}
+				}), Island.string).decode(reader5)];
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value6;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function doubled(wrapped: Noted<number>): Noted<bigint> {
+	const call = Island.begin();
+	islandCodec0.encode(call, wrapped);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1902", call);
+	const value2 = islandCodec1.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function heldAsGiven<Held>(value: Held, drop0?: (value: Held) => void): Held {
+	const proxies = Island.proxies(island, []);
+	const held = Island.proxySlot<Held, Held | Ref<Held>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, value);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1903", call);
+		const value3 = Island.proxyMoved(held, answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function compared<Sought>(wanted: number, sought: Sought, dictionary1: TallyRecord<Sought>, dictionary2: {
+	readonly partialCmp: (left: number, right: Sought, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: number, right: Sought, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: number): undefined;
+}, drop0?: (value: Sought) => void): string {
+	const forwarded = (argument0_: Sought): number => {
+		return dictionary1.total(argument0_, panicSite14);
+	};
+	const forwarded2 = (argument0_3: Sought | Ref<Sought>, argument1_: number): undefined => {
+		return dictionary1.add(argument0_3, argument1_, panicSite14);
+	};
+	const forwarded3 = (argument0_5: Sought, argument1_3: string): string => {
+		return dictionary1.named(argument0_5, argument1_3, panicSite14);
+	};
+	const forwarded4 = (argument0_7: Sought): bigint => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.intoTotal(argument0_7, panicSite14);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (): Sought => {
+		return dictionary1.zero(panicSite14);
+	};
+	const forwarded6 = (argument0_9: Sought): Sought => {
+		return dictionary1.split(argument0_9, panicSite14);
+	};
+	const forwarded7 = (argument0_11: Sought, argument1_5: Sought): boolean => {
+		return dictionary1.PartialEq.eq(argument0_11, argument1_5, panicSite5);
+	};
+	const forwarded8 = (argument0_13: Sought, argument1_7: Sought): boolean => {
+		return Cmp.ne(dictionary1.PartialEq, argument0_13, argument1_7, panicSite6);
+	};
+	const forwarded9 = (argument0_15: number, argument1_9: Sought): OptionType<OrderingType> => {
+		return dictionary2.partialCmp(argument0_15, argument1_9, panicSite15);
+	};
+	const forwarded10 = (argument0_17: number, argument1_11: Sought): boolean => {
+		return Cmp.lt(dictionary2, argument0_17, argument1_11, panicSite16);
+	};
+	const forwarded11 = (argument0_19: number, argument1_13: Sought): boolean => {
+		return Cmp.le(dictionary2, argument0_19, argument1_13, panicSite17);
+	};
+	const forwarded12 = (argument0_21: number, argument1_15: Sought): boolean => {
+		return Cmp.gt(dictionary2, argument0_21, argument1_15, panicSite18);
+	};
+	const forwarded13 = (argument0_23: number, argument1_17: Sought): boolean => {
+		return Cmp.ge(dictionary2, argument0_23, argument1_17, panicSite19);
+	};
+	const forwarded14 = (argument0_25: number, argument1_19: Sought): boolean => {
+		return {
+			...dictionary3,
+			isEq: true
+		}.eq(argument0_25, argument1_19, panicSite5);
+	};
+	const forwarded15 = (argument0_27: number, argument1_21: Sought): boolean => {
+		return Cmp.ne({
+			...dictionary3,
+			isEq: true
+		}, argument0_27, argument1_21, panicSite6);
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyRead(held, receiver);
+			Island.finish(input);
+			Island.u32.encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held, receiver2);
+			const argument1_2 = Island.u32.decode(input2);
+			Island.finish(input2);
+			Island.unit.encode(output2, forwarded2(argument0_4, argument1_2));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held, receiver3);
+			const argument1_4 = Island.text.decode(input3);
+			Island.finish(input3);
+			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_8 = Island.proxyMoved(held, receiver4);
+			Island.finish(input4);
+			Island.u64.encode(output4, forwarded4(argument0_8));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			Island.finish(input5);
+			Island.proxyOwned(held, output5, forwarded5());
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_10 = Island.proxyRead(held, receiver6);
+			Island.finish(input6);
+			Island.proxyOwned(held, output6, forwarded6(argument0_10));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_12 = Island.proxyRead(held, receiver7);
+			const argument1_6 = Island.proxyRead(held, input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_12, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_14 = Island.proxyRead(held, receiver8);
+			const argument1_8 = Island.proxyRead(held, input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_14, argument1_8));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_16 = Island.u32.decode(input9);
+			const argument1_10 = Island.proxyRead(held, input9);
+			Island.finish(input9);
+			Island.option(Island.names<OrderingType>([
+				"Less",
+				"Equal",
+				"Greater"
+			])).encode(output9, forwarded9(argument0_16, argument1_10));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_18 = Island.u32.decode(input10);
+			const argument1_12 = Island.proxyRead(held, input10);
+			Island.finish(input10);
+			Island.bool.encode(output10, forwarded10(argument0_18, argument1_12));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_20 = Island.u32.decode(input11);
+			const argument1_14 = Island.proxyRead(held, input11);
+			Island.finish(input11);
+			Island.bool.encode(output11, forwarded11(argument0_20, argument1_14));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_22 = Island.u32.decode(input12);
+			const argument1_16 = Island.proxyRead(held, input12);
+			Island.finish(input12);
+			Island.bool.encode(output12, forwarded12(argument0_22, argument1_16));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			const argument0_24 = Island.u32.decode(input13);
+			const argument1_18 = Island.proxyRead(held, input13);
+			Island.finish(input13);
+			Island.bool.encode(output13, forwarded13(argument0_24, argument1_18));
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_26 = Island.u32.decode(input14);
+			const argument1_20 = Island.proxyRead(held, input14);
+			Island.finish(input14);
+			Island.bool.encode(output14, forwarded14(argument0_26, argument1_20));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_28 = Island.u32.decode(input15);
+			const argument1_22 = Island.proxyRead(held, input15);
+			Island.finish(input15);
+			Island.bool.encode(output15, forwarded15(argument0_28, argument1_22));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Sought, Sought | Ref<Sought>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.u32.encode(call, wanted);
+		Island.proxyShared(held, call, sought);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1904", call);
+		const value2 = Island.string.decode(answer);
+		Island.finish(answer);
+		return value2;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function mark(self: Coins): number {
+	return 7;
+}
+export function marked<Value>(value: Value, dictionary1: MarkedRecord<Value>, drop0?: (value: Value) => void): number {
+	const forwarded = (argument0_: Value): number => {
+		return dictionary1.mark(argument0_, panicSite20);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		Island.u32.encode(output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Value, Value | Ref<Value>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, value);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1907", call);
+		const value3 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type Tag = {
+	0: string;
+};
+export function eq4<T>(self: Tag, other: T, dictionary1: {
+	"asRef"(value: T): string;
+}, drop0?: (value: T) => void): boolean {
+	const forwarded = (argument0_: T): string => {
+		return dictionary1.asRef(argument0_);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		Island.text.encode(output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<T, T | Ref<T>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		islandCodec2.encode(call, self);
+		Island.proxyShared(held, call, other);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1910", call);
+		const value3 = Island.bool.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type Spelled = {
+	0: string;
+};
+export function asRef(self: Spelled): string {
+	return self[0];
+}
+export type Ranges<Parameter0> = {
+	ranges: [Parameter0, Parameter0][];
+};
+export type Byte = {
+	value: number;
+};
+export type Letter = {
+	value: string;
+};
+export type Classes = {
+	bytes: Ranges<Byte>;
+	letters: Ranges<Letter>;
+};
+export function described(classes: Classes): string {
+	const call = Island.begin();
+	islandCodec7.encode(call, classes);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1918", call);
+	const value10 = Island.string.decode(answer);
+	Island.finish(answer);
+	return value10;
+}
+export function main(): undefined {
+	let second: Coins = {
+		count: 5,
+		label: "second"
+	} satisfies Coins;
+	{
+		let unwound15 = false;
+		try {
+			const third: Coins = {
+				count: 9,
+				label: "third"
+			} satisfies Coins;
+			{
+				let unwound14 = false;
+				try {
+					const first: Coins = {
+						count: 4,
+						label: "first"
+					} satisfies Coins;
+					let live = true;
+					{
+						let unwound13 = false;
+						try {
+							live = false;
+							const half: Coins = combined<Coins>(first, second, third, impl6({
+								...impl2,
+								isEq: false
+							}), dropGlue0);
+							{
+								let unwound12 = false;
+								try {
+									let v!: Arguments;
+									const args: [Coins, Coins] = [half, second] satisfies [Coins, Coins];
+									const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+									v = Fmt.compose([
+										"half: ",
+										", second: ",
+										"\n"
+									], args2, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v);
+									let marks: Marks = { 0: Vec.made([
+										1,
+										2,
+										3
+									] satisfies number[], {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										dropFree: true,
+										name: "u8",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) } satisfies Marks;
+									const other: Marks = { 0: Vec.made([7] satisfies number[], {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										dropFree: true,
+										name: "u8",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) } satisfies Marks;
+									const given: Marks = combined<Marks>({ 0: Vec.made([10] satisfies number[], {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										dropFree: true,
+										name: "u8",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}) } satisfies Marks, marks, other, impl9({
+										...impl8,
+										isEq: false
+									}));
+									let v2!: Arguments;
+									const args3: [Marks, Marks] = [given, marks] satisfies [Marks, Marks];
+									const args4: Argument[] = [Fmt.arg(args3[0], impl7.fmt), Fmt.arg(args3[1], impl7.fmt)] satisfies Argument[];
+									v2 = Fmt.compose([
+										"marks: ",
+										" ",
+										"\n"
+									], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+									let v3!: Arguments;
+									const args5: [string] = [paired<Coins, Marks>(second, marks, impl6({
+										...impl2,
+										isEq: false
+									}), impl9({
+										...impl8,
+										isEq: false
+									}), dropGlue0)] satisfies [string];
+									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose(["", "\n"], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									let v4!: Arguments;
+									const args7: [number] = [checked<Marks>(marks, 300, impl9({
+										...impl8,
+										isEq: false
+									}))] satisfies [number];
+									const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+									v4 = Fmt.compose(["checked: ", "\n"], args8, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v4);
+									const meter: Meter = { base: 4 } satisfies Meter;
+									let v5!: Arguments;
+									const args9: [number] = [surveyed<Meter, Dial>(meter, impl13)] satisfies [number];
+									const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["surveyed: ", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+									const dial: Dial = readOut<Meter, Dial>(meter, impl13);
+									{
+										let unwound11 = false;
+										try {
+											let v6!: Arguments;
+											const args11: [number] = [level(dial)] satisfies [number];
+											const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose(["read out: ", "\n"], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											let v7!: Arguments;
+											const args13: [string] = [labelled<Meter>(meter, "label", impl14)] satisfies [string];
+											const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+											v7 = Fmt.compose(["", "\n"], args14, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v7);
+											const coins: {
+												"call"(arg0: number, arg1: string, caller0?: LocationType, traitCaller?: LocationType): Coins;
+											}["call"] = (count: number, label2: string): Coins => {
+												return {
+													count,
+													label: label2
+												} satisfies Coins;
+											};
+											let kept: Noted<Coins> = {
+												held: coins(2, "kept"),
+												note: "kept"
+											} satisfies Noted<Coins>;
+											{
+												let unwound10 = false;
+												try {
+													const lent: Noted<Coins> = {
+														held: coins(3, "lent"),
+														note: "lent"
+													} satisfies Noted<Coins>;
+													{
+														let unwound9 = false;
+														try {
+															const taken: Noted<Coins> = {
+																held: coins(6, "taken"),
+																note: "taken"
+															} satisfies Noted<Coins>;
+															let live2 = true;
+															{
+																let unwound8 = false;
+																try {
+																	live2 = false;
+																	let moved!: OptionType<Coins>;
+																	let made!: ResultType<Noted<Coins>, string>;
+																	const patternValue = regrouped<Coins>(taken, lent, kept, impl6({
+																		...impl2,
+																		isEq: false
+																	}), dropGlue0);
+																	true && (moved = patternValue[0], true) && (made = patternValue[1], true);
+																	{
+																		let unwound7 = false;
+																		try {
+																			let v8!: Arguments;
+																			const args15: [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>] = [
+																				moved,
+																				made,
+																				kept
+																			] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
+																			const args16: Argument[] = [
+																				Fmt.arg(args15[0], Option.Debug(impl0).fmt),
+																				Fmt.arg(args15[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt),
+																				Fmt.arg(args15[2], impl15<Coins>(impl0, dropGlue0).fmt)
+																			] satisfies Argument[];
+																			v8 = Fmt.compose([
+																				"moved ",
+																				", made ",
+																				", kept ",
+																				"\n"
+																			], args16, [
+																				{
+																					arg: 0,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 1,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				},
+																				{
+																					arg: 2,
+																					fill: " ",
+																					align: null,
+																					sign: null,
+																					alternate: false,
+																					zeroPad: false,
+																					width: null,
+																					precision: null,
+																					debugHex: null
+																				}
+																			]);
+																			print(v8);
+																			const empty: Noted<Coins> = {
+																				held: coins(0, "empty"),
+																				note: "empty"
+																			} satisfies Noted<Coins>;
+																			let live3 = true;
+																			{
+																				let unwound6 = false;
+																				try {
+																					live3 = false;
+																					let none!: OptionType<Coins>;
+																					let refused!: ResultType<Noted<Coins>, string>;
+																					const patternValue2 = regrouped<Coins>(empty, lent, kept, impl6({
+																						...impl2,
+																						isEq: false
+																					}), dropGlue0);
+																					true && (none = patternValue2[0], true) && (refused = patternValue2[1], true);
+																					{
+																						let unwound5 = false;
+																						try {
+																							let v9!: Arguments;
+																							const args17: [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>] = [
+																								none,
+																								refused,
+																								kept
+																							] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
+																							const args18: Argument[] = [
+																								Fmt.arg(args17[0], Option.Debug(impl0).fmt),
+																								Fmt.arg(args17[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt),
+																								Fmt.arg(args17[2], impl15<Coins>(impl0, dropGlue0).fmt)
+																							] satisfies Argument[];
+																							v9 = Fmt.compose([
+																								"none ",
+																								", refused ",
+																								", kept ",
+																								"\n"
+																							], args18, [
+																								{
+																									arg: 0,
+																									fill: " ",
+																									align: null,
+																									sign: null,
+																									alternate: false,
+																									zeroPad: false,
+																									width: null,
+																									precision: null,
+																									debugHex: null
+																								},
+																								{
+																									arg: 1,
+																									fill: " ",
+																									align: null,
+																									sign: null,
+																									alternate: false,
+																									zeroPad: false,
+																									width: null,
+																									precision: null,
+																									debugHex: null
+																								},
+																								{
+																									arg: 2,
+																									fill: " ",
+																									align: null,
+																									sign: null,
+																									alternate: false,
+																									zeroPad: false,
+																									width: null,
+																									precision: null,
+																									debugHex: null
+																								}
+																							]);
+																							print(v9);
+																							let tmp!: Coins | undefined;
+																							{
+																								let unwound = false;
+																								try {
+																									let v10!: Arguments;
+																									const t: Coins = coins(5, "five");
+																									tmp = t;
+																									const args19: [string] = [compared<Coins>(3, t, impl6({
+																										...impl2,
+																										isEq: false
+																									}), impl5, {
+																										...impl4,
+																										isEq: true
+																									}, dropGlue0)] satisfies [string];
+																									const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+																									v10 = Fmt.compose(["compared: ", "\n"], args20, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v10);
+																								} catch (thrown) {
+																									unwound = true;
+																									unwinding(thrown, () => {
+																										if (tmp !== void 0) {
+																											dropGlue0(tmp);
+																										}
+																									});
+																									throw thrown;
+																								} finally {
+																									if (!unwound) {
+																										if (tmp !== void 0) {
+																											dropGlue0(tmp);
+																										}
+																									}
+																								}
+																							}
+																							let tmp2!: Coins | undefined;
+																							{
+																								let unwound2 = false;
+																								try {
+																									let v11!: Arguments;
+																									const t2: Coins = coins(5, "same");
+																									tmp2 = t2;
+																									const args21: [string] = [compared<Coins>(5, t2, impl6({
+																										...impl2,
+																										isEq: false
+																									}), impl5, {
+																										...impl4,
+																										isEq: true
+																									}, dropGlue0)] satisfies [string];
+																									const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+																									v11 = Fmt.compose(["compared: ", "\n"], args22, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v11);
+																								} catch (thrown2) {
+																									unwound2 = true;
+																									unwinding(thrown2, () => {
+																										if (tmp2 !== void 0) {
+																											dropGlue0(tmp2);
+																										}
+																									});
+																									throw thrown2;
+																								} finally {
+																									if (!unwound2) {
+																										if (tmp2 !== void 0) {
+																											dropGlue0(tmp2);
+																										}
+																									}
+																								}
+																							}
+																							let tmp3!: Coins | undefined;
+																							{
+																								let unwound3 = false;
+																								try {
+																									let v12!: Arguments;
+																									const t3: Coins = heldAsGiven<Coins>(coins(8, "whole"), dropGlue0);
+																									tmp3 = t3;
+																									const args23: [Coins] = [t3] satisfies [Coins];
+																									const args24: Argument[] = [Fmt.arg(args23[0], impl0.fmt)] satisfies Argument[];
+																									v12 = Fmt.compose(["held as given: ", "\n"], args24, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v12);
+																								} catch (thrown3) {
+																									unwound3 = true;
+																									unwinding(thrown3, () => {
+																										if (tmp3 !== void 0) {
+																											dropGlue0(tmp3);
+																										}
+																									});
+																									throw thrown3;
+																								} finally {
+																									if (!unwound3) {
+																										if (tmp3 !== void 0) {
+																											dropGlue0(tmp3);
+																										}
+																									}
+																								}
+																							}
+																							let tmp4!: Coins | undefined;
+																							{
+																								let unwound4 = false;
+																								try {
+																									let v13!: Arguments;
+																									const t4: Coins = coins(1, "marked");
+																									tmp4 = t4;
+																									const args25: [number] = [marked<Coins>(t4, impl16, dropGlue0)] satisfies [number];
+																									const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt)] satisfies Argument[];
+																									v13 = Fmt.compose(["marked: ", "\n"], args26, [{
+																										arg: 0,
+																										fill: " ",
+																										align: null,
+																										sign: null,
+																										alternate: false,
+																										zeroPad: false,
+																										width: null,
+																										precision: null,
+																										debugHex: null
+																									}]);
+																									print(v13);
+																								} catch (thrown4) {
+																									unwound4 = true;
+																									unwinding(thrown4, () => {
+																										if (tmp4 !== void 0) {
+																											dropGlue0(tmp4);
+																										}
+																									});
+																									throw thrown4;
+																								} finally {
+																									if (!unwound4) {
+																										if (tmp4 !== void 0) {
+																											dropGlue0(tmp4);
+																										}
+																									}
+																								}
+																							}
+																							let v14!: Arguments;
+																							const args27: [Noted<bigint>] = [doubled({
+																								held: 21,
+																								note: "half"
+																							} satisfies Noted<number>)] satisfies [Noted<bigint>];
+																							const args28: Argument[] = [Fmt.arg(args27[0], impl15<bigint>(U64.Debug).fmt)] satisfies Argument[];
+																							v14 = Fmt.compose(["", "\n"], args28, [{
+																								arg: 0,
+																								fill: " ",
+																								align: null,
+																								sign: null,
+																								alternate: false,
+																								zeroPad: false,
+																								width: null,
+																								precision: null,
+																								debugHex: null
+																							}]);
+																							print(v14);
+																							return;
+																						} catch (thrown5) {
+																							unwound5 = true;
+																							unwinding(thrown5, () => {
+																								let failure!: unknown;
+																								try {
+																									dropGlue1(refused);
+																								} catch (error) {
+																									failure = continued(failure, error);
+																								}
+																								try {
+																									dropGlue3(none);
+																								} catch (error2) {
+																									failure = continued(failure, error2);
+																								}
+																								if (failure !== void 0) {
+																									throw continueUnwinding(failure);
+																								}
+																							});
+																							throw thrown5;
+																						} finally {
+																							if (!unwound5) {
+																								let failure!: unknown;
+																								try {
+																									dropGlue1(refused);
+																								} catch (error) {
+																									failure = continued(failure, error);
+																								}
+																								try {
+																									dropGlue3(none);
+																								} catch (error2) {
+																									failure = continued(failure, error2);
+																								}
+																								if (failure !== void 0) {
+																									throw continueUnwinding(failure);
+																								}
+																							}
+																						}
+																					}
+																				} catch (thrown6) {
+																					unwound6 = true;
+																					unwinding(thrown6, () => {
+																						if (live3) {
+																							dropGlue2(empty);
+																						}
+																					});
+																					throw thrown6;
+																				} finally {
+																					if (!unwound6) {
+																						if (live3) {
+																							dropGlue2(empty);
+																						}
+																					}
+																				}
+																			}
+																		} catch (thrown7) {
+																			unwound7 = true;
+																			unwinding(thrown7, () => {
+																				let failure2!: unknown;
+																				try {
+																					dropGlue1(made);
+																				} catch (error3) {
+																					failure2 = continued(failure2, error3);
+																				}
+																				try {
+																					dropGlue3(moved);
+																				} catch (error4) {
+																					failure2 = continued(failure2, error4);
+																				}
+																				if (failure2 !== void 0) {
+																					throw continueUnwinding(failure2);
+																				}
+																			});
+																			throw thrown7;
+																		} finally {
+																			if (!unwound7) {
+																				let failure2!: unknown;
+																				try {
+																					dropGlue1(made);
+																				} catch (error3) {
+																					failure2 = continued(failure2, error3);
+																				}
+																				try {
+																					dropGlue3(moved);
+																				} catch (error4) {
+																					failure2 = continued(failure2, error4);
+																				}
+																				if (failure2 !== void 0) {
+																					throw continueUnwinding(failure2);
+																				}
+																			}
+																		}
+																	}
+																} catch (thrown8) {
+																	unwound8 = true;
+																	unwinding(thrown8, () => {
+																		if (live2) {
+																			dropGlue2(taken);
+																		}
+																	});
+																	throw thrown8;
+																} finally {
+																	if (!unwound8) {
+																		if (live2) {
+																			dropGlue2(taken);
+																		}
+																	}
+																}
+															}
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																dropGlue2(lent);
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																dropGlue2(lent);
+															}
+														}
+													}
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
+														dropGlue2(kept);
+													});
+													throw thrown10;
+												} finally {
+													if (!unwound10) {
+														dropGlue2(kept);
+													}
+												}
+											}
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												dropGlue4(dial);
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												dropGlue4(dial);
+											}
+										}
+									}
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
+										dropGlue0(half);
+									});
+									throw thrown12;
+								} finally {
+									if (!unwound12) {
+										dropGlue0(half);
+									}
+								}
+							}
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
+								if (live) {
+									dropGlue0(first);
+								}
+							});
+							throw thrown13;
+						} finally {
+							if (!unwound13) {
+								if (live) {
+									dropGlue0(first);
+								}
+							}
+						}
+					}
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
+						dropGlue0(third);
+					});
+					throw thrown14;
+				} finally {
+					if (!unwound14) {
+						dropGlue0(third);
+					}
+				}
+			}
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
+				dropGlue0(second);
+			});
+			throw thrown15;
+		} finally {
+			if (!unwound15) {
+				dropGlue0(second);
+			}
+		}
+	}
+}
+export function panicCaseProgramPanicsInAProxiedMethod(): undefined {
+	let coins: Coins = {
+		count: 4294967295,
+		label: "full"
+	} satisfies Coins;
+	{
+		let unwound = false;
+		try {
+			checked<Coins>(coins, 1, impl6({
+				...impl2,
+				isEq: false
+			}), dropGlue0);
+			const tag: Tag = { 0: "alpha" } satisfies Tag;
+			let v!: Arguments;
+			const args: [boolean, boolean, boolean] = [
+				eq4<string>(tag, "alpha", { asRef: (value: string) => {
+					return value;
+				} }),
+				eq4<string>(tag, "beta", { asRef: (value: string) => {
+					return value;
+				} }),
+				eq4<Spelled>(tag, { 0: "alpha" } satisfies Spelled, impl18)
+			] satisfies [boolean, boolean, boolean];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Bool.Display.fmt),
+				Fmt.arg(args[1], Bool.Display.fmt),
+				Fmt.arg(args[2], Bool.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+			const classes: Classes = {
+				bytes: { ranges: Vec.made([[{ value: 1 } satisfies Byte, { value: 9 } satisfies Byte] satisfies [Byte, Byte]] satisfies [Byte, Byte][], {
+					size: 2,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "(testground_islands::crossed_generics::Byte, testground_islands::crossed_generics::Byte)",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) } satisfies Ranges<Byte>,
+				letters: { ranges: Vec.made([[{ value: "a" } satisfies Letter, { value: "f" } satisfies Letter] satisfies [Letter, Letter], [{ value: "x" } satisfies Letter, { value: "z" } satisfies Letter] satisfies [Letter, Letter]] satisfies [Letter, Letter][], {
+					size: 8,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "(testground_islands::crossed_generics::Letter, testground_islands::crossed_generics::Letter)",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) } satisfies Ranges<Letter>
+			} satisfies Classes;
+			let v2!: Arguments;
+			const args3: [string] = [described(classes)] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(coins);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(coins);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Coins, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Coins, arg1: Coins, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl4 = { eq: (arg0: number, arg1: Coins, _at?: LocationType): boolean => {
+	return eq2(arg0, arg1);
+} };
+export const impl5 = { partialCmp: (arg0: number, arg1: Coins, _at?: LocationType): OptionType<OrderingType> => {
+	return partialCmp(arg0, arg1);
+} };
+export function impl6(supertrait0: {
+	readonly eq: (left: Coins, right: Coins, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Coins): undefined;
+}): {
+	"total"(arg0: Coins, caller0?: LocationType): number;
+	"add"(arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined;
+	"named"(arg0: Coins, arg1: string, caller0?: LocationType): string;
+	"intoTotal"(arg0: Coins, caller0?: LocationType): bigint;
+	"zero"(caller0?: LocationType): Coins;
+	"split"(arg0: Coins, caller0?: LocationType): Coins;
+	readonly PartialEq: {
+		readonly eq: (left: Coins, right: Coins, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Coins): undefined;
+	};
+} {
+	const record = {
+		total: (arg0: Coins, caller0?: LocationType): number => {
+			return total(arg0);
+		},
+		add: (arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined => {
+			return add(deref(arg0), arg1);
+		},
+		named: (arg0: Coins, arg1: string, caller0?: LocationType): string => {
+			return named(arg0, arg1);
+		},
+		intoTotal: (arg0: Coins, caller0?: LocationType): bigint => {
+			return intoTotal(arg0);
+		},
+		zero: (caller0?: LocationType): Coins => {
+			return zero();
+		},
+		split: (arg0: Coins, caller0?: LocationType): Coins => {
+			return split(arg0);
+		},
+		PartialEq: supertrait0
+	};
+	return record;
+}
+export const impl7 = { fmt: (arg0: Marks, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl8 = {
+	eq: (arg0: Marks, arg1: Marks, _at?: LocationType): boolean => {
+		return eq3(arg0, arg1);
+	},
+	ne: (arg0: Marks, arg1: Marks, _at?: LocationType): boolean => {
+		return ne(arg0, arg1);
+	}
+};
+export function impl9(supertrait0: {
+	readonly eq: (left: Marks, right: Marks, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Marks): undefined;
+}): {
+	"total"(arg0: Marks, caller0?: LocationType): number;
+	"add"(arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined;
+	"named"(arg0: Marks, arg1: string, caller0?: LocationType): string;
+	"intoTotal"(arg0: Marks, caller0?: LocationType): bigint;
+	"zero"(caller0?: LocationType): Marks;
+	"split"(arg0: Marks, caller0?: LocationType): Marks;
+	readonly PartialEq: {
+		readonly eq: (left: Marks, right: Marks, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Marks): undefined;
+	};
+} {
+	const record2 = {
+		total: (arg0: Marks, caller0?: LocationType): number => {
+			return total2(arg0);
+		},
+		add: (arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined => {
+			return add2(deref(arg0), arg1);
+		},
+		named: (arg0: Marks, arg1: string, caller0?: LocationType): string => {
+			return named2(arg0, arg1);
+		},
+		intoTotal: (arg0: Marks, caller0?: LocationType): bigint => {
+			return intoTotal2(arg0);
+		},
+		zero: (caller0?: LocationType): Marks => {
+			return zero2();
+		},
+		split: (arg0: Marks, caller0?: LocationType): Marks => {
+			return split2(arg0);
+		},
+		PartialEq: supertrait0
+	};
+	return record2;
+}
+export const impl10 = { fmt: (arg0: Dial, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl12 = { level: (arg0: Dial, caller0?: LocationType): number => {
+	return level(arg0);
+} };
+export const impl13 = {
+	reading: (arg0: Meter, arg1: number, caller0?: LocationType): Dial => {
+		return reading(arg0, arg1);
+	},
+	Reading_drop: dropGlue4,
+	reading_0: impl12
+};
+export const impl14 = { label: (arg0: Meter, caller0?: LocationType): string => {
+	return label(arg0);
+} };
+export function impl15<Held>(dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): {
+	"fmt"(value: Noted<Held>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Noted<Held>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt4<Held>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export const impl16 = { mark: (arg0: Coins, caller0?: LocationType): number => {
+	return mark(arg0);
+} };
+export function impl17<T>(dictionary1: {
+	"asRef"(value: T): string;
+}, drop0?: (value: T) => void): {
+	readonly eq: (left: Tag, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Tag): undefined;
+} {
+	const record4 = { eq: (arg0: Tag, arg1: T, _at?: LocationType): boolean => {
+		return eq4<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record4;
+}
+export const impl18 = { asRef: (arg0: Spelled): string => {
+	return asRef(arg0);
+} };

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { Isize, U8, U32, U64, Usize, IntegerCrossing, Str, Fmt, print, Vec, panicLiteral, Result, Range, Discriminant, RangeTo, Layouts, Location } from "@rydshift/mirror";
@@ -49,6 +49,7 @@ function size(kind: number): number {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -61,6 +62,7 @@ function size(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -73,6 +75,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -85,6 +88,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -97,6 +101,7 @@ function size(kind: number): number {
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -109,6 +114,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -121,6 +127,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -139,6 +146,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -157,6 +165,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -169,6 +178,7 @@ function size(kind: number): number {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "()",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -181,6 +191,7 @@ function size(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 7]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -193,6 +204,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -205,6 +217,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u64, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -223,6 +236,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Record",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -235,6 +249,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Reordered",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -253,6 +268,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Nested",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -271,6 +287,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -302,6 +319,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -326,6 +344,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<bool>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -350,6 +369,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<char>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -368,6 +388,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<core::num::nonzero::NonZero<u32>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -392,6 +413,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "[fixtures_islands::island_layouts::Record; 3]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -417,6 +439,7 @@ function alignment(kind: number): number {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -429,6 +452,7 @@ function alignment(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -441,6 +465,7 @@ function alignment(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -453,6 +478,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -465,6 +491,7 @@ function alignment(kind: number): number {
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -477,6 +504,7 @@ function alignment(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -489,6 +517,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -507,6 +536,7 @@ function alignment(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Record",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -519,6 +549,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Reordered",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -537,6 +568,7 @@ function alignment(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures_islands::island_layouts::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -562,6 +594,7 @@ function alignment(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 7]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -580,6 +613,7 @@ function alignment(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u64>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -660,6 +694,7 @@ function ofValues(count: number): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -668,6 +703,7 @@ function ofValues(count: number): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -682,6 +718,7 @@ function ofValues(count: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_islands::island_layouts::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -691,6 +728,7 @@ function ofValues(count: number): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -699,6 +737,7 @@ function ofValues(count: number): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -713,6 +752,7 @@ function ofValues(count: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_islands::island_layouts::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -731,6 +771,7 @@ function asALayout(elements: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_islands::island_layouts::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -740,6 +781,7 @@ function asALayout(elements: number): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -807,6 +849,7 @@ function held(): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, print, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/partial_moves.rs", 165, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -61,12 +61,12 @@ function dropGlue3(value: [Noisy, Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue4(value: Option<Noisy>): void {
+function dropGlue4(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue5(value: Result<Noisy, Noisy>): void {
+function dropGlue5(value: ResultType<Noisy, Noisy>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {
@@ -779,7 +779,7 @@ function patternWhole(): undefined {
 		}
 	}
 }
-function matchOption(slot: Option<Noisy>): undefined {
+function matchOption(slot: OptionType<Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -854,7 +854,7 @@ function matchOption(slot: Option<Noisy>): undefined {
 		}
 	}
 }
-function matchResult(result: Result<Noisy, Noisy>): undefined {
+function matchResult(result: ResultType<Noisy, Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -1034,7 +1034,7 @@ function matchEnum(slot: Slot): undefined {
 		}
 	}
 }
-function ifLet(slot: Option<Noisy>): undefined {
+function ifLet(slot: OptionType<Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;

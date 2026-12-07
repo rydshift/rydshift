@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, Ordering, Discriminant, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, OrderingType, FmtErrorType, BTreeMapType, BTreeSetType, BTreeEntryType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/btree_order.rs", 25, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/btree_order.rs", 58, 21);
 const panicSite2 = Location.at("tooling/fixtures/src/btree_order.rs", 61, 13);
@@ -29,12 +29,12 @@ function dropGlue0(value: Key): void {
 function dropGlue1(value: Value): void {
 	drop_2(value);
 }
-function dropGlue2(value: Option<Value>): void {
+function dropGlue2(value: OptionType<Value>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: BTreeMap<Key, Value>): void {
+function dropGlue3(value: BTreeMapType<Key, Value>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
@@ -52,12 +52,12 @@ function dropGlue3(value: BTreeMap<Key, Value>): void {
 		}
 	});
 }
-function dropGlue4(value: BTreeEntry<Key, Value>): void {
+function dropGlue4(value: BTreeEntryType<Key, Value>): void {
 	BTreeMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue5(value: BTreeSet<Key>): void {
+function dropGlue5(value: BTreeSetType<Key>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
@@ -106,7 +106,7 @@ const Key = { make: function(key: number, id: number): Key {
 		id
 	} satisfies Key;
 } };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Key", ["key", "id"], [self.key, self.id], [U32.Debug, U32.Debug]);
 }
 export function eq(self: Key, other: Key): boolean {
@@ -115,7 +115,7 @@ export function eq(self: Key, other: Key): boolean {
 		isEq: true
 	}.eq(cmp(self, other), Ordering.Equal);
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
@@ -180,7 +180,7 @@ export function drop(self: Key): undefined {
 type Value = {
 	0: number;
 };
-export function fmt2(self: Value, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Value, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
 }
 export function drop_2(self: Value): undefined {
@@ -204,7 +204,7 @@ export function drop_2(self: Value): undefined {
 	}
 }
 function counted<Parameter0 extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(label: string, run: Parameter0, drop0?: (value: Parameter0) => void): undefined {
 	let live = true;
 	{
@@ -292,13 +292,14 @@ function scrambled(count: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function filled(count: number): BTreeMap<Key, Value> {
-	let map: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+function filled(count: number): BTreeMapType<Key, Value> {
+	let map: BTreeMapType<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMapType<Key, Value>;
 	let live = true;
 	{
 		let unwound3 = false;
@@ -314,11 +315,11 @@ function filled(count: number): BTreeMap<Key, Value> {
 				const patternValue = item2;
 				true && (id = patternValue[0], true) && (key = patternValue[1], true);
 				const id2: number = Result.unwrapOr(U32.tryCast(id, "usize"), 4294967295);
-				let tmp!: Option<Value> | undefined;
+				let tmp!: OptionType<Value> | undefined;
 				{
 					let unwound2 = false;
 					try {
-						const s: BTreeMap<Key, Value> = map;
+						const s: BTreeMapType<Key, Value> = map;
 						const held: Key = Key.make(key, id2);
 						let s2!: Value;
 						let live2 = true;
@@ -343,7 +344,7 @@ function filled(count: number): BTreeMap<Key, Value> {
 								}
 							}
 						}
-						const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+						const t: OptionType<Value> = BTreeMap.insert(s, held, s2, {
 							key: dropGlue0,
 							value: dropGlue1
 						});
@@ -385,32 +386,32 @@ function filled(count: number): BTreeMap<Key, Value> {
 	}
 }
 export function main(): undefined {
-	let map: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+	let map: BTreeMapType<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMapType<Key, Value>;
 	{
 		let unwound27 = false;
 		try {
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("inserts", (): undefined => {
-				const old: BTreeMap<Key, Value> = map;
+				const old: BTreeMapType<Key, Value> = map;
 				map = filled(300);
 				dropGlue3(old);
 				return;
 			});
 			const make2 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
-					const s2: Range<number> = Range.new<number>(0, 50);
+					const s2: RangeType<number> = Range.new<number>(0, 50);
 					const make = (): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						return Closure.remade((key: number): boolean => {
 							let tmp!: Key | undefined;
 							{
 								let unwound = false;
 								try {
-									const s: BTreeMap<Key, Value> = map;
+									const s: BTreeMapType<Key, Value> = map;
 									const t: Key = Key.make(U32.mul(key, 20, panicSite5), 0);
 									tmp = t;
 									return BTreeMap.containsKeyBorrowed(s, t, { borrow: (value: Key) => {
@@ -433,7 +434,7 @@ export function main(): undefined {
 								}
 							}
 						}, (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 							return make();
@@ -457,29 +458,29 @@ export function main(): undefined {
 					print(v);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make2();
 				});
 			};
 			counted<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("gets", make2());
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("removals", (): undefined => {
 				loop: for (const item of scrambled(120)) {
 					const key2: number = item;
 					let tmp2!: Key | undefined;
-					let tmp3!: Option<Value> | undefined;
+					let tmp3!: OptionType<Value> | undefined;
 					{
 						let unwound2 = false;
 						try {
-							const s3: BTreeMap<Key, Value> = map;
+							const s3: BTreeMapType<Key, Value> = map;
 							const t2: Key = Key.make(key2, 0);
 							tmp2 = t2;
-							const t3: Option<Value> = BTreeMap.removeBorrowed(s3, t2, { borrow: (value: Key) => {
+							const t3: OptionType<Value> = BTreeMap.removeBorrowed(s3, t2, { borrow: (value: Key) => {
 								return value;
 							} }, impl5, {
 								key: dropGlue0,
@@ -551,10 +552,10 @@ export function main(): undefined {
 				return;
 			});
 			const make3 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
-					const s5: BTreeMap<Key, Value> = map;
+					const s5: BTreeMapType<Key, Value> = map;
 					const held: Key = Key.make(100, 0);
 					let s4!: Key;
 					let live = true;
@@ -592,12 +593,13 @@ export function main(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v3!: Arguments;
-					const args5: [number | bigint, Option<number>] = [IntegerCrossing.wideHybrid(Vec.len(keys)), Vec.first(keys)] satisfies [number | bigint, Option<number>];
+					const args5: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(Vec.len(keys)), Vec.first(keys)] satisfies [number | bigint, OptionType<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"",
@@ -627,24 +629,24 @@ export function main(): undefined {
 					print(v3);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made3: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make3();
 				});
 			};
 			counted<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("range", make3());
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("split", (): undefined => {
-				let v4!: BTreeMap<Key, Value>;
+				let v4!: BTreeMapType<Key, Value>;
 				let tmp4!: Key | undefined;
 				{
 					let unwound4 = false;
 					try {
-						const s6: BTreeMap<Key, Value> = map;
+						const s6: BTreeMapType<Key, Value> = map;
 						const t4: Key = Key.make(500, 0);
 						tmp4 = t4;
 						v4 = BTreeMap.splitOff(s6, t4);
@@ -664,7 +666,7 @@ export function main(): undefined {
 						}
 					}
 				}
-				const upper: BTreeMap<Key, Value> = v4;
+				const upper: BTreeMapType<Key, Value> = v4;
 				{
 					let unwound6 = false;
 					try {
@@ -697,12 +699,12 @@ export function main(): undefined {
 							debugHex: null
 						}]);
 						print(v5);
-						let tmp5!: BTreeMap<Key, Value> | undefined;
+						let tmp5!: BTreeMapType<Key, Value> | undefined;
 						{
 							let unwound5 = false;
 							try {
-								const s7: BTreeMap<Key, Value> = map;
-								const t5: BTreeMap<Key, Value> = filled(40);
+								const s7: BTreeMapType<Key, Value> = map;
+								const t5: BTreeMapType<Key, Value> = filled(40);
 								tmp5 = t5;
 								BTreeMap.append(s7, t5, {
 									key: dropGlue0,
@@ -754,7 +756,7 @@ export function main(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("retain", (): undefined => {
 				BTreeMap.retainValue(map, (key4: Key, _: Value): boolean => {
 					return U32.rem(key4.key, 3, panicSite7) !== 0;
@@ -780,9 +782,9 @@ export function main(): undefined {
 				return;
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("collected", (): undefined => {
-				const built: BTreeMap<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(scrambled(90), void 0, "positional"), (key5: number): [Key, Value] => {
+				const built: BTreeMapType<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(scrambled(90), void 0, "positional"), (key5: number): [Key, Value] => {
 					const held2: Key = Key.make(U32.rem(key5, 40, panicSite8), key5);
 					let s8!: Value;
 					let live2 = true;
@@ -816,6 +818,7 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "(fixtures::btree_order::Key, fixtures::btree_order::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -855,15 +858,15 @@ export function main(): undefined {
 					}
 				}
 			});
-			let small: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+			let small: BTreeMapType<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMapType<Key, Value>;
 			{
 				let unwound26 = false;
 				try {
-					let tmp6!: Option<Value> | undefined;
+					let tmp6!: OptionType<Value> | undefined;
 					{
 						let unwound10 = false;
 						try {
-							const s9: BTreeMap<Key, Value> = small;
+							const s9: BTreeMapType<Key, Value> = small;
 							const held3: Key = Key.make(1, 1001);
 							let s10!: Value;
 							let live3 = true;
@@ -888,7 +891,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t6: Option<Value> = BTreeMap.insert(s9, held3, s10, {
+							const t6: OptionType<Value> = BTreeMap.insert(s9, held3, s10, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -909,11 +912,11 @@ export function main(): undefined {
 							}
 						}
 					}
-					let tmp7!: Option<Value> | undefined;
+					let tmp7!: OptionType<Value> | undefined;
 					{
 						let unwound12 = false;
 						try {
-							const s11: BTreeMap<Key, Value> = small;
+							const s11: BTreeMapType<Key, Value> = small;
 							const held4: Key = Key.make(2, 1002);
 							let s12!: Value;
 							let live4 = true;
@@ -938,7 +941,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const t7: Option<Value> = BTreeMap.insert(s11, held4, s12, {
+							const t7: OptionType<Value> = BTreeMap.insert(s11, held4, s12, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -960,7 +963,7 @@ export function main(): undefined {
 						}
 					}
 					let v9!: Arguments;
-					const held5: BTreeEntry<Key, Value> = BTreeMap.entry(small, Key.make(1, 1003), dropGlue0);
+					const held5: BTreeEntryType<Key, Value> = BTreeMap.entry(small, Key.make(1, 1003), dropGlue0);
 					let s13!: Value;
 					let live5 = true;
 					{
@@ -999,7 +1002,7 @@ export function main(): undefined {
 					}]);
 					print(v9);
 					let v10!: Arguments;
-					const s14: BTreeMap<Key, Value> = small;
+					const s14: BTreeMapType<Key, Value> = small;
 					const held6: Key = Key.make(2, 1005);
 					let s15!: Value;
 					let live6 = true;
@@ -1024,12 +1027,12 @@ export function main(): undefined {
 							}
 						}
 					}
-					const held7: Option<Value> = BTreeMap.insert(s14, held6, s15, {
+					const held7: OptionType<Value> = BTreeMap.insert(s14, held6, s15, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s16!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live7 = true;
 					{
@@ -1070,7 +1073,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const args17: [Option<number>] = [Option.map(held7, s16)] satisfies [Option<number>];
+					const args17: [OptionType<number>] = [Option.map(held7, s16)] satisfies [OptionType<number>];
 					const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v10 = Fmt.compose(["insert ", "\n"], args18, [{
 						arg: 0,
@@ -1089,17 +1092,17 @@ export function main(): undefined {
 						let unwound19 = false;
 						try {
 							let v11!: Arguments;
-							const s17: BTreeMap<Key, Value> = small;
+							const s17: BTreeMapType<Key, Value> = small;
 							const t8: Key = Key.make(1, 0);
 							tmp8 = t8;
-							const held8: Option<Value> = BTreeMap.removeBorrowed(s17, t8, { borrow: (value: Key) => {
+							const held8: OptionType<Value> = BTreeMap.removeBorrowed(s17, t8, { borrow: (value: Key) => {
 								return value;
 							} }, impl5, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
 							let s18!: {
-								"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live8 = true;
 							{
@@ -1140,7 +1143,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const args19: [Option<number>] = [Option.map(held8, s18)] satisfies [Option<number>];
+							const args19: [OptionType<number>] = [Option.map(held8, s18)] satisfies [OptionType<number>];
 							const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v11 = Fmt.compose(["removed ", "\n"], args20, [{
 								arg: 0,
@@ -1171,7 +1174,7 @@ export function main(): undefined {
 						}
 					}
 					let v12!: Arguments;
-					const s19: BTreeMap<Key, Value> = small;
+					const s19: BTreeMapType<Key, Value> = small;
 					const held9: Key = Key.make(3, 1007);
 					let s20!: Value;
 					let live9 = true;
@@ -1196,12 +1199,12 @@ export function main(): undefined {
 							}
 						}
 					}
-					const held10: Option<Value> = BTreeMap.insert(s19, held9, s20, {
+					const held10: OptionType<Value> = BTreeMap.insert(s19, held9, s20, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s21!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live10 = true;
 					{
@@ -1242,7 +1245,7 @@ export function main(): undefined {
 							}
 						}
 					}
-					const args21: [Option<number>] = [Option.map(held10, s21)] satisfies [Option<number>];
+					const args21: [OptionType<number>] = [Option.map(held10, s21)] satisfies [OptionType<number>];
 					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v12 = Fmt.compose(["inserted ", "\n"], args22, [{
 						arg: 0,
@@ -1256,7 +1259,7 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v12);
-					let set: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(200), void 0, "positional"), (key6: number): Key => {
+					let set: BTreeSetType<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(200), void 0, "positional"), (key6: number): Key => {
 						return Key.make(key6, key6);
 					}), impl5, impl4, {
 						...impl2,
@@ -1266,6 +1269,7 @@ export function main(): undefined {
 						align: 4,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "fixtures::btree_order::Key",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1273,7 +1277,7 @@ export function main(): undefined {
 					{
 						let unwound25 = false;
 						try {
-							const other: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (key7: number): Key => {
+							const other: BTreeSetType<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (key7: number): Key => {
 								return Key.make(U32.add(key7, 5, panicSite9), key7);
 							}), impl5, impl4, {
 								...impl2,
@@ -1283,6 +1287,7 @@ export function main(): undefined {
 								align: 4,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::btree_order::Key",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1291,7 +1296,7 @@ export function main(): undefined {
 								let unwound24 = false;
 								try {
 									const make4 = (): Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]> => {
 										return Closure.remade((): undefined => {
 											let v13!: Arguments;
@@ -1385,24 +1390,24 @@ export function main(): undefined {
 											print(v17);
 											return;
 										}, (): Remade<{
-											"call"(caller0?: Location, traitCaller?: Location): undefined;
+											"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 										}["call"]> => {
 											const made4: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 											return make4();
 										});
 									};
 									counted<Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>>("set operations", make4());
 									counted<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>("set changes", (): undefined => {
 										BTreeSet.insert(set, Key.make(7, 7), dropGlue0);
 										let tmp9!: Key | undefined;
 										{
 											let unwound23 = false;
 											try {
-												const s22: BTreeSet<Key> = set;
+												const s22: BTreeSetType<Key> = set;
 												const t9: Key = Key.make(0, 0);
 												tmp9 = t9;
 												BTreeSet.removeBorrowed(s22, t9, { borrow: (value: Key) => {
@@ -1425,9 +1430,9 @@ export function main(): undefined {
 											}
 										}
 										let v18!: Arguments;
-										const args33: [number | bigint, Option<number>] = [IntegerCrossing.wideHybrid(BTreeSet.len(set)), Option.map(BTreeSet.first(set), (key8: Key): number => {
+										const args33: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(BTreeSet.len(set)), Option.map(BTreeSet.first(set), (key8: Key): number => {
 											return key8.key;
-										})] satisfies [number | bigint, Option<number>];
+										})] satisfies [number | bigint, OptionType<number>];
 										const args34: Argument[] = [Fmt.arg(args33[0], Usize.Display.fmt), Fmt.arg(args33[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 										v18 = Fmt.compose([
 											"set ",
@@ -1508,15 +1513,15 @@ export function main(): undefined {
 	}
 }
 export function panicCaseInsertComparisonPanics(): undefined {
-	let map: BTreeMap<Key, Value> = filled(40);
+	let map: BTreeMapType<Key, Value> = filled(40);
 	{
 		let unwound5 = false;
 		try {
-			let tmp!: Option<Value> | undefined;
+			let tmp!: OptionType<Value> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Key, Value> = map;
+					const s: BTreeMapType<Key, Value> = map;
 					const held: Key = Key.make(5e3, 1999);
 					let s2!: Value;
 					let live = true;
@@ -1541,7 +1546,7 @@ export function panicCaseInsertComparisonPanics(): undefined {
 							}
 						}
 					}
-					const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Value> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1563,11 +1568,11 @@ export function panicCaseInsertComparisonPanics(): undefined {
 				}
 			}
 			panicAfter(3);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: BTreeMap<Key, Value> = map;
+					const s3: BTreeMapType<Key, Value> = map;
 					const held2: Key = Key.make(7, 1500);
 					let s4!: Value;
 					let live2 = true;
@@ -1592,7 +1597,7 @@ export function panicCaseInsertComparisonPanics(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = BTreeMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = BTreeMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1628,11 +1633,11 @@ export function panicCaseInsertComparisonPanics(): undefined {
 	}
 }
 export function panicCaseAppendComparisonPanics(): undefined {
-	let map: BTreeMap<Key, Value> = filled(30);
+	let map: BTreeMapType<Key, Value> = filled(30);
 	{
 		let unwound4 = false;
 		try {
-			let other: BTreeMap<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMap<Key, Value>;
+			let other: BTreeMapType<Key, Value> = BTreeMap.new(impl5) satisfies BTreeMapType<Key, Value>;
 			{
 				let unwound3 = false;
 				try {
@@ -1643,11 +1648,11 @@ export function panicCaseAppendComparisonPanics(): undefined {
 						999
 					] satisfies number[]) {
 						const key: number = item;
-						let tmp!: Option<Value> | undefined;
+						let tmp!: OptionType<Value> | undefined;
 						{
 							let unwound2 = false;
 							try {
-								const s: BTreeMap<Key, Value> = other;
+								const s: BTreeMapType<Key, Value> = other;
 								const held: Key = Key.make(key, U32.add(1e3, key, panicSite14));
 								let s2!: Value;
 								let live = true;
@@ -1672,7 +1677,7 @@ export function panicCaseAppendComparisonPanics(): undefined {
 										}
 									}
 								}
-								const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+								const t: OptionType<Value> = BTreeMap.insert(s, held, s2, {
 									key: dropGlue0,
 									value: dropGlue1
 								});
@@ -1726,11 +1731,11 @@ export function panicCaseAppendComparisonPanics(): undefined {
 	}
 }
 export function panicCaseRangeBackwards(): undefined {
-	const map: BTreeMap<Key, Value> = filled(10);
+	const map: BTreeMapType<Key, Value> = filled(10);
 	{
 		let unwound2 = false;
 		try {
-			const s2: BTreeMap<Key, Value> = map;
+			const s2: BTreeMapType<Key, Value> = map;
 			const held: Key = Key.make(9, 0);
 			let s!: Key;
 			let live = true;
@@ -1773,18 +1778,18 @@ export function panicCaseRangeBackwards(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl4 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl5 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl7 = { fmt: (arg0: Value, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Value, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

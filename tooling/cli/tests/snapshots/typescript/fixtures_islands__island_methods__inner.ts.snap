@@ -1,48 +1,46 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures_islands.std-locations.ts";
 import { I64, Fmt, Island } from "@rydshift/mirror";
-import type { Result, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType } from "@rydshift/mirror";
+import "../island_errors.ts";
+import "../island_writers.ts";
 import { island } from "../fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Meter>(() => {
+	return Island.of<Meter>({
+		encode: (writer, value) => {
+			Island.i64.encode(writer, value.reading);
+		},
+		decode: (reader) => {
+			return { reading: Island.i64.decode(reader) };
+		}
+	});
+});
 export type Meter = {
 	reading: bigint;
 };
 export const Meter = {
 	doubled: function(self: Meter): bigint {
 		const call = Island.begin();
-		Island.of<Meter>({
-			encode: (writer, value) => {
-				Island.i64.encode(writer, value.reading);
-			},
-			decode: (reader) => {
-				return { reading: Island.i64.decode(reader) };
-			}
-		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:199", call);
+		islandCodec0.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1632", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;
 	},
 	halved: function(self: Meter): bigint {
 		const call = Island.begin();
-		Island.of<Meter>({
-			encode: (writer, value) => {
-				Island.i64.encode(writer, value.reading);
-			},
-			decode: (reader) => {
-				return { reading: Island.i64.decode(reader) };
-			}
-		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:201", call);
-		const value2 = Island.i64.decode(answer);
+		islandCodec0.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1634", call);
+		const value = Island.i64.decode(answer);
 		Island.finish(answer);
-		return value2;
+		return value;
 	}
 };
-export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Meter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading"], [self.reading], [I64.Debug]);
 }
-export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Meter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

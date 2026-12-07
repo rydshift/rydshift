@@ -1,19 +1,17 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../fixtures.std-locations.ts";
 import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { scale, label } from "./math.ts";
 import { impl1 } from "./math/detail.ts";
+import type { SummaryRecord } from "../model.ts";
 import type { Label } from "./math/detail.ts";
-export function headline<T>(value: T, dictionary1: {
-	"summary"(arg0: T): RustString;
-	readonly KIND: () => string;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+export function headline<T>(value: T, dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, RustString] = [dictionary1.KIND(), dictionary1.summary(value)] satisfies [string, RustString];
+	const args: [string, RustStringType] = [dictionary1.KIND(), dictionary1.summary(value)] satisfies [string, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"[",
@@ -43,8 +41,8 @@ export function headline<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-export function scaledLabel(value: number): RustString {
-	let v!: RustString;
+export function scaledLabel(value: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Label] = [label(RustString.toString(scale(value), I32.Display).text)] satisfies [Label];
 	const args2: Argument[] = [Fmt.arg(args[0], impl1.fmt)] satisfies Argument[];

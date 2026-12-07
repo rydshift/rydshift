@@ -8,12 +8,12 @@ extension crate.associated_records {
         public protocol Shaped {
             associatedtype Value
 
-            static func __Associated554_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated625_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
         }
 
-        public enum Shaped__Associated554_Out_Glue<Witness1: Shaped, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Shaped__Associated625_Out_Glue<Witness1: Shaped, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness1.__Associated554_Out_glue(Drop_Own0.self)
+                    return Witness1.__Associated625_Out_glue(Drop_Own0.self)
             }
         }
 
@@ -25,7 +25,7 @@ extension crate.associated_records {
         public enum impl0: crate.associated_records.mixed.Shaped {
             public typealias Value = crate.associated_records.mixed.Same
 
-            public static func __Associated554_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated625_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return Drop_Own0.self
             }
         }
@@ -38,7 +38,7 @@ extension crate.associated_records {
         public enum impl1: crate.associated_records.mixed.Shaped {
             public typealias Value = crate.associated_records.mixed.Paired
 
-            public static func __Associated554_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated625_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_records.mixed.drop_glue_0<_Own0, Drop_Own0>.self
             }
         }
@@ -212,20 +212,20 @@ extension crate.associated_records {
         public protocol Holder {
             associatedtype Value
 
-            static func __Associated569_Holding_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated640_Holding_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
-            static func __Associated569_Holding_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ required0: Required0.Type) -> any crate.associated_records.mixed.Measured.Type where Drop_Own0.Value == _Own0
+            static func __Associated640_Holding_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ required0: Required0.Type) -> any crate.associated_records.mixed.Measured.Type where Drop_Own0.Value == _Own0
 
             static func hold<V, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V
         }
 
-        public enum Holder__Associated569_Holding_Glue<Witness1: Holder, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Holder__Associated640_Holding_Glue<Witness1: Holder, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness1.__Associated569_Holding_glue(Drop_Own0.self)
+                    return Witness1.__Associated640_Holding_glue(Drop_Own0.self)
             }
         }
 
-        public enum Holder__Associated569_Holding_Bound0<Witness1: Holder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.mixed.Measured where Drop_Own0.Value == _Own0 {
+        public enum Holder__Associated640_Holding_Bound0<Witness1: Holder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>: crate.associated_records.mixed.Measured where Drop_Own0.Value == _Own0 {
             public typealias Value = Any
 
             public static func size(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt {
@@ -243,7 +243,7 @@ extension crate.associated_records {
             }
 
             public static var _erasedImpl: any crate.associated_records.mixed.Measured.Type {
-                    return Witness1.__Associated569_Holding_bound0(Drop_Own0.self, Required0.self)
+                    return Witness1.__Associated640_Holding_bound0(Drop_Own0.self, Required0.self)
             }
         }
 
@@ -258,12 +258,12 @@ extension crate.associated_records {
         public enum impl3<Shape, Witness1: crate.associated_records.mixed.Shaped, Layout0: RydshiftMirror.TypeLayoutKind, DropShape: RydshiftMirror.DropGlue>: crate.associated_records.mixed.Holder where Witness1.Value == Shape, DropShape.Value == Shape {
             public typealias Value = crate.associated_records.mixed.Shaping<Shape>
 
-            public static func __Associated569_Holding_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated640_Holding_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return RydshiftMirror.NoGlue<crate.associated_records.mixed.Held<Any>>.self
             }
 
-            public static func __Associated569_Holding_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ required0: Required0.Type) -> any crate.associated_records.mixed.Measured.Type where Drop_Own0.Value == _Own0 {
-                return crate.associated_records.mixed.impl2<Any, crate.associated_records.mixed._Tabled0<Layout0, Required0>, crate.associated_records.mixed.Shaped__Associated554_Out_Glue<Witness1, _Own0, Drop_Own0>>.self
+            public static func __Associated640_Holding_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ drop_Own0: Drop_Own0.Type, _ required0: Required0.Type) -> any crate.associated_records.mixed.Measured.Type where Drop_Own0.Value == _Own0 {
+                return crate.associated_records.mixed.impl2<Any, crate.associated_records.mixed._Tabled0<Layout0, Required0>, crate.associated_records.mixed.Shaped__Associated625_Out_Glue<Witness1, _Own0, Drop_Own0>>.self
             }
 
             public static func hold<V, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V {
@@ -285,7 +285,7 @@ extension crate.associated_records {
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.RustString
                     var value_1: RydshiftMirror.Arguments
-                    let args: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, crate.associated_records.mixed._Layout0>.size(small), try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, crate.associated_records.mixed._Layout0>.grown(small), try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>, crate.associated_records.mixed._Layout1>.size(large), try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>, crate.associated_records.mixed._Layout1>.grown(large))
+                    let args: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, crate.associated_records.mixed._Layout0>.size(small), try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, crate.associated_records.mixed._Layout0>.grown(small), try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>, crate.associated_records.mixed._Layout1>.size(large), try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>, crate.associated_records.mixed._Layout1>.grown(large))
                     let value_2: Swift.UInt = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter)
@@ -311,17 +311,17 @@ extension crate.associated_records {
                     let result: RydshiftMirror.RustString = value
                     if RydshiftMirror.Live.holds(live_large) {
                         live_large = false
-                        try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>>.drop(large)
+                        try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>>.drop(large)
                     }
                     if RydshiftMirror.Live.holds(live_small) {
                         live_small = false
-                        try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(small)
+                        try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(small)
                     }
                     return result
                 } catch let panic {
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_large) {
-                            try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>>.drop(large)
+                            try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness1, Swift.Array<Swift.UInt8>, RydshiftMirror.NoGlue<Swift.Array<Swift.UInt8>>>.drop(large)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_4)
@@ -330,7 +330,7 @@ extension crate.associated_records {
             } catch let panic_1 {
                 let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_small) {
-                        try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(small)
+                        try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>>.drop(small)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
@@ -344,7 +344,7 @@ extension crate.associated_records {
             do throws(RydshiftMirror.Panic) {
                 var value: RydshiftMirror.RustString
                 var value_1: RydshiftMirror.Arguments
-                let args: (Swift.UInt, Swift.UInt) = (try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness2, Value_1, DropValue_1, Layout0>.size(held), try crate.associated_records.mixed.Holder__Associated569_Holding_Bound0<Witness2, Value_1, DropValue_1, Layout0>.grown(held))
+                let args: (Swift.UInt, Swift.UInt) = (try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness2, Value_1, DropValue_1, Layout0>.size(held), try crate.associated_records.mixed.Holder__Associated640_Holding_Bound0<Witness2, Value_1, DropValue_1, Layout0>.grown(held))
                 let value_2: Swift.UInt = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter)
@@ -360,13 +360,13 @@ extension crate.associated_records {
                 let result: RydshiftMirror.RustString = value
                 if RydshiftMirror.Live.holds(live_held) {
                     live_held = false
-                    try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness2, Value_1, DropValue_1>.drop(held)
+                    try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness2, Value_1, DropValue_1>.drop(held)
                 }
                 return result
             } catch let panic {
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_held) {
-                        try crate.associated_records.mixed.Holder__Associated569_Holding_Glue<Witness2, Value_1, DropValue_1>.drop(held)
+                        try crate.associated_records.mixed.Holder__Associated640_Holding_Glue<Witness2, Value_1, DropValue_1>.drop(held)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_2)
@@ -440,6 +440,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -460,6 +464,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -484,6 +492,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -493,7 +505,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10399688143131796354, high: 6761315633778022888)
+                return RydshiftMirror.TypeId(low: 12002662166068858304, high: 16029336945811668511)
             }
         }
 
@@ -506,6 +518,10 @@ extension crate.associated_records {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -515,7 +531,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 97725486172264315, high: 16911770127357964278)
+                return RydshiftMirror.TypeId(low: 10666482482002597123, high: 3334040853189150879)
             }
         }
 
@@ -526,6 +542,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -543,23 +563,27 @@ extension crate.associated_records {
 
         public enum _Tabled0<Part0: RydshiftMirror.TypeLayoutKind, Part1: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
             public static var rust: RydshiftMirror.RustLayout {
-                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).rust
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).rust
             }
 
             public static var layout: RydshiftMirror.SortLayout {
-                    return RydshiftMirror.SortLayout(size: rust.size, copy: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).copy, freeze: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).freeze)
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).copy, freeze: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).freeze)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).dropFree
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
-                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).discriminant
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).discriminant
             }
 
             public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).name
+                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).name
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 11390209430687118685, high: 2725890038270672978), [Part0.id(), Part1.id()]).id
+                return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 1691341916152758923, high: 7324581145083184533), [Part0.id(), Part1.id()]).id
             }
         }
     }

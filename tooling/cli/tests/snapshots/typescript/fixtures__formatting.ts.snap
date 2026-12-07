@@ -1,19 +1,19 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, Never, FmtError, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/formatting.rs", 28, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/formatting.rs", 59, 34);
 const panicSite2 = Location.at("tooling/fixtures/src/formatting.rs", 60, 38);
 const panicSite3 = Location.at("tooling/fixtures/src/formatting.rs", 62, 39);
 const panicSite4 = Location.at("tooling/fixtures/src/formatting.rs", 84, 64);
 export type Person = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
 };
-export function fmt(self: Person, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Person, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Person", ["name", "age"], [self.name, self.age], [RustString.Debug, U8.Debug]);
 }
 export type Status = {
@@ -25,7 +25,7 @@ export type Status = {
 	readonly tag: "Failed";
 	code: number;
 };
-export function fmt2(self: Status, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Status, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Ready") {
 		matched = true;
@@ -44,13 +44,13 @@ export function fmt2(self: Status, f: Formatter): Result<undefined, FmtError> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type Label = {
-	0: RustString;
+	0: RustStringType;
 	1: number;
 };
-export function fmt3(self: Label, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt3(self: Label, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
-	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args: [RustStringType] = [self[0]] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", ""], args2, [{
 		arg: 0,
@@ -63,12 +63,12 @@ export function fmt3(self: Label, formatter: Formatter): Result<undefined, FmtEr
 		precision: null,
 		debugHex: null
 	}]);
-	const try_: Result<undefined, FmtError> = Formatter.writeFmt(s, v);
+	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(s, v);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const s2: Formatter = formatter;
+	const s2: FormatterType = formatter;
 	let v2!: Arguments;
 	const args3: [number] = [self[1]] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -83,7 +83,7 @@ export function fmt3(self: Label, formatter: Formatter): Result<undefined, FmtEr
 		precision: null,
 		debugHex: null
 	}]);
-	const try_2: Result<undefined, FmtError> = Formatter.writeFmt(s2, v2);
+	const try_2: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(s2, v2);
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
@@ -111,7 +111,7 @@ export function panicCaseFormattedMessage(): undefined {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	let v2!: RustString;
+	let v2!: RustStringType;
 	let v3!: Arguments;
 	const args: [number] = [12] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -127,7 +127,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v2 = RustString.format(v3);
-	const args3: [RustString] = [v2] satisfies [RustString];
+	const args3: [RustStringType] = [v2] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose(["right = ", "\n"], args4, [{
 		arg: 0,
@@ -142,7 +142,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v4!: Arguments;
-	let v5!: RustString;
+	let v5!: RustStringType;
 	let v6!: Arguments;
 	const args5: [number] = [12] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -158,7 +158,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v5 = RustString.format(v6);
-	const args7: [RustString] = [v5] satisfies [RustString];
+	const args7: [RustStringType] = [v5] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["left = ", "\n"], args8, [{
 		arg: 0,
@@ -173,7 +173,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v7!: Arguments;
-	let v8!: RustString;
+	let v8!: RustStringType;
 	let v9!: Arguments;
 	const args9: [number] = [12] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
@@ -189,7 +189,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v8 = RustString.format(v9);
-	const args11: [RustString] = [v8] satisfies [RustString];
+	const args11: [RustStringType] = [v8] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["center = ", "\n"], args12, [{
 		arg: 0,
@@ -204,7 +204,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v10!: Arguments;
-	let v11!: RustString;
+	let v11!: RustStringType;
 	let v12!: Arguments;
 	const args13: [string] = ["hi"] satisfies [string];
 	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
@@ -220,7 +220,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v11 = RustString.format(v12);
-	const args15: [RustString] = [v11] satisfies [RustString];
+	const args15: [RustStringType] = [v11] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["fill center = ", "\n"], args16, [{
 		arg: 0,
@@ -241,7 +241,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value: number = item;
 		let v13!: Arguments;
-		let v14!: RustString;
+		let v14!: RustStringType;
 		let v15!: Arguments;
 		const args17: [number] = [value] satisfies [number];
 		const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
@@ -257,7 +257,7 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		v14 = RustString.format(v15);
-		const args19: [RustString, number] = [v14, value] satisfies [RustString, number];
+		const args19: [RustStringType, number] = [v14, value] satisfies [RustStringType, number];
 		const args20: Argument[] = [Fmt.arg(args19[1], I32.Display.fmt), Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
 			"sign ",
@@ -293,7 +293,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value2: number = item2;
 		let v16!: Arguments;
-		let v17!: RustString;
+		let v17!: RustStringType;
 		let v18!: Arguments;
 		const args21: [number] = [value2] satisfies [number];
 		const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt)] satisfies Argument[];
@@ -309,7 +309,7 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		v17 = RustString.format(v18);
-		const args23: [RustString, number] = [v17, value2] satisfies [RustString, number];
+		const args23: [RustStringType, number] = [v17, value2] satisfies [RustStringType, number];
 		const args24: Argument[] = [Fmt.arg(args23[1], I32.Display.fmt), Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
 		v16 = Fmt.compose([
 			"zero ",
@@ -345,7 +345,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value3: number = item3;
 		let v19!: Arguments;
-		let v20!: RustString;
+		let v20!: RustStringType;
 		let v21!: Arguments;
 		const args25: [number] = [value3] satisfies [number];
 		const args26: Argument[] = [Fmt.arg(args25[0], F64.Display.fmt)] satisfies Argument[];
@@ -361,7 +361,7 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		v20 = RustString.format(v21);
-		const args27: [RustString, number] = [v20, value3] satisfies [RustString, number];
+		const args27: [RustStringType, number] = [v20, value3] satisfies [RustStringType, number];
 		const args28: Argument[] = [Fmt.arg(args27[1], F64.Debug.fmt), Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
 		v19 = Fmt.compose([
 			"precision ",
@@ -391,7 +391,7 @@ export function main(): undefined {
 		print(v19);
 	}
 	let v22!: Arguments;
-	let v23!: RustString;
+	let v23!: RustStringType;
 	let v24!: Arguments;
 	const args29: [number] = [12.3456] satisfies [number];
 	const args30: Argument[] = [Fmt.arg(args29[0], F64.Display.fmt)] satisfies Argument[];
@@ -407,7 +407,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v23 = RustString.format(v24);
-	const args31: [RustString] = [v23] satisfies [RustString];
+	const args31: [RustStringType] = [v23] satisfies [RustStringType];
 	const args32: Argument[] = [Fmt.arg(args31[0], RustString.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["width precision = ", "\n"], args32, [{
 		arg: 0,
@@ -422,7 +422,7 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v25!: Arguments;
-	let v26!: RustString;
+	let v26!: RustStringType;
 	let v27!: Arguments;
 	const args33: [number] = [1234] satisfies [number];
 	const args34: Argument[] = [Fmt.arg(args33[0], F64.LowerExp.fmt)] satisfies Argument[];
@@ -438,7 +438,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v26 = RustString.format(v27);
-	const args35: [RustString] = [v26] satisfies [RustString];
+	const args35: [RustStringType] = [v26] satisfies [RustStringType];
 	const args36: Argument[] = [Fmt.arg(args35[0], RustString.Debug.fmt)] satisfies Argument[];
 	v25 = Fmt.compose(["lower exp = ", "\n"], args36, [{
 		arg: 0,
@@ -453,7 +453,7 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v28!: Arguments;
-	let v29!: RustString;
+	let v29!: RustStringType;
 	let v30!: Arguments;
 	const args37: [number] = [1234] satisfies [number];
 	const args38: Argument[] = [Fmt.arg(args37[0], F64.UpperExp.fmt)] satisfies Argument[];
@@ -469,7 +469,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v29 = RustString.format(v30);
-	const args39: [RustString] = [v29] satisfies [RustString];
+	const args39: [RustStringType] = [v29] satisfies [RustStringType];
 	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
 	v28 = Fmt.compose(["upper exp = ", "\n"], args40, [{
 		arg: 0,
@@ -484,7 +484,7 @@ export function main(): undefined {
 	}]);
 	print(v28);
 	let v31!: Arguments;
-	let v32!: RustString;
+	let v32!: RustStringType;
 	let v33!: Arguments;
 	const args41: [number] = [255] satisfies [number];
 	const args42: Argument[] = [Fmt.arg(args41[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -500,7 +500,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v32 = RustString.format(v33);
-	const args43: [RustString] = [v32] satisfies [RustString];
+	const args43: [RustStringType] = [v32] satisfies [RustStringType];
 	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt)] satisfies Argument[];
 	v31 = Fmt.compose(["lower hex = ", "\n"], args44, [{
 		arg: 0,
@@ -515,7 +515,7 @@ export function main(): undefined {
 	}]);
 	print(v31);
 	let v34!: Arguments;
-	let v35!: RustString;
+	let v35!: RustStringType;
 	let v36!: Arguments;
 	const args45: [number] = [255] satisfies [number];
 	const args46: Argument[] = [Fmt.arg(args45[0], I32.UpperHex.fmt)] satisfies Argument[];
@@ -531,7 +531,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v35 = RustString.format(v36);
-	const args47: [RustString] = [v35] satisfies [RustString];
+	const args47: [RustStringType] = [v35] satisfies [RustStringType];
 	const args48: Argument[] = [Fmt.arg(args47[0], RustString.Debug.fmt)] satisfies Argument[];
 	v34 = Fmt.compose(["upper hex = ", "\n"], args48, [{
 		arg: 0,
@@ -546,7 +546,7 @@ export function main(): undefined {
 	}]);
 	print(v34);
 	let v37!: Arguments;
-	let v38!: RustString;
+	let v38!: RustStringType;
 	let v39!: Arguments;
 	const args49: [number] = [255] satisfies [number];
 	const args50: Argument[] = [Fmt.arg(args49[0], I32.Octal.fmt)] satisfies Argument[];
@@ -562,7 +562,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v38 = RustString.format(v39);
-	const args51: [RustString] = [v38] satisfies [RustString];
+	const args51: [RustStringType] = [v38] satisfies [RustStringType];
 	const args52: Argument[] = [Fmt.arg(args51[0], RustString.Debug.fmt)] satisfies Argument[];
 	v37 = Fmt.compose(["octal = ", "\n"], args52, [{
 		arg: 0,
@@ -577,7 +577,7 @@ export function main(): undefined {
 	}]);
 	print(v37);
 	let v40!: Arguments;
-	let v41!: RustString;
+	let v41!: RustStringType;
 	let v42!: Arguments;
 	const args53: [number] = [10] satisfies [number];
 	const args54: Argument[] = [Fmt.arg(args53[0], I32.Binary.fmt)] satisfies Argument[];
@@ -593,7 +593,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v41 = RustString.format(v42);
-	const args55: [RustString] = [v41] satisfies [RustString];
+	const args55: [RustStringType] = [v41] satisfies [RustStringType];
 	const args56: Argument[] = [Fmt.arg(args55[0], RustString.Debug.fmt)] satisfies Argument[];
 	v40 = Fmt.compose(["binary = ", "\n"], args56, [{
 		arg: 0,
@@ -608,7 +608,7 @@ export function main(): undefined {
 	}]);
 	print(v40);
 	let v43!: Arguments;
-	let v44!: RustString;
+	let v44!: RustStringType;
 	let v45!: Arguments;
 	const args57: [number] = [255] satisfies [number];
 	const args58: Argument[] = [Fmt.arg(args57[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -624,7 +624,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v44 = RustString.format(v45);
-	const args59: [RustString] = [v44] satisfies [RustString];
+	const args59: [RustStringType] = [v44] satisfies [RustStringType];
 	const args60: Argument[] = [Fmt.arg(args59[0], RustString.Debug.fmt)] satisfies Argument[];
 	v43 = Fmt.compose(["alternate hex = ", "\n"], args60, [{
 		arg: 0,
@@ -639,7 +639,7 @@ export function main(): undefined {
 	}]);
 	print(v43);
 	let v46!: Arguments;
-	let v47!: RustString;
+	let v47!: RustStringType;
 	let v48!: Arguments;
 	const args61: [number] = [10] satisfies [number];
 	const args62: Argument[] = [Fmt.arg(args61[0], I32.Binary.fmt)] satisfies Argument[];
@@ -655,7 +655,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v47 = RustString.format(v48);
-	const args63: [RustString] = [v47] satisfies [RustString];
+	const args63: [RustStringType] = [v47] satisfies [RustStringType];
 	const args64: Argument[] = [Fmt.arg(args63[0], RustString.Debug.fmt)] satisfies Argument[];
 	v46 = Fmt.compose(["alternate binary = ", "\n"], args64, [{
 		arg: 0,
@@ -670,7 +670,7 @@ export function main(): undefined {
 	}]);
 	print(v46);
 	let v49!: Arguments;
-	let v50!: RustString;
+	let v50!: RustStringType;
 	let v51!: Arguments;
 	const args65: [number] = [255] satisfies [number];
 	const args66: Argument[] = [Fmt.arg(args65[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -686,7 +686,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v50 = RustString.format(v51);
-	const args67: [RustString] = [v50] satisfies [RustString];
+	const args67: [RustStringType] = [v50] satisfies [RustStringType];
 	const args68: Argument[] = [Fmt.arg(args67[0], RustString.Debug.fmt)] satisfies Argument[];
 	v49 = Fmt.compose(["alternate zero = ", "\n"], args68, [{
 		arg: 0,
@@ -701,9 +701,9 @@ export function main(): undefined {
 	}]);
 	print(v49);
 	let v52!: Arguments;
-	let v53!: RustString;
+	let v53!: RustStringType;
 	v53 = RustString.format(Fmt.compose(["1"], [], []));
-	const args69: [RustString] = [v53] satisfies [RustString];
+	const args69: [RustStringType] = [v53] satisfies [RustStringType];
 	const args70: Argument[] = [Fmt.arg(args69[0], RustString.Debug.fmt)] satisfies Argument[];
 	v52 = Fmt.compose(["named = ", "\n"], args70, [{
 		arg: 0,
@@ -719,7 +719,7 @@ export function main(): undefined {
 	print(v52);
 	const name: string = "Ada";
 	let v54!: Arguments;
-	let v55!: RustString;
+	let v55!: RustStringType;
 	let v56!: Arguments;
 	const args71: [string] = [name] satisfies [string];
 	const args72: Argument[] = [Fmt.arg(args71[0], Str.Display.fmt)] satisfies Argument[];
@@ -735,7 +735,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v55 = RustString.format(v56);
-	const args73: [RustString] = [v55] satisfies [RustString];
+	const args73: [RustStringType] = [v55] satisfies [RustStringType];
 	const args74: Argument[] = [Fmt.arg(args73[0], RustString.Debug.fmt)] satisfies Argument[];
 	v54 = Fmt.compose(["captured = ", "\n"], args74, [{
 		arg: 0,
@@ -750,9 +750,9 @@ export function main(): undefined {
 	}]);
 	print(v54);
 	let v57!: Arguments;
-	let v58!: RustString;
+	let v58!: RustStringType;
 	v58 = RustString.format(Fmt.compose(["a b a"], [], []));
-	const args75: [RustString] = [v58] satisfies [RustString];
+	const args75: [RustStringType] = [v58] satisfies [RustStringType];
 	const args76: Argument[] = [Fmt.arg(args75[0], RustString.Debug.fmt)] satisfies Argument[];
 	v57 = Fmt.compose(["positional = ", "\n"], args76, [{
 		arg: 0,
@@ -767,7 +767,7 @@ export function main(): undefined {
 	}]);
 	print(v57);
 	let v59!: Arguments;
-	let v60!: RustString;
+	let v60!: RustStringType;
 	let v61!: Arguments;
 	const args77: [number, number | bigint] = [7, 5] satisfies [number, number | bigint];
 	const args78: Argument[] = [Fmt.arg(args77[0], I32.Display.fmt), Fmt.count(IntegerCrossing.narrowHybrid(args77[1]), panicSite1)] satisfies Argument[];
@@ -783,7 +783,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v60 = RustString.format(v61);
-	const args79: [RustString] = [v60] satisfies [RustString];
+	const args79: [RustStringType] = [v60] satisfies [RustStringType];
 	const args80: Argument[] = [Fmt.arg(args79[0], RustString.Debug.fmt)] satisfies Argument[];
 	v59 = Fmt.compose(["width arg = ", "\n"], args80, [{
 		arg: 0,
@@ -798,7 +798,7 @@ export function main(): undefined {
 	}]);
 	print(v59);
 	let v62!: Arguments;
-	let v63!: RustString;
+	let v63!: RustStringType;
 	let v64!: Arguments;
 	const args81: [number | bigint, number] = [3, 1.23456] satisfies [number | bigint, number];
 	const args82: Argument[] = [Fmt.arg(args81[1], F64.Display.fmt), Fmt.count(IntegerCrossing.narrowHybrid(args81[0]), panicSite2)] satisfies Argument[];
@@ -814,7 +814,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v63 = RustString.format(v64);
-	const args83: [RustString] = [v63] satisfies [RustString];
+	const args83: [RustStringType] = [v63] satisfies [RustStringType];
 	const args84: Argument[] = [Fmt.arg(args83[0], RustString.Debug.fmt)] satisfies Argument[];
 	v62 = Fmt.compose(["precision arg = ", "\n"], args84, [{
 		arg: 0,
@@ -830,7 +830,7 @@ export function main(): undefined {
 	print(v62);
 	const width: number | bigint = 6;
 	let v65!: Arguments;
-	let v66!: RustString;
+	let v66!: RustStringType;
 	let v67!: Arguments;
 	const args85: [number, number | bigint] = [9, width] satisfies [number, number | bigint];
 	const args86: Argument[] = [Fmt.arg(args85[0], I32.Display.fmt), Fmt.count(IntegerCrossing.narrowHybrid(args85[1]), panicSite3)] satisfies Argument[];
@@ -846,7 +846,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	v66 = RustString.format(v67);
-	const args87: [RustString] = [v66] satisfies [RustString];
+	const args87: [RustStringType] = [v66] satisfies [RustStringType];
 	const args88: Argument[] = [Fmt.arg(args87[0], RustString.Debug.fmt)] satisfies Argument[];
 	v65 = Fmt.compose(["captured width = ", "\n"], args88, [{
 		arg: 0,
@@ -861,9 +861,9 @@ export function main(): undefined {
 	}]);
 	print(v65);
 	let v68!: Arguments;
-	let v69!: RustString;
+	let v69!: RustStringType;
 	v69 = RustString.format(Fmt.compose(["{ value }"], [], []));
-	const args89: [RustString] = [v69] satisfies [RustString];
+	const args89: [RustStringType] = [v69] satisfies [RustStringType];
 	const args90: Argument[] = [Fmt.arg(args89[0], RustString.Debug.fmt)] satisfies Argument[];
 	v68 = Fmt.compose(["escapes = ", "\n"], args90, [{
 		arg: 0,
@@ -940,12 +940,12 @@ export function main(): undefined {
 		print(v72);
 	}
 	let v73!: Arguments;
-	const args97: [[number, string, Option<number>]] = [[
+	const args97: [[number, string, OptionType<number>]] = [[
 		1,
 		"two",
 		some(3)
-	] satisfies [number, string, Option<number>]] satisfies [[number, string, Option<number>]];
-	const args98: Argument[] = [Fmt.arg(args97[0], Tuple.Debug<[number, string, Option<number>]>([
+	] satisfies [number, string, OptionType<number>]] satisfies [[number, string, OptionType<number>]];
+	const args98: Argument[] = [Fmt.arg(args97[0], Tuple.Debug<[number, string, OptionType<number>]>([
 		I32.Debug,
 		Str.Debug,
 		Option.Debug(I32.Debug)
@@ -972,6 +972,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -990,7 +991,7 @@ export function main(): undefined {
 	}]);
 	print(v74);
 	let v75!: Arguments;
-	const args101: [Option<Option<Option<number>>>] = [some(some(null))] satisfies [Option<Option<Option<number>>>];
+	const args101: [OptionType<OptionType<OptionType<number>>>] = [some(some(null))] satisfies [OptionType<OptionType<OptionType<number>>>];
 	const args102: Argument[] = [Fmt.arg(args101[0], Option.Debug(Option.Debug(Option.Debug(I32.Debug))).fmt)] satisfies Argument[];
 	v75 = Fmt.compose(["nested option = ", "\n"], args102, [{
 		arg: 0,
@@ -1089,10 +1090,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v78);
-	let output: RustString = RustString.new();
-	const s: Ref<RustString> = ref(() => {
+	let output: RustStringType = RustString.new();
+	const s: Ref<RustStringType> = ref(() => {
 		return output;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		output = value4;
 	});
 	let v79!: Arguments;
@@ -1114,7 +1115,7 @@ export function main(): undefined {
 	}]);
 	Result.unwrap(RustString.writeString(s, v79), FmtError.Debug, panicSite4);
 	let v80!: Arguments;
-	const args111: [RustString] = [output] satisfies [RustString];
+	const args111: [RustStringType] = [output] satisfies [RustStringType];
 	const args112: Argument[] = [Fmt.arg(args111[0], RustString.Debug.fmt)] satisfies Argument[];
 	v80 = Fmt.compose(["write output = ", "\n"], args112, [{
 		arg: 0,
@@ -1133,12 +1134,12 @@ export function main(): undefined {
 	eprint(Fmt.compose(["formatting stderr = 1\n"], [], []));
 	return;
 }
-export const impl0 = { fmt: (arg0: Person, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Person, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Status, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Status, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };

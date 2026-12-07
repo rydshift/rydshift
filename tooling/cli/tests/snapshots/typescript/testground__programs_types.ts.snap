@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/testground/src/programs_types.rs", 29, 1
 const panicSite1 = Location.at("tooling/testground/src/programs_types.rs", 37, 14);
 const panicSite2 = Location.at("tooling/testground/src/programs_types.rs", 291, 9);
 const panicSite3 = Location.at("tooling/testground/src/programs_types.rs", 299, 10);
-type Meters = {
+export type Meters = {
 	0: number;
 };
 export function clone(self: Meters): Meters {
@@ -64,7 +64,7 @@ export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
 export function tryFrom(value: bigint): ResultType<Meters, string> {
-	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_235151), (_: TryFromIntErrorType): string => {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_247327), (_: TryFromIntErrorType): string => {
 		return "distance out of range";
 	});
 }
@@ -76,18 +76,18 @@ export function fromStr(text: string): ResultType<Meters, RustStringType> {
 		return err(try_.error);
 	}
 	const number_: string = try_.value;
-	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_235179), (error: ParseIntErrorType): RustStringType => {
+	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_247355), (error: ParseIntErrorType): RustStringType => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
-type NoUrl = {};
-type HasUrl = {};
-type Request<State> = {
+export type NoUrl = {};
+export type HasUrl = {};
+export type Request<State> = {
 	url: OptionType<RustStringType>;
 	headers: [RustStringType, RustStringType][];
 	state: undefined;
 };
-const Request = {
+export const Request = {
 	make: function(): Request<NoUrl> {
 		return {
 			url: null,
@@ -102,6 +102,7 @@ const Request = {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(alloc::string::String, alloc::string::String)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -174,12 +175,12 @@ export function fmt3(self: Config, f: FormatterType): ResultType<undefined, FmtE
 		U8.Debug
 	]);
 }
-type ConfigBuilder = {
+export type ConfigBuilder = {
 	host: OptionType<RustStringType>;
 	port: OptionType<number>;
 	retries: number;
 };
-const ConfigBuilder = {
+export const ConfigBuilder = {
 	host: function(self: ConfigBuilder, host2: string): ConfigBuilder {
 		const value: OptionType<RustStringType> = some(RustString.from(host2));
 		self.host = value;
@@ -218,7 +219,7 @@ export function default_(): ConfigBuilder {
 		retries: U8.Default.default()
 	} satisfies ConfigBuilder;
 }
-type Version = {
+export type Version = {
 	major: number;
 	minor: number;
 	patch: number;
@@ -285,7 +286,7 @@ export function eq2(self: Version, other: Version): boolean {
 export function partialCmp2(self: Version, other: Version): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
-type Stability = "Experimental" | "Stable" | "Deprecated";
+export type Stability = "Experimental" | "Stable" | "Deprecated";
 export function clone3(self: Stability): Stability {
 	return self;
 }
@@ -325,7 +326,7 @@ export function eq3(self: Stability, other: Stability): boolean {
 export function partialCmp3(self: Stability, other: Stability): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
-type UserKey = {
+export type UserKey = {
 	tenant: RustStringType;
 	id: number;
 };
@@ -378,7 +379,7 @@ export function default_2(): Settings {
 		alerts: true
 	} satisfies Settings;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -392,7 +393,7 @@ export function clone5(self: Point): Point {
 export function fmt8(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-type Label = {
+export type Label = {
 	0: RustStringType;
 };
 export function clone6(self: Label): Label {
@@ -411,7 +412,7 @@ export function main(): undefined {
 			"-7m",
 			"oops",
 			"8"
-		] satisfies string[], pointed$[crate]_235852),
+		] satisfies string[], pointed$[crate]_248028),
 		distance
 	] satisfies [number, ResultType<Meters, RustStringType>[], Meters];
 	const args2: Argument[] = [
@@ -554,6 +555,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::programs_types::Version",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -563,6 +565,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::programs_types::Version",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -592,6 +595,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::programs_types::Version, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -611,6 +615,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::programs_types::Stability",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -639,6 +644,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::programs_types::Stability",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -726,6 +732,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::programs_types::UserKey, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -747,6 +754,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::programs_types::UserKey",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1084,21 +1092,21 @@ export const impl54 = { clone: (arg0: Label, _at?: LocationType): Label => {
 export const impl55 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };
-const pointed$[crate]_235151: {
+const pointed$[crate]_247327: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:235151", pointed$[crate]_235151);
-const pointed$[crate]_235179: {
+Island.registerValue("[crate]:247327", pointed$[crate]_247327);
+const pointed$[crate]_247355: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:235179", pointed$[crate]_235179);
-const pointed$[crate]_235852: {
+Island.registerValue("[crate]:247355", pointed$[crate]_247355);
+const pointed$[crate]_248028: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<Meters, RustStringType>;
 }["call"] = (argument0_: string): ResultType<Meters, RustStringType> => {
 	return impl16.fromStr(argument0_);
 };
-Island.registerValue("[crate]:235852", pointed$[crate]_235852);
+Island.registerValue("[crate]:248028", pointed$[crate]_248028);

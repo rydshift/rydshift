@@ -11,9 +11,10 @@ const panicSite3 = Location.at("tooling/testground/src/associated_records/iterat
 const panicSite4 = Location.at("tooling/testground/src/associated_records/iterated.rs", 204, 48);
 const panicSite5 = Location.at("tooling/testground/src/associated_records/iterated.rs", 205, 51);
 const panicSite6 = Location.at("tooling/testground/src/associated_records/iterated.rs", 208, 28);
-const panicSite7 = Location.at("tooling/testground/src/associated_records/iterated.rs", 215, 61);
-const panicSite8 = Location.at("tooling/testground/src/associated_records/iterated.rs", 222, 62);
-const panicSite9 = Location.at("tooling/testground/src/associated_records/iterated.rs", 223, 64);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite7 = Location.at("tooling/testground/src/associated_records/iterated.rs", 216, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 function dropGlue1<V>(value: V[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -57,7 +58,393 @@ function dropGlue6<V>(value: OptionType<V>, drop0?: (value: V) => void): void {
 		}
 	}
 }
-type Countdown<V> = {
+function dropGlue8<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue7<V>(value: Countdown<V>, drop0?: (value: V) => void): void {
+	dropGlue8(value.values, drop0);
+}
+function dropGlue10<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue9<V>(value: Bag<V>, drop0?: (value: V) => void): void {
+	dropGlue10(value[0], drop0);
+}
+function dropGlue12<V>(value: OptionType<V>, drop0?: (value: V) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as V;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue11<V>(value: Tally<V>, drop0?: (value: V) => void): void {
+	dropGlue12(value[1], drop0);
+}
+function dropGlue13<V>(value: V[], drop0?: (value: V) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue15<V>(value: OptionType<V>, drop0?: (value: V) => void): void {
+	if (value !== null) {
+		{
+			const dropped2 = unwrapSome(value) as V;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	}
+}
+function dropGlue14<V>(value: Tally<V>, drop0?: (value: V) => void): void {
+	dropGlue15(value[1], drop0);
+}
+export type SourceRecord<
+	Self,
+	Associated0 extends TypeLambda,
+	Associated1 extends TypeLambda,
+	Associated2 extends TypeLambda,
+	Associated3 extends TypeLambda
+> = {
+	"steps"<V>(arg0: Self, arg1: V[], dictionary3: {
+		readonly clone: (value: V) => V;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary5: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary6: {
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
+	}, dictionary7: {
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
+	}): Applied<Associated1, [V]>;
+	readonly steps_0: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary4: {
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
+	}, dictionary5: {
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
+	}) => {
+		"nextBack"(iterator: Applied<Associated1, [V]>): OptionType<V>;
+	};
+	readonly steps_1: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary4: {
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
+	}, dictionary5: {
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
+	}) => {
+		readonly next: (iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>;
+		readonly sizeHint?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
+		readonly nth?: ((iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+		"fold"?<Folded>(iterator: Applied<Associated1, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+		"any"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+		"rfind"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+		"position"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+		"maxBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+		"minBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+		"nthBack"?(iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
+		"findMap"?<Mapped>(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: V) => void) | undefined;
+	};
+	readonly steps_2: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		readonly cmp: (left: V, right: V) => OrderingType;
+	}, dictionary4: {
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
+	}, dictionary5: {
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
+	}) => {
+		readonly len?: {
+			"len"(iterator: Applied<Associated1, [V]>): number | bigint;
+		}["len"] | undefined;
+	};
+	readonly bag_0: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout | undefined) => {
+		readonly intoIter: (value: Applied<Associated2, [V]>) => Applied<Associated0, [V]>;
+		readonly intoIter_0: {
+			readonly next: (iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>;
+			readonly sizeHint?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
+			readonly nth?: ((iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+			"fold"?<Folded>(iterator: Applied<Associated0, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+			"any"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+			"rfind"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+			"position"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+			"maxBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+			"minBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
+			"nthBack"?(iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
+			"findMap"?<Mapped>(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: V) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: V) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: V) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
+	};
+	readonly bag_1: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout | undefined) => {
+		"extend"<
+			Taken,
+			Made
+		>(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+				readonly Item_drop?: ((value: V) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: V) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, item: V, at?: LocationType): undefined;
+		"extendReserve"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, additional: number | bigint, at?: LocationType): undefined;
+	};
+	readonly bag_2: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout | undefined) => {
+		"fromIter"<
+			Taken,
+			Made
+		>(iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+				readonly Item_drop?: ((value: V) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: V) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Applied<Associated2, [V]>;
+	};
+	readonly bag_3: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout | undefined) => {
+		readonly default: () => Applied<Associated2, [V]>;
+	};
+	readonly bag_4: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, required0: SortLayout | undefined) => {
+		"fmt"(value: Applied<Associated2, [V]>, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly total_0: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"sum"<Taken>(iterator: Taken, takenRecord: {
+			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
+			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
+			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
+			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: V) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
+	};
+	readonly total_1: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"product"<Taken>(iterator: Taken, takenRecord: {
+			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
+			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
+			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
+			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
+			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
+			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
+			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: V) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
+	};
+	readonly total_2: <V>(dictionary1: {
+		readonly clone: (value: V) => V;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) => {
+		"fmt"(value: Applied<Associated3, [V]>, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Steps_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
+	readonly Bag_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated2, [V]>) => void) | undefined) | undefined;
+	readonly Total_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated3, [V]>) => void) | undefined) | undefined;
+};
+export type Countdown<V> = {
 	values: V[];
 	front: number | bigint;
 	back: number | bigint;
@@ -148,6 +535,7 @@ export function max<V>(self: Countdown<V>, dictionary1: {
 	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: V): undefined;
 }): OptionType<V> {
 	print(Fmt.compose(["own max\n"], [], []));
 	const try_: OptionType<V[] | SliceMut<V>> = Vec.getRange(self.values, IntegerCrossing.range(Range.new<number | bigint>(self.front, self.back), (crossed) => {
@@ -174,7 +562,7 @@ export function nextBack<V>(self: Countdown<V>, dictionary1: {
 	self.back = value;
 	return Option.copied(Vec.get(self.values, IntegerCrossing.narrowHybrid(self.back)));
 }
-type Bag<V> = {
+export type Bag<V> = {
 	0: V[];
 };
 export function fmt<V>(self: Bag<V>, f: FormatterType, dictionary1: {
@@ -404,7 +792,7 @@ export function fromIter<
 		}
 	}
 }
-type Tally<V> = {
+export type Tally<V> = {
 	0: number | bigint;
 	1: OptionType<V>;
 };
@@ -652,7 +1040,7 @@ export function product<
 		}
 	}
 }
-type Owned = {};
+export type Owned = {};
 export function steps<V>(self: Owned, values: V[], dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
@@ -667,6 +1055,7 @@ export function steps<V>(self: Owned, values: V[], dictionary1: {
 	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: V): undefined;
 }): Countdown<V> {
 	return {
 		back: IntegerCrossing.wideHybrid(Vec.len(values)),
@@ -674,7 +1063,7 @@ export function steps<V>(self: Owned, values: V[], dictionary1: {
 		front: 0
 	} satisfies Countdown<V>;
 }
-type Library = {};
+export type Library = {};
 export function steps2<V>(self: Library, values: V[], dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
@@ -689,335 +1078,17 @@ export function steps2<V>(self: Library, values: V[], dictionary1: {
 	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: V): undefined;
 }): ArrayIter<V> {
 	return Vec.intoIter<V>(values);
 }
-function walked<
+export function walked<
 	S,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda,
 	Associated2 extends TypeLambda = TypeLambda,
 	Associated3 extends TypeLambda = TypeLambda
->(source: S, dictionary1: {
-	"steps"<V>(arg0: S, arg1: V[], dictionary3: {
-		readonly clone: (value: V) => V;
-	}, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary5: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary6: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary7: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}): Applied<Associated1, [V]>;
-	readonly steps_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		"nextBack"(iterator: Applied<Associated1, [V]>): OptionType<V>;
-	};
-	readonly steps_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		readonly next: (iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>;
-		readonly sizeHint?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
-		readonly nth?: ((iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-		"fold"?<Folded>(iterator: Applied<Associated1, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-		"any"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"rfind"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"position"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"maxBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"minBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"nthBack"?(iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-		"findMap"?<Mapped>(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: V) => void) | undefined;
-	};
-	readonly steps_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		readonly len?: {
-			"len"(iterator: Applied<Associated1, [V]>): number | bigint;
-		}["len"] | undefined;
-	};
-	readonly bag_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		readonly intoIter: (value: Applied<Associated2, [V]>) => Applied<Associated0, [V]>;
-		readonly intoIter_0: {
-			readonly next: (iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Applied<Associated0, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		};
-		readonly Item_drop?: ((value: V) => void) | undefined;
-	} & {
-		readonly Item_drop?: ((value: V) => void) | undefined;
-		readonly IntoIter_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-	};
-	readonly bag_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"extend"<
-			Taken,
-			Made
-		>(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: V) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, item: V): undefined;
-		"extendReserve"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, additional: number | bigint): undefined;
-	};
-	readonly bag_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"fromIter"<
-			Taken,
-			Made
-		>(iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: V) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated2, [V]>;
-	};
-	readonly bag_3: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		readonly default: () => Applied<Associated2, [V]>;
-	};
-	readonly bag_4: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"fmt"(value: Applied<Associated2, [V]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly total_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"sum"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
-	};
-	readonly total_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"product"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
-	};
-	readonly total_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"fmt"(value: Applied<Associated3, [V]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}, drop0?: (value: S) => void): RustStringType {
+>(source: S, dictionary1: SourceRecord<S, Associated0, Associated1, Associated2, Associated3>, drop0?: (value: S) => void): RustStringType {
 	let steps3: Applied<Associated1, [number]> = dictionary1.steps(source, Vec.made([
 		3,
 		1,
@@ -1031,6 +1102,7 @@ function walked<
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1038,735 +1110,514 @@ function walked<
 		...U8.PartialEq,
 		isEq: true
 	});
-	const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(steps3, {
-		...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		})
-	}));
-	const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(steps3, {
-		...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		})
-	}));
-	const length: number | bigint = IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(steps3, {
-		...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		})
-	})));
-	const skipped: OptionType<number> = Iter.nth(Iter.fromRecordHybrid(steps3, {
-		...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		})
-	}), IntegerCrossing.narrowHybrid(1), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	}).Item_drop);
-	const impl = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	});
-	let provided!: RevIter<number>;
-	const own = Reflect.get(impl, "rev");
-	if (own !== void 0) {
-		provided = own(steps3, dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), panicSite2);
-	} else {
-		provided = Iter.rev(Iter.fromRecordHybrid(steps3, {
-			...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(steps3, {
+				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				})
+			}));
+			const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(steps3, {
+				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				})
+			}));
+			const length: number | bigint = IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(steps3, {
+				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				})
+			})));
+			const skipped: OptionType<number> = Iter.nth(Iter.fromRecordHybrid(steps3, {
+				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				})
+			}), IntegerCrossing.narrowHybrid(1), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 				...U8.PartialEq,
 				isEq: true
-			}),
-			...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+			}).Item_drop);
+			const impl = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 				...U8.PartialEq,
 				isEq: true
-			}),
-			...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-				...U8.PartialEq,
+			});
+			let provided!: RevIter<number>;
+			const own = Reflect.get(impl, "rev");
+			if (own !== void 0) {
+				live = false;
+				provided = own(steps3, dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}), panicSite2);
+			} else {
+				live = false;
+				provided = Iter.rev(Iter.fromRecordHybrid(steps3, {
+					...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}),
+					...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					}),
+					...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					})
+				}, dictionary1.Steps_drop?.(void 0)));
+			}
+			const held: RevIter<number> = provided;
+			let s!: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (value: number): number => {
+						return U8.wrappingMul(value, 2);
+					};
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			const rest: number[] = Iter.collectVec(Iter.map(held, s), void 0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			const counted: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
+				"a",
+				"b",
+				"c"
+			] satisfies string[], {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
+				...Char.PartialEq,
 				isEq: true
-			})
-		}));
-	}
-	const rest: number[] = Iter.collectVec(Iter.map(provided, (value: number): number => {
-		return U8.wrappingMul(value, 2);
-	}), void 0, {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		name: "u8",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	const counted: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
-		"a",
-		"b",
-		"c"
-	] satisfies string[], {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
-		...Char.PartialEq,
-		isEq: true
-	}), {
-		...dictionary1.steps_1(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
-			...Char.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
-			...Char.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
-			...Char.PartialEq,
-			isEq: true
-		})
-	}), dictionary1.steps_1(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
-		...Char.PartialEq,
-		isEq: true
-	}).Item_drop, panicSite3));
-	const last2: OptionType<number> = Iter.last(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
-		1,
-		2,
-		3
-	] satisfies number[], {
-		size: 4,
-		align: 4,
-		copy: true,
-		freeze: true,
-		name: "i32",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
-		...I32.PartialEq,
-		isEq: true
-	}), {
-		...dictionary1.steps_1(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
-			...I32.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
-			...I32.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
-			...I32.PartialEq,
-			isEq: true
-		})
-	}), dictionary1.steps_1(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
-		...I32.PartialEq,
-		isEq: true
-	}).Item_drop, panicSite4);
-	const impl13 = dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-		...U16.PartialEq,
-		isEq: true
-	});
-	let provided2!: OptionType<number>;
-	const own2 = Reflect.get(impl13, "max");
-	if (own2 !== void 0) {
-		provided2 = own2(dictionary1.steps(source, Vec.made([
-			2,
-			9,
-			4
-		] satisfies number[], {
-			size: 2,
-			align: 2,
-			copy: true,
-			freeze: true,
-			name: "u16",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}), U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}, panicSite5);
-	} else {
-		provided2 = Iter.max(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
-			2,
-			9,
-			4
-		] satisfies number[], {
-			size: 2,
-			align: 2,
-			copy: true,
-			freeze: true,
-			name: "u16",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}), {
-			...dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+			}), {
+				...dictionary1.steps_1(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
+					...Char.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
+					...Char.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
+					...Char.PartialEq,
+					isEq: true
+				})
+			}, dictionary1.Steps_drop?.(void 0)), dictionary1.steps_1(Char.Clone, Char.Clone, Char.Ord, Char.PartialOrd, {
+				...Char.PartialEq,
+				isEq: true
+			}).Item_drop, panicSite3));
+			const last2: OptionType<number> = Iter.last(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
+				1,
+				2,
+				3
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}), {
+				...dictionary1.steps_1(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
+					...I32.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_0(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
+					...I32.PartialEq,
+					isEq: true
+				}),
+				...dictionary1.steps_2(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
+					...I32.PartialEq,
+					isEq: true
+				})
+			}, dictionary1.Steps_drop?.(void 0)), dictionary1.steps_1(I32.Clone, I32.Clone, I32.Ord, I32.PartialOrd, {
+				...I32.PartialEq,
+				isEq: true
+			}).Item_drop, panicSite4);
+			const impl13 = dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
 				...U16.PartialEq,
 				isEq: true
-			}),
-			...dictionary1.steps_0(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-				...U16.PartialEq,
-				isEq: true
-			}),
-			...dictionary1.steps_2(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-				...U16.PartialEq,
-				isEq: true
-			})
-		}), U16.Ord, U16.PartialOrd, dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}).Item_drop);
-	}
-	const largest: OptionType<number> = provided2;
-	const found: OptionType<number | bigint> = Option.map(Iter.rposition(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
-		5,
-		6,
-		7
-	] satisfies number[], {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		name: "u8",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	}), {
-		...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}),
-		...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		})
-	}), (value2: number): boolean => {
-		return U8.rem(value2, 2, panicSite6) === 1;
-	}), (crossed) => {
-		return IntegerCrossing.wideHybrid(crossed);
-	});
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [OptionType<number>, OptionType<number>, number | bigint, OptionType<number>, number[], number | bigint, OptionType<number>, OptionType<number>, OptionType<number | bigint>] = [
-		first,
-		back,
-		length,
-		skipped,
-		rest,
-		counted,
-		last2,
-		largest,
-		found
-	] satisfies [OptionType<number>, OptionType<number>, number | bigint, OptionType<number>, number[], number | bigint, OptionType<number>, OptionType<number>, OptionType<number | bigint>];
-	const args2: Argument[] = [
-		Fmt.arg(args[0], Option.Debug(U8.Debug).fmt),
-		Fmt.arg(args[1], Option.Debug(U8.Debug).fmt),
-		Fmt.arg(args[2], Usize.Display.fmt),
-		Fmt.arg(args[3], Option.Debug(U8.Debug).fmt),
-		Fmt.arg(args[4], Vec.Debug(U8.Debug).fmt),
-		Fmt.arg(args[5], Usize.Display.fmt),
-		Fmt.arg(args[6], Option.Debug(I32.Debug).fmt),
-		Fmt.arg(args[7], Option.Debug(U16.Debug).fmt),
-		Fmt.arg(args[8], Option.Debug(Usize.Debug).fmt)
-	] satisfies Argument[];
-	v2 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		""
-	], args2, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 6,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 7,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 8,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+			});
+			let provided2!: OptionType<number>;
+			const own2 = Reflect.get(impl13, "max");
+			if (own2 !== void 0) {
+				provided2 = own2(dictionary1.steps(source, Vec.made([
+					2,
+					9,
+					4
+				] satisfies number[], {
+					size: 2,
+					align: 2,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "u16",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}), U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}, panicSite5);
+			} else {
+				provided2 = Iter.max(Iter.fromRecordHybrid(dictionary1.steps(source, Vec.made([
+					2,
+					9,
+					4
+				] satisfies number[], {
+					size: 2,
+					align: 2,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "u16",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}), {
+					...dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+						...U16.PartialEq,
+						isEq: true
+					}),
+					...dictionary1.steps_0(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+						...U16.PartialEq,
+						isEq: true
+					}),
+					...dictionary1.steps_2(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+						...U16.PartialEq,
+						isEq: true
+					})
+				}, dictionary1.Steps_drop?.(void 0)), U16.Ord, U16.PartialOrd, dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}).Item_drop);
+			}
+			const largest: OptionType<number> = provided2;
+			let v!: OptionType<number | bigint>;
+			let tmp!: Applied<Associated1, [number]> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const t: Applied<Associated1, [number]> = dictionary1.steps(source, Vec.made([
+						5,
+						6,
+						7
+					] satisfies number[], {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					});
+					tmp = t;
+					v = Option.map(Iter.rposition(Iter.fromRecordHybrid(t, {
+						...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						}),
+						...dictionary1.steps_0(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						}),
+						...dictionary1.steps_2(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						})
+					}), (value2: number): boolean => {
+						return U8.rem(value2, 2, panicSite6) === 1;
+					}), (crossed) => {
+						return IntegerCrossing.wideHybrid(crossed);
+					});
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp !== void 0) {
+							{
+								const glue = dictionary1.Steps_drop?.(void 0);
+								if (glue !== void 0) {
+									glue(tmp);
+								}
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp !== void 0) {
+							{
+								const glue = dictionary1.Steps_drop?.(void 0);
+								if (glue !== void 0) {
+									glue(tmp);
+								}
+							}
+						}
+					}
+				}
+			}
+			const found: OptionType<number | bigint> = v;
+			let v2!: RustStringType;
+			let v3!: Arguments;
+			const args: [OptionType<number>, OptionType<number>, number | bigint, OptionType<number>, number[], number | bigint, OptionType<number>, OptionType<number>, OptionType<number | bigint>] = [
+				first,
+				back,
+				length,
+				skipped,
+				rest,
+				counted,
+				last2,
+				largest,
+				found
+			] satisfies [OptionType<number>, OptionType<number>, number | bigint, OptionType<number>, number[], number | bigint, OptionType<number>, OptionType<number>, OptionType<number | bigint>];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], Option.Debug(U8.Debug).fmt),
+				Fmt.arg(args[1], Option.Debug(U8.Debug).fmt),
+				Fmt.arg(args[2], Usize.Display.fmt),
+				Fmt.arg(args[3], Option.Debug(U8.Debug).fmt),
+				Fmt.arg(args[4], Vec.Debug(U8.Debug).fmt),
+				Fmt.arg(args[5], Usize.Display.fmt),
+				Fmt.arg(args[6], Option.Debug(I32.Debug).fmt),
+				Fmt.arg(args[7], Option.Debug(U16.Debug).fmt),
+				Fmt.arg(args[8], Option.Debug(Usize.Debug).fmt)
+			] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 6,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 7,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 8,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v2 = RustString.format(v3);
+			return v2;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					{
+						const glue2 = dictionary1.Steps_drop?.(void 0);
+						if (glue2 !== void 0) {
+							glue2(steps3);
+						}
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					{
+						const glue2 = dictionary1.Steps_drop?.(void 0);
+						if (glue2 !== void 0) {
+							glue2(steps3);
+						}
+					}
+				}
+			}
 		}
-	]);
-	v = RustString.format(v2);
-	return v;
+	}
 }
-function gathered<
+export function gathered<
 	S,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda,
 	Associated2 extends TypeLambda = TypeLambda,
 	Associated3 extends TypeLambda = TypeLambda
->(source: S, dictionary1: {
-	"steps"<V>(arg0: S, arg1: V[], dictionary3: {
-		readonly clone: (value: V) => V;
-	}, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary5: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary6: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary7: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}): Applied<Associated1, [V]>;
-	readonly steps_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		"nextBack"(iterator: Applied<Associated1, [V]>): OptionType<V>;
-	};
-	readonly steps_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		readonly next: (iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>;
-		readonly sizeHint?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
-		readonly nth?: ((iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-		"fold"?<Folded>(iterator: Applied<Associated1, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-		"any"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"rfind"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"position"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"maxBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"minBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-		"nthBack"?(iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-		"findMap"?<Mapped>(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: V) => void) | undefined;
-	};
-	readonly steps_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		readonly cmp: (left: V, right: V) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-	}) => {
-		readonly len?: {
-			"len"(iterator: Applied<Associated1, [V]>): number | bigint;
-		}["len"] | undefined;
-	};
-	readonly bag_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		readonly intoIter: (value: Applied<Associated2, [V]>) => Applied<Associated0, [V]>;
-		readonly intoIter_0: {
-			readonly next: (iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Applied<Associated0, [V]>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		};
-		readonly Item_drop?: ((value: V) => void) | undefined;
-	} & {
-		readonly Item_drop?: ((value: V) => void) | undefined;
-		readonly IntoIter_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-	};
-	readonly bag_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"extend"<
-			Taken,
-			Made
-		>(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: V) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, item: V): undefined;
-		"extendReserve"?(value: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, additional: number | bigint): undefined;
-	};
-	readonly bag_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"fromIter"<
-			Taken,
-			Made
-		>(iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<V>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<V>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<V>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<V>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: V) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated2, [V]>;
-	};
-	readonly bag_3: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		readonly default: () => Applied<Associated2, [V]>;
-	};
-	readonly bag_4: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout | undefined) => {
-		"fmt"(value: Applied<Associated2, [V]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly total_0: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"sum"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
-	};
-	readonly total_1: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"product"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Applied<Associated3, [V]>;
-	};
-	readonly total_2: <V>(dictionary1: {
-		readonly clone: (value: V) => V;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"fmt"(value: Applied<Associated3, [V]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}, drop0?: (value: S) => void): RustStringType {
+>(source: S, dictionary1: SourceRecord<S, Associated0, Associated1, Associated2, Associated3>, drop0?: (value: S) => void): RustStringType {
 	const impl = dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
 		...U16.PartialEq,
 		isEq: true
@@ -1779,6 +1630,7 @@ function gathered<
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1790,24 +1642,27 @@ function gathered<
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), panicSite7);
+		}), Location.stdAt(stdSite0), dictionary1.Bag_drop?.(void 0));
 	} else {
 		provided = dictionary1.bag_2(U16.Clone, U16.Clone, U16.Debug, {
 			size: 2,
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).fromIter(dictionary1.steps(source, Vec.made([7, 8] satisfies number[], {
+		}).fromIter<Applied<Associated1, [number]>, Applied<Associated1, [number]>>(dictionary1.steps(source, Vec.made([7, 8] satisfies number[], {
 			size: 2,
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1822,292 +1677,419 @@ function gathered<
 				...U16.PartialEq,
 				isEq: true
 			}),
+			IntoIter_drop: dictionary1.Steps_drop?.(void 0),
 			Item_drop: dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
 				...U16.PartialEq,
 				isEq: true
 			}).Item_drop
-		});
+		}, Location.stdAt(stdSite0), dictionary1.Steps_drop?.(void 0));
 	}
 	let bag: Applied<Associated2, [number]> = provided;
-	dictionary1.bag_1(U16.Clone, U16.Clone, U16.Debug, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).extend(ref(() => {
-		return bag;
-	}, (value: Applied<Associated2, [number]>) => {
-		bag = value;
-	}), dictionary1.steps(source, Vec.made([9, 10] satisfies number[], {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-		...U16.PartialEq,
-		isEq: true
-	}), {
-		intoIter: (value: Applied<Associated1, [number]>) => {
-			return value;
-		},
-		intoIter_0: dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}),
-		Item_drop: dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
-			...U16.PartialEq,
-			isEq: true
-		}).Item_drop
-	});
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated2, [number]>] = [bag] satisfies [Applied<Associated2, [number]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bag_4(U16.Clone, U16.Clone, U16.Debug, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
-	const shown: RustStringType = v;
-	let items: number[] = Vec.made(Vec.new(), {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies number[];
-	const iterator: Applied<Associated0, [number]> = dictionary1.bag_0(U16.Clone, U16.Clone, U16.Debug, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).intoIter(bag);
-	loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.bag_0(U16.Clone, U16.Clone, U16.Debug, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).intoIter_0)) {
-		const item2: number = item;
-		Vec.push(items, item2);
-	}
-	const impl13 = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	});
-	let provided2!: Applied<Associated3, [number]>;
-	const own2 = Reflect.get(impl13, "sum");
-	if (own2 !== void 0) {
-		provided2 = own2(dictionary1.steps(source, Vec.made([
-			2,
-			3,
-			4
-		] satisfies number[], {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), dictionary1.total_0(U8.Clone, U8.Clone, U8.Debug), panicSite8);
-	} else {
-		provided2 = dictionary1.total_0(U8.Clone, U8.Clone, U8.Debug).sum(dictionary1.steps(source, Vec.made([
-			2,
-			3,
-			4
-		] satisfies number[], {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}));
-	}
-	const total: Applied<Associated3, [number]> = provided2;
-	const impl14 = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	});
-	let provided3!: Applied<Associated3, [number]>;
-	const own3 = Reflect.get(impl14, "product");
-	if (own3 !== void 0) {
-		provided3 = own3(dictionary1.steps(source, Vec.made([
-			2,
-			3,
-			4
-		] satisfies number[], {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), dictionary1.total_1(U8.Clone, U8.Clone, U8.Debug), panicSite9);
-	} else {
-		provided3 = dictionary1.total_1(U8.Clone, U8.Clone, U8.Debug).product(dictionary1.steps(source, Vec.made([
-			2,
-			3,
-			4
-		] satisfies number[], {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
-			...U8.PartialEq,
-			isEq: true
-		}));
-	}
-	const product2: Applied<Associated3, [number]> = provided3;
-	let v3!: RustStringType;
-	let v4!: Arguments;
-	const args3: [Applied<Associated2, [number]>, RustStringType, number[], Applied<Associated3, [number]>, Applied<Associated3, [number]>] = [
-		dictionary1.bag_3(U8.Clone, U8.Clone, U8.Debug, {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default(),
-		shown,
-		items,
-		total,
-		product2
-	] satisfies [Applied<Associated2, [number]>, RustStringType, number[], Applied<Associated3, [number]>, Applied<Associated3, [number]>];
-	const args4: Argument[] = [
-		Fmt.arg(args3[1], RustString.Display.fmt),
-		Fmt.arg(args3[2], Vec.Debug(U16.Debug).fmt),
-		Fmt.arg(args3[3], dictionary1.total_2(U8.Clone, U8.Clone, U8.Debug).fmt),
-		Fmt.arg(args3[4], dictionary1.total_2(U8.Clone, U8.Clone, U8.Debug).fmt),
-		Fmt.arg(args3[0], dictionary1.bag_4(U8.Clone, U8.Clone, U8.Debug, {
-			size: 1,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "u8",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		""
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			dictionary1.bag_1(U16.Clone, U16.Clone, U16.Debug, {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).extend<Applied<Associated1, [number]>, Applied<Associated1, [number]>>(ref(() => {
+				return bag;
+			}, (value: Applied<Associated2, [number]>) => {
+				bag = value;
+			}), dictionary1.steps(source, Vec.made([9, 10] satisfies number[], {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+				...U16.PartialEq,
+				isEq: true
+			}), {
+				intoIter: (value: Applied<Associated1, [number]>) => {
+					return value;
+				},
+				intoIter_0: dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}),
+				IntoIter_drop: dictionary1.Steps_drop?.(void 0),
+				Item_drop: dictionary1.steps_1(U16.Clone, U16.Clone, U16.Ord, U16.PartialOrd, {
+					...U16.PartialEq,
+					isEq: true
+				}).Item_drop
+			}, panicSite7, dictionary1.Steps_drop?.(void 0));
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [Applied<Associated2, [number]>] = [bag] satisfies [Applied<Associated2, [number]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bag_4(U16.Clone, U16.Clone, U16.Debug, {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			const shown: RustStringType = v;
+			let items: number[] = Vec.made(Vec.new(), {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies number[];
+			live = false;
+			const iterator: Applied<Associated0, [number]> = dictionary1.bag_0(U16.Clone, U16.Clone, U16.Debug, {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).intoIter(bag);
+			loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.bag_0(U16.Clone, U16.Clone, U16.Debug, {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).intoIter_0)) {
+				const item2: number = item;
+				Vec.push(items, item2);
+			}
+			const impl13 = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+				...U8.PartialEq,
+				isEq: true
+			});
+			let provided2!: Applied<Associated3, [number]>;
+			const own2 = Reflect.get(impl13, "sum");
+			if (own2 !== void 0) {
+				provided2 = own2(dictionary1.steps(source, Vec.made([
+					2,
+					3,
+					4
+				] satisfies number[], {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "u8",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}), dictionary1.total_0(U8.Clone, U8.Clone, U8.Debug), Location.stdAt(stdSite1), dictionary1.Total_drop?.(void 0));
+			} else {
+				provided2 = dictionary1.total_0(U8.Clone, U8.Clone, U8.Debug).sum<Applied<Associated1, [number]>>(dictionary1.steps(source, Vec.made([
+					2,
+					3,
+					4
+				] satisfies number[], {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "u8",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+					...U8.PartialEq,
+					isEq: true
+				}), Location.stdAt(stdSite1), dictionary1.Steps_drop?.(void 0));
+			}
+			const total: Applied<Associated3, [number]> = provided2;
+			{
+				let unwound3 = false;
+				try {
+					const impl14 = dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+						...U8.PartialEq,
+						isEq: true
+					});
+					let provided3!: Applied<Associated3, [number]>;
+					const own3 = Reflect.get(impl14, "product");
+					if (own3 !== void 0) {
+						provided3 = own3(dictionary1.steps(source, Vec.made([
+							2,
+							3,
+							4
+						] satisfies number[], {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "u8",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						}), dictionary1.total_1(U8.Clone, U8.Clone, U8.Debug), Location.stdAt(stdSite2), dictionary1.Total_drop?.(void 0));
+					} else {
+						provided3 = dictionary1.total_1(U8.Clone, U8.Clone, U8.Debug).product<Applied<Associated1, [number]>>(dictionary1.steps(source, Vec.made([
+							2,
+							3,
+							4
+						] satisfies number[], {
+							size: 1,
+							align: 1,
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "u8",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}), U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						}), dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
+							...U8.PartialEq,
+							isEq: true
+						}), Location.stdAt(stdSite2), dictionary1.Steps_drop?.(void 0));
+					}
+					const product2: Applied<Associated3, [number]> = provided3;
+					{
+						let unwound2 = false;
+						try {
+							let v3!: RustStringType;
+							let tmp!: Applied<Associated2, [number]> | undefined;
+							{
+								let unwound = false;
+								try {
+									let v4!: Arguments;
+									const t: Applied<Associated2, [number]> = dictionary1.bag_3(U8.Clone, U8.Clone, U8.Debug, {
+										size: 1,
+										align: 1,
+										copy: true,
+										freeze: true,
+										dropFree: true,
+										name: "u8",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}).default();
+									tmp = t;
+									const args3: [Applied<Associated2, [number]>, RustStringType, number[], Applied<Associated3, [number]>, Applied<Associated3, [number]>] = [
+										t,
+										shown,
+										items,
+										total,
+										product2
+									] satisfies [Applied<Associated2, [number]>, RustStringType, number[], Applied<Associated3, [number]>, Applied<Associated3, [number]>];
+									const args4: Argument[] = [
+										Fmt.arg(args3[1], RustString.Display.fmt),
+										Fmt.arg(args3[2], Vec.Debug(U16.Debug).fmt),
+										Fmt.arg(args3[3], dictionary1.total_2(U8.Clone, U8.Clone, U8.Debug).fmt),
+										Fmt.arg(args3[4], dictionary1.total_2(U8.Clone, U8.Clone, U8.Debug).fmt),
+										Fmt.arg(args3[0], dictionary1.bag_4(U8.Clone, U8.Clone, U8.Debug, {
+											size: 1,
+											align: 1,
+											copy: true,
+											freeze: true,
+											dropFree: true,
+											name: "u8",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										}).fmt)
+									] satisfies Argument[];
+									v4 = Fmt.compose([
+										"",
+										" ",
+										" ",
+										" ",
+										" ",
+										""
+									], args4, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 3,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 4,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									v3 = RustString.format(v4);
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (tmp !== void 0) {
+											{
+												const glue = dictionary1.Bag_drop?.(void 0);
+												if (glue !== void 0) {
+													glue(tmp);
+												}
+											}
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (tmp !== void 0) {
+											{
+												const glue = dictionary1.Bag_drop?.(void 0);
+												if (glue !== void 0) {
+													glue(tmp);
+												}
+											}
+										}
+									}
+								}
+							}
+							return v3;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								{
+									const glue2 = dictionary1.Total_drop?.(void 0);
+									if (glue2 !== void 0) {
+										glue2(product2);
+									}
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								{
+									const glue2 = dictionary1.Total_drop?.(void 0);
+									if (glue2 !== void 0) {
+										glue2(product2);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						{
+							const glue3 = dictionary1.Total_drop?.(void 0);
+							if (glue3 !== void 0) {
+								glue3(total);
+							}
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						{
+							const glue3 = dictionary1.Total_drop?.(void 0);
+							if (glue3 !== void 0) {
+								glue3(total);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
+					{
+						const glue4 = dictionary1.Bag_drop?.(void 0);
+						if (glue4 !== void 0) {
+							glue4(bag);
+						}
+					}
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					{
+						const glue4 = dictionary1.Bag_drop?.(void 0);
+						if (glue4 !== void 0) {
+							glue4(bag);
+						}
+					}
+				}
+			}
 		}
-	]);
-	v3 = RustString.format(v4);
-	return v3;
+	}
 }
 export function iteratedBounds(): undefined {
 	let v!: Arguments;
@@ -2226,6 +2208,7 @@ export function impl0<V>(dictionary1: {
 			readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: V): undefined;
 		}, caller0?: LocationType): OptionType<V> => {
 			return max<V>(arg0, dictionary1, dictionary2, dictionary5, dictionary6, dictionary7);
 		}
@@ -2411,9 +2394,9 @@ export function impl6<V>(drop0?: (value: V) => void): {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Bag<V>, item: V): undefined;
-	"extendReserve"?(value: Bag<V>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Bag<V>, item: V, at?: LocationType): undefined;
+	"extendReserve"?(value: Bag<V>, additional: number | bigint, at?: LocationType): undefined;
 } {
 	const record7 = { extend: <
 		I,
@@ -2445,7 +2428,7 @@ export function impl6<V>(drop0?: (value: V) => void): {
 	} & {
 		readonly Item_drop?: ((value: V) => void) | undefined;
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-	}, drop1?: (value: I) => void): undefined => {
+	}, caller0?: LocationType, drop1?: (value: I) => void): undefined => {
 		return extend(deref(arg0), arg1, dictionary2, drop0, drop1);
 	} };
 	return record7;
@@ -2479,7 +2462,7 @@ export function impl7<V>(layout0: SortLayout | undefined, drop0?: (value: V) => 
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Bag<V>;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Bag<V>;
 } {
 	const record8 = { fromIter: <
 		I,
@@ -2511,7 +2494,7 @@ export function impl7<V>(layout0: SortLayout | undefined, drop0?: (value: V) => 
 	} & {
 		readonly Item_drop?: ((value: V) => void) | undefined;
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-	}, drop1?: (value: I) => void): Bag<V> => {
+	}, caller0?: LocationType, drop1?: (value: I) => void): Bag<V> => {
 		return fromIter(arg0, dictionary2, layout0, drop0, drop1);
 	} };
 	return record8;
@@ -2551,7 +2534,7 @@ export function impl9<V>(drop0?: (value: V) => void): {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Tally<V>;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 } {
 	const record10 = { sum: <I>(arg0: I, dictionary2: {
 		readonly next: (iterator: I, caller0?: LocationType) => OptionType<V>;
@@ -2574,7 +2557,7 @@ export function impl9<V>(drop0?: (value: V) => void): {
 		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, drop1?: (value: I) => void): Tally<V> => {
+	}, caller0?: LocationType, drop1?: (value: I) => void): Tally<V> => {
 		return sum(arg0, dictionary2, drop0, drop1);
 	} };
 	return record10;
@@ -2600,7 +2583,7 @@ export function impl10<V>(drop0?: (value: V) => void): {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Tally<V>;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 } {
 	const record11 = { product: <I>(arg0: I, dictionary2: {
 		readonly next: (iterator: I, caller0?: LocationType) => OptionType<V>;
@@ -2623,7 +2606,7 @@ export function impl10<V>(drop0?: (value: V) => void): {
 		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: V) => void) | undefined;
-	}, drop1?: (value: I) => void): Tally<V> => {
+	}, caller0?: LocationType, drop1?: (value: I) => void): Tally<V> => {
 		return product(arg0, dictionary2, drop0, drop1);
 	} };
 	return record11;
@@ -2667,8 +2650,14 @@ export const impl11 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): Countdown<V> => {
 		return steps(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5);
+	},
+	Steps_drop: <V>(drop?: (value: V) => void): ((value: Countdown<V>) => void) | undefined => {
+		return (value: Countdown<V>): void => {
+			dropGlue7(value, drop);
+		};
 	},
 	steps_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
@@ -2684,6 +2673,7 @@ export const impl11 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		"nextBack"(iterator: Countdown<V>): OptionType<V>;
 	} & {
@@ -2729,6 +2719,7 @@ export const impl11 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		readonly next: (iterator: Countdown<V>, caller0?: LocationType) => OptionType<V>;
 		readonly sizeHint?: ((iterator: Countdown<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -2767,6 +2758,7 @@ export const impl11 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		readonly len?: {
 			"len"(iterator: Countdown<V>): number | bigint;
@@ -2798,6 +2790,11 @@ export const impl11 = {
 		return {
 			...impl2<V>(dictionary1, dictionary2),
 			Iterator: impl0<V>(dictionary1, dictionary2)
+		};
+	},
+	Bag_drop: <V>(drop_2?: (value: V) => void): ((value: Bag<V>) => void) | undefined => {
+		return (value: Bag<V>): void => {
+			dropGlue9(value, drop_2);
 		};
 	},
 	bag_0: <V>(dictionary1: {
@@ -2879,9 +2876,9 @@ export const impl11 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Bag<V>, item: V): undefined;
-		"extendReserve"?(value: Bag<V>, additional: number | bigint): undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Bag<V>, item: V, at?: LocationType): undefined;
+		"extendReserve"?(value: Bag<V>, additional: number | bigint, at?: LocationType): undefined;
 	} => {
 		return impl6<V>();
 	},
@@ -2924,7 +2921,7 @@ export const impl11 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Bag<V>;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Bag<V>;
 	} => {
 		return impl7<V>(required0);
 	},
@@ -2960,6 +2957,11 @@ export const impl11 = {
 	} => {
 		return impl3<V>(dictionary3);
 	},
+	Total_drop: <V>(drop_3?: (value: V) => void): ((value: Tally<V>) => void) | undefined => {
+		return (value: Tally<V>): void => {
+			dropGlue11(value, drop_3);
+		};
+	},
 	total_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
@@ -2991,7 +2993,7 @@ export const impl11 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Tally<V>;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 	} => {
 		return impl9<V>();
 	},
@@ -3026,7 +3028,7 @@ export const impl11 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Tally<V>;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 	} => {
 		return impl10<V>();
 	},
@@ -3084,8 +3086,12 @@ export const impl12 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): ArrayIter<V> => {
 		return steps2(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5);
+	},
+	Steps_drop: <V>(drop_4?: (value: V) => void): ((value: ArrayIter<V>) => void) | undefined => {
+		return void 0;
 	},
 	steps_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
@@ -3101,6 +3107,7 @@ export const impl12 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		"nextBack"(iterator: ArrayIter<V>): OptionType<V>;
 	} & {
@@ -3161,6 +3168,7 @@ export const impl12 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		readonly next: (iterator: ArrayIter<V>, caller0?: LocationType) => OptionType<V>;
 		readonly sizeHint?: ((iterator: ArrayIter<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -3212,6 +3220,7 @@ export const impl12 = {
 		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		readonly len?: {
 			"len"(iterator: ArrayIter<V>): number | bigint;
@@ -3258,6 +3267,11 @@ export const impl12 = {
 					});
 				}
 			}
+		};
+	},
+	Bag_drop: <V>(drop_5?: (value: V) => void): ((value: V[]) => void) | undefined => {
+		return (value: V[]): void => {
+			dropGlue13(value, drop_5);
 		};
 	},
 	bag_0: <V>(dictionary1: {
@@ -3357,9 +3371,9 @@ export const impl12 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: V[], item: V): undefined;
-		"extendReserve"?(value: V[], additional: number | bigint): undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: V[], item: V, at?: LocationType): undefined;
+		"extendReserve"?(value: V[], additional: number | bigint, at?: LocationType): undefined;
 	} => {
 		return {
 			extend: <
@@ -3390,7 +3404,7 @@ export const impl12 = {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: V) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			},
 			extendReserve: (value: V[], additional: number | bigint) => {
@@ -3437,7 +3451,7 @@ export const impl12 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): V[];
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): V[];
 	} => {
 		return { fromIter: <
 			Taken,
@@ -3467,7 +3481,7 @@ export const impl12 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): V[] => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): V[] => {
 			return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, required0);
 		} };
 	},
@@ -3503,6 +3517,11 @@ export const impl12 = {
 	} => {
 		return Vec.Debug(dictionary3);
 	},
+	Total_drop: <V>(drop_6?: (value: V) => void): ((value: Tally<V>) => void) | undefined => {
+		return (value: Tally<V>): void => {
+			dropGlue14(value, drop_6);
+		};
+	},
 	total_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
@@ -3534,7 +3553,7 @@ export const impl12 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Tally<V>;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 	} => {
 		return impl9<V>();
 	},
@@ -3569,7 +3588,7 @@ export const impl12 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<V>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: V) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): Tally<V>;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): Tally<V>;
 	} => {
 		return impl10<V>();
 	},

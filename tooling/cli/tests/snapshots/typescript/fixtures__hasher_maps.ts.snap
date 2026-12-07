@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, HasherRecord, BuildHasher, SortLayout, ArrayIter } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, HashMapType, HashSetType, HasherType, HasherRecord, DefaultHasherType, RandomStateType, BuildHasherDefaultType, BuildHasher, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/hasher_maps.rs", 27, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/hasher_maps.rs", 42, 22);
 const panicSite2 = Location.at("tooling/fixtures/src/hasher_maps.rs", 173, 13);
@@ -30,12 +30,12 @@ const panicSite21 = Location.at("tooling/fixtures/src/hasher_maps.rs", 471, 17);
 function dropGlue0(value: Placed): void {
 	drop_3(value);
 }
-function dropGlue1(value: HashMap<Placed, number, BuildHasherDefault>): void {
+function dropGlue1(value: HashMapType<Placed, number, BuildHasherDefaultType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[0]);
 	}
 }
-function dropGlue2(value: HashMap<Placed, undefined, BuildHasherDefault>): void {
+function dropGlue2(value: HashMapType<Placed, undefined, BuildHasherDefaultType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[0]);
 	}
@@ -43,7 +43,7 @@ function dropGlue2(value: HashMap<Placed, undefined, BuildHasherDefault>): void 
 function dropGlue4(value: Announced): void {
 	drop(value);
 }
-function dropGlue3(value: HashMap<Placed, undefined, Announced>): void {
+function dropGlue3(value: HashMapType<Placed, undefined, Announced>): void {
 	let failure!: unknown;
 	try {
 		dropGlue4(HashMap.hasher(value));
@@ -64,10 +64,10 @@ function dropGlue3(value: HashMap<Placed, undefined, Announced>): void {
 function dropGlue5(value: [Placed, undefined]): void {
 	dropGlue0(value[0]);
 }
-function dropGlue6(value: HashSet<number, Announced>): void {
+function dropGlue6(value: HashSetType<number, Announced>): void {
 	dropGlue4(HashSet.hasher(value));
 }
-function dropGlue7<S>(value: HashMap<number, number, S>, drop0?: (value: S) => void): void {
+function dropGlue7<S>(value: HashMapType<number, number, S>, drop0?: (value: S) => void): void {
 	{
 		const dropped = HashMap.hasher(value);
 		if (drop0 !== void 0) {
@@ -78,18 +78,18 @@ function dropGlue7<S>(value: HashMap<number, number, S>, drop0?: (value: S) => v
 function dropGlue9(value: CollectedState): void {
 	drop_2(value);
 }
-function dropGlue8(value: HashSet<number, CollectedState>): void {
+function dropGlue8(value: HashSetType<number, CollectedState>): void {
 	dropGlue9(HashSet.hasher(value));
 }
 function dropGlue10(value: Loud): void {
 	drop_4(value);
 }
-function dropGlue11(value: Option<Loud>): void {
+function dropGlue11(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue10(value);
 	}
 }
-function dropGlue12(value: HashMap<number, Loud, BuildHasherDefault>): void {
+function dropGlue12(value: HashMapType<number, Loud, BuildHasherDefaultType>): void {
 	for (const entry of value) {
 		dropGlue10(entry[1]);
 	}
@@ -166,15 +166,15 @@ export function writeU64(self: Identity, value: bigint): undefined {
 	self[0] = value;
 	return;
 }
-type Placing = BuildHasherDefault;
-type Sipping = BuildHasherDefault;
+type Placing = BuildHasherDefaultType;
+type Sipping = BuildHasherDefaultType;
 type Seeded = {
 	seed: bigint;
 };
 export function clone2(self: Seeded): Seeded {
 	return { seed: U64.Clone.clone(self.seed) } satisfies Seeded;
 }
-export function fmt(self: Seeded, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Seeded, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Seeded", ["seed"], [self.seed], [U64.Debug]);
 }
 export function buildHasher(self: Seeded): Mixing {
@@ -202,7 +202,7 @@ export function buildHasher2(self: Overriding): Identity {
 	return impl3.default();
 }
 export function hashOne<T>(self: Overriding, value: T, dictionary1: {
-	"hash"(value: T, right: Hasher): undefined;
+	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	{
 		let unwound = false;
@@ -243,7 +243,7 @@ function overriddenHashOne(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let map: HashMap<bigint, string, Overriding> = HashMap.withHasher(state, U64.Hash, {
+	let map: HashMapType<bigint, string, Overriding> = HashMap.withHasher(state, U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
 	}, impl10, {
@@ -257,18 +257,19 @@ function overriddenHashOne(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u64, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	HashMap.insert(map, 7n, "seven");
 	let v2!: Arguments;
-	const args3: [Option<string>] = [HashMap.getBorrowed(map, 7n, { borrow: (value: bigint) => {
+	const args3: [OptionType<string>] = [HashMap.getBorrowed(map, 7n, { borrow: (value: bigint) => {
 		return value;
 	} }, U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
-	}, impl10)] satisfies [Option<string>];
+	}, impl10)] satisfies [OptionType<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -284,7 +285,7 @@ function overriddenHashOne(): undefined {
 	print(v2);
 	return;
 }
-function returned<H>(hasher: Hasher, drop0?: (value: Hasher) => void): Hasher {
+function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => void): HasherType {
 	let live = true;
 	{
 		let unwound = false;
@@ -348,10 +349,10 @@ function genericHasherValues(): undefined {
 	print(v2);
 	return;
 }
-function hashDynamically(hasher: Dyn<HasherRecord<unknown> & {
+function hashDynamically(hasher: DynType<HasherRecord<unknown> & {
 	readonly Hasher: HasherRecord<unknown>;
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): bigint {
@@ -369,6 +370,7 @@ function dynamicHasher(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::hasher_maps::Identity",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -396,7 +398,7 @@ function dynamicHasher(): undefined {
 type Announced = {
 	0: string;
 };
-export function buildHasher3(self: Announced): DefaultHasher {
+export function buildHasher3(self: Announced): DefaultHasherType {
 	return DefaultHasher.new();
 }
 export function drop(self: Announced): undefined {
@@ -421,7 +423,7 @@ type CollectedState = {};
 export function default_3(): CollectedState {
 	return {} satisfies CollectedState;
 }
-export function buildHasher4(self: CollectedState): DefaultHasher {
+export function buildHasher4(self: CollectedState): DefaultHasherType {
 	return DefaultHasher.new();
 }
 export function drop_2(self: CollectedState): undefined {
@@ -432,14 +434,14 @@ type Placed = {
 	at: bigint;
 	id: number;
 };
-export function fmt2(self: Placed, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Placed, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Placed", ["at", "id"], [self.at, self.id], [U64.Debug, U32.Debug]);
 }
 export function eq(self: Placed, other: Placed): boolean {
 	COMPARISONS().v = U32.add(COMPARISONS().v, 1, panicSite2);
 	return self.at === other.at;
 }
-export function hash<H>(self: Placed, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Placed, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	HASHES().v = U32.add(HASHES().v, 1, panicSite3);
 	const count: number = HASHES().v;
 	if (count === PANIC_AT().v) {
@@ -506,18 +508,18 @@ function order<
 	K,
 	V,
 	S
->(map: HashMap<K, V, S>, dictionary3: {
+>(map: HashMapType<K, V, S>, dictionary3: {
 	readonly clone: (value: K) => K;
 }, dictionary4: {
-	readonly clone: (value: K, at?: Location) => K;
+	readonly clone: (value: K, at?: LocationType) => K;
 } & {
-	"cloneFrom"?(target: K | Ref<K>, source: K, at?: Location): undefined;
+	"cloneFrom"?(target: K | Ref<K>, source: K, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: V) => void, drop1?: (value: S) => void): K[] {
 	return Iter.collectVec(Iter.copied(HashMap.keys(map), (value: K): K => {
 		return dictionary3.clone(value);
 	}), void 0, layout0);
 }
-function fingerprint<S>(map: HashMap<number, number, S>, drop0?: (value: S) => void): bigint {
+function fingerprint<S>(map: HashMapType<number, number, S>, drop0?: (value: S) => void): bigint {
 	return Iter.fold(HashMap.iter(map), 0n, (acc: bigint, parameter: [number, number]): bigint => {
 		let key!: number;
 		let value!: number;
@@ -527,7 +529,7 @@ function fingerprint<S>(map: HashMap<number, number, S>, drop0?: (value: S) => v
 	});
 }
 function sipped(): undefined {
-	let map: HashMap<number, string, BuildHasherDefault> = HashMap.Default<number, string, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, {
+	let map: HashMapType<number, string, BuildHasherDefaultType> = HashMap.Default<number, string, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -543,10 +545,11 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<number, string, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<number, string, BuildHasherDefaultType>;
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(map)), IntegerCrossing.wideHybrid(HashMap.capacity(map))] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -581,11 +584,12 @@ function sipped(): undefined {
 		HashMap.insert(map, U32.mul(key, 3, panicSite6), "x");
 		if (U32.rem(key, 4, panicSite7) === 0) {
 			let v2!: Arguments;
-			const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(map)), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
+			const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(HashMap.capacity(map)), order<number, string, BuildHasherDefaultType>(map, U32.Clone, U32.Clone, {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -620,7 +624,7 @@ function sipped(): undefined {
 		}
 	}
 	let v3!: Arguments;
-	const args5: [HashMap<number, string, BuildHasherDefault>] = [map] satisfies [HashMap<number, string, BuildHasherDefault>];
+	const args5: [HashMapType<number, string, BuildHasherDefaultType>] = [map] satisfies [HashMapType<number, string, BuildHasherDefaultType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], HashMap.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -643,14 +647,14 @@ function sipped(): undefined {
 	] satisfies number[]) {
 		const key2: number = item2;
 		let v4!: Arguments;
-		const args7: [Option<string>, number] = [HashMap.removeBorrowed(map, key2, { borrow: (value: number) => {
+		const args7: [OptionType<string>, number] = [HashMap.removeBorrowed(map, key2, { borrow: (value: number) => {
 			return value;
 		} }, U32.Hash, {
 			...U32.PartialEq,
 			isEq: true
 		}, BuildHasherDefault.BuildHasher(() => {
 			return DefaultHasher.Default.default();
-		})), key2] satisfies [Option<string>, number];
+		})), key2] satisfies [OptionType<string>, number];
 		const args8: Argument[] = [Fmt.arg(args7[1], U32.Display.fmt), Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
@@ -684,11 +688,12 @@ function sipped(): undefined {
 		return U32.rem(key3, 2, panicSite8) === 0;
 	});
 	let v5!: Arguments;
-	const args9: [number[], number | bigint] = [order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
+	const args9: [number[], number | bigint] = [order<number, string, BuildHasherDefaultType>(map, U32.Clone, U32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -723,7 +728,7 @@ function sipped(): undefined {
 	HashMap.orInsert(HashMap.entry(map, 6), "z").v = "w";
 	HashMap.orInsert(HashMap.entry(map, 7), "v");
 	let v6!: Arguments;
-	const args11: [Option<string>, Option<string>, boolean] = [
+	const args11: [OptionType<string>, OptionType<string>, boolean] = [
 		HashMap.getBorrowed(map, 6, { borrow: (value: number) => {
 			return value;
 		} }, U32.Hash, {
@@ -748,7 +753,7 @@ function sipped(): undefined {
 		}, BuildHasherDefault.BuildHasher(() => {
 			return DefaultHasher.Default.default();
 		}))
-	] satisfies [Option<string>, Option<string>, boolean];
+	] satisfies [OptionType<string>, OptionType<string>, boolean];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args11[1], Option.Debug(Str.Debug).fmt),
@@ -795,7 +800,7 @@ function sipped(): undefined {
 		}
 	]);
 	print(v6);
-	const copy: HashMap<number, string, BuildHasherDefault> = HashMap.Clone(U32.Clone, RefRecord.cloneShared<string>(), BuildHasherDefault.Clone).clone(map);
+	const copy: HashMapType<number, string, BuildHasherDefaultType> = HashMap.Clone(U32.Clone, RefRecord.cloneShared<string>(), BuildHasherDefault.Clone).clone(map);
 	let v7!: Arguments;
 	const args13: [boolean, boolean] = [{
 		...HashMap.PartialEq({
@@ -817,19 +822,21 @@ function sipped(): undefined {
 			isEq: true
 		}, Location.stdAt(stdSite0)),
 		isEq: true
-	}.eq(order<number, string, BuildHasherDefault>(copy, U32.Clone, U32.Clone, {
+	}.eq(order<number, string, BuildHasherDefaultType>(copy, U32.Clone, U32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), order<number, string, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
+	}), order<number, string, BuildHasherDefaultType>(map, U32.Clone, U32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -861,7 +868,7 @@ function sipped(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const gathered2: HashMap<number, number, BuildHasherDefault> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 12), (key4: number): [number, number] => {
+	const gathered2: HashMapType<number, number, BuildHasherDefaultType> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 12), (key4: number): [number, number] => {
 		return [key4, U32.mul(key4, key4, panicSite9)] satisfies [number, number];
 	}), U32.Hash, {
 		...U32.PartialEq,
@@ -873,12 +880,13 @@ function sipped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v8!: Arguments;
-	const args15: [HashMap<number, number, BuildHasherDefault>] = [gathered2] satisfies [HashMap<number, number, BuildHasherDefault>];
+	const args15: [HashMapType<number, number, BuildHasherDefaultType>] = [gathered2] satisfies [HashMapType<number, number, BuildHasherDefaultType>];
 	const args16: Argument[] = [Fmt.arg(args15[0], HashMap.Debug(U32.Debug, U32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -892,7 +900,7 @@ function sipped(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let set: HashSet<string, BuildHasherDefault> = HashSet.Default<string, BuildHasherDefault>(BuildHasherDefault.Default, Str.Hash, {
+	let set: HashSetType<string, BuildHasherDefaultType> = HashSet.Default<string, BuildHasherDefaultType>(BuildHasherDefault.Default, Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -911,10 +919,11 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashSet<string, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashSetType<string, BuildHasherDefaultType>;
 	HashSet.extend(set, [
 		"one",
 		"two",
@@ -925,14 +934,14 @@ function sipped(): undefined {
 		"seven"
 	] satisfies string[]);
 	let v9!: Arguments;
-	const args17: [boolean, HashSet<string, BuildHasherDefault>] = [HashSet.containsBorrowed(set, "four", { borrow: (value: string) => {
+	const args17: [boolean, HashSetType<string, BuildHasherDefaultType>] = [HashSet.containsBorrowed(set, "four", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
 		return DefaultHasher.Default.default();
-	})), set] satisfies [boolean, HashSet<string, BuildHasherDefault>];
+	})), set] satisfies [boolean, HashSetType<string, BuildHasherDefaultType>];
 	const args18: Argument[] = [Fmt.arg(args17[1], HashSet.Debug(Str.Debug).fmt), Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -960,7 +969,7 @@ function sipped(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const other: HashSet<string, BuildHasherDefault> = Iter.collectHashSet(Vec.intoIter<string>([
+	const other: HashSetType<string, BuildHasherDefaultType> = Iter.collectHashSet(Vec.intoIter<string>([
 		"two",
 		"six",
 		"nine"
@@ -983,6 +992,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -999,6 +1009,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1013,6 +1024,7 @@ function sipped(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1047,7 +1059,7 @@ function sipped(): undefined {
 	return;
 }
 function seeded(): undefined {
-	let map: HashMap<string, number | bigint, Seeded> = HashMap.withHasher({ seed: 7n } satisfies Seeded, Str.Hash, {
+	let map: HashMapType<string, number | bigint, Seeded> = HashMap.withHasher({ seed: 7n } satisfies Seeded, Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1064,6 +1076,7 @@ function seeded(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1079,7 +1092,7 @@ function seeded(): undefined {
 		HashMap.insert(map, key, IntegerCrossing.wideHybrid(Str.len(key)));
 	}
 	let v!: Arguments;
-	const args: [Seeded, HashMap<string, number | bigint, Seeded>] = [HashMap.hasher(map), map] satisfies [Seeded, HashMap<string, number | bigint, Seeded>];
+	const args: [Seeded, HashMapType<string, number | bigint, Seeded>] = [HashMap.hasher(map), map] satisfies [Seeded, HashMapType<string, number | bigint, Seeded>];
 	const args2: Argument[] = [Fmt.arg(args[1], HashMap.Debug(Str.Debug, Usize.Debug).fmt), Fmt.arg(args[0], impl6.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1107,7 +1120,7 @@ function seeded(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let sized: HashMap<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, {
+	let sized: HashMapType<number, undefined, Seeded> = HashMap.withCapacityAndHasher(40, { seed: 99n } satisfies Seeded, U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
 	}, impl7, {
@@ -1115,6 +1128,7 @@ function seeded(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u16, ())",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1149,6 +1163,7 @@ function seeded(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1179,6 +1194,7 @@ function seeded(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1241,14 +1257,14 @@ function seeded(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const cloned: HashMap<string, number | bigint, Seeded> = HashMap.Clone(RefRecord.cloneShared<string>(), Usize.Clone, impl5).clone(map);
+	const cloned: HashMapType<string, number | bigint, Seeded> = HashMap.Clone(RefRecord.cloneShared<string>(), Usize.Clone, impl5).clone(map);
 	let v6!: Arguments;
-	const args11: [Seeded, Option<number | bigint>] = [HashMap.hasher(cloned), HashMap.getBorrowed(cloned, "gamma", { borrow: (value: string) => {
+	const args11: [Seeded, OptionType<number | bigint>] = [HashMap.hasher(cloned), HashMap.getBorrowed(cloned, "gamma", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, impl7)] satisfies [Seeded, Option<number | bigint>];
+	}, impl7)] satisfies [Seeded, OptionType<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], impl6.fmt), Fmt.arg(args11[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1278,8 +1294,8 @@ function seeded(): undefined {
 	print(v6);
 	return;
 }
-function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
-	let map: HashMap<Placed, number, BuildHasherDefault> = HashMap.Default<Placed, number, BuildHasherDefault>(BuildHasherDefault.Default, impl19, {
+function tombstoned(id: number): HashMapType<Placed, number, BuildHasherDefaultType> {
+	let map: HashMapType<Placed, number, BuildHasherDefaultType> = HashMap.Default<Placed, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 		...impl17,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -1289,17 +1305,18 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hasher_maps::Placed, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<Placed, number, BuildHasherDefaultType>;
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			loop: for (const item of Range.new<bigint>(0n, 28n)) {
 				const at: bigint = item;
-				const s: HashMap<Placed, number, BuildHasherDefault> = map;
+				const s: HashMapType<Placed, number, BuildHasherDefaultType> = map;
 				const held: Placed = {
 					at,
 					id: U32.add(id, U32.cast(at, "u64"), panicSite10)
@@ -1335,7 +1352,7 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 				{
 					let unwound2 = false;
 					try {
-						const s3: HashMap<Placed, number, BuildHasherDefault> = map;
+						const s3: HashMapType<Placed, number, BuildHasherDefaultType> = map;
 						const t: Placed = placed(at2);
 						tmp = t;
 						HashMap.removeBorrowed(s3, t, { borrow: (value: Placed) => {
@@ -1384,7 +1401,7 @@ function tombstoned(id: number): HashMap<Placed, number, BuildHasherDefault> {
 }
 function tombstones(): undefined {
 	reset();
-	let map: HashMap<Placed, number, BuildHasherDefault> = tombstoned(0);
+	let map: HashMapType<Placed, number, BuildHasherDefaultType> = tombstoned(0);
 	{
 		let unwound3 = false;
 		try {
@@ -1509,6 +1526,7 @@ function tombstones(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u64",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1527,7 +1545,7 @@ function tombstones(): undefined {
 			}]);
 			print(v3);
 			reset();
-			let colliding: HashMap<Placed, undefined, BuildHasherDefault> = HashMap.Default<Placed, undefined, BuildHasherDefault>(BuildHasherDefault.Default, impl19, {
+			let colliding: HashMapType<Placed, undefined, BuildHasherDefaultType> = HashMap.Default<Placed, undefined, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 				...impl17,
 				isEq: true
 			}, BuildHasherDefault.BuildHasher(() => {
@@ -1537,10 +1555,11 @@ function tombstones(): undefined {
 				align: 8,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(fixtures::hasher_maps::Placed, ())",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
+			}, HashMap.WIDE).default() satisfies HashMapType<Placed, undefined, BuildHasherDefaultType>;
 			{
 				let unwound2 = false;
 				try {
@@ -1571,6 +1590,7 @@ function tombstones(): undefined {
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u64",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1593,7 +1613,7 @@ function tombstones(): undefined {
 						let unwound = false;
 						try {
 							let v6!: Arguments;
-							const s: HashMap<Placed, undefined, BuildHasherDefault> = colliding;
+							const s: HashMapType<Placed, undefined, BuildHasherDefaultType> = colliding;
 							const t: Placed = placed(U64.mul(11n, 64n, panicSite12));
 							tmp = t;
 							const args11: [boolean, [number, number]] = [HashMap.containsKeyBorrowed(s, t, { borrow: (value: Placed) => {
@@ -1674,7 +1694,7 @@ function tombstones(): undefined {
 	}
 }
 function announced(): undefined {
-	let map: HashMap<Placed, undefined, Announced> = HashMap.withHasher({ 0: "dropped" } satisfies Announced, impl19, {
+	let map: HashMapType<Placed, undefined, Announced> = HashMap.withHasher({ 0: "dropped" } satisfies Announced, impl19, {
 		...impl17,
 		isEq: true
 	}, impl11, {
@@ -1682,6 +1702,7 @@ function announced(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hasher_maps::Placed, ())",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1708,6 +1729,7 @@ function announced(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u64",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1737,7 +1759,7 @@ function announced(): undefined {
 			}
 		}
 	}
-	let set: HashSet<number, Announced> = HashSet.withHasher({ 0: "consumed" } satisfies Announced, U8.Hash, {
+	let set: HashSetType<number, Announced> = HashSet.withHasher({ 0: "consumed" } satisfies Announced, U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, impl11, {
@@ -1745,6 +1767,7 @@ function announced(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1759,7 +1782,7 @@ function announced(): undefined {
 				7
 			] satisfies number[]);
 			live = false;
-			const table: HashSet<number, Announced> = set;
+			const table: HashSetType<number, Announced> = set;
 			dropGlue4(HashSet.hasher(table));
 			loop2: for (const item2 of table) {
 				const value: number = item2;
@@ -1779,7 +1802,7 @@ function announced(): undefined {
 				}]);
 				print(v2);
 			}
-			let looped: HashMap<Placed, undefined, BuildHasherDefault> = HashMap.Default<Placed, undefined, BuildHasherDefault>(BuildHasherDefault.Default, impl19, {
+			let looped: HashMapType<Placed, undefined, BuildHasherDefaultType> = HashMap.Default<Placed, undefined, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 				...impl17,
 				isEq: true
 			}, BuildHasherDefault.BuildHasher(() => {
@@ -1789,10 +1812,11 @@ function announced(): undefined {
 				align: 8,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(fixtures::hasher_maps::Placed, ())",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE).default() satisfies HashMap<Placed, undefined, BuildHasherDefault>;
+			}, HashMap.WIDE).default() satisfies HashMapType<Placed, undefined, BuildHasherDefaultType>;
 			let live2 = true;
 			{
 				let unwound5 = false;
@@ -1912,7 +1936,7 @@ function announced(): undefined {
 }
 function emptyLookups(): undefined {
 	reset();
-	let map: HashMap<Placed, number, BuildHasherDefault> = HashMap.Default<Placed, number, BuildHasherDefault>(BuildHasherDefault.Default, impl19, {
+	let map: HashMapType<Placed, number, BuildHasherDefaultType> = HashMap.Default<Placed, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 		...impl17,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -1922,10 +1946,11 @@ function emptyLookups(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hasher_maps::Placed, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<Placed, number, BuildHasherDefaultType>;
 	{
 		let unwound3 = false;
 		try {
@@ -1935,10 +1960,10 @@ function emptyLookups(): undefined {
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const s: HashMap<Placed, number, BuildHasherDefault> = map;
+					const s: HashMapType<Placed, number, BuildHasherDefaultType> = map;
 					const t: Placed = placed(1n);
 					tmp = t;
-					const s3: Option<number> = HashMap.getBorrowed(s, t, { borrow: (value: Placed) => {
+					const s3: OptionType<number> = HashMap.getBorrowed(s, t, { borrow: (value: Placed) => {
 						return value;
 					} }, impl19, {
 						...impl17,
@@ -1946,10 +1971,10 @@ function emptyLookups(): undefined {
 					}, BuildHasherDefault.BuildHasher(() => {
 						return Hasher.ofHybrid(impl3.default(), impl4);
 					}));
-					const s2: HashMap<Placed, number, BuildHasherDefault> = map;
+					const s2: HashMapType<Placed, number, BuildHasherDefaultType> = map;
 					const t2: Placed = placed(2n);
 					tmp2 = t2;
-					const args: [Option<number>, boolean, [number, number]] = [
+					const args: [OptionType<number>, boolean, [number, number]] = [
 						s3,
 						HashMap.containsKeyBorrowed(s2, t2, { borrow: (value: Placed) => {
 							return value;
@@ -1960,7 +1985,7 @@ function emptyLookups(): undefined {
 							return Hasher.ofHybrid(impl3.default(), impl4);
 						})),
 						counts()
-					] satisfies [Option<number>, boolean, [number, number]];
+					] satisfies [OptionType<number>, boolean, [number, number]];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], Option.Debug(U32.Debug).fmt),
 						Fmt.arg(args[1], Bool.Display.fmt),
@@ -2058,17 +2083,17 @@ function emptyLookups(): undefined {
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const s4: HashMap<Placed, number, BuildHasherDefault> = map;
+					const s4: HashMapType<Placed, number, BuildHasherDefaultType> = map;
 					const t3: Placed = placed(3n);
 					tmp3 = t3;
-					const args3: [Option<number>, [number, number]] = [HashMap.removeBorrowed(s4, t3, { borrow: (value: Placed) => {
+					const args3: [OptionType<number>, [number, number]] = [HashMap.removeBorrowed(s4, t3, { borrow: (value: Placed) => {
 						return value;
 					} }, impl19, {
 						...impl17,
 						isEq: true
 					}, BuildHasherDefault.BuildHasher(() => {
 						return Hasher.ofHybrid(impl3.default(), impl4);
-					}), { key: dropGlue0 }), counts()] satisfies [Option<number>, [number, number]];
+					}), { key: dropGlue0 }), counts()] satisfies [OptionType<number>, [number, number]];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Tuple.Debug<[number, number]>([U32.Debug, U32.Debug]).fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -2127,11 +2152,11 @@ function emptyLookups(): undefined {
 	}
 }
 function made<S>(dictionary1: BuildHasher<S> & {
-	readonly Hasher_drop?: ((value: Hasher) => void) | undefined;
+	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, dictionary2: {
 	readonly default: () => S;
-}, drop0?: (value: S) => void): HashMap<number, number, S> {
-	let map: HashMap<number, number, S> = HashMap.Default<number, number, S>(dictionary2, U32.Hash, {
+}, drop0?: (value: S) => void): HashMapType<number, number, S> {
+	let map: HashMapType<number, number, S> = HashMap.Default<number, number, S>(dictionary2, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, dictionary1, {
@@ -2139,10 +2164,11 @@ function made<S>(dictionary1: BuildHasher<S> & {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<number, number, S>;
+	}, HashMap.WIDE).default() satisfies HashMapType<number, number, S>;
 	let live = true;
 	{
 		let unwound = false;
@@ -2177,24 +2203,24 @@ function gathered<Collection>(dictionary1: {
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: Location) => Option<number>;
-			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -2226,7 +2252,7 @@ function gathered<Collection>(dictionary1: {
 	});
 }
 function longRun(): undefined {
-	let map: HashMap<number, number, BuildHasherDefault> = HashMap.Default<number, number, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, {
+	let map: HashMapType<number, number, BuildHasherDefaultType> = HashMap.Default<number, number, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -2236,11 +2262,12 @@ function longRun(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
-	let placing: HashMap<number, number, BuildHasherDefault> = HashMap.Default<number, number, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, {
+	}, HashMap.WIDE).default() satisfies HashMapType<number, number, BuildHasherDefaultType>;
+	let placing: HashMapType<number, number, BuildHasherDefaultType> = HashMap.Default<number, number, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -2250,10 +2277,11 @@ function longRun(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<number, number, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<number, number, BuildHasherDefaultType>;
 	let state: number = 12345;
 	loop: for (const item of Range.new<number>(0, 4e3)) {
 		const step: number = item;
@@ -2285,9 +2313,9 @@ function longRun(): undefined {
 			const args: [number | bigint, number | bigint, bigint, number | bigint, bigint] = [
 				IntegerCrossing.wideHybrid(HashMap.len(map)),
 				IntegerCrossing.wideHybrid(HashMap.capacity(map)),
-				fingerprint<BuildHasherDefault>(map),
+				fingerprint<BuildHasherDefaultType>(map),
 				IntegerCrossing.wideHybrid(HashMap.capacity(placing)),
-				fingerprint<BuildHasherDefault>(placing)
+				fingerprint<BuildHasherDefaultType>(placing)
 			] satisfies [number | bigint, number | bigint, bigint, number | bigint, bigint];
 			const args2: Argument[] = [
 				Fmt.arg(args[0], Usize.Display.fmt),
@@ -2374,35 +2402,35 @@ export function main(): undefined {
 	tombstones();
 	emptyLookups();
 	announced();
-	const collected: HashSet<number, CollectedState> = gathered<HashSet<number, CollectedState>>({ fromIter: <
+	const collected: HashSetType<number, CollectedState> = gathered<HashSetType<number, CollectedState>>({ fromIter: <
 		Taken,
 		Made
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: Location) => Option<number>;
-			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): HashSet<number, CollectedState> => {
+	}, dropTaken?: (value: Taken) => void): HashSetType<number, CollectedState> => {
 		return Iter.collectHashSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), U8.Hash, {
 			...U8.PartialEq,
 			isEq: true
@@ -2411,6 +2439,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2447,7 +2476,7 @@ export function main(): undefined {
 		}
 	}
 	let v2!: Arguments;
-	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(made<RandomState>(RandomState.BuildHasher, RandomState.Default)))] satisfies [number | bigint];
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(made<RandomStateType>(RandomState.BuildHasher, RandomState.Default)))] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -2462,13 +2491,14 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number[]] = [order<number, number, BuildHasherDefault>(made<BuildHasherDefault>(BuildHasherDefault.BuildHasher(() => {
+	const args5: [number[]] = [order<number, number, BuildHasherDefaultType>(made<BuildHasherDefaultType>(BuildHasherDefault.BuildHasher(() => {
 		return DefaultHasher.Default.default();
 	}), BuildHasherDefault.Default), U32.Clone, U32.Clone, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2491,7 +2521,7 @@ export function main(): undefined {
 }
 export function panicCaseRehashInPlace(): undefined {
 	reset();
-	let map: HashMap<Placed, number, BuildHasherDefault> = tombstoned(1e3);
+	let map: HashMapType<Placed, number, BuildHasherDefaultType> = tombstoned(1e3);
 	{
 		let unwound = false;
 		try {
@@ -2542,7 +2572,7 @@ export function panicCaseRehashInPlace(): undefined {
 }
 export function panicCaseResize(): undefined {
 	reset();
-	let map: HashMap<Placed, number, BuildHasherDefault> = HashMap.Default<Placed, number, BuildHasherDefault>(BuildHasherDefault.Default, impl19, {
+	let map: HashMapType<Placed, number, BuildHasherDefaultType> = HashMap.Default<Placed, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl19, {
 		...impl17,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -2552,10 +2582,11 @@ export function panicCaseResize(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::hasher_maps::Placed, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<Placed, number, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<Placed, number, BuildHasherDefaultType>;
 	{
 		let unwound = false;
 		try {
@@ -2588,7 +2619,7 @@ export function panicCaseResize(): undefined {
 	}
 }
 export function panicCaseClear(): undefined {
-	let map: HashMap<number, Loud, BuildHasherDefault> = HashMap.Default<number, Loud, BuildHasherDefault>(BuildHasherDefault.Default, U32.Hash, {
+	let map: HashMapType<number, Loud, BuildHasherDefaultType> = HashMap.Default<number, Loud, BuildHasherDefaultType>(BuildHasherDefault.Default, U32.Hash, {
 		...U32.PartialEq,
 		isEq: true
 	}, BuildHasherDefault.BuildHasher(() => {
@@ -2598,20 +2629,21 @@ export function panicCaseClear(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(u32, fixtures::hasher_maps::panic_case_clear::Loud)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE).default() satisfies HashMap<number, Loud, BuildHasherDefault>;
+	}, HashMap.WIDE).default() satisfies HashMapType<number, Loud, BuildHasherDefaultType>;
 	{
 		let unwound2 = false;
 		try {
 			loop: for (const item of Range.new<number>(0, 8)) {
 				const key: number = item;
-				let tmp!: Option<Loud> | undefined;
+				let tmp!: OptionType<Loud> | undefined;
 				{
 					let unwound = false;
 					try {
-						const t: Option<Loud> = HashMap.insert(map, key, { 0: key } satisfies Loud, { value: dropGlue10 });
+						const t: OptionType<Loud> = HashMap.insert(map, key, { 0: key } satisfies Loud, { value: dropGlue10 });
 						tmp = t;
 					} catch (thrown) {
 						unwound = true;
@@ -2631,11 +2663,12 @@ export function panicCaseClear(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [number[]] = [order<number, Loud, BuildHasherDefault>(map, U32.Clone, U32.Clone, {
+			const args: [number[]] = [order<number, Loud, BuildHasherDefaultType>(map, U32.Clone, U32.Clone, {
 				size: 4,
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2691,72 +2724,72 @@ export function drop_4(self: Loud): undefined {
 		panicArguments(Fmt.compose(["drop 4 panics"], [], []), panicSite21);
 	}
 }
-export const impl1 = { clone: (arg0: Identity, _at?: Location) => {
+export const impl1 = { clone: (arg0: Identity, _at?: LocationType): Identity => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Identity): Identity => {
 	const copy: Identity = value;
 	return { 0: copy[0] } satisfies Identity;
 } };
-export const impl3 = { default: () => {
+export const impl3 = { default: (): Identity => {
 	return default_();
 } };
 export const impl4 = {
-	finish: (arg0: Identity) => {
+	finish: (arg0: Identity): bigint => {
 		return finish(arg0);
 	},
-	write: (arg0: Identity | Ref<Identity>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: Identity | Ref<Identity>, arg1: number[] | SliceMut<number>): undefined => {
 		return write(deref(arg0), arg1);
 	},
-	writeU64: (arg0: Identity | Ref<Identity>, arg1: bigint) => {
+	writeU64: (arg0: Identity | Ref<Identity>, arg1: bigint): undefined => {
 		return writeU64(deref(arg0), arg1);
 	}
 };
-export const impl5 = { clone: (arg0: Seeded, _at?: Location) => {
+export const impl5 = { clone: (arg0: Seeded, _at?: LocationType): Seeded => {
 	return clone2(arg0);
 } };
-export const impl6 = { fmt: (arg0: Seeded, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Seeded, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
 export const impl8 = {
-	finish: (arg0: Mixing) => {
+	finish: (arg0: Mixing): bigint => {
 		return finish2(arg0);
 	},
-	write: (arg0: Mixing | Ref<Mixing>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: Mixing | Ref<Mixing>, arg1: number[] | SliceMut<number>): undefined => {
 		return write2(deref(arg0), arg1);
 	}
 };
-export const impl7 = { buildHasher: (arg0: Seeded) => {
+export const impl7 = { buildHasher: (arg0: Seeded): HasherType => {
 	return Hasher.ofHybrid(buildHasher(arg0), impl8);
 } };
-export const impl9 = { default: () => {
+export const impl9 = { default: (): Overriding => {
 	return default_2();
 } };
 export const impl10 = {
-	buildHasher: (arg0: Overriding) => {
+	buildHasher: (arg0: Overriding): HasherType => {
 		return Hasher.ofHybrid(buildHasher2(arg0), impl4);
 	},
 	hashOne: <T>(arg0: Overriding, arg1: T, dictionary1: {
-		"hash"(value: T, right: Hasher): undefined;
+		"hash"(value: T, right: HasherType): undefined;
 	}, drop0?: (value: T) => void): bigint => {
 		return hashOne(arg0, arg1, dictionary1, drop0);
 	}
 };
-export const impl11 = { buildHasher: (arg0: Announced) => {
+export const impl11 = { buildHasher: (arg0: Announced): HasherType => {
 	return buildHasher3(arg0);
 } };
-export const impl13 = { default: () => {
+export const impl13 = { default: (): CollectedState => {
 	return default_3();
 } };
-export const impl14 = { buildHasher: (arg0: CollectedState) => {
+export const impl14 = { buildHasher: (arg0: CollectedState): HasherType => {
 	return buildHasher4(arg0);
 } };
-export const impl16 = { fmt: (arg0: Placed, arg1: Formatter) => {
+export const impl16 = { fmt: (arg0: Placed, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl17 = { eq: (arg0: Placed, arg1: Placed, _at?: Location) => {
+export const impl17 = { eq: (arg0: Placed, arg1: Placed, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl19 = { hash: <H>(arg0: Placed, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl19 = { hash: <H>(arg0: Placed, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };

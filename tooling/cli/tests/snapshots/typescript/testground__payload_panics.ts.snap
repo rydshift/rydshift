@@ -1,0 +1,537 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Str, RustString, Fmt, Dyn, Closure, print, Island, some, panicLiteral, unwinding, Option, Discriminant, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, RustStringType, LocationType, PanicHookInfo } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/payload_panics.rs", 22, 5);
+const panicSite1 = Location.at("tooling/testground/src/payload_panics.rs", 26, 5);
+const panicSite2 = Location.at("tooling/testground/src/payload_panics.rs", 30, 5);
+const panicSite3 = Location.at("tooling/testground/src/payload_panics.rs", 48, 5);
+const panicSite4 = Location.at("tooling/testground/src/payload_panics.rs", 52, 5);
+export function caught(run: {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]): undefined {
+	let patternValue: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(run, {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	let matched: boolean = false;
+	if (!matched && true && patternValue.ok) {
+		matched = true;
+		print(Fmt.compose(["returned\n"], [], []));
+		return;
+	}
+	let payload!: DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	if (!matched && true && !patternValue.ok && (payload = patternValue.error, true)) {
+		{
+			let unwound = false;
+			try {
+				matched = true;
+				const object_: DynType<{
+					readonly typeId: string;
+				} & {
+					readonly Any: {
+						readonly typeId: string;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = payload;
+				const identity = "[identity]";
+				let patternValue2: OptionType<RustStringType> = Dyn.holds<RustStringType>(object_.data, object_.vtable, identity) ? some(object_.data) : null;
+				let matched2: boolean = false;
+				let text!: RustStringType;
+				if (!matched2 && true && patternValue2 !== null && (text = patternValue2, true)) {
+					matched2 = true;
+					let v!: Arguments;
+					const args: [RustStringType] = [text] satisfies [RustStringType];
+					const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+					v = Fmt.compose(["caught the string ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				}
+				if (!matched2 && true && patternValue2 === null) {
+					matched2 = true;
+					const object_2: DynType<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = payload;
+					const identity2 = "[identity]";
+					let patternValue3: OptionType<string> = Dyn.holds<string>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null;
+					let matched3: boolean = false;
+					let text2!: string;
+					if (!matched3 && true && patternValue3 !== null && (text2 = patternValue3, true)) {
+						matched3 = true;
+						let v2!: Arguments;
+						const args3: [string] = [text2] satisfies [string];
+						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["caught the text ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						return;
+					}
+					if (!matched3 && true && patternValue3 === null) {
+						matched3 = true;
+						let v3!: Arguments;
+						const object_3: DynType<{
+							readonly typeId: string;
+						} & {
+							readonly Any: {
+								readonly typeId: string;
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = payload;
+						const identity3 = "[identity]";
+						const args5: [OptionType<number>] = [Dyn.holds<number>(object_3.data, object_3.vtable, identity3) ? some(object_3.data) : null] satisfies [OptionType<number>];
+						const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+						v3 = Fmt.compose(["caught ", "\n"], args6, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v3);
+						return;
+					}
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					Dyn.drop(payload);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					Dyn.drop(payload);
+				}
+			}
+		}
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function begunWithAString(): undefined {
+	return Unwind.panicAny(RustString.from("a string"), "[identity]", {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function begunWithText(): undefined {
+	return Unwind.panicAny("text", "[identity]", {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite1, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function begunWithANumber(): undefined {
+	return Unwind.panicAny(7, "[identity]", {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite2, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	Unwind.setHook((info: PanicHookInfo): undefined => {
+		let v!: Arguments;
+		const args: [OptionType<number>, OptionType<string>] = [Option.map(Unwind.hookLocation(info), (at: LocationType): number => {
+			return Location.line(at);
+		}), Unwind.hookPayloadAsStr(info, {
+			literal: "[identity]",
+			formatted: "[identity]",
+			literalLayout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			formattedLayout: {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}
+		})] satisfies [OptionType<number>, OptionType<string>];
+		const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"hook at ",
+			": ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	});
+	caught(begunWithAString);
+	caught(begunWithText);
+	caught(begunWithANumber);
+	Closure.drop(Unwind.takeHook() satisfies {
+		"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]);
+	return;
+}
+export function panicCaseBeginPanicWithAString(): undefined {
+	let v!: RustStringType;
+	v = RustString.format(Fmt.compose(["formatted 3"], [], []));
+	return Unwind.panicAny(v, "[identity]", {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite3, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function panicCaseBeginPanicWithANumber(): undefined {
+	return Unwind.panicAny(5n, "[identity]", {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	}, panicSite4, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+Island.registerValue("[crate]:6296", begunWithAString);
+Island.registerValue("[crate]:6297", begunWithText);
+Island.registerValue("[crate]:6298", begunWithANumber);

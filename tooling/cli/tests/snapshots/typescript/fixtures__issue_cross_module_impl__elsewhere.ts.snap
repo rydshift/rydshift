@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { I64, RustString, Fmt, panicLiteral } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 export type Level = {
 	readonly tag: "Low";
 } | {
 	readonly tag: "High";
 	0: bigint;
 };
-export const Level = { described: function(self: Level): RustString {
+export const Level = { described: function(self: Level): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Low") {
 		matched = true;
@@ -19,7 +19,7 @@ export const Level = { described: function(self: Level): RustString {
 	let by!: bigint;
 	if (!matched && true && self.tag === "High" && (by = self[0], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [bigint] = [by] satisfies [bigint];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I64.Display).fmt)] satisfies Argument[];

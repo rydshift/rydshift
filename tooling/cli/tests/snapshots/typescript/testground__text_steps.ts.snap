@@ -8,12 +8,13 @@ const panicSite0 = Location.at("tooling/testground/src/text_steps.rs", 48, 59);
 const panicSite1 = Location.at("tooling/testground/src/text_steps.rs", 73, 9);
 const panicSite2 = Location.at("tooling/testground/src/text_steps.rs", 74, 9);
 const panicSite3 = Location.at("tooling/testground/src/text_steps.rs", 80, 9);
-function utf16(): undefined {
+export function utf16(): undefined {
 	const units: number[] = Iter.collectVec(Str.encodeUtf16("a😀é"), void 0, {
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -113,6 +114,7 @@ function utf16(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "core::result::Result<char, core::char::decode::DecodeUtf16Error>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -236,7 +238,7 @@ function utf16(): undefined {
 			print(v6);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v7!: Arguments;
@@ -276,7 +278,7 @@ function utf16(): undefined {
 	print(v7);
 	return;
 }
-function escapes(): undefined {
+export function escapes(): undefined {
 	let v!: Arguments;
 	const args: [ArrayIter<string>, ArrayIter<string>, ArrayIter<string>] = [
 		Char.escapeDefault("a"),
@@ -584,7 +586,7 @@ function escapes(): undefined {
 	print(v11);
 	return;
 }
-function chunks(): undefined {
+export function chunks(): undefined {
 	const bytes: number[] = [
 		111,
 		107,
@@ -646,7 +648,7 @@ function chunks(): undefined {
 	print(v2);
 	return;
 }
-function made(): undefined {
+export function made(): undefined {
 	let calls: number = 0;
 	const once: number[] = Iter.collectVec(Iter.onceWith((): number => {
 		calls = U32.add(calls, 1, panicSite1);
@@ -656,6 +658,7 @@ function made(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -698,6 +701,7 @@ function made(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

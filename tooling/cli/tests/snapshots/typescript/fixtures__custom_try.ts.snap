@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, ok, err, Tries, panicLiteral, unwinding, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, TryRecord, FromResidualRecord, ResidualRecord } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, TryRecord, FromResidualRecord, ResidualRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/custom_try.rs", 34, 26);
 const panicSite1 = Location.at("tooling/fixtures/src/custom_try.rs", 46, 27);
-function dropGlue1<T>(value: Result<T, number>, drop0?: (value: T) => void): void {
+function dropGlue1<T>(value: ResultType<T, number>, drop0?: (value: T) => void): void {
 	if (value.ok) {
 		{
 			const dropped = value.value;
@@ -20,7 +20,7 @@ function dropGlue0<T>(value: Outcome<T>, drop0?: (value: T) => void): void {
 	dropGlue1(value[0], drop0);
 }
 type Outcome<T> = {
-	0: Result<T, number>;
+	0: ResultType<T, number>;
 };
 export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T> {
 	let live = true;
@@ -50,7 +50,7 @@ export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T>
 		}
 	}
 }
-export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<T, Result<never, number>> {
+export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): ResultType<T, ResultType<never, number>> {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -128,7 +128,7 @@ export function branch<T>(self: Outcome<T>, drop0?: (value: T) => void): Result<
 		}
 	}
 }
-export function fromResidual<T>(residual: Result<never, number>, drop0?: (value: T) => void): Outcome<T> {
+export function fromResidual<T>(residual: ResultType<never, number>, drop0?: (value: T) => void): Outcome<T> {
 	let matched: boolean = false;
 	let never_!: never;
 	if (!matched && true && residual.ok && (never_ = residual.value, true)) {
@@ -145,9 +145,9 @@ export function fromResidual<T>(residual: Result<never, number>, drop0?: (value:
 }
 function addOne(value: Outcome<number>): Outcome<number> {
 	let v!: number;
-	let patternValue: Result<number, Result<never, number>> = branch<number>(value);
+	let patternValue: ResultType<number, ResultType<never, number>> = branch<number>(value);
 	let matched: boolean = false;
-	let residual!: Result<never, number>;
+	let residual!: ResultType<never, number>;
 	if (!matched && true && !patternValue.ok && (residual = { ...patternValue.error }, true)) {
 		matched = true;
 		return fromResidual<number>(residual);
@@ -206,15 +206,15 @@ function show(value: Outcome<number>): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function incrementFlow(value: Result<number, number>): Result<number, number> {
-	const try_: Result<number, number> = { ...value };
+function incrementFlow(value: ResultType<number, number>): ResultType<number, number> {
+	const try_: ResultType<number, number> = { ...value };
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const inner: number = try_.value;
 	return ok(U8.add(inner, 1, panicSite1));
 }
-function showFlow(value: Result<number, number>): undefined {
+function showFlow(value: ResultType<number, number>): undefined {
 	let matched: boolean = false;
 	let value2!: number;
 	if (!matched && true && value.ok && (value2 = value.value, true)) {
@@ -265,24 +265,28 @@ export function main(): undefined {
 	showFlow(incrementFlow(err(7)));
 	return;
 }
-export function impl1<T>(drop0?: (value: T) => void): FromResidualRecord<Outcome<T>, Result<never, number>> {
-	const record = { fromResidual: (arg0: Result<never, number>) => {
+export function impl1<T>(drop0?: (value: T) => void): FromResidualRecord<Outcome<T>, ResultType<never, number>> {
+	const record = { fromResidual: (arg0: ResultType<never, number>): Outcome<T> => {
 		return fromResidual<T>(arg0, drop0);
 	} };
 	return record;
 }
-export function impl0<T>(drop0?: (value: T) => void): TryRecord<Outcome<T>, T, Result<never, number>> {
-	const record2 = {
-		fromOutput: (arg0: T) => {
+export function impl0<T>(drop0?: (value: T) => void): TryRecord<Outcome<T>, T, ResultType<never, number>> {
+	const record2 = ({
+		fromOutput: (arg0: T): Outcome<T> => {
 			return fromOutput<T>(arg0, drop0);
 		},
-		branch: (arg0: Outcome<T>) => {
+		branch: (arg0: Outcome<T>): ResultType<T, ResultType<never, number>> => {
 			return branch<T>(arg0, drop0);
 		},
 		fromResidual: impl1<T>(drop0).fromResidual,
-		get residual_0(): ResidualRecord<T, Result<T, number>, Result<never, number>> {
-			return Tries.residualResult<number, T>();
+		get residual_0(): ResidualRecord<T, ResultType<T, number>, ResultType<never, number>> {
+			return (Tries.residualResult<number, T>() satisfies ResidualRecord<T, ResultType<T, number>, ResultType<never, number>>) as ResidualRecord<T, ResultType<T, number>, ResultType<never, number>>;
 		}
+	} satisfies TryRecord<Outcome<T>, T, ResultType<never, number>> & {
+		readonly residual_0: ResidualRecord<T, ResultType<T, number>, ResultType<never, number>>;
+	}) as TryRecord<Outcome<T>, T, ResultType<never, number>> & {
+		readonly residual_0: ResidualRecord<T, ResultType<T, number>, ResultType<never, number>>;
 	};
 	return record2;
 }

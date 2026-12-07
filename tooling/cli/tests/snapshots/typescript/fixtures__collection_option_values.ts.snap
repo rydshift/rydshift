@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Unit, RefRecord, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, HashMapType, BTreeMapType, VecDequeType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/collection_option_values.rs", 28, 65);
 const panicSite1 = Location.at("tooling/fixtures/src/collection_option_values.rs", 32, 52);
 export function main(): undefined {
-	let scores: HashMap<string, Option<number>, RandomState> = HashMap.new(Str.Hash, {
+	let scores: HashMapType<string, OptionType<number>, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -24,14 +24,15 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, core::option::Option<u32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, Option<number>, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, OptionType<number>, RandomStateType>;
 	HashMap.insert(scores, "ada", some(3));
 	HashMap.insert(scores, "bob", null);
 	let v!: Arguments;
-	const args: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+	const args: [OptionType<OptionType<number>>, OptionType<OptionType<number>>, OptionType<OptionType<number>>] = [
 		HashMap.getBorrowed(scores, "ada", { borrow: (value: string) => {
 			return value;
 		} }, Str.Hash, {
@@ -50,7 +51,7 @@ export function main(): undefined {
 			...Str.PartialEq,
 			isEq: true
 		}, RandomState.BuildHasher)
-	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	] satisfies [OptionType<OptionType<number>>, OptionType<OptionType<number>>, OptionType<OptionType<number>>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt),
 		Fmt.arg(args[1], Option.Debug(Option.Debug(U32.Debug)).fmt),
@@ -97,24 +98,24 @@ export function main(): undefined {
 		}
 	]);
 	print(v);
-	let slot!: Ref<Option<number>>;
-	let patternValue: Option<Ref<Option<number>>> = HashMap.getMutBorrowed(scores, "bob", { borrow: (value: string) => {
+	let slot!: Ref<OptionType<number>>;
+	let patternValue: OptionType<Ref<OptionType<number>>> = HashMap.getMutBorrowed(scores, "bob", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, RandomState.BuildHasher);
-	if (true && patternValue !== null && (slot = unwrapSome<Ref<Option<number>>>(patternValue), true)) {
-		const value: Option<number> = some(7);
+	if (true && patternValue !== null && (slot = unwrapSome<Ref<OptionType<number>>>(patternValue), true)) {
+		const value: OptionType<number> = some(7);
 		slot.v = value;
 	}
 	let v2!: Arguments;
-	const args3: [Option<number>] = [Option.flatten(Option.copied(HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
+	const args3: [OptionType<number>] = [Option.flatten(Option.copied(HashMap.getBorrowed(scores, "bob", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, RandomState.BuildHasher)))] satisfies [Option<number>];
+	}, RandomState.BuildHasher)))] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -128,11 +129,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const nested: Option<Option<number>>[] = Vec.made([
+	const nested: OptionType<OptionType<number>>[] = Vec.made([
 		null,
 		some(null),
 		some(some(4))
-	] satisfies Option<Option<number>>[], {
+	] satisfies OptionType<OptionType<number>>[], {
 		size: 2,
 		align: 1,
 		niche: {
@@ -143,6 +144,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<core::option::Option<u8>>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -154,18 +156,18 @@ export function main(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	loop: for (const item of nested) {
-		const value2: Option<Option<number>> = item;
+		const value2: OptionType<OptionType<number>> = item;
 		let matched: boolean = false;
 		if (!matched && true && value2 === null) {
 			matched = true;
 			print(Fmt.compose(["none\n"], [], []));
 		}
-		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) === null) {
+		if (!matched && true && value2 !== null && true && unwrapSome<OptionType<number>>(value2) === null) {
 			matched = true;
 			print(Fmt.compose(["some none\n"], [], []));
 		}
 		let inner!: number;
-		if (!matched && true && value2 !== null && true && unwrapSome<Option<number>>(value2) !== null && (inner = unwrapSome<number>(unwrapSome<Option<number>>(value2)), true)) {
+		if (!matched && true && value2 !== null && true && unwrapSome<OptionType<number>>(value2) !== null && (inner = unwrapSome<number>(unwrapSome<OptionType<number>>(value2)), true)) {
 			matched = true;
 			let v3!: Arguments;
 			const args5: [number] = [inner] satisfies [number];
@@ -188,7 +190,7 @@ export function main(): undefined {
 		}
 	}
 	let v4!: Arguments;
-	const args7: [number | bigint, Option<Option<number>>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<Option<number>, number>(Iter.flattenInto<Option<Option<number>>, Option<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite0)), nested] satisfies [number | bigint, Option<Option<number>>[]];
+	const args7: [number | bigint, OptionType<OptionType<number>>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<OptionType<number>, number>(Iter.flattenInto<OptionType<OptionType<number>>, OptionType<number>>(Vec.iter(nested), "keeps", Option.iter, { kind: "atMostOne" }), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite0)), nested] satisfies [number | bigint, OptionType<OptionType<number>>[]];
 	const args8: Argument[] = [Fmt.arg(args7[1], Vec.Debug(Option.Debug(Option.Debug(U8.Debug))).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -216,11 +218,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const units: Option<undefined>[] = Vec.made([
+	const units: OptionType<undefined>[] = Vec.made([
 		some(void 0),
 		null,
 		some(void 0)
-	] satisfies Option<undefined>[], {
+	] satisfies OptionType<undefined>[], {
 		size: 1,
 		align: 1,
 		niche: {
@@ -231,6 +233,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<()>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -242,9 +245,9 @@ export function main(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [number | bigint, Option<undefined>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(units), (unit: Option<undefined>): boolean => {
+	const args9: [number | bigint, OptionType<undefined>[]] = [IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(units), (unit: OptionType<undefined>): boolean => {
 		return Option.isSome(unit);
-	}), void 0, panicSite1)), units] satisfies [number | bigint, Option<undefined>[]];
+	}), void 0, panicSite1)), units] satisfies [number | bigint, OptionType<undefined>[]];
 	const args10: Argument[] = [Fmt.arg(args9[1], Vec.Debug(Option.Debug(Unit.Debug)).fmt), Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -272,12 +275,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let ordered: BTreeMap<number, Option<Option<string>>> = BTreeMap.new(U8.Ord) satisfies BTreeMap<number, Option<Option<string>>>;
+	let ordered: BTreeMapType<number, OptionType<OptionType<string>>> = BTreeMap.new(U8.Ord) satisfies BTreeMapType<number, OptionType<OptionType<string>>>;
 	BTreeMap.insert(ordered, 2, some(null));
 	BTreeMap.insert(ordered, 1, some(some("one")));
 	BTreeMap.insert(ordered, 3, null);
 	let v6!: Arguments;
-	const args11: [BTreeMap<number, Option<Option<string>>>] = [ordered] satisfies [BTreeMap<number, Option<Option<string>>>];
+	const args11: [BTreeMapType<number, OptionType<OptionType<string>>>] = [ordered] satisfies [BTreeMapType<number, OptionType<OptionType<string>>>];
 	const args12: Argument[] = [Fmt.arg(args11[0], BTreeMap.Debug(U8.Debug, Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -292,9 +295,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<Option<Option<string>>>] = [BTreeMap.removeBorrowed(ordered, 2, { borrow: (value: number) => {
+	const args13: [OptionType<OptionType<OptionType<string>>>] = [BTreeMap.removeBorrowed(ordered, 2, { borrow: (value: number) => {
 		return value;
-	} }, U8.Ord)] satisfies [Option<Option<Option<string>>>];
+	} }, U8.Ord)] satisfies [OptionType<OptionType<OptionType<string>>>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Option.Debug(Option.Debug(Str.Debug))).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -308,7 +311,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let queue: VecDeque<Option<number>> = VecDeque.new({
+	let queue: VecDequeType<OptionType<number>> = VecDeque.new({
 		size: 2,
 		align: 1,
 		niche: {
@@ -319,6 +322,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<i8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -328,15 +332,15 @@ export function main(): undefined {
 			name: "Some",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	}) satisfies VecDeque<Option<number>>;
+	}) satisfies VecDequeType<OptionType<number>>;
 	VecDeque.pushBack(queue, null);
 	VecDeque.pushFront(queue, some(-1));
 	let v8!: Arguments;
-	const args15: [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>] = [
+	const args15: [OptionType<OptionType<number>>, OptionType<OptionType<number>>, OptionType<OptionType<number>>] = [
 		VecDeque.popBack(queue),
 		VecDeque.popBack(queue),
 		VecDeque.popBack(queue)
-	] satisfies [Option<Option<number>>, Option<Option<number>>, Option<Option<number>>];
+	] satisfies [OptionType<OptionType<number>>, OptionType<OptionType<number>>, OptionType<OptionType<number>>];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Option.Debug(Option.Debug(I8.Debug)).fmt),
 		Fmt.arg(args15[1], Option.Debug(Option.Debug(I8.Debug)).fmt),

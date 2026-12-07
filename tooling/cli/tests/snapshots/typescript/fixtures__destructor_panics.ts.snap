@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, Fmt, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Range, Never, Discriminant, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, VecDeque } from "@rydshift/mirror";
+import type { Arguments, Argument, BTreeMapType, VecDequeType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/destructor_panics.rs", 17, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/destructor_panics.rs", 42, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/destructor_panics.rs", 89, 17);
@@ -68,12 +68,12 @@ function dropGlue4(value: [Bomb, Bomb]): void {
 function dropGlue5(value: [number, Bomb]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue6(value: BTreeMap<number, Bomb>): void {
+function dropGlue6(value: BTreeMapType<number, Bomb>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue7(value: VecDeque<Bomb>): void {
+function dropGlue7(value: VecDequeType<Bomb>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -311,6 +311,7 @@ export function panicCaseElementPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::destructor_panics::Bomb",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -426,7 +427,7 @@ export function panicCaseEntryPanics(): undefined {
 			}
 		}
 	}
-	const _map: BTreeMap<number, Bomb> = BTreeMap.from([
+	const _map: BTreeMapType<number, Bomb> = BTreeMap.from([
 		held2,
 		s2,
 		s3
@@ -444,6 +445,7 @@ export function panicCaseEntryPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, fixtures::destructor_panics::Bomb)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -531,6 +533,7 @@ export function panicCaseCollectPanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::destructor_panics::Bomb",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -553,7 +556,7 @@ export function panicCaseCollectPanics(): undefined {
 	}
 }
 export function panicCaseCollectDequePanics(): undefined {
-	const _values: VecDeque<Bomb> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Bomb => {
+	const _values: VecDequeType<Bomb> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Bomb => {
 		if (name === 20) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];
@@ -583,6 +586,7 @@ export function panicCaseCollectDequePanics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::destructor_panics::Bomb",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

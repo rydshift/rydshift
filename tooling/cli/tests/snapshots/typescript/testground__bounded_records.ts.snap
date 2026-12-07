@@ -1,0 +1,2322 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, I64, U8, U16, U32, U64, IntegerCrossing, F64, Bool, Ascii, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, print, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, ParseFloatError, Discriminant, BTreeSet, RangeTo, Iter, Layouts, Location, Hasher, DefaultHasher, Browser } from "@rydshift/mirror";
+import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, HasherType, DefaultHasherType, SortLayout, Remade, Glue, LocationType } from "@rydshift/mirror";
+import { impl0 as impl0_2, impl1 as impl1_2 } from "./bounded_records/private.ts";
+import type { SealedRecord, SealedObjectRecord } from "./bounded_records/private.ts";
+const panicSite0 = Location.at("tooling/testground/src/bounded_records.rs", 125, 10);
+const panicSite1 = Location.at("tooling/testground/src/bounded_records.rs", 160, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite2 = Location.at("tooling/testground/src/bounded_records.rs", 172, 9);
+const panicSite3 = Location.at("tooling/testground/src/bounded_records.rs", 230, 40);
+const panicSite4 = Location.at("tooling/testground/src/bounded_records.rs", 276, 9);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite5 = Location.at("tooling/testground/src/bounded_records.rs", 311, 35);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite6 = Location.at("tooling/testground/src/bounded_records.rs", 337, 37);
+const panicSite7 = Location.at("tooling/testground/src/bounded_records.rs", 375, 12);
+const panicSite8 = Location.at("tooling/testground/src/bounded_records.rs", 376, 16);
+function dropGlue0<T>(value: BTreeSetType<T>, drop0?: (value: T) => void): void {
+	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<
+	P,
+	Associated0
+>(value: ResultType<P, Associated0>, drop0?: (value: P) => void, drop1?: (value: Associated0) => void): void {
+	if (value.ok) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} else {
+		{
+			const dropped2 = value.error;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	}
+}
+function dropGlue2<
+	S,
+	G
+>(value: Chain<S, G>, drop0?: (value: S) => void, drop1?: (value: G) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
+	if (value !== null) {
+		{
+			const dropped = unwrapSome(value) as T;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue4<G>(value: Skip<G>, drop0?: (value: G) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+export type Config = {
+	depth: number;
+};
+export function fmt(self: Config, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Config", ["depth"], [self.depth], [U8.Debug]);
+}
+export function default_(): Config {
+	return { depth: U8.Default.default() } satisfies Config;
+}
+export type VisitRecord<
+	Self,
+	Associated0
+> = {
+	"visit"(arg0: Self): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type VisitObjectRecord<
+	Self,
+	Associated0
+> = {
+	"visit"(arg0: Self): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ConfigVisitor = {};
+export function visit(self: ConfigVisitor): Config {
+	return impl1.default();
+}
+export function visited<
+	V,
+	Associated0 = unknown
+>(visitor: V, dictionary1: VisitRecord<V, Associated0>, drop0?: (value: V) => void): Associated0 {
+	return dictionary1.visit(visitor);
+}
+export function ordered<T>(values: T[] | SliceMut<T>, dictionary2: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, dictionary3: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary4: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary5: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): BTreeSetType<T> {
+	return Iter.collectBTreeSet(Iter.cloned(Vec.iter(values), dictionary5), dictionary3, dictionary4, {
+		...dictionary2,
+		isEq: true
+	}, layout0, drop0);
+}
+export function largest<T>(values: T[] | SliceMut<T>, dictionary2: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, dictionary3: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary4: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary5: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary6: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): OptionType<T> {
+	const set: BTreeSetType<T> = ordered<T>(values, {
+		...dictionary2,
+		isEq: true
+	}, dictionary3, dictionary4, dictionary5, layout0, drop0);
+	{
+		let unwound = false;
+		try {
+			return Option.cloned(Iter.nextBack(BTreeSet.iter(set)), dictionary5);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(set, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(set, drop0);
+			}
+		}
+	}
+}
+export type ShownRecord<Self> = {
+	readonly sealed: DynBound<Self, SealedObjectRecord<Self>, SealedRecord<Self>>;
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export type ShownObjectRecord<Self> = {
+	readonly sealed: DynBound<Self, SealedObjectRecord<Self>, SealedRecord<Self>>;
+	readonly Display: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	};
+};
+export function shown<T>(value: T, dictionary1: ShownRecord<T>, drop0?: (value: T) => void): RustStringType {
+	{
+		let unwound = false;
+		try {
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [T] = [value] satisfies [T];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["<", ">"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(value);
+				}
+			}
+		}
+	}
+}
+export type Failure = {
+	0: string;
+};
+export function fmt2(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Failure", [self[0]], [Str.Debug]);
+}
+export function fmt3(self: Failure, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["failure: ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export type ReportedRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export type ReportedObjectRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export function code(self: Failure): number {
+	return 7;
+}
+export function report<E>(error: E, dictionary1: ReportedRecord<E>, dictionary2: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+}, dictionary3: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: E) => void): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [E, E, number] = [
+		error,
+		error,
+		dictionary1.code(error)
+	] satisfies [E, E, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.unspecialized(dictionary2).fmt),
+		Fmt.arg(args[1], dictionary3.fmt),
+		Fmt.arg(args[2], U8.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" (",
+		") code ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+export type AccessRecord<
+	Self,
+	Associated0
+> = {
+	"failed"(arg0: Self): Associated0;
+	readonly error_0: DynBound<Associated0, ReportedObjectRecord<Associated0>, ReportedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type AccessObjectRecord<
+	Self,
+	Associated0
+> = {
+	"failed"(arg0: Self): Associated0;
+	readonly error_0: DynBound<Associated0, ReportedObjectRecord<Associated0>, ReportedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Error_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Source = {};
+export function failed(self: Source): Failure {
+	return { 0: "access" } satisfies Failure;
+}
+export function described<
+	A,
+	Associated0 = unknown
+>(access: A, dictionary1: AccessRecord<A, Associated0>, drop0?: (value: A) => void): RustStringType {
+	const error: Associated0 = dictionary1.failed(access);
+	{
+		let unwound = false;
+		try {
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [number, Associated0] = [dictionary1.error_0.code(error), error] satisfies [number, Associated0];
+			const args2: Argument[] = [
+				Fmt.arg(args[1], dictionary1.error_1.fmt),
+				Fmt.arg(args[1], dictionary1.error_2.fmt),
+				Fmt.arg(args[0], U8.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (dictionary1.Error_drop !== void 0) {
+					dictionary1.Error_drop(error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (dictionary1.Error_drop !== void 0) {
+					dictionary1.Error_drop(error);
+				}
+			}
+		}
+	}
+}
+export type Tagged<T> = {
+	tag: number;
+	value: T;
+};
+export function eq<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): boolean {
+	return self.tag === other.tag && dictionary1.eq(self.value, other.value, panicSite0);
+}
+export function assertFieldsAreEq<T>(self: Tagged<T>, dictionary2: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): undefined {
+	return;
+}
+export function hash<
+	T,
+	H
+>(self: Tagged<T>, state: HasherType, dictionary1: {
+	"hash"(value: T, right: HasherType): undefined;
+}, drop0?: (value: T) => void, drop1?: (value: HasherType) => void): undefined {
+	U8.Hash.hash(self.tag, state);
+	dictionary1.hash(self.value, state);
+	return;
+}
+export type Stamp = {
+	0: Tagged<number>;
+};
+export function eq2(self: Stamp, other: Stamp): boolean {
+	return eq<number>(self[0], other[0], {
+		...U8.PartialEq,
+		isEq: true
+	});
+}
+export function assertFieldsAreEq2(self: Stamp): undefined {
+	return;
+}
+export function hash2<__H>(self: Stamp, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+	return hash<number, __H>(self[0], state, U8.Hash, void 0, drop0);
+}
+export function digest<T>(value: T, dictionary1: {
+	"hash"(value: T, right: HasherType): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let hasher: DefaultHasherType = DefaultHasher.new();
+	dictionary1.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+export type ParseRecord<
+	Self,
+	I
+> = {
+	"parse"(arg0: Self, arg1: I): OptionType<I>;
+	"mapParsed"<G>(arg0: Self, arg1: I, arg2: {
+		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): G;
+	}["call"], drop2?: (value: G) => void, drop3?: Glue<{
+		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): G;
+	}["call"]>): OptionType<G>;
+};
+export function mapParsed<
+	Self,
+	I,
+	G,
+	F extends {
+		"call"(arg0: I, caller0?: LocationType, traitCaller?: LocationType): G;
+	}["call"]
+>(self: Self, input: I, map: F, dictionary2: ParseRecord<Self, I>, drop0?: (value: Self) => void, drop1?: (value: I) => void, drop2?: (value: G) => void, drop3?: (value: F) => void): OptionType<G> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					const s: Self = self;
+					live = false;
+					const s2: OptionType<I> = dictionary2.parse(s, input);
+					live2 = false;
+					const closure: F = map;
+					let v!: OptionType<G>;
+					{
+						let unwound = false;
+						try {
+							v = Option.map(s2, closure);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop3 !== void 0) {
+									drop3(closure);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop3 !== void 0) {
+									drop3(closure);
+								}
+							}
+						}
+					}
+					return v;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop3 !== void 0) {
+								drop3(map);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop3 !== void 0) {
+								drop3(map);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(input);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(input);
+					}
+				}
+			}
+		}
+	}
+}
+export type Skip<G> = {
+	0: G;
+};
+export function parse<G extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+}["call"]>(self: Skip<G>, input: number, drop0?: (value: G) => void): OptionType<number> {
+	return self[0](input, panicSite1, Location.stdAt(stdSite0)) ? some(input) : null;
+}
+export type ConvertRecord<
+	Self,
+	To
+> = {
+	"convert"(arg0: Self): To;
+};
+export type ConvertObjectRecord<
+	Self,
+	To
+> = {
+	"convert"(arg0: Self): To;
+};
+export type Wrapper<T> = {
+	0: T;
+};
+export function convert<
+	Parameter0,
+	Target
+>(self: Wrapper<Parameter0>, dictionary2: {
+	readonly clone: (value: Parameter0) => Parameter0;
+}, dictionary3: {
+	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
+} & {
+	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: LocationType): undefined;
+}, dictionary4: {
+	readonly from: (value: Parameter0, at?: LocationType) => Target;
+}, drop0?: (value: Target) => void): Target {
+	return dictionary4.from(dictionary2.clone(self[0]), panicSite2);
+}
+export function converted<C>(value: C, dictionary1: {
+	"convert"(arg0: C): bigint;
+}, drop0?: (value: C) => void): bigint {
+	return dictionary1.convert(value);
+}
+export type NumRecord<
+	Self,
+	Associated0
+> = {
+	"fromText"(arg0: string): ResultType<Self, Associated0>;
+	readonly fromTextErr_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly FromTextErr_drop?: ((value: Associated0) => void) | undefined;
+};
+export type FloatCoreRecord<
+	Self,
+	Associated0
+> = {
+	readonly num: NumRecord<Self, Associated0>;
+	readonly Copy: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+};
+export type PrimitiveRecord<
+	Self,
+	Associated0
+> = {
+	"doubled"(arg0: Self): Self;
+	readonly floatCore: FloatCoreRecord<Self, Associated0>;
+};
+export function fromText(text: string): ResultType<number, ParseFloatErrorType> {
+	return F64.fromStr(text);
+}
+export function doubled(self: number): number {
+	return self * 2;
+}
+export function parsedDoubled<
+	P,
+	Associated0 = unknown
+>(text: string, dictionary1: PrimitiveRecord<P, Associated0>, dictionary2: {
+	readonly clone: (value: P, at?: LocationType) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
+}, layout0: SortLayout): ResultType<P, Associated0> {
+	const held: ResultType<P, Associated0> = dictionary1.floatCore.num.fromText(text);
+	let s!: {
+		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
+	}["call"];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = (Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+				return (argument0: P): P => {
+					return dictionary1.doubled(argument0);
+				};
+			}) as unknown) as {
+				"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
+			}["call"];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held, void 0, dictionary1.floatCore.num.FromTextErr_drop);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held, void 0, dictionary1.floatCore.num.FromTextErr_drop);
+				}
+			}
+		}
+	}
+	return Result.map(held, s);
+}
+export type MapRes<
+	P,
+	G
+> = {
+	parser: P;
+	map: G;
+};
+export const MapRes = { run: function<
+	P,
+	G extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]
+>(self: MapRes<P, G>, input: number, dictionary1: ParserRecord<P>, drop0?: (value: P) => void, drop1?: (value: G) => void): OptionType<ResultType<number, RustStringType>> {
+	return Option.map(dictionary1.parseByte(self.parser, input), self.map);
+} };
+export type ParserRecord<Self> = {
+	"parseByte"(arg0: Self, arg1: number): OptionType<number>;
+	"mapRes"(arg0: Self, arg1: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"], drop1?: Glue<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]>): MapRes<Self, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]>;
+};
+export function mapRes<
+	Self,
+	G extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]
+>(self: Self, map: G, dictionary1: ParserRecord<Self>, drop0?: (value: Self) => void, drop1?: (value: G) => void): MapRes<Self, G> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: Self = self;
+					live2 = false;
+					return {
+						parser: s,
+						map
+					} satisfies MapRes<Self, G>;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(map);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(map);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+export type Digit = {};
+export function parseByte(self: Digit, input: number): OptionType<number> {
+	return Option.boolThen(Ascii.isAsciiDigit(input), (): number => {
+		return U8.sub(input, 48, panicSite3);
+	});
+}
+export function mapped<
+	P,
+	G extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]
+>(parser: P, map: G, dictionary2: ParserRecord<P>, drop0?: (value: P) => void, drop1?: (value: G) => void): MapRes<P, G> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: P = parser;
+					live2 = false;
+					return dictionary2.mapRes(s, map, drop1) as MapRes<P, G>;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(map);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(map);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(parser);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(parser);
+					}
+				}
+			}
+		}
+	}
+}
+export type StepRecord<
+	Self,
+	In,
+	Associated0
+> = {
+	"step"(arg0: Self, arg1: In): Associated0;
+	"then"<
+		G,
+		Next
+	>(arg0: Self, arg1: G, dictionary5: {
+		"step"(arg0: G, arg1: Associated0): Next;
+		"then"<
+			G_,
+			Next_
+		>(arg0: G, arg1: G_, dictionary5: StepRecord<G_, Next, Next_>, drop2?: (value: G_) => void, drop3?: (value: Next_) => void): Chain<G, G_>;
+		readonly Out_drop?: ((value: Next) => void) | undefined;
+	}, drop2?: (value: G) => void, drop3?: (value: Next) => void): Chain<Self, G>;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type StepObjectRecord<
+	Self,
+	In,
+	Associated0
+> = {
+	"step"(arg0: Self, arg1: In): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export function then_<
+	Self,
+	In,
+	G,
+	Next,
+	Associated0 = unknown
+>(self: Self, next: G, dictionary2: StepRecord<Self, In, Associated0>, dictionary5: {
+	"step"(arg0: G, arg1: Associated0): Next;
+	"then"<
+		G_,
+		Next_
+	>(arg0: G, arg1: G_, dictionary5: StepRecord<G_, Next, Next_>, drop2?: (value: G_) => void, drop3?: (value: Next_) => void): Chain<G, G_>;
+	readonly Out_drop?: ((value: Next) => void) | undefined;
+}, drop0?: (value: Self) => void, drop1?: (value: In) => void, drop2?: (value: G) => void, drop3?: (value: Next) => void): Chain<Self, G> {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: Self = self;
+					live2 = false;
+					return {
+						0: s,
+						1: next
+					} satisfies Chain<Self, G>;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop2 !== void 0) {
+								drop2(next);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop2 !== void 0) {
+								drop2(next);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(self);
+					}
+				}
+			}
+		}
+	}
+}
+export type Chain<
+	A,
+	B
+> = {
+	0: A;
+	1: B;
+};
+export const Chain = { run: function<
+	A,
+	B,
+	In,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(self: Chain<A, B>, input: In, dictionary3: StepRecord<A, In, Associated0>, dictionary4: StepRecord<B, Associated0, Associated1>, drop0?: (value: A) => void, drop1?: (value: B) => void, drop2?: (value: In) => void): Associated1 {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s2: B = self[1];
+			const s: A = self[0];
+			live = false;
+			return dictionary4.step(s2, dictionary3.step(s, input));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(input);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(input);
+					}
+				}
+			}
+		}
+	}
+} };
+export type Double = {};
+export function step(self: Double, input: number): number {
+	return U16.mul(U16.cast(input, "u8"), 2, panicSite4);
+}
+export type Show = {};
+export function step2(self: Show, input: number): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [input] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function chained<
+	S,
+	G,
+	Associated0 = unknown
+>(first2: S, next: G, dictionary2: {
+	"step"(arg0: S, arg1: number): Associated0;
+	"then"<
+		G,
+		Next
+	>(arg0: S, arg1: G, dictionary5: StepRecord<G, Associated0, Next>, drop2?: (value: G) => void, drop3?: (value: Next) => void): Chain<S, G>;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary3: {
+	"step"(arg0: G, arg1: Associated0): RustStringType;
+	"then"<
+		G_,
+		Next
+	>(arg0: G, arg1: G_, dictionary5: StepRecord<G_, RustStringType, Next>, drop2?: (value: G_) => void, drop3?: (value: Next) => void): Chain<G, G_>;
+	readonly Out_drop?: ((value: RustStringType) => void) | undefined;
+}, drop0?: (value: S) => void, drop1?: (value: G) => void): RustStringType {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					let tmp!: Chain<S, G> | undefined;
+					{
+						let unwound = false;
+						try {
+							live = false;
+							const s: S = first2;
+							live2 = false;
+							const t: Chain<S, G> = dictionary2.then(s, next, dictionary3, drop1);
+							tmp = t;
+							return Chain.run<S, G, number, Associated0, RustStringType>(t, 3, dictionary2, dictionary3, drop0, drop1);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue2(tmp, drop0, drop1);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue2(tmp, drop0, drop1);
+								}
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(next);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(next);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first2);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(first2);
+					}
+				}
+			}
+		}
+	}
+}
+export type SectionRecord<Self> = {
+	"fromSection"(arg0: number, arg1: number[]): OptionType<Self>;
+	"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Self>;
+};
+export function first<Self>(sections: [number, number[]][] | SliceMut<[number, number[]]>, dictionary1: SectionRecord<Self>, drop0?: (value: Self) => void): OptionType<Self> {
+	return Iter.findMap(Vec.iter(sections), (parameter: [number, number[]]): OptionType<Self> => {
+		let kind!: number;
+		let body!: number[];
+		const patternValue = parameter;
+		true && (kind = patternValue[0], true) && (body = patternValue[1], true);
+		return dictionary1.fromSection(kind, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite1)).clone(body));
+	});
+}
+export type SectionFilterRecord<Self> = {
+	readonly KIND: () => number;
+	readonly section: SectionRecord<Self>;
+	readonly From: {
+		readonly from: (value: number[], at?: LocationType) => Self;
+	};
+};
+export function fromSection<T>(kind: number, body: number[], dictionary1: SectionFilterRecord<T>, dictionary2: {
+	readonly from: (value: number[], at?: LocationType) => T;
+}, drop0?: (value: T) => void): OptionType<T> {
+	const s: boolean = dictionary1.KIND() === kind;
+	const make = (body2: number[]): Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+	}["call"]> => {
+		return Closure.remade((): T => {
+			return dictionary2.from(body2, panicSite5);
+		}, (): Remade<{
+			"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+		}["call"]> => {
+			const made: [number[]] = Tuple.Clone<[number[]]>([Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite1))], [void 0], Location.stdAt(stdSite2)).clone([body2]);
+			return make(made[0]);
+		});
+	};
+	return Option.boolThen(s, make(body));
+}
+export type Certificate = {
+	0: number[];
+};
+export function fmt4(self: Certificate, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Certificate", [self[0]], [Vec.Debug(U8.Debug)]);
+}
+var KINDCell: {
+	v: number;
+} | undefined;
+export function KIND(): number {
+	if (KINDCell === void 0) {
+		KINDCell = { v: 2 };
+	}
+	return KINDCell.v;
+}
+export function from(body: number[]): Certificate {
+	return { 0: body } satisfies Certificate;
+}
+export function filtered<T>(sections: [number, number[]][] | SliceMut<[number, number[]]>, dictionary1: SectionFilterRecord<T>, dictionary2: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
+	let tmp!: OptionType<T> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const s: number = dictionary1.KIND();
+			const t: OptionType<T> = dictionary1.section.first(sections);
+			tmp = t;
+			const args: [number, OptionType<T>] = [s, t] satisfies [number, OptionType<T>];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Option.Debug(dictionary2).fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue3(tmp, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue3(tmp, drop0);
+				}
+			}
+		}
+	}
+	return v;
+}
+export function main(): undefined {
+	const sections: [number, number[]][] = [
+		[1, Vec.made([9] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [number, number[]],
+		[2, Vec.made([4, 5] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [number, number[]],
+		[2, Vec.made([6] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})] satisfies [number, number[]]
+	] satisfies [number, number[]][];
+	let v!: Arguments;
+	const args: [RustStringType, OptionType<Certificate>, OptionType<number[]>] = [
+		filtered<Certificate>(sections, knot((knot2: {
+			readonly KIND: () => number;
+			readonly section: {
+				"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+				"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+			};
+			readonly From: {
+				readonly from: (value: number[], at?: LocationType) => Certificate;
+			};
+		}) => {
+			return impl30(impl28<Certificate>(knot2, impl31), impl31);
+		}), impl29),
+		first<Certificate>(Vec.indexRange(sections, IntegerCrossing.narrowRangeHybrid(RangeTo.new(1)), panicSite6), knot((knot3: {
+			"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+			"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+		}) => {
+			return impl28<Certificate>(knot((knot4: {
+				readonly KIND: () => number;
+				readonly section: {
+					"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+					"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+				};
+				readonly From: {
+					readonly from: (value: number[], at?: LocationType) => Certificate;
+				};
+			}) => {
+				return impl30(knot3, impl31);
+			}), impl31);
+		})),
+		Option.map(fromSection<Certificate>(2, Vec.made([7] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), knot((knot5: {
+			readonly KIND: () => number;
+			readonly section: {
+				"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+				"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+			};
+			readonly From: {
+				readonly from: (value: number[], at?: LocationType) => Certificate;
+			};
+		}) => {
+			return impl30(impl28<Certificate>(knot5, impl31), impl31);
+		}), impl31), (found: Certificate): number[] => {
+			return found[0];
+		})
+	] satisfies [RustStringType, OptionType<Certificate>, OptionType<number[]>];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(impl29).fmt),
+		Fmt.arg(args[2], Option.Debug(Vec.Debug(U8.Debug)).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustStringType, RustStringType] = [chained<Double, Show, number>({} satisfies Double, {} satisfies Show, impl26, impl27), Chain.run<Double, Show, number, number, RustStringType>(then_<Double, number, Show, RustStringType, number>({} satisfies Double, {} satisfies Show, impl26, impl27), 4, impl26, impl27)] satisfies [RustStringType, RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const config: Config = visited<ConfigVisitor, Config>({} satisfies ConfigVisitor, impl2);
+	let v3!: Arguments;
+	const args5: [number, Config] = [config.depth, config] satisfies [number, Config];
+	const args6: Argument[] = [Fmt.arg(args5[1], impl0.fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [BTreeSetType<number>] = [ordered<number>([
+		3,
+		1,
+		2,
+		1
+	] satisfies number[], {
+		...I32.PartialEq,
+		isEq: true
+	}, I32.Ord, I32.PartialOrd, I32.Clone, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [BTreeSetType<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<RustStringType>] = [largest<RustStringType>([
+		RustString.toString("b", Str.Display),
+		RustString.toString("c", Str.Display),
+		RustString.toString("a", Str.Display)
+	] satisfies RustStringType[], {
+		...RustString.PartialEq,
+		isEq: true
+	}, RustString.Ord, RustString.PartialOrd, RustString.Clone, RustString.Debug, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [OptionType<RustStringType>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustStringType, RustStringType] = [shown<number>(5, impl3(impl0_2, U8.Display)), shown<string>("text", impl4(impl1_2, Str.Display))] satisfies [RustStringType, RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [RustStringType] = [report<Failure>({ 0: "disk" } satisfies Failure, impl8(impl7), impl6, impl5)] satisfies [RustStringType];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [RustStringType] = [described<Source, Failure>({} satisfies Source, impl9)] satisfies [RustStringType];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const first2: bigint = digest<Tagged<number>>({
+		tag: 1,
+		value: 2
+	} satisfies Tagged<number>, impl13<number>(U8.Hash));
+	const second: bigint = digest<Tagged<number>>({
+		tag: 1,
+		value: 2
+	} satisfies Tagged<number>, impl13<number>(U8.Hash));
+	const other: bigint = digest<Tagged<string>>({
+		tag: 1,
+		value: "text"
+	} satisfies Tagged<string>, impl13<string>(Str.Hash));
+	let v9!: Arguments;
+	const args17: [boolean, boolean] = [first2 === second, first2 === other] satisfies [boolean, boolean];
+	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const stamped: bigint = digest<Stamp>({ 0: {
+		tag: 1,
+		value: 2
+	} satisfies Tagged<number> } satisfies Stamp, impl17);
+	let v10!: Arguments;
+	const args19: [boolean] = [stamped === digest<Stamp>({ 0: {
+		tag: 1,
+		value: 3
+	} satisfies Tagged<number> } satisfies Stamp, impl17)] satisfies [boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>] = [parsedDoubled<number, ParseFloatErrorType>("1.5", impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "f64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), parsedDoubled<number, ParseFloatErrorType>("one", impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "f64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>];
+	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt), Fmt.arg(args21[1], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const halved: MapRes<Digit, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]> = mapped<Digit, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]>({} satisfies Digit, (digit: number): ResultType<number, RustStringType> => {
+		if (U8.rem(digit, 2, panicSite7) === 0) {
+			return ok(U8.div(digit, 2, panicSite8));
+		} else {
+			let v12!: RustStringType;
+			let v13!: Arguments;
+			const args23: [number] = [digit] satisfies [number];
+			const args24: Argument[] = [Fmt.arg(args23[0], U8.Display.fmt)] satisfies Argument[];
+			v13 = Fmt.compose(["odd ", ""], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v12 = RustString.format(v13);
+			return err(v12);
+		}
+	}, impl23);
+	let v14!: Arguments;
+	const args25: [OptionType<ResultType<number, RustStringType>>, OptionType<ResultType<number, RustStringType>>, OptionType<ResultType<number, RustStringType>>] = [
+		MapRes.run<Digit, {
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+		}["call"]>(halved, 56, impl23),
+		MapRes.run<Digit, {
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+		}["call"]>(halved, 55, impl23),
+		MapRes.run<Digit, {
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+		}["call"]>(halved, 120, impl23)
+	] satisfies [OptionType<ResultType<number, RustStringType>>, OptionType<ResultType<number, RustStringType>>, OptionType<ResultType<number, RustStringType>>];
+	const args26: Argument[] = [
+		Fmt.arg(args25[0], Option.Debug(Result.Debug(U8.Debug, RustString.Debug)).fmt),
+		Fmt.arg(args25[1], Option.Debug(Result.Debug(U8.Debug, RustString.Debug)).fmt),
+		Fmt.arg(args25[2], Option.Debug(Result.Debug(U8.Debug, RustString.Debug)).fmt)
+	] satisfies Argument[];
+	v14 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args26, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v14);
+	const skip: Skip<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]> = { 0: (input: number): boolean => {
+		return input > 2;
+	} } satisfies Skip<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]>;
+	let v15!: Arguments;
+	const args27: [bigint, number, bigint] = [
+		converted<Wrapper<number>>({ 0: 7 } satisfies Wrapper<number>, impl19<number, bigint>(U8.Clone, U8.Clone, { from: (value: number) => {
+			return U64.cast(value, "u8");
+		} })),
+		convert<number, number>({ 0: 9 } satisfies Wrapper<number>, U16.Clone, U16.Clone, { from: (value: number) => {
+			return U32.cast(value, "u16");
+		} }),
+		convert<number, bigint>({ 0: -3 } satisfies Wrapper<number>, I32.Clone, I32.Clone, { from: (value: number) => {
+			return I64.cast(value, "i32");
+		} })
+	] satisfies [bigint, number, bigint];
+	const args28: Argument[] = [
+		Fmt.arg(args27[0], U64.Display.fmt),
+		Fmt.arg(args27[1], U32.Display.fmt),
+		Fmt.arg(args27[2], I64.Display.fmt)
+	] satisfies Argument[];
+	v15 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args28, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v15);
+	let v16!: Arguments;
+	const args29: [OptionType<number>, OptionType<number>] = [mapParsed<Skip<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]>, number, number, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(skip, 3, pointed$[crate]_36672, impl18<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]>()), mapParsed<Skip<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]>, number, number, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(skip, 1, pointed$[crate]_36681, impl18<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]>())] satisfies [OptionType<number>, OptionType<number>];
+	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args29[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v16 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	return;
+}
+export const impl0 = { fmt: (arg0: Config, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: (): Config => {
+	return default_();
+} };
+export const impl2 = { visit: (arg0: ConfigVisitor): Config => {
+	return visit(arg0);
+} };
+export function impl3(supertrait0: {}, supertrait1: {
+	"fmt"(value: number, formatter: FormatterType): unknown;
+}): {
+	readonly sealed: {};
+	readonly Display: {
+		"fmt"(value: number, formatter: FormatterType): unknown;
+	};
+} {
+	const record = {
+		sealed: supertrait0,
+		Display: supertrait1
+	};
+	return record;
+}
+export function impl4(supertrait0: {}, supertrait1: {
+	"fmt"(value: string, formatter: FormatterType): unknown;
+}): {
+	readonly sealed: {};
+	readonly Display: {
+		"fmt"(value: string, formatter: FormatterType): unknown;
+	};
+} {
+	const record2 = {
+		sealed: supertrait0,
+		Display: supertrait1
+	};
+	return record2;
+}
+export const impl5 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl6 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl7 = {
+	source: (value: Failure): null => {
+		return null;
+	},
+	description: (value: Failure): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Failure) => {
+		return impl7.source(value);
+	}
+};
+export function impl8(supertrait0: {
+	readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Failure) => string;
+} & {
+	readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+}): {
+	"code"(arg0: Failure): number;
+	readonly Error: {
+		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Failure) => string;
+	} & {
+		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+	};
+} {
+	const record3 = {
+		code: (arg0: Failure): number => {
+			return code(arg0);
+		},
+		Error: supertrait0
+	};
+	return record3;
+}
+export const impl9 = {
+	failed: (arg0: Source): Failure => {
+		return failed(arg0);
+	},
+	error_0: ({
+		...impl8(impl7),
+		Error: impl7
+	} satisfies {
+		"code"(arg0: Failure): number;
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	} & {
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	}) as {
+		"code"(arg0: Failure): number;
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	} & {
+		readonly Error: {
+			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		} & {
+			readonly description: (value: Failure) => string;
+		} & {
+			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
+		};
+	},
+	error_1: impl6,
+	error_2: impl5
+};
+export function impl11<T>(dictionary1: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): {
+	readonly eq: (left: Tagged<T>, right: Tagged<T>, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Tagged<T>): undefined;
+} {
+	const record4 = { eq: (arg0: Tagged<T>, arg1: Tagged<T>, _at?: LocationType): boolean => {
+		return eq<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record4;
+}
+export function impl13<T>(dictionary1: {
+	"hash"(value: T, right: HasherType): undefined;
+}, drop0?: (value: T) => void): {
+	"hash"(value: Tagged<T>, right: HasherType): undefined;
+} {
+	const record5 = { hash: <H>(arg0: Tagged<T>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
+		return hash(arg0, arg1, dictionary1, drop0, drop1);
+	} };
+	return record5;
+}
+export const impl15 = { eq: (arg0: Stamp, arg1: Stamp, _at?: LocationType): boolean => {
+	return eq2(arg0, arg1);
+} };
+export const impl17 = { hash: <__H>(arg0: Stamp, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
+	return hash2(arg0, arg1, drop0);
+} };
+export function impl18<G extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+}["call"]>(drop0?: (value: G) => void): {
+	"parse"(arg0: Skip<G>, arg1: number): OptionType<number>;
+	"mapParsed"<G_>(arg0: Skip<G>, arg1: number, arg2: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): G_;
+	}["call"], drop2?: (value: G_) => void, drop3?: Glue<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): G_;
+	}["call"]>): OptionType<G_>;
+} {
+	const record6 = {
+		parse: (arg0: Skip<G>, arg1: number): OptionType<number> => {
+			return parse<G>(arg0, arg1, drop0);
+		},
+		mapParsed: <
+			Parameter0,
+			F extends {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Parameter0;
+			}["call"]
+		>(arg0: Skip<G>, arg1: number, arg2: F, drop1?: (value: Parameter0) => void, drop2?: (value: F) => void): OptionType<Parameter0> => {
+			return mapParsed<Skip<G>, number, Parameter0, F>(arg0, arg1, arg2, record6, (value: Skip<G>): void => {
+				dropGlue4(value, drop0);
+			}, void 0, drop1, drop2);
+		}
+	};
+	return record6;
+}
+export function impl19<
+	Parameter0,
+	Target
+>(dictionary2: {
+	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
+} & {
+	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: LocationType): undefined;
+}, dictionary3: {
+	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
+} & {
+	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: LocationType): undefined;
+}, dictionary4: {
+	readonly from: (value: Parameter0, at?: LocationType) => Target;
+}, drop0?: (value: Target) => void): {
+	"convert"(arg0: Wrapper<Parameter0>): Target;
+} {
+	const record7 = { convert: (arg0: Wrapper<Parameter0>): Target => {
+		return convert<Parameter0, Target>(arg0, dictionary2, dictionary3, dictionary4, drop0);
+	} };
+	return record7;
+}
+export const impl20 = {
+	fromText: (arg0: string): ResultType<number, ParseFloatErrorType> => {
+		return fromText(arg0);
+	},
+	fromTextErr_0: ParseFloatError.Debug
+};
+export function impl21(supertrait0: {
+	"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
+	readonly fromTextErr_0: {
+		"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
+}, supertrait1: {
+	readonly clone: (value: number, at?: LocationType) => number;
+} & {
+	"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+}, supertrait2: {
+	readonly clone: (value: number, at?: LocationType) => number;
+} & {
+	"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+}): {
+	readonly num: {
+		"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
+		readonly fromTextErr_0: {
+			"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
+	};
+	readonly Copy: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+	};
+} {
+	const record8 = {
+		num: supertrait0,
+		Copy: supertrait1,
+		Clone: supertrait2
+	};
+	return record8;
+}
+export function impl22(supertrait0: {
+	readonly num: {
+		"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
+		readonly fromTextErr_0: {
+			"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
+	};
+	readonly Copy: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+	};
+	readonly Clone: {
+		readonly clone: (value: number, at?: LocationType) => number;
+	} & {
+		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+	};
+}): {
+	"doubled"(arg0: number): number;
+	readonly floatCore: {
+		readonly num: {
+			"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
+			readonly fromTextErr_0: {
+				"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
+		};
+		readonly Copy: {
+			readonly clone: (value: number, at?: LocationType) => number;
+		} & {
+			"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+		};
+		readonly Clone: {
+			readonly clone: (value: number, at?: LocationType) => number;
+		} & {
+			"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
+		};
+	};
+} {
+	const record9 = {
+		doubled: (arg0: number): number => {
+			return doubled(arg0);
+		},
+		floatCore: supertrait0
+	};
+	return record9;
+}
+export const impl23 = {
+	parseByte: (arg0: Digit, arg1: number): OptionType<number> => {
+		return parseByte(arg0, arg1);
+	},
+	mapRes: <G extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, RustStringType>;
+	}["call"]>(arg0: Digit, arg1: G, drop0?: (value: G) => void): MapRes<Digit, G> => {
+		return mapRes<Digit, G>(arg0, arg1, impl23, void 0, drop0);
+	}
+};
+export const impl26 = {
+	step: (arg0: Double, arg1: number): number => {
+		return step(arg0, arg1);
+	},
+	then: <
+		G,
+		Next
+	>(arg0: Double, arg1: G, dictionary2: {
+		"step"(arg0: G, arg1: number): Next;
+		"then"<
+			G_,
+			Next_
+		>(arg0: G, arg1: G_, dictionary5: StepRecord<G_, Next, Next_>, drop2?: (value: G_) => void, drop3?: (value: Next_) => void): Chain<G, G_>;
+		readonly Out_drop?: ((value: Next) => void) | undefined;
+	}, drop0?: (value: G) => void, drop1?: (value: Next) => void): Chain<Double, G> => {
+		return then_<Double, number, G, Next, number>(arg0, arg1, impl26, dictionary2, void 0, void 0, drop0, drop1);
+	}
+};
+export const impl27 = {
+	step: (arg0: Show, arg1: number): RustStringType => {
+		return step2(arg0, arg1);
+	},
+	then: <
+		G,
+		Next
+	>(arg0: Show, arg1: G, dictionary2: {
+		"step"(arg0: G, arg1: RustStringType): Next;
+		"then"<
+			G_,
+			Next_
+		>(arg0: G, arg1: G_, dictionary5: StepRecord<G_, Next, Next_>, drop2?: (value: G_) => void, drop3?: (value: Next_) => void): Chain<G, G_>;
+		readonly Out_drop?: ((value: Next) => void) | undefined;
+	}, drop0?: (value: G) => void, drop1?: (value: Next) => void): Chain<Show, G> => {
+		return then_<Show, number, G, Next, RustStringType>(arg0, arg1, impl27, dictionary2, void 0, void 0, drop0, drop1);
+	}
+};
+export function impl28<T>(dictionary1: SectionFilterRecord<T>, dictionary2: {
+	readonly from: (value: number[], at?: LocationType) => T;
+}, drop0?: (value: T) => void): SectionRecord<T> {
+	const record10 = {
+		fromSection: (arg0: number, arg1: number[]): OptionType<T> => {
+			return fromSection<T>(arg0, arg1, dictionary1, dictionary2, drop0);
+		},
+		first: (arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<T> => {
+			return first<T>(arg0, record10, drop0);
+		}
+	};
+	return record10;
+}
+export const impl29 = { fmt: (arg0: Certificate, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl31 = { from: (arg0: number[], _at?: LocationType): Certificate => {
+	return from(arg0);
+} };
+export function impl30(supertrait0: {
+	"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+	"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+}, supertrait1: {
+	readonly from: (value: number[], at?: LocationType) => Certificate;
+}): {
+	readonly KIND: () => number;
+	readonly section: {
+		"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+		"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+	};
+	readonly From: {
+		readonly from: (value: number[], at?: LocationType) => Certificate;
+	};
+} {
+	const record11 = {
+		KIND,
+		section: supertrait0,
+		From: supertrait1
+	};
+	return record11;
+}
+(function<
+	P,
+	Associated0 = unknown
+>(text: string, dictionary1: PrimitiveRecord<P, Associated0>, dictionary2: {
+	readonly clone: (value: P, at?: LocationType) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
+}, layout0: SortLayout): unknown {
+	return [(Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: P): P => {
+			return dictionary1.doubled(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
+	}["call"]];
+})<number, ParseFloatErrorType>(void 0 as never, impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+	size: 8,
+	align: 8,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "f64",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:1368", function<
+	P,
+	Associated0 = unknown
+>(text: string, dictionary1: PrimitiveRecord<P, Associated0>, dictionary2: {
+	readonly clone: (value: P, at?: LocationType) => P;
+} & {
+	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
+}, layout0: SortLayout): unknown {
+	return [(Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: P): P => {
+			return dictionary1.doubled(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
+	}["call"]];
+} as never);
+const pointed$[crate]_36672: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] = (argument0_: number): number => {
+	return U32.cast(argument0_, "u8");
+};
+Island.registerValue("[crate]:36672", pointed$[crate]_36672);
+const pointed$[crate]_36681: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] = (argument0_2: number): number => {
+	return U32.cast(argument0_2, "u8");
+};
+Island.registerValue("[crate]:36681", pointed$[crate]_36681);

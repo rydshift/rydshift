@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Str, RustString, Fmt, print, unwinding, Result, RefCell, BorrowRefMut, Mutex, MutexGuard, PoisonError, ParseIntError, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, RefCellType, BorrowRefMutType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/giga_complex.rs", 26, 16);
 const panicSite1 = Location.at("tooling/fixtures/src/giga_complex.rs", 27, 16);
 const panicSite2 = Location.at("tooling/fixtures/src/giga_complex.rs", 109, 30);
@@ -15,14 +15,14 @@ const panicSite7 = Location.at("tooling/fixtures/src/giga_complex.rs", 149, 38);
 const panicSite8 = Location.at("tooling/fixtures/src/giga_complex.rs", 166, 30);
 const panicSite9 = Location.at("tooling/fixtures/src/giga_complex.rs", 167, 13);
 const panicSite10 = Location.at("tooling/fixtures/src/giga_complex.rs", 177, 62);
-function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
 type Vector2 = {
 	x: number;
 	y: number;
 };
-export function fmt(self: Vector2, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Vector2, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Vector2", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function clone(self: Vector2): Vector2 {
@@ -81,11 +81,11 @@ export function deref<T>(self: SmartBox<T>, drop0?: (value: T) => void): T {
 	return self.value;
 }
 type User = {
-	name: RustString;
+	name: RustStringType;
 };
 const User = { sayHello: function(self: User): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [self.name] satisfies [RustString];
+	const args: [RustStringType] = [self.name] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["Hello ", "\n"], args2, [{
 		arg: 0,
@@ -107,12 +107,12 @@ function level2(): undefined {
 	return;
 }
 export function panicCaseRefcellDoubleBorrow(): undefined {
-	const data: RefCell<number> = RefCell.new(5);
-	let mutRef1: BorrowRefMut<number> = RefCell.borrowMut(data, panicSite2);
+	const data: RefCellType<number> = RefCell.new(5);
+	let mutRef1: BorrowRefMutType<number> = RefCell.borrowMut(data, panicSite2);
 	{
 		let unwound2 = false;
 		try {
-			let mutRef2: BorrowRefMut<number> = RefCell.borrowMut(data, panicSite3);
+			let mutRef2: BorrowRefMutType<number> = RefCell.borrowMut(data, panicSite3);
 			{
 				let unwound = false;
 				try {
@@ -145,17 +145,17 @@ export function panicCaseRefcellDoubleBorrow(): undefined {
 	}
 }
 var GLOBAL_LOCKCell: {
-	v: Mutex<number>;
+	v: MutexType<number>;
 } | undefined;
-function GLOBAL_LOCK(): Mutex<number> {
+function GLOBAL_LOCK(): MutexType<number> {
 	if (GLOBAL_LOCKCell === void 0) {
 		GLOBAL_LOCKCell = { v: Mutex.new(0) };
 	}
 	return GLOBAL_LOCKCell.v;
 }
 function dangerousFunction(): undefined {
-	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
-	let v!: MutexGuard<number>;
+	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(GLOBAL_LOCK());
+	let v!: MutexGuardType<number>;
 	{
 		let unwound = false;
 		try {
@@ -176,7 +176,7 @@ function dangerousFunction(): undefined {
 			}
 		}
 	}
-	const _guard: MutexGuard<number> = v;
+	const _guard: MutexGuardType<number> = v;
 	{
 		let unwound2 = false;
 		try {
@@ -196,8 +196,8 @@ function dangerousFunction(): undefined {
 }
 function level4(): undefined {
 	dangerousFunction();
-	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
-	let v!: MutexGuard<number>;
+	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(GLOBAL_LOCK());
+	let v!: MutexGuardType<number>;
 	{
 		let unwound = false;
 		try {
@@ -218,7 +218,7 @@ function level4(): undefined {
 			}
 		}
 	}
-	const _guard2: MutexGuard<number> = v;
+	const _guard2: MutexGuardType<number> = v;
 	{
 		let unwound2 = false;
 		try {
@@ -262,13 +262,13 @@ export function main(): undefined {
 	level2();
 	level4();
 	level5();
-	let tmp!: MutexGuard<number> | undefined;
+	let tmp!: MutexGuardType<number> | undefined;
 	{
 		let unwound2 = false;
 		try {
 			let v!: Arguments;
-			const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(GLOBAL_LOCK());
-			let v2!: MutexGuard<number>;
+			const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(GLOBAL_LOCK());
+			let v2!: MutexGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -289,7 +289,7 @@ export function main(): undefined {
 					}
 				}
 			}
-			const t: MutexGuard<number> = v2;
+			const t: MutexGuardType<number> = v2;
 			tmp = t;
 			const args: [number] = [t.v] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
@@ -323,10 +323,10 @@ export function main(): undefined {
 	}
 	return;
 }
-export const impl0 = { fmt: (arg0: Vector2, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Vector2, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Vector2, _at?: Location) => {
+export const impl2 = { clone: (arg0: Vector2, _at?: LocationType): Vector2 => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Vector2): Vector2 => {
@@ -336,7 +336,7 @@ export const impl3 = { clone: (value: Vector2): Vector2 => {
 		y: copy.y
 	} satisfies Vector2;
 } };
-export const impl4 = { add: (arg0: Vector2, arg1: Vector2) => {
+export const impl4 = { add: (arg0: Vector2, arg1: Vector2): Vector2 => {
 	return add(arg0, arg1);
 } };
 export function impl5<T>(drop0?: (value: T) => void): {
@@ -345,7 +345,7 @@ export function impl5<T>(drop0?: (value: T) => void): {
 	readonly Target_drop?: ((value: T) => void) | undefined;
 } {
 	const record = {
-		deref: (arg0: SmartBox<T>) => {
+		deref: (arg0: SmartBox<T>): T => {
 			return deref<T>(arg0, drop0);
 		},
 		Target_drop: drop0

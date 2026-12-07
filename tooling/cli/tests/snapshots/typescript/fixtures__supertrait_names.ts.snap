@@ -1,0 +1,712 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, RustString, Fmt, Dyn, print, deref, Discriminant } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import type { ConvRecord, ConvObjectRecord } from "./supertrait_names/first.ts";
+import type { ConvRecord as ConvRecord2, ConvObjectRecord as ConvObjectRecord2 } from "./supertrait_names/second.ts";
+export type DrawRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
+export type DrawObjectRecord<Self> = {
+	"name"(arg0: Self): RustStringType;
+};
+export type ShowRecord<Self> = {
+	"draw"(arg0: Self): RustStringType;
+	readonly draw_0: DynBound<Self, DrawObjectRecord<Self>, DrawRecord<Self>>;
+	readonly conv: DynBound<Self, ConvObjectRecord<Self>, ConvRecord<Self>>;
+	readonly conv_2: DynBound<Self, ConvObjectRecord2<Self>, ConvRecord2<Self>>;
+};
+export type ShowObjectRecord<Self> = {
+	"draw"(arg0: Self): RustStringType;
+	readonly draw_0: DynBound<Self, DrawObjectRecord<Self>, DrawRecord<Self>>;
+	readonly conv: DynBound<Self, ConvObjectRecord<Self>, ConvRecord<Self>>;
+	readonly conv_2: DynBound<Self, ConvObjectRecord2<Self>, ConvRecord2<Self>>;
+};
+export function draw<Self>(self: Self, dictionary1: DynBound<Self, DrawObjectRecord<Self>, DrawRecord<Self>>, dictionary2: DynBound<Self, ConvObjectRecord<Self>, ConvRecord<Self>>, dictionary3: DynBound<Self, ConvObjectRecord2<Self>, ConvRecord2<Self>>, dictionary4: DynBound<Self, ShowObjectRecord<Self>, ShowRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [RustStringType] = [dictionary1.name(self)] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["[", "]"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+type Value = {};
+export function name(self: Value): RustStringType {
+	return RustString.from("value");
+}
+export function one(self: Value): number {
+	return 1;
+}
+export function shared(self: Value): number {
+	return 3;
+}
+export function two(self: Value): number {
+	return 2;
+}
+export function shared2(self: Value): number {
+	return 4;
+}
+function show<Given>(given: Given, dictionary1: DynBound<Given, ShowObjectRecord<Given>, ShowRecord<Given>>, drop0?: (value: Given) => void): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [RustStringType, RustStringType, number, number, number, number] = [
+		dictionary1.draw(given),
+		dictionary1.draw_0.name(given),
+		dictionary1.conv.one(given),
+		dictionary1.conv_2.two(given),
+		dictionary1.conv.shared(given),
+		dictionary1.conv_2.shared(given)
+	] satisfies [RustStringType, RustStringType, number, number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], RustString.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], U8.Display.fmt),
+		Fmt.arg(args[3], U16.Display.fmt),
+		Fmt.arg(args[4], U8.Display.fmt),
+		Fmt.arg(args[5], U16.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustStringType] = [show<Value>({} satisfies Value, impl3(impl0, impl1, impl2))] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const vt = impl3(impl0, impl1, impl2);
+	const object_: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: {} satisfies Value,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::supertrait_names::Value",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Show: vt,
+			Draw: impl0,
+			Conv: impl1,
+			Conv$3: impl2
+		}
+	};
+	let v2!: Arguments;
+	const args3: [RustStringType] = [show<DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(object_, {
+		draw: (arg0: DynType<{
+			"draw"(arg0: unknown): RustStringType;
+		} & {
+			readonly Show: {
+				"draw"(arg0: unknown): RustStringType;
+			};
+			readonly Draw: {
+				"name"(arg0: unknown): RustStringType;
+			};
+			readonly Conv: {
+				"one"(arg0: unknown): number;
+				"shared"(arg0: unknown): number;
+			};
+			readonly Conv$3: {
+				"two"(arg0: unknown): number;
+				"shared"(arg0: unknown): number;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustStringType => {
+			return arg0.vtable.draw(arg0.data);
+		},
+		draw_0: { name: (arg0: DynType<{
+			"draw"(arg0: unknown): RustStringType;
+		} & {
+			readonly Show: {
+				"draw"(arg0: unknown): RustStringType;
+			};
+			readonly Draw: {
+				"name"(arg0: unknown): RustStringType;
+			};
+			readonly Conv: {
+				"one"(arg0: unknown): number;
+				"shared"(arg0: unknown): number;
+			};
+			readonly Conv$3: {
+				"two"(arg0: unknown): number;
+				"shared"(arg0: unknown): number;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustStringType => {
+			return arg0.vtable.Draw.name(arg0.data);
+		} },
+		conv: {
+			one: (arg0: DynType<{
+				"draw"(arg0: unknown): RustStringType;
+			} & {
+				readonly Show: {
+					"draw"(arg0: unknown): RustStringType;
+				};
+				readonly Draw: {
+					"name"(arg0: unknown): RustStringType;
+				};
+				readonly Conv: {
+					"one"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+				readonly Conv$3: {
+					"two"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number => {
+				return arg0.vtable.Conv.one(arg0.data);
+			},
+			shared: (arg0: DynType<{
+				"draw"(arg0: unknown): RustStringType;
+			} & {
+				readonly Show: {
+					"draw"(arg0: unknown): RustStringType;
+				};
+				readonly Draw: {
+					"name"(arg0: unknown): RustStringType;
+				};
+				readonly Conv: {
+					"one"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+				readonly Conv$3: {
+					"two"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number => {
+				return arg0.vtable.Conv.shared(arg0.data);
+			}
+		},
+		conv_2: {
+			two: (arg0: DynType<{
+				"draw"(arg0: unknown): RustStringType;
+			} & {
+				readonly Show: {
+					"draw"(arg0: unknown): RustStringType;
+				};
+				readonly Draw: {
+					"name"(arg0: unknown): RustStringType;
+				};
+				readonly Conv: {
+					"one"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+				readonly Conv$3: {
+					"two"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number => {
+				return arg0.vtable.Conv$3.two(arg0.data);
+			},
+			shared: (arg0: DynType<{
+				"draw"(arg0: unknown): RustStringType;
+			} & {
+				readonly Show: {
+					"draw"(arg0: unknown): RustStringType;
+				};
+				readonly Draw: {
+					"name"(arg0: unknown): RustStringType;
+				};
+				readonly Conv: {
+					"one"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+				readonly Conv$3: {
+					"two"(arg0: unknown): number;
+					"shared"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number => {
+				return arg0.vtable.Conv$3.shared(arg0.data);
+			}
+		}
+	}, (value: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const dyn: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const s: number = dyn.vtable.Conv.one(dyn.data);
+	const dyn2: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const s2: number = s;
+	const s3: number = dyn2.vtable.Conv$3.two(dyn2.data);
+	const dyn3: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const s4: number = s2;
+	const s5: number = s3;
+	const s6: number = dyn3.vtable.Conv.shared(dyn3.data);
+	const dyn4: DynType<{
+		"draw"(arg0: unknown): RustStringType;
+	} & {
+		readonly Show: {
+			"draw"(arg0: unknown): RustStringType;
+		};
+		readonly Draw: {
+			"name"(arg0: unknown): RustStringType;
+		};
+		readonly Conv: {
+			"one"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+		readonly Conv$3: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(object_);
+	const args5: [number, number, number, number] = [
+		s4,
+		s5,
+		s6,
+		dyn4.vtable.Conv$3.shared(dyn4.data)
+	] satisfies [number, number, number, number];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], U8.Display.fmt),
+		Fmt.arg(args5[1], U16.Display.fmt),
+		Fmt.arg(args5[2], U8.Display.fmt),
+		Fmt.arg(args5[3], U16.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const dyn5 = object_;
+	const upcast: DynType<{
+		"two"(arg0: unknown): number;
+		"shared"(arg0: unknown): number;
+	} & {
+		readonly Conv: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn5, {
+		...dyn5.vtable,
+		...dyn5.vtable.Conv$3,
+		...{ Conv: dyn5.vtable.Conv$3 }
+	});
+	let v4!: Arguments;
+	const dyn6: DynType<{
+		"two"(arg0: unknown): number;
+		"shared"(arg0: unknown): number;
+	} & {
+		readonly Conv: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(upcast);
+	const s7: number = dyn6.vtable.two(dyn6.data);
+	const dyn7: DynType<{
+		"two"(arg0: unknown): number;
+		"shared"(arg0: unknown): number;
+	} & {
+		readonly Conv: {
+			"two"(arg0: unknown): number;
+			"shared"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(upcast);
+	const args7: [number, number] = [s7, dyn7.vtable.shared(dyn7.data)] satisfies [number, number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U16.Display.fmt), Fmt.arg(args7[1], U16.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export const impl0 = { name: (arg0: Value): RustStringType => {
+	return name(arg0);
+} };
+export const impl1 = {
+	one: (arg0: Value): number => {
+		return one(arg0);
+	},
+	shared: (arg0: Value): number => {
+		return shared(arg0);
+	}
+};
+export const impl2 = {
+	two: (arg0: Value): number => {
+		return two(arg0);
+	},
+	shared: (arg0: Value): number => {
+		return shared2(arg0);
+	}
+};
+export function impl3(supertrait0: {
+	"name"(arg0: Value): RustStringType;
+}, supertrait1: {
+	"one"(arg0: Value): number;
+	"shared"(arg0: Value): number;
+}, supertrait2: {
+	"two"(arg0: Value): number;
+	"shared"(arg0: Value): number;
+}): {
+	"draw"(arg0: Value): RustStringType;
+	readonly draw_0: {
+		"name"(arg0: Value): RustStringType;
+	};
+	readonly conv: {
+		"one"(arg0: Value): number;
+		"shared"(arg0: Value): number;
+	};
+	readonly conv_2: {
+		"two"(arg0: Value): number;
+		"shared"(arg0: Value): number;
+	};
+} {
+	const record = {
+		draw: (arg0: Value): RustStringType => {
+			return draw<Value>(arg0, supertrait0, supertrait1, supertrait2, record);
+		},
+		draw_0: supertrait0,
+		conv: supertrait1,
+		conv_2: supertrait2
+	};
+	return record;
+}

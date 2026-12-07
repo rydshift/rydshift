@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, I64, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 29, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 34, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 44, 5);
@@ -27,7 +27,7 @@ const panicSite19 = Location.at("tooling/fixtures/src/parameter_destructuring.rs
 const panicSite20 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 181, 37);
 const panicSite21 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 194, 13);
 const panicSite22 = Location.at("tooling/fixtures/src/parameter_destructuring.rs", 194, 5);
-function dropGlue0<T>(value: Option<T>, drop0?: (value: T) => void): void {
+function dropGlue0<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as T;
@@ -42,9 +42,9 @@ export type Point = {
 	y: number;
 };
 export type User = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
-	email: Option<RustString>;
+	email: OptionType<RustStringType>;
 };
 export type Rectangle = {
 	topLeft: Point;
@@ -63,7 +63,7 @@ export type Color = {
 	2: number;
 } | {
 	readonly tag: "Named";
-	name: RustString;
+	name: RustStringType;
 };
 export function testTupleParams(parameter: [number, number]): number {
 	let x!: number;
@@ -79,19 +79,19 @@ export function testStructParams(parameter: Point): number {
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
 	return I32.mul(x, y, panicSite1);
 }
-export function testMixedParams(name: RustString, parameter: Point, age: number): RustString {
+export function testMixedParams(name: RustStringType, parameter: Point, age: number): RustStringType {
 	let x!: number;
 	let y!: number;
 	const patternValue = parameter;
 	true && (x = patternValue.x, true) && (y = patternValue.y, true);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number, number, number] = [
+	const args: [RustStringType, number, number, number] = [
 		name,
 		age,
 		x,
 		y
-	] satisfies [RustString, number, number, number];
+	] satisfies [RustStringType, number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
@@ -193,27 +193,27 @@ export function testTupleStructParams(color: Color): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testComplexNestedParams(parameter: [User, Point]): RustString {
-	let name!: RustString;
+export function testComplexNestedParams(parameter: [User, Point]): RustStringType {
+	let name!: RustStringType;
 	let age!: number;
-	let email!: Option<RustString>;
+	let email!: OptionType<RustStringType>;
 	let x!: number;
 	let y!: number;
 	const patternValue = parameter;
 	true && true && (name = patternValue[0].name, true) && (age = patternValue[0].age, true) && (email = patternValue[0].email, true) && true && (x = patternValue[1].x, true) && (y = patternValue[1].y, true);
 	let matched: boolean = false;
-	let emailAddr!: RustString;
+	let emailAddr!: RustStringType;
 	if (!matched && true && email !== null && (emailAddr = email, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, number, number, number, RustString] = [
+		const args: [RustStringType, number, number, number, RustStringType] = [
 			name,
 			age,
 			x,
 			y,
 			emailAddr
-		] satisfies [RustString, number, number, number, RustString];
+		] satisfies [RustStringType, number, number, number, RustStringType];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], I32.Display.fmt),
@@ -290,14 +290,14 @@ export function testComplexNestedParams(parameter: [User, Point]): RustString {
 	}
 	if (!matched && true && email === null) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString, number, number, number] = [
+		const args3: [RustStringType, number, number, number] = [
 			name,
 			age,
 			x,
 			y
-		] satisfies [RustString, number, number, number];
+		] satisfies [RustStringType, number, number, number];
 		const args4: Argument[] = [
 			Fmt.arg(args3[0], RustString.Display.fmt),
 			Fmt.arg(args3[1], I32.Display.fmt),
@@ -426,7 +426,7 @@ export function testMutReferenceDestructuring(point: Point): number {
 	point.y = I32.add(point.y, 1, panicSite17);
 	return I32.add(point.x, point.y, panicSite18);
 }
-export function testOptionDestructuring(option: Option<number>): number {
+export function testOptionDestructuring(option: OptionType<number>): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && option !== null && (value = option, true)) {
@@ -439,14 +439,14 @@ export function testOptionDestructuring(option: Option<number>): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testResultDestructuring(result: Result<RustString, RustString>): RustString {
+export function testResultDestructuring(result: ResultType<RustStringType, RustStringType>): RustStringType {
 	let matched: boolean = false;
-	let value!: RustString;
+	let value!: RustStringType;
 	if (!matched && true && result.ok && (value = result.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [value] satisfies [RustString];
+		const args: [RustStringType] = [value] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Success: ", ""], args2, [{
 			arg: 0,
@@ -468,14 +468,14 @@ export function testResultDestructuring(result: Result<RustString, RustString>):
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testEnumDestructuring(color: Color): RustString {
+export function testEnumDestructuring(color: Color): RustStringType {
 	let matched: boolean = false;
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && color.tag === "Named" && (name = color.name, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [name] satisfies [RustString];
+		const args: [RustStringType] = [name] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Color name: ", ""], args2, [{
 			arg: 0,
@@ -497,13 +497,13 @@ export function testEnumDestructuring(color: Color): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testTripleNested(parameter: [User, Rectangle]): RustString {
+export function testTripleNested(parameter: [User, Rectangle]): RustStringType {
 	let user!: User;
 	let rectangle!: Rectangle;
 	const patternValue = parameter;
 	true && (user = patternValue[0], true) && (rectangle = patternValue[1], true);
 	let matched: boolean = false;
-	let email!: RustString;
+	let email!: RustStringType;
 	if (!matched && true && user.email !== null && (email = user.email, true)) {
 		matched = true;
 		let x1!: number;
@@ -511,9 +511,9 @@ export function testTripleNested(parameter: [User, Rectangle]): RustString {
 		let x2!: number;
 		let y2!: number;
 		true && true && (x1 = rectangle.topLeft.x, true) && (y1 = rectangle.topLeft.y, true) && true && (x2 = rectangle.bottomRight.x, true) && (y2 = rectangle.bottomRight.y, true);
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, number, RustString, number, number, number, number] = [
+		const args: [RustStringType, number, RustStringType, number, number, number, number] = [
 			user.name,
 			user.age,
 			email,
@@ -521,7 +521,7 @@ export function testTripleNested(parameter: [User, Rectangle]): RustString {
 			y1,
 			x2,
 			y2
-		] satisfies [RustString, number, RustString, number, number, number, number];
+		] satisfies [RustStringType, number, RustStringType, number, number, number, number];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], I32.Display.fmt),
@@ -628,21 +628,21 @@ export function testTripleNested(parameter: [User, Rectangle]): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testMixedTupleDestructuring(parameter: [RustString, Point, number[]]): RustString {
-	let name!: RustString;
+export function testMixedTupleDestructuring(parameter: [RustStringType, Point, number[]]): RustStringType {
+	let name!: RustStringType;
 	let x!: number;
 	let y!: number;
 	let values!: number[];
 	const patternValue = parameter;
 	true && (name = patternValue[0], true) && true && (x = patternValue[1].x, true) && (y = patternValue[1].y, true) && (values = patternValue[2], true);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number, number, number | bigint] = [
+	const args: [RustStringType, number, number, number | bigint] = [
 		name,
 		x,
 		y,
 		IntegerCrossing.wideHybrid(Vec.len(values))
-	] satisfies [RustString, number, number, number | bigint];
+	] satisfies [RustStringType, number, number, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
@@ -714,6 +714,7 @@ export function testClosureWithDestructuring(): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -726,7 +727,7 @@ export function testClosureWithDestructuring(): number {
 		return I32.add(x, y, panicSite20);
 	}), I32);
 }
-export function testGenericDestructuring<T>(option: Option<T>, drop0?: (value: T) => void): Option<T> {
+export function testGenericDestructuring<T>(option: OptionType<T>, drop0?: (value: T) => void): OptionType<T> {
 	let live = true;
 	{
 		let unwound = false;
@@ -751,7 +752,7 @@ export function testGenericDestructuring<T>(option: Option<T>, drop0?: (value: T
 	}
 }
 export function testWhereClauseDestructuring<T>(parameter: Point, dictionary1: {
-	readonly from: (value: number, at?: Location) => T;
+	readonly from: (value: number, at?: LocationType) => T;
 }, drop0?: (value: T) => void): T {
 	let x!: number;
 	let y!: number;
@@ -794,10 +795,10 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [testMixedParams(RustString.toString("Ada", Str.Display), {
+	const args5: [RustStringType] = [testMixedParams(RustString.toString("Ada", Str.Display), {
 		x: 1,
 		y: 2
-	} satisfies Point, 30)] satisfies [RustString];
+	} satisfies Point, 30)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["test_mixed_params(...) = ", "\n"], args6, [{
 		arg: 0,
@@ -900,18 +901,18 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop2: for (const item2 of [some(RustString.toString("ada@example.com", Str.Display)), null] satisfies Option<RustString>[]) {
-		const email: Option<RustString> = item2;
+	loop2: for (const item2 of [some(RustString.toString("ada@example.com", Str.Display)), null] satisfies OptionType<RustStringType>[]) {
+		const email: OptionType<RustStringType> = item2;
 		const user: User = {
 			name: RustString.toString("Ada", Str.Display),
 			age: 30,
 			email
 		} satisfies User;
 		let v8!: Arguments;
-		const args15: [RustString] = [testComplexNestedParams([user, {
+		const args15: [RustStringType] = [testComplexNestedParams([user, {
 			x: 1,
 			y: 2
-		} satisfies Point] satisfies [User, Point])] satisfies [RustString];
+		} satisfies Point] satisfies [User, Point])] satisfies [RustStringType];
 		const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 		v8 = Fmt.compose(["test_complex_nested_params(...) = ", "\n"], args16, [{
 			arg: 0,
@@ -1101,7 +1102,7 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	let v19!: Arguments;
-	const args37: [RustString] = [testResultDestructuring(ok(RustString.toString("yes", Str.Display)))] satisfies [RustString];
+	const args37: [RustStringType] = [testResultDestructuring(ok(RustString.toString("yes", Str.Display)))] satisfies [RustStringType];
 	const args38: Argument[] = [Fmt.arg(args37[0], RustString.Debug.fmt)] satisfies Argument[];
 	v19 = Fmt.compose(["test_result_destructuring(Ok) = ", "\n"], args38, [{
 		arg: 0,
@@ -1116,7 +1117,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [RustString] = [testResultDestructuring(err(RustString.toString("no", Str.Display)))] satisfies [RustString];
+	const args39: [RustStringType] = [testResultDestructuring(err(RustString.toString("no", Str.Display)))] satisfies [RustStringType];
 	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["test_result_destructuring(Err) = ", "\n"], args40, [{
 		arg: 0,
@@ -1131,10 +1132,10 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [RustString] = [testEnumDestructuring(({
+	const args41: [RustStringType] = [testEnumDestructuring(({
 		tag: "Named",
 		name: RustString.toString("red", Str.Display)
-	} satisfies Color) as Color)] satisfies [RustString];
+	} satisfies Color) as Color)] satisfies [RustStringType];
 	const args42: Argument[] = [Fmt.arg(args41[0], RustString.Debug.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["test_enum_destructuring(named) = ", "\n"], args42, [{
 		arg: 0,
@@ -1149,7 +1150,7 @@ export function main(): undefined {
 	}]);
 	print(v21);
 	let v22!: Arguments;
-	const args43: [RustString] = [testEnumDestructuring(({ tag: "Red" } satisfies Color) as Color)] satisfies [RustString];
+	const args43: [RustStringType] = [testEnumDestructuring(({ tag: "Red" } satisfies Color) as Color)] satisfies [RustStringType];
 	const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt)] satisfies Argument[];
 	v22 = Fmt.compose(["test_enum_destructuring(other) = ", "\n"], args44, [{
 		arg: 0,
@@ -1179,7 +1180,7 @@ export function main(): undefined {
 		} satisfies Point
 	} satisfies Rectangle;
 	let v23!: Arguments;
-	const args45: [RustString] = [testTripleNested([userWithEmail, rectangle] satisfies [User, Rectangle])] satisfies [RustString];
+	const args45: [RustStringType] = [testTripleNested([userWithEmail, rectangle] satisfies [User, Rectangle])] satisfies [RustStringType];
 	const args46: Argument[] = [Fmt.arg(args45[0], RustString.Debug.fmt)] satisfies Argument[];
 	v23 = Fmt.compose(["test_triple_nested(...) = ", "\n"], args46, [{
 		arg: 0,
@@ -1194,7 +1195,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	let v24!: Arguments;
-	const args47: [RustString] = [testMixedTupleDestructuring([
+	const args47: [RustStringType] = [testMixedTupleDestructuring([
 		RustString.toString("data", Str.Display),
 		{
 			x: 1,
@@ -1205,11 +1206,12 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [RustString, Point, number[]])] satisfies [RustString];
+	] satisfies [RustStringType, Point, number[]])] satisfies [RustStringType];
 	const args48: Argument[] = [Fmt.arg(args47[0], RustString.Debug.fmt)] satisfies Argument[];
 	v24 = Fmt.compose(["test_mixed_tuple_destructuring(...) = ", "\n"], args48, [{
 		arg: 0,
@@ -1239,7 +1241,7 @@ export function main(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [Option<number>] = [testGenericDestructuring<number>(some(5))] satisfies [Option<number>];
+	const args51: [OptionType<number>] = [testGenericDestructuring<number>(some(5))] satisfies [OptionType<number>];
 	const args52: Argument[] = [Fmt.arg(args51[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v26 = Fmt.compose(["test_generic_destructuring(Some) = ", "\n"], args52, [{
 		arg: 0,
@@ -1254,7 +1256,7 @@ export function main(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [Option<number>] = [testGenericDestructuring<number>(null)] satisfies [Option<number>];
+	const args53: [OptionType<number>] = [testGenericDestructuring<number>(null)] satisfies [OptionType<number>];
 	const args54: Argument[] = [Fmt.arg(args53[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v27 = Fmt.compose(["test_generic_destructuring(None) = ", "\n"], args54, [{
 		arg: 0,

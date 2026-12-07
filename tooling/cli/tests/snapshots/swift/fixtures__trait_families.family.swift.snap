@@ -1,0 +1,719 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.trait_families {
+    public enum family {
+        public protocol Encoder {
+            associatedtype Value
+
+            associatedtype _Associated9906_Done
+
+            associatedtype _Associated9906_DoneBound0: crate.trait_families.family.Report where _Associated9906_DoneBound0.Value == Self._Associated9906_Done
+
+            static func _drop_Associated9906_Done(_ param0: _Associated9906_Done) throws(RydshiftMirror.Panic) -> ()
+
+            static func number(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Self._Associated9906_Done
+
+            static func record<F, Witness3: crate.trait_families.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated9906_Done where Witness3.Value == F, DropF.Value == F
+
+            static func tagged<T, E, Witness4: crate.trait_families.family.Tag, Witness5: crate.trait_families.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated9906_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E
+        }
+
+        public enum Encoder__Associated9906_Done_Glue<Witness: Encoder>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9906_Done
+
+            public static func drop(_ value: Witness._Associated9906_Done) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9906_Done(value)
+            }
+        }
+
+        public protocol Object_Encoder<_Associated9906_Done>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated9906_Done
+
+            associatedtype _Associated9906_DoneBound0: crate.trait_families.family.Report where _Associated9906_DoneBound0.Value == _Associated9906_Done
+
+            func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated9906_Done
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Encoder {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Encoder>: Object_Encoder {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated9906_Done = ObjectImplWitness._Associated9906_Done
+
+                public typealias _Associated9906_DoneBound0 = ObjectImplWitness._Associated9906_DoneBound0
+
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated9906_Done {
+                    return try ObjectImplWitness.number(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }), param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Encoder>: Object_Encoder {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated9906_Done = ObjectImplWitness._Associated9906_Done
+
+                public typealias _Associated9906_DoneBound0 = ObjectImplWitness._Associated9906_DoneBound0
+
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated9906_Done {
+                    return try ObjectImplWitness.number(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Encoder>: Object_Encoder {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated9906_Done = ObjectImplWitness._Associated9906_Done
+
+                public typealias _Associated9906_DoneBound0 = ObjectImplWitness._Associated9906_DoneBound0
+
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated9906_Done {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: crate.trait_families.family.Report>: crate.trait_families.family.Encoder where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.trait_families.family.Object_Encoder<ObjectAssociated0>
+
+                public typealias _Associated9906_Done = ObjectAssociated0
+
+                public static func _drop_Associated9906_Done(_ param0: _Associated9906_Done) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public typealias _Associated9906_DoneBound0 = ObjectAssociatedBound0_0
+
+                public static func number(_ param0: RydshiftMirror.MutRef<any crate.trait_families.family.Object_Encoder<ObjectAssociated0>>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
+                    return try param0.value.Encoder_number(param1)
+                }
+
+                public static func record<F, Witness3: crate.trait_families.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated9906_Done where Witness3.Value == F, DropF.Value == F {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func tagged<T, E, Witness4: crate.trait_families.family.Tag, Witness5: crate.trait_families.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated9906_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public protocol Encode {
+            associatedtype Value
+
+            static func encode<E, Witness3: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated9906_Done where Witness3.Value == E, DropE.Value == E
+        }
+
+        public protocol Object_Encode: RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Encode {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Encode>: Object_Encode {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Encode>: Object_Encode {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Encode>: Object_Encode {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_families.family.Encode {
+                public typealias Value = any crate.trait_families.family.Object_Encode
+
+                public static func encode<E, Witness3: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated9906_Done where Witness3.Value == E, DropE.Value == E {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public protocol Fields {
+            associatedtype Value
+
+            static func each<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V
+        }
+
+        public protocol Object_Fields: RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Fields {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Fields>: Object_Fields {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Fields>: Object_Fields {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Fields>: Object_Fields {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_families.family.Fields {
+                public typealias Value = any crate.trait_families.family.Object_Fields
+
+                public static func each<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public protocol Visitor {
+            associatedtype Value
+
+            static func field<E, Witness3: crate.trait_families.family.Encode, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: E, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == E, DropE.Value == E
+        }
+
+        public protocol Object_Visitor: RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Visitor {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Visitor>: Object_Visitor {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Visitor>: Object_Visitor {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Visitor>: Object_Visitor {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_families.family.Visitor {
+                public typealias Value = any crate.trait_families.family.Object_Visitor
+
+                public static func field<E, Witness3: crate.trait_families.family.Encode, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: E, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == E, DropE.Value == E {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public protocol Tag {
+            associatedtype Value
+
+            associatedtype Bound1: crate.trait_families.family.Report where Bound1.Value == Value
+
+            static func label<E, Witness4: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness4: Witness4.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == E, DropE.Value == E
+        }
+
+        public protocol Object_Tag: crate.trait_families.family.Object_Report, RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Tag {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Tag>: Object_Tag {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.Bound1.report(self.value.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.Bound1.weight(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Tag>: Object_Tag {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.Bound1.report(self.value.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.Bound1.weight(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Tag>: Object_Tag {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Bound1 = ObjectImplWitness.Bound1
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.Bound1.report(self.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.Bound1.weight(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_families.family.Tag {
+                public typealias Value = any crate.trait_families.family.Object_Tag
+
+                public typealias Bound1 = Witness_crate_trait_families_family_Report
+
+                public static func label<E, Witness4: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness4: Witness4.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == E, DropE.Value == E {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+
+            public enum Witness_crate_trait_families_family_Report: crate.trait_families.family.Report {
+                public typealias Value = any crate.trait_families.family.Object_Tag
+
+                public static func report(_ param0: any crate.trait_families.family.Object_Tag) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Report_report()
+                }
+
+                public static func weight(_ param0: any crate.trait_families.family.Object_Tag) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Report_weight()
+                }
+
+                public static func visited<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _dropValue(_ dropped: any crate.trait_families.family.Object_Tag) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+        }
+
+        public protocol Report {
+            associatedtype Value
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func report(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            static func weight(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func visited<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V
+        }
+
+        public enum Report_Glue<Witness: Report>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public protocol Object_Report: RydshiftMirror.DynamicLayout {
+            func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Report {
+            public struct Boxed<ObjectImplWitness: crate.trait_families.family.Report>: Object_Report {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.report(self.value.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.weight(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.trait_families.family.Report>: Object_Report {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.report(self.value.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.weight(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.trait_families.family.Report>: Object_Report {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Report_report() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness.report(self.value)
+                }
+
+                public func Report_weight() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.weight(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.trait_families.family.Report {
+                public typealias Value = any crate.trait_families.family.Object_Report
+
+                public static func report(_ param0: any crate.trait_families.family.Object_Report) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.Report_report()
+                }
+
+                public static func weight(_ param0: any crate.trait_families.family.Object_Report) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Report_weight()
+                }
+
+                public static func visited<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _dropValue(_ dropped: any crate.trait_families.family.Object_Report) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+        }
+    }
+}
+
+extension crate.trait_families.family.Report {
+    public static func visited<V, Witness3: crate.trait_families.family.Visitor, DropV: RydshiftMirror.DropGlue>(_ this: Value, _ visitor: RydshiftMirror.MutRef<V>, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
+        try Witness3.field(visitor, RydshiftMirror.Str("weight"), try Self.weight(this), crate.trait_families.impl6.self, RydshiftMirror.NoGlue<Swift.UInt32>.self)
+        return
+    }
+}

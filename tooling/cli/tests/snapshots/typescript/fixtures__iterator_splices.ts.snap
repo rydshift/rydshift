@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Range, RangeFrom, deref, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SpliceIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, SpliceIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_splices.rs", 18, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_splices.rs", 19, 14);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_splices.rs", 95, 26);
@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/fixtures/src/iterator_splices.rs", 119, 
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Loud>): void {
+function dropGlue1(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -26,7 +26,7 @@ type Counted = {
 	left: number;
 	hint: number | bigint;
 };
-export function next(self: Counted): Option<number> {
+export function next(self: Counted): OptionType<number> {
 	let v!: Arguments;
 	const args: [number] = [self.left] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -48,7 +48,7 @@ export function next(self: Counted): Option<number> {
 	self.left = I32.sub(self.left, 1, panicSite0);
 	return some(I32.mul(self.left, 10, panicSite1));
 }
-export function sizeHint(self: Counted): [number | bigint, Option<number | bigint>] {
+export function sizeHint(self: Counted): [number | bigint, OptionType<number | bigint>] {
 	let v!: Arguments;
 	const args: [number | bigint] = [self.hint] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -64,7 +64,7 @@ export function sizeHint(self: Counted): [number | bigint, Option<number | bigin
 		debugHex: null
 	}]);
 	print(v);
-	return [self.hint, null] satisfies [number | bigint, Option<number | bigint>];
+	return [self.hint, null] satisfies [number | bigint, OptionType<number | bigint>];
 }
 type Loud = {
 	0: number;
@@ -99,6 +99,7 @@ function lazy(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -135,6 +136,7 @@ function lazy(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -221,6 +223,7 @@ function exactHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -310,6 +313,7 @@ function shorter(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -397,6 +401,7 @@ function atEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -484,6 +489,7 @@ function arrays(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -501,7 +507,7 @@ function arrays(): undefined {
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const args: [Option<number>] = [Iter.next(spliced)] satisfies [Option<number>];
+			const args: [OptionType<number>] = [Iter.next(spliced)] satisfies [OptionType<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -551,6 +557,7 @@ function arrays(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -565,6 +572,7 @@ function arrays(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -573,6 +581,7 @@ function arrays(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -708,6 +717,7 @@ function dropped(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_splices::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -722,7 +732,7 @@ function dropped(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					const first: Option<Loud> = Iter.next(spliced);
+					const first: OptionType<Loud> = Iter.next(spliced);
 					let live4 = true;
 					{
 						let unwound3 = false;
@@ -821,6 +831,7 @@ function mapped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -834,6 +845,7 @@ function mapped(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -968,6 +980,7 @@ export function panicCaseReplacementPanics(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::iterator_splices::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -982,7 +995,7 @@ export function panicCaseReplacementPanics(): undefined {
 				try {
 					const t: SpliceIter<Loud> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed) => {
 						return IntegerCrossing.narrowHybrid(crossed);
-					}), Iter.fromFn((): Option<Loud> => {
+					}), Iter.fromFn((): OptionType<Loud> => {
 						made = I32.add(made, 1, panicSite3);
 						if (!(made < 13)) {
 							let v!: Arguments;
@@ -1035,10 +1048,10 @@ export function panicCaseReplacementPanics(): undefined {
 	}
 }
 export const impl0 = {
-	next: (arg0: Counted | Ref<Counted>) => {
+	next: (arg0: Counted | Ref<Counted>): OptionType<number> => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Counted, caller0?: Location) => {
+	sizeHint: (arg0: Counted, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
 		return sizeHint(arg0);
 	}
 };

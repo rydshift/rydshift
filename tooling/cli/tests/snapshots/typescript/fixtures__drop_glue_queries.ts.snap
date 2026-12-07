@@ -1,0 +1,1031 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, panicLiteral, unwinding, Result, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, RustStringType, SortLayout } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/drop_glue_queries.rs", 57, 10);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+function dropGlue1(value: Either<number, Loud>): void {
+	if (value.tag === "Right") {
+		dropGlue0(value[0]);
+	}
+}
+function dropGlue2(value: Wrapper<Loud>): void {
+	dropGlue0(value.held);
+}
+type Loud = {};
+export function drop(self: Loud): undefined {
+	print(Fmt.compose(["loud dropped\n"], [], []));
+	return;
+}
+type Quiet = {
+	count: number;
+};
+type Wrapper<T> = {
+	held: T;
+};
+type Either<
+	L,
+	R
+> = {
+	readonly tag: "Left";
+	0: L;
+} | {
+	readonly tag: "Right";
+	0: R;
+};
+function generic<T>(label: string, layout0: SortLayout, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, string] = [
+		!layout0.dropFree,
+		!Layouts.tuple([layout0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}]).dropFree,
+		!Layouts.array(layout0, 0).dropFree,
+		!Layouts.array(layout0, 3).dropFree,
+		!Layouts.enumeration([[], [layout0]], [0n, 1n], {
+			repr: {},
+			hidesNiche: false,
+			copy: [layout0],
+			freeze: [layout0],
+			dropFree: [layout0],
+			name: [
+				"core::option::Option<",
+				layout0,
+				">"
+			]
+		}).dropFree,
+		!Layouts.structure([layout0], false, {
+			repr: {},
+			hidesNiche: false,
+			copy: false,
+			freeze: [layout0],
+			dropFree: [layout0],
+			name: [
+				"fixtures::drop_glue_queries::Wrapper<",
+				layout0,
+				">"
+			]
+		}).dropFree,
+		!Layouts.enumeration([[{
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}], [layout0]], [0n, 1n], {
+			repr: {},
+			hidesNiche: false,
+			copy: false,
+			freeze: [layout0],
+			dropFree: [layout0],
+			name: [
+				"fixtures::drop_glue_queries::Either<u8, ",
+				layout0,
+				">"
+			]
+		}).dropFree,
+		!Layouts.structure([layout0], true, {
+			repr: {},
+			hidesNiche: false,
+			copy: [layout0],
+			freeze: [layout0],
+			dropFree: true,
+			name: [
+				"core::mem::manually_drop::ManuallyDrop<",
+				layout0,
+				">"
+			]
+		}).dropFree,
+		!Layouts.laid({
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			}
+		}, false, true, false, [
+			"alloc::vec::Vec<",
+			layout0,
+			">"
+		]).dropFree,
+		label
+	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[9], Str.Display.fmt),
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt),
+		Fmt.arg(args[4], Bool.Display.fmt),
+		Fmt.arg(args[5], Bool.Display.fmt),
+		Fmt.arg(args[6], Bool.Display.fmt),
+		Fmt.arg(args[7], Bool.Display.fmt),
+		Fmt.arg(args[8], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 7,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 8,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 9,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+function truncated<T>(items: T[] | SliceMut<T>, keep: number | bigint, dictionary1: {
+	readonly default: () => T;
+}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+	if (!!layout0.dropFree) {
+		return 0;
+	}
+	return IntegerCrossing.wideHybrid(Iter.count(Iter.map(Iter.skip(Vec.iterMut(items), IntegerCrossing.narrowHybrid(keep)), (item: T | Ref<T>): undefined => {
+		{
+			const dropped = Mem.replaceThrough(item, dictionary1.default());
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+		return;
+	}), void 0, panicSite0));
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [boolean, boolean, boolean, boolean, boolean, boolean, boolean] = [
+		!{
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::drop_glue_queries::Loud",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::drop_glue_queries::Quiet",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::boxed::Box<u8>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 8,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::rcs::rc::Rc<u8>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree
+	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt),
+		Fmt.arg(args[4], Bool.Display.fmt),
+		Fmt.arg(args[5], Bool.Display.fmt),
+		Fmt.arg(args[6], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"known: ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 6,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean, boolean, boolean, boolean] = [
+		!{
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: false,
+			dropFree: true,
+			name: "core::cell::Cell<u32>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "core::marker::PhantomData<alloc::string::String>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "core::mem::manually_drop::ManuallyDrop<alloc::string::String>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "[alloc::string::String; 0]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::drop_glue_queries::Wrapper<fixtures::drop_glue_queries::Quiet>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree
+	] satisfies [boolean, boolean, boolean, boolean, boolean];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Bool.Display.fmt),
+		Fmt.arg(args3[1], Bool.Display.fmt),
+		Fmt.arg(args3[2], Bool.Display.fmt),
+		Fmt.arg(args3[3], Bool.Display.fmt),
+		Fmt.arg(args3[4], Bool.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"held: ",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, boolean, boolean] = [
+		!{
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "[u8]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "[alloc::string::String]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree,
+		!{
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: false,
+			dropFree: false,
+			name: "dyn core::any::Any",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}.dropFree
+	] satisfies [boolean, boolean, boolean, boolean];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Bool.Display.fmt),
+		Fmt.arg(args5[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"unsized: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	generic<number>("u8", {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	generic<RustStringType>("String", {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	generic<Loud>("Loud", {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "fixtures::drop_glue_queries::Loud",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, dropGlue0);
+	generic<Quiet>("Quiet", {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::drop_glue_queries::Quiet",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	generic<[number, Quiet]>("pair", {
+		size: 8,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "(u8, fixtures::drop_glue_queries::Quiet)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let numbers: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	let texts: RustStringType[] = [
+		RustString.from("a"),
+		RustString.from("b"),
+		RustString.from("c")
+	] satisfies RustStringType[];
+	let v4!: Arguments;
+	const slice: number[] = numbers;
+	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	const s: number | bigint = truncated<number>(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 1, U32.Default, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const slice3: RustStringType[] = texts;
+	const slice4: RustStringType[] | SliceMut<RustStringType> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
+	const args7: [number | bigint, number | bigint, number[], RustStringType[]] = [
+		s,
+		truncated<RustStringType>(Vec.sliceMut(slice4, 0, Vec.len(slice4)), 1, RustString.Default, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		numbers,
+		texts
+	] satisfies [number | bigint, number | bigint, number[], RustStringType[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt),
+		Fmt.arg(args7[2], Vec.Debug(U32.Debug).fmt),
+		Fmt.arg(args7[3], Vec.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"truncated ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const quiet: Quiet = { count: 2 } satisfies Quiet;
+	const wrapped: Wrapper<Loud> = { held: {} satisfies Loud } satisfies Wrapper<Loud>;
+	let moved = false;
+	{
+		let unwound5 = false;
+		try {
+			const held: Either<number, Loud> = ({
+				tag: "Left",
+				0: Result.unwrapOr(I32.tryCast(quiet.count, "u32"), 0)
+			} satisfies Either<number, Loud>) as Either<number, Loud>;
+			let s2!: Either<number, Loud>;
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					moved = true;
+					s2 = ({
+						tag: "Right",
+						0: wrapped.held
+					} satisfies Either<number, Loud>) as Either<number, Loud>;
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue1(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							dropGlue1(held);
+						}
+					}
+				}
+			}
+			const items: Either<number, Loud>[] = [held, s2] satisfies Either<number, Loud>[];
+			let taken = 0;
+			{
+				let unwound4 = false;
+				try {
+					loop: for (const item of items) {
+						taken = taken + 1;
+						const either: Either<number, Loud> = item;
+						let moved2 = false;
+						{
+							let unwound3 = false;
+							try {
+								let matched: boolean = false;
+								let value!: number;
+								if (!matched && true && either.tag === "Left" && (value = either[0], true)) {
+									matched = true;
+									let v5!: Arguments;
+									const args9: [number] = [value] satisfies [number];
+									const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
+									v5 = Fmt.compose(["left ", "\n"], args10, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v5);
+								}
+								let loud!: Loud;
+								let live2 = false;
+								if (!matched && true && either.tag === "Right" && (loud = either[0], live2 = true, true)) {
+									{
+										let unwound2 = false;
+										try {
+											matched = true;
+											moved2 = true;
+											live2 = false;
+											dropGlue0(loud);
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live2) {
+													dropGlue0(loud);
+												}
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (live2) {
+													dropGlue0(loud);
+												}
+											}
+										}
+									}
+								}
+								if (!matched) {
+									panicLiteral("internal error: entered unreachable code: no match arm matched");
+								}
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (either.tag === "Right") {
+										if (!moved2) {
+											dropGlue0(either[0]);
+										}
+									} else {
+										dropGlue1(either);
+									}
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									if (either.tag === "Right") {
+										if (!moved2) {
+											dropGlue0(either[0]);
+										}
+									} else {
+										dropGlue1(either);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Vec.dropEach(items.slice(taken), (rest) => {
+							dropGlue1(rest);
+						});
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						Vec.dropEach(items.slice(taken), (rest) => {
+							dropGlue1(rest);
+						});
+					}
+				}
+			}
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (!moved) {
+					dropGlue0(wrapped.held);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (!moved) {
+					dropGlue0(wrapped.held);
+				}
+			}
+		}
+	}
+}

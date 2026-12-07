@@ -1,0 +1,1221 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, unwinding, continued, continueUnwinding, Tuple, deref, Rc, Discriminant } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, RcType, FormatterType, RustStringType } from "@rydshift/mirror";
+function dropGlue0<Second>(value: [Second, Second], drop0?: (value: Second) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<First>(value: [First, First], drop0?: (value: First) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped3 = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped4 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped4);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue2(value: Value): void {
+	drop(value);
+}
+function dropGlue3(value: DynType<{
+	"conv"(arg0: unknown): RustStringType;
+	"twice"(arg0: unknown): [RustStringType, RustStringType];
+} & {
+	readonly Conv: {
+		"conv"(arg0: unknown): RustStringType;
+		"twice"(arg0: unknown): [RustStringType, RustStringType];
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, RcType<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue4(value: DynType<{} & {
+	readonly Pair: {};
+	readonly Conv: {
+		"conv"(arg0: unknown): number;
+		"twice"(arg0: unknown): [number, number];
+	};
+	readonly Conv$2: {
+		"conv"(arg0: unknown): RustStringType;
+		"twice"(arg0: unknown): [RustStringType, RustStringType];
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, RcType<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+export type ConvRecord<
+	Self,
+	Made
+> = {
+	"conv"(arg0: Self): Made;
+	"twice"(arg0: Self): [Made, Made];
+};
+export type ConvObjectRecord<
+	Self,
+	Made
+> = {
+	"conv"(arg0: Self): Made;
+	"twice"(arg0: Self): [Made, Made];
+};
+export function twice<
+	Self,
+	Made
+>(self: Self, dictionary2: {
+	"fmt"(value: Made, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: DynBound<Self, ConvObjectRecord<Self, Made>, ConvRecord<Self, Made>>, drop0?: (value: Self) => void, drop1?: (value: Made) => void): [Made, Made] {
+	const held: Made = dictionary3.conv(self);
+	let s!: Made;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = dictionary3.conv(self);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(held);
+					}
+				}
+			}
+		}
+	}
+	return [held, s] satisfies [Made, Made];
+}
+export type LeftRecord<Self> = {
+	readonly conv: DynBound<Self, {
+		"conv"(arg0: Self): number;
+		"twice"(arg0: Self): [number, number];
+	}, {
+		"conv"(arg0: Self): number;
+		"twice"(arg0: Self): [number, number];
+	}>;
+};
+export type LeftObjectRecord<Self> = {
+	readonly conv: DynBound<Self, {
+		"conv"(arg0: Self): number;
+		"twice"(arg0: Self): [number, number];
+	}, {
+		"conv"(arg0: Self): number;
+		"twice"(arg0: Self): [number, number];
+	}>;
+};
+export type RightRecord<Self> = {
+	readonly conv: DynBound<Self, {
+		"conv"(arg0: Self): RustStringType;
+		"twice"(arg0: Self): [RustStringType, RustStringType];
+	}, {
+		"conv"(arg0: Self): RustStringType;
+		"twice"(arg0: Self): [RustStringType, RustStringType];
+	}>;
+};
+export type RightObjectRecord<Self> = {
+	readonly conv: DynBound<Self, {
+		"conv"(arg0: Self): RustStringType;
+		"twice"(arg0: Self): [RustStringType, RustStringType];
+	}, {
+		"conv"(arg0: Self): RustStringType;
+		"twice"(arg0: Self): [RustStringType, RustStringType];
+	}>;
+};
+export type TopRecord<Self> = {
+	"all"(arg0: Self): RustStringType;
+	readonly left: DynBound<Self, LeftObjectRecord<Self>, LeftRecord<Self>>;
+	readonly right: DynBound<Self, RightObjectRecord<Self>, RightRecord<Self>>;
+};
+export type TopObjectRecord<Self> = {
+	"all"(arg0: Self): RustStringType;
+	readonly left: DynBound<Self, LeftObjectRecord<Self>, LeftRecord<Self>>;
+	readonly right: DynBound<Self, RightObjectRecord<Self>, RightRecord<Self>>;
+};
+export function all<Self>(self: Self, dictionary1: DynBound<Self, LeftObjectRecord<Self>, LeftRecord<Self>>, dictionary2: DynBound<Self, RightObjectRecord<Self>, RightRecord<Self>>, dictionary3: DynBound<Self, TopObjectRecord<Self>, TopRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
+	const left: number = dictionary1.conv.conv(self);
+	const right: RustStringType = dictionary2.conv.conv(self);
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number, RustStringType] = [left, right] satisfies [number, RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export type PairRecord<
+	Self,
+	First,
+	Second
+> = {
+	readonly conv: DynBound<Self, ConvObjectRecord<Self, First>, ConvRecord<Self, First>>;
+	readonly conv_1: DynBound<Self, ConvObjectRecord<Self, Second>, ConvRecord<Self, Second>>;
+};
+export type PairObjectRecord<
+	Self,
+	First,
+	Second
+> = {
+	readonly conv: DynBound<Self, ConvObjectRecord<Self, First>, ConvRecord<Self, First>>;
+	readonly conv_1: DynBound<Self, ConvObjectRecord<Self, Second>, ConvRecord<Self, Second>>;
+};
+export type Value = {
+	0: number;
+};
+export function conv(self: Value): number {
+	return self[0];
+}
+export function conv2(self: Value): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["w", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function drop(self: Value): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function conv3<
+	Made,
+	Given
+>(given: Given, dictionary2: {
+	"fmt"(value: Made, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: DynBound<Given, ConvObjectRecord<Given, Made>, ConvRecord<Given, Made>>, drop0?: (value: Made) => void, drop1?: (value: Given) => void): [Made, Made] {
+	return dictionary3.twice(given);
+}
+export function pair<
+	First,
+	Second
+>(given: DynType<{} & {
+	readonly Pair: {};
+	readonly Conv: {
+		"conv"(arg0: unknown): First;
+		"twice"(arg0: unknown): [First, First];
+	};
+	readonly Conv$2: {
+		"conv"(arg0: unknown): Second;
+		"twice"(arg0: unknown): [Second, Second];
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>, dictionary2: {
+	"fmt"(value: First, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Second, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): undefined {
+	let tmp!: [First, First] | undefined;
+	let tmp2!: [Second, Second] | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: [First, First] = conv3<First, DynType<{} & {
+				readonly Pair: {};
+				readonly Conv: {
+					"conv"(arg0: unknown): First;
+					"twice"(arg0: unknown): [First, First];
+				};
+				readonly Conv$2: {
+					"conv"(arg0: unknown): Second;
+					"twice"(arg0: unknown): [Second, Second];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(given, dictionary2, {
+				conv: (arg0: DynType<{} & {
+					readonly Pair: {};
+					readonly Conv: {
+						"conv"(arg0: unknown): First;
+						"twice"(arg0: unknown): [First, First];
+					};
+					readonly Conv$2: {
+						"conv"(arg0: unknown): Second;
+						"twice"(arg0: unknown): [Second, Second];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): First => {
+					return arg0.vtable.Conv.conv(arg0.data);
+				},
+				twice: (arg0: DynType<{} & {
+					readonly Pair: {};
+					readonly Conv: {
+						"conv"(arg0: unknown): First;
+						"twice"(arg0: unknown): [First, First];
+					};
+					readonly Conv$2: {
+						"conv"(arg0: unknown): Second;
+						"twice"(arg0: unknown): [Second, Second];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): [First, First] => {
+					return arg0.vtable.Conv.twice(arg0.data);
+				}
+			}, drop0, (value: DynType<{} & {
+				readonly Pair: {};
+				readonly Conv: {
+					"conv"(arg0: unknown): First;
+					"twice"(arg0: unknown): [First, First];
+				};
+				readonly Conv$2: {
+					"conv"(arg0: unknown): Second;
+					"twice"(arg0: unknown): [Second, Second];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			});
+			tmp = t;
+			const s: [First, First] = t;
+			const t2: [Second, Second] = conv3<Second, DynType<{} & {
+				readonly Pair: {};
+				readonly Conv: {
+					"conv"(arg0: unknown): First;
+					"twice"(arg0: unknown): [First, First];
+				};
+				readonly Conv$2: {
+					"conv"(arg0: unknown): Second;
+					"twice"(arg0: unknown): [Second, Second];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(given, dictionary3, {
+				conv: (arg0: DynType<{} & {
+					readonly Pair: {};
+					readonly Conv: {
+						"conv"(arg0: unknown): First;
+						"twice"(arg0: unknown): [First, First];
+					};
+					readonly Conv$2: {
+						"conv"(arg0: unknown): Second;
+						"twice"(arg0: unknown): [Second, Second];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): Second => {
+					return arg0.vtable.Conv$2.conv(arg0.data);
+				},
+				twice: (arg0: DynType<{} & {
+					readonly Pair: {};
+					readonly Conv: {
+						"conv"(arg0: unknown): First;
+						"twice"(arg0: unknown): [First, First];
+					};
+					readonly Conv$2: {
+						"conv"(arg0: unknown): Second;
+						"twice"(arg0: unknown): [Second, Second];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>): [Second, Second] => {
+					return arg0.vtable.Conv$2.twice(arg0.data);
+				}
+			}, drop1, (value: DynType<{} & {
+				readonly Pair: {};
+				readonly Conv: {
+					"conv"(arg0: unknown): First;
+					"twice"(arg0: unknown): [First, First];
+				};
+				readonly Conv$2: {
+					"conv"(arg0: unknown): Second;
+					"twice"(arg0: unknown): [Second, Second];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			});
+			tmp2 = t2;
+			const args: [[First, First], [Second, Second]] = [s, t2] satisfies [[First, First], [Second, Second]];
+			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[First, First]>([dictionary2, dictionary2]).fmt), Fmt.arg(args[1], Tuple.Debug<[Second, Second]>([dictionary3, dictionary3]).fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure3!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2, drop1);
+					}
+				} catch (error5) {
+					failure3 = continued(failure3, error5);
+				}
+				try {
+					if (tmp !== void 0) {
+						dropGlue1(tmp, drop0);
+					}
+				} catch (error6) {
+					failure3 = continued(failure3, error6);
+				}
+				if (failure3 !== void 0) {
+					throw continueUnwinding(failure3);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure3!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2, drop1);
+					}
+				} catch (error5) {
+					failure3 = continued(failure3, error5);
+				}
+				try {
+					if (tmp !== void 0) {
+						dropGlue1(tmp, drop0);
+					}
+				} catch (error6) {
+					failure3 = continued(failure3, error6);
+				}
+				if (failure3 !== void 0) {
+					throw continueUnwinding(failure3);
+				}
+			}
+		}
+	}
+	return;
+}
+export function top<Given>(given: Given, dictionary1: DynBound<Given, TopObjectRecord<Given>, TopRecord<Given>>, drop0?: (value: Given) => void): undefined {
+	let v!: Arguments;
+	const args: [RustStringType, [RustStringType, RustStringType]] = [dictionary1.all(given), conv3<RustStringType, Given>(given, RustString.Debug, dictionary1.right.conv, void 0, drop0)] satisfies [RustStringType, [RustStringType, RustStringType]];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	const value: Value = { 0: 3 } satisfies Value;
+	{
+		let unwound5 = false;
+		try {
+			top<Value>(value, impl4(impl2(impl0), impl3(impl1)), dropGlue2);
+			const vt = impl5(impl0, impl1);
+			pair<number, RustStringType>({
+				data: value,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::supertrait_objects::Value",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Pair: vt,
+					Conv: impl0,
+					Conv$2: impl1
+				}
+			}, U8.Debug, RustString.Debug);
+			const vt2 = impl6(impl0, impl0);
+			pair<number, number>({
+				data: value,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::supertrait_objects::Value",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Pair: vt2,
+					Conv: impl0,
+					Conv$2: impl0
+				}
+			}, U8.Debug, U8.Debug);
+			const vt3 = impl4(impl2(impl0), impl3(impl1));
+			const boxed: DynType<{
+				"all"(arg0: unknown): RustStringType;
+			} & {
+				readonly Top: {
+					"all"(arg0: unknown): RustStringType;
+				};
+				readonly Left: {};
+				readonly Conv: {
+					"conv"(arg0: unknown): number;
+					"twice"(arg0: unknown): [number, number];
+				};
+				readonly Right: {};
+				readonly Conv$4: {
+					"conv"(arg0: unknown): RustStringType;
+					"twice"(arg0: unknown): [RustStringType, RustStringType];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: { 0: 9 } satisfies Value,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::supertrait_objects::Value",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Top: vt3,
+					Left: impl2(impl0),
+					Conv: impl0,
+					Right: impl3(impl1),
+					Conv$4: impl1,
+					[Dyn.DROP_GLUE]: dropGlue2
+				}
+			};
+			let live = true;
+			{
+				let unwound4 = false;
+				try {
+					top<DynType<{
+						"all"(arg0: unknown): RustStringType;
+					} & {
+						readonly Top: {
+							"all"(arg0: unknown): RustStringType;
+						};
+						readonly Left: {};
+						readonly Conv: {
+							"conv"(arg0: unknown): number;
+							"twice"(arg0: unknown): [number, number];
+						};
+						readonly Right: {};
+						readonly Conv$4: {
+							"conv"(arg0: unknown): RustStringType;
+							"twice"(arg0: unknown): [RustStringType, RustStringType];
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>(boxed, {
+						all: (arg0: DynType<{
+							"all"(arg0: unknown): RustStringType;
+						} & {
+							readonly Top: {
+								"all"(arg0: unknown): RustStringType;
+							};
+							readonly Left: {};
+							readonly Conv: {
+								"conv"(arg0: unknown): number;
+								"twice"(arg0: unknown): [number, number];
+							};
+							readonly Right: {};
+							readonly Conv$4: {
+								"conv"(arg0: unknown): RustStringType;
+								"twice"(arg0: unknown): [RustStringType, RustStringType];
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>): RustStringType => {
+							return arg0.vtable.all(arg0.data);
+						},
+						left: { conv: {
+							conv: (arg0: DynType<{
+								"all"(arg0: unknown): RustStringType;
+							} & {
+								readonly Top: {
+									"all"(arg0: unknown): RustStringType;
+								};
+								readonly Left: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): number;
+									"twice"(arg0: unknown): [number, number];
+								};
+								readonly Right: {};
+								readonly Conv$4: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): number => {
+								return arg0.vtable.Conv.conv(arg0.data);
+							},
+							twice: (arg0: DynType<{
+								"all"(arg0: unknown): RustStringType;
+							} & {
+								readonly Top: {
+									"all"(arg0: unknown): RustStringType;
+								};
+								readonly Left: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): number;
+									"twice"(arg0: unknown): [number, number];
+								};
+								readonly Right: {};
+								readonly Conv$4: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): [number, number] => {
+								return arg0.vtable.Conv.twice(arg0.data);
+							}
+						} },
+						right: { conv: {
+							conv: (arg0: DynType<{
+								"all"(arg0: unknown): RustStringType;
+							} & {
+								readonly Top: {
+									"all"(arg0: unknown): RustStringType;
+								};
+								readonly Left: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): number;
+									"twice"(arg0: unknown): [number, number];
+								};
+								readonly Right: {};
+								readonly Conv$4: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): RustStringType => {
+								return arg0.vtable.Conv$4.conv(arg0.data);
+							},
+							twice: (arg0: DynType<{
+								"all"(arg0: unknown): RustStringType;
+							} & {
+								readonly Top: {
+									"all"(arg0: unknown): RustStringType;
+								};
+								readonly Left: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): number;
+									"twice"(arg0: unknown): [number, number];
+								};
+								readonly Right: {};
+								readonly Conv$4: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): [RustStringType, RustStringType] => {
+								return arg0.vtable.Conv$4.twice(arg0.data);
+							}
+						} }
+					}, (value: DynType<{
+						"all"(arg0: unknown): RustStringType;
+					} & {
+						readonly Top: {
+							"all"(arg0: unknown): RustStringType;
+						};
+						readonly Left: {};
+						readonly Conv: {
+							"conv"(arg0: unknown): number;
+							"twice"(arg0: unknown): [number, number];
+						};
+						readonly Right: {};
+						readonly Conv$4: {
+							"conv"(arg0: unknown): RustStringType;
+							"twice"(arg0: unknown): [RustStringType, RustStringType];
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>): void => {
+						Dyn.drop(value);
+					});
+					live = false;
+					const dyn = boxed;
+					const right: DynType<{} & {
+						readonly Right: {};
+						readonly Conv: {
+							"conv"(arg0: unknown): RustStringType;
+							"twice"(arg0: unknown): [RustStringType, RustStringType];
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = Dyn.viewed(dyn, {
+						...dyn.vtable,
+						...dyn.vtable.Right,
+						...{ Conv: dyn.vtable.Conv$4 }
+					});
+					{
+						let unwound3 = false;
+						try {
+							let v!: Arguments;
+							const dyn2: DynType<{} & {
+								readonly Right: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(right);
+							const args: [RustStringType] = [dyn2.vtable.Conv.conv(dyn2.data)] satisfies [RustStringType];
+							const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+							v = Fmt.compose(["", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							const vt4 = impl5(impl0, impl1);
+							const shared: DynType<{} & {
+								readonly Pair: {};
+								readonly Conv: {
+									"conv"(arg0: unknown): number;
+									"twice"(arg0: unknown): [number, number];
+								};
+								readonly Conv$2: {
+									"conv"(arg0: unknown): RustStringType;
+									"twice"(arg0: unknown): [RustStringType, RustStringType];
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, RcType<unknown>> = {
+								data: Rc.new({ 0: 5 } satisfies Value),
+								layout: {
+									size: 1,
+									align: 1,
+									copy: false,
+									freeze: true,
+									dropFree: false,
+									name: "testground::supertrait_objects::Value",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt4,
+									Pair: vt4,
+									Conv: impl0,
+									Conv$2: impl1,
+									[Dyn.DROP_GLUE]: dropGlue2
+								}
+							};
+							{
+								let unwound2 = false;
+								try {
+									const fat: DynType<{} & {
+										readonly Pair: {};
+										readonly Conv: {
+											"conv"(arg0: unknown): number;
+											"twice"(arg0: unknown): [number, number];
+										};
+										readonly Conv$2: {
+											"conv"(arg0: unknown): RustStringType;
+											"twice"(arg0: unknown): [RustStringType, RustStringType];
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, RcType<unknown>> = shared;
+									const dyn3 = {
+										data: Rc.Clone<unknown>().clone(fat.data),
+										layout: fat.layout,
+										vtable: fat.vtable
+									};
+									const upcast: DynType<{
+										"conv"(arg0: unknown): RustStringType;
+										"twice"(arg0: unknown): [RustStringType, RustStringType];
+									} & {
+										readonly Conv: {
+											"conv"(arg0: unknown): RustStringType;
+											"twice"(arg0: unknown): [RustStringType, RustStringType];
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, RcType<unknown>> = Dyn.viewed(dyn3, {
+										...dyn3.vtable,
+										...dyn3.vtable.Conv$2,
+										...{ Conv: dyn3.vtable.Conv$2 }
+									});
+									{
+										let unwound = false;
+										try {
+											let v2!: Arguments;
+											const fat2: DynType<{
+												"conv"(arg0: unknown): RustStringType;
+												"twice"(arg0: unknown): [RustStringType, RustStringType];
+											} & {
+												readonly Conv: {
+													"conv"(arg0: unknown): RustStringType;
+													"twice"(arg0: unknown): [RustStringType, RustStringType];
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, RcType<unknown>> = upcast;
+											const dyn4: DynType<{
+												"conv"(arg0: unknown): RustStringType;
+												"twice"(arg0: unknown): [RustStringType, RustStringType];
+											} & {
+												readonly Conv: {
+													"conv"(arg0: unknown): RustStringType;
+													"twice"(arg0: unknown): [RustStringType, RustStringType];
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref({
+												data: fat2.data.value,
+												layout: fat2.layout,
+												vtable: fat2.vtable
+											});
+											const s: [RustStringType, RustStringType] = dyn4.vtable.twice(dyn4.data);
+											const fat3: DynType<{} & {
+												readonly Pair: {};
+												readonly Conv: {
+													"conv"(arg0: unknown): number;
+													"twice"(arg0: unknown): [number, number];
+												};
+												readonly Conv$2: {
+													"conv"(arg0: unknown): RustStringType;
+													"twice"(arg0: unknown): [RustStringType, RustStringType];
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, RcType<unknown>> = shared;
+											const args3: [[RustStringType, RustStringType], number | bigint] = [s, IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [[RustStringType, RustStringType], number | bigint];
+											const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+											v2 = Fmt.compose([
+												"",
+												" ",
+												"\n"
+											], args4, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v2);
+											return;
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												dropGlue3(upcast);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												dropGlue3(upcast);
+											}
+										}
+									}
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										dropGlue4(shared);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										dropGlue4(shared);
+									}
+								}
+							}
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								Dyn.drop(right);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								Dyn.drop(right);
+							}
+						}
+					}
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live) {
+							Dyn.drop(boxed);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live) {
+							Dyn.drop(boxed);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue2(value);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue2(value);
+			}
+		}
+	}
+}
+export const impl0 = {
+	conv: (arg0: Value): number => {
+		return conv(arg0);
+	},
+	twice: (arg0: Value): [number, number] => {
+		return twice<Value, number>(arg0, U8.Debug, impl0, dropGlue2);
+	}
+};
+export const impl1 = {
+	conv: (arg0: Value): RustStringType => {
+		return conv2(arg0);
+	},
+	twice: (arg0: Value): [RustStringType, RustStringType] => {
+		return twice<Value, RustStringType>(arg0, RustString.Debug, impl1, dropGlue2);
+	}
+};
+export function impl2(supertrait0: {
+	"conv"(arg0: Value): number;
+	"twice"(arg0: Value): [number, number];
+}): {
+	readonly conv: {
+		"conv"(arg0: Value): number;
+		"twice"(arg0: Value): [number, number];
+	};
+} {
+	const record = { conv: supertrait0 };
+	return record;
+}
+export function impl3(supertrait0: {
+	"conv"(arg0: Value): RustStringType;
+	"twice"(arg0: Value): [RustStringType, RustStringType];
+}): {
+	readonly conv: {
+		"conv"(arg0: Value): RustStringType;
+		"twice"(arg0: Value): [RustStringType, RustStringType];
+	};
+} {
+	const record2 = { conv: supertrait0 };
+	return record2;
+}
+export function impl4(supertrait0: {
+	readonly conv: {
+		"conv"(arg0: Value): number;
+		"twice"(arg0: Value): [number, number];
+	};
+}, supertrait1: {
+	readonly conv: {
+		"conv"(arg0: Value): RustStringType;
+		"twice"(arg0: Value): [RustStringType, RustStringType];
+	};
+}): {
+	"all"(arg0: Value): RustStringType;
+	readonly left: {
+		readonly conv: {
+			"conv"(arg0: Value): number;
+			"twice"(arg0: Value): [number, number];
+		};
+	};
+	readonly right: {
+		readonly conv: {
+			"conv"(arg0: Value): RustStringType;
+			"twice"(arg0: Value): [RustStringType, RustStringType];
+		};
+	};
+} {
+	const record3 = {
+		all: (arg0: Value): RustStringType => {
+			return all<Value>(arg0, supertrait0, supertrait1, record3, dropGlue2);
+		},
+		left: supertrait0,
+		right: supertrait1
+	};
+	return record3;
+}
+export function impl5(supertrait0: {
+	"conv"(arg0: Value): number;
+	"twice"(arg0: Value): [number, number];
+}, supertrait1: {
+	"conv"(arg0: Value): RustStringType;
+	"twice"(arg0: Value): [RustStringType, RustStringType];
+}): {
+	readonly conv: {
+		"conv"(arg0: Value): number;
+		"twice"(arg0: Value): [number, number];
+	};
+	readonly conv_1: {
+		"conv"(arg0: Value): RustStringType;
+		"twice"(arg0: Value): [RustStringType, RustStringType];
+	};
+} {
+	const record4 = {
+		conv: supertrait0,
+		conv_1: supertrait1
+	};
+	return record4;
+}
+export function impl6(supertrait0: {
+	"conv"(arg0: Value): number;
+	"twice"(arg0: Value): [number, number];
+}, supertrait1: {
+	"conv"(arg0: Value): number;
+	"twice"(arg0: Value): [number, number];
+}): {
+	readonly conv: {
+		"conv"(arg0: Value): number;
+		"twice"(arg0: Value): [number, number];
+	};
+	readonly conv_1: {
+		"conv"(arg0: Value): number;
+		"twice"(arg0: Value): [number, number];
+	};
+} {
+	const record5 = {
+		conv: supertrait0,
+		conv_1: supertrait1
+	};
+	return record5;
+}

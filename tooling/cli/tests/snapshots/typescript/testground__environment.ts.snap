@@ -7,13 +7,13 @@ import type { EnvArgsType, EnvArgsOsType, EnvVarsType, EnvVarsOsType, SplitPaths
 var KEYCell: {
 	v: string;
 } | undefined;
-function KEY(): string {
+export function KEY(): string {
 	if (KEYCell === void 0) {
 		KEYCell = { v: "RYDSHIFT_FIXTURE_ENV" };
 	}
 	return KEYCell.v;
 }
-function variables(): undefined {
+export function variables(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("first"));
 	let v!: Arguments;
 	const args: [ResultType<RustStringType, VarErrorType>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS)] satisfies [ResultType<RustStringType, VarErrorType>];
@@ -99,6 +99,7 @@ function variables(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, alloc::string::String)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -140,6 +141,7 @@ function variables(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(std::ffi::os_str::OsString, std::ffi::os_str::OsString)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -191,7 +193,7 @@ function variables(): undefined {
 	print(v6);
 	return;
 }
-function errors(): undefined {
+export function errors(): undefined {
 	const absent: ResultType<RustStringType, VarErrorType> = Env.variable(OsStr.ofText("RYDSHIFT_FIXTURE_ABSENT"), Env.STRING_OBJECTS);
 	let v!: Arguments;
 	const args: [ResultType<RustStringType, VarErrorType>] = [absent] satisfies [ResultType<RustStringType, VarErrorType>];
@@ -332,7 +334,7 @@ function errors(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [OptionType<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_92635)] satisfies [OptionType<number[]>];
+	const args11: [OptionType<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_98596)] satisfies [OptionType<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -349,7 +351,7 @@ function errors(): undefined {
 	Env.removeVariable(OsStr.ofText(KEY()));
 	return;
 }
-function listedPaths(): undefined {
+export function listedPaths(): undefined {
 	const listed: number[][] = Iter.collectVec(Env.splitPaths(OsStr.ofText("/usr/bin::/bin:relative/dir:")), void 0, {
 		size: 24,
 		align: 8,
@@ -361,6 +363,7 @@ function listedPaths(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "std::path::PathBuf",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -544,7 +547,7 @@ function listedPaths(): undefined {
 	print(v6);
 	return;
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	const rest: RustStringType[] = Iter.collectVec(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>, IntegerCrossing.narrowHybrid(1)), void 0, {
 		size: 24,
 		align: 8,
@@ -556,6 +559,7 @@ function iterators(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -592,6 +596,7 @@ function iterators(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "std::ffi::os_str::OsString",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -648,9 +653,9 @@ export function panicCaseSetVarValueWithNul(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("a\0b"));
 	return;
 }
-const pointed$[crate]_92635: {
+const pointed$[crate]_98596: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0_: number[]): number[] => {
 	return argument0_;
 };
-Island.registerValue("[crate]:92635", pointed$[crate]_92635);
+Island.registerValue("[crate]:98596", pointed$[crate]_98596);

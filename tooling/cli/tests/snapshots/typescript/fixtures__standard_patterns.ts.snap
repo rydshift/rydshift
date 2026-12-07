@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Entry, BTreeEntry, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, EntryType, BTreeEntryType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/standard_patterns.rs", 25, 46);
 const panicSite1 = Location.at("tooling/fixtures/src/standard_patterns.rs", 85, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/standard_patterns.rs", 89, 17);
@@ -23,37 +23,37 @@ const panicSite15 = Location.at("tooling/fixtures/src/standard_patterns.rs", 242
 function dropGlue0(value: Key): void {
 	drop(value);
 }
-function dropGlue1(value: Entry<Key, RustString>): void {
+function dropGlue1(value: EntryType<Key, RustStringType>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue2(value: Entry<Key, RustString>): void {
+function dropGlue2(value: EntryType<Key, RustStringType>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue3(value: Entry<Key, RustString>): void {
+function dropGlue3(value: EntryType<Key, RustStringType>): void {
 	HashMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue4(value: HashMap<Key, RustString, RandomState>): void {
+function dropGlue4(value: HashMapType<Key, RustStringType, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[0]);
 	}
 }
-function dropGlue5(value: BTreeEntry<Key, number>): void {
+function dropGlue5(value: BTreeEntryType<Key, number>): void {
 	BTreeMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue6(value: BTreeEntry<Key, number>): void {
+function dropGlue6(value: BTreeEntryType<Key, number>): void {
 	BTreeMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue7(value: BTreeMap<Key, number>): void {
+function dropGlue7(value: BTreeMapType<Key, number>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[0]);
 	});
@@ -61,13 +61,13 @@ function dropGlue7(value: BTreeMap<Key, number>): void {
 function dropGlue8(value: [Key, number]): void {
 	dropGlue0(value[0]);
 }
-function dropGlue9(value: Rc<[number, RustString]>): void {
+function dropGlue9(value: RcType<[number, RustStringType]>): void {
 	Rc.drop(value);
 }
 type Key = {
 	0: string;
 };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [Str.Debug]);
 }
 export function eq(self: Key, other: Key): boolean {
@@ -82,10 +82,10 @@ export function eq(self: Key, other: Key): boolean {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
@@ -113,7 +113,7 @@ export function drop(self: Key): undefined {
 	return;
 }
 function tally(words: string[] | SliceMut<string>): [string, number | bigint][] {
-	let counts: HashMap<string, number | bigint, RandomState> = HashMap.new(Str.Hash, {
+	let counts: HashMapType<string, number | bigint, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -130,21 +130,22 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number | bigint, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, number | bigint, RandomStateType>;
 	loop: for (const item of words) {
 		const word: string = item;
-		let patternValue: Entry<string, number | bigint> = HashMap.entry(counts, word);
+		let patternValue: EntryType<string, number | bigint> = HashMap.entry(counts, word);
 		let matched: boolean = false;
-		let occupied!: Entry<string, number | bigint>;
+		let occupied!: EntryType<string, number | bigint>;
 		if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
 			matched = true;
 			const place: Ref<number | bigint> = HashMap.occupiedGetMut(occupied);
 			place.v = Usize.add(place.v, 1, panicSite0);
 		}
-		let vacant!: Entry<string, number | bigint>;
+		let vacant!: EntryType<string, number | bigint>;
 		if (!matched && true && !HashMap.isOccupied(patternValue) && (vacant = patternValue, true)) {
 			matched = true;
 			HashMap.orInsert(vacant, 1);
@@ -164,6 +165,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -179,6 +181,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&str, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -186,7 +189,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 	return sorted;
 }
 function hashEntries(): undefined {
-	let map: HashMap<Key, RustString, RandomState> = HashMap.new(impl4, {
+	let map: HashMapType<Key, RustStringType, RandomStateType> = HashMap.new(impl4, {
 		...impl2,
 		isEq: true
 	}, {
@@ -200,16 +203,17 @@ function hashEntries(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::standard_patterns::Key, alloc::string::String)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Key, RustString, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Key, RustStringType, RandomStateType>;
 	{
 		let unwound14 = false;
 		try {
-			const s: HashMap<Key, RustString, RandomState> = map;
+			const s: HashMapType<Key, RustStringType, RandomStateType> = map;
 			const held: Key = { 0: "kept" } satisfies Key;
-			let s2!: RustString;
+			let s2!: RustStringType;
 			let live = true;
 			{
 				let unwound = false;
@@ -233,15 +237,15 @@ function hashEntries(): undefined {
 				}
 			}
 			HashMap.insert(s, held, s2, { key: dropGlue0 });
-			let occupied!: Entry<Key, RustString>;
+			let occupied!: EntryType<Key, RustStringType>;
 			let live2 = false;
-			let patternValue: Entry<Key, RustString> = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
+			let patternValue: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
 			if (true && HashMap.isOccupied(patternValue) && (occupied = patternValue, live2 = true, true)) {
 				{
 					let unwound2 = false;
 					try {
 						let v!: Arguments;
-						const args: [Key, RustString] = [HashMap.entryKey(occupied), HashMap.occupiedGet(occupied)] satisfies [Key, RustString];
+						const args: [Key, RustStringType] = [HashMap.entryKey(occupied), HashMap.occupiedGet(occupied)] satisfies [Key, RustStringType];
 						const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 						v = Fmt.compose([
 							"occupied ",
@@ -270,8 +274,8 @@ function hashEntries(): undefined {
 						}]);
 						print(v);
 						live2 = false;
-						const value: Ref<RustString> = HashMap.occupiedGetMut(occupied);
-						const string_: Ref<RustString> = value;
+						const value: Ref<RustStringType> = HashMap.occupiedGetMut(occupied);
+						const string_: Ref<RustStringType> = value;
 						string_.v = RustString.pushStr(string_.v, " and more");
 					} catch (thrown2) {
 						unwound2 = true;
@@ -290,9 +294,9 @@ function hashEntries(): undefined {
 					}
 				}
 			}
-			let patternValue2: Entry<Key, RustString> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
+			let patternValue2: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
 			let matched: boolean = false;
-			let vacant!: Entry<Key, RustString>;
+			let vacant!: EntryType<Key, RustStringType>;
 			let live3 = false;
 			if (!matched && true && !HashMap.isOccupied(patternValue2) && (vacant = patternValue2, live3 = true, true)) {
 				{
@@ -315,8 +319,8 @@ function hashEntries(): undefined {
 						}]);
 						print(v2);
 						live3 = false;
-						const held2: Entry<Key, RustString> = vacant;
-						let s3!: RustString;
+						const held2: EntryType<Key, RustStringType> = vacant;
+						let s3!: RustStringType;
 						let live4 = true;
 						{
 							let unwound3 = false;
@@ -339,12 +343,12 @@ function hashEntries(): undefined {
 								}
 							}
 						}
-						const occupied2: Entry<Key, RustString> = HashMap.insertEntry(held2, s3);
+						const occupied2: EntryType<Key, RustStringType> = HashMap.insertEntry(held2, s3);
 						{
 							let unwound4 = false;
 							try {
 								let v3!: Arguments;
-								const args5: [Key, RustString] = [HashMap.entryKey(occupied2), HashMap.occupiedGet(occupied2)] satisfies [Key, RustString];
+								const args5: [Key, RustStringType] = [HashMap.entryKey(occupied2), HashMap.occupiedGet(occupied2)] satisfies [Key, RustStringType];
 								const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 								v3 = Fmt.compose([
 									"inserted ",
@@ -408,7 +412,7 @@ function hashEntries(): undefined {
 			if (!matched) {
 				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			let temporary!: Entry<Key, RustString>;
+			let temporary!: EntryType<Key, RustStringType>;
 			let live5 = false;
 			let moved = false;
 			{
@@ -416,9 +420,9 @@ function hashEntries(): undefined {
 				try {
 					temporary = HashMap.entry(map, { 0: "kept" } satisfies Key, { key: dropGlue0 });
 					live5 = true;
-					let patternValue3: Entry<Key, RustString> = temporary;
+					let patternValue3: EntryType<Key, RustStringType> = temporary;
 					let matched2: boolean = false;
-					let occupied3!: Entry<Key, RustString>;
+					let occupied3!: EntryType<Key, RustStringType>;
 					let live6 = false;
 					if (!matched2 && true && HashMap.isOccupied(patternValue3) && (occupied3 = patternValue3, live6 = true, true)) {
 						{
@@ -426,9 +430,9 @@ function hashEntries(): undefined {
 							try {
 								matched2 = true;
 								moved = true;
-								const old: RustString = HashMap.occupiedInsert(occupied3, RustString.from("replaced"));
+								const old: RustStringType = HashMap.occupiedInsert(occupied3, RustString.from("replaced"));
 								let v4!: Arguments;
-								const args7: [RustString] = [old] satisfies [RustString];
+								const args7: [RustStringType] = [old] satisfies [RustStringType];
 								const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 								v4 = Fmt.compose(["replaced ", "\n"], args8, [{
 									arg: 0,
@@ -444,14 +448,14 @@ function hashEntries(): undefined {
 								print(v4);
 								live6 = false;
 								let key!: Key;
-								let value2!: RustString;
+								let value2!: RustStringType;
 								const patternValue4 = HashMap.occupiedRemoveEntry(occupied3);
 								true && (key = patternValue4[0], true) && (value2 = patternValue4[1], true);
 								{
 									let unwound6 = false;
 									try {
 										let v5!: Arguments;
-										const args9: [Key, RustString] = [key, value2] satisfies [Key, RustString];
+										const args9: [Key, RustStringType] = [key, value2] satisfies [Key, RustStringType];
 										const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 										v5 = Fmt.compose([
 											"removed ",
@@ -543,9 +547,9 @@ function hashEntries(): undefined {
 					}
 				}
 			}
-			let patternValue5: Entry<Key, RustString> = HashMap.entry(map, { 0: "absent" } satisfies Key, { key: dropGlue0 });
+			let patternValue5: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "absent" } satisfies Key, { key: dropGlue0 });
 			let matched3: boolean = false;
-			let vacant2!: Entry<Key, RustString>;
+			let vacant2!: EntryType<Key, RustStringType>;
 			let live7 = false;
 			if (!matched3 && true && !HashMap.isOccupied(patternValue5) && (vacant2 = patternValue5, live7 = true, true)) {
 				{
@@ -608,8 +612,8 @@ function hashEntries(): undefined {
 			if (!matched3) {
 				panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
-			let vacant3!: Entry<Key, RustString>;
-			let patternValue6: Entry<Key, RustString> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
+			let vacant3!: EntryType<Key, RustStringType>;
+			let patternValue6: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
 			if (true && !HashMap.isOccupied(patternValue6) && (vacant3 = patternValue6, true)) {
 				{
 					let unwound11 = false;
@@ -642,14 +646,14 @@ function hashEntries(): undefined {
 					}
 				}
 			}
-			const entry: Entry<Key, RustString> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
+			const entry: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "new" } satisfies Key, { key: dropGlue0 });
 			let moved2 = false;
 			{
 				let unwound13 = false;
 				try {
-					let v8!: Option<RustString>;
+					let v8!: OptionType<RustStringType>;
 					let matched4: boolean = false;
-					let occupied4!: Entry<Key, RustString>;
+					let occupied4!: EntryType<Key, RustStringType>;
 					let live8 = false;
 					if (!matched4 && true && HashMap.isOccupied(entry) && (occupied4 = entry, live8 = true, true)) {
 						{
@@ -683,9 +687,9 @@ function hashEntries(): undefined {
 					if (!matched4) {
 						v8 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					const removed: Option<RustString> = v8;
+					const removed: OptionType<RustStringType> = v8;
 					let v9!: Arguments;
-					const args15: [number | bigint, Option<RustString>] = [IntegerCrossing.wideHybrid(HashMap.len(map)), removed] satisfies [number | bigint, Option<RustString>];
+					const args15: [number | bigint, OptionType<RustStringType>] = [IntegerCrossing.wideHybrid(HashMap.len(map)), removed] satisfies [number | bigint, OptionType<RustStringType>];
 					const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(RustString.Debug).fmt), Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 					v9 = Fmt.compose([
 						"",
@@ -752,7 +756,7 @@ function hashEntries(): undefined {
 	}
 }
 function treeEntries(): undefined {
-	let map: BTreeMap<Key, number> = BTreeMap.new(impl6) satisfies BTreeMap<Key, number>;
+	let map: BTreeMapType<Key, number> = BTreeMap.new(impl6) satisfies BTreeMapType<Key, number>;
 	{
 		let unwound7 = false;
 		try {
@@ -765,9 +769,9 @@ function treeEntries(): undefined {
 				"b"
 			] satisfies string[]) {
 				const name: string = item;
-				let patternValue: BTreeEntry<Key, number> = BTreeMap.entry(map, { 0: name } satisfies Key, dropGlue0);
+				let patternValue: BTreeEntryType<Key, number> = BTreeMap.entry(map, { 0: name } satisfies Key, dropGlue0);
 				let matched: boolean = false;
-				let occupied!: BTreeEntry<Key, number>;
+				let occupied!: BTreeEntryType<Key, number>;
 				if (!matched && true && BTreeMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
 					{
 						let unwound = false;
@@ -788,7 +792,7 @@ function treeEntries(): undefined {
 						}
 					}
 				}
-				let vacant!: BTreeEntry<Key, number>;
+				let vacant!: BTreeEntryType<Key, number>;
 				let live = false;
 				if (!matched && true && !BTreeMap.isOccupied(patternValue) && (vacant = patternValue, live = true, true)) {
 					{
@@ -820,7 +824,7 @@ function treeEntries(): undefined {
 				}
 			}
 			let v!: Arguments;
-			const args: [BTreeMap<Key, number>] = [map] satisfies [BTreeMap<Key, number>];
+			const args: [BTreeMapType<Key, number>] = [map] satisfies [BTreeMapType<Key, number>];
 			const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(impl0, U32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -834,9 +838,9 @@ function treeEntries(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			let occupied2!: BTreeEntry<Key, number>;
+			let occupied2!: BTreeEntryType<Key, number>;
 			let live2 = false;
-			let patternValue2: BTreeEntry<Key, number> = BTreeMap.entry(map, { 0: "c" } satisfies Key, dropGlue0);
+			let patternValue2: BTreeEntryType<Key, number> = BTreeMap.entry(map, { 0: "c" } satisfies Key, dropGlue0);
 			if (true && BTreeMap.isOccupied(patternValue2) && (occupied2 = patternValue2, live2 = true, true)) {
 				{
 					let unwound4 = false;
@@ -907,9 +911,9 @@ function treeEntries(): undefined {
 					}
 				}
 			}
-			let vacant2!: BTreeEntry<Key, number>;
+			let vacant2!: BTreeEntryType<Key, number>;
 			let live3 = false;
-			let patternValue4: BTreeEntry<Key, number> = BTreeMap.entry(map, { 0: "z" } satisfies Key, dropGlue0);
+			let patternValue4: BTreeEntryType<Key, number> = BTreeMap.entry(map, { 0: "z" } satisfies Key, dropGlue0);
 			if (true && !BTreeMap.isOccupied(patternValue4) && (vacant2 = patternValue4, live3 = true, true)) {
 				{
 					let unwound6 = false;
@@ -985,7 +989,7 @@ function treeEntries(): undefined {
 				}
 			}
 			let v5!: Arguments;
-			const args9: [BTreeMap<Key, number>] = [map] satisfies [BTreeMap<Key, number>];
+			const args9: [BTreeMapType<Key, number>] = [map] satisfies [BTreeMapType<Key, number>];
 			const args10: Argument[] = [Fmt.arg(args9[0], BTreeMap.Debug(impl0, U32.Debug).fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args10, [{
 				arg: 0,
@@ -1064,6 +1068,7 @@ function sortedTail(held: number[]): number {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1371,15 +1376,15 @@ export function derefMut(self: Stack): number[] {
 	v = self[0];
 	return v;
 }
-function greeting(text: RustString): string {
+function greeting(text: RustStringType): string {
 	let matched: boolean = false;
-	let derefed!: RustString;
+	let derefed!: RustStringType;
 	let derefed2!: string;
 	if (!matched && true && (derefed = text, derefed2 = derefed.text, true) && derefed2 === "hello") {
 		matched = true;
 		return "greeted";
 	}
-	let derefed3!: RustString;
+	let derefed3!: RustStringType;
 	let derefed4!: string;
 	if (!matched && true && (derefed3 = text, derefed4 = derefed3.text, true) && derefed4 === "") {
 		matched = true;
@@ -1408,10 +1413,10 @@ function firstByte(values: number[]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function derefAlternative(value: RustString): boolean {
+function derefAlternative(value: RustStringType): boolean {
 	let matched: boolean = false;
-	let derefed!: RustString;
-	let derefed2!: RustString;
+	let derefed!: RustStringType;
+	let derefed2!: RustStringType;
 	let derefed3!: string;
 	let derefed4!: string;
 	if (!matched && (false || true && (derefed = value, derefed3 = derefed.text, true) && derefed3 === "alpha" || true && (derefed2 = value, derefed4 = derefed2.text, true) && derefed4 === "beta")) {
@@ -1458,7 +1463,7 @@ function assertionKind(kind: "Eq" | "Ne" | "Match"): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function rangeFull(value: RangeFull): string {
+function rangeFull(value: RangeFullType): string {
 	let matched: boolean = false;
 	if (!matched && true && true) {
 		matched = true;
@@ -1467,11 +1472,11 @@ function rangeFull(value: RangeFull): string {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Parcel = {
-	contents: Option<RustString>;
+	contents: OptionType<RustStringType>;
 };
-function unboxed(parcel: Parcel): RustString {
+function unboxed(parcel: Parcel): RustStringType {
 	let matched: boolean = false;
-	let text!: RustString;
+	let text!: RustStringType;
 	if (!matched && true && parcel.contents !== null && (text = parcel.contents, true)) {
 		matched = true;
 		return text;
@@ -1482,21 +1487,21 @@ function unboxed(parcel: Parcel): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function shared(value: Rc<[number, RustString]>): number | bigint {
+function shared(value: RcType<[number, RustStringType]>): number | bigint {
 	{
 		let unwound = false;
 		try {
 			let matched: boolean = false;
-			let derefed!: Rc<[number, RustString]>;
-			let derefed2!: [number, RustString];
+			let derefed!: RcType<[number, RustStringType]>;
+			let derefed2!: [number, RustStringType];
 			if (!matched && true && (derefed = value, derefed2 = derefed.value, true) && true && derefed2[0] === 0 && true) {
 				matched = true;
 				return 0;
 			}
-			let derefed3!: Rc<[number, RustString]>;
+			let derefed3!: RcType<[number, RustStringType]>;
 			let count!: number;
-			let text!: RustString;
-			let derefed4!: [number, RustString];
+			let text!: RustStringType;
+			let derefed4!: [number, RustStringType];
 			if (!matched && true && (derefed3 = value, derefed4 = derefed3.value, true) && true && (count = derefed4[0], true) && (text = derefed4[1], true)) {
 				matched = true;
 				return Usize.add(Usize.cast(count, "u8"), IntegerCrossing.wideHybrid(RustString.len(text)), panicSite15);
@@ -1535,7 +1540,7 @@ function stacked(stack: Stack): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function top(stack: Stack): Option<number> {
+function top(stack: Stack): OptionType<number> {
 	let matched: boolean = false;
 	let derefed!: Stack;
 	let derefed2!: number[];
@@ -1611,6 +1616,7 @@ function derefs(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1619,6 +1625,7 @@ function derefs(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1713,6 +1720,7 @@ function derefs(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1727,6 +1735,7 @@ function derefs(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1740,6 +1749,7 @@ function derefs(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1792,7 +1802,7 @@ function derefs(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString, RustString] = [unboxed({ contents: some(RustString.from("boxed")) } satisfies Parcel), unboxed({ contents: null } satisfies Parcel)] satisfies [RustString, RustString];
+	const args9: [RustStringType, RustStringType] = [unboxed({ contents: some(RustString.from("boxed")) } satisfies Parcel), unboxed({ contents: null } satisfies Parcel)] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1821,7 +1831,7 @@ function derefs(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number | bigint, number | bigint] = [shared(Rc.new([0, RustString.from("zero")] satisfies [number, RustString])), shared(Rc.new([3, RustString.from("four")] satisfies [number, RustString]))] satisfies [number | bigint, number | bigint];
+	const args11: [number | bigint, number | bigint] = [shared(Rc.new([0, RustString.from("zero")] satisfies [number, RustStringType])), shared(Rc.new([3, RustString.from("four")] satisfies [number, RustStringType]))] satisfies [number | bigint, number | bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], Usize.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1858,12 +1868,13 @@ function derefs(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Stack;
 	let v7!: Arguments;
-	const args13: [number, Option<number>] = [stacked(stack), top(stack)] satisfies [number, Option<number>];
+	const args13: [number, OptionType<number>] = [stacked(stack), top(stack)] satisfies [number, OptionType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -1896,16 +1907,17 @@ function derefs(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[] } satisfies Stack;
 	let v8!: Arguments;
-	const args15: [number, Option<number>, number[]] = [
+	const args15: [number, OptionType<number>, number[]] = [
 		stacked(empty),
 		top(empty),
 		empty[0]
-	] satisfies [number, Option<number>, number[]];
+	] satisfies [number, OptionType<number>, number[]];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], I32.Display.fmt),
 		Fmt.arg(args15[1], Option.Debug(I32.Debug).fmt),
@@ -2050,27 +2062,27 @@ export function main(): undefined {
 	derefs();
 	return;
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl6 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl6 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl7 = { clone: (arg0: Key, _at?: Location) => {
+export const impl7 = { clone: (arg0: Key, _at?: LocationType): Key => {
 	return clone(arg0);
 } };
-export const impl9 = { deref: (arg0: Stack) => {
+export const impl9 = { deref: (arg0: Stack): number[] => {
 	return deref(arg0);
 } };
-export const impl10 = { derefMut: (arg0: Stack | Ref<Stack>) => {
+export const impl10 = { derefMut: (arg0: Stack | Ref<Stack>): number[] => {
 	return derefMut(mirrorDeref(arg0));
 } };

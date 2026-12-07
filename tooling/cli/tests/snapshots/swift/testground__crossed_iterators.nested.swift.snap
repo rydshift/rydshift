@@ -544,29 +544,29 @@ extension crate.crossed_iterators {
         public protocol Keeper {
             associatedtype Value
 
-            associatedtype _Associated2179_Kept
+            associatedtype _Associated2303_Kept
 
-            associatedtype _Associated2179_KeptBound0: RydshiftMirror.CloneWitness where _Associated2179_KeptBound0.Value == Self._Associated2179_Kept
+            associatedtype _Associated2303_KeptBound0: RydshiftMirror.CloneWitness where _Associated2303_KeptBound0.Value == Self._Associated2303_Kept
 
-            static func _drop_Associated2179_Kept(_ param0: _Associated2179_Kept) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated2303_Kept(_ param0: _Associated2303_Kept) throws(RydshiftMirror.Panic) -> ()
 
-            static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2179_Kept>
+            static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2303_Kept>
         }
 
-        public enum Keeper__Associated2179_Kept_Glue<Witness: Keeper>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated2179_Kept
+        public enum Keeper__Associated2303_Kept_Glue<Witness: Keeper>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated2303_Kept
 
-            public static func drop(_ value: Witness._Associated2179_Kept) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated2179_Kept(value)
+            public static func drop(_ value: Witness._Associated2303_Kept) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated2303_Kept(value)
             }
         }
 
-        public protocol Object_Keeper<_Associated2179_Kept>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated2179_Kept
+        public protocol Object_Keeper<_Associated2303_Kept>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated2303_Kept
 
-            associatedtype _Associated2179_KeptBound0: RydshiftMirror.CloneWitness where _Associated2179_KeptBound0.Value == _Associated2179_Kept
+            associatedtype _Associated2303_KeptBound0: RydshiftMirror.CloneWitness where _Associated2303_KeptBound0.Value == _Associated2303_Kept
 
-            func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2179_Kept>
+            func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2303_Kept>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -587,11 +587,11 @@ extension crate.crossed_iterators {
                     self.glue = glue
                 }
 
-                public typealias _Associated2179_Kept = ObjectImplWitness._Associated2179_Kept
+                public typealias _Associated2303_Kept = ObjectImplWitness._Associated2303_Kept
 
-                public typealias _Associated2179_KeptBound0 = ObjectImplWitness._Associated2179_KeptBound0
+                public typealias _Associated2303_KeptBound0 = ObjectImplWitness._Associated2303_KeptBound0
 
-                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2179_Kept> {
+                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2303_Kept> {
                     return try ObjectImplWitness.kept(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -621,11 +621,11 @@ extension crate.crossed_iterators {
                     self.glue = glue
                 }
 
-                public typealias _Associated2179_Kept = ObjectImplWitness._Associated2179_Kept
+                public typealias _Associated2303_Kept = ObjectImplWitness._Associated2303_Kept
 
-                public typealias _Associated2179_KeptBound0 = ObjectImplWitness._Associated2179_KeptBound0
+                public typealias _Associated2303_KeptBound0 = ObjectImplWitness._Associated2303_KeptBound0
 
-                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2179_Kept> {
+                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2303_Kept> {
                     return try ObjectImplWitness.kept(self.value)
                 }
 
@@ -651,11 +651,11 @@ extension crate.crossed_iterators {
                     self.glue = glue
                 }
 
-                public typealias _Associated2179_Kept = ObjectImplWitness._Associated2179_Kept
+                public typealias _Associated2303_Kept = ObjectImplWitness._Associated2303_Kept
 
-                public typealias _Associated2179_KeptBound0 = ObjectImplWitness._Associated2179_KeptBound0
+                public typealias _Associated2303_KeptBound0 = ObjectImplWitness._Associated2303_KeptBound0
 
-                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2179_Kept> {
+                public func Keeper_kept() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated2303_Kept> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
@@ -671,13 +671,13 @@ extension crate.crossed_iterators {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.CloneWitness>: crate.crossed_iterators.nested.Keeper where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.crossed_iterators.nested.Object_Keeper<ObjectAssociated0>
 
-                public typealias _Associated2179_Kept = ObjectAssociated0
+                public typealias _Associated2303_Kept = ObjectAssociated0
 
-                public static func _drop_Associated2179_Kept(_ param0: _Associated2179_Kept) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated2303_Kept(_ param0: _Associated2303_Kept) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated2179_KeptBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated2303_KeptBound0 = ObjectAssociatedBound0_0
 
                 public static func kept(_ param0: RydshiftMirror.MutRef<any crate.crossed_iterators.nested.Object_Keeper<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> Swift.Optional<ObjectAssociated0> {
                     return try param0.value.Keeper_kept()
@@ -688,11 +688,11 @@ extension crate.crossed_iterators {
         public enum impl2<Witness2: RydshiftMirror.CloneWitness>: crate.crossed_iterators.nested.Keeper where Witness2.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> {
             public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
 
-            public typealias _Associated2179_Kept = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
+            public typealias _Associated2303_Kept = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-            public typealias _Associated2179_KeptBound0 = Witness2
+            public typealias _Associated2303_KeptBound0 = Witness2
 
-            public static func _drop_Associated2179_Kept(_ dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated2303_Kept(_ dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () {
                 try dropped.drop()
             }
 
@@ -700,12 +700,12 @@ extension crate.crossed_iterators {
                 return try this.next()
             }
 
-            public static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2179_Kept> {
+            public static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2303_Kept> {
                 return try Self.kept(param0.value)
             }
         }
 
-        public static func kept_twice<I, Witness2: RydshiftMirror.IteratorWitness, Witness3: crate.crossed_iterators.nested.Keeper, Witness5: RydshiftMirror.CloneWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness5: Witness5.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.UInt) where Witness2.Value == I, Witness2.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness3.Value == I, Witness3._Associated2179_Kept == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness5.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, DropI.Value == I {
+        public static func kept_twice<I, Witness2: RydshiftMirror.IteratorWitness, Witness3: crate.crossed_iterators.nested.Keeper, Witness5: RydshiftMirror.CloneWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness5: Witness5.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Int32, Swift.UInt) where Witness2.Value == I, Witness2.Item == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness3.Value == I, Witness3._Associated2303_Kept == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Witness5.Value == RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, DropI.Value == I {
             var items_1: I = items
             var live_items_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1166,7 +1166,7 @@ extension crate.crossed_iterators {
                         let closure: (I) throws(RydshiftMirror.Panic) -> Swift.UInt = { (argument_1: I) throws(RydshiftMirror.Panic) -> Swift.UInt in
                             return try crate.crossed_iterators.nested.counted_items(argument_1, Witness2.self, DropI.self, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self)
                         }
-                        let result_4: (Swift.UInt, Swift.UInt, Swift.Int32) = (try Witness3.applied(operand_10!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(2883143925700350654), index: 2195 })", [I.self]), closure)), each, total)
+                        let result_4: (Swift.UInt, Swift.UInt, Swift.Int32) = (try Witness3.applied(operand_10!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(1743228593190514389), index: 2319 })", [I.self]), closure)), each, total)
                         if RydshiftMirror.Live.holds(live_mapped) {
                             live_mapped = false
                             try DropI.drop(mapped)
@@ -2373,24 +2373,24 @@ extension crate.crossed_iterators {
             }
         }
 
-        public enum ViewForwarded2<Impl: crate.crossed_iterators.nested.Keeper, Source, SourceItem, HeldItem, Seen__Associated2179_Kept, Seen__Associated2179_KeptBound0: RydshiftMirror.CloneWitness, Caller__Associated2179_Kept>: crate.crossed_iterators.nested.Keeper where Seen__Associated2179_KeptBound0.Value == Seen__Associated2179_Kept {
+        public enum ViewForwarded2<Impl: crate.crossed_iterators.nested.Keeper, Source, SourceItem, HeldItem, Seen__Associated2303_Kept, Seen__Associated2303_KeptBound0: RydshiftMirror.CloneWitness, Caller__Associated2303_Kept>: crate.crossed_iterators.nested.Keeper where Seen__Associated2303_KeptBound0.Value == Seen__Associated2303_Kept {
             public typealias Value = RydshiftMirror.Iter<HeldItem>
 
-            public typealias _Associated2179_Kept = Seen__Associated2179_Kept
+            public typealias _Associated2303_Kept = Seen__Associated2303_Kept
 
-            public typealias _Associated2179_KeptBound0 = Seen__Associated2179_KeptBound0
+            public typealias _Associated2303_KeptBound0 = Seen__Associated2303_KeptBound0
 
-            public static func _drop_Associated2179_Kept(_ param0: _Associated2179_Kept) throws(RydshiftMirror.Panic) -> () {
-                return try Impl._drop_Associated2179_Kept(RydshiftMirror.CrossedViews.converted(param0, via: Caller__Associated2179_Kept.self, as: Impl._Associated2179_Kept.self))
+            public static func _drop_Associated2303_Kept(_ param0: _Associated2303_Kept) throws(RydshiftMirror.Panic) -> () {
+                return try Impl._drop_Associated2303_Kept(RydshiftMirror.CrossedViews.converted(param0, via: Caller__Associated2303_Kept.self, as: Impl._Associated2303_Kept.self))
             }
 
-            public static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2179_Kept> {
+            public static func kept(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated2303_Kept> {
                 let param0_lent = RydshiftMirror.CrossedViews.lent(param0, Source.self, as: Impl.Value.self)
                 defer {
                     param0_lent.1()
                 }
-                let called_closure_0: (Impl._Associated2179_Kept) -> Self._Associated2179_Kept = { (part: Impl._Associated2179_Kept) -> Self._Associated2179_Kept in
-                    return RydshiftMirror.CrossedViews.converted(part, via: Caller__Associated2179_Kept.self, as: _Associated2179_Kept.self)
+                let called_closure_0: (Impl._Associated2303_Kept) -> Self._Associated2303_Kept = { (part: Impl._Associated2303_Kept) -> Self._Associated2303_Kept in
+                    return RydshiftMirror.CrossedViews.converted(part, via: Caller__Associated2303_Kept.self, as: _Associated2303_Kept.self)
                 }
                 return (try Impl.kept(param0_lent.0)).map(called_closure_0)
             }
@@ -2448,6 +2448,10 @@ extension crate.crossed_iterators {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2457,7 +2461,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6338425899882490975, high: 7613116299698267559)
+                return RydshiftMirror.TypeId(low: 14964904511656993405, high: 2198130216411247907)
             }
         }
 
@@ -2470,6 +2474,10 @@ extension crate.crossed_iterators {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -2479,7 +2487,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9645459879671100064, high: 3940771982524047004)
+                return RydshiftMirror.TypeId(low: 13998123956535400305, high: 10157062299060177879)
             }
         }
     }

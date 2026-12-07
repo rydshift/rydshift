@@ -1,0 +1,1708 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Io, Vec, Cmp, Option, RangeInclusive, Range, RangeFrom, ref, Ordering, RangeFull, Discriminant, BTreeSet, RangeTo, RangeToInclusive, Iter, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { ErrorKind, OptionType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, BTreeSetType, RustStringType, HasherType, DefaultHasherType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/string_splices.rs", 55, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/string_splices.rs", 57, 10);
+const panicSite2 = Location.at("tooling/fixtures/src/string_splices.rs", 59, 10);
+const panicSite3 = Location.at("tooling/fixtures/src/string_splices.rs", 61, 10);
+const panicSite4 = Location.at("tooling/fixtures/src/string_splices.rs", 63, 10);
+const panicSite5 = Location.at("tooling/fixtures/src/string_splices.rs", 66, 11);
+const panicSite6 = Location.at("tooling/fixtures/src/string_splices.rs", 68, 11);
+const panicSite7 = Location.at("tooling/fixtures/src/string_splices.rs", 122, 10);
+const panicSite8 = Location.at("tooling/fixtures/src/string_splices.rs", 128, 10);
+const panicSite9 = Location.at("tooling/fixtures/src/string_splices.rs", 134, 10);
+const panicSite10 = Location.at("tooling/fixtures/src/string_splices.rs", 144, 10);
+const panicSite11 = Location.at("tooling/fixtures/src/string_splices.rs", 150, 10);
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [T] = [value] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v = Fmt.compose(["shown ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function hashed<T>(value: T, dictionary1: {
+	"hash"(value: T, right: HasherType): undefined;
+}, drop0?: (value: T) => void): bigint {
+	let hasher: DefaultHasherType = DefaultHasher.new();
+	dictionary1.hash(value, hasher);
+	return Hasher.finish(hasher);
+}
+function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, dictionary4: {
+	readonly clone: (value: T) => T;
+}, dictionary5: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<T> {
+	return Iter.max(Iter.copied(Vec.iter(values), (value: T): T => {
+		return dictionary4.clone(value);
+	}), dictionary1, dictionary2);
+}
+function bytesWithoutCase(): undefined {
+	const pairs: [number[] | SliceMut<number>, number[] | SliceMut<number>][] = [
+		[[
+			67,
+			111,
+			110,
+			116,
+			101,
+			110,
+			116,
+			45,
+			84,
+			121,
+			112,
+			101
+		], [
+			99,
+			111,
+			110,
+			116,
+			101,
+			110,
+			116,
+			45,
+			116,
+			121,
+			112,
+			101
+		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>],
+		[[
+			97,
+			98,
+			99
+		], [
+			97,
+			98,
+			100
+		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>],
+		[[
+			97,
+			98,
+			99
+		], [97, 98]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>],
+		[[
+			195,
+			137,
+			116,
+			195,
+			169
+		], [
+			195,
+			169,
+			84,
+			195,
+			169
+		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>],
+		[[
+			91,
+			64,
+			96,
+			123
+		], [
+			123,
+			96,
+			64,
+			91
+		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>]
+	] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>][];
+	loop: for (const item of pairs.slice()) {
+		const item2: [number[] | SliceMut<number>, number[] | SliceMut<number>] = item;
+		let left!: number[] | SliceMut<number>;
+		let right!: number[] | SliceMut<number>;
+		const patternValue = item2;
+		true && (left = patternValue[0], true) && (right = patternValue[1], true);
+		let v!: Arguments;
+		const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, boolean] = [
+			left,
+			right,
+			Vec.eqIgnoreAsciiCase(left, right)
+		] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>, boolean];
+		const args2: Argument[] = [
+			Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args[2], Bool.Display.fmt)
+		] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	return;
+}
+function boxed(): undefined {
+	let text: RustStringType = RustString.withCapacity(32);
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.pushStr(string_.v, "boxed text");
+	const boxed2: string = Str.intoBoxedStr(text.text);
+	let v!: Arguments;
+	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(Str.len(boxed2)), boxed2] satisfies [number | bigint, string];
+	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const again: RustStringType = RustString.intoString(boxed2);
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(again)),
+		IntegerCrossing.wideHybrid(RustString.capacity(again)),
+		again
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], RustString.Display.fmt),
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+function spliced(): undefined {
+	let text: RustStringType = RustString.from("α is alpha, β is beta");
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(text)), IntegerCrossing.wideHybrid(RustString.capacity(text))] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const beta: number | bigint = Option.unwrapOr(Option.map(Str.find(text.text, "β"), (crossed) => {
+		return IntegerCrossing.wideHybrid(crossed);
+	}), IntegerCrossing.wideHybrid(RustString.len(text)));
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(RangeTo.new(beta), (crossed2) => {
+		return IntegerCrossing.narrowHybrid(crossed2);
+	}), "Α is capital alpha; ", panicSite0);
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(text)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
+		text
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], RustString.Display.fmt),
+		Fmt.arg(args3[0], Usize.Display.fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const string_2: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value2: RustStringType) => {
+		text = value2;
+	});
+	string_2.v = RustString.replaceRange(string_2.v, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}), "A", panicSite1);
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(text)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
+		text
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[2], RustString.Display.fmt),
+		Fmt.arg(args5[0], Usize.Display.fmt),
+		Fmt.arg(args5[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const string_3: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value3: RustStringType) => {
+		text = value3;
+	});
+	string_3.v = RustString.replaceRange(string_3.v, IntegerCrossing.range(RangeInclusive.new<number | bigint>(1, 2, Usize), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	}), "", panicSite2);
+	let v4!: Arguments;
+	const args7: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(text)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
+		text
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], RustString.Display.fmt),
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const string_4: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value4: RustStringType) => {
+		text = value4;
+	});
+	string_4.v = RustString.replaceRange(string_4.v, IntegerCrossing.range(RangeFrom.new<number | bigint>(IntegerCrossing.wideHybrid(RustString.len(text)), Usize.MAX), (crossed5) => {
+		return IntegerCrossing.narrowHybrid(crossed5);
+	}), "!", panicSite3);
+	let v5!: Arguments;
+	const args9: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(text)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
+		text
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args10: Argument[] = [
+		Fmt.arg(args9[2], RustString.Display.fmt),
+		Fmt.arg(args9[0], Usize.Display.fmt),
+		Fmt.arg(args9[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const string_5: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value5: RustStringType) => {
+		text = value5;
+	});
+	string_5.v = RustString.replaceRange(string_5.v, IntegerCrossing.range(RangeToInclusive.new(0), (crossed6) => {
+		return IntegerCrossing.narrowHybrid(crossed6);
+	}), "a", panicSite4);
+	let v6!: Arguments;
+	const args11: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(text)),
+		IntegerCrossing.wideHybrid(RustString.capacity(text)),
+		text
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args12: Argument[] = [
+		Fmt.arg(args11[2], RustString.Display.fmt),
+		Fmt.arg(args11[0], Usize.Display.fmt),
+		Fmt.arg(args11[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args12, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v6);
+	let short: RustStringType = RustString.from("ab");
+	const string_6: Ref<RustStringType> = ref(() => {
+		return short;
+	}, (value6: RustStringType) => {
+		short = value6;
+	});
+	string_6.v = RustString.replaceRange(string_6.v, IntegerCrossing.range(Range.new<number | bigint>(1, 1), (crossed7) => {
+		return IntegerCrossing.narrowHybrid(crossed7);
+	}), "-inserted-", panicSite5);
+	let v7!: Arguments;
+	const args13: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(short)),
+		IntegerCrossing.wideHybrid(RustString.capacity(short)),
+		short
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args14: Argument[] = [
+		Fmt.arg(args13[2], RustString.Display.fmt),
+		Fmt.arg(args13[0], Usize.Display.fmt),
+		Fmt.arg(args13[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	const string_7: Ref<RustStringType> = ref(() => {
+		return short;
+	}, (value7: RustStringType) => {
+		short = value7;
+	});
+	string_7.v = RustString.replaceRange(string_7.v, RangeFull.new(), "", panicSite6);
+	let v8!: Arguments;
+	const args15: [number | bigint, number | bigint, RustStringType] = [
+		IntegerCrossing.wideHybrid(RustString.len(short)),
+		IntegerCrossing.wideHybrid(RustString.capacity(short)),
+		short
+	] satisfies [number | bigint, number | bigint, RustStringType];
+	const args16: Argument[] = [
+		Fmt.arg(args15[2], RustString.Display.fmt),
+		Fmt.arg(args15[0], Usize.Display.fmt),
+		Fmt.arg(args15[1], Usize.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"[",
+		"] ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	return;
+}
+function kinds(): undefined {
+	let listed: ErrorKind[] = Vec.made([
+		"Other",
+		"NotFound",
+		"WouldBlock",
+		"UnexpectedEof",
+		"AddrInUse",
+		"Interrupted",
+		"OutOfMemory"
+	] satisfies ErrorKind[], {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 43n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::io::error::ErrorKind",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "NotFound",
+				value: 0
+			},
+			{
+				name: "PermissionDenied",
+				value: 1
+			},
+			{
+				name: "ConnectionRefused",
+				value: 2
+			},
+			{
+				name: "ConnectionReset",
+				value: 3
+			},
+			{
+				name: "HostUnreachable",
+				value: 4
+			},
+			{
+				name: "NetworkUnreachable",
+				value: 5
+			},
+			{
+				name: "ConnectionAborted",
+				value: 6
+			},
+			{
+				name: "NotConnected",
+				value: 7
+			},
+			{
+				name: "AddrInUse",
+				value: 8
+			},
+			{
+				name: "AddrNotAvailable",
+				value: 9
+			},
+			{
+				name: "NetworkDown",
+				value: 10
+			},
+			{
+				name: "BrokenPipe",
+				value: 11
+			},
+			{
+				name: "AlreadyExists",
+				value: 12
+			},
+			{
+				name: "WouldBlock",
+				value: 13
+			},
+			{
+				name: "NotADirectory",
+				value: 14
+			},
+			{
+				name: "IsADirectory",
+				value: 15
+			},
+			{
+				name: "DirectoryNotEmpty",
+				value: 16
+			},
+			{
+				name: "ReadOnlyFilesystem",
+				value: 17
+			},
+			{
+				name: "FilesystemLoop",
+				value: 18
+			},
+			{
+				name: "StaleNetworkFileHandle",
+				value: 19
+			},
+			{
+				name: "InvalidInput",
+				value: 20
+			},
+			{
+				name: "InvalidData",
+				value: 21
+			},
+			{
+				name: "TimedOut",
+				value: 22
+			},
+			{
+				name: "WriteZero",
+				value: 23
+			},
+			{
+				name: "StorageFull",
+				value: 24
+			},
+			{
+				name: "NotSeekable",
+				value: 25
+			},
+			{
+				name: "QuotaExceeded",
+				value: 26
+			},
+			{
+				name: "FileTooLarge",
+				value: 27
+			},
+			{
+				name: "ResourceBusy",
+				value: 28
+			},
+			{
+				name: "ExecutableFileBusy",
+				value: 29
+			},
+			{
+				name: "Deadlock",
+				value: 30
+			},
+			{
+				name: "CrossesDevices",
+				value: 31
+			},
+			{
+				name: "TooManyLinks",
+				value: 32
+			},
+			{
+				name: "InvalidFilename",
+				value: 33
+			},
+			{
+				name: "ArgumentListTooLong",
+				value: 34
+			},
+			{
+				name: "Interrupted",
+				value: 35
+			},
+			{
+				name: "Unsupported",
+				value: 36
+			},
+			{
+				name: "UnexpectedEof",
+				value: 37
+			},
+			{
+				name: "OutOfMemory",
+				value: 38
+			},
+			{
+				name: "InProgress",
+				value: 39
+			},
+			{
+				name: "TooManyOpenFiles",
+				value: 40
+			},
+			{
+				name: "InputOutputError",
+				value: 41
+			},
+			{
+				name: "Other",
+				value: 42
+			},
+			{
+				name: "Uncategorized",
+				value: 43
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	Vec.sort(listed, Io.ErrorKindPartialOrd, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 43n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::io::error::ErrorKind",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "NotFound",
+				value: 0
+			},
+			{
+				name: "PermissionDenied",
+				value: 1
+			},
+			{
+				name: "ConnectionRefused",
+				value: 2
+			},
+			{
+				name: "ConnectionReset",
+				value: 3
+			},
+			{
+				name: "HostUnreachable",
+				value: 4
+			},
+			{
+				name: "NetworkUnreachable",
+				value: 5
+			},
+			{
+				name: "ConnectionAborted",
+				value: 6
+			},
+			{
+				name: "NotConnected",
+				value: 7
+			},
+			{
+				name: "AddrInUse",
+				value: 8
+			},
+			{
+				name: "AddrNotAvailable",
+				value: 9
+			},
+			{
+				name: "NetworkDown",
+				value: 10
+			},
+			{
+				name: "BrokenPipe",
+				value: 11
+			},
+			{
+				name: "AlreadyExists",
+				value: 12
+			},
+			{
+				name: "WouldBlock",
+				value: 13
+			},
+			{
+				name: "NotADirectory",
+				value: 14
+			},
+			{
+				name: "IsADirectory",
+				value: 15
+			},
+			{
+				name: "DirectoryNotEmpty",
+				value: 16
+			},
+			{
+				name: "ReadOnlyFilesystem",
+				value: 17
+			},
+			{
+				name: "FilesystemLoop",
+				value: 18
+			},
+			{
+				name: "StaleNetworkFileHandle",
+				value: 19
+			},
+			{
+				name: "InvalidInput",
+				value: 20
+			},
+			{
+				name: "InvalidData",
+				value: 21
+			},
+			{
+				name: "TimedOut",
+				value: 22
+			},
+			{
+				name: "WriteZero",
+				value: 23
+			},
+			{
+				name: "StorageFull",
+				value: 24
+			},
+			{
+				name: "NotSeekable",
+				value: 25
+			},
+			{
+				name: "QuotaExceeded",
+				value: 26
+			},
+			{
+				name: "FileTooLarge",
+				value: 27
+			},
+			{
+				name: "ResourceBusy",
+				value: 28
+			},
+			{
+				name: "ExecutableFileBusy",
+				value: 29
+			},
+			{
+				name: "Deadlock",
+				value: 30
+			},
+			{
+				name: "CrossesDevices",
+				value: 31
+			},
+			{
+				name: "TooManyLinks",
+				value: 32
+			},
+			{
+				name: "InvalidFilename",
+				value: 33
+			},
+			{
+				name: "ArgumentListTooLong",
+				value: 34
+			},
+			{
+				name: "Interrupted",
+				value: 35
+			},
+			{
+				name: "Unsupported",
+				value: 36
+			},
+			{
+				name: "UnexpectedEof",
+				value: 37
+			},
+			{
+				name: "OutOfMemory",
+				value: 38
+			},
+			{
+				name: "InProgress",
+				value: 39
+			},
+			{
+				name: "TooManyOpenFiles",
+				value: 40
+			},
+			{
+				name: "InputOutputError",
+				value: 41
+			},
+			{
+				name: "Other",
+				value: 42
+			},
+			{
+				name: "Uncategorized",
+				value: 43
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	let v!: Arguments;
+	const args: [ErrorKind[]] = [listed] satisfies [ErrorKind[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<ErrorKind>] = [largest<ErrorKind>(listed, Io.ErrorKindOrd, Io.ErrorKindPartialOrd, {
+		...Io.ErrorKindPartialEq,
+		isEq: true
+	}, Io.ErrorKindClone, Io.ErrorKindClone)] satisfies [OptionType<ErrorKind>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean, OrderingType] = [
+		Cmp.lt(Io.ErrorKindPartialOrd, "NotFound", "Other"),
+		Cmp.ge(Io.ErrorKindPartialOrd, "TimedOut", "InvalidData"),
+		Io.ErrorKindOrd.cmp("BrokenPipe", "BrokenPipe")
+	] satisfies [boolean, boolean, OrderingType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Bool.Display.fmt),
+		Fmt.arg(args5[1], Bool.Display.fmt),
+		Fmt.arg(args5[2], Ordering.Debug.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	const set: BTreeSetType<ErrorKind> = Iter.collectBTreeSet(Iter.rev(Iter.copied(Vec.iter(listed))), Io.ErrorKindOrd, Io.ErrorKindPartialOrd, {
+		...Io.ErrorKindPartialEq,
+		isEq: true
+	}, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 43n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::io::error::ErrorKind",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "NotFound",
+				value: 0
+			},
+			{
+				name: "PermissionDenied",
+				value: 1
+			},
+			{
+				name: "ConnectionRefused",
+				value: 2
+			},
+			{
+				name: "ConnectionReset",
+				value: 3
+			},
+			{
+				name: "HostUnreachable",
+				value: 4
+			},
+			{
+				name: "NetworkUnreachable",
+				value: 5
+			},
+			{
+				name: "ConnectionAborted",
+				value: 6
+			},
+			{
+				name: "NotConnected",
+				value: 7
+			},
+			{
+				name: "AddrInUse",
+				value: 8
+			},
+			{
+				name: "AddrNotAvailable",
+				value: 9
+			},
+			{
+				name: "NetworkDown",
+				value: 10
+			},
+			{
+				name: "BrokenPipe",
+				value: 11
+			},
+			{
+				name: "AlreadyExists",
+				value: 12
+			},
+			{
+				name: "WouldBlock",
+				value: 13
+			},
+			{
+				name: "NotADirectory",
+				value: 14
+			},
+			{
+				name: "IsADirectory",
+				value: 15
+			},
+			{
+				name: "DirectoryNotEmpty",
+				value: 16
+			},
+			{
+				name: "ReadOnlyFilesystem",
+				value: 17
+			},
+			{
+				name: "FilesystemLoop",
+				value: 18
+			},
+			{
+				name: "StaleNetworkFileHandle",
+				value: 19
+			},
+			{
+				name: "InvalidInput",
+				value: 20
+			},
+			{
+				name: "InvalidData",
+				value: 21
+			},
+			{
+				name: "TimedOut",
+				value: 22
+			},
+			{
+				name: "WriteZero",
+				value: 23
+			},
+			{
+				name: "StorageFull",
+				value: 24
+			},
+			{
+				name: "NotSeekable",
+				value: 25
+			},
+			{
+				name: "QuotaExceeded",
+				value: 26
+			},
+			{
+				name: "FileTooLarge",
+				value: 27
+			},
+			{
+				name: "ResourceBusy",
+				value: 28
+			},
+			{
+				name: "ExecutableFileBusy",
+				value: 29
+			},
+			{
+				name: "Deadlock",
+				value: 30
+			},
+			{
+				name: "CrossesDevices",
+				value: 31
+			},
+			{
+				name: "TooManyLinks",
+				value: 32
+			},
+			{
+				name: "InvalidFilename",
+				value: 33
+			},
+			{
+				name: "ArgumentListTooLong",
+				value: 34
+			},
+			{
+				name: "Interrupted",
+				value: 35
+			},
+			{
+				name: "Unsupported",
+				value: 36
+			},
+			{
+				name: "UnexpectedEof",
+				value: 37
+			},
+			{
+				name: "OutOfMemory",
+				value: 38
+			},
+			{
+				name: "InProgress",
+				value: 39
+			},
+			{
+				name: "TooManyOpenFiles",
+				value: 40
+			},
+			{
+				name: "InputOutputError",
+				value: 41
+			},
+			{
+				name: "Other",
+				value: 42
+			},
+			{
+				name: "Uncategorized",
+				value: 43
+			}
+		], Isize.Debug, Isize.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [BTreeSetType<ErrorKind>] = [set] satisfies [BTreeSetType<ErrorKind>];
+	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(Io.ErrorKindDebug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	loop: for (const item of [
+		"NotFound",
+		"Other",
+		"Unsupported"
+	] satisfies ErrorKind[]) {
+		const kind: ErrorKind = item;
+		let v5!: Arguments;
+		const args9: [bigint, ErrorKind] = [hashed<ErrorKind>(kind, Io.ErrorKindHash), kind] satisfies [bigint, ErrorKind];
+		const args10: Argument[] = [Fmt.arg(args9[1], Io.ErrorKindDebug.fmt), Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			" hashes to ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+	}
+	shown<string>(F64.classify(Number.NaN), Fmt.DebugVariantName);
+	shown<string>(F64.classify(1e-310), Fmt.DebugVariantName);
+	const categories: string[] = [
+		F64.classify(0),
+		F64.classify(Number.POSITIVE_INFINITY),
+		F64.classify(2.5)
+	] satisfies string[];
+	loop2: for (const item2 of categories.slice()) {
+		const category: string = item2;
+		let v6!: Arguments;
+		const args11: [boolean, string] = [{
+			...Str.PartialEq,
+			isEq: true
+		}.eq(category, "Normal"), category] satisfies [boolean, string];
+		const args12: Argument[] = [Fmt.arg(args11[1], Fmt.DebugVariantName.fmt), Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	let v7!: Arguments;
+	const args13: [string[]] = [Iter.collectVec(Iter.rev(Iter.copied(Vec.iter(categories))), void 0, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 4n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::num::FpCategory",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Nan",
+				value: 0
+			},
+			{
+				name: "Infinite",
+				value: 1
+			},
+			{
+				name: "Zero",
+				value: 2
+			},
+			{
+				name: "Subnormal",
+				value: 3
+			},
+			{
+				name: "Normal",
+				value: 4
+			}
+		], Isize.Debug, Isize.Hash)
+	})] satisfies [string[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Fmt.DebugVariantName).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export function main(): undefined {
+	bytesWithoutCase();
+	boxed();
+	spliced();
+	kinds();
+	return;
+}
+export function panicCaseSpliceInsideACharacter(): undefined {
+	let text: RustStringType = RustString.from("aβc");
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(2, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), "b", panicSite7);
+	let v!: Arguments;
+	const args: [RustStringType] = [text] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSpliceEndingInsideACharacter(): undefined {
+	let text: RustStringType = RustString.from("aβc");
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), "b", panicSite8);
+	let v!: Arguments;
+	const args: [RustStringType] = [text] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSplicePastTheEnd(): undefined {
+	let text: RustStringType = RustString.from("abc");
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), "b", panicSite9);
+	let v!: Arguments;
+	const args: [RustStringType] = [text] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSpliceReversed(): undefined {
+	let text: RustStringType = RustString.from("abc");
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(Range.new<number | bigint>(2, 1), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), "b", panicSite10);
+	let v!: Arguments;
+	const args: [RustStringType] = [text] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseSpliceInclusiveEndAtTheMaximum(): undefined {
+	let text: RustStringType = RustString.from("abc");
+	const string_: Ref<RustStringType> = ref(() => {
+		return text;
+	}, (value: RustStringType) => {
+		text = value;
+	});
+	string_.v = RustString.replaceRange(string_.v, IntegerCrossing.range(RangeInclusive.new<number | bigint>(1, 18446744073709551615n, Usize), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), "b", panicSite11);
+	let v!: Arguments;
+	const args: [RustStringType] = [text] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}

@@ -39,7 +39,7 @@ function dropGlue2(value: OptionType<PeekMutType<number>>): void {
 function dropGlue3(value: Loud): void {
 	drop(value);
 }
-type Record = {
+export type Record = {
 	name: RustStringType;
 	score: number;
 };
@@ -64,7 +64,7 @@ export function eq(self: Record, other: Record): boolean {
 		isEq: true
 	}.eq(self.name, other.name);
 }
-type Point = {
+export type Point = {
 	horizontal: number;
 	vertical: number;
 };
@@ -84,11 +84,11 @@ export function default_2(): Point {
 		vertical: I32.Default.default()
 	} satisfies Point;
 }
-function bump(value: Ref<number>): undefined {
+export function bump(value: Ref<number>): undefined {
 	value.v = I32.add(value.v, 1, panicSite0);
 	return;
 }
-function bumped(): [number, Point, number[]] {
+export function bumped(): [number, Point, number[]] {
 	let local: number = 1;
 	let point: Point = {
 		horizontal: 2,
@@ -103,6 +103,7 @@ function bumped(): [number, Point, number[]] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -130,11 +131,11 @@ function bumped(): [number, Point, number[]] {
 		values2
 	] satisfies [number, Point, number[]];
 }
-function consume(record: Record): Record {
+export function consume(record: Record): Record {
 	record.score = I32.add(record.score, 1, panicSite2);
 	return record;
 }
-function assign(target: Record, text: Ref<RustStringType>, values2: number[], boxed: Ref<number>, replacement: number): undefined {
+export function assign(target: Record, text: Ref<RustStringType>, values2: number[], boxed: Ref<number>, replacement: number): undefined {
 	const value: Record = {
 		name: RustString.from("new"),
 		score: 9
@@ -147,6 +148,7 @@ function assign(target: Record, text: Ref<RustStringType>, values2: number[], bo
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -155,7 +157,7 @@ function assign(target: Record, text: Ref<RustStringType>, values2: number[], bo
 	boxed.v = replacement;
 	return;
 }
-function append(text: Ref<RustStringType>, suffix: string): undefined {
+export function append(text: Ref<RustStringType>, suffix: string): undefined {
 	const string_: Ref<RustStringType> = text;
 	string_.v = RustString.pushStr(string_.v, suffix);
 	const string_2: Ref<RustStringType> = text;
@@ -166,7 +168,7 @@ function append(text: Ref<RustStringType>, suffix: string): undefined {
 	target.v = RustString.pushStr(target.v, "]");
 	return;
 }
-function swaps(): undefined {
+export function swaps(): undefined {
 	let count: number = 7;
 	let v!: Arguments;
 	const args: [number, number] = [Mem.replace(ref(() => {
@@ -319,6 +321,7 @@ function swaps(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -328,6 +331,7 @@ function swaps(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -338,6 +342,7 @@ function swaps(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -436,6 +441,7 @@ function swaps(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -596,7 +602,7 @@ function swaps(): undefined {
 	print(v5);
 	return;
 }
-function throughReferences(): undefined {
+export function throughReferences(): undefined {
 	let record: Record = {
 		name: RustString.from("old"),
 		score: 1
@@ -607,6 +613,7 @@ function throughReferences(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -858,7 +865,7 @@ function throughReferences(): undefined {
 								print(v6);
 							}
 							if (!matched) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let lock: RwLockType<RustStringType> = RwLock.new(RustString.from("old lock"));
 							const lockRef: RwLockType<RustStringType> = lock;
@@ -963,7 +970,7 @@ function throughReferences(): undefined {
 								}
 							}
 							if (!matched2) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let atomic: AtomicType<number> = Atomic.new(1, U32);
 							const atomicRef: AtomicType<number> = atomic;
@@ -989,6 +996,7 @@ function throughReferences(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -998,6 +1006,7 @@ function throughReferences(): undefined {
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "i32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1176,14 +1185,14 @@ function throughReferences(): undefined {
 		}
 	}
 }
-function numbered(value: number): FutureType<number> {
+export function numbered(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
 		return value3;
 	});
 }
-function values(): undefined {
+export function values(): undefined {
 	loop: for (const item of Range.new<number>(0, 2)) {
 		const _: number = item;
 		let v!: Arguments;
@@ -1358,6 +1367,7 @@ function values(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1371,6 +1381,7 @@ function values(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1379,6 +1390,7 @@ function values(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1393,6 +1405,7 @@ function values(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<i32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1407,6 +1420,7 @@ function values(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::places::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

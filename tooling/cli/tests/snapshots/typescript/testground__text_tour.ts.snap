@@ -3,38 +3,42 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, ToLowercase, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, ParseIntError, Utf8Error, FromUtf8Error, Ordering, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, ParseIntErrorType, Utf8ErrorType, FromUtf8ErrorType, OrderingType, SliceMut, RustStringType, CowType, ToLowercaseType, ArrayIter, FilterIter, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/testground/src/text_tour.rs", 62, 25);
-const panicSite1 = Location.at("tooling/testground/src/text_tour.rs", 75, 49);
-const panicSite2 = Location.at("tooling/testground/src/text_tour.rs", 85, 44);
-const panicSite3 = Location.at("tooling/testground/src/text_tour.rs", 123, 45);
-const panicSite4 = Location.at("tooling/testground/src/text_tour.rs", 127, 9);
-const panicSite5 = Location.at("tooling/testground/src/text_tour.rs", 137, 9);
-const panicSite6 = Location.at("tooling/testground/src/text_tour.rs", 182, 35);
-const panicSite7 = Location.at("tooling/testground/src/text_tour.rs", 197, 10);
-const panicSite8 = Location.at("tooling/testground/src/text_tour.rs", 199, 44);
-const panicSite9 = Location.at("tooling/testground/src/text_tour.rs", 202, 21);
-const panicSite10 = Location.at("tooling/testground/src/text_tour.rs", 205, 34);
-const panicSite11 = Location.at("tooling/testground/src/text_tour.rs", 239, 22);
-const panicSite12 = Location.at("tooling/testground/src/text_tour.rs", 279, 53);
-const panicSite13 = Location.at("tooling/testground/src/text_tour.rs", 282, 11);
-const panicSite14 = Location.at("tooling/testground/src/text_tour.rs", 283, 11);
-const panicSite15 = Location.at("tooling/testground/src/text_tour.rs", 285, 11);
-const panicSite16 = Location.at("tooling/testground/src/text_tour.rs", 286, 38);
-const panicSite17 = Location.at("tooling/testground/src/text_tour.rs", 319, 15);
-const panicSite18 = Location.at("tooling/testground/src/text_tour.rs", 320, 25);
-const panicSite19 = Location.at("tooling/testground/src/text_tour.rs", 329, 36);
-const panicSite20 = Location.at("tooling/testground/src/text_tour.rs", 350, 31);
-const panicSite21 = Location.at("tooling/testground/src/text_tour.rs", 350, 44);
-const panicSite22 = Location.at("tooling/testground/src/text_tour.rs", 350, 57);
-const panicSite23 = Location.at("tooling/testground/src/text_tour.rs", 357, 48);
-const panicSite24 = Location.at("tooling/testground/src/text_tour.rs", 358, 25);
-const panicSite25 = Location.at("tooling/testground/src/text_tour.rs", 363, 15);
-const panicSite26 = Location.at("tooling/testground/src/text_tour.rs", 364, 25);
-const panicSite27 = Location.at("tooling/testground/src/text_tour.rs", 369, 25);
-const panicSite28 = Location.at("tooling/testground/src/text_tour.rs", 370, 25);
-const panicSite29 = Location.at("tooling/testground/src/text_tour.rs", 406, 64);
-function extendedBy<
+import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, ParseIntErrorType, Utf8ErrorType, FromUtf8ErrorType, OrderingType, SliceMut, RustStringType, CowType, ToLowercaseType, ArrayIter, TextIter, FilterIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/text_tour.rs", 15, 10);
+const panicSite1 = Location.at("tooling/testground/src/text_tour.rs", 23, 12);
+const panicSite2 = Location.at("tooling/testground/src/text_tour.rs", 55, 10);
+const panicSite3 = Location.at("tooling/testground/src/text_tour.rs", 63, 25);
+const panicSite4 = Location.at("tooling/testground/src/text_tour.rs", 76, 49);
+const panicSite5 = Location.at("tooling/testground/src/text_tour.rs", 86, 44);
+const panicSite6 = Location.at("tooling/testground/src/text_tour.rs", 124, 45);
+const panicSite7 = Location.at("tooling/testground/src/text_tour.rs", 128, 9);
+const panicSite8 = Location.at("tooling/testground/src/text_tour.rs", 138, 9);
+const panicSite9 = Location.at("tooling/testground/src/text_tour.rs", 183, 35);
+const panicSite10 = Location.at("tooling/testground/src/text_tour.rs", 198, 10);
+const panicSite11 = Location.at("tooling/testground/src/text_tour.rs", 200, 44);
+const panicSite12 = Location.at("tooling/testground/src/text_tour.rs", 203, 21);
+const panicSite13 = Location.at("tooling/testground/src/text_tour.rs", 206, 34);
+const panicSite14 = Location.at("tooling/testground/src/text_tour.rs", 240, 22);
+const panicSite15 = Location.at("tooling/testground/src/text_tour.rs", 280, 53);
+const panicSite16 = Location.at("tooling/testground/src/text_tour.rs", 283, 11);
+const panicSite17 = Location.at("tooling/testground/src/text_tour.rs", 284, 11);
+const panicSite18 = Location.at("tooling/testground/src/text_tour.rs", 286, 11);
+const panicSite19 = Location.at("tooling/testground/src/text_tour.rs", 287, 38);
+const panicSite20 = Location.at("tooling/testground/src/text_tour.rs", 320, 15);
+const panicSite21 = Location.at("tooling/testground/src/text_tour.rs", 321, 25);
+const panicSite22 = Location.at("tooling/testground/src/text_tour.rs", 330, 36);
+const panicSite23 = Location.at("tooling/testground/src/text_tour.rs", 351, 31);
+const panicSite24 = Location.at("tooling/testground/src/text_tour.rs", 351, 44);
+const panicSite25 = Location.at("tooling/testground/src/text_tour.rs", 351, 57);
+const panicSite26 = Location.at("tooling/testground/src/text_tour.rs", 358, 48);
+const panicSite27 = Location.at("tooling/testground/src/text_tour.rs", 359, 25);
+const panicSite28 = Location.at("tooling/testground/src/text_tour.rs", 364, 15);
+const panicSite29 = Location.at("tooling/testground/src/text_tour.rs", 365, 25);
+const panicSite30 = Location.at("tooling/testground/src/text_tour.rs", 370, 25);
+const panicSite31 = Location.at("tooling/testground/src/text_tour.rs", 371, 25);
+const panicSite32 = Location.at("tooling/testground/src/text_tour.rs", 407, 64);
+const panicSite33 = Location.at("tooling/testground/src/text_tour.rs", 457, 43);
+export function extendedBy<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -94,9 +98,9 @@ function extendedBy<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Ref<RustStringType>, item: Associated1): undefined;
-	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Ref<RustStringType>, item: Associated1, at?: LocationType): undefined;
+	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: I) => void): RustStringType {
 	let live = true;
 	{
@@ -108,7 +112,7 @@ function extendedBy<
 				text = value;
 			});
 			live = false;
-			dictionary2.extend(s, items, dictionary1, drop0);
+			dictionary2.extend(s, items, dictionary1, panicSite0, drop0);
 			return text;
 		} catch (thrown) {
 			unwound = true;
@@ -131,7 +135,7 @@ function extendedBy<
 		}
 	}
 }
-function extendedTuple<
+export function extendedTuple<
 	C,
 	I,
 	Associated0 = unknown
@@ -164,9 +168,9 @@ function extendedTuple<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: C | Ref<C>, item: [number, string]): undefined;
-	"extendReserve"?(value: C | Ref<C>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: C | Ref<C>, item: [number, string], at?: LocationType): undefined;
+	"extendReserve"?(value: C | Ref<C>, additional: number | bigint, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -209,7 +213,7 @@ function extendedTuple<
 						target = value;
 					});
 					live2 = false;
-					dictionary2.extend(s, items, dictionary3, drop1);
+					dictionary2.extend(s, items, dictionary3, panicSite1, drop1);
 					live = false;
 					return target;
 				} catch (thrown) {
@@ -253,7 +257,7 @@ function extendedTuple<
 		}
 	}
 }
-function extend(): undefined {
+export function extend(): undefined {
 	let text: RustStringType = RustString.from("ab");
 	const extended: Ref<RustStringType> = ref(() => {
 		return text;
@@ -390,7 +394,7 @@ function extend(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			const extended8: Ref<RustStringType> = value;
 			RustString.extendChars(extended8, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
@@ -427,6 +431,7 @@ function extend(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -476,7 +481,7 @@ function extend(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended9: Ref<RustStringType> = value;
 		RustString.extendStrs(extended9, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} })] satisfies [RustStringType];
@@ -550,7 +555,7 @@ function extend(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: CowType<string, RustStringType>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended10: Ref<RustStringType> = value;
 		RustString.extendCows(extended10, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} })] satisfies [RustStringType];
@@ -572,6 +577,7 @@ function extend(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -605,7 +611,7 @@ function extend(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -635,7 +641,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -670,7 +676,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended11: Ref<RustStringType> = value;
 					RustString.extendChars(extended11, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -709,7 +715,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -744,7 +750,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended12: Ref<RustStringType> = value;
 					RustString.extendChars(extended12, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -783,7 +789,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -818,7 +824,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended13: Ref<RustStringType> = value;
 					RustString.extendChars(extended13, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -853,7 +859,7 @@ function extend(): undefined {
 				});
 			}
 		}
-	});
+	}, panicSite2);
 	let v6!: Arguments;
 	const args11: [number[], RustStringType] = [pair[0], pair[1]] satisfies [number[], RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
@@ -888,6 +894,7 @@ function extend(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -920,7 +927,7 @@ function extend(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -950,7 +957,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -985,7 +992,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended14: Ref<RustStringType> = value;
 					RustString.extendChars(extended14, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -1024,7 +1031,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1059,7 +1066,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended15: Ref<RustStringType> = value;
 					RustString.extendChars(extended15, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -1098,7 +1105,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1133,7 +1140,7 @@ function extend(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended16: Ref<RustStringType> = value;
 					RustString.extendChars(extended16, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -1195,7 +1202,7 @@ function extend(): undefined {
 export function panicCaseSliceCharBoundary(): undefined {
 	const text: string = "é";
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 1)), panicSite0)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 1)), panicSite3)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1214,7 +1221,7 @@ export function panicCaseSliceCharBoundary(): undefined {
 export function comparison(left: string, right: string): OrderingType {
 	return Str.Ord.cmp(left, right);
 }
-function searches(): undefined {
+export function searches(): undefined {
 	const text: string = "héllo wörld";
 	let v!: Arguments;
 	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Str.len(text))] satisfies [number | bigint];
@@ -1232,7 +1239,7 @@ function searches(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text), void 0, panicSite1))] satisfies [number | bigint];
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text), void 0, panicSite4))] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["chars count = ", "\n"], args4, [{
 		arg: 0,
@@ -1277,6 +1284,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1300,6 +1308,7 @@ function searches(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1318,7 +1327,7 @@ function searches(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [string] = [Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 2)), panicSite2)] satisfies [string];
+	const args11: [string] = [Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 2)), panicSite5)] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["ascii slice = ", "\n"], args12, [{
 		arg: 0,
@@ -1429,6 +1438,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1460,6 +1470,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1489,6 +1500,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1518,6 +1530,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1748,7 +1761,7 @@ function searches(): undefined {
 	}]);
 	print(v28);
 	let v29!: Arguments;
-	const args57: [boolean] = [Str.endsWith("rustx", Vec.indexRange(characterChoices, RangeFull.new(), panicSite3))] satisfies [boolean];
+	const args57: [boolean] = [Str.endsWith("rustx", Vec.indexRange(characterChoices, RangeFull.new(), panicSite6))] satisfies [boolean];
 	const args58: Argument[] = [Fmt.arg(args57[0], Bool.Debug.fmt)] satisfies Argument[];
 	v29 = Fmt.compose(["ends char slice = ", "\n"], args58, [{
 		arg: 0,
@@ -1766,7 +1779,7 @@ function searches(): undefined {
 	let findsUppercase: {
 		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = (character2: string): boolean => {
-		visits = I32.add(visits, 1, panicSite4);
+		visits = I32.add(visits, 1, panicSite7);
 		return Char.isUppercase(character2);
 	};
 	let v30!: Arguments;
@@ -1811,7 +1824,7 @@ function searches(): undefined {
 	let splitsDigit: {
 		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = (character3: string): boolean => {
-		splitVisits = I32.add(splitVisits, 1, panicSite5);
+		splitVisits = I32.add(splitVisits, 1, panicSite8);
 		return Char.isAsciiDigit(character3);
 	};
 	let v32!: Arguments;
@@ -1832,6 +1845,7 @@ function searches(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2172,7 +2186,7 @@ function searches(): undefined {
 	}]);
 	print(v49);
 	let v50!: Arguments;
-	const args97: [number] = [Vec.index(Str.asBytes("é"), IntegerCrossing.narrowHybrid(0), panicSite6)] satisfies [number];
+	const args97: [number] = [Vec.index(Str.asBytes("é"), IntegerCrossing.narrowHybrid(0), panicSite9)] satisfies [number];
 	const args98: Argument[] = [Fmt.arg(args97[0], U8.Debug.fmt)] satisfies Argument[];
 	v50 = Fmt.compose(["first byte = ", "\n"], args98, [{
 		arg: 0,
@@ -2261,14 +2275,14 @@ function searches(): undefined {
 	print(v53);
 	return;
 }
-function methods(): undefined {
+export function methods(): undefined {
 	let text: RustStringType = RustString.from("héllo wörld");
 	const string_: Ref<RustStringType> = ref(() => {
 		return text;
 	}, (value: RustStringType) => {
 		text = value;
 	});
-	string_.v = RustString.insertStr(string_.v, IntegerCrossing.narrowHybrid(0), ">> ", panicSite7);
+	string_.v = RustString.insertStr(string_.v, IntegerCrossing.narrowHybrid(0), ">> ", panicSite10);
 	let v!: Arguments;
 	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -2298,7 +2312,7 @@ function methods(): undefined {
 	}, (value3: RustStringType) => {
 		text = value3;
 	});
-	const stringMutation2: [RustStringType, string] = RustString.remove(string_3.v, IntegerCrossing.narrowHybrid(0), panicSite8);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_3.v, IntegerCrossing.narrowHybrid(0), panicSite11);
 	string_3.v = stringMutation2[0];
 	const args3: [OptionType<string>, string] = [s, stringMutation2[1]] satisfies [OptionType<string>, string];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args3[1], Char.Debug.fmt)] satisfies Argument[];
@@ -2359,7 +2373,7 @@ function methods(): undefined {
 	}, (value5: RustStringType) => {
 		text = value5;
 	});
-	const stringMutation3: [RustStringType, RustStringType] = RustString.splitOff(string_5.v, IntegerCrossing.narrowHybrid(5), panicSite9);
+	const stringMutation3: [RustStringType, RustStringType] = RustString.splitOff(string_5.v, IntegerCrossing.narrowHybrid(5), panicSite12);
 	string_5.v = stringMutation3[0];
 	const tail: RustStringType = stringMutation3[1];
 	let v4!: Arguments;
@@ -2399,7 +2413,7 @@ function methods(): undefined {
 	});
 	const stringMutation4: [RustStringType, IterType<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(Range.new<number | bigint>(2, 5), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
-	}), panicSite10);
+	}), panicSite13);
 	string_6.v = stringMutation4[0];
 	const drained: RustStringType = RustString.collectChars(stringMutation4[1]);
 	let v5!: Arguments;
@@ -2509,7 +2523,7 @@ function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_274031), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_291328), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -2622,12 +2636,12 @@ function methods(): undefined {
 	print(v11);
 	return;
 }
-function boundaries(): undefined {
+export function boundaries(): undefined {
 	const text: RustStringType = RustString.from("aé🦀ź");
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint, [number | bigint, string][]] = [
 		IntegerCrossing.wideHybrid(RustString.len(text)),
-		IntegerCrossing.wideHybrid(Iter.count(Str.chars(text.text), void 0, panicSite11)),
+		IntegerCrossing.wideHybrid(Iter.count(Str.chars(text.text), void 0, panicSite14)),
 		Iter.collectVec(IntegerCrossing.iterator(Str.charIndices(text.text), (crossed) => {
 			return IntegerCrossing.pair(crossed, (crossed2) => {
 				return IntegerCrossing.wideHybrid(crossed2);
@@ -2643,6 +2657,7 @@ function boundaries(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(usize, char)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2877,6 +2892,7 @@ function boundaries(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2985,6 +3001,7 @@ function boundaries(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3141,7 +3158,7 @@ function boundaries(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args27: [number | bigint, string] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("퟿", ""), void 0, panicSite12)), "􏿿"] satisfies [number | bigint, string];
+	const args27: [number | bigint, string] = [IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("퟿", ""), void 0, panicSite15)), "􏿿"] satisfies [number | bigint, string];
 	const args28: Argument[] = [Fmt.arg(args27[0], Usize.Debug.fmt), Fmt.arg(args27[1], Char.Debug.fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -3181,13 +3198,13 @@ function boundaries(): undefined {
 	}, (value2: RustStringType) => {
 		owned = value2;
 	});
-	string_2.v = RustString.insert(string_2.v, IntegerCrossing.narrowHybrid(0), "é", panicSite13);
+	string_2.v = RustString.insert(string_2.v, IntegerCrossing.narrowHybrid(0), "é", panicSite16);
 	const string_3: Ref<RustStringType> = ref(() => {
 		return owned;
 	}, (value3: RustStringType) => {
 		owned = value3;
 	});
-	string_3.v = RustString.insertStr(string_3.v, IntegerCrossing.narrowHybrid(2), "-+", panicSite14);
+	string_3.v = RustString.insertStr(string_3.v, IntegerCrossing.narrowHybrid(2), "-+", panicSite17);
 	let v16!: Arguments;
 	const s: number | bigint = IntegerCrossing.wideHybrid(RustString.len(owned));
 	const string_4: Ref<RustStringType> = ref(() => {
@@ -3253,14 +3270,14 @@ function boundaries(): undefined {
 	}, (value5: RustStringType) => {
 		owned = value5;
 	});
-	string_5.v = RustString.truncate(string_5.v, IntegerCrossing.narrowCountHybrid(2), panicSite15);
+	string_5.v = RustString.truncate(string_5.v, IntegerCrossing.narrowCountHybrid(2), panicSite18);
 	let v17!: Arguments;
 	const string_6: Ref<RustStringType> = ref(() => {
 		return owned;
 	}, (value6: RustStringType) => {
 		owned = value6;
 	});
-	const stringMutation2: [RustStringType, string] = RustString.remove(string_6.v, IntegerCrossing.narrowHybrid(0), panicSite16);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_6.v, IntegerCrossing.narrowHybrid(0), panicSite19);
 	string_6.v = stringMutation2[0];
 	const args31: [string, RustStringType] = [stringMutation2[1], owned] satisfies [string, RustStringType];
 	const args32: Argument[] = [Fmt.arg(args31[1], RustString.Debug.fmt), Fmt.arg(args31[0], Char.Debug.fmt)] satisfies Argument[];
@@ -3303,6 +3320,7 @@ function boundaries(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3332,6 +3350,7 @@ function boundaries(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3405,6 +3424,7 @@ function boundaries(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3503,6 +3523,7 @@ function boundaries(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3518,6 +3539,7 @@ function boundaries(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3541,9 +3563,9 @@ function boundaries(): undefined {
 }
 export function panicCaseSliceInsideAWideCharacter(): undefined {
 	const text: RustStringType = RustString.from("a🦀");
-	const end: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(RustString.len(text)), 1, panicSite17);
+	const end: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(RustString.len(text)), 1, panicSite20);
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text.text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, end)), panicSite18)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text.text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, end)), panicSite21)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3559,7 +3581,7 @@ export function panicCaseSliceInsideAWideCharacter(): undefined {
 	print(v);
 	return;
 }
-function cases(): undefined {
+export function cases(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType] = [RustString.toUppercase("straße")] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -3591,7 +3613,7 @@ function cases(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustStringType, number | bigint] = [RustString.toLowercase("İ"), IntegerCrossing.wideHybrid(Iter.count(Str.chars(RustString.toLowercase("İ").text), void 0, panicSite19))] satisfies [RustStringType, number | bigint];
+	const args5: [RustStringType, number | bigint] = [RustString.toLowercase("İ"), IntegerCrossing.wideHybrid(Iter.count(Str.chars(RustString.toLowercase("İ").text), void 0, panicSite22))] satisfies [RustStringType, number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -3782,13 +3804,13 @@ function cases(): undefined {
 	print(v11);
 	return;
 }
-function slicing(): undefined {
+export function slicing(): undefined {
 	const text: string = "héllo";
 	let v!: Arguments;
 	const args: [string, string, string] = [
-		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 1)), panicSite20),
-		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite21),
-		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(3, Usize.MAX)), panicSite22)
+		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, 1)), panicSite23),
+		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite24),
+		Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(3, Usize.MAX)), panicSite25)
 	] satisfies [string, string, string];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
@@ -3905,10 +3927,10 @@ export function panicCaseInsideACharacter(): undefined {
 	const end: number | bigint = Option.mapOr(Option.map(Str.find(text, "l"), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}), 0, (index: number | bigint): number | bigint => {
-		return Usize.sub(index, 1, panicSite23);
+		return Usize.sub(index, 1, panicSite26);
 	});
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, end)), panicSite24)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(0, end)), panicSite27)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3926,9 +3948,9 @@ export function panicCaseInsideACharacter(): undefined {
 }
 export function panicCasePastTheEnd(): undefined {
 	const text: string = "abc";
-	const end: number | bigint = Usize.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite25);
+	const end: number | bigint = Usize.add(IntegerCrossing.wideHybrid(Str.len(text)), 1, panicSite28);
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeTo.new(end)), panicSite26)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(RangeTo.new(end)), panicSite29)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3948,10 +3970,10 @@ export function panicCaseStartAfterEnd(): undefined {
 	const text: string = "abcdef";
 	let start!: number | bigint;
 	let end!: number | bigint;
-	let patternValue: [number | bigint, number | bigint] = [Usize.sub(IntegerCrossing.wideHybrid(Str.len(text)), 2, panicSite27), 2] satisfies [number | bigint, number | bigint];
+	let patternValue: [number | bigint, number | bigint] = [Usize.sub(IntegerCrossing.wideHybrid(Str.len(text)), 2, panicSite30), 2] satisfies [number | bigint, number | bigint];
 	true && (start = patternValue[0], true) && (end = patternValue[1], true);
 	let v!: Arguments;
-	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start, end)), panicSite28)] satisfies [string];
+	const args: [string] = [Str.sliceRange(text, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start, end)), panicSite31)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3967,7 +3989,7 @@ export function panicCaseStartAfterEnd(): undefined {
 	print(v);
 	return;
 }
-function describe(bytes: number[] | SliceMut<number>): undefined {
+export function describe(bytes: number[] | SliceMut<number>): undefined {
 	let patternValue: ResultType<string, Utf8ErrorType> = Str.fromUtf8Str(bytes);
 	let matched: boolean = false;
 	let text!: string;
@@ -4115,7 +4137,7 @@ function describe(bytes: number[] | SliceMut<number>): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function utf8(): undefined {
+export function utf8(): undefined {
 	const cases2: (number[] | SliceMut<number>)[] = [
 		[],
 		[
@@ -4180,6 +4202,7 @@ function utf8(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4189,7 +4212,7 @@ function utf8(): undefined {
 	if (!matched && true && owned.ok && (text = owned.value, true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text.text), void 0, panicSite29)), text] satisfies [number | bigint, RustStringType];
+		const args: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(Iter.count(Str.chars(text.text), void 0, panicSite32)), text] satisfies [number | bigint, RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[1], RustString.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"owned ",
@@ -4238,7 +4261,7 @@ function utf8(): undefined {
 		print(v2);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue: ResultType<RustStringType, FromUtf8ErrorType> = RustString.fromUtf8(Vec.made([
 		111,
@@ -4250,6 +4273,7 @@ function utf8(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4339,7 +4363,7 @@ function utf8(): undefined {
 		print(v6);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const lossy: CowType<string, RustStringType> = RustString.fromUtf8Lossy([
 		97,
@@ -4462,6 +4486,7 @@ function utf8(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4539,11 +4564,265 @@ export function main(): undefined {
 	cases();
 	slicing();
 	utf8();
+	encoded();
 	return;
 }
-const pointed$[crate]_274031: {
+export function encoded(): undefined {
+	const repeat: number = 0;
+	let buffer: number[] = Array.from({ length: 4 }, () => {
+		return repeat;
+	});
+	loop: for (const item of [
+		"a",
+		"é",
+		"€",
+		"🦀"
+	] satisfies string[]) {
+		const character: string = item;
+		const s: string = character;
+		const slice: number[] = buffer;
+		const text: Ref<string> = Char.encodeUtf8(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
+		let v!: Arguments;
+		const args: [number | bigint, Ref<string>] = [IntegerCrossing.wideHybrid(Str.len(text.v)), text] satisfies [number | bigint, Ref<string>];
+		const args2: Argument[] = [Fmt.arg(args[1], RefRecord.fmt(Str.Display).fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			" "
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [number[]] = [buffer] satisfies [number[]];
+		const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let longer: number[] = Vec.made(Vec.fromElem(46, IntegerCrossing.narrowHybrid(6), U8.Clone), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const text2: Ref<string> = Char.encodeUtf8("q", Vec.indexMutRange(longer, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(2, Usize.MAX)), panicSite33));
+	const string_: Ref<string> = text2;
+	string_.v = Str.toAsciiUppercase(string_.v);
+	let v3!: Arguments;
+	const args5: [Ref<string>] = [text2] satisfies [Ref<string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], RefRecord.fmt(Str.Display).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", " "], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [longer] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let written: RustStringType = RustString.new();
+	const s2: Ref<RustStringType> = ref(() => {
+		return written;
+	}, (value: RustStringType) => {
+		written = value;
+	});
+	const repeat2: number = 0;
+	const slice2: number[] = Array.from({ length: 4 }, () => {
+		return repeat2;
+	});
+	const string_2: Ref<RustStringType> = s2;
+	string_2.v = RustString.pushStr(string_2.v, Char.encodeUtf8("ß", Vec.sliceMut(slice2, 0, Vec.len(slice2))).v);
+	let v5!: Arguments;
+	const args9: [RustStringType] = [written] satisfies [RustStringType];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let characters: TextIter<string> = Str.chars("aé🦀z");
+	let v6!: Arguments;
+	const args11: [string] = [Str.charsAsStr(characters)] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	Iter.next(characters);
+	Iter.nextBack(characters);
+	let v7!: Arguments;
+	const args13: [string, string] = [Str.charsAsStr(characters), Str.charsAsStr(Iter.cloneText<string>().clone(characters))] satisfies [string, string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Debug.fmt), Fmt.arg(args13[1], Str.Debug.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	loop2: while (true) {
+		if (Option.isSome(Iter.next(characters))) {} else {
+			break loop2;
+		}
+	}
+	let v8!: Arguments;
+	const args15: [string] = [Str.charsAsStr(characters)] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const value2: RustStringType = RustString.from("one");
+	const slice3: RustStringType[] | SliceMut<RustStringType> = Vec.fromRef(value2);
+	let v9!: Arguments;
+	const args17: [number | bigint, RustStringType[] | SliceMut<RustStringType>] = [IntegerCrossing.wideHybrid(Vec.len(slice3)), slice3] satisfies [number | bigint, RustStringType[] | SliceMut<RustStringType>];
+	const args18: Argument[] = [Fmt.arg(args17[1], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export function panicCaseEncodeIntoAShortBuffer(): undefined {
+	const repeat: number = 0;
+	let buffer: number[] = Array.from({ length: 1 }, () => {
+		return repeat;
+	});
+	let v!: Arguments;
+	const slice: number[] = buffer;
+	const args: [Ref<string>] = [Char.encodeUtf8("ß", Vec.sliceMut(slice, 0, Vec.len(slice)))] satisfies [Ref<string>];
+	const args2: Argument[] = [Fmt.arg(args[0], RefRecord.fmt(Str.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+const pointed$[crate]_291328: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:274031", pointed$[crate]_274031);
+Island.registerValue("[crate]:291328", pointed$[crate]_291328);

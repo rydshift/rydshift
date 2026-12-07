@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -18,7 +18,7 @@ extension crate {
         }
 
         public static func console(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (271 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (272 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func require(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.UInt {
@@ -26,14 +26,14 @@ extension crate {
         }
 
         public static func new(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (279 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (280 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func reserved() throws(RydshiftMirror.Panic) -> () {
             let eval: Swift.UInt32 = (2 as Swift.UInt32)
             let arguments: Swift.UInt32 = (3 as Swift.UInt32)
             let undefined: Swift.UInt32 = (5 as Swift.UInt32)
-            let window: crate.modules.Generator = crate.modules.Generator(value: try RydshiftMirror.Integer<Swift.UInt32>.add(eval, arguments, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (287 as Swift.UInt32), column: (16 as Swift.UInt32))))
+            let window: crate.modules.Generator = crate.modules.Generator(value: try RydshiftMirror.Integer<Swift.UInt32>.add(eval, arguments, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (288 as Swift.UInt32), column: (16 as Swift.UInt32))))
             let process: Swift.UInt32 = try crate.modules.console(undefined)
             let module: Swift.UInt = try crate.modules.require(RydshiftMirror.Str("module"))
             let this: Swift.Int32 = (3 as Swift.Int32)
@@ -55,7 +55,7 @@ extension crate {
             let x: Swift.Int32 = value_1.3
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.Int32, Swift.Bool, Swift.Bool, Swift.Double) = (try RydshiftMirror.Integer<Swift.Int32>.neg(try RydshiftMirror.Integer<Swift.Int32>.pow(x, (2 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (304 as Swift.UInt32), column: (9 as Swift.UInt32))), (!(flag && other)) || (number > (0 as Swift.Int32)), (number == (1 as Swift.Int32)) == flag, (Swift.Double(number) + (0.5 as Swift.Double)) * (2.0 as Swift.Double))
+                let args: (Swift.Int32, Swift.Bool, Swift.Bool, Swift.Double) = (try RydshiftMirror.Integer<Swift.Int32>.neg(try RydshiftMirror.Integer<Swift.Int32>.pow(x, (2 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (305 as Swift.UInt32), column: (9 as Swift.UInt32))), (!(flag && other)) || (number > (0 as Swift.Int32)), (number == (1 as Swift.Int32)) == flag, (Swift.Double(number) + (0.5 as Swift.Double)) * (2.0 as Swift.Double))
                 let value_3: Swift.Int32 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
@@ -81,7 +81,7 @@ extension crate {
             }
             do {
                 var value_10: RydshiftMirror.Arguments
-                let args_2: (Swift.UInt32, (Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32), Swift.Int32, Swift.Int32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt, Swift.Int32, Swift.Int32) = (window.value, (this, `class`, function, `var`, delete, typeof, yield, `await`), try RydshiftMirror.Integer<Swift.Int32>.add(_x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (315 as Swift.UInt32), column: (9 as Swift.UInt32))), try crate.modules.new((4 as Swift.Int32)), eval, arguments, undefined, process, module, x_1, x1)
+                let args_2: (Swift.UInt32, (Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32, Swift.Int32), Swift.Int32, Swift.Int32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt, Swift.Int32, Swift.Int32) = (window.value, (this, `class`, function, `var`, delete, typeof, yield, `await`), try RydshiftMirror.Integer<Swift.Int32>.add(_x, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (316 as Swift.UInt32), column: (9 as Swift.UInt32))), try crate.modules.new((4 as Swift.Int32)), eval, arguments, undefined, process, module, x_1, x1)
                 let value_11: Swift.UInt32 = args_2.4
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_11, formatter_4)
@@ -141,6 +141,14 @@ extension crate {
                 try RydshiftMirror.Io.print(value_10)
             }
             return
+        }
+
+        public struct Gauge {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -318,7 +326,7 @@ extension crate {
                 let value_49: crate.modules.utilities.math.detail.Label = temporary_4
                 let value_50: RydshiftMirror.Str = try crate.modules.kind_of(crate.modules.implementation.impl0.self, RydshiftMirror.NoGlue<crate.modules.model.Reading>.self)
                 let called_closure_19: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_47: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_47, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (375 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.Int32>.mul(value_47, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (388 as Swift.UInt32), column: (42 as Swift.UInt32)))
                 }
                 let value_48 = RydshiftMirror.Owning(called_closure_19, drop: nil)
                 let called_closure_20: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -390,7 +398,24 @@ extension crate {
                 try RydshiftMirror.Io.print(value_64)
             }
             try crate.modules.reserved()
+            do {
+                var value_68: RydshiftMirror.Arguments
+                let args_18: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.modules.Gauge.tripled(crate.modules.Gauge((5 as Swift.UInt32))))
+                let value_69: Swift.UInt32 = args_18._0
+                let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_28: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_69, formatter_28)
+                }
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_30)]
+                value_68 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_68)
+            }
             return
         }
+    }
+}
+
+extension crate.modules.Gauge {
+    public static func tripled(_ this: crate.modules.Gauge) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        return try RydshiftMirror.Integer<Swift.UInt32>.mul(this._0, crate.modules.__rydshift_impl0_7tripled_6factor.TIMES, at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (329 as Swift.UInt32), column: (9 as Swift.UInt32)))
     }
 }

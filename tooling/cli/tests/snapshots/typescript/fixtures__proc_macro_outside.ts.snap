@@ -1,0 +1,1105 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, ref, deref, Discriminant, Iter, Location, ProcMacro, TokenStream, ExpandError } from "@rydshift/mirror";
+import type { TokenStreamType, ExpandErrorType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/proc_macro_outside.rs", 72, 45);
+const panicSite1 = Location.at("tooling/fixtures/src/proc_macro_outside.rs", 31, 5);
+type Told = {
+	left: number;
+};
+export function next(self: Told): OptionType<TokenStreamType> {
+	let v!: Arguments;
+	const args: [number] = [self.left] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["next, ", " left\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const try_: OptionType<number> = U32.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const more: number = unwrapSome<number>(try_);
+	self.left = more;
+	return some(TokenStream.new());
+}
+export function sizeHint(self: Told, caller0: LocationType): [number | bigint, OptionType<number | bigint>] {
+	let v!: Arguments;
+	const args: [LocationType] = [caller0] satisfies [LocationType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["size_hint from ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const left: number | bigint = Result.unwrapOr(Usize.tryCast(self.left, "u32"), 18446744073709551615n);
+	return [left, some(left)] satisfies [number | bigint, OptionType<number | bigint>];
+}
+type Hinted<T> = {
+	lower: number | bigint;
+	items: undefined;
+};
+export function next2<T>(self: Hinted<T>, drop0?: (value: T) => void): OptionType<T> {
+	return null;
+}
+export function sizeHint2<T>(self: Hinted<T>, drop0?: (value: T) => void): [number | bigint, OptionType<number | bigint>] {
+	return [self.lower, null] satisfies [number | bigint, OptionType<number | bigint>];
+}
+function shown<T>(value: T, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [T] = [value] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v = Fmt.compose(["shown ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function streams(): undefined {
+	const stream: TokenStreamType = TokenStream.new();
+	let v!: Arguments;
+	const args: [boolean, TokenStreamType, TokenStreamType, TokenStreamType, TokenStreamType] = [
+		TokenStream.isEmpty(stream),
+		stream,
+		stream,
+		stream,
+		stream
+	] satisfies [boolean, TokenStreamType, TokenStreamType, TokenStreamType, TokenStreamType];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], TokenStream.Debug.fmt),
+		Fmt.arg(args[2], TokenStream.Display.fmt),
+		Fmt.arg(args[3], TokenStream.Display.fmt),
+		Fmt.arg(args[4], TokenStream.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"empty ",
+		": ",
+		" [",
+		"] [",
+		"] ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 4,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: true,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [TokenStreamType] = [TokenStream.Default.default()] satisfies [TokenStreamType];
+	const args4: Argument[] = [Fmt.arg(args3[0], TokenStream.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["default ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const cloned: TokenStreamType = TokenStream.Clone.clone(stream);
+	let v3!: Arguments;
+	const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(TokenStream.intoIter(cloned), void 0, panicSite0))] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", " trees\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let patternValue: ResultType<TokenStreamType, ExpandErrorType> = TokenStream.expandExpr(stream);
+	let matched: boolean = false;
+	let expanded!: TokenStreamType;
+	if (!matched && true && patternValue.ok && (expanded = patternValue.value, true)) {
+		matched = true;
+		let v4!: Arguments;
+		const args7: [TokenStreamType] = [expanded] satisfies [TokenStreamType];
+		const args8: Argument[] = [Fmt.arg(args7[0], TokenStream.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["expanded to ", "\n"], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let error!: ExpandErrorType;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		matched = true;
+		let v5!: Arguments;
+		const args9: [ExpandErrorType] = [error] satisfies [ExpandErrorType];
+		const args10: Argument[] = [Fmt.arg(args9[0], ExpandError.Debug.fmt), Fmt.arg(args9[0], ExpandError.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			": ",
+			" [",
+			"]\n"
+		], args10, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 30,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v5);
+	}
+	if (!matched) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	shown<TokenStreamType>(stream, TokenStream.Debug);
+	return;
+}
+function iterated(): undefined {
+	const collected: TokenStreamType = Iter.collectTokenStreams(Iter.fromRecordHybrid({ left: 2 } satisfies Told, {
+		next: (iterator: Told) => {
+			return next(iterator);
+		},
+		sizeHint: (iterator: Told, caller0?: LocationType) => {
+			return sizeHint(iterator, caller0 ?? panicSite1);
+		}
+	}));
+	let v!: Arguments;
+	const args: [TokenStreamType] = [collected] satisfies [TokenStreamType];
+	const args2: Argument[] = [Fmt.arg(args[0], TokenStream.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["collected ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let extended: TokenStreamType = TokenStream.new();
+	const s: Ref<TokenStreamType> = ref(() => {
+		return extended;
+	}, (value: TokenStreamType) => {
+		extended = value;
+	});
+	const iterable = {
+		intoIter: (value: Told) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Told) => {
+				return next(iterator);
+			},
+			sizeHint: (iterator: Told, caller0?: LocationType) => {
+				return sizeHint(iterator, caller0 ?? panicSite1);
+			}
+		}
+	};
+	TokenStream.extendStreams(s, Iter.fromRecordHybrid(iterable.intoIter({ left: 1 } satisfies Told), iterable.intoIter_0));
+	TokenStream.extendTrees(ref(() => {
+		return extended;
+	}, (value2: TokenStreamType) => {
+		extended = value2;
+	}), Vec.made(Vec.new(), {
+		size: 20,
+		align: 4,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 6n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "proc_macro::TokenTree",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Group",
+				value: 0
+			},
+			{
+				name: "Ident",
+				value: 1
+			},
+			{
+				name: "Punct",
+				value: 2
+			},
+			{
+				name: "Literal",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	}) satisfies never[]);
+	TokenStream.extendItems(ref(() => {
+		return extended;
+	}, (value3: TokenStreamType) => {
+		extended = value3;
+	}), Iter.empty<never>() satisfies ArrayIter<never>);
+	const s2: Ref<TokenStreamType> = ref(() => {
+		return extended;
+	}, (value4: TokenStreamType) => {
+		extended = value4;
+	});
+	const record = impl1<never>();
+	const iterable2 = {
+		intoIter: (value: Hinted<never>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Hinted<never>) => {
+				return Iter.own(record.next)(iterator);
+			},
+			sizeHint: (iterator: Hinted<never>) => {
+				return Iter.own(record.sizeHint)(iterator);
+			}
+		}
+	};
+	TokenStream.extendItems(s2, Iter.fromRecordHybrid(iterable2.intoIter({
+		lower: 3,
+		items: void 0
+	} satisfies Hinted<never>), iterable2.intoIter_0));
+	const fromTrees: TokenStreamType = Iter.collectTokenTrees(Vec.intoIter<never>(Vec.made(Vec.new(), {
+		size: 20,
+		align: 4,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 6n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "proc_macro::TokenTree",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Group",
+				value: 0
+			},
+			{
+				name: "Ident",
+				value: 1
+			},
+			{
+				name: "Punct",
+				value: 2
+			},
+			{
+				name: "Literal",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	}) satisfies never[]));
+	const iterable3 = {
+		intoIter: (value: TokenStreamType[]) => {
+			return Vec.intoIter<TokenStreamType>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<TokenStreamType>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<TokenStreamType>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	};
+	const fromStreams: TokenStreamType = Iter.collectTokenStreams(Iter.fromRecordHybrid(iterable3.intoIter(Vec.made([TokenStream.new(), TokenStream.new()] satisfies TokenStreamType[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "proc_macro::TokenStream",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), {
+		...iterable3.intoIter_0,
+		...{ nextBack: (iterator: ArrayIter<TokenStreamType>) => {
+			return Iter.nextBack(iterator);
+		} },
+		...{ len: (iterator: ArrayIter<TokenStreamType>) => {
+			return IntegerCrossing.wideHybrid(Iter.len(iterator));
+		} }
+	}));
+	let v2!: Arguments;
+	const args3: [TokenStreamType, TokenStreamType, TokenStreamType] = [
+		extended,
+		fromTrees,
+		fromStreams
+	] satisfies [TokenStreamType, TokenStreamType, TokenStreamType];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], TokenStream.Debug.fmt),
+		Fmt.arg(args3[1], TokenStream.Debug.fmt),
+		Fmt.arg(args3[2], TokenStream.Debug.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	return;
+}
+function enums(): undefined {
+	const delimiters: string[] = [
+		"Parenthesis",
+		"Brace",
+		"Bracket",
+		"None"
+	] satisfies string[];
+	loop: for (const item of delimiters.slice()) {
+		const delimiter: string = item;
+		let v!: Arguments;
+		const args: [boolean, string] = [{
+			...Str.PartialEq,
+			isEq: true
+		}.eq(delimiter, "Brace"), delimiter] satisfies [boolean, string];
+		const args2: Argument[] = [Fmt.arg(args[1], Fmt.DebugVariantName.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" [",
+			"] ",
+			"\n"
+		], args2, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 0,
+				fill: " ",
+				align: "right",
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: 12,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v);
+	}
+	const spacing: string = "Joint";
+	let v2!: Arguments;
+	const args3: [boolean, string] = [{
+		...Str.PartialEq,
+		isEq: true
+	}.eq(spacing, "Alone"), spacing] satisfies [boolean, string];
+	const args4: Argument[] = [Fmt.arg(args3[1], Fmt.DebugVariantName.fmt), Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: string;
+	let matched: boolean = false;
+	if (!matched && true && spacing === "Joint") {
+		matched = true;
+		v3 = "joint";
+	}
+	if (!matched && true && spacing === "Alone") {
+		matched = true;
+		v3 = "alone";
+	}
+	if (!matched) {
+		v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const named: string = v3;
+	let v4!: Arguments;
+	const args5: [string] = [named] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	shown<string>("Bracket", Fmt.DebugVariantName);
+	shown<OptionType<string>>(some("Alone"), Option.Debug(Fmt.DebugVariantName));
+	return;
+}
+function unmade(): undefined {
+	const trees: never[] = Vec.made(Vec.new(), {
+		size: 20,
+		align: 4,
+		niche: {
+			offset: 16,
+			bytes: 1,
+			start: 0n,
+			end: 6n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "proc_macro::TokenTree",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Group",
+				value: 0
+			},
+			{
+				name: "Ident",
+				value: 1
+			},
+			{
+				name: "Punct",
+				value: 2
+			},
+			{
+				name: "Literal",
+				value: 3
+			}
+		], Isize.Debug, Isize.Hash)
+	}) satisfies never[];
+	let v!: Arguments;
+	const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(trees)), IntegerCrossing.wideHybrid(Vec.capacity(trees))] satisfies [number | bigint, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" trees, room for ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const span: OptionType<never> = null;
+	let v2!: Arguments;
+	const args3: [boolean] = [Option.isNone(span)] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["no span: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [ProcMacro.isAvailable()] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["available: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	if (ProcMacro.isAvailable()) {
+		let v4!: never;
+		let patternValue: never = ProcMacro.bridge();
+		let matched: boolean = false;
+		if (!matched) {
+			v4 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const ident: never = v4;
+		shown<never>(ident, ProcMacro.Debug);
+	}
+	let patternValue2: OptionType<never> = Vec.first(trees);
+	let matched2: boolean = false;
+	if (!matched2 && true && patternValue2 === null) {
+		matched2 = true;
+		print(Fmt.compose(["no first tree\n"], [], []));
+	}
+	if (!matched2) {
+		panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v5!: Arguments;
+	const args7: [string[]] = [kinds(TokenStream.new())] satisfies [string[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", " kinds\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+function kinds(stream: TokenStreamType): string[] {
+	return Iter.collectVec(Iter.map(TokenStream.intoIter(stream), (tree: never): string => {
+		let matched: boolean = false;
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	streams();
+	iterated();
+	enums();
+	unmade();
+	return;
+}
+export function panicCaseSpanOutsideAMacro(): undefined {
+	const span: never = ProcMacro.bridge();
+	let v!: Arguments;
+	const args: [never] = [span] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseParseAStream(): undefined {
+	const parsed: ResultType<TokenStreamType, never> = TokenStream.FromStr.fromStr("a + b");
+	let v!: Arguments;
+	const args: [boolean] = [Result.isOk(parsed)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseParseALiteral(): undefined {
+	const parsed: ResultType<never, never> = ProcMacro.FromStr.fromStr("7u8");
+	let v!: Arguments;
+	const args: [boolean] = [Result.isOk(parsed)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCasePunctuationOfALetter(): undefined {
+	const punct: never = ProcMacro.punctNew("a", "Alone");
+	let v!: Arguments;
+	const args: [never] = [punct] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCasePunctuationOutsideAMacro(): undefined {
+	const punct: never = ProcMacro.punctNew("+", "Joint");
+	let v!: Arguments;
+	const args: [never] = [punct] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseInfiniteLiteral(): undefined {
+	const literal: never = ProcMacro.f64Suffixed(-Infinity);
+	let v!: Arguments;
+	const args: [never] = [literal] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseNanLiteral(): undefined {
+	const literal: never = ProcMacro.f32Unsuffixed(Number.NaN);
+	let v!: Arguments;
+	const args: [never] = [literal] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseFloatLiteralOutsideAMacro(): undefined {
+	const literal: never = ProcMacro.f32Suffixed(1.5);
+	let v!: Arguments;
+	const args: [never] = [literal] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseIntegerLiteralOutsideAMacro(): undefined {
+	const literal: never = ProcMacro.bridge(7);
+	let v!: Arguments;
+	const args: [never] = [literal] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseStringLiteralOutsideAMacro(): undefined {
+	const literal: never = ProcMacro.bridge("text");
+	let v!: Arguments;
+	const args: [never] = [literal] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseGroupOutsideAMacro(): undefined {
+	const group: never = ProcMacro.bridge("Brace", TokenStream.new());
+	let v!: Arguments;
+	const args: [never] = [group] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseTreeOfAGroupOutsideAMacro(): undefined {
+	let v!: never;
+	let patternValue: never = ProcMacro.bridge("Parenthesis", TokenStream.new());
+	let matched: boolean = false;
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const tree: never = v;
+	let v2!: Arguments;
+	const args: [never] = [tree] satisfies [never];
+	const args2: Argument[] = [Fmt.arg(args[0], ProcMacro.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function panicCaseHintNoBufferHolds(): undefined {
+	let stream: TokenStreamType = TokenStream.new();
+	const s: Ref<TokenStreamType> = ref(() => {
+		return stream;
+	}, (value: TokenStreamType) => {
+		stream = value;
+	});
+	const record = impl1<never>();
+	const iterable = {
+		intoIter: (value: Hinted<never>) => {
+			return value;
+		},
+		intoIter_0: {
+			next: (iterator: Hinted<never>) => {
+				return Iter.own(record.next)(iterator);
+			},
+			sizeHint: (iterator: Hinted<never>) => {
+				return Iter.own(record.sizeHint)(iterator);
+			}
+		}
+	};
+	TokenStream.extendTrees(s, Iter.fromRecordHybrid(iterable.intoIter({
+		lower: 18446744073709551615n,
+		items: void 0
+	} satisfies Hinted<never>), iterable.intoIter_0));
+	let v!: Arguments;
+	const args: [TokenStreamType] = [stream] satisfies [TokenStreamType];
+	const args2: Argument[] = [Fmt.arg(args[0], TokenStream.Debug.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = {
+	next: (arg0: Told | Ref<Told>): OptionType<TokenStreamType> => {
+		return next(deref(arg0));
+	},
+	sizeHint: (arg0: Told, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
+		return sizeHint(arg0, caller0 ?? panicSite1);
+	}
+};
+export function impl1<T>(drop0?: (value: T) => void): {
+	readonly next: (iterator: Hinted<T>, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: Hinted<T>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Hinted<T>, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Hinted<T>, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: Hinted<T>, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: Hinted<T>, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: Hinted<T>, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: Hinted<T>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+} {
+	const record2 = {
+		next: (arg0: Hinted<T> | Ref<Hinted<T>>): OptionType<T> => {
+			return next2<T>(deref(arg0), drop0);
+		},
+		sizeHint: (arg0: Hinted<T>, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
+			return sizeHint2<T>(arg0, drop0);
+		},
+		Item_drop: drop0
+	};
+	return record2;
+}

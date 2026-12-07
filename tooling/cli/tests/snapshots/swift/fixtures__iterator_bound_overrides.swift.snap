@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -306,19 +306,21 @@ extension crate {
             }
 
             public static func tryForEach<R>(_ this: inout crate.iterator_bound_overrides.Countdown, _ f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<(), R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<(), R> {
-                do {
-                    var value: RydshiftMirror.Arguments
-                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
-                    let value_1: Swift.UInt32 = args._0
-                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                return try withoutActuallyEscaping(f, do: { (f: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<(), R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<(), R> in
+                    do {
+                        var value: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                        let value_1: Swift.UInt32 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own try_for_each "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
                     }
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
-                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("own try_for_each "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                    try RydshiftMirror.Io.print(value)
-                }
-                let value_2 = f
-                return try value_2(this._0)
+                    let value_2 = f
+                    return try value_2(this._0)
+                })
             }
 
             public static func partition<B, Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.ExtendWitness, DropB: RydshiftMirror.DropGlue>(_ param0: crate.iterator_bound_overrides.Countdown, _ param1: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> (B, B) where Witness3.Value == B, Witness4.Value == B, Witness4.A == Swift.UInt32, DropB.Value == B {
@@ -812,31 +814,33 @@ extension crate {
             }
 
             public static func tryFold<B, R>(_ this: inout crate.iterator_bound_overrides.Stepped, _ `init`: B, _ f: (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_fold\n")))
-                var accumulated: B = `init`
-                block: while true {
-                    block_1: do {
-                        block_2: do {
-                            let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
-                            if !(value != nil) {
-                                break block_2
-                            }
-                            let item: Swift.UInt32 = value!
-                            do {
-                                let value_1 = f
-                                let value_2: RydshiftMirror.Flow<B, R> = try value_1(accumulated, item)
-                                if case .stop(let stop) = value_2 {
-                                    return .stop(stop)
+                return try withoutActuallyEscaping(f, do: { (f: @escaping (B, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<B, R> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_fold\n")))
+                    var accumulated: B = `init`
+                    block: while true {
+                        block_1: do {
+                            block_2: do {
+                                let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
+                                if !(value != nil) {
+                                    break block_2
                                 }
-                                let value_3: B = value_2.proceeded!
-                                accumulated = value_3
+                                let item: Swift.UInt32 = value!
+                                do {
+                                    let value_1 = f
+                                    let value_2: RydshiftMirror.Flow<B, R> = try value_1(accumulated, item)
+                                    if case .stop(let stop) = value_2 {
+                                        return .stop(stop)
+                                    }
+                                    let value_3: B = value_2.proceeded!
+                                    accumulated = value_3
+                                }
+                                break block_1
                             }
-                            break block_1
+                            break block
                         }
-                        break block
                     }
-                }
-                return RydshiftMirror.Flow<B, R>.proceed(accumulated)
+                    return RydshiftMirror.Flow<B, R>.proceed(accumulated)
+                })
             }
 
             public static func tryFind<R>(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Stepped>, _ f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Bool, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> {
@@ -844,29 +848,31 @@ extension crate {
             }
 
             public static func tryFind<R>(_ this: inout crate.iterator_bound_overrides.Stepped, _ f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Bool, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_find\n")))
-                block: while true {
-                    block_1: do {
-                        block_2: do {
-                            let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
-                            if !(value != nil) {
-                                break block_2
+                return try withoutActuallyEscaping(f, do: { (f: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Bool, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_find\n")))
+                    block: while true {
+                        block_1: do {
+                            block_2: do {
+                                let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
+                                if !(value != nil) {
+                                    break block_2
+                                }
+                                let item: Swift.UInt32 = value!
+                                let value_1 = f
+                                let value_2: RydshiftMirror.Flow<Swift.Bool, R> = try value_1(item)
+                                if case .stop(let stop) = value_2 {
+                                    return .stop(stop)
+                                }
+                                if value_2.proceeded! {
+                                    return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.`some`(item))
+                                }
+                                break block_1
                             }
-                            let item: Swift.UInt32 = value!
-                            let value_1 = f
-                            let value_2: RydshiftMirror.Flow<Swift.Bool, R> = try value_1(item)
-                            if case .stop(let stop) = value_2 {
-                                return .stop(stop)
-                            }
-                            if value_2.proceeded! {
-                                return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.`some`(item))
-                            }
-                            break block_1
+                            break block
                         }
-                        break block
                     }
-                }
-                return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.none)
+                    return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.none)
+                })
             }
 
             public static func tryReduce<R>(_ this: RydshiftMirror.MutRef<crate.iterator_bound_overrides.Stepped>, _ f: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.UInt32, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> {
@@ -874,35 +880,37 @@ extension crate {
             }
 
             public static func tryReduce<R>(_ this: inout crate.iterator_bound_overrides.Stepped, _ f: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.UInt32, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> {
-                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_reduce\n")))
-                let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
-                if !(value != nil) {
-                    return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.none)
-                }
-                var accumulated: Swift.UInt32 = value!
-                block: while true {
-                    block_1: do {
-                        block_2: do {
-                            let value_1: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
-                            if !(value_1 != nil) {
-                                break block_2
-                            }
-                            let item: Swift.UInt32 = value_1!
-                            do {
-                                let value_2 = f
-                                let value_3: RydshiftMirror.Flow<Swift.UInt32, R> = try value_2(accumulated, item)
-                                if case .stop(let stop) = value_3 {
-                                    return .stop(stop)
-                                }
-                                let value_4: Swift.UInt32 = value_3.proceeded!
-                                accumulated = value_4
-                            }
-                            break block_1
-                        }
-                        break block
+                return try withoutActuallyEscaping(f, do: { (f: @escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.UInt32, R>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R> in
+                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("own try_reduce\n")))
+                    let value: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
+                    if !(value != nil) {
+                        return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.none)
                     }
-                }
-                return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.`some`(accumulated))
+                    var accumulated: Swift.UInt32 = value!
+                    block: while true {
+                        block_1: do {
+                            block_2: do {
+                                let value_1: Swift.Optional<Swift.UInt32> = try crate.iterator_bound_overrides.impl3.next(&this)
+                                if !(value_1 != nil) {
+                                    break block_2
+                                }
+                                let item: Swift.UInt32 = value_1!
+                                do {
+                                    let value_2 = f
+                                    let value_3: RydshiftMirror.Flow<Swift.UInt32, R> = try value_2(accumulated, item)
+                                    if case .stop(let stop) = value_3 {
+                                        return .stop(stop)
+                                    }
+                                    let value_4: Swift.UInt32 = value_3.proceeded!
+                                    accumulated = value_4
+                                }
+                                break block_1
+                            }
+                            break block
+                        }
+                    }
+                    return RydshiftMirror.Flow<Swift.Optional<Swift.UInt32>, R>.proceed(Swift.Optional<Swift.UInt32>.`some`(accumulated))
+                })
             }
         }
 
@@ -3829,6 +3837,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

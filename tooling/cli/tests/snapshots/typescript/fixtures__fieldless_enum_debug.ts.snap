@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { IntegerCrossing, Fmt, Formatter, print, panicLiteral, Tuple } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
 type Pair = "Left" | "Right";
-export function fmt(self: Pair, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Left") {
@@ -26,8 +26,8 @@ export function clone(self: Pair): Pair {
 	return self;
 }
 type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
-export function fmt2(self: Weekday, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt2(self: Weekday, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && self === "Sunday") {
@@ -67,8 +67,8 @@ export function clone2(self: Weekday): Weekday {
 	return self;
 }
 type Named = "Ä" | "Ünïcode" | "Ascii";
-export function fmt3(self: Named, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt3(self: Named, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Ä") {
@@ -245,28 +245,28 @@ export function main(): undefined {
 	print(v4);
 	return;
 }
-export const impl0 = { fmt: (arg0: Pair, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Pair, _at?: Location) => {
+export const impl2 = { clone: (arg0: Pair, _at?: LocationType): Pair => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Pair): Pair => {
 	return value;
 } };
-export const impl4 = { fmt: (arg0: Weekday, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Weekday, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl6 = { clone: (arg0: Weekday, _at?: Location) => {
+export const impl6 = { clone: (arg0: Weekday, _at?: LocationType): Weekday => {
 	return clone2(arg0);
 } };
 export const impl7 = { clone: (value: Weekday): Weekday => {
 	return value;
 } };
-export const impl8 = { fmt: (arg0: Named, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Named, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl10 = { clone: (arg0: Named, _at?: Location) => {
+export const impl10 = { clone: (arg0: Named, _at?: LocationType): Named => {
 	return clone3(arg0);
 } };
 export const impl11 = { clone: (value: Named): Named => {

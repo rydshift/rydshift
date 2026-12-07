@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/testground/src/operator_objects.rs", 84,
 const panicSite5 = Location.at("tooling/testground/src/operator_objects.rs", 85, 27);
 const panicSite6 = Location.at("tooling/testground/src/operator_objects.rs", 54, 5);
 const panicSite7 = Location.at("tooling/testground/src/operator_objects.rs", 60, 5);
-type Score = {
+export type Score = {
 	0: number;
 };
 export function fmt(self: Score, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -35,7 +35,7 @@ export function addAssign(self: Score, other: number): undefined {
 	self[0] = U32.add(self[0], value, panicSite1);
 	return;
 }
-type Holder = {
+export type Holder = {
 	0: RustStringType;
 };
 export function deref(self: Holder): RustStringType {
@@ -51,7 +51,7 @@ export function derefMut(self: Holder): Ref<RustStringType> {
 	});
 	return v;
 }
-type Backwards = {
+export type Backwards = {
 	0: number[];
 };
 export function index(self: Backwards, index2: number | bigint, caller0: LocationType): number {
@@ -63,7 +63,7 @@ export function indexMut(self: Backwards, index2: number | bigint, caller0: Loca
 	v = Vec.indexMut(self[0], Usize.sub(last, index2, caller0), caller0);
 	return v;
 }
-function compared(equal: DynType<({
+export function compared(equal: DynType<({
 	"eq"(left: unknown, right: number, at?: LocationType): boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -74,7 +74,7 @@ function compared(equal: DynType<({
 		readonly isEq?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, ordered: DynType<{
@@ -89,7 +89,7 @@ function compared(equal: DynType<({
 		readonly isEq?: boolean | undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -107,7 +107,7 @@ function compared(equal: DynType<({
 					readonly isEq?: boolean | undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>) => {
@@ -127,7 +127,7 @@ function compared(equal: DynType<({
 					readonly isEq?: boolean | undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>) => {
@@ -147,7 +147,7 @@ function compared(equal: DynType<({
 				readonly isEq?: boolean | undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -214,7 +214,7 @@ function compared(equal: DynType<({
 				readonly isEq?: boolean | undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -232,7 +232,7 @@ function compared(equal: DynType<({
 				readonly isEq?: boolean | undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -250,7 +250,7 @@ function compared(equal: DynType<({
 				readonly isEq?: boolean | undefined;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
@@ -305,14 +305,14 @@ function compared(equal: DynType<({
 	print(v2);
 	return;
 }
-function dereferenced(held: DynType<{
+export function dereferenced(held: DynType<{
 	"deref"(left: unknown): RustStringType;
 } & {
 	readonly Deref: {
 		"deref"(left: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, changed: DynType<{
@@ -325,7 +325,7 @@ function dereferenced(held: DynType<{
 		"deref"(left: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -337,7 +337,7 @@ function dereferenced(held: DynType<{
 			"deref"(left: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -349,7 +349,7 @@ function dereferenced(held: DynType<{
 			"deref"(left: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -392,7 +392,7 @@ function dereferenced(held: DynType<{
 			"deref"(left: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -410,7 +410,7 @@ function dereferenced(held: DynType<{
 			"deref"(left: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -431,14 +431,14 @@ function dereferenced(held: DynType<{
 	print(v2);
 	return;
 }
-function indexed(values: DynType<{
+export function indexed(values: DynType<{
 	"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 } & {
 	readonly Index: {
 		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, changed: DynType<{
@@ -451,7 +451,7 @@ function indexed(values: DynType<{
 		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -463,7 +463,7 @@ function indexed(values: DynType<{
 			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -475,7 +475,7 @@ function indexed(values: DynType<{
 			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -518,7 +518,7 @@ function indexed(values: DynType<{
 			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -535,7 +535,7 @@ function indexed(values: DynType<{
 			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
@@ -556,14 +556,14 @@ function indexed(values: DynType<{
 	print(v2);
 	return;
 }
-function assigned(sum: DynType<{
+export function assigned(sum: DynType<{
 	"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 } & {
 	readonly AddAssign: {
 		"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, product: DynType<{
@@ -573,7 +573,7 @@ function assigned(sum: DynType<{
 		"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -584,7 +584,7 @@ function assigned(sum: DynType<{
 			"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>, right: number) => {
@@ -597,7 +597,7 @@ function assigned(sum: DynType<{
 			"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>, right: bigint) => {
@@ -622,7 +622,7 @@ export function main(): undefined {
 			readonly isEq?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -632,6 +632,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::operator_objects::Score",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -649,6 +650,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::operator_objects::Score",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -677,7 +679,7 @@ export function main(): undefined {
 			readonly isEq?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -687,6 +689,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -705,6 +708,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -734,7 +738,7 @@ export function main(): undefined {
 			readonly isEq?: boolean | undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -744,6 +748,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::operator_objects::Score",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -769,7 +774,7 @@ export function main(): undefined {
 						readonly isEq?: boolean | undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>) => {
@@ -800,7 +805,7 @@ export function main(): undefined {
 					"deref"(left: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -816,6 +821,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::operator_objects::Holder",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -839,6 +845,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::operator_objects::Holder",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -875,7 +882,7 @@ export function main(): undefined {
 					"deref"(left: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -891,6 +898,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::boxed::Box<alloc::string::String>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -919,6 +927,7 @@ export function main(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::boxed::Box<alloc::string::String>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -954,6 +963,7 @@ export function main(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -967,6 +977,7 @@ export function main(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -979,7 +990,7 @@ export function main(): undefined {
 					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -995,6 +1006,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::operator_objects::Backwards",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1018,6 +1030,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::operator_objects::Backwards",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1048,6 +1061,7 @@ export function main(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1062,7 +1076,7 @@ export function main(): undefined {
 					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -1071,6 +1085,7 @@ export function main(): undefined {
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1086,6 +1101,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::vec::Vec<u8>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1111,6 +1127,7 @@ export function main(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::vec::Vec<u8>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1148,7 +1165,7 @@ export function main(): undefined {
 					"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -1158,6 +1175,7 @@ export function main(): undefined {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "testground::operator_objects::Score",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1179,6 +1197,7 @@ export function main(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i64",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1198,7 +1217,7 @@ export function main(): undefined {
 					"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = Dyn.lent(ref(() => {
@@ -1210,6 +1229,7 @@ export function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1230,6 +1250,7 @@ export function main(): undefined {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i64",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

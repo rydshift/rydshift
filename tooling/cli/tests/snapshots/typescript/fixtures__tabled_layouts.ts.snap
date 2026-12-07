@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, unwrapSome, unwinding, TypeId, Discriminant, Layouts, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Arguments, Argument, SortLayout } from "@rydshift/mirror";
+import type { DynBound, OptionType, Arguments, Argument, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/tabled_layouts.rs", 57, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/tabled_layouts.rs", 57, 59);
 const panicSite2 = Location.at("tooling/fixtures/src/tabled_layouts.rs", 95, 28);
@@ -27,7 +27,7 @@ function dropGlue1<U>(value: [number, U, bigint], drop0?: (value: U) => void): v
 		}
 	}
 }
-function dropGlue2<U>(value: Option<U>, drop0?: (value: U) => void): void {
+function dropGlue2<U>(value: OptionType<U>, drop0?: (value: U) => void): void {
 	if (value !== null) {
 		{
 			const dropped2 = unwrapSome(value) as U;
@@ -37,6 +37,30 @@ function dropGlue2<U>(value: Option<U>, drop0?: (value: U) => void): void {
 		}
 	}
 }
+export type PairRecord<
+	Self,
+	U,
+	Associated0
+> = {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type PairObjectRecord<
+	Self,
+	U,
+	Associated0
+> = {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type GatherRecord<
+	Self,
+	Associated0
+> = {
+	"gather"<
+		U,
+		Associated1 = unknown
+	>(arg0: Self, dictionary3: DynBound<Associated0, PairObjectRecord<Associated0, U, Associated1>, PairRecord<Associated0, U, Associated1>>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): RustStringType;
+	readonly Inner_drop?: ((value: Associated0) => void) | undefined;
+};
 export type Holder<T> = {
 	0: T;
 };
@@ -44,15 +68,13 @@ export function gather<
 	T,
 	U,
 	Associated0 = unknown
->(self: Holder<T>, dictionary2: {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): RustString {
+>(self: Holder<T>, dictionary2: PairRecord<T, U, Associated0>, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): RustStringType {
 	let grown: Associated0[] = Vec.made(Vec.new(), layout0) satisfies Associated0[];
 	{
 		let unwound = false;
 		try {
 			Vec.reserve(grown, 3, layout0);
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [number | bigint, boolean, number | bigint] = [
 				layout0.size,
@@ -127,17 +149,7 @@ function through<
 	Associated0 = unknown,
 	Associated1 = unknown,
 	Associated2 = unknown
->(gathered: G, dictionary1: {
-	"gather"<
-		U,
-		Associated3 = unknown
-	>(arg0: G, dictionary3: DynBound<Associated2, {
-		readonly Out_drop?: ((value: Associated3) => void) | undefined;
-	}, {
-		readonly Out_drop?: ((value: Associated3) => void) | undefined;
-	}>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString;
-	readonly Inner_drop?: ((value: Associated2) => void) | undefined;
-}, dictionary2: DynBound<Associated2, {
+>(gathered: G, dictionary1: GatherRecord<G, Associated2>, dictionary2: DynBound<Associated2, {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 }, {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
@@ -145,14 +157,15 @@ function through<
 	readonly Out_drop?: ((value: Associated1) => void) | undefined;
 }, {
 	readonly Out_drop?: ((value: Associated1) => void) | undefined;
-}>, drop0?: (value: G) => void): RustString {
-	let v!: RustString;
+}>, drop0?: (value: G) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, RustString] = [dictionary1.gather(gathered, dictionary2, {
+	const args: [RustStringType, RustStringType] = [dictionary1.gather(gathered, dictionary2, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -161,10 +174,11 @@ function through<
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, panicSite1)] satisfies [RustString, RustString];
+	}, panicSite1)] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -194,12 +208,36 @@ function through<
 	v = RustString.format(v2);
 	return v;
 }
+export type LaneRecord<
+	Self,
+	Associated0
+> = {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LaneObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LanesRecord<
+	Self,
+	Associated0
+> = {
+	"lanes"<Associated1 = unknown>(arg0: Self, N: number | bigint, dictionary2: DynBound<Associated0, LaneObjectRecord<Associated0, Associated1>, LaneRecord<Associated0, Associated1>>, required0: SortLayout, caller0?: LocationType): number | bigint;
+	readonly Inner_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LanesObjectRecord<
+	Self,
+	Associated0
+> = {
+	"lanes"<Associated1 = unknown>(arg0: Self, N: number | bigint, dictionary2: DynBound<Associated0, LaneObjectRecord<Associated0, Associated1>, LaneRecord<Associated0, Associated1>>, required0: SortLayout, caller0?: LocationType): number | bigint;
+	readonly Inner_drop?: ((value: Associated0) => void) | undefined;
+};
 export function lanes<
 	T,
 	Associated0 = unknown
->(self: Holder<T>, N: number | bigint, dictionary1: {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+>(self: Holder<T>, N: number | bigint, dictionary1: LaneRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return layout0.size;
 }
 function laned<
@@ -207,29 +245,15 @@ function laned<
 	Associated0 = unknown,
 	Associated1 = unknown,
 	Associated2 = unknown
->(laned2: L, dictionary1: {
-	"lanes"<Associated3 = unknown>(arg0: L, N: number | bigint, dictionary2: DynBound<Associated2, {
-		readonly Out_drop?: ((value: Associated3) => void) | undefined;
-	}, {
-		readonly Out_drop?: ((value: Associated3) => void) | undefined;
-	}>, required0: SortLayout, caller0?: Location): number | bigint;
-	readonly Inner_drop?: ((value: Associated2) => void) | undefined;
-}, dictionary2: DynBound<Associated2, {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
-}, {
-	readonly Out_drop?: ((value: Associated0) => void) | undefined;
-}>, dictionary3: DynBound<Associated2, {
-	readonly Out_drop?: ((value: Associated1) => void) | undefined;
-}, {
-	readonly Out_drop?: ((value: Associated1) => void) | undefined;
-}>, drop0?: (value: L) => void): RustString {
-	let v!: RustString;
+>(laned2: L, dictionary1: LanesRecord<L, Associated2>, dictionary2: DynBound<Associated2, LaneObjectRecord<Associated2, Associated0>, LaneRecord<Associated2, Associated0>>, dictionary3: DynBound<Associated2, LaneObjectRecord<Associated2, Associated1>, LaneRecord<Associated2, Associated1>>, drop0?: (value: L) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, number | bigint] = [dictionary1.lanes(laned2, 3, dictionary2, {
 		size: 0,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[(); 3]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -238,6 +262,7 @@ function laned<
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[(); 5]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -273,15 +298,16 @@ function laned<
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [gather<number, number, [number, number, bigint]>({ 0: 1 } satisfies Holder<number>, impl0<number>(), {
+	const args: [RustStringType] = [gather<number, number, [number, number, bigint]>({ 0: 1 } satisfies Holder<number>, impl0<number>(), {
 		size: 16,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u16, u32, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -296,15 +322,16 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [through<Holder<number>, [number, number, bigint], [number, number, bigint], number>({ 0: 1 } satisfies Holder<number>, impl2<number>({
+	const args3: [RustStringType] = [through<Holder<number>, [number, number, bigint], [number, number, bigint], number>({ 0: 1 } satisfies Holder<number>, impl2<number>({
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl0<number>(), impl0<number>())] satisfies [RustString];
+	}), impl0<number>(), impl0<number>())] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -319,15 +346,16 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [through<Holder<number>, Option<number>, Option<number>, number>({ 0: 2 } satisfies Holder<number>, impl2<number>({
+	const args5: [RustStringType] = [through<Holder<number>, OptionType<number>, OptionType<number>, number>({ 0: 2 } satisfies Holder<number>, impl2<number>({
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl1<number>(), impl1<number>())] satisfies [RustString];
+	}), impl1<number>(), impl1<number>())] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -342,11 +370,12 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString, RustString] = [laned<Holder<number>, number[], number[], number>({ 0: 1 } satisfies Holder<number>, impl5<number>({
+	const args7: [RustStringType, RustStringType] = [laned<Holder<number>, number[], number[], number>({ 0: 1 } satisfies Holder<number>, impl5<number>({
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -355,10 +384,11 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl4(3), impl4(5))] satisfies [RustString, RustString];
+	}), impl4(3), impl4(5))] satisfies [RustStringType, RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -397,9 +427,9 @@ export function impl0<U>(drop0?: (value: U) => void): {
 	return record;
 }
 export function impl1<U>(drop0?: (value: U) => void): {
-	readonly Out_drop?: ((value: Option<U>) => void) | undefined;
+	readonly Out_drop?: ((value: OptionType<U>) => void) | undefined;
 } {
-	const record2 = { Out_drop: (value: Option<U>): void => {
+	const record2 = { Out_drop: (value: OptionType<U>): void => {
 		dropGlue2(value, drop0);
 	} };
 	return record2;
@@ -408,20 +438,14 @@ export function impl2<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 	"gather"<
 		U,
 		Associated0 = unknown
-	>(arg0: Holder<T>, dictionary3: DynBound<T, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
-	}, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
-	}>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString;
+	>(arg0: Holder<T>, dictionary3: DynBound<T, PairObjectRecord<T, U, Associated0>, PairRecord<T, U, Associated0>>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): RustStringType;
 	readonly Inner_drop?: ((value: T) => void) | undefined;
 } {
 	const record3 = {
 		gather: <
 			U,
 			Associated0 = unknown
-		>(arg0: Holder<T>, dictionary2: {
-			readonly Out_drop?: ((value: Associated0) => void) | undefined;
-		}, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): RustString => {
+		>(arg0: Holder<T>, dictionary2: PairRecord<T, U, Associated0>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): RustStringType => {
 			return gather(arg0, dictionary2, Layouts.tabled("[identity]", [layout0, required0]), drop0, drop1);
 		},
 		Inner_drop: drop0
@@ -441,17 +465,11 @@ export function impl4(N: number | bigint): {
 	return record5;
 }
 export function impl5<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"lanes"<Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary2: DynBound<T, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
-	}, {
-		readonly Out_drop?: ((value: Associated0) => void) | undefined;
-	}>, required0: SortLayout, caller0?: Location): number | bigint;
+	"lanes"<Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary2: DynBound<T, LaneObjectRecord<T, Associated0>, LaneRecord<T, Associated0>>, required0: SortLayout, caller0?: LocationType): number | bigint;
 	readonly Inner_drop?: ((value: T) => void) | undefined;
 } {
 	const record6 = {
-		lanes: <Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary1: {
-			readonly Out_drop?: ((value: Associated0) => void) | undefined;
-		}, required0: SortLayout, caller0?: Location): number | bigint => {
+		lanes: <Associated0 = unknown>(arg0: Holder<T>, N: number | bigint, dictionary1: LaneRecord<T, Associated0>, required0: SortLayout, caller0?: LocationType): number | bigint => {
 			return lanes<T, Associated0>(arg0, N, dictionary1, Layouts.tabled("[identity]", [layout0, required0]), drop0);
 		},
 		Inner_drop: drop0

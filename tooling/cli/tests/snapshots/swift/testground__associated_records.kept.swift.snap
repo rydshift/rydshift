@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -217,51 +217,51 @@ extension crate.associated_records {
         public protocol Sounding {
             associatedtype Value
 
-            associatedtype _Associated500_Part
+            associatedtype _Associated571_Part
 
-            associatedtype _Associated500_PartBound0: RydshiftMirror.DebugWitness where _Associated500_PartBound0.Value == Self._Associated500_Part
+            associatedtype _Associated571_PartBound0: RydshiftMirror.DebugWitness where _Associated571_PartBound0.Value == Self._Associated571_Part
 
-            associatedtype _Associated500_PartBound1: RydshiftMirror.CloneWitness where _Associated500_PartBound1.Value == Self._Associated500_Part
+            associatedtype _Associated571_PartBound1: RydshiftMirror.CloneWitness where _Associated571_PartBound1.Value == Self._Associated571_Part
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
-            static func _drop_Associated500_Part(_ param0: _Associated500_Part) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated571_Part(_ param0: _Associated571_Part) throws(RydshiftMirror.Panic) -> ()
 
-            static func noisy(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated500_Part>
+            static func noisy(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated571_Part>
 
-            static func quieted(_ param0: Value, _ param1: crate.associated_records.kept.Noisy<Self._Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8
+            static func quieted(_ param0: Value, _ param1: crate.associated_records.kept.Noisy<Self._Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8
 
-            static func held(_ param0: Value, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated500_Part>
+            static func held(_ param0: Value, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated571_Part>
 
-            static func signal(_ param0: Value, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated500_Part>
+            static func signal(_ param0: Value, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated571_Part>
 
-            static func heard(_ param0: Value, _ param1: crate.associated_records.kept.Signal<Self._Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool
+            static func heard(_ param0: Value, _ param1: crate.associated_records.kept.Signal<Self._Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool
         }
 
-        public enum Sounding__Associated500_Part_Glue<Witness: Sounding>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated500_Part
+        public enum Sounding__Associated571_Part_Glue<Witness: Sounding>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated571_Part
 
-            public static func drop(_ value: Witness._Associated500_Part) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated500_Part(value)
+            public static func drop(_ value: Witness._Associated571_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated571_Part(value)
             }
         }
 
-        public protocol Object_Sounding<_Associated500_Part>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated500_Part
+        public protocol Object_Sounding<_Associated571_Part>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated571_Part
 
-            associatedtype _Associated500_PartBound0: RydshiftMirror.DebugWitness where _Associated500_PartBound0.Value == _Associated500_Part
+            associatedtype _Associated571_PartBound0: RydshiftMirror.DebugWitness where _Associated571_PartBound0.Value == _Associated571_Part
 
-            associatedtype _Associated500_PartBound1: RydshiftMirror.CloneWitness where _Associated500_PartBound1.Value == _Associated500_Part
+            associatedtype _Associated571_PartBound1: RydshiftMirror.CloneWitness where _Associated571_PartBound1.Value == _Associated571_Part
 
-            func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated500_Part>
+            func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated571_Part>
 
-            func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8
+            func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8
 
-            func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated500_Part>
+            func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated571_Part>
 
-            func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated500_Part>
+            func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated571_Part>
 
-            func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool
+            func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -284,29 +284,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated500_Part = ObjectImplWitness._Associated500_Part
+                public typealias _Associated571_Part = ObjectImplWitness._Associated571_Part
 
-                public typealias _Associated500_PartBound0 = ObjectImplWitness._Associated500_PartBound0
+                public typealias _Associated571_PartBound0 = ObjectImplWitness._Associated571_PartBound0
 
-                public typealias _Associated500_PartBound1 = ObjectImplWitness._Associated500_PartBound1
+                public typealias _Associated571_PartBound1 = ObjectImplWitness._Associated571_PartBound1
 
-                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated500_Part> {
+                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated571_Part> {
                     return try ObjectImplWitness.noisy(self.value.value, param0)
                 }
 
-                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.quieted(self.value.value, param0)
                 }
 
-                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated500_Part> {
+                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated571_Part> {
                     return try ObjectImplWitness.held(self.value.value, param0)
                 }
 
-                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated500_Part> {
+                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated571_Part> {
                     return try ObjectImplWitness.signal(self.value.value, param0)
                 }
 
-                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.heard(self.value.value, param0)
                 }
 
@@ -336,29 +336,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated500_Part = ObjectImplWitness._Associated500_Part
+                public typealias _Associated571_Part = ObjectImplWitness._Associated571_Part
 
-                public typealias _Associated500_PartBound0 = ObjectImplWitness._Associated500_PartBound0
+                public typealias _Associated571_PartBound0 = ObjectImplWitness._Associated571_PartBound0
 
-                public typealias _Associated500_PartBound1 = ObjectImplWitness._Associated500_PartBound1
+                public typealias _Associated571_PartBound1 = ObjectImplWitness._Associated571_PartBound1
 
-                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated500_Part> {
+                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated571_Part> {
                     return try ObjectImplWitness.noisy(self.value.value, param0)
                 }
 
-                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.quieted(self.value.value, param0)
                 }
 
-                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated500_Part> {
+                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated571_Part> {
                     return try ObjectImplWitness.held(self.value.value, param0)
                 }
 
-                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated500_Part> {
+                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated571_Part> {
                     return try ObjectImplWitness.signal(self.value.value, param0)
                 }
 
-                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.heard(self.value.value, param0)
                 }
 
@@ -388,29 +388,29 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated500_Part = ObjectImplWitness._Associated500_Part
+                public typealias _Associated571_Part = ObjectImplWitness._Associated571_Part
 
-                public typealias _Associated500_PartBound0 = ObjectImplWitness._Associated500_PartBound0
+                public typealias _Associated571_PartBound0 = ObjectImplWitness._Associated571_PartBound0
 
-                public typealias _Associated500_PartBound1 = ObjectImplWitness._Associated500_PartBound1
+                public typealias _Associated571_PartBound1 = ObjectImplWitness._Associated571_PartBound1
 
-                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated500_Part> {
+                public func Sounding_noisy(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<_Associated571_Part> {
                     return try ObjectImplWitness.noisy(self.value, param0)
                 }
 
-                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func Sounding_quieted(_ param0: crate.associated_records.kept.Noisy<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.quieted(self.value, param0)
                 }
 
-                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated500_Part> {
+                public func Sounding_held(_ param0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<_Associated571_Part> {
                     return try ObjectImplWitness.held(self.value, param0)
                 }
 
-                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated500_Part> {
+                public func Sounding_signal(_ param0: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<_Associated571_Part> {
                     return try ObjectImplWitness.signal(self.value, param0)
                 }
 
-                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func Sounding_heard(_ param0: crate.associated_records.kept.Signal<_Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.heard(self.value, param0)
                 }
 
@@ -430,15 +430,15 @@ extension crate.associated_records {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound0_1: RydshiftMirror.CloneWitness>: crate.associated_records.kept.Sounding where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0 {
                 public typealias Value = any crate.associated_records.kept.Object_Sounding<ObjectAssociated0>
 
-                public typealias _Associated500_Part = ObjectAssociated0
+                public typealias _Associated571_Part = ObjectAssociated0
 
-                public static func _drop_Associated500_Part(_ param0: _Associated500_Part) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated571_Part(_ param0: _Associated571_Part) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated500_PartBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated571_PartBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated500_PartBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated571_PartBound1 = ObjectAssociatedBound0_1
 
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
@@ -463,10 +463,10 @@ extension crate.associated_records {
                 }
             }
 
-            public enum Debug<_Associated500_Part>: RydshiftMirror.DebugWitness {
-                public typealias Value = any crate.associated_records.kept.Object_Sounding<_Associated500_Part>
+            public enum Debug<_Associated571_Part>: RydshiftMirror.DebugWitness {
+                public typealias Value = any crate.associated_records.kept.Object_Sounding<_Associated571_Part>
 
-                public static func fmt(_ value: any crate.associated_records.kept.Object_Sounding<_Associated500_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                public static func fmt(_ value: any crate.associated_records.kept.Object_Sounding<_Associated571_Part>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                     return try value.Debug_fmt(formatter)
                 }
             }
@@ -475,186 +475,186 @@ extension crate.associated_records {
         public protocol Sounder {
             associatedtype Value
 
-            static func __Associated507_Sound_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated578_Sound_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
-            static func __Associated507_Sound_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.kept.Sounding.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
+            static func __Associated578_Sound_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.kept.Sounding.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
 
             static func sound<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V
         }
 
-        public enum Sounder__Associated507_Sound_Glue<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Sounder__Associated578_Sound_Glue<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness3.__Associated507_Sound_glue(Drop_Own0.self)
+                    return Witness3.__Associated578_Sound_glue(Drop_Own0.self)
             }
         }
 
-        public enum Sounder__Associated507_Sound_Bound0<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: crate.associated_records.kept.Sounding where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sounder__Associated578_Sound_Bound0<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: crate.associated_records.kept.Sounding where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
-            public typealias _Associated500_Part = Any
+            public typealias _Associated571_Part = Any
 
-            public typealias _Associated500_PartBound0 = Sounder__Associated507_Sound_Bound0__Associated500_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated571_PartBound0 = Sounder__Associated578_Sound_Bound0__Associated571_PartBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias _Associated500_PartBound1 = Sounder__Associated507_Sound_Bound0__Associated500_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated571_PartBound1 = Sounder__Associated578_Sound_Bound0__Associated571_PartBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias Bound1 = Sounder__Associated507_Sound_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias Bound1 = Sounder__Associated578_Sound_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public static func _drop_Associated500_Part(_ param0: _Associated500_Part) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated571_Part(_ param0: _Associated571_Part) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated500_Part((param0 as? Opened._Associated500_Part)!)
+                    return try Opened._drop_Associated571_Part((param0 as? Opened._Associated571_Part)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func noisy(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated500_Part> {
-                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated500_Part> {
-                    let given: crate.associated_records.kept.Noisy<Opened._Associated500_Part> = try Opened.noisy((param0 as? Opened.Value)!, param1)
-                    let called_closure_0: (Opened._Associated500_Part) -> Any = { (part: Opened._Associated500_Part) -> Any in
+            public static func noisy(_ param0: Value, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated571_Part> {
+                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Noisy<Self._Associated571_Part> {
+                    let given: crate.associated_records.kept.Noisy<Opened._Associated571_Part> = try Opened.noisy((param0 as? Opened.Value)!, param1)
+                    let called_closure_0: (Opened._Associated571_Part) -> Any = { (part: Opened._Associated571_Part) -> Any in
                         return part
                     }
-                    let called_closure_1: (Any) -> Opened._Associated500_Part = { (part: Any) -> Opened._Associated500_Part in
-                        return (part as? Opened._Associated500_Part)!
+                    let called_closure_1: (Any) -> Opened._Associated571_Part = { (part: Any) -> Opened._Associated571_Part in
+                        return (part as? Opened._Associated571_Part)!
                     }
-                    return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy(given, called_closure_0, called_closure_1)
+                    return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy(given, called_closure_0, called_closure_1)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func quieted(_ param0: Value, _ param1: crate.associated_records.kept.Noisy<Self._Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            public static func quieted(_ param0: Value, _ param1: crate.associated_records.kept.Noisy<Self._Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                 func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                    let called_closure_0: (Any) -> Opened._Associated500_Part = { (part: Any) -> Opened._Associated500_Part in
-                        return (part as? Opened._Associated500_Part)!
+                    let called_closure_0: (Any) -> Opened._Associated571_Part = { (part: Any) -> Opened._Associated571_Part in
+                        return (part as? Opened._Associated571_Part)!
                     }
-                    let called_closure_1: (Opened._Associated500_Part) -> Any = { (part: Opened._Associated500_Part) -> Any in
+                    let called_closure_1: (Opened._Associated571_Part) -> Any = { (part: Opened._Associated571_Part) -> Any in
                         return part
                     }
-                    return try Opened.quieted((param0 as? Opened.Value)!, Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy(param1, called_closure_0, called_closure_1))
+                    return try Opened.quieted((param0 as? Opened.Value)!, Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy(param1, called_closure_0, called_closure_1))
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func held(_ param0: Value, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated500_Part> {
-                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated500_Part> {
-                    let given: crate.associated_records.kept.Holder<Opened._Associated500_Part> = try Opened.held((param0 as? Opened.Value)!, param1)
-                    let called_closure_0: (Opened._Associated500_Part) -> Any = { (part: Opened._Associated500_Part) -> Any in
+            public static func held(_ param0: Value, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated571_Part> {
+                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Holder<Self._Associated571_Part> {
+                    let given: crate.associated_records.kept.Holder<Opened._Associated571_Part> = try Opened.held((param0 as? Opened.Value)!, param1)
+                    let called_closure_0: (Opened._Associated571_Part) -> Any = { (part: Opened._Associated571_Part) -> Any in
                         return part
                     }
-                    let called_closure_1: (Any) -> Opened._Associated500_Part = { (part: Any) -> Opened._Associated500_Part in
-                        return (part as? Opened._Associated500_Part)!
+                    let called_closure_1: (Any) -> Opened._Associated571_Part = { (part: Any) -> Opened._Associated571_Part in
+                        return (part as? Opened._Associated571_Part)!
                     }
-                    return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Holder(given, called_closure_0, called_closure_1)
+                    return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Holder(given, called_closure_0, called_closure_1)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func signal(_ param0: Value, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated500_Part> {
-                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated500_Part> {
-                    let given: crate.associated_records.kept.Signal<Opened._Associated500_Part> = try Opened.signal((param0 as? Opened.Value)!, param1)
-                    let called_closure_0: (Opened._Associated500_Part) -> Any = { (part: Opened._Associated500_Part) -> Any in
+            public static func signal(_ param0: Value, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated571_Part> {
+                func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.kept.Signal<Self._Associated571_Part> {
+                    let given: crate.associated_records.kept.Signal<Opened._Associated571_Part> = try Opened.signal((param0 as? Opened.Value)!, param1)
+                    let called_closure_0: (Opened._Associated571_Part) -> Any = { (part: Opened._Associated571_Part) -> Any in
                         return part
                     }
-                    let called_closure_1: (Any) -> Opened._Associated500_Part = { (part: Any) -> Opened._Associated500_Part in
-                        return (part as? Opened._Associated500_Part)!
+                    let called_closure_1: (Any) -> Opened._Associated571_Part = { (part: Any) -> Opened._Associated571_Part in
+                        return (part as? Opened._Associated571_Part)!
                     }
-                    return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal(given, called_closure_0, called_closure_1)
+                    return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal(given, called_closure_0, called_closure_1)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func heard(_ param0: Value, _ param1: crate.associated_records.kept.Signal<Self._Associated500_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+            public static func heard(_ param0: Value, _ param1: crate.associated_records.kept.Signal<Self._Associated571_Part>) throws(RydshiftMirror.Panic) -> Swift.Bool {
                 func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                    let called_closure_0: (Any) -> Opened._Associated500_Part = { (part: Any) -> Opened._Associated500_Part in
-                        return (part as? Opened._Associated500_Part)!
+                    let called_closure_0: (Any) -> Opened._Associated571_Part = { (part: Any) -> Opened._Associated571_Part in
+                        return (part as? Opened._Associated571_Part)!
                     }
-                    let called_closure_1: (Opened._Associated500_Part) -> Any = { (part: Opened._Associated500_Part) -> Any in
+                    let called_closure_1: (Opened._Associated571_Part) -> Any = { (part: Opened._Associated571_Part) -> Any in
                         return part
                     }
-                    return try Opened.heard((param0 as? Opened.Value)!, Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal(param1, called_closure_0, called_closure_1))
+                    return try Opened.heard((param0 as? Opened.Value)!, Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal(param1, called_closure_0, called_closure_1))
                 }
                 return try opened(Self._erasedImpl)
             }
 
             public static var _erasedImpl: any crate.associated_records.kept.Sounding.Type {
-                    return Witness3.__Associated507_Sound_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
+                    return Witness3.__Associated578_Sound_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
             }
         }
 
-        public enum Sounder__Associated507_Sound_Bound0__Associated500_PartBound0<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sounder__Associated578_Sound_Bound0__Associated571_PartBound0<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
-                        return Opened._Associated500_PartBound0.self
+                        return Opened._Associated571_PartBound0.self
                     }
-                    return opened(Sounder__Associated507_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sounder__Associated578_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Sounder__Associated507_Sound_Bound0__Associated500_PartBound1<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sounder__Associated578_Sound_Bound0__Associated571_PartBound1<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.CloneWitness.Type {
                     func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) -> any RydshiftMirror.CloneWitness.Type {
-                        return Opened._Associated500_PartBound1.self
+                        return Opened._Associated571_PartBound1.self
                     }
-                    return opened(Sounder__Associated507_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sounder__Associated578_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Sounder__Associated507_Sound_Bound0_Bound1<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Sounder__Associated578_Sound_Bound0_Bound1<Witness3: Sounder, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_records.kept.Sounding>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
                         return Opened.Bound1.self
                     }
-                    return opened(Sounder__Associated507_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Sounder__Associated578_Sound_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public static func Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy<From0, To0>(_ held: crate.associated_records.kept.Noisy<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Noisy<To0> {
+        public static func Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy<From0, To0>(_ held: crate.associated_records.kept.Noisy<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Noisy<To0> {
             let destructor = held._destructor
             let kept: (RydshiftMirror.MutRef<crate.associated_records.kept.Noisy<To0>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.associated_records.kept.Noisy<To0>>) throws(RydshiftMirror.Panic) -> () in
                 let called_closure_0: () -> crate.associated_records.kept.Noisy<From0> = { () -> crate.associated_records.kept.Noisy<From0> in
-                    return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(place.value, back0, part0, destructor)
+                    return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(place.value, back0, part0, destructor)
                 }
                 let called_closure_1: (crate.associated_records.kept.Noisy<From0>) -> () = { (written: crate.associated_records.kept.Noisy<From0>) -> () in
-                    place.value = Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(written, part0, back0, place.value._destructor)
+                    place.value = Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(written, part0, back0, place.value._destructor)
                 }
                 try destructor(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
             }
-            return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(held, part0, back0, kept)
+            return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping(held, part0, back0, kept)
         }
 
-        public static func Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping<From0, To0>(_ held: crate.associated_records.kept.Noisy<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0, _ _destructor: @escaping (RydshiftMirror.MutRef<crate.associated_records.kept.Noisy<To0>>) throws(RydshiftMirror.Panic) -> ()) -> crate.associated_records.kept.Noisy<To0> {
+        public static func Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy_keeping<From0, To0>(_ held: crate.associated_records.kept.Noisy<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0, _ _destructor: @escaping (RydshiftMirror.MutRef<crate.associated_records.kept.Noisy<To0>>) throws(RydshiftMirror.Panic) -> ()) -> crate.associated_records.kept.Noisy<To0> {
             return crate.associated_records.kept.Noisy<To0>(part: part0(held.part), count: held.count, _destructor: _destructor)
         }
 
-        public static func Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Holder<From0, To0>(_ held: crate.associated_records.kept.Holder<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Holder<To0> {
+        public static func Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Holder<From0, To0>(_ held: crate.associated_records.kept.Holder<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Holder<To0> {
             let called_closure_0: (From0) -> To0 = { (part: From0) -> To0 in
                 return part0(part)
             }
             let called_closure_1: (To0) -> From0 = { (part: To0) -> From0 in
                 return back0(part)
             }
-            return crate.associated_records.kept.Holder<To0>(inner: Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Noisy(held.inner, called_closure_0, called_closure_1), label: held.label)
+            return crate.associated_records.kept.Holder<To0>(inner: Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Noisy(held.inner, called_closure_0, called_closure_1), label: held.label)
         }
 
-        public static func Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal<From0, To0>(_ held: crate.associated_records.kept.Signal<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Signal<To0> {
+        public static func Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal<From0, To0>(_ held: crate.associated_records.kept.Signal<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.kept.Signal<To0> {
             let destructor = held._destructor
             let kept: (RydshiftMirror.MutRef<crate.associated_records.kept.Signal<To0>>) throws(RydshiftMirror.Panic) -> () = { (place: RydshiftMirror.MutRef<crate.associated_records.kept.Signal<To0>>) throws(RydshiftMirror.Panic) -> () in
                 let called_closure_0: () -> crate.associated_records.kept.Signal<From0> = { () -> crate.associated_records.kept.Signal<From0> in
-                    return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(place.value, back0, part0, destructor)
+                    return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(place.value, back0, part0, destructor)
                 }
                 let called_closure_1: (crate.associated_records.kept.Signal<From0>) -> () = { (written: crate.associated_records.kept.Signal<From0>) -> () in
-                    place.value = Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(written, part0, back0, place.value._destructor)
+                    place.value = Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(written, part0, back0, place.value._destructor)
                 }
                 try destructor(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
             }
-            return Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(held, part0, back0, kept)
+            return Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping(held, part0, back0, kept)
         }
 
-        public static func Sounder__Associated507_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping<From0, To0>(_ held: crate.associated_records.kept.Signal<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0, _ _destructor: @escaping (RydshiftMirror.MutRef<crate.associated_records.kept.Signal<To0>>) throws(RydshiftMirror.Panic) -> ()) -> crate.associated_records.kept.Signal<To0> {
+        public static func Sounder__Associated578_Sound_Bound0_recast_crate_associated_records_kept_Signal_keeping<From0, To0>(_ held: crate.associated_records.kept.Signal<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0, _ _destructor: @escaping (RydshiftMirror.MutRef<crate.associated_records.kept.Signal<To0>>) throws(RydshiftMirror.Panic) -> ()) -> crate.associated_records.kept.Signal<To0> {
             switch held._variant {
                 case 0:
                     return crate.associated_records.kept.Signal<To0>.Loud(part0(held._Loud_0), _destructor: _destructor)
@@ -697,13 +697,13 @@ extension crate.associated_records {
         public enum impl3<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind, DropV: RydshiftMirror.DropGlue>: crate.associated_records.kept.Sounding where Witness1.Value == V, Witness2.Value == V, DropV.Value == V {
             public typealias Value = crate.associated_records.kept.Bell<V>
 
-            public typealias _Associated500_Part = RydshiftMirror.Vec<V>
+            public typealias _Associated571_Part = RydshiftMirror.Vec<V>
 
-            public typealias _Associated500_PartBound0 = RydshiftMirror.Vec<V>.Debug<Witness1>
+            public typealias _Associated571_PartBound0 = RydshiftMirror.Vec<V>.Debug<Witness1>
 
-            public typealias _Associated500_PartBound1 = RydshiftMirror.Vec<V>.CloneDropping<Witness2, DropV>
+            public typealias _Associated571_PartBound1 = RydshiftMirror.Vec<V>.CloneDropping<Witness2, DropV>
 
-            public static func _drop_Associated500_Part(_ dropped: RydshiftMirror.Vec<V>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated571_Part(_ dropped: RydshiftMirror.Vec<V>) throws(RydshiftMirror.Panic) -> () {
                 let called_closure_0: (V) throws(RydshiftMirror.Panic) -> () = { (element: V) throws(RydshiftMirror.Panic) -> () in
                     try DropV.drop(element)
                 }
@@ -822,11 +822,11 @@ extension crate.associated_records {
         public enum impl4: crate.associated_records.kept.Sounder {
             public typealias Value = crate.associated_records.kept.Ringer
 
-            public static func __Associated507_Sound_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated578_Sound_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_records.kept.drop_glue_1<_Own0, Drop_Own0>.self
             }
 
-            public static func __Associated507_Sound_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.kept.Sounding.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+            public static func __Associated578_Sound_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_records.kept.Sounding.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
                 return crate.associated_records.kept.impl3<_Own0, Witness1, Witness2, Required0, Drop_Own0>.self
             }
 
@@ -862,7 +862,7 @@ extension crate.associated_records {
             let bell: Any = try Witness1.sound(sounder, ("x" as Swift.Unicode.Scalar), RydshiftMirror.Char.Debug.self, RydshiftMirror.Copied<Swift.Unicode.Scalar>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
             var live_bell: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let noisy: crate.associated_records.kept.Noisy<Any> = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.noisy(bell, (3 as Swift.UInt8))
+                let noisy: crate.associated_records.kept.Noisy<Any> = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.noisy(bell, (3 as Swift.UInt8))
                 var live_noisy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -870,7 +870,7 @@ extension crate.associated_records {
                         let args: (Any, Swift.UInt8) = (noisy.part, noisy.count)
                         let value_1: Any = args.0
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>._Associated500_PartBound0.fmt(value_1, formatter)
+                            return try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>._Associated571_PartBound0.fmt(value_1, formatter)
                         }
                         let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                         let value_2: Swift.UInt8 = args.1
@@ -884,10 +884,10 @@ extension crate.associated_records {
                     do {
                         live_noisy = false
                         let value_4: crate.associated_records.kept.Noisy<Any> = noisy
-                        try crate.associated_records.kept.Noisy<Any>._drop(value_4, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                        try crate.associated_records.kept.Noisy<Any>._drop(value_4, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                     }
-                    let count: Swift.UInt8 = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.quieted(bell, try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.noisy(bell, (4 as Swift.UInt8)))
-                    let held: crate.associated_records.kept.Holder<Any> = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.held(bell, RydshiftMirror.Str("held"))
+                    let count: Swift.UInt8 = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.quieted(bell, try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.noisy(bell, (4 as Swift.UInt8)))
+                    let held: crate.associated_records.kept.Holder<Any> = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.held(bell, RydshiftMirror.Str("held"))
                     var live_held: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -900,7 +900,7 @@ extension crate.associated_records {
                             let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                             let value_7: Any = args_2.1
                             let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                return try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>._Associated500_PartBound0.fmt(value_7, formatter_3)
+                                return try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>._Associated571_PartBound0.fmt(value_7, formatter_3)
                             }
                             let args_3: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument(called_closure_3)]
                             value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
@@ -909,21 +909,21 @@ extension crate.associated_records {
                         do {
                             live_held = false
                             let value_9: crate.associated_records.kept.Holder<Any> = held
-                            try crate.associated_records.kept.Holder<Any>._drop(value_9, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                            try crate.associated_records.kept.Holder<Any>._drop(value_9, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                         }
-                        let loud: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, true)
+                        let loud: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, true)
                         var live_loud: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             let value_10: Any = bell
                             live_loud = false
-                            let heard: Swift.Bool = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.heard(value_10, loud)
-                            let quiet: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, false)
+                            let heard: Swift.Bool = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.heard(value_10, loud)
+                            let quiet: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, false)
                             var live_quiet: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 let value_11: Any = bell
                                 live_quiet = false
-                                let unheard: Swift.Bool = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.heard(value_11, quiet)
-                                let kept: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, true)
+                                let unheard: Swift.Bool = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.heard(value_11, quiet)
+                                let kept: crate.associated_records.kept.Signal<Any> = try crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>.signal(bell, true)
                                 var live_kept: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     var value_12: RydshiftMirror.RustString
@@ -969,33 +969,33 @@ extension crate.associated_records {
                                     let result: RydshiftMirror.RustString = value_12
                                     if RydshiftMirror.Live.holds(live_kept) {
                                         live_kept = false
-                                        try crate.associated_records.kept.Signal<Any>._drop(kept, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Signal<Any>._drop(kept, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                     if RydshiftMirror.Live.holds(live_quiet) {
                                         live_quiet = false
-                                        try crate.associated_records.kept.Signal<Any>._drop(quiet, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Signal<Any>._drop(quiet, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                     if RydshiftMirror.Live.holds(live_loud) {
                                         live_loud = false
-                                        try crate.associated_records.kept.Signal<Any>._drop(loud, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Signal<Any>._drop(loud, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                     if RydshiftMirror.Live.holds(live_held) {
                                         live_held = false
-                                        try crate.associated_records.kept.Holder<Any>._drop(held, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Holder<Any>._drop(held, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                     if RydshiftMirror.Live.holds(live_noisy) {
                                         live_noisy = false
-                                        try crate.associated_records.kept.Noisy<Any>._drop(noisy, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Noisy<Any>._drop(noisy, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                     if RydshiftMirror.Live.holds(live_bell) {
                                         live_bell = false
-                                        try crate.associated_records.kept.Sounder__Associated507_Sound_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(bell)
+                                        try crate.associated_records.kept.Sounder__Associated578_Sound_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(bell)
                                     }
                                     return result
                                 } catch let panic {
                                     let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(live_kept) {
-                                            try crate.associated_records.kept.Signal<Any>._drop(kept, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                            try crate.associated_records.kept.Signal<Any>._drop(kept, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                         }
                                     }
                                     RydshiftMirror.Panics.unwinding(panic, called_closure_8)
@@ -1004,7 +1004,7 @@ extension crate.associated_records {
                             } catch let panic_1 {
                                 let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(live_quiet) {
-                                        try crate.associated_records.kept.Signal<Any>._drop(quiet, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                        try crate.associated_records.kept.Signal<Any>._drop(quiet, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                     }
                                 }
                                 RydshiftMirror.Panics.unwinding(panic_1, called_closure_9)
@@ -1013,7 +1013,7 @@ extension crate.associated_records {
                         } catch let panic_2 {
                             let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_loud) {
-                                    try crate.associated_records.kept.Signal<Any>._drop(loud, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                    try crate.associated_records.kept.Signal<Any>._drop(loud, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                                 }
                             }
                             RydshiftMirror.Panics.unwinding(panic_2, called_closure_10)
@@ -1022,7 +1022,7 @@ extension crate.associated_records {
                     } catch let panic_3 {
                         let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_held) {
-                                try crate.associated_records.kept.Holder<Any>._drop(held, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                                try crate.associated_records.kept.Holder<Any>._drop(held, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                             }
                         }
                         RydshiftMirror.Panics.unwinding(panic_3, called_closure_11)
@@ -1031,7 +1031,7 @@ extension crate.associated_records {
                 } catch let panic_4 {
                     let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_noisy) {
-                            try crate.associated_records.kept.Noisy<Any>._drop(noisy, crate.associated_records.kept.Sounding__Associated500_Part_Glue<crate.associated_records.kept.Sounder__Associated507_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
+                            try crate.associated_records.kept.Noisy<Any>._drop(noisy, crate.associated_records.kept.Sounding__Associated571_Part_Glue<crate.associated_records.kept.Sounder__Associated578_Sound_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.kept._Layout0>>>.self)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic_4, called_closure_12)
@@ -1040,7 +1040,7 @@ extension crate.associated_records {
             } catch let panic_5 {
                 let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_bell) {
-                        try crate.associated_records.kept.Sounder__Associated507_Sound_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(bell)
+                        try crate.associated_records.kept.Sounder__Associated578_Sound_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(bell)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_5, called_closure_13)
@@ -1102,6 +1102,10 @@ extension crate.associated_records {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

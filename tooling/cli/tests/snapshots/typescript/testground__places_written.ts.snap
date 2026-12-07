@@ -68,11 +68,11 @@ const panicSite58 = Location.at("tooling/testground/src/places_written.rs", 389,
 function dropGlue0(value: Counted): void {
 	drop(value);
 }
-function storeInSlice(values: number[] | SliceMut<number>, index: number | bigint, value: number): undefined {
+export function storeInSlice(values: number[] | SliceMut<number>, index: number | bigint, value: number): undefined {
 	Vec.indexMut(values, IntegerCrossing.narrowHybrid(index), panicSite0).v = value;
 	return;
 }
-function indexed(): undefined {
+export function indexed(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -82,6 +82,7 @@ function indexed(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -177,6 +178,7 @@ function indexed(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -191,6 +193,7 @@ function indexed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -224,6 +227,7 @@ function indexed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -259,6 +263,7 @@ export function panicCaseVecStorePastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -291,6 +296,7 @@ export function panicCaseVecCompoundStorePastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -366,6 +372,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -380,6 +387,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -414,6 +422,7 @@ export function panicCaseEmptyVecStore(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -437,24 +446,24 @@ export function panicCaseEmptyVecStore(): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	left: number;
 	right: number;
 };
-type Holder = {
+export type Holder = {
 	pair: Pair;
 	values: number[];
 	boxed: number;
 };
-function inoutBump(value: Ref<number>): undefined {
+export function inoutBump(value: Ref<number>): undefined {
 	value.v = I32.add(value.v, 1, panicSite23);
 	return;
 }
-function swapValues(left: Ref<number>, right: Ref<number>): undefined {
+export function swapValues(left: Ref<number>, right: Ref<number>): undefined {
 	Mem.swap(left, right);
 	return;
 }
-function addThenPanic(value: Ref<number>, by: number): undefined {
+export function addThenPanic(value: Ref<number>, by: number): undefined {
 	value.v = I32.add(value.v, by, panicSite24);
 	if (by > 10) {
 		let v!: Arguments;
@@ -471,12 +480,12 @@ function addThenPanic(value: Ref<number>, by: number): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite25);
+		return panicArguments(v, panicSite25);
 	}
 	value.v = I32.add(value.v, by, panicSite26);
 	return;
 }
-function countDown(value: Ref<number>, steps: number): undefined {
+export function countDown(value: Ref<number>, steps: number): undefined {
 	if (steps === 0) {
 		return;
 	}
@@ -484,17 +493,17 @@ function countDown(value: Ref<number>, steps: number): undefined {
 	countDown(value, U32.sub(steps, 1, panicSite28));
 	return;
 }
-function aliasParameter(value: Ref<number>): undefined {
+export function aliasParameter(value: Ref<number>): undefined {
 	const alias: Ref<number> = value;
 	alias.v = I32.add(alias.v, 3, panicSite29);
 	return;
 }
-function memoryParameter(value: Ref<number>): [number, number] {
+export function memoryParameter(value: Ref<number>): [number, number] {
 	const replaced: number = Mem.replace(value, 101);
 	const taken: number = Mem.replace(value, 0);
 	return [replaced, taken] satisfies [number, number];
 }
-function firstOf<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function firstOf<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -503,7 +512,7 @@ function firstOf<T>(values: T[] | SliceMut<T>, dictionary1: {
 }): T {
 	return dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite30));
 }
-function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (value: T) => void): T {
+export function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -532,13 +541,23 @@ function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (value: T)
 		}
 	}
 }
-type NumberSlot = {};
-function replaceProjected<
+export type SlotRecord<
+	Self,
+	Associated0
+> = {
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SlotObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
+export type NumberSlot = {};
+export function replaceProjected<
 	S,
 	Associated0 = unknown
->(_: S, value: Associated0 | Ref<Associated0>, replacement: Associated0, dictionary1: {
-	readonly Value_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: S) => void): Associated0 {
+>(_: S, value: Associated0 | Ref<Associated0>, replacement: Associated0, dictionary1: SlotRecord<S, Associated0>, drop0?: (value: S) => void): Associated0 {
 	let live = true;
 	{
 		let unwound = false;
@@ -567,7 +586,15 @@ function replaceProjected<
 		}
 	}
 }
-type Number_ = {
+export type MutableNumberRecord<Self> = {
+	"add"(arg0: Self | Ref<Self>, arg1: number): undefined;
+	"get"(arg0: Self): number;
+};
+export type MutableNumberObjectRecord<Self> = {
+	"add"(arg0: Self | Ref<Self>, arg1: number): undefined;
+	"get"(arg0: Self): number;
+};
+export type Number_ = {
 	0: number;
 };
 export function add(self: Number_, by: number): undefined {
@@ -577,7 +604,7 @@ export function add(self: Number_, by: number): undefined {
 export function get(self: Number_): number {
 	return self[0];
 }
-function changeObject(value: DynType<{
+export function changeObject(value: DynType<{
 	"add"(arg0: unknown, arg1: number): undefined;
 	"get"(arg0: unknown): number;
 } & {
@@ -586,7 +613,7 @@ function changeObject(value: DynType<{
 		"get"(arg0: unknown): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
@@ -599,72 +626,71 @@ function changeObject(value: DynType<{
 			"get"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value);
 	dyn.vtable.add(Dyn.place(dyn), 4);
 	return;
 }
-function changeSlice(values: number[] | SliceMut<number>): undefined {
+export function changeSlice(values: number[] | SliceMut<number>): undefined {
 	const index = Vec.indexMut(values, IntegerCrossing.narrowHybrid(0), panicSite32);
 	index.v = I32.add(index.v, 5, panicSite32);
 	return;
 }
-function callClosure(callback: Ref<{
+export function callClosure(callback: Ref<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number {
 	return callback.v(6, Location.stdAt(stdSite1), Location.stdAt(stdSite1));
 }
-function plusOne(value: number): number {
+export function plusOne(value: number): number {
 	return I32.add(value, 1, panicSite33);
 }
-function plusTwo(value: number): number {
+export function plusTwo(value: number): number {
 	return I32.add(value, 2, panicSite34);
 }
-function changeFunction(function_: Ref<{
+export function changeFunction(function_: Ref<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): undefined {
 	function_.v = plusTwo;
 	return;
 }
-function changeRuntimeObjects(values: number[], text: Ref<RustStringType>, map: HashMapType<number, number, RandomStateType>): undefined {
+export function changeRuntimeObjects(values: number[], text: Ref<RustStringType>, map: HashMapType<number, number, RandomStateType>): undefined {
 	Vec.push(values, 8);
 	const string_: Ref<RustStringType> = text;
 	string_.v = RustString.push(string_.v, "!");
 	HashMap.insert(map, 9, 10);
 	return;
 }
-function kept(value: Ref<number>): Ref<number> {
+export function kept(value: Ref<number>): Ref<number> {
 	let v!: Ref<number>;
 	value.v = I32.add(value.v, 100, panicSite35);
 	v = value;
 	return v;
 }
-export function adjustTwice<Self>(self: Self, value: Ref<number>, dictionary1: DynBound<Self, {
+export type AdjustRecord<Self> = {
 	"adjust"(arg0: Self, arg1: Ref<number>): undefined;
 	"adjustTwice"(arg0: Self, arg1: Ref<number>): undefined;
-}, {
+};
+export type AdjustObjectRecord<Self> = {
 	"adjust"(arg0: Self, arg1: Ref<number>): undefined;
 	"adjustTwice"(arg0: Self, arg1: Ref<number>): undefined;
-}>, drop0?: (value: Self) => void): undefined {
+};
+export function adjustTwice<Self>(self: Self, value: Ref<number>, dictionary1: DynBound<Self, AdjustObjectRecord<Self>, AdjustRecord<Self>>, drop0?: (value: Self) => void): undefined {
 	dictionary1.adjust(self, value);
 	dictionary1.adjust(self, value);
 	return;
 }
-type Doubling = {};
+export type Doubling = {};
 export function adjust(self: Doubling, value: Ref<number>): undefined {
 	value.v = I32.mul(value.v, 2, panicSite36);
 	return;
 }
-function adjustThrough<A>(adjusting: A, value: Ref<number>, dictionary1: {
-	"adjust"(arg0: A, arg1: Ref<number>): undefined;
-	"adjustTwice"(arg0: A, arg1: Ref<number>): undefined;
-}, drop0?: (value: A) => void): undefined {
+export function adjustThrough<A>(adjusting: A, value: Ref<number>, dictionary1: AdjustRecord<A>, drop0?: (value: A) => void): undefined {
 	dictionary1.adjustTwice(adjusting, value);
 	return;
 }
-type Counted = {
+export type Counted = {
 	name: string;
 	drops: number;
 };
@@ -701,7 +727,7 @@ export function drop(self: Counted): undefined {
 	print(v);
 	return;
 }
-function inout(): undefined {
+export function inout(): undefined {
 	let holder: Holder = {
 		pair: {
 			left: 1,
@@ -716,6 +742,7 @@ function inout(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1256,6 +1283,7 @@ function inout(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::places_written::Number",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1386,6 +1414,7 @@ function inout(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1399,6 +1428,7 @@ function inout(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1508,7 +1538,7 @@ function inout(): undefined {
 			"adjustTwice"(arg0: unknown, arg1: Ref<number>): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1518,6 +1548,7 @@ function inout(): undefined {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::places_written::Doubling",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1536,7 +1567,7 @@ function inout(): undefined {
 			"adjustTwice"(arg0: unknown, arg1: Ref<number>): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
@@ -1637,13 +1668,13 @@ export function panicCaseWriteThenPanic(): undefined {
 		}
 	}
 }
-function recordsBump(value: Ref<number>): Ref<number> {
+export function recordsBump(value: Ref<number>): Ref<number> {
 	let v!: Ref<number>;
 	value.v = I32.add(value.v, 1, panicSite56);
 	v = value;
 	return v;
 }
-function records(): undefined {
+export function records(): undefined {
 	let number_: number = 4;
 	const reference: Ref<number> = ref(() => {
 		return number_;
@@ -1753,7 +1784,7 @@ function records(): undefined {
 	print(v4);
 	return;
 }
-function views(): undefined {
+export function views(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -1763,6 +1794,7 @@ function views(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1893,5 +1925,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
-Island.registerValue("[crate]:5781", plusOne);
-Island.registerValue("[crate]:5782", plusTwo);
+Island.registerValue("[crate]:6371", plusOne);
+Island.registerValue("[crate]:6372", plusTwo);

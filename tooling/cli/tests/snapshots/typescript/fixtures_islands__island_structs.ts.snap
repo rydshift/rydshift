@@ -1,106 +1,17 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I32, I128, U8, U16, U32, U64, F64, Bool, Char, RustString, Fmt, Formatter, print, Island, Vec, some, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
-import { Circle, impl0 as impl0_2, grown, radius } from "./island_structs/shapes.ts";
+import { I32, I128, Isize, U8, U16, U32, U64, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import { Circle, impl0 as impl0_2, grown as grown2, radius } from "./island_structs/shapes.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-export type Point = {
-	x: number;
-	y: number;
-};
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
-}
-export function clone(self: Point): Point {
-	return {
-		x: I32.Clone.clone(self.x),
-		y: I32.Clone.clone(self.y)
-	} satisfies Point;
-}
-export function eq(self: Point, other: Point): boolean {
-	return self.x === other.x && self.y === other.y;
-}
-type Label = {
-	text: RustString;
-	at: Point;
-	tags: RustString[];
-	weight: Option<number>;
-};
-export function fmt2(self: Label, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Label", [
-		"text",
-		"at",
-		"tags",
-		"weight"
-	], [
-		self.text,
-		self.at,
-		self.tags,
-		self.weight
-	], [
-		RustString.Debug,
-		impl0,
-		Vec.Debug(RustString.Debug),
-		Option.Debug(F64.Debug)
-	]);
-}
-export function clone2(self: Label): Label {
-	return {
-		text: RustString.Clone.clone(self.text),
-		at: impl1.clone(self.at),
-		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
-		weight: Option.Clone(F64.Clone).clone(self.weight)
-	} satisfies Label;
-}
-type Pair = {
-	0: number;
-	1: boolean;
-};
-export function fmt3(self: Pair, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugTupleFieldsFinish(f, "Pair", [self[0], self[1]], [U8.Debug, Bool.Debug]);
-}
-export function clone3(self: Pair): Pair {
-	const copy: Pair = self;
-	return {
-		0: copy[0],
-		1: copy[1]
-	} satisfies Pair;
-}
-type Marker = {};
-export function fmt4(self: Marker, f: Formatter): Result<undefined, FmtError> {
-	return Formatter.writeStr(f, "Marker");
-}
-type Wide = {
-	low: bigint;
-	high: bigint;
-	letter: string;
-	parts: [number, number[]];
-};
-export function fmt5(self: Wide, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugStructFieldsFinish(f, "Wide", [
-		"low",
-		"high",
-		"letter",
-		"parts"
-	], [
-		self.low,
-		self.high,
-		self.letter,
-		self.parts
-	], [
-		U64.Debug,
-		I128.Debug,
-		Char.Debug,
-		Tuple.Debug<[number, number[]]>([U16.Debug, Vec.Debug(U8.Debug)])
-	]);
-}
-function origin(): Point {
-	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:432", call);
-	const value = Island.of<Point>({
+const stdSite1 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const islandCodec0 = Island.lazy<Point>(() => {
+	return Island.of<Point>({
 		encode: (writer, value2) => {
 			Island.i32.encode(writer, value2.x);
 			Island.i32.encode(writer, value2.y);
@@ -111,204 +22,28 @@ function origin(): Point {
 				y: Island.i32.decode(reader)
 			};
 		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value;
-}
-function moved(point: Point, byX: number, byY: number): Point {
-	const call = Island.begin();
-	Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	}).encode(call, point);
-	Island.i32.encode(call, byX);
-	Island.i32.encode(call, byY);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:433", call);
-	const value2 = Island.of<Point>({
-		encode: (writer2, value3) => {
-			Island.i32.encode(writer2, value3.x);
-			Island.i32.encode(writer2, value3.y);
-		},
-		decode: (reader2) => {
-			return {
-				x: Island.i32.decode(reader2),
-				y: Island.i32.decode(reader2)
-			};
-		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value2;
-}
-function distance(from: Point, to: Point): number {
-	const call = Island.begin();
-	Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	}).encode(call, from);
-	Island.of<Point>({
-		encode: (writer2, value2) => {
-			Island.i32.encode(writer2, value2.x);
-			Island.i32.encode(writer2, value2.y);
-		},
-		decode: (reader2) => {
-			return {
-				x: Island.i32.decode(reader2),
-				y: Island.i32.decode(reader2)
-			};
-		}
-	}).encode(call, to);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:434", call);
-	const value3 = Island.u32.decode(answer);
-	Island.finish(answer);
-	return value3;
-}
-function described(label: Label): RustString {
-	const call = Island.begin();
-	Island.of<Label>({
+	});
+});
+const islandCodec1 = Island.lazy<Label>(() => {
+	return Island.of<Label>({
 		encode: (writer, value) => {
 			Island.rustString.encode(writer, value.text);
-			Island.of<Point>({
-				encode: (writer2, value2) => {
-					Island.i32.encode(writer2, value2.x);
-					Island.i32.encode(writer2, value2.y);
-				},
-				decode: (reader2) => {
-					return {
-						x: Island.i32.decode(reader2),
-						y: Island.i32.decode(reader2)
-					};
-				}
-			}).encode(writer, value.at);
+			islandCodec0.encode(writer, value.at);
 			Island.ownedVec(Island.rustString).encode(writer, value.tags);
 			Island.option(Island.f64).encode(writer, value.weight);
 		},
 		decode: (reader) => {
 			return {
 				text: Island.rustString.decode(reader),
-				at: Island.of<Point>({
-					encode: (writer3, value3) => {
-						Island.i32.encode(writer3, value3.x);
-						Island.i32.encode(writer3, value3.y);
-					},
-					decode: (reader3) => {
-						return {
-							x: Island.i32.decode(reader3),
-							y: Island.i32.decode(reader3)
-						};
-					}
-				}).decode(reader),
+				at: islandCodec0.decode(reader),
 				tags: Island.ownedVec(Island.rustString).decode(reader),
 				weight: Island.option(Island.f64).decode(reader)
 			};
 		}
-	}).encode(call, label);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:435", call);
-	const value4 = Island.rustString.decode(answer);
-	Island.finish(answer);
-	return value4;
-}
-function tagged(label: Label, tag: string): Label {
-	const call = Island.begin();
-	Island.of<Label>({
-		encode: (writer, value) => {
-			Island.rustString.encode(writer, value.text);
-			Island.of<Point>({
-				encode: (writer2, value2) => {
-					Island.i32.encode(writer2, value2.x);
-					Island.i32.encode(writer2, value2.y);
-				},
-				decode: (reader2) => {
-					return {
-						x: Island.i32.decode(reader2),
-						y: Island.i32.decode(reader2)
-					};
-				}
-			}).encode(writer, value.at);
-			Island.ownedVec(Island.rustString).encode(writer, value.tags);
-			Island.option(Island.f64).encode(writer, value.weight);
-		},
-		decode: (reader) => {
-			return {
-				text: Island.rustString.decode(reader),
-				at: Island.of<Point>({
-					encode: (writer3, value3) => {
-						Island.i32.encode(writer3, value3.x);
-						Island.i32.encode(writer3, value3.y);
-					},
-					decode: (reader3) => {
-						return {
-							x: Island.i32.decode(reader3),
-							y: Island.i32.decode(reader3)
-						};
-					}
-				}).decode(reader),
-				tags: Island.ownedVec(Island.rustString).decode(reader),
-				weight: Island.option(Island.f64).decode(reader)
-			};
-		}
-	}).encode(call, label);
-	Island.text.encode(call, tag);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:436", call);
-	const value4 = Island.of<Label>({
-		encode: (writer4, value5) => {
-			Island.rustString.encode(writer4, value5.text);
-			Island.of<Point>({
-				encode: (writer5, value6) => {
-					Island.i32.encode(writer5, value6.x);
-					Island.i32.encode(writer5, value6.y);
-				},
-				decode: (reader5) => {
-					return {
-						x: Island.i32.decode(reader5),
-						y: Island.i32.decode(reader5)
-					};
-				}
-			}).encode(writer4, value5.at);
-			Island.ownedVec(Island.rustString).encode(writer4, value5.tags);
-			Island.option(Island.f64).encode(writer4, value5.weight);
-		},
-		decode: (reader4) => {
-			return {
-				text: Island.rustString.decode(reader4),
-				at: Island.of<Point>({
-					encode: (writer6, value7) => {
-						Island.i32.encode(writer6, value7.x);
-						Island.i32.encode(writer6, value7.y);
-					},
-					decode: (reader6) => {
-						return {
-							x: Island.i32.decode(reader6),
-							y: Island.i32.decode(reader6)
-						};
-					}
-				}).decode(reader4),
-				tags: Island.ownedVec(Island.rustString).decode(reader4),
-				weight: Island.option(Island.f64).decode(reader4)
-			};
-		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value4;
-}
-function flipped(pair: Pair): Pair {
-	const call = Island.begin();
-	Island.of<Pair>({
+	});
+});
+const islandCodec2 = Island.lazy<Pair>(() => {
+	return Island.of<Pair>({
 		encode: (writer, value) => {
 			Island.u8.encode(writer, value[0]);
 			Island.bool.encode(writer, value[1]);
@@ -319,60 +54,18 @@ function flipped(pair: Pair): Pair {
 				1: Island.bool.decode(reader)
 			};
 		}
-	}).encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:437", call);
-	const value2 = Island.of<Pair>({
-		encode: (writer2, value3) => {
-			Island.u8.encode(writer2, value3[0]);
-			Island.bool.encode(writer2, value3[1]);
-		},
-		decode: (reader2) => {
-			return {
-				0: Island.u8.decode(reader2),
-				1: Island.bool.decode(reader2)
-			};
-		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value2;
-}
-function marked(marker: Marker, times: number): [Marker, number] {
-	const call = Island.begin();
-	Island.of<Marker>({
+	});
+});
+const islandCodec3 = Island.lazy<Marker>(() => {
+	return Island.of<Marker>({
 		encode: (writer, value) => {},
 		decode: (reader) => {
 			return {};
 		}
-	}).encode(call, marker);
-	Island.u8.encode(call, times);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:438", call);
-	const value2 = Island.of<[Marker, number]>({
-		encode: (writer2, value3) => {
-			Island.of<Marker>({
-				encode: (writer3, value4) => {},
-				decode: (reader3) => {
-					return {};
-				}
-			}).encode(writer2, value3[0]);
-			Island.u8.encode(writer2, value3[1]);
-		},
-		decode: (reader2) => {
-			return [Island.of<Marker>({
-				encode: (writer4, value5) => {},
-				decode: (reader4) => {
-					return {};
-				}
-			}).decode(reader2), Island.u8.decode(reader2)];
-		}
-	}).decode(answer);
-	Island.finish(answer);
-	return value2;
-}
-function wide(low: bigint): Wide {
-	const call = Island.begin();
-	Island.u64.encode(call, low);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:439", call);
-	const value = Island.of<Wide>({
+	});
+});
+const islandCodec4 = Island.lazy<Wide>(() => {
+	return Island.of<Wide>({
 		encode: (writer, value2) => {
 			Island.u64.encode(writer, value2.low);
 			Island.i128.encode(writer, value2.high);
@@ -403,97 +96,307 @@ function wide(low: bigint): Wide {
 				}).decode(reader)
 			};
 		}
-	}).decode(answer);
+	});
+});
+const islandCodec5 = Island.lazy<Chain>(() => {
+	return Island.recursive<Chain>((own) => {
+		return Island.of<Chain>({
+			encode: (writer, value2) => {
+				Island.rustString.encode(writer, value2.label);
+				Island.option(own).encode(writer, value2.next);
+			},
+			decode: (reader) => {
+				return {
+					label: Island.rustString.decode(reader),
+					next: Island.option(own).decode(reader)
+				};
+			}
+		});
+	});
+});
+const islandCodec6 = Island.lazy<Tree>(() => {
+	return Island.recursive<Tree>((own) => {
+		return Island.of<Tree>({
+			encode: (writer, value2) => {
+				if (value2.tag === "Leaf") {
+					Island.writeVariant(writer, 0);
+					Island.u32.encode(writer, value2[0]);
+				} else {
+					Island.writeVariant(writer, 1);
+					Island.ownedVec(own).encode(writer, value2[0]);
+				}
+			},
+			decode: (reader) => {
+				return Island.variant<Tree>(reader, [(reader2) => {
+					return {
+						tag: "Leaf",
+						0: Island.u32.decode(reader2)
+					};
+				}, (reader3) => {
+					return {
+						tag: "Branch",
+						0: Island.ownedVec(own).decode(reader3)
+					};
+				}]);
+			}
+		});
+	});
+});
+export type Point = {
+	x: number;
+	y: number;
+};
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
+}
+export function clone(self: Point): Point {
+	return {
+		x: I32.Clone.clone(self.x),
+		y: I32.Clone.clone(self.y)
+	} satisfies Point;
+}
+export function eq(self: Point, other: Point): boolean {
+	return self.x === other.x && self.y === other.y;
+}
+type Label = {
+	text: RustStringType;
+	at: Point;
+	tags: RustStringType[];
+	weight: OptionType<number>;
+};
+export function fmt2(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Label", [
+		"text",
+		"at",
+		"tags",
+		"weight"
+	], [
+		self.text,
+		self.at,
+		self.tags,
+		self.weight
+	], [
+		RustString.Debug,
+		impl0,
+		Vec.Debug(RustString.Debug),
+		Option.Debug(F64.Debug)
+	]);
+}
+export function clone2(self: Label): Label {
+	return {
+		text: RustString.Clone.clone(self.text),
+		at: impl1.clone(self.at),
+		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
+		weight: Option.Clone(F64.Clone).clone(self.weight)
+	} satisfies Label;
+}
+type Pair = {
+	0: number;
+	1: boolean;
+};
+export function fmt3(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Pair", [self[0], self[1]], [U8.Debug, Bool.Debug]);
+}
+export function clone3(self: Pair): Pair {
+	const copy: Pair = self;
+	return {
+		0: copy[0],
+		1: copy[1]
+	} satisfies Pair;
+}
+type Marker = {};
+export function fmt4(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Marker");
+}
+type Wide = {
+	low: bigint;
+	high: bigint;
+	letter: string;
+	parts: [number, number[]];
+};
+export function fmt5(self: Wide, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Wide", [
+		"low",
+		"high",
+		"letter",
+		"parts"
+	], [
+		self.low,
+		self.high,
+		self.letter,
+		self.parts
+	], [
+		U64.Debug,
+		I128.Debug,
+		Char.Debug,
+		Tuple.Debug<[number, number[]]>([U16.Debug, Vec.Debug(U8.Debug)])
+	]);
+}
+function origin(): Point {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1999", call);
+	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function corners(points: Point[] | SliceMut<Point>): Option<[Point, Point]> {
+function moved(point: Point, byX: number, byY: number): Point {
 	const call = Island.begin();
-	Island.vec(Island.of<Point>({
-		encode: (writer, value) => {
-			Island.i32.encode(writer, value.x);
-			Island.i32.encode(writer, value.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	})).encode(call, points);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:440", call);
-	const value2 = Island.option(Island.of<[Point, Point]>({
+	islandCodec0.encode(call, point);
+	Island.i32.encode(call, byX);
+	Island.i32.encode(call, byY);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2000", call);
+	const value = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function distance(from: Point, to: Point): number {
+	const call = Island.begin();
+	islandCodec0.encode(call, from);
+	islandCodec0.encode(call, to);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2001", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function described(label: Label): RustStringType {
+	const call = Island.begin();
+	islandCodec1.encode(call, label);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2002", call);
+	const value2 = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function tagged(label: Label, tag: string): Label {
+	const call = Island.begin();
+	islandCodec1.encode(call, label);
+	Island.text.encode(call, tag);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2003", call);
+	const value = islandCodec1.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function flipped(pair: Pair): Pair {
+	const call = Island.begin();
+	islandCodec2.encode(call, pair);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2004", call);
+	const value2 = islandCodec2.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function marked(marker: Marker, times: number): [Marker, number] {
+	const call = Island.begin();
+	islandCodec3.encode(call, marker);
+	Island.u8.encode(call, times);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2005", call);
+	const value2 = Island.of<[Marker, number]>({
 		encode: (writer2, value3) => {
-			Island.of<Point>({
-				encode: (writer3, value4) => {
-					Island.i32.encode(writer3, value4.x);
-					Island.i32.encode(writer3, value4.y);
-				},
-				decode: (reader3) => {
-					return {
-						x: Island.i32.decode(reader3),
-						y: Island.i32.decode(reader3)
-					};
-				}
-			}).encode(writer2, value3[0]);
-			Island.of<Point>({
-				encode: (writer4, value5) => {
-					Island.i32.encode(writer4, value5.x);
-					Island.i32.encode(writer4, value5.y);
-				},
-				decode: (reader4) => {
-					return {
-						x: Island.i32.decode(reader4),
-						y: Island.i32.decode(reader4)
-					};
-				}
-			}).encode(writer2, value3[1]);
+			islandCodec3.encode(writer2, value3[0]);
+			Island.u8.encode(writer2, value3[1]);
 		},
 		decode: (reader2) => {
-			return [Island.of<Point>({
-				encode: (writer5, value6) => {
-					Island.i32.encode(writer5, value6.x);
-					Island.i32.encode(writer5, value6.y);
-				},
-				decode: (reader5) => {
-					return {
-						x: Island.i32.decode(reader5),
-						y: Island.i32.decode(reader5)
-					};
-				}
-			}).decode(reader2), Island.of<Point>({
-				encode: (writer6, value7) => {
-					Island.i32.encode(writer6, value7.x);
-					Island.i32.encode(writer6, value7.y);
-				},
-				decode: (reader6) => {
-					return {
-						x: Island.i32.decode(reader6),
-						y: Island.i32.decode(reader6)
-					};
-				}
-			}).decode(reader2)];
+			return [islandCodec3.decode(reader2), Island.u8.decode(reader2)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+function wide(low: bigint): Wide {
+	const call = Island.begin();
+	Island.u64.encode(call, low);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2006", call);
+	const value = islandCodec4.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
+	const call = Island.begin();
+	Island.vec(islandCodec0).encode(call, points);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2007", call);
+	const value = Island.option(Island.of<[Point, Point]>({
+		encode: (writer, value2) => {
+			islandCodec0.encode(writer, value2[0]);
+			islandCodec0.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [islandCodec0.decode(reader), islandCodec0.decode(reader)];
 		}
 	})).decode(answer);
 	Island.finish(answer);
-	return value2;
+	return value;
 }
 function path(steps: number): Point[] {
 	const call = Island.begin();
 	Island.u8.encode(call, steps);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:441", call);
-	const value = Island.ownedVec(Island.of<Point>({
-		encode: (writer, value2) => {
-			Island.i32.encode(writer, value2.x);
-			Island.i32.encode(writer, value2.y);
-		},
-		decode: (reader) => {
-			return {
-				x: Island.i32.decode(reader),
-				y: Island.i32.decode(reader)
-			};
-		}
-	})).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2008", call);
+	const value = Island.ownedVec(islandCodec0).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+type Chain = {
+	label: RustStringType;
+	next: OptionType<Chain>;
+};
+export function fmt6(self: Chain, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Chain", ["label", "next"], [self.label, self.next], [RustString.Debug, Option.Debug(impl12)]);
+}
+export function clone4(self: Chain): Chain {
+	return {
+		label: RustString.Clone.clone(self.label),
+		next: Option.Clone({ clone: (value: Chain) => {
+			return impl13.clone(value, Location.stdAt(stdSite1));
+		} }).clone(self.next)
+	} satisfies Chain;
+}
+type Tree = {
+	readonly tag: "Leaf";
+	0: number;
+} | {
+	readonly tag: "Branch";
+	0: Tree[];
+};
+export function fmt7(self: Tree, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: number;
+	if (!matched && true && self.tag === "Leaf" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Leaf", [__self0], [U32.Debug]);
+	}
+	let __self0_2!: Tree[];
+	if (!matched && true && self.tag === "Branch" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Branch", [__self0_2], [Vec.Debug(impl14)]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+function chained(labels: RustStringType[] | SliceMut<RustStringType>): OptionType<Chain> {
+	const call = Island.begin();
+	Island.vec(Island.rustString).encode(call, labels);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2017", call);
+	const value = Island.option(islandCodec5).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function chainLength(chain: Chain): number {
+	const call = Island.begin();
+	islandCodec5.encode(call, chain);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2018", call);
+	const value = Island.u32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function grown(depth: number): Tree {
+	const call = Island.begin();
+	Island.u8.encode(call, depth);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2019", call);
+	const value = islandCodec6.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+function total(tree: Tree): bigint {
+	const call = Island.begin();
+	islandCodec6.encode(call, tree);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2020", call);
+	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -563,7 +466,7 @@ export function main(): undefined {
 	const label: Label = {
 		text: RustString.from("café"),
 		at: impl1.clone(there),
-		tags: Vec.made([RustString.from("one")] satisfies RustString[], {
+		tags: Vec.made([RustString.from("one")] satisfies RustStringType[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -574,6 +477,7 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -581,7 +485,7 @@ export function main(): undefined {
 		weight: some(1.25)
 	} satisfies Label;
 	let v5!: Arguments;
-	const args9: [RustString] = [described(label)] satisfies [RustString];
+	const args9: [RustStringType] = [described(label)] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["described: ", "\n"], args10, [{
 		arg: 0,
@@ -640,14 +544,15 @@ export function main(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies RustString[],
+		}) satisfies RustStringType[],
 		weight: null
 	} satisfies Label, "");
 	let v8!: Arguments;
-	const args15: [RustString] = [described(bare)] satisfies [RustString];
+	const args15: [RustStringType] = [described(bare)] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["bare: ", "\n"], args16, [{
 		arg: 0,
@@ -800,7 +705,7 @@ export function main(): undefined {
 	]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [Option<[Point, Point]>] = [corners(path(4))] satisfies [Option<[Point, Point]>];
+	const args23: [OptionType<[Point, Point]>] = [corners(path(4))] satisfies [OptionType<[Point, Point]>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(Tuple.Debug<[Point, Point]>([impl0, impl0])).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["corners: ", "\n"], args24, [{
 		arg: 0,
@@ -815,7 +720,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [Option<[Point, Point]>] = [corners([] satisfies Point[])] satisfies [Option<[Point, Point]>];
+	const args25: [OptionType<[Point, Point]>] = [corners([] satisfies Point[])] satisfies [OptionType<[Point, Point]>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(Tuple.Debug<[Point, Point]>([impl0, impl0])).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["no corners: ", "\n"], args26, [{
 		arg: 0,
@@ -844,7 +749,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	const circle: Circle = grown(Circle.make(there, 2), 5);
+	const circle: Circle = grown2(Circle.make(there, 2), 5);
 	let v15!: Arguments;
 	const args29: [Circle, number, Point] = [
 		circle,
@@ -915,6 +820,156 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v16);
+	const labels: RustStringType[] = Vec.made([
+		RustString.from("a"),
+		RustString.from("b"),
+		RustString.from("c")
+	] satisfies RustStringType[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const chain: OptionType<Chain> = chained(labels);
+	let v17!: Arguments;
+	const args33: [OptionType<string>, OptionType<Chain>] = [Option.map(Option.asRef(chain), (first: Chain): string => {
+		return first.label.text;
+	}), chain] satisfies [OptionType<string>, OptionType<Chain>];
+	const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(impl12).fmt), Fmt.arg(args33[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v17 = Fmt.compose([
+		"chained: ",
+		" ",
+		"\n"
+	], args34, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v17);
+	let v18!: Arguments;
+	const args35: [OptionType<number>, OptionType<number>] = [Option.map(Option.asRef(chain), chainLength), Option.map(Option.asRef(chained([] satisfies RustStringType[])), chainLength)] satisfies [OptionType<number>, OptionType<number>];
+	const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args35[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v18 = Fmt.compose([
+		"chain length: ",
+		" ",
+		"\n"
+	], args36, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	const tree: Tree = grown(2);
+	let v19!: Arguments;
+	const args37: [Tree] = [tree] satisfies [Tree];
+	const args38: Argument[] = [Fmt.arg(args37[0], impl14.fmt)] satisfies Argument[];
+	v19 = Fmt.compose(["grown: ", "\n"], args38, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v19);
+	let v20!: Arguments;
+	const args39: [bigint, bigint] = [total(tree), total(({
+		tag: "Branch",
+		0: Vec.made(Vec.new(), {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 18446744073709551615n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures_islands::island_structs::Tree",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([{
+				name: "Leaf",
+				value: 0
+			}, {
+				name: "Branch",
+				value: 1
+			}], Isize.Debug, Isize.Hash)
+		}) satisfies Tree[]
+	} satisfies Tree) as Tree)] satisfies [bigint, bigint];
+	const args40: Argument[] = [Fmt.arg(args39[0], U64.Display.fmt), Fmt.arg(args39[1], U64.Display.fmt)] satisfies Argument[];
+	v20 = Fmt.compose([
+		"total: ",
+		" ",
+		"\n"
+	], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v20);
 	return;
 }
 export function panicCaseOverflowInAField(): undefined {
@@ -924,25 +979,25 @@ export function panicCaseOverflowInAField(): undefined {
 	} satisfies Point, 1, 0);
 	return;
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { clone: (arg0: Point, _at?: Location) => {
+export const impl1 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl5 = { clone: (arg0: Label, _at?: Location) => {
+export const impl5 = { clone: (arg0: Label, _at?: LocationType): Label => {
 	return clone2(arg0);
 } };
-export const impl6 = { fmt: (arg0: Pair, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl8 = { clone: (arg0: Pair, _at?: Location) => {
+export const impl8 = { clone: (arg0: Pair, _at?: LocationType): Pair => {
 	return clone3(arg0);
 } };
 export const impl9 = { clone: (value: Pair): Pair => {
@@ -952,9 +1007,18 @@ export const impl9 = { clone: (value: Pair): Pair => {
 		1: copy[1]
 	} satisfies Pair;
 } };
-export const impl10 = { fmt: (arg0: Marker, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Marker, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl11 = { fmt: (arg0: Wide, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Wide, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
+} };
+export const impl12 = { fmt: (arg0: Chain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt6(arg0, arg1);
+} };
+export const impl13 = { clone: (arg0: Chain, _at?: LocationType): Chain => {
+	return clone4(arg0);
+} };
+export const impl14 = { fmt: (arg0: Tree, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt7(arg0, arg1);
 } };

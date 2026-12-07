@@ -19,7 +19,7 @@ const panicSite11 = Location.at("tooling/testground/src/runs.rs", 76, 44);
 const panicSite12 = Location.at("tooling/testground/src/runs.rs", 100, 15);
 const panicSite13 = Location.at("tooling/testground/src/runs.rs", 115, 20);
 const panicSite14 = Location.at("tooling/testground/src/runs.rs", 121, 20);
-function chunked(): undefined {
+export function chunked(): undefined {
 	const values: number[] = [
 		1,
 		2,
@@ -41,6 +41,7 @@ function chunked(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -70,6 +71,7 @@ function chunked(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -205,7 +207,7 @@ function chunked(): undefined {
 	print(v6);
 	return;
 }
-function split(): undefined {
+export function split(): undefined {
 	const values: number[] = [
 		1,
 		0,
@@ -232,6 +234,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -261,6 +264,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -290,6 +294,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -319,6 +324,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -348,6 +354,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -377,6 +384,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -440,6 +448,7 @@ function split(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -545,7 +554,7 @@ function split(): undefined {
 	print(v12);
 	return;
 }
-function joined(): undefined {
+export function joined(): undefined {
 	const values: number[] = [
 		1,
 		1,
@@ -575,6 +584,7 @@ function joined(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -606,6 +616,7 @@ function joined(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&[i32]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -695,7 +706,7 @@ function joined(): undefined {
 	print(v4);
 	return;
 }
-function arrays(): undefined {
+export function arrays(): undefined {
 	const values: number[] = [
 		1,
 		2,

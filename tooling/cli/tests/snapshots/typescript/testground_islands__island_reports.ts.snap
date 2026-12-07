@@ -1,9 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { Isize, U8, U32, U64, Usize, IntegerCrossing, Str, Fmt, print, eprint, Island, Vec, panicLiteral, Result, Range, Discriminant, RangeTo, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, RustLayout } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/island_reports.rs", 98, 24);
 const panicSite1 = Location.at("tooling/testground/islands/src/island_reports.rs", 106, 17);
@@ -15,22 +17,22 @@ const panicSite6 = Location.at("tooling/testground/islands/src/island_reports.rs
 const panicSite7 = Location.at("tooling/testground/islands/src/island_reports.rs", 114, 5);
 const panicSite8 = Location.at("tooling/testground/islands/src/island_reports.rs", 149, 18);
 const panicSite9 = Location.at("tooling/testground/islands/src/island_reports.rs", 157, 5);
-type Record = {
+export type Record = {
 	tag: number;
 	count: number;
 	total: bigint;
 	flag: boolean;
 };
-type Reordered = {
+export type Reordered = {
 	first: number;
 	second: bigint;
 	third: number;
 };
-type Nested = {
+export type Nested = {
 	lead: number;
 	record: Record;
 };
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -40,7 +42,7 @@ type Shape = {
 	width: number;
 	height: number;
 };
-function size(kind: number): number {
+export function size(kind: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && kind === 0) {
@@ -50,6 +52,7 @@ function size(kind: number): number {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -62,6 +65,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -74,6 +78,7 @@ function size(kind: number): number {
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -86,6 +91,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -104,6 +110,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -122,6 +129,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -134,6 +142,7 @@ function size(kind: number): number {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "()",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -146,6 +155,7 @@ function size(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 7]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -158,6 +168,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -170,6 +181,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u64, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -188,6 +200,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Record",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -200,6 +213,7 @@ function size(kind: number): number {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Reordered",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -218,6 +232,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Nested",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +251,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -267,6 +283,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u32>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -291,6 +308,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<bool>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -315,6 +333,7 @@ function size(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<char>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -333,6 +352,7 @@ function size(kind: number): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<core::num::nonzero::NonZero<u32>>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -357,6 +377,7 @@ function size(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "[testground_islands::island_reports::Record; 3]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -372,7 +393,7 @@ function size(kind: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function alignment(kind: number): number {
+export function alignment(kind: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && kind === 0) {
@@ -382,6 +403,7 @@ function alignment(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -394,6 +416,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -406,6 +429,7 @@ function alignment(kind: number): number {
 			align: 16,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i128",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -418,6 +442,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -436,6 +461,7 @@ function alignment(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Record",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -448,6 +474,7 @@ function alignment(kind: number): number {
 			align: 8,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Reordered",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -466,6 +493,7 @@ function alignment(kind: number): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground_islands::island_reports::Shape",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([
@@ -491,6 +519,7 @@ function alignment(kind: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "[u16; 7]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -509,6 +538,7 @@ function alignment(kind: number): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u64>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -530,7 +560,7 @@ function alignment(kind: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function field(index: number): number {
+export function field(index: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && index === 0) {
@@ -571,7 +601,7 @@ function field(index: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function ofValues(count: number): number {
+export function ofValues(count: number): number {
 	const repeat: number = 7;
 	const numbers: number[] = Array.from({ length: 9 }, () => {
 		return repeat;
@@ -589,6 +619,7 @@ function ofValues(count: number): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -597,6 +628,7 @@ function ofValues(count: number): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -611,6 +643,7 @@ function ofValues(count: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground_islands::island_reports::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -620,6 +653,7 @@ function ofValues(count: number): number {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -628,6 +662,7 @@ function ofValues(count: number): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -642,13 +677,14 @@ function ofValues(count: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground_islands::island_reports::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align, panicSite2);
 	return U32.cast(Usize.add(Usize.mul(sizes, 100, panicSite3), alignments, panicSite4), "usize");
 }
-function asALayout(elements: number): number {
+export function asALayout(elements: number): number {
 	const one: RustLayout = Layouts.queriedLayout({
 		size: 24,
 		align: 8,
@@ -660,6 +696,7 @@ function asALayout(elements: number): number {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground_islands::island_reports::Record",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -669,6 +706,7 @@ function asALayout(elements: number): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -677,7 +715,7 @@ function asALayout(elements: number): number {
 	});
 	return U32.cast(Usize.add(Usize.add(Usize.mul(one.size, 1e4, panicSite5), Usize.mul(one.align, 1e3, panicSite6), panicSite5), several, panicSite7), "usize");
 }
-function held(): number {
+export function held(): number {
 	const reordered: Reordered = {
 		first: 1,
 		second: 2n,
@@ -735,40 +773,41 @@ function held(): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), panicSite9), U32.cast(area, "f64"), panicSite9);
 }
-function line(count: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:481", Island.u32.lower(count));
+export function line(count: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2801", Island.u32.lower(count));
 }
-function open(count: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:482", Island.u32.lower(count));
+export function open(count: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2802", Island.u32.lower(count));
 }
-function close(count: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:483", Island.u32.lower(count));
+export function close(count: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2803", Island.u32.lower(count));
 }
-function warn(code: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:484", Island.u32.lower(code));
+export function warn(code: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2804", Island.u32.lower(code));
 }
-function openWarning(code: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:485", Island.u32.lower(code));
+export function openWarning(code: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2805", Island.u32.lower(code));
 }
-function rows(count: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:486", Island.u32.lower(count));
+export function rows(count: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2806", Island.u32.lower(count));
 }
-function longLine(length: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:487", Island.u32.lower(length));
+export function longLine(length: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2807", Island.u32.lower(length));
 }
-function wideText(times: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:488", Island.u32.lower(times));
+export function wideText(times: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2808", Island.u32.lower(times));
 }
-function splitCharacter(times: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:489", Island.u32.lower(times)));
+export function splitCharacter(times: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2809", Island.u32.lower(times)));
 }
-function both(count: number): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:490", Island.u32.lower(count));
+export function both(count: number): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2810", Island.u32.lower(count));
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -777,6 +816,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -800,6 +840,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -808,6 +849,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

@@ -1,29 +1,45 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { Isize, U8, U64, Usize, Fmt, print, Island, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_pointer_sized.rs", 74, 9);
 const panicSite1 = Location.at("tooling/fixtures/islands/src/island_pointer_sized.rs", 86, 9);
+const islandCodec0 = Island.lazy<Span>(() => {
+	return Island.of<Span>({
+		encode: (writer, value) => {
+			Island.isize.encode(writer, value.start);
+			Island.u32.encode(writer, value.length);
+		},
+		decode: (reader) => {
+			return {
+				start: Island.isize.decode(reader),
+				length: Island.u32.decode(reader)
+			};
+		}
+	});
+});
 function bump(value: number | bigint): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:337", Island.usize.lower(value)));
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1793", Island.usize.lower(value)));
 }
 function bumpSigned(value: number | bigint): number | bigint {
-	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:338", Island.isize.lower(value)));
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1794", Island.isize.lower(value)));
 }
 function largest(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:339"));
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1795"));
 }
 function lowest(): number | bigint {
-	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:340"));
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1796"));
 }
 function unitsCapacity(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:341"));
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1797"));
 }
 function pointerBytes(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:342"));
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1798"));
 }
 function totalSizes(sizes: [number, number | bigint][]): bigint {
 	const call = Island.begin();
@@ -36,7 +52,7 @@ function totalSizes(sizes: [number, number | bigint][]): bigint {
 			return [Island.u8.decode(reader), Island.usize.decode(reader)];
 		}
 	})).encode(call, sizes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:343", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1799", call);
 	const value2 = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -47,19 +63,8 @@ export type Span = {
 };
 function spanEnd(span: Span): number | bigint {
 	const call = Island.begin();
-	Island.of<Span>({
-		encode: (writer, value) => {
-			Island.isize.encode(writer, value.start);
-			Island.u32.encode(writer, value.length);
-		},
-		decode: (reader) => {
-			return {
-				start: Island.isize.decode(reader),
-				length: Island.u32.decode(reader)
-			};
-		}
-	}).encode(call, span);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:345", call);
+	islandCodec0.encode(call, span);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1801", call);
 	const value2 = Island.isize.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -67,7 +72,7 @@ function spanEnd(span: Span): number | bigint {
 function halves(value: number | bigint): (number | bigint)[] {
 	const call = Island.begin();
 	Island.usize.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:346", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1802", call);
 	const value2 = Island.ownedVec(Island.usize).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -248,6 +253,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u8, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

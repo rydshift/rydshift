@@ -1,0 +1,50 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate.held_in_island.methods.inner {
+    public enum deeper {
+        public enum impl1: crate.held_in_island.methods.Shape {
+            public typealias Value = crate.held_in_island.methods.inner.Meter
+
+            public static func _dropValue(_ dropped: crate.held_in_island.methods.inner.Meter) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func area(_ this: crate.held_in_island.methods.inner.Meter) throws(RydshiftMirror.Panic) -> Swift.Double {
+                var writer = RydshiftMirror.Island.begin()
+                try crate.held_in_island.methods.inner.Meter._islandCodec().encode(this, &writer)
+                let called_closure_0: () -> () = { () -> () in
+                    rydshift_lib_testground_islands_island_1894()
+                }
+                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+                let value: Swift.Double = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
+                try reader.finish()
+                return value
+            }
+
+            public static func name(_ this: crate.held_in_island.methods.inner.Meter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                return RydshiftMirror.RustString(RydshiftMirror.Str("meter"))
+            }
+
+            public static func sides() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                return (1 as Swift.UInt8)
+            }
+        }
+    }
+}
+
+extension crate.held_in_island.methods.inner.Meter {
+    public static func halved(_ this: crate.held_in_island.methods.inner.Meter) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+        var writer = RydshiftMirror.Island.begin()
+        try crate.held_in_island.methods.inner.Meter._islandCodec().encode(this, &writer)
+        let called_closure_0: () -> () = { () -> () in
+            rydshift_lib_testground_islands_island_1892()
+        }
+        var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+        let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
+        try reader.finish()
+        return value
+    }
+}

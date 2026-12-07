@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Dyn, print, unwinding, deref, Discriminant, Reverse } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, ReverseType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: [Reverse<Noisy>, number]): void {
+function dropGlue1(value: [ReverseType<Noisy>, number]): void {
 	dropGlue0(value[0][0]);
 }
 type Noisy = {
@@ -31,6 +31,12 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
+export type drop_glueRecord<Self> = {
+	"get"(arg0: Self): number;
+};
+export type drop_glueObjectRecord<Self> = {
+	"get"(arg0: Self): number;
+};
 export function get(self: Noisy): number {
 	return self[0];
 }
@@ -39,12 +45,12 @@ function later(): number {
 	return 3;
 }
 export function main(): undefined {
-	let tmp!: Reverse<Noisy> | undefined;
+	let tmp!: ReverseType<Noisy> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const t: Reverse<Noisy> = Reverse.new({ 0: 1 } satisfies Noisy);
+			const t: ReverseType<Noisy> = Reverse.new({ 0: 1 } satisfies Noisy);
 			tmp = t;
 			const args: [number] = [t[0][0]] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -76,7 +82,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const _kept: Reverse<Noisy> = Reverse.new({ 0: 2 } satisfies Noisy);
+	const _kept: ReverseType<Noisy> = Reverse.new({ 0: 2 } satisfies Noisy);
 	{
 		let unwound2 = false;
 		try {
@@ -93,7 +99,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const held: Reverse<Noisy> = Reverse.new({ 0: 4 } satisfies Noisy);
+	const held: ReverseType<Noisy> = Reverse.new({ 0: 4 } satisfies Noisy);
 	let s!: number;
 	let live = true;
 	{
@@ -117,7 +123,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const pair: [Reverse<Noisy>, number] = [held, s] satisfies [Reverse<Noisy>, number];
+	const pair: [ReverseType<Noisy>, number] = [held, s] satisfies [ReverseType<Noisy>, number];
 	let live2 = true;
 	{
 		let unwound5 = false;
@@ -140,14 +146,14 @@ export function main(): undefined {
 			live2 = false;
 			dropGlue1(pair);
 			const vt = impl1;
-			const boxed: Dyn<{
+			const boxed: DynType<{
 				"get"(arg0: unknown): number;
 			} & {
 				readonly drop_glue: {
 					"get"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -157,6 +163,7 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "fixtures::drop_wrappers::Noisy",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -172,14 +179,14 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					let v3!: Arguments;
-					const dyn: Dyn<{
+					const dyn: DynType<{
 						"get"(arg0: unknown): number;
 					} & {
 						readonly drop_glue: {
 							"get"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
@@ -234,6 +241,6 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl1 = { get: (arg0: Noisy) => {
+export const impl1 = { get: (arg0: Noisy): number => {
 	return get(arg0);
 } };

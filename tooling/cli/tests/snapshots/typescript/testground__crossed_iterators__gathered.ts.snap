@@ -62,6 +62,18 @@ function dropGlue5<E>(value: [E, number], drop0?: (value: E) => void): void {
 		}
 	}
 }
+export type TakesRecord<
+	Self,
+	G
+> = {
+	"took"(arg0: Self, arg1: G): number;
+};
+export type TakesObjectRecord<
+	Self,
+	G
+> = {
+	"took"(arg0: Self, arg1: G): number;
+};
 export function took<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: F[], drop0?: (value: F) => void): number {
@@ -180,7 +192,37 @@ export function took3<F extends {
 		}
 	}
 }
-type Collector = {};
+export type CollectsRecord<
+	Self,
+	T,
+	E
+> = {
+	"many"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"took"(arg0: T, arg1: E[]): number;
+	}): number;
+	"maybe"(arg0: Self, arg1: T, arg2: OptionType<E>, dictionary4: {
+		"took"(arg0: T, arg1: OptionType<E>): number;
+	}): number;
+	"tagged"(arg0: Self, arg1: T, arg2: [E, number], dictionary4: {
+		"took"(arg0: T, arg1: [E, number]): number;
+	}): number;
+};
+export type CollectsObjectRecord<
+	Self,
+	T,
+	E
+> = {
+	"many"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"took"(arg0: T, arg1: E[]): number;
+	}): number;
+	"maybe"(arg0: Self, arg1: T, arg2: OptionType<E>, dictionary4: {
+		"took"(arg0: T, arg1: OptionType<E>): number;
+	}): number;
+	"tagged"(arg0: Self, arg1: T, arg2: [E, number], dictionary4: {
+		"took"(arg0: T, arg1: [E, number]): number;
+	}): number;
+};
+export type Collector = {};
 export function many<
 	T,
 	E
@@ -271,6 +313,38 @@ export function tagged<
 		}
 	}
 }
+export type CollectedRecord<
+	Self,
+	E
+> = {
+	"collector"(arg0: Self): DynType<{
+		"many"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+			"took"(arg0: Self, arg1: E[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: Self, arg2: OptionType<E>, dictionary4: {
+			"took"(arg0: Self, arg1: OptionType<E>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: Self, arg2: [E, number], dictionary4: {
+			"took"(arg0: Self, arg1: [E, number]): number;
+		}): number;
+	} & {
+		readonly Collects: {
+			"many"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+				"took"(arg0: Self, arg1: E[]): number;
+			}): number;
+			"maybe"(arg0: unknown, arg1: Self, arg2: OptionType<E>, dictionary4: {
+				"took"(arg0: Self, arg1: OptionType<E>): number;
+			}): number;
+			"tagged"(arg0: unknown, arg1: Self, arg2: [E, number], dictionary4: {
+				"took"(arg0: Self, arg1: [E, number]): number;
+			}): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
 export function collector<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
@@ -296,7 +370,7 @@ export function collector<F extends {
 		}): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -323,7 +397,7 @@ export function collector<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -337,6 +411,7 @@ export function collector<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_iterators::gathered::Collector",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -348,7 +423,7 @@ export function collector<F extends {
 	};
 	return v;
 }
-function collectedOf<
+export function collectedOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -374,35 +449,7 @@ function collectedOf<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"collector"(arg0: I): DynType<{
-		"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-			"took"(arg0: I, arg1: F[]): number;
-		}): number;
-		"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
-			"took"(arg0: I, arg1: OptionType<F>): number;
-		}): number;
-		"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
-			"took"(arg0: I, arg1: [F, number]): number;
-		}): number;
-	} & {
-		readonly Collects: {
-			"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-				"took"(arg0: I, arg1: F[]): number;
-			}): number;
-			"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
-				"took"(arg0: I, arg1: OptionType<F>): number;
-			}): number;
-			"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
-				"took"(arg0: I, arg1: [F, number]): number;
-			}): number;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, dictionary4: {
+}, dictionary3: CollectedRecord<I, F>, dictionary4: {
 	"took"(arg0: I, arg1: F[]): number;
 }, dictionary5: {
 	"took"(arg0: I, arg1: OptionType<F>): number;
@@ -448,7 +495,7 @@ function collectedOf<
 											}): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = dictionary3.collector(items);
@@ -478,7 +525,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = collector2;
@@ -508,7 +555,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(s2);
@@ -536,7 +583,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = collector2;
@@ -565,7 +612,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(s4);
@@ -594,7 +641,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = collector2;
@@ -623,7 +670,7 @@ function collectedOf<
 													}): number;
 												};
 											} & {
-												[Dyn.DROP_GLUE]?(value: unknown): void;
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(s7);
@@ -857,6 +904,7 @@ export function gatheredObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -884,6 +932,7 @@ export function gatheredObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -898,6 +947,7 @@ export function gatheredObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1011,7 +1061,7 @@ export function impl4<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1039,7 +1089,7 @@ export function impl4<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> => {

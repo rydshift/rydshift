@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_reference_views.rs", 10, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/mutable_reference_views.rs", 15, 5);
 export function main(): undefined {
@@ -16,6 +16,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -65,15 +66,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let text: RustString = RustString.from("ab");
-	let lentText: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("ab");
+	let lentText: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	const view: Ref<string> = RustString.lentStr(ref(() => {
 		return lentText;
-	}, (value4: Ref<RustString>) => {
+	}, (value4: Ref<RustStringType>) => {
 		lentText = value4;
 	}).v);
 	let v3!: Arguments;
@@ -106,7 +107,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [text] satisfies [RustString];
+	const args7: [RustStringType] = [text] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,

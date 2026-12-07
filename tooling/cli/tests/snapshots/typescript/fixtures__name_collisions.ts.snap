@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, Range as MirrorRange, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ParseIntError, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { helper, scale as scale2 } from "./name_collisions/helpers.ts";
 const panicSite0 = Location.at("tooling/fixtures/src/name_collisions.rs", 23, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/name_collisions.rs", 44, 17);
@@ -22,7 +22,7 @@ export type Range = {
 export const Range = { width: function(self: Range): number {
 	return I32.sub(self.high, self.low, panicSite0);
 } };
-export function fmt(self: Range, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Range, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Range", ["low", "high"], [self.low, self.high], [I32.Debug, I32.Debug]);
 }
 export function clone(self: Range): Range {
@@ -34,8 +34,8 @@ export function clone(self: Range): Range {
 export function eq(self: Range, other: Range): boolean {
 	return self.low === other.low && self.high === other.high;
 }
-function format(value: number): RustString {
-	let v!: RustString;
+function format(value: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -51,17 +51,17 @@ function format(value: number): RustString {
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const rendered: RustString = v;
+	const rendered: RustStringType = v;
 	return rendered;
 }
-function runtimeNamesAsLocals(input: string): Result<number, RustString> {
+function runtimeNamesAsLocals(input: string): ResultType<number, RustStringType> {
 	const ok2: number | bigint = IntegerCrossing.wideHybrid(Str.len(input));
 	const err2: string = "no digits";
-	const some2: Option<number | bigint> = some(ok2);
+	const some2: OptionType<number | bigint> = some(ok2);
 	const panic: number = 2;
-	const s: Result<number, ParseIntError> = I32.fromStr(input);
+	const s: ResultType<number, ParseIntErrorType> = I32.fromStr(input);
 	const err3: string = err2;
-	const try_: Result<number, RustString> = Result.mapErr(s, (_: ParseIntError): RustString => {
+	const try_: ResultType<number, RustStringType> = Result.mapErr(s, (_: ParseIntErrorType): RustStringType => {
 		return RustString.toString(err3, Str.Display);
 	});
 	if (!try_.ok) {
@@ -136,10 +136,10 @@ function repeated(value: number, N_: number | bigint): [number[], number | bigin
 	}), Usize.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
 }
 function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
-	readonly clone: (value: Parameter0, at?: Location) => Parameter0;
+	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
 } & {
-	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: Location): undefined;
-}, drop0?: (value: Parameter0) => void): Option<Parameter0> {
+	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: LocationType): undefined;
+}, drop0?: (value: Parameter0) => void): OptionType<Parameter0> {
 	return Option.cloned(Vec.first(values), dictionary1);
 }
 function labels(): number {
@@ -198,6 +198,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -218,7 +219,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [format(5)] satisfies [RustString];
+	const args5: [RustStringType] = [format(5)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["format ", "\n"], args6, [{
 		arg: 0,
@@ -233,7 +234,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, RustString>] = [runtimeNamesAsLocals("40")] satisfies [Result<number, RustString>];
+	const args7: [ResultType<number, RustStringType>] = [runtimeNamesAsLocals("40")] satisfies [ResultType<number, RustStringType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["locals ", "\n"], args8, [{
 		arg: 0,
@@ -248,7 +249,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<number, RustString>] = [runtimeNamesAsLocals("x")] satisfies [Result<number, RustString>];
+	const args9: [ResultType<number, RustStringType>] = [runtimeNamesAsLocals("x")] satisfies [ResultType<number, RustStringType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["locals ", "\n"], args10, [{
 		arg: 0,
@@ -434,7 +435,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>, Option<RustString>] = [firstOf<number>([7, 8] satisfies number[], I32.Clone), firstOf<RustString>([] satisfies RustString[], RustString.Clone)] satisfies [Option<number>, Option<RustString>];
+	const args21: [OptionType<number>, OptionType<RustStringType>] = [firstOf<number>([7, 8] satisfies number[], I32.Clone), firstOf<RustStringType>([] satisfies RustStringType[], RustString.Clone)] satisfies [OptionType<number>, OptionType<RustStringType>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args21[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"type ",
@@ -479,12 +480,12 @@ export function main(): undefined {
 	print(v12);
 	return;
 }
-export const impl0 = { fmt: (arg0: Range, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Range, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { clone: (arg0: Range, _at?: Location) => {
+export const impl1 = { clone: (arg0: Range, _at?: LocationType): Range => {
 	return clone(arg0);
 } };
-export const impl3 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
+export const impl3 = { eq: (arg0: Range, arg1: Range, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };

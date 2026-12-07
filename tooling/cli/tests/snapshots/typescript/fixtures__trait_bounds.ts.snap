@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, RustString, Fmt, Closure, print, Vec, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, Formatter, Remade } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, Ref, FormatterType, RustStringType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_bounds.rs", 9, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_bounds.rs", 16, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -15,32 +15,40 @@ const panicSite5 = Location.at("tooling/fixtures/src/trait_bounds.rs", 30, 13);
 const panicSite6 = Location.at("tooling/fixtures/src/trait_bounds.rs", 36, 9);
 const panicSite7 = Location.at("tooling/fixtures/src/trait_bounds.rs", 42, 13);
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+export type MathyRecord<
+	Self,
+	T
+> = {
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
+};
+export type MathyObjectRecord<
+	Self,
+	T
+> = {
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
+};
 export function addThree<
 	Self,
 	T
 >(a: T, b: T, c: T, dictionary2: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary5: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary6: DynBound<Self, {
-	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
-}, {
-	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
-}>, drop0?: (value: Self) => void): T {
+}, dictionary6: DynBound<Self, MathyObjectRecord<Self, T>, MathyRecord<Self, T>>, drop0?: (value: Self) => void): T {
 	return dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b), panicSite0), dictionary3.clone(c), panicSite0);
 }
 function apply<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -64,7 +72,7 @@ function apply<F extends {
 	}
 }
 function twice<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(next: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -113,7 +121,7 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [apply<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((value: number): number => {
 		return I32.mul(value, 2, panicSite4);
 	}, 21)] satisfies [number];
@@ -133,7 +141,7 @@ export function main(): undefined {
 	let count: number = 0;
 	let v3!: Arguments;
 	const args5: [number] = [twice<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((): number => {
 		count = I32.add(count, 1, panicSite5);
 		return count;
@@ -160,6 +168,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -169,7 +178,7 @@ export function main(): undefined {
 		number_.v = I32.mul(number_.v, 10, panicSite6);
 	}
 	let v4!: Arguments;
-	const args7: [number[], RustString] = [numbers, RustString.pushStr(RustString.from("a"), "b")] satisfies [number[], RustString];
+	const args7: [number[], RustStringType] = [numbers, RustString.pushStr(RustString.from("a"), "b")] satisfies [number[], RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -198,17 +207,17 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	let total: number = 0;
 	const make = (total2: number): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
 			total2 = I32.add(total2, 5, panicSite7);
 			return total2;
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made: [number] = Tuple.Clone<[number]>([I32.Clone], [void 0], Location.stdAt(stdSite2)).clone([total2]);
 			return make(made[0]);
@@ -216,19 +225,19 @@ export function main(): undefined {
 	};
 	v5 = make(total);
 	let step: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v5;
 	let v6!: Arguments;
 	const args9: [number, number] = [ref(() => {
 		return step;
 	}, (value2: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) => {
 		step = value2;
 	}).v(), ref(() => {
 		return step;
 	}, (value3: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) => {
 		step = value3;
 	}).v()] satisfies [number, number];
@@ -262,25 +271,25 @@ export function main(): undefined {
 	return;
 }
 export function impl0<T>(dictionary0: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary4: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
-	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: Location): T;
+	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
 } {
-	const record = { addThree: (arg0: T, arg1: T, arg2: T, caller0?: Location) => {
+	const record = { addThree: (arg0: T, arg1: T, arg2: T, caller0?: LocationType): T => {
 		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record);
 	} };
 	return record;

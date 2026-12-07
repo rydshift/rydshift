@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Bool, Fmt, print, panicLiteral, unwinding, continued, continueUnwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 43, 15);
 const panicSite1 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 49, 15);
 const panicSite2 = Location.at("tooling/fixtures/src/async_parameter_drops.rs", 56, 67);
@@ -72,9 +72,9 @@ type Pair = {
 type Yield = {
 	0: boolean;
 };
-export function poll(self: Yield, context: Context): Poll<undefined> {
+export function poll(self: Yield, context: ContextType): PollType<undefined> {
 	if (self[0]) {
-		const variant: Poll<undefined> = {
+		const variant: PollType<undefined> = {
 			tag: "Ready",
 			0: void 0
 		};
@@ -84,14 +84,14 @@ export function poll(self: Yield, context: Context): Poll<undefined> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function yielded(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+function yielded(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let patternValue: Yield = { 0: false } satisfies Yield;
 		let matched: boolean = false;
 		let __awaitee!: Yield;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<undefined>;
+			let polled!: PollType<undefined>;
 			while (true) {
 				polled = poll(__awaitee, _taskContext);
 				if (polled.tag !== "Pending") {
@@ -107,7 +107,7 @@ function yielded(): Future<undefined> {
 		return;
 	});
 }
-function awaited(__arg0: [Noisy, Noisy], last: Noisy): Future<number> {
+function awaited(__arg0: [Noisy, Noisy], last: Noisy): FutureType<number> {
 	let live = true;
 	let live2 = true;
 	{
@@ -122,7 +122,7 @@ function awaited(__arg0: [Noisy, Noisy], last: Noisy): Future<number> {
 					const last2: Noisy = last;
 					let owned = true;
 					let owned2 = true;
-					return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+					return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 						{
 							let unwound4 = false;
 							try {
@@ -173,18 +173,18 @@ function awaited(__arg0: [Noisy, Noisy], last: Noisy): Future<number> {
 															debugHex: null
 														}]);
 														print(v);
-														let patternValue2: Future<undefined> = yielded();
+														let patternValue2: FutureType<undefined> = yielded();
 														let matched: boolean = false;
-														let __awaitee!: Future<undefined>;
+														let __awaitee!: FutureType<undefined>;
 														if (!matched && (__awaitee = patternValue2, true)) {
 															matched = true;
-															let polled!: Poll<undefined>;
+															let polled!: PollType<undefined>;
 															while (true) {
-																polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+																polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 																	return Future.Future.poll(value, deref(right), at);
 																} }.poll(ref(() => {
 																	return __awaitee;
-																}, (value: Future<undefined>) => {
+																}, (value: FutureType<undefined>) => {
 																	__awaitee = value;
 																}), _taskContext, panicSite0);
 																if (polled.tag !== "Pending") {
@@ -346,7 +346,7 @@ function awaited(__arg0: [Noisy, Noisy], last: Noisy): Future<number> {
 		}
 	}
 }
-function structured(__arg0: Pair): Future<number> {
+function structured(__arg0: Pair): FutureType<number> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -354,7 +354,7 @@ function structured(__arg0: Pair): Future<number> {
 			live = false;
 			const __arg0_2: Pair = __arg0;
 			let owned = true;
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+			return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 				{
 					let unwound3 = false;
 					try {
@@ -371,18 +371,18 @@ function structured(__arg0: Pair): Future<number> {
 								{
 									let unwound = false;
 									try {
-										let patternValue2: Future<undefined> = yielded();
+										let patternValue2: FutureType<undefined> = yielded();
 										let matched: boolean = false;
-										let __awaitee!: Future<undefined>;
+										let __awaitee!: FutureType<undefined>;
 										if (!matched && (__awaitee = patternValue2, true)) {
 											matched = true;
-											let polled!: Poll<undefined>;
+											let polled!: PollType<undefined>;
 											while (true) {
-												polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+												polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 													return Future.Future.poll(value, deref(right), at);
 												} }.poll(ref(() => {
 													return __awaitee;
-												}, (value: Future<undefined>) => {
+												}, (value: FutureType<undefined>) => {
 													__awaitee = value;
 												}), _taskContext, panicSite1);
 												if (polled.tag !== "Pending") {
@@ -483,8 +483,8 @@ function structured(__arg0: Pair): Future<number> {
 		}
 	}
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		print(Fmt.compose(["polled\n"], [], []));
 		let v!: Arguments;
 		let v2!: number;
@@ -536,21 +536,21 @@ export function mainFuture(): Future<undefined> {
 				}
 			}
 		}
-		let patternValue: Future<number> = awaited(held2, s2);
+		let patternValue: FutureType<number> = awaited(held2, s2);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
 				let unwound3 = false;
 				try {
 					matched = true;
-					let polled!: Poll<number>;
+					let polled!: PollType<number>;
 					while (true) {
-						polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<number>) => {
+						}, (value: FutureType<number>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite2);
 						if (polled.tag !== "Pending") {
@@ -653,21 +653,21 @@ export function mainFuture(): Future<undefined> {
 				let v4!: Arguments;
 				let v5!: number;
 				live4 = false;
-				let patternValue2: Future<number> = structured(pair);
+				let patternValue2: FutureType<number> = structured(pair);
 				let matched2: boolean = false;
-				let __awaitee2!: Future<number>;
+				let __awaitee2!: FutureType<number>;
 				if (!matched2 && (__awaitee2 = patternValue2, true)) {
 					{
 						let unwound5 = false;
 						try {
 							matched2 = true;
-							let polled2!: Poll<number>;
+							let polled2!: PollType<number>;
 							while (true) {
-								polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee2;
-								}, (value2: Future<number>) => {
+								}, (value2: FutureType<number>) => {
 									__awaitee2 = value2;
 								}), _taskContext, panicSite3);
 								if (polled2.tag !== "Pending") {
@@ -755,7 +755,7 @@ export function mainFuture(): Future<undefined> {
 						}
 					}
 				}
-				const future: Future<number> = awaited(held5, s5);
+				const future: FutureType<number> = awaited(held5, s5);
 				let live7 = true;
 				{
 					let unwound11 = false;
@@ -811,17 +811,17 @@ export function mainFuture(): Future<undefined> {
 								}
 							}
 						}
-						let future2: Future<number> = awaited(held7, s7);
+						let future2: FutureType<number> = awaited(held7, s7);
 						let live10 = true;
 						{
 							let unwound10 = false;
 							try {
-								let context: Context = Context.fromWaker(Waker.noop());
-								const polled3: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								let context: ContextType = Context.fromWaker(Waker.noop());
+								const polled3: PollType<number> = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return future2;
-								}, (value3: Future<number>) => {
+								}, (value3: FutureType<number>) => {
 									future2 = value3;
 								}), context, panicSite4);
 								let v6!: Arguments;
@@ -909,6 +909,6 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-export const impl1 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+export const impl1 = { poll: (arg0: Yield | Ref<Yield>, arg1: ContextType): PollType<undefined> => {
 	return poll(deref(arg0), arg1);
 } };

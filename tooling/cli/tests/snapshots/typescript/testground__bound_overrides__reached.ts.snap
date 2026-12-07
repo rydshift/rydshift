@@ -891,8 +891,7 @@ export function advanceBy2(self: Tracked, n: number | bigint, caller0: LocationT
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export function eq<
 	I,
@@ -929,11 +928,12 @@ export function eq<
 	readonly eq: (left: number, right: Associated1, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: number): undefined;
 }, caller0: LocationType, drop0?: (value: I) => void): boolean {
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["compared"], [], []), caller0);
+			return panicArguments(Fmt.compose(["compared"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -961,7 +961,7 @@ export function map<
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["mapped"], [], []), caller0);
+			return panicArguments(Fmt.compose(["mapped"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -998,8 +998,7 @@ export function advanceBackBy2(self: Tracked, n: number | bigint, caller0: Locat
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export function advanced<
 	I,
@@ -1603,6 +1602,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1664,6 +1664,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1725,6 +1726,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1787,6 +1789,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1849,6 +1852,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1910,6 +1914,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1972,6 +1977,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2032,6 +2038,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2077,6 +2084,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2138,6 +2146,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2200,6 +2209,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2260,6 +2270,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2306,6 +2317,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2367,6 +2379,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2429,6 +2442,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2489,6 +2503,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2536,6 +2551,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2597,6 +2613,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2659,6 +2676,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2719,6 +2737,7 @@ export function reached<
 									align: 4,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u32",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2829,6 +2848,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2890,6 +2910,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2949,6 +2970,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3007,6 +3029,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3068,6 +3091,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3127,6 +3151,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3185,6 +3210,7 @@ export function reached<
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3246,6 +3272,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3308,6 +3335,7 @@ export function reached<
 								align: 4,
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "u32",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3584,6 +3612,7 @@ export const impl2 = {
 		readonly eq: (left: number, right: Associated1, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
 	}, caller0?: LocationType, drop0?: (value: I) => void): boolean => {
 		return eq(arg0, arg1, dictionary1, dictionary2, caller0 ?? panicSite29, drop0);
 	},

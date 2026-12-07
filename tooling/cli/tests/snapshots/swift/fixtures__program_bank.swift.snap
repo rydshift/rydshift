@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -947,10 +947,6 @@ extension crate {
             public static func account_type(_ this: crate.program_bank.CheckingAccount) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("checking")
             }
-
-            public static func transaction_total(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.Int64 {
-                return try Self._laid_transaction_total(param0, crate.program_bank._Layout0.self)
-            }
         }
 
         public struct SavingsAccount {
@@ -1005,10 +1001,6 @@ extension crate {
 
             public static func account_type(_ this: crate.program_bank.SavingsAccount) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
                 return RydshiftMirror.Str("savings")
-            }
-
-            public static func transaction_total(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.Int64 {
-                return try Self._laid_transaction_total(param0, crate.program_bank._Layout1.self)
             }
         }
 
@@ -1323,6 +1315,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -1343,6 +1339,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
@@ -1518,7 +1518,7 @@ extension crate.program_bank.Account {
         return try crate.program_bank.Ledger.debit(&value.value, cents, crate.program_bank.Transaction.Withdrawal(cents: cents, note: RydshiftMirror.RustString(note)))
     }
 
-    public static func _laid_transaction_total<Layout0: RydshiftMirror.TypeLayoutKind>(_ this: Value, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> Swift.Int64 {
+    public static func transaction_total(_ this: Value) throws(RydshiftMirror.Panic) -> Swift.Int64 {
         let called_closure_0: (crate.program_bank.Transaction) throws(RydshiftMirror.Panic) -> Swift.Bool = { (transaction: crate.program_bank.Transaction) throws(RydshiftMirror.Panic) -> Swift.Bool in
             return (try crate.program_bank.Transaction.signed_cents(transaction)) != (0 as Swift.Int64)
         }

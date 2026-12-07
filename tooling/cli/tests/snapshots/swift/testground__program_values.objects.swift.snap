@@ -349,14 +349,14 @@ extension crate.program_values {
         public enum ProgramForwarded0<Impl: crate.program_values.described.Described, Held: RydshiftMirror.ProgramHolder, Making: RydshiftMirror.ProgramMaking>: crate.program_values.described.Described where Making.Held == Held, Making.Program == Impl.Value {
             public typealias Value = Held
 
-            public typealias _Associated6048_Part = Impl._Associated6048_Part
+            public typealias _Associated6375_Part = Impl._Associated6375_Part
 
-            public typealias _Associated6048_PartBound0 = Impl._Associated6048_PartBound0
+            public typealias _Associated6375_PartBound0 = Impl._Associated6375_PartBound0
 
             public typealias Bound1 = RydshiftMirror.ProgramDebug<Impl.Bound1, Held>
 
-            public static func _drop_Associated6048_Part(_ param0: _Associated6048_Part) throws(RydshiftMirror.Panic) -> () {
-                return try Impl._drop_Associated6048_Part(param0)
+            public static func _drop_Associated6375_Part(_ param0: _Associated6375_Part) throws(RydshiftMirror.Panic) -> () {
+                return try Impl._drop_Associated6375_Part(param0)
             }
 
             public static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> () {
@@ -371,7 +371,7 @@ extension crate.program_values {
                 return try Impl.described(param0.programValue(Impl.Value.self))
             }
 
-            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6048_Part {
+            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6375_Part {
                 return try Impl.part(param0.programValue(Impl.Value.self))
             }
 
@@ -448,6 +448,10 @@ extension crate.program_values {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -457,7 +461,7 @@ extension crate.program_values {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 18041095006041691159, high: 7680778700448593333)
+                return RydshiftMirror.TypeId(low: 4079830713770594415, high: 11628030232108431498)
             }
         }
 
@@ -468,6 +472,10 @@ extension crate.program_values {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: Part0.layout.freeze)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return Part0.dropFree
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

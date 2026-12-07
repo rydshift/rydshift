@@ -4,16 +4,18 @@ source: tooling/cli/tests/generated.rs
 import "./testground_islands.std-locations.ts";
 import { Fmt, Dyn, print, Island } from "@rydshift/mirror";
 import type { DynType, ContextType, PollType, Handle } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-type Noisy = Handle;
-type Early = Handle;
-type Gone = {};
+export type Noisy = Handle;
+export type Early = Handle;
+export type Gone = {};
 export function drop(self: Gone): undefined {
 	print(Fmt.compose(["drop gone\n"], [], []));
 	return;
 }
-type Late = Handle;
-type Shared = DynType<{
+export type Late = Handle;
+export type Shared = DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
@@ -25,8 +27,8 @@ type Shared = DynType<{
 	readonly [Dyn.PLACED]?: boolean;
 }>;
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:609");
+	Island.call(island, "rydshift:lib:testground_islands:island:2937");
 }
 export function panicCaseAfterALocal(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:610");
+	Island.call(island, "rydshift:lib:testground_islands:island:2938");
 }

@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, print, Vec } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 export function main(): undefined {
 	const _local: number = 5;
 	print(Fmt.compose(["local initialized\n"], [], []));
 	const boxed: unknown = Vec.new() satisfies unknown;
-	const boxed2: RustString = RustString.from("boxed");
+	const boxed2: RustStringType = RustString.from("boxed");
 	let v!: Arguments;
-	const args: [RustString] = [boxed2] satisfies [RustString];
+	const args: [RustStringType] = [boxed2] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

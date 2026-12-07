@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/into_iter_refs.rs", 13, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/into_iter_refs.rs", 20, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -42,7 +42,7 @@ export function drop(self: Noisy): undefined {
 }
 function total(values: number[]): number {
 	let iterator: ArrayIter<number> = Vec.iter<number>(values);
-	const first: Option<number> = Iter.next(iterator);
+	const first: OptionType<number> = Iter.next(iterator);
 	let sum: number = Option.unwrapOr(Option.copied(first), 0);
 	loop: for (const item of iterator) {
 		const value: number = item;
@@ -67,6 +67,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -191,6 +192,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::into_iter_refs::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -232,7 +234,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			let drained: Iter<Noisy> = Vec.drain(noisy, IntegerCrossing.range(RangeTo.new(1), (crossed) => {
+			let drained: IterType<Noisy> = Vec.drain(noisy, IntegerCrossing.range(RangeTo.new(1), (crossed) => {
 				return IntegerCrossing.narrowHybrid(crossed);
 			}), dropGlue0);
 			let live4 = true;
@@ -240,7 +242,7 @@ export function main(): undefined {
 				let unwound12 = false;
 				try {
 					print(Fmt.compose(["draining\n"], [], []));
-					const first: Option<Noisy> = Iter.next(drained);
+					const first: OptionType<Noisy> = Iter.next(drained);
 					let live5 = true;
 					{
 						let unwound11 = false;
@@ -249,9 +251,9 @@ export function main(): undefined {
 							Iter.drop(drained);
 							let v5!: Arguments;
 							live5 = false;
-							const held4: Option<Noisy> = first;
+							const held4: OptionType<Noisy> = first;
 							let s8!: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live6 = true;
 							{
@@ -368,6 +370,7 @@ export function main(): undefined {
 								align: 4,
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "fixtures::into_iter_refs::Noisy",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -382,7 +385,7 @@ export function main(): undefined {
 									{
 										let unwound9 = false;
 										try {
-											const head: Option<Noisy> = Iter.next(iterator);
+											const head: OptionType<Noisy> = Iter.next(iterator);
 											{
 												let unwound8 = false;
 												try {

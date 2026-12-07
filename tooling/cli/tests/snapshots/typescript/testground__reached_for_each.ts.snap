@@ -5,9 +5,17 @@ import "./testground.std-locations.ts";
 import { Isize, U8, U32, Usize, IntegerCrossing, Char, RustString, Fmt, Formatter, DebugList, DebugMap, print, Vec, panicArguments, panicLiteral, unwinding, Option, Tuple, ref, deref, Never, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, LinkedList, Iter, Location, OsStr, Path } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, DebugListType, DebugMapType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, LinkedListType, RustStringType, RandomStateType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/reached_for_each.rs", 84, 5);
-const panicSite1 = Location.at("tooling/testground/src/reached_for_each.rs", 165, 50);
-const panicSite2 = Location.at("tooling/testground/src/reached_for_each.rs", 51, 5);
-const panicSite3 = Location.at("tooling/testground/src/reached_for_each.rs", 69, 5);
+const panicSite1 = Location.at("tooling/testground/src/reached_for_each.rs", 119, 10);
+const panicSite2 = Location.at("tooling/testground/src/reached_for_each.rs", 148, 10);
+const panicSite3 = Location.at("tooling/testground/src/reached_for_each.rs", 165, 50);
+const panicSite4 = Location.at("tooling/testground/src/reached_for_each.rs", 51, 5);
+const panicSite5 = Location.at("tooling/testground/src/reached_for_each.rs", 69, 5);
+const panicSite6 = Location.at("tooling/testground/src/reached_for_each.rs", 179, 10);
+const panicSite7 = Location.at("tooling/testground/src/reached_for_each.rs", 252, 10);
+const panicSite8 = Location.at("tooling/testground/src/reached_for_each.rs", 257, 10);
+const panicSite9 = Location.at("tooling/testground/src/reached_for_each.rs", 262, 10);
+const panicSite10 = Location.at("tooling/testground/src/reached_for_each.rs", 267, 10);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -177,7 +185,7 @@ export function forEach2<
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, caller0);
+					return panicArguments(v, caller0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -229,8 +237,7 @@ export function sizeHint2<T>(self: HintPanics<T>, caller0: LocationType, drop0?:
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export type NextPanics<T> = {
 	0: T[];
@@ -264,8 +271,7 @@ export function next4<T>(self: NextPanics<T>, caller0: LocationType, drop0?: (va
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export type Entries = "List" | "Set" | "Map";
 export function fmt(self: Entries, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -287,6 +293,7 @@ export function fmt(self: Entries, formatter: FormatterType): ResultType<undefin
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -309,6 +316,7 @@ export function fmt(self: Entries, formatter: FormatterType): ResultType<undefin
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -331,6 +339,7 @@ export function fmt(self: Entries, formatter: FormatterType): ResultType<undefin
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u32, u32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -347,6 +356,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -365,6 +375,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -373,6 +384,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -412,6 +424,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -446,7 +459,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -476,7 +489,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -511,7 +524,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended: Ref<RustStringType> = value;
 					RustString.extendChars(extended, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -550,7 +563,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -585,7 +598,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended2: Ref<RustStringType> = value;
 					RustString.extendChars(extended2, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -624,7 +637,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -659,7 +672,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended3: Ref<RustStringType> = value;
 					RustString.extendChars(extended3, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -683,6 +696,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -701,7 +715,7 @@ export function main(): undefined {
 				return Iter.own(record2.forEach)(iterator, value as never);
 			}
 		}
-	});
+	}, panicSite1);
 	let v2!: Arguments;
 	const args3: [[number[], RustStringType]] = [pair] satisfies [[number[], RustStringType]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], RustStringType]>([Vec.Debug(U32.Debug), RustString.Debug]).fmt)] satisfies Argument[];
@@ -745,6 +759,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -755,6 +770,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -804,6 +820,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -842,6 +859,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -880,6 +898,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -918,6 +937,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -966,6 +986,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -1003,6 +1024,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1040,6 +1062,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1067,6 +1090,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1094,6 +1118,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1137,6 +1162,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1165,6 +1191,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1193,6 +1220,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1279,7 +1307,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return Path.extendPathsViewed(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -1294,6 +1322,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1312,7 +1341,7 @@ export function main(): undefined {
 				return Iter.own(record16.forEach)(iterator, value as never);
 			}
 		}
-	});
+	}, panicSite2);
 	let v7!: Arguments;
 	const args13: [number[]] = [path] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], OsStr.Display.fmt)] satisfies Argument[];
@@ -1359,6 +1388,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1398,6 +1428,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1439,6 +1470,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&u32, &u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1509,6 +1541,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1523,12 +1556,13 @@ export function main(): undefined {
 			return Iter.own(record20.forEach)(iterator, value as never);
 		}
 	}), (value10: number): boolean => {
-		return U32.rem(value10, 2, panicSite1) === 0;
+		return U32.rem(value10, 2, panicSite3) === 0;
 	}, void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1542,6 +1576,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1569,6 +1604,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1578,6 +1614,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1605,6 +1642,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1684,6 +1722,7 @@ export function panicCaseUnzipForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1692,13 +1731,14 @@ export function panicCaseUnzipForEach(): undefined {
 			return Iter.own(record.next)(iterator);
 		},
 		forEach: (iterator: ForEachPanics<[number, number]>, value: unknown, caller0?: LocationType) => {
-			return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+			return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 		}
 	}), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1707,6 +1747,7 @@ export function panicCaseUnzipForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1719,6 +1760,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1727,6 +1769,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1761,7 +1804,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -1791,7 +1834,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1826,7 +1869,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1864,7 +1907,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1899,7 +1942,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1937,7 +1980,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1972,7 +2015,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1989,6 +2032,7 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2001,10 +2045,10 @@ export function panicCaseTupleExtendSizeHint(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			sizeHint: (iterator: HintPanics<[number, number]>, caller0?: LocationType) => {
-				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite3);
+				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite5);
 			}
 		}
-	});
+	}, panicSite6);
 	return;
 }
 export function panicCaseUnitExtendForEach(): undefined {
@@ -2024,7 +2068,7 @@ export function panicCaseUnitExtendForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<undefined>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2033,6 +2077,7 @@ export function panicCaseUnitExtendForEach(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2046,6 +2091,7 @@ export function panicCaseUnitCollectForEach(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2054,7 +2100,7 @@ export function panicCaseUnitCollectForEach(): undefined {
 			return Iter.own(record.next)(iterator);
 		},
 		forEach: (iterator: ForEachPanics<undefined>, value: unknown, caller0?: LocationType) => {
-			return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+			return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 		}
 	}));
 	return;
@@ -2072,6 +2118,7 @@ export function panicCaseStringCharsSizeHint(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2080,7 +2127,7 @@ export function panicCaseStringCharsSizeHint(): undefined {
 			return Iter.own(record.next)(iterator);
 		},
 		sizeHint: (iterator: HintPanics<string>, caller0?: LocationType) => {
-			return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite3);
+			return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite5);
 		}
 	}));
 	return;
@@ -2102,7 +2149,7 @@ export function panicCaseStringCharsForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<string>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2118,6 +2165,7 @@ export function panicCaseStringCharsForEach(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2141,7 +2189,7 @@ export function panicCaseStringStrsForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<string>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2157,6 +2205,7 @@ export function panicCaseStringStrsForEach(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2180,7 +2229,7 @@ export function panicCaseStringBoxesForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<string>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2196,6 +2245,7 @@ export function panicCaseStringBoxesForEach(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2219,7 +2269,7 @@ export function panicCaseStringStringsForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<RustStringType>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2235,6 +2285,7 @@ export function panicCaseStringStringsForEach(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2263,7 +2314,7 @@ export function panicCaseStringCowsForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<CowType<string, RustStringType>>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2279,6 +2330,7 @@ export function panicCaseStringCowsForEach(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, str>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2300,6 +2352,7 @@ export function panicCaseHashMapSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2315,7 +2368,7 @@ export function panicCaseHashMapSizeHint(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			sizeHint: (iterator: HintPanics<[number, number]>, caller0?: LocationType) => {
-				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite3);
+				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite5);
 			}
 		}
 	};
@@ -2324,6 +2377,7 @@ export function panicCaseHashMapSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2339,6 +2393,7 @@ export function panicCaseHeldHashMapSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2354,7 +2409,7 @@ export function panicCaseHeldHashMapSizeHint(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			sizeHint: (iterator: HintPanics<[number, number]>, caller0?: LocationType) => {
-				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite3);
+				return Iter.own(record.sizeHint)(iterator, caller0 ?? panicSite5);
 			}
 		}
 	};
@@ -2363,6 +2418,7 @@ export function panicCaseHeldHashMapSizeHint(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2378,6 +2434,7 @@ export function panicCaseHashMapForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2393,7 +2450,7 @@ export function panicCaseHashMapForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<[number, number]>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2402,6 +2459,7 @@ export function panicCaseHashMapForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2421,7 +2479,7 @@ export function panicCaseBtreeMapForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<[number, number]>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2430,6 +2488,7 @@ export function panicCaseBtreeMapForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2449,7 +2508,7 @@ export function panicCaseBtreeSetForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<number>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2458,6 +2517,7 @@ export function panicCaseBtreeSetForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2477,7 +2537,7 @@ export function panicCaseLinkedListForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<number>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
 	};
@@ -2486,6 +2546,7 @@ export function panicCaseLinkedListForEach(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2523,7 +2584,7 @@ export function panicCasePathBufForEach(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return Path.extendPathsViewed(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -2538,6 +2599,7 @@ export function panicCasePathBufForEach(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2550,10 +2612,10 @@ export function panicCasePathBufForEach(): undefined {
 				return Iter.own(record.next)(iterator);
 			},
 			forEach: (iterator: ForEachPanics<string>, value: unknown, caller0?: LocationType) => {
-				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite2);
+				return Iter.own(record.forEach)(iterator, value as never, caller0 ?? panicSite4);
 			}
 		}
-	});
+	}, panicSite7);
 	return;
 }
 export function panicCaseOsStringExtendStringsNext(): undefined {
@@ -2587,7 +2649,7 @@ export function panicCaseOsStringExtendStringsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number[]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return OsStr.extendViewedOwned(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: number[]) => {
 			return item;
 		});
@@ -2602,6 +2664,7 @@ export function panicCaseOsStringExtendStringsNext(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "std::ffi::os_str::OsString",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2612,7 +2675,7 @@ export function panicCaseOsStringExtendStringsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<number[]>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, panicSite8);
 	return;
 }
 export function panicCaseOsStringExtendStrsNext(): undefined {
@@ -2646,7 +2709,7 @@ export function panicCaseOsStringExtendStrsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number[]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return OsStr.extendViewed(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: number[]) => {
 			return item;
 		});
@@ -2661,6 +2724,7 @@ export function panicCaseOsStringExtendStrsNext(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&std::ffi::os_str::OsStr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2671,7 +2735,7 @@ export function panicCaseOsStringExtendStrsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<number[]>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, panicSite9);
 	return;
 }
 export function panicCaseOsStringExtendCowsNext(): undefined {
@@ -2711,7 +2775,7 @@ export function panicCaseOsStringExtendCowsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: CowType<number[], number[]>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return OsStr.extendViewedCows(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: CowType<number[], number[]>) => {
 			return item[0];
 		});
@@ -2726,6 +2790,7 @@ export function panicCaseOsStringExtendCowsNext(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, std::ffi::os_str::OsStr>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2742,7 +2807,7 @@ export function panicCaseOsStringExtendCowsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<CowType<number[], number[]>>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, panicSite10);
 	return;
 }
 export function panicCaseOsStringCollectStringsNext(): undefined {
@@ -2775,7 +2840,7 @@ export function panicCaseOsStringCollectStringsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number[]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return OsStr.collectOwned(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }.fromIter({ 0: Vec.made([OsStr.toOsString(OsStr.ofText("a"))] satisfies number[][], {
 		size: 24,
@@ -2788,6 +2853,7 @@ export function panicCaseOsStringCollectStringsNext(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "std::ffi::os_str::OsString",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2798,7 +2864,7 @@ export function panicCaseOsStringCollectStringsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<number[]>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, Location.stdAt(stdSite0));
 	return;
 }
 export function panicCaseOsStringCollectStrsNext(): undefined {
@@ -2831,7 +2897,7 @@ export function panicCaseOsStringCollectStrsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number[]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return OsStr.collectViewed(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: number[]) => {
 			return item;
 		});
@@ -2846,6 +2912,7 @@ export function panicCaseOsStringCollectStrsNext(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&std::ffi::os_str::OsStr",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2856,7 +2923,7 @@ export function panicCaseOsStringCollectStrsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<number[]>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, Location.stdAt(stdSite0));
 	return;
 }
 export function panicCaseOsStringCollectCowsNext(): undefined {
@@ -2894,7 +2961,7 @@ export function panicCaseOsStringCollectCowsNext(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: CowType<number[], number[]>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return OsStr.collectCows(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }.fromIter({ 0: Vec.made([variant] satisfies CowType<number[], number[]>[], {
 		size: 24,
@@ -2907,6 +2974,7 @@ export function panicCaseOsStringCollectCowsNext(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::borrow::Cow<'_, std::ffi::os_str::OsStr>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2923,7 +2991,7 @@ export function panicCaseOsStringCollectCowsNext(): undefined {
 		intoIter_0: { next: (iterator: NextPanics<CowType<number[], number[]>>, caller0?: LocationType) => {
 			return Iter.own(record.next)(iterator, caller0 ?? panicSite0);
 		} }
-	});
+	}, Location.stdAt(stdSite0));
 	return;
 }
 export function panicCaseDebugListEntriesNext(): undefined {
@@ -3053,7 +3121,7 @@ export function impl1<T>(drop0?: (value: T) => void): {
 		forEach: <F extends {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): undefined;
 		}["call"]>(arg0: ForEachPanics<T>, arg1: F, caller0?: LocationType, drop1?: (value: F) => void): undefined => {
-			return forEach2(arg0, arg1, caller0 ?? panicSite2, drop0, drop1);
+			return forEach2(arg0, arg1, caller0 ?? panicSite4, drop0, drop1);
 		},
 		Item_drop: drop0
 	};
@@ -3086,7 +3154,7 @@ export function impl2<T>(drop0?: (value: T) => void): {
 			return next3<T>(deref(arg0), drop0);
 		},
 		sizeHint: (arg0: HintPanics<T>, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
-			return sizeHint2<T>(arg0, caller0 ?? panicSite3, drop0);
+			return sizeHint2<T>(arg0, caller0 ?? panicSite5, drop0);
 		},
 		Item_drop: drop0
 	};

@@ -1,0 +1,1029 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Io, Island, some, panicArguments, panicLiteral, unwinding, Option, Result, Mutex, MutexGuard, PoisonError, TryLockError, ParseIntError, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, MutexType, MutexGuardType, PoisonErrorType, TryLockErrorType, ParseIntErrorType, FormatterType, FmtErrorType, RustStringType, LocationType, PanicHookInfo } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/deprecated_error_methods.rs", 89, 9);
+function dropGlue1(value: PoisonErrorType<MutexGuardType<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue0(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
+	if (value.ok) {
+		MutexGuard.drop(value.value);
+	} else {
+		dropGlue1(value.error);
+	}
+}
+function dropGlue2(value: ResultType<never, DynType<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue3(value: TryLockErrorType<MutexGuardType<number>>): void {
+	if (value.tag === "Poisoned") {
+		dropGlue1(value[0]);
+	}
+}
+type Plain = {};
+export function fmt(self: Plain, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Plain");
+}
+export function fmt2(self: Plain, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "plain");
+}
+type Wrapping = {
+	0: Plain;
+};
+export function fmt3(self: Wrapping, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Wrapping", [self[0]], [impl0]);
+}
+export function fmt4(self: Wrapping, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "wrapping");
+}
+export function source(self: Wrapping): OptionType<DynType<ErrorVtable>> {
+	const vt = impl2;
+	return some({
+		data: self[0],
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::deprecated_error_methods::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+type Old = {
+	0: Plain;
+};
+export function fmt5(self: Old, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Old", [self[0]], [impl0]);
+}
+export function fmt6(self: Old, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(formatter, "old");
+}
+export function description(self: Old): string {
+	return "an old error";
+}
+export function cause(self: Old): OptionType<DynType<ErrorVtable>> {
+	print(Fmt.compose(["old gives its cause\n"], [], []));
+	const vt = impl2;
+	return some({
+		data: self[0],
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::deprecated_error_methods::Plain",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl1
+		}
+	});
+}
+function report<E>(label: string, error: E, dictionary1: {
+	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: E) => string;
+} & {
+	readonly cause: (value: E) => OptionType<DynType<ErrorVtable>>;
+}, dictionary2: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+}, dictionary3: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: E) => void): undefined {
+	let v!: Arguments;
+	const args: [string, OptionType<RustStringType>, OptionType<RustStringType>, string] = [
+		dictionary1.description(error),
+		Option.map(dictionary1.cause(error), (argument0_: DynType<ErrorVtable>): RustStringType => {
+			return RustString.toString(argument0_, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			});
+		}),
+		Option.map(dictionary1.source(error), (argument0_2: DynType<ErrorVtable>): RustStringType => {
+			return RustString.toString(argument0_2, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			});
+		}),
+		label
+	] satisfies [string, OptionType<RustStringType>, OptionType<RustStringType>, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[3], Str.Display.fmt),
+		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt),
+		Fmt.arg(args[2], Option.Debug(RustString.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": ",
+		" | ",
+		" | ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+function concrete(): undefined {
+	const old: Old = { 0: {} satisfies Plain } satisfies Old;
+	let v!: Arguments;
+	const args: [string, OptionType<RustStringType>] = [description(old), Option.map(cause(old), pointed$[crate]_82932)] satisfies [string, OptionType<RustStringType>];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const wrapping: Wrapping = { 0: {} satisfies Plain } satisfies Wrapping;
+	let v2!: Arguments;
+	const args3: [string, OptionType<RustStringType>] = [impl5.description(wrapping), Option.map(impl5.cause(wrapping), pointed$[crate]_82974)] satisfies [string, OptionType<RustStringType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+function poisoned(mutex: MutexType<number>): undefined {
+	const hook: {
+		"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = Unwind.takeHook() satisfies {
+		"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"];
+	let live = true;
+	{
+		let unwound4 = false;
+		try {
+			Unwind.setHook((_: PanicHookInfo): undefined => {
+				return;
+			});
+			const mutex2: MutexType<number> = mutex;
+			const unwound2: ResultType<never, DynType<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
+				const _guard: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex2);
+				{
+					let unwound = false;
+					try {
+						panicArguments(Fmt.compose(["poisons the mutex"], [], []), panicSite0);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(_guard);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(_guard);
+						}
+					}
+				}
+			})[0], {
+				literal: "[identity]",
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
+			});
+			{
+				let unwound3 = false;
+				try {
+					live = false;
+					Unwind.setHook(hook);
+					let v!: Arguments;
+					const args: [boolean] = [Result.isErr(unwound2)] satisfies [boolean];
+					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["unwound ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					return;
+				} catch (thrown2) {
+					unwound3 = true;
+					unwinding(thrown2, () => {
+						dropGlue2(unwound2);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound3) {
+						dropGlue2(unwound2);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound4 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					Closure.drop(hook);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound4) {
+				if (live) {
+					Closure.drop(hook);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	report<Plain>("plain", {} satisfies Plain, impl2, impl1, impl0);
+	report<Wrapping>("wrapping", { 0: {} satisfies Plain } satisfies Wrapping, impl5, impl4, impl3);
+	report<Old>("old", { 0: {} satisfies Plain } satisfies Old, impl8, impl7, impl6);
+	report<Old>("reference", { 0: {} satisfies Plain } satisfies Old, {
+		source: (value: Old) => {
+			return impl8.source(value);
+		},
+		description: (value: Old) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Old) => {
+			return impl8.cause(value);
+		}
+	}, RustString.unspecialized(impl7), impl6);
+	report<Wrapping>("box", { 0: {} satisfies Plain } satisfies Wrapping, {
+		source: (value: Wrapping) => {
+			return impl5.source(value);
+		},
+		description: (value: Wrapping) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Wrapping) => {
+			return impl5.cause(value);
+		}
+	}, impl4, impl3);
+	report<Old>("boxed old", { 0: {} satisfies Plain } satisfies Old, {
+		source: (value: Old) => {
+			return impl8.source(value);
+		},
+		description: (value: Old) => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Old) => {
+			return impl8.cause(value);
+		}
+	}, impl7, impl6);
+	const vt = impl8;
+	const object_: DynType<ErrorVtable> = {
+		data: { 0: {} satisfies Plain } satisfies Old,
+		layout: {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::deprecated_error_methods::Old",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl6,
+			Display: impl7
+		}
+	};
+	{
+		let unwound9 = false;
+		try {
+			report<DynType<ErrorVtable>>("object", object_, {
+				source: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.source(value.data);
+				},
+				description: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.description(value.data);
+				},
+				cause: (value: DynType<ErrorVtable>) => {
+					return value.vtable.Error.cause(value.data);
+				}
+			}, Dyn.Display as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			}, Dyn.Debug as {
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			}, (value: DynType<ErrorVtable>): void => {
+				Dyn.drop(value);
+			});
+			const vt3 = impl5;
+			const wrapped: DynType<ErrorVtable> = {
+				data: { 0: {} satisfies Plain } satisfies Wrapping,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::deprecated_error_methods::Wrapping",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Error: vt3,
+					Debug: impl3,
+					Display: impl4,
+					[Dyn.COPY_KEY]: "[crate]:83131"
+				}
+			};
+			{
+				let unwound8 = false;
+				try {
+					report<DynType<ErrorVtable>>("sendable object", wrapped, {
+						source: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.source(value.data);
+						},
+						description: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.description(value.data);
+						},
+						cause: (value: DynType<ErrorVtable>) => {
+							return value.vtable.Error.cause(value.data);
+						}
+					}, Dyn.Display as {
+						"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+					}, Dyn.Debug as {
+						"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}, (value: DynType<ErrorVtable>): void => {
+						Dyn.drop(value);
+					});
+					let tmp!: IoError | undefined;
+					{
+						let unwound = false;
+						try {
+							const vt5 = impl8;
+							const t: IoError = Io.other({ from: (value: Old) => {
+								return {
+									data: value,
+									layout: {
+										size: 0,
+										align: 1,
+										copy: false,
+										freeze: true,
+										dropFree: true,
+										name: "fixtures::deprecated_error_methods::Old",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									},
+									vtable: {
+										...vt5,
+										Error: vt5,
+										Debug: impl6,
+										Display: impl7,
+										[Dyn.COPY_KEY]: "[crate]:83144"
+									}
+								};
+							} }.from({ 0: {} satisfies Plain } satisfies Old));
+							tmp = t;
+							report<IoError>("io of old", t, {
+								source: (value: IoError) => {
+									return Io.source(value);
+								},
+								description: (value: IoError) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: IoError) => {
+									return Io.cause(value);
+								}
+							}, Io.Display, Io.Debug, (value: IoError): void => {
+								Io.dropError(value);
+							});
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									Io.dropError(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									Io.dropError(tmp);
+								}
+							}
+						}
+					}
+					let tmp2!: IoError | undefined;
+					{
+						let unwound2 = false;
+						try {
+							const vt7 = impl5;
+							const t2: IoError = Io.other({ from: (value: Wrapping) => {
+								return {
+									data: value,
+									layout: {
+										size: 0,
+										align: 1,
+										copy: false,
+										freeze: true,
+										dropFree: true,
+										name: "fixtures::deprecated_error_methods::Wrapping",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									},
+									vtable: {
+										...vt7,
+										Error: vt7,
+										Debug: impl3,
+										Display: impl4,
+										[Dyn.COPY_KEY]: "[crate]:83155"
+									}
+								};
+							} }.from({ 0: {} satisfies Plain } satisfies Wrapping));
+							tmp2 = t2;
+							report<IoError>("io of wrapping", t2, {
+								source: (value: IoError) => {
+									return Io.source(value);
+								},
+								description: (value: IoError) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: IoError) => {
+									return Io.cause(value);
+								}
+							}, Io.Display, Io.Debug, (value: IoError): void => {
+								Io.dropError(value);
+							});
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp2 !== void 0) {
+									Io.dropError(tmp2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp2 !== void 0) {
+									Io.dropError(tmp2);
+								}
+							}
+						}
+					}
+					let tmp3!: IoError | undefined;
+					{
+						let unwound3 = false;
+						try {
+							const t3: IoError = Io.fromKind("NotFound");
+							tmp3 = t3;
+							report<IoError>("io of a kind", t3, {
+								source: (value: IoError) => {
+									return Io.source(value);
+								},
+								description: (value: IoError) => {
+									return Dyn.DEPRECATED_DESCRIPTION;
+								},
+								cause: (value: IoError) => {
+									return Io.cause(value);
+								}
+							}, Io.Display, Io.Debug, (value: IoError): void => {
+								Io.dropError(value);
+							});
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp3 !== void 0) {
+									Io.dropError(tmp3);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp3 !== void 0) {
+									Io.dropError(tmp3);
+								}
+							}
+						}
+					}
+					const parsed: ResultType<number, ParseIntErrorType> = U8.fromStr("x");
+					let error!: ParseIntErrorType;
+					if (true && !parsed.ok && (error = parsed.error, true)) {
+						report<ParseIntErrorType>("parse", error, {
+							source: (value: ParseIntErrorType) => {
+								return null;
+							},
+							description: (value: ParseIntErrorType) => {
+								return Dyn.DEPRECATED_DESCRIPTION;
+							},
+							cause: (value: ParseIntErrorType) => {
+								return null;
+							}
+						}, ParseIntError.Display, ParseIntError.Debug);
+					}
+					const mutex: MutexType<number> = Mutex.new(7);
+					const _held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
+					{
+						let unwound5 = false;
+						try {
+							let error2!: TryLockErrorType<MutexGuardType<number>>;
+							let patternValue: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(mutex);
+							if (true && !patternValue.ok && (error2 = patternValue.error, true)) {
+								{
+									let unwound4 = false;
+									try {
+										report<TryLockErrorType<MutexGuardType<number>>>("blocked", error2, {
+											source: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return null;
+											},
+											description: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return Dyn.DEPRECATED_DESCRIPTION;
+											},
+											cause: (value: TryLockErrorType<MutexGuardType<number>>) => {
+												return TryLockError.cause(value, {
+													size: 16,
+													align: 8,
+													niche: {
+														offset: 8,
+														bytes: 1,
+														start: 0n,
+														end: 1n
+													},
+													copy: false,
+													freeze: true,
+													dropFree: false,
+													name: "std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<'_, u8>>",
+													identity: "[identity]",
+													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+												});
+											}
+										}, TryLockError.Display, TryLockError.Debug, dropGlue3);
+									} catch (thrown4) {
+										unwound4 = true;
+										unwinding(thrown4, () => {
+											dropGlue3(error2);
+										});
+										throw thrown4;
+									} finally {
+										if (!unwound4) {
+											dropGlue3(error2);
+										}
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								dropGlue0(_held);
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								dropGlue0(_held);
+							}
+						}
+					}
+					poisoned(mutex);
+					let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(mutex);
+					let matched: boolean = false;
+					let error3!: TryLockErrorType<MutexGuardType<number>>;
+					if (!matched && true && !patternValue2.ok && true && (error3 = patternValue2.error, true) && true && patternValue2.error.tag === "Poisoned" && true) {
+						{
+							let unwound6 = false;
+							try {
+								matched = true;
+								report<TryLockErrorType<MutexGuardType<number>>>("poisoned", error3, {
+									source: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return null;
+									},
+									description: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return Dyn.DEPRECATED_DESCRIPTION;
+									},
+									cause: (value: TryLockErrorType<MutexGuardType<number>>) => {
+										return TryLockError.cause(value, {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 8,
+												bytes: 1,
+												start: 0n,
+												end: 1n
+											},
+											copy: false,
+											freeze: true,
+											dropFree: false,
+											name: "std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<'_, u8>>",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										});
+									}
+								}, TryLockError.Display, TryLockError.Debug, dropGlue3);
+							} catch (thrown6) {
+								unwound6 = true;
+								unwinding(thrown6, () => {
+									dropGlue3(error3);
+								});
+								throw thrown6;
+							} finally {
+								if (!unwound6) {
+									dropGlue3(error3);
+								}
+							}
+						}
+					}
+					if (!matched && true && !patternValue2.ok && true && patternValue2.error.tag === "WouldBlock") {
+						matched = true;
+						print(Fmt.compose(["still blocked\n"], [], []));
+					}
+					let guard!: MutexGuardType<number>;
+					if (!matched && true && patternValue2.ok && (guard = patternValue2.value, true)) {
+						{
+							let unwound7 = false;
+							try {
+								matched = true;
+								let v!: Arguments;
+								const args: [number] = [guard.v] satisfies [number];
+								const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+								v = Fmt.compose(["not poisoned ", "\n"], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v);
+							} catch (thrown7) {
+								unwound7 = true;
+								unwinding(thrown7, () => {
+									MutexGuard.drop(guard);
+								});
+								throw thrown7;
+							} finally {
+								if (!unwound7) {
+									MutexGuard.drop(guard);
+								}
+							}
+						}
+					}
+					if (!matched) {
+						panicLiteral("internal error: entered unreachable code: no match arm matched");
+					}
+					concrete();
+					return;
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						Dyn.drop(wrapped);
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						Dyn.drop(wrapped);
+					}
+				}
+			}
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				Dyn.drop(object_);
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				Dyn.drop(object_);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Plain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { fmt: (arg0: Plain, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl2 = {
+	source: (value: Plain): null => {
+		return null;
+	},
+	description: (value: Plain): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Plain) => {
+		return impl2.source(value);
+	}
+};
+export const impl3 = { fmt: (arg0: Wrapping, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl4 = { fmt: (arg0: Wrapping, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl5 = {
+	source: (arg0: Wrapping): OptionType<DynType<ErrorVtable>> => {
+		return source(arg0);
+	},
+	description: (value: Wrapping): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Wrapping) => {
+		return impl5.source(value);
+	}
+};
+export const impl6 = { fmt: (arg0: Old, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt5(arg0, arg1);
+} };
+export const impl7 = { fmt: (arg0: Old, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt6(arg0, arg1);
+} };
+export const impl8 = {
+	description: (arg0: Old): string => {
+		return description(arg0);
+	},
+	cause: (arg0: Old): OptionType<DynType<ErrorVtable>> => {
+		return cause(arg0);
+	},
+	source: (value: Old): null => {
+		return null;
+	}
+};
+const pointed$[crate]_82932: {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
+	return RustString.toString(argument0_, Dyn.Display as {
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+	});
+};
+Island.registerValue("[crate]:82932", pointed$[crate]_82932);
+const pointed$[crate]_82974: {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
+	return RustString.toString(argument0_2, Dyn.Display as {
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+	});
+};
+Island.registerValue("[crate]:82974", pointed$[crate]_82974);
+Island.registerObject("[crate]:83131", Island.of<Wrapping>({
+	encode: (writer, value) => {
+		Island.of<Plain>({
+			encode: (writer2, value2) => {},
+			decode: (reader2) => {
+				return {};
+			}
+		}).encode(writer, value[0]);
+	},
+	decode: (reader) => {
+		return { 0: Island.of<Plain>({
+			encode: (writer3, value3) => {},
+			decode: (reader3) => {
+				return {};
+			}
+		}).decode(reader) };
+	}
+}), () => {
+	const vt2 = impl5;
+	return {
+		...vt2,
+		Error: vt2,
+		Debug: impl3,
+		Display: impl4,
+		[Dyn.COPY_KEY]: "[crate]:83131"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::deprecated_error_methods::Wrapping",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:83144", Island.of<Old>({
+	encode: (writer4, value4) => {
+		Island.of<Plain>({
+			encode: (writer5, value5) => {},
+			decode: (reader5) => {
+				return {};
+			}
+		}).encode(writer4, value4[0]);
+	},
+	decode: (reader4) => {
+		return { 0: Island.of<Plain>({
+			encode: (writer6, value6) => {},
+			decode: (reader6) => {
+				return {};
+			}
+		}).decode(reader4) };
+	}
+}), () => {
+	const vt4 = impl8;
+	return {
+		...vt4,
+		Error: vt4,
+		Debug: impl6,
+		Display: impl7,
+		[Dyn.COPY_KEY]: "[crate]:83144"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::deprecated_error_methods::Old",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:83155", Island.of<Wrapping>({
+	encode: (writer7, value7) => {
+		Island.of<Plain>({
+			encode: (writer8, value8) => {},
+			decode: (reader8) => {
+				return {};
+			}
+		}).encode(writer7, value7[0]);
+	},
+	decode: (reader7) => {
+		return { 0: Island.of<Plain>({
+			encode: (writer9, value9) => {},
+			decode: (reader9) => {
+				return {};
+			}
+		}).decode(reader7) };
+	}
+}), () => {
+	const vt6 = impl5;
+	return {
+		...vt6,
+		Error: vt6,
+		Debug: impl3,
+		Display: impl4,
+		[Dyn.COPY_KEY]: "[crate]:83155"
+	};
+}, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::deprecated_error_methods::Wrapping",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});

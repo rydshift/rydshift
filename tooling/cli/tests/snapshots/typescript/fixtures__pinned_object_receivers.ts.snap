@@ -1,15 +1,25 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, Dyn, print, unwinding, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/pinned_object_receivers.rs", 23, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/pinned_object_receivers.rs", 28, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/pinned_object_receivers.rs", 33, 9);
 function dropGlue0(value: Counter): void {
 	drop(value);
 }
+export type StepRecord<Self> = {
+	"step"(arg0: Self | Ref<Self>): number;
+	"peek"(arg0: Self): number;
+	"finish"(arg0: Self): number;
+};
+export type StepObjectRecord<Self> = {
+	"step"(arg0: Self | Ref<Self>): number;
+	"peek"(arg0: Self): number;
+	"finish"(arg0: Self): number;
+};
 type Counter = {
 	0: number;
 };
@@ -73,7 +83,7 @@ export function finish(self: Counter): number {
 }
 export function main(): undefined {
 	const vt = impl1;
-	let boxed: Dyn<{
+	let boxed: DynType<{
 		"step"(arg0: unknown): number;
 		"peek"(arg0: unknown): number;
 		"finish"(arg0: unknown): number;
@@ -84,7 +94,7 @@ export function main(): undefined {
 			"finish"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -94,6 +104,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures::pinned_object_receivers::Counter",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -109,7 +120,7 @@ export function main(): undefined {
 		let unwound2 = false;
 		try {
 			let v!: Arguments;
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"step"(arg0: unknown): number;
 				"peek"(arg0: unknown): number;
 				"finish"(arg0: unknown): number;
@@ -120,7 +131,7 @@ export function main(): undefined {
 					"finish"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -139,7 +150,7 @@ export function main(): undefined {
 			}]);
 			print(v);
 			let v2!: Arguments;
-			const dyn2: Dyn<{
+			const dyn2: DynType<{
 				"step"(arg0: unknown): number;
 				"peek"(arg0: unknown): number;
 				"finish"(arg0: unknown): number;
@@ -150,7 +161,7 @@ export function main(): undefined {
 					"finish"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -175,7 +186,7 @@ export function main(): undefined {
 					const t: Counter = { 0: 7 } satisfies Counter;
 					tmp = t;
 					const vt2 = impl1;
-					const shared: Dyn<{
+					const shared: DynType<{
 						"step"(arg0: unknown): number;
 						"peek"(arg0: unknown): number;
 						"finish"(arg0: unknown): number;
@@ -186,7 +197,7 @@ export function main(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -196,6 +207,7 @@ export function main(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "fixtures::pinned_object_receivers::Counter",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -206,7 +218,7 @@ export function main(): undefined {
 						}
 					};
 					let v3!: Arguments;
-					const dyn3: Dyn<{
+					const dyn3: DynType<{
 						"step"(arg0: unknown): number;
 						"peek"(arg0: unknown): number;
 						"finish"(arg0: unknown): number;
@@ -217,7 +229,7 @@ export function main(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(shared);
@@ -237,7 +249,7 @@ export function main(): undefined {
 					print(v3);
 					let v4!: Arguments;
 					live = false;
-					const dyn4: Dyn<{
+					const dyn4: DynType<{
 						"step"(arg0: unknown): number;
 						"peek"(arg0: unknown): number;
 						"finish"(arg0: unknown): number;
@@ -248,7 +260,7 @@ export function main(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
@@ -302,13 +314,13 @@ export function main(): undefined {
 	}
 }
 export const impl1 = {
-	step: (arg0: Counter | Ref<Counter>) => {
+	step: (arg0: Counter | Ref<Counter>): number => {
 		return step(deref(arg0));
 	},
-	peek: (arg0: Counter) => {
+	peek: (arg0: Counter): number => {
 		return peek(arg0);
 	},
-	finish: (arg0: Counter) => {
+	finish: (arg0: Counter): number => {
 		return finish(arg0);
 	}
 };

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, RustStringType, Peekable, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/peeked_mut.rs", 26, 9);
 const panicSite1 = Location.at("tooling/testground/src/peeked_mut.rs", 18, 5);
@@ -22,8 +22,7 @@ export function next(self: Tracked, caller0: LocationType): OptionType<number> {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export function main(): undefined {
 	let items: Peekable<number> = Iter.peekable(Vec.intoIter<number>([
@@ -74,6 +73,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -118,6 +118,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -140,6 +141,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

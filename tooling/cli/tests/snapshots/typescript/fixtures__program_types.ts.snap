@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseIntError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, TryFromIntError, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_types.rs", 23, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/program_types.rs", 31, 14);
 const panicSite2 = Location.at("tooling/fixtures/src/program_types.rs", 220, 35);
@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/fixtures/src/program_types.rs", 346, 10)
 type Meters = {
 	0: number;
 };
-export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [I32.Debug]);
 }
 export function clone(self: Meters): Meters {
@@ -25,13 +25,13 @@ export function eq(self: Meters, other: Meters): boolean {
 export function assertFieldsAreEq(self: Meters): undefined {
 	return;
 }
-export function partialCmp(self: Meters, other: Meters): Option<OrderingType> {
+export function partialCmp(self: Meters, other: Meters): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Meters, other: Meters): OrderingType {
 	return I32.Ord.cmp(self[0], other[0]);
 }
-export function hash<__H>(self: Meters, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Meters, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return I32.Hash.hash(self[0], state);
 }
 export function deref(self: Meters): number {
@@ -43,8 +43,8 @@ export function add(self: Meters, other: Meters): Meters {
 export function mul(self: Meters, factor: number): Meters {
 	return { 0: I32.mul(self[0], factor, panicSite1) } satisfies Meters;
 }
-export function fmt2(self: Meters, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt2(self: Meters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -64,28 +64,28 @@ export function fmt2(self: Meters, formatter: Formatter): Result<undefined, FmtE
 export function from(value: number): Meters {
 	return { 0: value } satisfies Meters;
 }
-export function tryFrom(value: bigint): Result<Meters, string> {
-	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_266078), (_: TryFromIntError): string => {
+export function tryFrom(value: bigint): ResultType<Meters, string> {
+	return Result.mapErr(Result.map(I32.tryCast(value, "i64"), pointed$[crate]_272744), (_: TryFromIntErrorType): string => {
 		return "distance out of range";
 	});
 }
-export function fromStr(text: string): Result<Meters, RustString> {
-	const try_: Result<string, RustString> = Option.okOrElse(Str.stripSuffix(text, "m"), (): RustString => {
+export function fromStr(text: string): ResultType<Meters, RustStringType> {
+	const try_: ResultType<string, RustStringType> = Option.okOrElse(Str.stripSuffix(text, "m"), (): RustStringType => {
 		return RustString.from("missing m suffix");
 	});
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const number_: string = try_.value;
-	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_266106), (error: ParseIntError): RustString => {
+	return Result.mapErr(Result.map(I32.fromStr(number_), pointed$[crate]_272772), (error: ParseIntErrorType): RustStringType => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
 type NoUrl = {};
 type HasUrl = {};
 type Request<State> = {
-	url: Option<RustString>;
-	headers: [RustString, RustString][];
+	url: OptionType<RustStringType>;
+	headers: [RustStringType, RustStringType][];
 	state: undefined;
 };
 const Request = {
@@ -103,10 +103,11 @@ const Request = {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "(alloc::string::String, alloc::string::String)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) satisfies [RustString, RustString][],
+			}) satisfies [RustStringType, RustStringType][],
 			state: void 0
 		} satisfies Request<NoUrl>;
 	},
@@ -118,14 +119,14 @@ const Request = {
 		} satisfies Request<HasUrl>;
 	},
 	header: function<State>(self: Request<State>, name: string, value: string, drop0?: (value: State) => void): Request<State> {
-		Vec.push(self.headers, [RustString.from(name), RustString.from(value)] satisfies [RustString, RustString]);
+		Vec.push(self.headers, [RustString.from(name), RustString.from(value)] satisfies [RustStringType, RustStringType]);
 		return self;
 	},
-	send: function(self: Request<HasUrl>): RustString {
-		let v!: RustString;
+	send: function(self: Request<HasUrl>): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, [RustString, RustString][]] = [Option.unwrapOr(self.url, RustString.new()), self.headers] satisfies [RustString, [RustString, RustString][]];
-		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug])).fmt)] satisfies Argument[];
+		const args: [RustStringType, [RustStringType, RustStringType][]] = [Option.unwrapOr(self.url, RustString.new()), self.headers] satisfies [RustStringType, [RustStringType, RustStringType][]];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug])).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" ",
@@ -156,11 +157,11 @@ const Request = {
 	}
 };
 type Config = {
-	host: RustString;
+	host: RustStringType;
 	port: number;
 	retries: number;
 };
-export function fmt3(self: Config, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Config, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Config", [
 		"host",
 		"port",
@@ -182,18 +183,18 @@ export function eq2(self: Config, other: Config): boolean {
 	}.eq(self.host, other.host);
 }
 type ConfigBuilder = {
-	host: Option<RustString>;
-	port: Option<number>;
+	host: OptionType<RustStringType>;
+	port: OptionType<number>;
 	retries: number;
 };
 const ConfigBuilder = {
 	host: function(self: ConfigBuilder, host2: string): ConfigBuilder {
-		const value: Option<RustString> = some(RustString.from(host2));
+		const value: OptionType<RustStringType> = some(RustString.from(host2));
 		self.host = value;
 		return self;
 	},
 	port: function(self: ConfigBuilder, port: number): ConfigBuilder {
-		const value: Option<number> = some(port);
+		const value: OptionType<number> = some(port);
 		self.port = value;
 		return self;
 	},
@@ -201,13 +202,13 @@ const ConfigBuilder = {
 		self.retries = retries;
 		return self;
 	},
-	build: function(self: ConfigBuilder): Result<Config, string> {
-		const try_: Result<RustString, string> = Option.okOr(self.host, "host is required");
+	build: function(self: ConfigBuilder): ResultType<Config, string> {
+		const try_: ResultType<RustStringType, string> = Option.okOr(self.host, "host is required");
 		if (!try_.ok) {
 			return err(try_.error);
 		}
-		const s: RustString = try_.value;
-		const try_2: Result<number, string> = Option.okOr(self.port, "port is required");
+		const s: RustStringType = try_.value;
+		const try_2: ResultType<number, string> = Option.okOr(self.port, "port is required");
 		if (!try_2.ok) {
 			return err(try_2.error);
 		}
@@ -218,7 +219,7 @@ const ConfigBuilder = {
 		} satisfies Config);
 	}
 };
-export function fmt4(self: ConfigBuilder, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: ConfigBuilder, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "ConfigBuilder", [
 		"host",
 		"port",
@@ -235,8 +236,8 @@ export function fmt4(self: ConfigBuilder, f: Formatter): Result<undefined, FmtEr
 }
 export function default_(): ConfigBuilder {
 	return {
-		host: Option.Default<RustString>().default() satisfies Option<RustString>,
-		port: Option.Default<number>().default() satisfies Option<number>,
+		host: Option.Default<RustStringType>().default() satisfies OptionType<RustStringType>,
+		port: Option.Default<number>().default() satisfies OptionType<number>,
 		retries: U8.Default.default()
 	} satisfies ConfigBuilder;
 }
@@ -245,7 +246,7 @@ type Version = {
 	minor: number;
 	patch: number;
 };
-export function fmt5(self: Version, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Version, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Version", [
 		"major",
 		"minor",
@@ -274,7 +275,7 @@ export function eq3(self: Version, other: Version): boolean {
 export function assertFieldsAreEq2(self: Version): undefined {
 	return;
 }
-export function partialCmp2(self: Version, other: Version): Option<OrderingType> {
+export function partialCmp2(self: Version, other: Version): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Version, other: Version): OrderingType {
@@ -302,14 +303,14 @@ export function cmp2(self: Version, other: Version): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash2<__H>(self: Version, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash2<__H>(self: Version, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self.major, state);
 	U8.Hash.hash(self.minor, state);
 	return U8.Hash.hash(self.patch, state);
 }
 type Stability = "Experimental" | "Stable" | "Deprecated";
-export function fmt6(self: Stability, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt6(self: Stability, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Experimental") {
@@ -338,7 +339,7 @@ export function eq4(self: Stability, other: Stability): boolean {
 	const enum_2: Stability = other;
 	return s === (enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
 }
-export function partialCmp3(self: Stability, other: Stability): Option<OrderingType> {
+export function partialCmp3(self: Stability, other: Stability): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function cmp3(self: Stability, other: Stability): OrderingType {
@@ -348,10 +349,10 @@ export function cmp3(self: Stability, other: Stability): OrderingType {
 	return Isize.Ord.cmp(s, enum_2 === "Experimental" ? 0 : enum_2 === "Stable" ? 1 : 2);
 }
 type UserKey = {
-	tenant: RustString;
+	tenant: RustStringType;
 	id: number;
 };
-export function fmt7(self: UserKey, f: Formatter): Result<undefined, FmtError> {
+export function fmt7(self: UserKey, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "UserKey", ["tenant", "id"], [self.tenant, self.id], [RustString.Debug, U32.Debug]);
 }
 export function clone4(self: UserKey): UserKey {
@@ -369,16 +370,16 @@ export function eq5(self: UserKey, other: UserKey): boolean {
 export function assertFieldsAreEq3(self: UserKey): undefined {
 	return;
 }
-export function hash3<__H>(self: UserKey, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash3<__H>(self: UserKey, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	RustString.Hash.hash(self.tenant, state);
 	return U32.Hash.hash(self.id, state);
 }
 type Settings = {
-	theme: RustString;
+	theme: RustStringType;
 	pageSize: number | bigint;
 	alerts: boolean;
 };
-export function fmt8(self: Settings, f: Formatter): Result<undefined, FmtError> {
+export function fmt8(self: Settings, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Settings", [
 		"theme",
 		"page_size",
@@ -420,7 +421,7 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt9(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt9(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function clone6(self: Point): Point {
@@ -431,9 +432,9 @@ export function clone6(self: Point): Point {
 	} satisfies Point;
 }
 type Label = {
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt10(self: Label, f: Formatter): Result<undefined, FmtError> {
+export function fmt10(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
 }
 export function clone7(self: Label): Label {
@@ -445,9 +446,27 @@ type Buffer = {
 const Buffer = { sum: function(self: Buffer, N: number | bigint): number {
 	return Iter.sum(Vec.iter(self.values), I32);
 } };
-export function fmt11(self: Buffer, f: Formatter, N: number | bigint): Result<undefined, FmtError> {
+export function fmt11(self: Buffer, f: FormatterType, N: number | bigint): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Buffer", ["values"], [self.values], [Vec.Debug(I32.Debug)]);
 }
+export type CollectValuesRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"collectValues"(arg0: Associated0[] | SliceMut<Associated0>): Associated1;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+};
+export type CollectValuesObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"collectValues"(arg0: Associated0[] | SliceMut<Associated0>): Associated1;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	readonly Output_drop?: ((value: Associated1) => void) | undefined;
+};
 type VectorCollector = {};
 export function collectValues(values: number[] | SliceMut<number>): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
@@ -457,15 +476,22 @@ export function collectValues(values: number[] | SliceMut<number>): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
+export type DescribeRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
+export type DescribeObjectRecord<Self> = {
+	"describe"(arg0: Self): RustStringType;
+};
 export function describe<T>(self: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [T] = [self] satisfies [T];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(dictionary1).fmt)] satisfies Argument[];
@@ -522,7 +548,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const text: string = item;
 		let v2!: Arguments;
-		const args3: [Result<Meters, RustString>, string] = [impl16.fromStr(text), text] satisfies [Result<Meters, RustString>, string];
+		const args3: [ResultType<Meters, RustStringType>, string] = [impl16.fromStr(text), text] satisfies [ResultType<Meters, RustStringType>, string];
 		const args4: Argument[] = [Fmt.arg(args3[1], Str.Display.fmt), Fmt.arg(args3[0], Result.Debug(impl0, RustString.Debug).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"parse ",
@@ -552,7 +578,7 @@ export function main(): undefined {
 		print(v2);
 	}
 	let v3!: Arguments;
-	const args5: [Result<Meters, string>, Result<Meters, string>] = [tryFrom(120n), tryFrom(9223372036854775807n)] satisfies [Result<Meters, string>, Result<Meters, string>];
+	const args5: [ResultType<Meters, string>, ResultType<Meters, string>] = [tryFrom(120n), tryFrom(9223372036854775807n)] satisfies [ResultType<Meters, string>, ResultType<Meters, string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(impl0, Str.Debug).fmt), Fmt.arg(args5[1], Result.Debug(impl0, Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"try ",
@@ -582,7 +608,7 @@ export function main(): undefined {
 	print(v3);
 	const request: Request<HasUrl> = Request.header<HasUrl>(Request.url(Request.header<NoUrl>(Request.make(), "accept", "text/plain"), "/status"), "x-id", "7");
 	let v4!: Arguments;
-	const args7: [RustString] = [Request.send(request)] satisfies [RustString];
+	const args7: [RustStringType] = [Request.send(request)] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["request ", "\n"], args8, [{
 		arg: 0,
@@ -597,7 +623,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<Config, string>] = [ConfigBuilder.build(ConfigBuilder.retries(ConfigBuilder.port(ConfigBuilder.host(impl24.default(), "localhost"), 8080), 3))] satisfies [Result<Config, string>];
+	const args9: [ResultType<Config, string>] = [ConfigBuilder.build(ConfigBuilder.retries(ConfigBuilder.port(ConfigBuilder.host(impl24.default(), "localhost"), 8080), 3))] satisfies [ResultType<Config, string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(impl20, Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["builder ", "\n"], args10, [{
 		arg: 0,
@@ -612,7 +638,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<Config, string>] = [ConfigBuilder.build(ConfigBuilder.port(impl24.default(), 80))] satisfies [Result<Config, string>];
+	const args11: [ResultType<Config, string>] = [ConfigBuilder.build(ConfigBuilder.port(impl24.default(), 80))] satisfies [ResultType<Config, string>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(impl20, Str.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["builder error ", "\n"], args12, [{
 		arg: 0,
@@ -647,6 +673,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::program_types::Version",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -656,11 +683,12 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::program_types::Version",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const versionNames: BTreeMap<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
+	const versionNames: BTreeMapType<Version, string> = Iter.collectBTreeMap(Iter.zip(Iter.copied(Vec.iter(versions), (value: Version): Version => {
 		const copy: Version = value;
 		return {
 			major: copy.major,
@@ -685,12 +713,13 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(fixtures::program_types::Version, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
-	const args13: [Version[], BTreeMap<Version, string>] = [versions, versionNames] satisfies [Version[], BTreeMap<Version, string>];
+	const args13: [Version[], BTreeMapType<Version, string>] = [versions, versionNames] satisfies [Version[], BTreeMapType<Version, string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl26).fmt), Fmt.arg(args13[1], BTreeMap.Debug(impl26, Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"ordered ",
@@ -733,6 +762,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::program_types::Stability",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -761,6 +791,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::program_types::Stability",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -797,7 +828,7 @@ export function main(): undefined {
 		tenant: RustString.from("acme"),
 		id: 7
 	} satisfies UserKey;
-	let users: HashMap<UserKey, string, RandomState> = HashMap.new(impl50, {
+	let users: HashMapType<UserKey, string, RandomStateType> = HashMap.new(impl50, {
 		...impl48,
 		isEq: true
 	}, {
@@ -811,12 +842,13 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::program_types::UserKey, &str)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<UserKey, string, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<UserKey, string, RandomStateType>;
 	HashMap.insert(users, impl46.clone(key), "Ada");
-	const keys: HashSet<UserKey, RandomState> = HashSet.from([impl46.clone(key), {
+	const keys: HashSetType<UserKey, RandomStateType> = HashSet.from([impl46.clone(key), {
 		tenant: RustString.from("acme"),
 		id: 8
 	} satisfies UserKey] satisfies UserKey[], impl50, {
@@ -833,12 +865,13 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::program_types::UserKey",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v9!: Arguments;
-	const args17: [Option<string>, boolean, number | bigint] = [
+	const args17: [OptionType<string>, boolean, number | bigint] = [
 		HashMap.getBorrowed(users, key, { borrow: (value: UserKey) => {
 			return value;
 		} }, impl50, {
@@ -852,7 +885,7 @@ export function main(): undefined {
 			isEq: true
 		}, RandomState.BuildHasher),
 		IntegerCrossing.wideHybrid(HashSet.len(keys))
-	] satisfies [Option<string>, boolean, number | bigint];
+	] satisfies [OptionType<string>, boolean, number | bigint];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args17[1], Bool.Display.fmt),
@@ -899,7 +932,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v9);
-	const field: RustString = RustString.from("dark");
+	const field: RustStringType = RustString.from("dark");
 	const base: Settings = default_2();
 	const settings: Settings = {
 		theme: field,
@@ -986,9 +1019,9 @@ export function main(): undefined {
 	const label: Label = { 0: RustString.from("first") } satisfies Label;
 	let cloned: Label = impl62.clone(label);
 	const place: Label = cloned;
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return place[0];
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		place[0] = value2;
 	});
 	string_.v = RustString.pushStr(string_.v, " copy");
@@ -1082,7 +1115,7 @@ export function main(): undefined {
 	}]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [RustString] = [describe<Meters>({ 0: 33 } satisfies Meters, impl13)] satisfies [RustString];
+	const args29: [RustStringType] = [describe<Meters>({ 0: 33 } satisfies Meters, impl13)] satisfies [RustStringType];
 	const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["blanket ", "\n"], args30, [{
 		arg: 0,
@@ -1117,65 +1150,65 @@ export function panicCaseInvalidBuilder(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Meters, _at?: Location) => {
+export const impl2 = { clone: (arg0: Meters, _at?: LocationType): Meters => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Meters): Meters => {
 	const copy: Meters = value;
 	return { 0: copy[0] } satisfies Meters;
 } };
-export const impl5 = { eq: (arg0: Meters, arg1: Meters, _at?: Location) => {
+export const impl5 = { eq: (arg0: Meters, arg1: Meters, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Meters, arg1: Meters, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Meters, arg1: Meters, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Meters, arg1: Meters) => {
+export const impl8 = { cmp: (arg0: Meters, arg1: Meters): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Meters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Meters, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl10 = { deref: (arg0: Meters) => {
+export const impl10 = { deref: (arg0: Meters): number => {
 	return deref(arg0);
 } };
-export const impl11 = { add: (arg0: Meters, arg1: Meters) => {
+export const impl11 = { add: (arg0: Meters, arg1: Meters): Meters => {
 	return add(arg0, arg1);
 } };
-export const impl12 = { mul: (arg0: Meters, arg1: number) => {
+export const impl12 = { mul: (arg0: Meters, arg1: number): Meters => {
 	return mul(arg0, arg1);
 } };
-export const impl13 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl13 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl14 = { from: (arg0: number, _at?: Location) => {
+export const impl14 = { from: (arg0: number, _at?: LocationType): Meters => {
 	return from(arg0);
 } };
-export const impl15 = { tryFrom: (arg0: bigint, _at?: Location) => {
+export const impl15 = { tryFrom: (arg0: bigint, _at?: LocationType): ResultType<Meters, string> => {
 	return tryFrom(arg0);
 } };
-export const impl16 = { fromStr: (arg0: string) => {
+export const impl16 = { fromStr: (arg0: string): ResultType<Meters, RustStringType> => {
 	return fromStr(arg0);
 } };
-export const impl20 = { fmt: (arg0: Config, arg1: Formatter) => {
+export const impl20 = { fmt: (arg0: Config, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl22 = { eq: (arg0: Config, arg1: Config, _at?: Location) => {
+export const impl22 = { eq: (arg0: Config, arg1: Config, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl23 = { fmt: (arg0: ConfigBuilder, arg1: Formatter) => {
+export const impl23 = { fmt: (arg0: ConfigBuilder, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl24 = { default: () => {
+export const impl24 = { default: (): ConfigBuilder => {
 	return default_();
 } };
-export const impl26 = { fmt: (arg0: Version, arg1: Formatter) => {
+export const impl26 = { fmt: (arg0: Version, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl28 = { clone: (arg0: Version, _at?: Location) => {
+export const impl28 = { clone: (arg0: Version, _at?: LocationType): Version => {
 	return clone2(arg0);
 } };
 export const impl29 = { clone: (value: Version): Version => {
@@ -1186,64 +1219,64 @@ export const impl29 = { clone: (value: Version): Version => {
 		patch: copy2.patch
 	} satisfies Version;
 } };
-export const impl31 = { eq: (arg0: Version, arg1: Version, _at?: Location) => {
+export const impl31 = { eq: (arg0: Version, arg1: Version, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl33 = { partialCmp: (arg0: Version, arg1: Version, _at?: Location) => {
+export const impl33 = { partialCmp: (arg0: Version, arg1: Version, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl34 = { cmp: (arg0: Version, arg1: Version) => {
+export const impl34 = { cmp: (arg0: Version, arg1: Version): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl35 = { hash: <__H>(arg0: Version, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl35 = { hash: <__H>(arg0: Version, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
-export const impl36 = { fmt: (arg0: Stability, arg1: Formatter) => {
+export const impl36 = { fmt: (arg0: Stability, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl38 = { clone: (arg0: Stability, _at?: Location) => {
+export const impl38 = { clone: (arg0: Stability, _at?: LocationType): Stability => {
 	return clone3(arg0);
 } };
 export const impl39 = { clone: (value: Stability): Stability => {
 	return value;
 } };
-export const impl41 = { eq: (arg0: Stability, arg1: Stability, _at?: Location) => {
+export const impl41 = { eq: (arg0: Stability, arg1: Stability, _at?: LocationType): boolean => {
 	return eq4(arg0, arg1);
 } };
-export const impl43 = { partialCmp: (arg0: Stability, arg1: Stability, _at?: Location) => {
+export const impl43 = { partialCmp: (arg0: Stability, arg1: Stability, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
 } };
-export const impl44 = { cmp: (arg0: Stability, arg1: Stability) => {
+export const impl44 = { cmp: (arg0: Stability, arg1: Stability): OrderingType => {
 	return cmp3(arg0, arg1);
 } };
-export const impl45 = { fmt: (arg0: UserKey, arg1: Formatter) => {
+export const impl45 = { fmt: (arg0: UserKey, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
-export const impl46 = { clone: (arg0: UserKey, _at?: Location) => {
+export const impl46 = { clone: (arg0: UserKey, _at?: LocationType): UserKey => {
 	return clone4(arg0);
 } };
-export const impl48 = { eq: (arg0: UserKey, arg1: UserKey, _at?: Location) => {
+export const impl48 = { eq: (arg0: UserKey, arg1: UserKey, _at?: LocationType): boolean => {
 	return eq5(arg0, arg1);
 } };
-export const impl50 = { hash: <__H>(arg0: UserKey, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl50 = { hash: <__H>(arg0: UserKey, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash3(arg0, arg1, drop0);
 } };
-export const impl51 = { fmt: (arg0: Settings, arg1: Formatter) => {
+export const impl51 = { fmt: (arg0: Settings, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt8(arg0, arg1);
 } };
-export const impl52 = { clone: (arg0: Settings, _at?: Location) => {
+export const impl52 = { clone: (arg0: Settings, _at?: LocationType): Settings => {
 	return clone5(arg0);
 } };
-export const impl54 = { eq: (arg0: Settings, arg1: Settings, _at?: Location) => {
+export const impl54 = { eq: (arg0: Settings, arg1: Settings, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-export const impl56 = { default: () => {
+export const impl56 = { default: (): Settings => {
 	return default_2();
 } };
-export const impl57 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl57 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };
-export const impl59 = { clone: (arg0: Point, _at?: Location) => {
+export const impl59 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone6(arg0);
 } };
 export const impl60 = { clone: (value: Point): Point => {
@@ -1253,44 +1286,42 @@ export const impl60 = { clone: (value: Point): Point => {
 		y: copy3.y
 	} satisfies Point;
 } };
-export const impl61 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl61 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt10(arg0, arg1);
 } };
-export const impl62 = { clone: (arg0: Label, _at?: Location) => {
+export const impl62 = { clone: (arg0: Label, _at?: LocationType): Label => {
 	return clone7(arg0);
 } };
 export function impl63(N: number | bigint): {
-	"fmt"(value: Buffer, formatter: Formatter): unknown;
+	"fmt"(value: Buffer, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Buffer, arg1: Formatter) => {
+	const record = { fmt: (arg0: Buffer, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt11(arg0, arg1, N);
 	} };
 	return record;
 }
-export const impl65 = { collectValues: (arg0: number[] | SliceMut<number>) => {
+export const impl65 = { collectValues: (arg0: number[] | SliceMut<number>): number[] => {
 	return collectValues(arg0);
 } };
 export function impl66<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): {
-	"describe"(arg0: T): RustString;
-} {
-	const record2 = { describe: (arg0: T) => {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): DescribeRecord<T> {
+	const record2 = { describe: (arg0: T): RustStringType => {
 		return describe<T>(arg0, dictionary1, drop0);
 	} };
 	return record2;
 }
-const pointed$[crate]_266078: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
+const pointed$[crate]_272744: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:266078", pointed$[crate]_266078);
-const pointed$[crate]_266106: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Meters;
+Island.registerValue("[crate]:272744", pointed$[crate]_272744);
+const pointed$[crate]_272772: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Meters;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:266106", pointed$[crate]_266106);
+Island.registerValue("[crate]:272772", pointed$[crate]_272772);

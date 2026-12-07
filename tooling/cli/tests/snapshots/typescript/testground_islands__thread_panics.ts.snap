@@ -2,8 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Never, Discriminant, Unwind, Location } from "@rydshift/mirror";
+import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Discriminant, Unwind, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/thread_panics.rs", 114, 50);
 const panicSite1 = Location.at("tooling/testground/islands/src/thread_panics.rs", 119, 51);
@@ -24,7 +26,7 @@ function dropGlue1(value: ResultType<number, DynType<{
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -32,7 +34,7 @@ function dropGlue1(value: ResultType<number, DynType<{
 		Dyn.drop(value.error);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -53,18 +55,18 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function joinedMessage(code: number): string {
+export function joinedMessage(code: number): string {
 	const call = Island.begin();
 	Island.u32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:562", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2890", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function poisoned(value: number): [boolean, number] {
+export function poisoned(value: number): [boolean, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:563", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2891", call);
 	const value2 = Island.of<[boolean, number]>({
 		encode: (writer, value3) => {
 			Island.bool.encode(writer, value3[0]);
@@ -77,13 +79,13 @@ function poisoned(value: number): [boolean, number] {
 	Island.finish(answer);
 	return value2;
 }
-function scopePanics(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:564"));
+export function scopePanics(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2892"));
 }
-function unwrapped(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:565"));
+export function unwrapped(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2893"));
 }
-function caughtPayloads(): [boolean, number, boolean] {
+export function caughtPayloads(): [boolean, number, boolean] {
 	const caught: ResultType<number, DynType<{
 		readonly typeId: string;
 	} & {
@@ -91,7 +93,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind((): number => {
@@ -109,6 +111,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -124,6 +127,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -133,6 +137,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground_islands::thread_panics::Noisy",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -151,6 +156,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -166,6 +172,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -187,7 +194,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -205,6 +212,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -220,6 +228,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -229,6 +238,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 					align: 4,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground_islands::thread_panics::Noisy",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -247,6 +257,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -262,6 +273,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -280,7 +292,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = payload;
@@ -292,7 +304,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
@@ -324,7 +336,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
@@ -340,7 +352,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 										readonly typeId: string;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}> = other;
@@ -371,7 +383,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							readonly typeId: string;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -389,6 +401,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								},
 								copy: true,
 								freeze: true,
+								dropFree: true,
 								name: "&str",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -404,6 +417,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								},
 								copy: false,
 								freeze: true,
+								dropFree: false,
 								name: "alloc::string::String",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -413,6 +427,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground_islands::thread_panics::Noisy",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -431,6 +446,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							},
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "&str",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -446,6 +462,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							},
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "alloc::string::String",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -464,7 +481,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 									readonly typeId: string;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = payload2;
@@ -476,7 +493,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 									readonly typeId: string;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>> = Dyn.holds<string>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
@@ -493,7 +510,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 									readonly typeId: string;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>;
@@ -511,7 +528,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 												readonly typeId: string;
 											};
 										} & {
-											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
 										}> = payload3;
@@ -611,7 +628,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 		}
 	}
 }
-function resumed(): OptionType<number> {
+export function resumed(): OptionType<number> {
 	const second: DynType<{
 		readonly typeId: string;
 	} & {
@@ -619,7 +636,7 @@ function resumed(): OptionType<number> {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -630,7 +647,7 @@ function resumed(): OptionType<number> {
 				readonly typeId: string;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -648,6 +665,7 @@ function resumed(): OptionType<number> {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -663,6 +681,7 @@ function resumed(): OptionType<number> {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -672,6 +691,7 @@ function resumed(): OptionType<number> {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground_islands::thread_panics::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -690,6 +710,7 @@ function resumed(): OptionType<number> {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -705,6 +726,7 @@ function resumed(): OptionType<number> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -730,6 +752,7 @@ function resumed(): OptionType<number> {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -745,6 +768,7 @@ function resumed(): OptionType<number> {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -780,6 +804,7 @@ function resumed(): OptionType<number> {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -795,6 +820,7 @@ function resumed(): OptionType<number> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -811,7 +837,7 @@ function resumed(): OptionType<number> {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = second;
@@ -840,9 +866,9 @@ function resumed(): OptionType<number> {
 		}
 	}
 }
-function threadPayloads(): [number, boolean] {
+export function threadPayloads(): [number, boolean] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:568", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2896", call);
 	const value = Island.of<[number, boolean]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -855,7 +881,7 @@ function threadPayloads(): [number, boolean] {
 	Island.finish(answer);
 	return value;
 }
-type Capture = {
+export type Capture = {
 	0: string;
 };
 export function drop_2(self: Capture): undefined {
@@ -876,8 +902,8 @@ export function drop_2(self: Capture): undefined {
 	print(v);
 	return;
 }
-function waited(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:572");
+export function waited(): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2900");
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1006,7 +1032,7 @@ export function panicCaseUnwrapped(): undefined {
 }
 export function panicCaseUncaught(): undefined {
 	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
-	Unwind.panicAny({ 0: 8 } satisfies Noisy, "[identity]", {
+	return Unwind.panicAny({ 0: 8 } satisfies Noisy, "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -1020,6 +1046,7 @@ export function panicCaseUncaught(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1035,6 +1062,7 @@ export function panicCaseUncaught(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1044,15 +1072,15 @@ export function panicCaseUncaught(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground_islands::thread_panics::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
-	return Never.unreachable();
 }
 export function panicCaseCondvarWaitWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:577");
+	Island.call(island, "rydshift:lib:testground_islands:island:2905");
 }
 export function panicCaseCondvarWaitTimeoutWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:578");
+	Island.call(island, "rydshift:lib:testground_islands:island:2906");
 }

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, unwinding } from "@rydshift/mirror";
@@ -28,14 +28,22 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
+export type ConsumeRecord<
+	Self,
+	Value
+> = {
+	"consume"(arg0: Value): undefined;
+};
+export type ConsumeObjectRecord<
+	Self,
+	Value
+> = {
+	"consume"(arg0: Value): undefined;
+};
 export function consume<
 	Self,
 	Value
->(value: Value, dictionary2: DynBound<Self, {
-	"consume"(arg0: Value): undefined;
-}, {
-	"consume"(arg0: Value): undefined;
-}>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
+>(value: Value, dictionary2: DynBound<Self, ConsumeObjectRecord<Self, Value>, ConsumeRecord<Self, Value>>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -71,6 +79,6 @@ export function main(): undefined {
 	print(Fmt.compose(["done\n"], [], []));
 	return;
 }
-export const impl1 = { consume: (arg0: Noisy) => {
+export const impl1 = { consume: (arg0: Noisy): undefined => {
 	return consume<undefined, Noisy>(arg0, impl1, void 0, dropGlue0);
 } };

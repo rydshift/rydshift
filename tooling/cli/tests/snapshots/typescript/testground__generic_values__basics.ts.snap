@@ -34,7 +34,7 @@ function dropGlue0(value: DynType<{
 		"description"(arg0: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -42,7 +42,7 @@ function dropGlue0(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type Scalar = {
+export type Scalar = {
 	0: number;
 };
 export function clone(self: Scalar): Scalar {
@@ -105,13 +105,13 @@ export function fmt2(self: Scalar, formatter: FormatterType): ResultType<undefin
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type SourceA = {
+export type SourceA = {
 	0: number;
 };
-type SourceB = {
+export type SourceB = {
 	0: number;
 };
-type Destination = {
+export type Destination = {
 	0: number;
 };
 export function fmt3(self: Destination, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -123,7 +123,7 @@ export function from(source: SourceA): Destination {
 export function from2(source: SourceB): Destination {
 	return { 0: I32.add(source[0], 20, panicSite5) } satisfies Destination;
 }
-function genericAdd<T>(left: T, right: T, dictionary1: {
+export function genericAdd<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -181,7 +181,7 @@ function genericAdd<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function genericMultiply<T>(left: T, right: T, dictionary1: {
+export function genericMultiply<T>(left: T, right: T, dictionary1: {
 	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -239,12 +239,13 @@ function genericMultiply<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function genericLarger<T>(left: T, right: T, dictionary1: {
+export function genericLarger<T>(left: T, right: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	let live2 = true;
@@ -302,7 +303,7 @@ function genericLarger<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
+export function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
 	"fmt"(value: Parameter0, formatter: FormatterType): unknown;
 }, drop0?: (value: Parameter0) => void): RustStringType {
 	{
@@ -342,16 +343,18 @@ function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
 		}
 	}
 }
-function displayReturn(value2: number): Scalar {
+export function displayReturn(value2: number): Scalar {
 	return { 0: value2 } satisfies Scalar;
 }
-export function description<Self>(self: Self, dictionary1: DynBound<Self, {
+export type DescribeRecord<Self> = {
 	"name"(arg0: Self): string;
 	"description"(arg0: Self): RustStringType;
-}, {
+};
+export type DescribeObjectRecord<Self> = {
 	"name"(arg0: Self): string;
 	"description"(arg0: Self): RustStringType;
-}>, drop0?: (value: Self) => void): RustStringType {
+};
+export function description<Self>(self: Self, dictionary1: DynBound<Self, DescribeObjectRecord<Self>, DescribeRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string] = [dictionary1.name(self)] satisfies [string];
@@ -373,6 +376,11 @@ export function description<Self>(self: Self, dictionary1: DynBound<Self, {
 export function name(self: Scalar): string {
 	return "scalar";
 }
+export type FactoryRecord<Self> = {
+	"new"(arg0: number): Self;
+	"value"(arg0: Self): number;
+	readonly LABEL: () => string;
+};
 export function new_(value2: number): Scalar {
 	return { 0: value2 } satisfies Scalar;
 }
@@ -388,18 +396,10 @@ export function LABEL(): string {
 	}
 	return LABELCell.v;
 }
-function construct<T>(value2: number, dictionary1: {
-	"new"(arg0: number): T;
-	"value"(arg0: T): number;
-	readonly LABEL: () => string;
-}, drop0?: (value: T) => void): T {
+export function construct<T>(value2: number, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): T {
 	return dictionary1.new(value2);
 }
-function factoryData<T>(value2: T, dictionary1: {
-	"new"(arg0: number): T;
-	"value"(arg0: T): number;
-	readonly LABEL: () => string;
-}, drop0?: (value: T) => void): [string, number] {
+export function factoryData<T>(value2: T, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): [string, number] {
 	{
 		let unwound = false;
 		try {
@@ -421,17 +421,18 @@ function factoryData<T>(value2: T, dictionary1: {
 		}
 	}
 }
-function callFunction(function_: {
+export function callFunction(function_: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], value2: number): number {
 	return function_(value2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
-function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
@@ -448,10 +449,10 @@ function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
 	}
 	return dictionary3.clone(largest2);
 }
-type Holder<T> = {
+export type Holder<T> = {
 	value: T;
 };
-const Holder = { describe: function<T>(self: Holder<T>, dictionary1: {
+export const Holder = { describe: function<T>(self: Holder<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
@@ -484,12 +485,18 @@ export function default_<T>(dictionary1: {
 }, drop0?: (value: T) => void): Holder<T> {
 	return { value: dictionary1.default() } satisfies Holder<T>;
 }
-type Bag = {
+export type Bag = {
 	0: number[];
 };
 export function index(self: Bag, index2: number | bigint, caller0: LocationType): number {
 	return Vec.index(self[0], index2, caller0);
 }
+export type ValuedRecord<Self> = {
+	"valued"(arg0: Self): RustStringType;
+};
+export type ValuedObjectRecord<Self> = {
+	"valued"(arg0: Self): RustStringType;
+};
 export function valued(self: number): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
@@ -528,9 +535,7 @@ export function valued2(self: number): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function valued3<T>(value2: T, dictionary1: {
-	"valued"(arg0: T): RustStringType;
-}, drop0?: (value: T) => void): RustStringType {
+export function valued3<T>(value2: T, dictionary1: ValuedRecord<T>, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
@@ -552,7 +557,7 @@ function valued3<T>(value2: T, dictionary1: {
 		}
 	}
 }
-type Ranked = {
+export type Ranked = {
 	rank: number;
 	name: RustStringType;
 };
@@ -591,7 +596,7 @@ export function eq2(self: Ranked, other: Ranked): boolean {
 export function partialCmp2(self: Ranked, other: Ranked): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
-type Priority = "Low" | "Medium" | "High";
+export type Priority = "Low" | "Medium" | "High";
 export function fmt6(self: Priority, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -628,10 +633,10 @@ export function eq3(self: Priority, other: Priority): boolean {
 export function partialCmp3(self: Priority, other: Priority): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
-function makeAdder(amount: number): {
+export function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_118341(amount);
+	return closureOf$[crate]_125809(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -731,6 +736,7 @@ export function moreBasics(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -886,6 +892,7 @@ export function moreBasics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::generic_values::basics::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -901,6 +908,7 @@ export function moreBasics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::generic_values::basics::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -931,7 +939,7 @@ export function moreBasics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -941,6 +949,7 @@ export function moreBasics(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::generic_values::basics::Scalar",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -959,7 +968,7 @@ export function moreBasics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -975,6 +984,7 @@ export function moreBasics(): undefined {
 					align: 4,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "testground::generic_values::basics::Scalar",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1010,7 +1020,7 @@ export function moreBasics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies DynType<{
@@ -1022,7 +1032,7 @@ export function moreBasics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -1036,6 +1046,7 @@ export function moreBasics(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn testground::generic_values::basics::Describe>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1054,7 +1065,7 @@ export function moreBasics(): undefined {
 					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>[] = shapes;
@@ -1073,7 +1084,7 @@ export function moreBasics(): undefined {
 								"description"(arg0: unknown): RustStringType;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = item;
@@ -1090,7 +1101,7 @@ export function moreBasics(): undefined {
 										"description"(arg0: unknown): RustStringType;
 									};
 								} & {
-									[Dyn.DROP_GLUE]?(value: unknown): void;
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}> = deref(shape);
@@ -1442,7 +1453,7 @@ export function basics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1452,6 +1463,7 @@ export function basics(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::generic_values::basics::Scalar",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1471,7 +1483,7 @@ export function basics(): undefined {
 			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1481,6 +1493,7 @@ export function basics(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "testground::generic_values::basics::Scalar",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1505,7 +1518,7 @@ export function basics(): undefined {
 					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(described);
@@ -1521,7 +1534,7 @@ export function basics(): undefined {
 					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1783,19 +1796,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_118341 = (amount2: number): {
+const closureOf$[crate]_125809 = (amount2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:118341", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:125809", [amount2], (value2: number): number => {
 		return I32.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:118341", Island.of<[number]>({
+Island.registerClosure("[crate]:125809", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_118341);
+}), closureOf$[crate]_125809);

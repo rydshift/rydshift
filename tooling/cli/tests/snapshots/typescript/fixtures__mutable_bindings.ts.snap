@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, RustString, Fmt, Formatter, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 16, 41);
 const panicSite1 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 18, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 19, 17);
@@ -48,7 +48,7 @@ const Shape = { grow: function(self: Shape, by: number): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
-export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Circle" && (__self0 = self.radius, true)) {
@@ -71,10 +71,10 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function bump(slot: Ref<Option<number>>): undefined {
+function bump(slot: Ref<OptionType<number>>): undefined {
 	let value!: Ref<number>;
 	if (true && slot.v !== null && (value = ref(() => {
 		return unwrapSome<number>(slot.v);
@@ -109,17 +109,17 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let whole!: Ref<RustString>;
-	let patternValue: RustString = RustString.from("whole");
+	let whole!: Ref<RustStringType>;
+	let patternValue: RustStringType = RustString.from("whole");
 	whole = ref(() => {
 		return patternValue;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		return patternValue = value2;
 	}), true;
-	const string_: Ref<RustString> = whole;
+	const string_: Ref<RustStringType> = whole;
 	string_.v = RustString.push(string_.v, "!");
 	let v2!: Arguments;
-	const args3: [Ref<RustString>] = [whole] satisfies [Ref<RustString>];
+	const args3: [Ref<RustStringType>] = [whole] satisfies [Ref<RustStringType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -156,11 +156,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let count: Option<number> = some(1);
+	let count: OptionType<number> = some(1);
 	let value4!: Ref<number>;
-	let patternValue2: Ref<Option<number>> = ref(() => {
+	let patternValue2: Ref<OptionType<number>> = ref(() => {
 		return count;
-	}, (value5: Option<number>) => {
+	}, (value5: OptionType<number>) => {
 		count = value5;
 	});
 	if (true && patternValue2.v !== null && (value4 = ref(() => {
@@ -172,17 +172,17 @@ export function main(): undefined {
 	}
 	bump(ref(() => {
 		return count;
-	}, (value7: Option<number>) => {
+	}, (value7: OptionType<number>) => {
 		count = value7;
 	}));
-	let missing: Option<number> = null;
+	let missing: OptionType<number> = null;
 	bump(ref(() => {
 		return missing;
-	}, (value8: Option<number>) => {
+	}, (value8: OptionType<number>) => {
 		missing = value8;
 	}));
 	let v4!: Arguments;
-	const args7: [Option<number>, Option<number>] = [count, missing] satisfies [Option<number>, Option<number>];
+	const args7: [OptionType<number>, OptionType<number>] = [count, missing] satisfies [OptionType<number>, OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -210,7 +210,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let owned: Option<number> = some(10);
+	let owned: OptionType<number> = some(10);
 	let matched: boolean = false;
 	let value9!: Ref<number>;
 	if (!matched && true && owned !== null && (value9 = ref(() => {
@@ -239,7 +239,7 @@ export function main(): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v5!: Arguments;
-	const args9: [Option<number>] = [owned] satisfies [Option<number>];
+	const args9: [OptionType<number>] = [owned] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -275,6 +275,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::mutable_bindings::Shape",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -382,26 +383,27 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let list: Option<number[]> = some(Vec.made([1] satisfies number[], {
+	let list: OptionType<number[]> = some(Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let values!: number[];
-	let patternValue5: Ref<Option<number[]>> = ref(() => {
+	let patternValue5: Ref<OptionType<number[]>> = ref(() => {
 		return list;
-	}, (value16: Option<number[]>) => {
+	}, (value16: OptionType<number[]>) => {
 		list = value16;
 	});
 	if (true && patternValue5.v !== null && (values = patternValue5.v, true)) {
 		Vec.push(values, 2);
 	}
 	let v9!: Arguments;
-	const args17: [Option<number[]>] = [list] satisfies [Option<number[]>];
+	const args17: [OptionType<number[]>] = [list] satisfies [OptionType<number[]>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -415,29 +417,29 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let nested: Option<[number, Option<number>]> = some([1, some(2)] satisfies [number, Option<number>]);
+	let nested: OptionType<[number, OptionType<number>]> = some([1, some(2)] satisfies [number, OptionType<number>]);
 	let outer!: Ref<number>;
 	let inner!: Ref<number>;
-	let patternValue6: Ref<Option<[number, Option<number>]>> = ref(() => {
+	let patternValue6: Ref<OptionType<[number, OptionType<number>]>> = ref(() => {
 		return nested;
-	}, (value17: Option<[number, Option<number>]>) => {
+	}, (value17: OptionType<[number, OptionType<number>]>) => {
 		nested = value17;
 	});
 	if (true && patternValue6.v !== null && true && (outer = ref(() => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0];
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0];
 	}, (value18: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0] = value18;
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0] = value18;
 	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(patternValue6.v)[1]);
+		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1]);
 	}, (value19: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[1] = some(value19);
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1] = some(value19);
 	}), true)) {
 		outer.v = I32.mul(outer.v, 10, panicSite10);
 		inner.v = I32.mul(inner.v, 20, panicSite11);
 	}
 	let v10!: Arguments;
-	const args19: [Option<[number, Option<number>]>] = [nested] satisfies [Option<[number, Option<number>]>];
-	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	const args19: [OptionType<[number, OptionType<number>]>] = [nested] satisfies [OptionType<[number, OptionType<number>]>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Tuple.Debug<[number, OptionType<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -452,9 +454,9 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-export const impl0 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

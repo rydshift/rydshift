@@ -41,7 +41,7 @@ function dropGlue3(value: DynType<{
 		"shared"(arg0: unknown): RustStringType;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<unknown>>): void {
@@ -109,7 +109,17 @@ function dropGlue11(value: RcType<RustStringType>): void {
 function dropGlue12(value: RcType<Point>): void {
 	Rc.drop(value);
 }
-type Square = {
+export type ReceiverRecord<Self> = {
+	"area"(arg0: Self): number;
+	"consume"(arg0: RcValue<Self>): number;
+	"shared"(arg0: RcValue<Self>): RustStringType;
+};
+export type ReceiverObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+	"consume"(arg0: RcValue<Self>): number;
+	"shared"(arg0: RcValue<Self>): RustStringType;
+};
+export type Square = {
 	side: number;
 };
 export function drop(self: Square): undefined {
@@ -214,15 +224,7 @@ export function shared(self: RcType<Square>): RustStringType {
 		}
 	}
 }
-function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, {
-	"area"(arg0: T): number;
-	"consume"(arg0: RcValue<T>): number;
-	"shared"(arg0: RcValue<T>): RustStringType;
-}, {
-	"area"(arg0: T): number;
-	"consume"(arg0: RcValue<T>): number;
-	"shared"(arg0: RcValue<T>): RustStringType;
-}>, drop0?: (value: T) => void): number {
+export function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, ReceiverObjectRecord<T>, ReceiverRecord<T>>, drop0?: (value: T) => void): number {
 	let live = true;
 	{
 		let unwound = false;
@@ -246,7 +248,7 @@ function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, {
 		}
 	}
 }
-function receivers(): undefined {
+export function receivers(): undefined {
 	const vt = impl1;
 	const shape: DynType<{
 		"area"(arg0: unknown): number;
@@ -259,7 +261,7 @@ function receivers(): undefined {
 			"shared"(arg0: unknown): RustStringType;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}, RcType<unknown>> = {
@@ -269,6 +271,7 @@ function receivers(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::trait_methods::Square",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -294,7 +297,7 @@ function receivers(): undefined {
 					"shared"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}, RcType<unknown>> = shape;
@@ -309,7 +312,7 @@ function receivers(): undefined {
 					"shared"(arg0: unknown): RustStringType;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}, RcType<unknown>> = {
@@ -333,7 +336,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = shape;
@@ -348,7 +351,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref({
@@ -369,7 +372,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = deref(shape);
@@ -413,7 +416,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = other;
@@ -430,7 +433,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = deref(other);
@@ -474,7 +477,7 @@ function receivers(): undefined {
 							"shared"(arg0: unknown): RustStringType;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, RcType<unknown>> = {
@@ -484,6 +487,7 @@ function receivers(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::trait_methods::Square",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -510,7 +514,7 @@ function receivers(): undefined {
 									"shared"(arg0: unknown): RustStringType;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, RcType<unknown>> = {
@@ -520,6 +524,7 @@ function receivers(): undefined {
 									align: 4,
 									copy: false,
 									freeze: true,
+									dropFree: false,
 									name: "testground::trait_methods::Square",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -547,7 +552,7 @@ function receivers(): undefined {
 											"shared"(arg0: unknown): RustStringType;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}, RcType<unknown>> = deref(arc);
@@ -564,7 +569,7 @@ function receivers(): undefined {
 											"shared"(arg0: unknown): RustStringType;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>>(generic, {
@@ -579,7 +584,7 @@ function receivers(): undefined {
 												"shared"(arg0: unknown): RustStringType;
 											};
 										} & {
-											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
 										}>): number => {
@@ -596,7 +601,7 @@ function receivers(): undefined {
 												"shared"(arg0: unknown): RustStringType;
 											};
 										} & {
-											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
 										}, RcType<unknown>>): number => {
@@ -613,7 +618,7 @@ function receivers(): undefined {
 												"shared"(arg0: unknown): RustStringType;
 											};
 										} & {
-											[Dyn.DROP_GLUE]?(value: unknown): void;
+											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
 										}, RcType<unknown>>): RustStringType => {
@@ -630,7 +635,7 @@ function receivers(): undefined {
 											"shared"(arg0: unknown): RustStringType;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>): void => {
@@ -729,10 +734,7 @@ function receivers(): undefined {
 		}
 	}
 }
-export function twice<
-	Self,
-	T
->(self: Self, detail: T, dictionary1: {
+export type DescribeRecord<Self> = {
 	"name"(arg0: Self): RustStringType;
 	"describe"<T>(arg0: Self, arg1: T, dictionary3: {
 		"fmt"(value: T, formatter: FormatterType): unknown;
@@ -747,7 +749,11 @@ export function twice<
 	} & {
 		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}): RustStringType;
-}, dictionary3: {
+};
+export function twice<
+	Self,
+	T
+>(self: Self, detail: T, dictionary1: DescribeRecord<Self>, dictionary3: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
@@ -788,10 +794,10 @@ export function twice<
 	v = RustString.format(v2);
 	return v;
 }
-type Cat = {
+export type Cat = {
 	lives: number;
 };
-type Robot = {};
+export type Robot = {};
 export function name(self: Cat): RustStringType {
 	return RustString.from("cat");
 }
@@ -1074,22 +1080,7 @@ export function twice2<T>(self: Robot, detail: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function show<D>(subject: D, number_: bigint, dictionary1: {
-	"name"(arg0: D): RustStringType;
-	"describe"<T>(arg0: D, arg1: T, dictionary3: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	}, drop1?: (value: T) => void): RustStringType;
-	"pick"<T>(arg0: D, arg1: T, arg2: T, drop1?: (value: T) => void): T;
-	"twice"<T>(arg0: D, arg1: T, dictionary3: {
-		"fmt"(value: T, formatter: FormatterType): unknown;
-	}, dictionary4: {
-		readonly clone: (value: T) => T;
-	}, dictionary5: {
-		readonly clone: (value: T, at?: LocationType) => T;
-	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
-	}): RustStringType;
-}, drop0?: (value: D) => void): RustStringType {
+export function show<D>(subject: D, number_: bigint, dictionary1: DescribeRecord<D>, drop0?: (value: D) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, RustStringType] = [dictionary1.describe(subject, number_, I64.Display), dictionary1.twice(subject, "x", Char.Display, Char.Clone, Char.Clone)] satisfies [RustStringType, RustStringType];
@@ -1122,6 +1113,17 @@ function show<D>(subject: D, number_: bigint, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	"name"(arg0: Self): RustStringType;
+	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
+	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
+	readonly Clone: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+};
 export function compare<
 	Self,
 	Other
@@ -1129,27 +1131,7 @@ export function compare<
 	readonly clone: (value: Self, at?: LocationType) => Self;
 } & {
 	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-}, dictionary2: {
-	"area"(arg0: Self): number;
-	"name"(arg0: Self): RustStringType;
-	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-}, dictionary4: {
-	"area"(arg0: Other): number;
-	"name"(arg0: Other): RustStringType;
-	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Other, at?: LocationType) => Other;
-	} & {
-		"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-	};
-}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustStringType {
+}, dictionary2: ShapeRecord<Self>, dictionary4: ShapeRecord<Other>, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustStringType {
 	const c: boolean = dictionary2.area(self) >= dictionary4.area(other);
 	let v3!: string;
 	if (c) {
@@ -1222,27 +1204,7 @@ export function twice3<
 	readonly clone: (value: Self, at?: LocationType) => Self;
 } & {
 	"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-}, dictionary2: {
-	"area"(arg0: Self): number;
-	"name"(arg0: Self): RustStringType;
-	"compare"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Self, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-}, dictionary4: {
-	"area"(arg0: Other): number;
-	"name"(arg0: Other): RustStringType;
-	"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-	"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Other, at?: LocationType) => Other;
-	} & {
-		"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-	};
-}, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustStringType {
+}, dictionary2: ShapeRecord<Self>, dictionary4: ShapeRecord<Other>, drop0?: (value: Self) => void, drop1?: (value: Other) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, RustStringType] = [dictionary4.compare(other, self, dictionary2, drop0), dictionary2.compare(self, other, dictionary4, drop1)] satisfies [RustStringType, RustStringType];
@@ -1275,13 +1237,13 @@ export function twice3<
 	v = RustString.format(v2);
 	return v;
 }
-type Tile = {
+export type Tile = {
 	0: number;
 };
 export function clone(self: Tile): Tile {
 	return { 0: U32.Clone.clone(self[0]) } satisfies Tile;
 }
-type Rectangle = {
+export type Rectangle = {
 	0: number;
 	1: number;
 };
@@ -1349,10 +1311,10 @@ export function name4(self: Rectangle): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Labelled<T> = {
+export type Labelled<T> = {
 	0: T;
 };
-const Labelled = { with_: function<
+export const Labelled = { with_: function<
 	T,
 	Other
 >(self: Labelled<T>, other: Other, dictionary1: {
@@ -1392,62 +1354,52 @@ const Labelled = { with_: function<
 	v = RustString.format(v2);
 	return v;
 } };
-function compared<
+export function compared<
 	First,
 	Second
->(first: First, second: Second, dictionary2: {
-	"area"(arg0: First): number;
-	"name"(arg0: First): RustStringType;
-	"compare"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: First, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: First, at?: LocationType) => First;
-	} & {
-		"cloneFrom"?(target: First | Ref<First>, source: First, at?: LocationType): undefined;
-	};
-}, dictionary3: {
-	"area"(arg0: Second): number;
-	"name"(arg0: Second): RustStringType;
-	"compare"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Second, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Second, at?: LocationType) => Second;
-	} & {
-		"cloneFrom"?(target: Second | Ref<Second>, source: Second, at?: LocationType): undefined;
-	};
-}, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustStringType {
+>(first: First, second: Second, dictionary2: ShapeRecord<First>, dictionary3: ShapeRecord<Second>, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustStringType {
 	return dictionary2.twice(first, second, dictionary3, drop1);
 }
+export type ParentRecord<Self> = {
+	"value"(arg0: Self): number;
+};
+export type ParentObjectRecord<Self> = {
+	"value"(arg0: Self): number;
+};
+export type DirectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type DirectObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type WhereRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type WhereObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type SplitRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
+export type SplitObjectRecord<Self> = {
+	readonly parent: DynBound<Self, ParentObjectRecord<Self>, ParentRecord<Self>>;
+};
 export function value(self: Robot): number {
 	return 7;
 }
-function throughParent<Value>(value2: Value, dictionary1: {
-	"value"(arg0: Value): number;
-}, drop0?: (value: Value) => void): number {
+export function throughParent<Value>(value2: Value, dictionary1: ParentRecord<Value>, drop0?: (value: Value) => void): number {
 	return dictionary1.value(value2);
 }
-function direct<Value>(value2: Value, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Value): number;
-	};
-}, drop0?: (value: Value) => void): number {
+export function direct<Value>(value2: Value, dictionary1: DirectRecord<Value>, drop0?: (value: Value) => void): number {
 	return throughParent<Value>(value2, dictionary1.parent, drop0);
 }
-function whereBound<Value>(value2: Value, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Value): number;
-	};
-}, drop0?: (value: Value) => void): number {
+export function whereBound<Value>(value2: Value, dictionary1: WhereRecord<Value>, drop0?: (value: Value) => void): number {
 	return throughParent<Value>(value2, dictionary1.parent, drop0);
 }
-function split<Value>(value2: Value, dictionary1: {
-	readonly parent: {
-		"value"(arg0: Value): number;
-	};
-}, drop0?: (value: Value) => void): number {
+export function split<Value>(value2: Value, dictionary1: SplitRecord<Value>, drop0?: (value: Value) => void): number {
 	return throughParent<Value>(value2, dictionary1.parent, drop0);
 }
-function dispatch(): undefined {
+export function dispatch(): undefined {
 	const cat: Cat = { lives: 9 } satisfies Cat;
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType, RustStringType] = [
@@ -1714,7 +1666,13 @@ function dispatch(): undefined {
 	print(v6);
 	return;
 }
-function impl0_2(): number {
+export type SpokenRecord<Self> = {
+	"spoken"(arg0: Self): RustStringType;
+};
+export type SpokenObjectRecord<Self> = {
+	"spoken"(arg0: Self): RustStringType;
+};
+export function impl0_2(): number {
 	return 10;
 }
 export function spoken(self: Tile): RustStringType {
@@ -1755,27 +1713,25 @@ export function spoken2(self: number): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function impl1_2(): number {
+export function impl1_2(): number {
 	return 11;
 }
-function left(): RustStringType {
+export function left(): RustStringType {
 	return spoken3({} satisfies Held);
 }
-type Held = {};
+export type Held = {};
 export function spoken3(self: Held): RustStringType {
 	return RustString.from("left");
 }
-function right(): RustStringType {
+export function right(): RustStringType {
 	return spoken4({} satisfies Held2);
 }
-type Held2 = {};
+export type Held2 = {};
 export function spoken4(self: Held2): RustStringType {
 	return RustString.from("right");
 }
-function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): RustStringType[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+export function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType[] {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
@@ -1792,12 +1748,13 @@ function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -1853,7 +1810,7 @@ export function fromStr(text: string): ResultType<Point, RustStringType> {
 		y: y2
 	} satisfies Point);
 }
-function read<
+export function read<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -1895,7 +1852,7 @@ function read<
 	}
 	return v;
 }
-function readAll<
+export function readAll<
 	T,
 	Associated0 = unknown
 >(texts: string[] | SliceMut<string>, dictionary1: {
@@ -1907,7 +1864,7 @@ function readAll<
 		return dictionary1.fromStr(text);
 	}), drop0, layout0);
 }
-function described<
+export function described<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -2014,7 +1971,7 @@ function described<
 		}
 	}
 }
-function namesAndParsing(): undefined {
+export function namesAndParsing(): undefined {
 	let v!: Arguments;
 	const args: [number, number, RustStringType, RustStringType] = [
 		impl0_2(),
@@ -2088,6 +2045,7 @@ function namesAndParsing(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::trait_methods::Tile",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2097,6 +2055,7 @@ function namesAndParsing(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2292,6 +2251,7 @@ function namesAndParsing(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2301,6 +2261,7 @@ function namesAndParsing(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2310,6 +2271,7 @@ function namesAndParsing(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::trait_methods::Point",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2534,7 +2496,7 @@ function namesAndParsing(): undefined {
 		print(v9);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let error2!: ParseCharErrorType;
 	let patternValue2: ResultType<string, ParseCharErrorType> = Char.FromStr.fromStr("");
@@ -2557,7 +2519,7 @@ function namesAndParsing(): undefined {
 		return;
 	}
 }
-function same<T>(value2: T, dictionary1: {
+export function same<T>(value2: T, dictionary1: {
 	readonly from: (value: T, at?: LocationType) => T;
 }, drop0?: (value: T) => void): T {
 	let live = true;
@@ -2587,7 +2549,7 @@ function same<T>(value2: T, dictionary1: {
 		}
 	}
 }
-function conversions(): undefined {
+export function conversions(): undefined {
 	const boxed: Point = {
 		x: 1,
 		y: 0
@@ -2661,6 +2623,7 @@ function conversions(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3014,6 +2977,7 @@ function conversions(): undefined {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "i32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3078,6 +3042,7 @@ function conversions(): undefined {
 							align: 4,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3236,8 +3201,8 @@ export function impl6(supertrait0: {
 }): {
 	"area"(arg0: Tile): number;
 	"name"(arg0: Tile): RustStringType;
-	"compare"<Other>(arg0: Tile, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Tile, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
+	"compare"<Other>(arg0: Tile, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
+	"twice"<Other>(arg0: Tile, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
 	readonly Clone: {
 		readonly clone: (value: Tile, at?: LocationType) => Tile;
 	} & {
@@ -3251,30 +3216,10 @@ export function impl6(supertrait0: {
 		name: (arg0: Tile): RustStringType => {
 			return name3(arg0);
 		},
-		compare: <Other>(arg0: Tile, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): RustStringType;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: LocationType) => Other;
-			} & {
-				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-			};
-		}, drop0?: (value: Other) => void): RustStringType => {
+		compare: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
 			return compare<Tile, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
 		},
-		twice: <Other>(arg0: Tile, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): RustStringType;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: LocationType) => Other;
-			} & {
-				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-			};
-		}, drop0?: (value: Other) => void): RustStringType => {
+		twice: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
 			return twice3<Tile, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
 		},
 		Clone: supertrait0
@@ -3288,8 +3233,8 @@ export function impl7(supertrait0: {
 }): {
 	"area"(arg0: Rectangle): number;
 	"name"(arg0: Rectangle): RustStringType;
-	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: object, drop1?: (value: Other) => void): RustStringType;
+	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
+	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
 	readonly Clone: {
 		readonly clone: (value: Rectangle, at?: LocationType) => Rectangle;
 	} & {
@@ -3303,30 +3248,10 @@ export function impl7(supertrait0: {
 		name: (arg0: Rectangle): RustStringType => {
 			return name4(arg0);
 		},
-		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): RustStringType;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: LocationType) => Other;
-			} & {
-				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-			};
-		}, drop0?: (value: Other) => void): RustStringType => {
+		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
 			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
 		},
-		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: {
-			"area"(arg0: Other): number;
-			"name"(arg0: Other): RustStringType;
-			"compare"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			"twice"<Other_>(arg0: Other, arg1: Other_, dictionary4: object, drop1?: (value: Other_) => void): RustStringType;
-			readonly Clone: {
-				readonly clone: (value: Other, at?: LocationType) => Other;
-			} & {
-				"cloneFrom"?(target: Other | Ref<Other>, source: Other, at?: LocationType): undefined;
-			};
-		}, drop0?: (value: Other) => void): RustStringType => {
+		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
 			return twice3<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
 		},
 		Clone: supertrait0
@@ -3387,52 +3312,117 @@ export const impl19 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): bool
 export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringType> => {
 	return fromStr(arg0);
 } };
-(function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustStringType => {
-			return dictionary1.spoken(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"]];
-})(void 0 as never, impl13, {
+(function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
+})<Tile>(void 0 as never, impl13, {
 	size: 4,
 	align: 4,
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name: "testground::trait_methods::Tile",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-(function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustStringType => {
-			return dictionary1.spoken(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"]];
-})(void 0 as never, impl14, {
+(function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
+})<number>(void 0 as never, impl14, {
 	size: 1,
 	align: 1,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:8005", function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustStringType;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustStringType => {
-			return dictionary1.spoken(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"]];
+Island.registerMaker("values:[crate]:8906", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): RustStringType => {
+				return dictionary1.spoken(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
 } as never);

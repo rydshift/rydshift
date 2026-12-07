@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
 };
-export function fmt(self: Celsius, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt(self: Celsius, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -26,15 +26,15 @@ export function fmt(self: Celsius, formatter: Formatter): Result<undefined, FmtE
 	return Formatter.writeFmt(s, v);
 }
 export type Reading = {
-	station: RustString;
+	station: RustStringType;
 	hour: number;
 	temperature: Celsius;
 	humidity: number;
 	gusts: number[];
-	note: Option<string>;
+	note: OptionType<string>;
 	calibrated: boolean;
 };
-export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Reading, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"station",
 		"hour",
@@ -58,6 +58,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -77,6 +78,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -97,6 +99,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::wide_derives::Celsius",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -117,6 +120,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -145,6 +149,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<u16>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -167,6 +172,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<&str>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -204,6 +210,7 @@ export function fmt2(self: Reading, f: Formatter): Result<undefined, FmtError> {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&bool",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -225,7 +232,7 @@ export type Six = {
 	4: [number, number];
 	5: number[];
 };
-export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Six, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const vt = U8.Debug;
 	const s: unknown = {
 		data: self[0],
@@ -234,6 +241,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -253,6 +261,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -279,6 +288,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -306,6 +316,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -328,6 +339,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -358,6 +370,7 @@ export function fmt3(self: Six, f: Formatter): Result<undefined, FmtError> {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&[u8; 2]",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -375,7 +388,7 @@ export type Event = {
 	readonly tag: "Quiet";
 } | {
 	readonly tag: "Storm";
-	name: RustString;
+	name: RustStringType;
 	level: number;
 	wind: number;
 	rain: number;
@@ -390,13 +403,13 @@ export type Event = {
 	4: number;
 	5: Celsius;
 };
-export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Quiet") {
 		matched = true;
 		return Formatter.writeStr(f, "Quiet");
 	}
-	let __self0!: RustString;
+	let __self0!: RustStringType;
 	let __self1!: number;
 	let __self2!: number;
 	let __self3!: number;
@@ -426,6 +439,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -445,6 +459,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -465,6 +480,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 2,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -486,6 +502,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "f32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -514,6 +531,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<i8>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -543,6 +561,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&bool",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -572,6 +591,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -591,6 +611,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -611,6 +632,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -632,6 +654,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -654,6 +677,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -684,6 +708,7 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&fixtures::wide_derives::Celsius",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -702,16 +727,16 @@ export function fmt4(self: Event, f: Formatter): Result<undefined, FmtError> {
 export type Wide<T> = {
 	first: T;
 	second: T;
-	third: Option<T>;
+	third: OptionType<T>;
 	fourth: T[];
 	fifth: [T, number];
 	sixth: number;
 };
-export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt5<T>(self: Wide<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, layout0: SortLayout, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"first",
 		"second",
@@ -751,6 +776,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 			hidesNiche: false,
 			copy: [layout0],
 			freeze: [layout0],
+			dropFree: [layout0],
 			name: [
 				"core::option::Option<",
 				layout0,
@@ -778,7 +804,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 				start: 0n,
 				end: 9223372036854775807n
 			}
-		}, false, true, [
+		}, false, true, false, [
 			"alloc::vec::Vec<",
 			layout0,
 			">"
@@ -800,6 +826,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -830,6 +857,7 @@ export function fmt5<T>(self: Wide<T>, f: Formatter, dictionary1: {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -854,6 +882,7 @@ export function main(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -942,6 +971,7 @@ export function main(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -984,6 +1014,7 @@ export function main(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "fixtures::wide_derives::Celsius",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -998,6 +1029,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::wide_derives::Celsius",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1024,6 +1056,7 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1036,6 +1069,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1054,28 +1088,28 @@ export function main(): undefined {
 	print(v7);
 	return;
 }
-export const impl0 = { fmt: (arg0: Celsius, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Celsius, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Reading, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Reading, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Six, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Six, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl3 = { fmt: (arg0: Event, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Event, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
 export function impl4<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
-	"fmt"(value: Wide<T>, formatter: Formatter): unknown;
+	"fmt"(value: Wide<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Wide<T>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Wide<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt5<T>(arg0, arg1, dictionary1, layout0, drop0);
 	} };
 	return record;

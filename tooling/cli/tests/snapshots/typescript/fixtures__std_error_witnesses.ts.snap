@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, Fmt, print, unwrapSome, panicLiteral, unwinding, Option, AccessError, SendError, TrySendError, RecvError, TryRecvError, RecvTimeoutError } from "@rydshift/mirror";
-import type { Dyn, ErrorVtable, Arguments, Argument, Formatter } from "@rydshift/mirror";
-function dropGlue0<Value>(value: Option<Value>, drop0?: (value: Value) => void): void {
+import { Bool, Fmt, Dyn, print, unwrapSome, panicLiteral, unwinding, Option, AccessError, SendError, TrySendError, RecvError, TryRecvError, RecvTimeoutError } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, OptionType, Arguments, Argument, AccessErrorType, FormatterType } from "@rydshift/mirror";
+function dropGlue0<Value>(value: OptionType<Value>, drop0?: (value: Value) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as Value;
@@ -14,12 +14,16 @@ function dropGlue0<Value>(value: Option<Value>, drop0?: (value: Value) => void):
 		}
 	}
 }
-function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
-	readonly source: (value: Value) => Option<Dyn<ErrorVtable>>;
+function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
+	readonly source: (value: Value) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Value) => string;
+} & {
+	readonly cause: (value: Value) => OptionType<DynType<ErrorVtable>>;
 }, dictionary2: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, dictionary3: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Value) => void): boolean {
@@ -96,24 +100,72 @@ function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean, boolean, boolean, boolean] = [
-		sourceIsNone<AccessError>(null, { source: (value: AccessError) => {
-			return null;
-		} }, AccessError.Display, AccessError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, SendError.Display, SendError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, TrySendError.Display, TrySendError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, RecvError.Display, RecvError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, TryRecvError.Display, TryRecvError.Debug),
-		sourceIsNone<never>(null, { source: (value: never) => {
-			return null;
-		} }, RecvTimeoutError.Display, RecvTimeoutError.Debug)
+		sourceIsNone<AccessErrorType>(null, {
+			source: (value: AccessErrorType) => {
+				return null;
+			},
+			description: (value: AccessErrorType) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: AccessErrorType) => {
+				return null;
+			}
+		}, AccessError.Display, AccessError.Debug),
+		sourceIsNone<never>(null, {
+			source: (value: never) => {
+				return null;
+			},
+			description: (value: never) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: never) => {
+				return null;
+			}
+		}, SendError.Display, SendError.Debug),
+		sourceIsNone<never>(null, {
+			source: (value: never) => {
+				return null;
+			},
+			description: (value: never) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: never) => {
+				return null;
+			}
+		}, TrySendError.Display, TrySendError.Debug),
+		sourceIsNone<never>(null, {
+			source: (value: never) => {
+				return null;
+			},
+			description: (value: never) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: never) => {
+				return null;
+			}
+		}, RecvError.Display, RecvError.Debug),
+		sourceIsNone<never>(null, {
+			source: (value: never) => {
+				return null;
+			},
+			description: (value: never) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: never) => {
+				return null;
+			}
+		}, TryRecvError.Display, TryRecvError.Debug),
+		sourceIsNone<never>(null, {
+			source: (value: never) => {
+				return null;
+			},
+			description: (value: never) => {
+				return Dyn.DEPRECATED_DESCRIPTION;
+			},
+			cause: (value: never) => {
+				return null;
+			}
+		}, RecvTimeoutError.Display, RecvTimeoutError.Debug)
 	] satisfies [boolean, boolean, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),

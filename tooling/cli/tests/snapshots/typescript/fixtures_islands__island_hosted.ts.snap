@@ -1,0 +1,287 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U32, Usize, RustString, Fmt, print, Island } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import { Map_, impl0, impl6 } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import type { Entry } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import type { Stamp, Zone } from "./deps/fixtures_islands_hosted_base-0.1.0-[crate]/stamp.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Zone>(() => {
+	return Island.of<Zone>({
+		encode: (writer4, value5) => {
+			if (value5.tag === "Utc") {
+				Island.writeVariant(writer4, 0);
+			} else {
+				Island.writeVariant(writer4, 1);
+				Island.i16.encode(writer4, value5.minutes);
+			}
+		},
+		decode: (reader4) => {
+			return Island.variant<Zone>(reader4, [(reader5) => {
+				return { tag: "Utc" };
+			}, (reader6) => {
+				return {
+					tag: "Offset",
+					minutes: Island.i16.decode(reader6)
+				};
+			}]);
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Stamp>(() => {
+	return Island.of<Stamp>({
+		encode: (writer3, value4) => {
+			Island.u64.encode(writer3, value4.seconds);
+			islandCodec0.encode(writer3, value4.zone);
+		},
+		decode: (reader3) => {
+			return {
+				seconds: Island.u64.decode(reader3),
+				zone: islandCodec0.decode(reader3)
+			};
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Map_<RustStringType, Entry>>(() => {
+	return Island.recursive<Map_<RustStringType, Entry>>((own) => {
+		return Island.of<Map_<RustStringType, Entry>>({
+			encode: (writer, value2) => {
+				Island.btreeMap(Island.rustString, Island.of<Entry>({
+					encode: (writer2, value3) => {
+						if (value3.tag === "Count") {
+							Island.writeVariant(writer2, 0);
+							Island.u64.encode(writer2, value3[0]);
+						} else if (value3.tag === "Stamp") {
+							Island.writeVariant(writer2, 1);
+							islandCodec1.encode(writer2, value3[0]);
+						} else {
+							Island.writeVariant(writer2, 2);
+							own.encode(writer2, value3[0]);
+						}
+					},
+					decode: (reader2) => {
+						return Island.variant<Entry>(reader2, [
+							(reader7) => {
+								return {
+									tag: "Count",
+									0: Island.u64.decode(reader7)
+								};
+							},
+							(reader8) => {
+								return {
+									tag: "Stamp",
+									0: islandCodec1.decode(reader8)
+								};
+							},
+							(reader9) => {
+								return {
+									tag: "Nested",
+									0: own.decode(reader9)
+								};
+							}
+						]);
+					}
+				}), RustString.Ord).encode(writer, value2.entries);
+			},
+			decode: (reader) => {
+				return { entries: Island.btreeMap(Island.rustString, Island.of<Entry>({
+					encode: (writer5, value6) => {
+						if (value6.tag === "Count") {
+							Island.writeVariant(writer5, 0);
+							Island.u64.encode(writer5, value6[0]);
+						} else if (value6.tag === "Stamp") {
+							Island.writeVariant(writer5, 1);
+							islandCodec1.encode(writer5, value6[0]);
+						} else {
+							Island.writeVariant(writer5, 2);
+							own.encode(writer5, value6[0]);
+						}
+					},
+					decode: (reader10) => {
+						return Island.variant<Entry>(reader10, [
+							(reader11) => {
+								return {
+									tag: "Count",
+									0: Island.u64.decode(reader11)
+								};
+							},
+							(reader12) => {
+								return {
+									tag: "Stamp",
+									0: islandCodec1.decode(reader12)
+								};
+							},
+							(reader13) => {
+								return {
+									tag: "Nested",
+									0: own.decode(reader13)
+								};
+							}
+						]);
+					}
+				}), RustString.Ord).decode(reader) };
+			}
+		});
+	});
+});
+const islandCodec3 = Island.lazy<Entry>(() => {
+	return Island.of<Entry>({
+		encode: (writer2, value2) => {
+			if (value2.tag === "Count") {
+				Island.writeVariant(writer2, 0);
+				Island.u64.encode(writer2, value2[0]);
+			} else if (value2.tag === "Stamp") {
+				Island.writeVariant(writer2, 1);
+				islandCodec1.encode(writer2, value2[0]);
+			} else {
+				Island.writeVariant(writer2, 2);
+				islandCodec2.encode(writer2, value2[0]);
+			}
+		},
+		decode: (reader2) => {
+			return Island.variant<Entry>(reader2, [
+				(reader3) => {
+					return {
+						tag: "Count",
+						0: Island.u64.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return {
+						tag: "Stamp",
+						0: islandCodec1.decode(reader4)
+					};
+				},
+				(reader5) => {
+					return {
+						tag: "Nested",
+						0: islandCodec2.decode(reader5)
+					};
+				}
+			]);
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Map_<number, Entry>>(() => {
+	return Island.of<Map_<number, Entry>>({
+		encode: (writer, value) => {
+			Island.btreeMap(Island.u32, islandCodec3, U32.Ord).encode(writer, value.entries);
+		},
+		decode: (reader) => {
+			return { entries: Island.btreeMap(Island.u32, islandCodec3, U32.Ord).decode(reader) };
+		}
+	});
+});
+export function made(count: bigint): Map_<RustStringType, Entry> {
+	const call = Island.begin();
+	Island.u64.encode(call, count);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1528", call);
+	const value = islandCodec2.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function counted(map: Map_<RustStringType, Entry>): number | bigint {
+	const call = Island.begin();
+	islandCodec2.encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1529", call);
+	const value = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function byNumber(map: Map_<number, Entry>): Map_<number, Entry> {
+	const call = Island.begin();
+	islandCodec4.encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1530", call);
+	const value3 = islandCodec4.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function main(): undefined {
+	const map: Map_<RustStringType, Entry> = made(2n);
+	let v!: Arguments;
+	const args: [Map_<RustStringType, Entry>] = [map] satisfies [Map_<RustStringType, Entry>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0<RustStringType, Entry>(RustString.Debug, impl6).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number | bigint] = [counted(map)] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", " entries\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let numbered: Map_<number, Entry> = Map_.make<number, Entry>(U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	});
+	Map_.insert<number, Entry>(numbered, 9, ({
+		tag: "Count",
+		0: 1n
+	} satisfies Entry) as Entry, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	});
+	Map_.insert<number, Entry>(numbered, 3, ({
+		tag: "Count",
+		0: 2n
+	} satisfies Entry) as Entry, U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	});
+	let v3!: Arguments;
+	const args5: [Map_<number, Entry>] = [byNumber(numbered)] satisfies [Map_<number, Entry>];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0<number, Entry>(U32.Debug, impl6).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [Map_<number, Entry>] = [byNumber(Map_.make<number, Entry>(U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}))] satisfies [Map_<number, Entry>];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0<number, Entry>(U32.Debug, impl6).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}

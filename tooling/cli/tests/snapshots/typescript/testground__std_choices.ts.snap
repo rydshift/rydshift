@@ -37,20 +37,20 @@ function dropGlue4(value: Holder): void {
 function dropGlue5(value: CellType<Brittle>): void {
 	dropGlue1(Cell.intoInner(value));
 }
-type Ranked = {
+export type Ranked = {
 	held: Brittle;
 	rank: number;
 };
 export function fmt(self: Ranked, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ranked", ["held", "rank"], [self.held, self.rank], [impl10, U8.Debug]);
 }
-function quiet(name: string, rank: number): Ranked {
+export function quiet(name: string, rank: number): Ranked {
 	return {
 		held: Brittle.quiet(name),
 		rank
 	} satisfies Ranked;
 }
-function panicking(name: string, rank: number): Ranked {
+export function panicking(name: string, rank: number): Ranked {
 	return {
 		held: Brittle.panicking(name),
 		rank
@@ -121,17 +121,17 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 	return U8.Ord.cmp(self.rank, other.rank);
 }
-type Holder = {
+export type Holder = {
 	0: Brittle;
 };
 export function clone(self: Holder): Holder {
 	return { 0: clone2(self[0]) } satisfies Holder;
 }
-function choices(): undefined {
+export function choices(): undefined {
 	let tmp!: Ranked | undefined;
 	{
 		let unwound2 = false;
@@ -720,6 +720,7 @@ function choices(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1437,7 +1438,7 @@ function choices(): undefined {
 		}
 	}
 }
-function replacements(): undefined {
+export function replacements(): undefined {
 	const value: CellType<Brittle> = Cell.new(Brittle.quiet("old"));
 	{
 		let unwound10 = false;
@@ -2177,7 +2178,7 @@ export function panicCaseMaxByClosure(): undefined {
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((_left: Ranked, _right: Ranked): OrderingType => {
-									panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite4);
+									return panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite4);
 								}, (): void => {
 									if (owned) {
 										dropGlue2(capture2);
@@ -2314,7 +2315,7 @@ export function panicCaseMinByKeyKey(): undefined {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: Ranked): number => {
 									if (value.rank === 2) {
-										panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite5);
+										return panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite5);
 									}
 									return value.rank;
 								}, (): void => {
@@ -2593,7 +2594,7 @@ export function panicCaseReplaceWithClosure(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_held: Ref<number>): number => {
-					panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite6);
+					return panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite6);
 				}, (): void => {
 					if (owned) {
 						dropGlue2(capture2);
@@ -2670,7 +2671,7 @@ export function panicCaseRefMutMapClosure(): undefined {
 						let owned = true;
 						return Closure.remade(Closure.owning((_held: Ref<[number, number]>): Ref<number> => {
 							let v2!: Ref<number>;
-							panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite9);
+							return panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite9);
 							return v2;
 						}, (): void => {
 							if (owned) {

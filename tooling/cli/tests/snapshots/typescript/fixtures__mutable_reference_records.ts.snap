@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Usize, IntegerCrossing, Str, RustString, Fmt, print, ref, RefRecord, BTreeMap, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, BTreeMapType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_reference_records.rs", 4, 5);
 function bump(value: Ref<number>): Ref<number> {
 	let v!: Ref<number>;
@@ -66,7 +66,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let ordered: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
+	let ordered: BTreeMapType<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number>;
 	let v3!: Arguments;
 	const args5: [Ref<number>] = [BTreeMap.orInsert(BTreeMap.entry(ordered, "b"), 7)] satisfies [Ref<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
@@ -82,16 +82,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: RustString = RustString.from("a");
-	const borrowed: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("a");
+	const borrowed: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
-	const string_: Ref<RustString> = borrowed;
+	const string_: Ref<RustStringType> = borrowed;
 	string_.v = RustString.push(string_.v, "b");
 	let v4!: Arguments;
-	const args7: [number | bigint, Ref<RustString>] = [IntegerCrossing.wideHybrid(RustString.len(borrowed.v)), borrowed] satisfies [number | bigint, Ref<RustString>];
+	const args7: [number | bigint, Ref<RustStringType>] = [IntegerCrossing.wideHybrid(RustString.len(borrowed.v)), borrowed] satisfies [number | bigint, Ref<RustStringType>];
 	const args8: Argument[] = [Fmt.arg(args7[1], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",

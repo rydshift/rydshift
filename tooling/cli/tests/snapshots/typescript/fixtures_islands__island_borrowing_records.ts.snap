@@ -1,0 +1,300 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, panicLiteral, Option, deref } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const islandCodec0 = Island.lazy<Reference<string>>(() => {
+	return Island.of<Reference<string>>({
+		encode: (writer, value2) => {
+			if (value2.tag === "Borrowed") {
+				Island.writeVariant(writer, 0);
+				Island.text.encode(writer, value2[0]);
+			} else {
+				Island.writeVariant(writer, 1);
+				Island.text.encode(writer, value2[0]);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Reference<string>>(reader, [(reader2) => {
+				return {
+					tag: "Borrowed",
+					0: Island.text.decode(reader2)
+				};
+			}, (reader3) => {
+				return {
+					tag: "Copied",
+					0: Island.text.decode(reader3)
+				};
+			}]);
+		}
+	});
+});
+export type Reference<T> = {
+	readonly tag: "Borrowed";
+	0: T;
+} | {
+	readonly tag: "Copied";
+	0: T;
+};
+export function fmt<T>(self: Reference<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: T;
+	if (!matched && true && self.tag === "Borrowed" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Borrowed", [__self0], [dictionary1]);
+	}
+	let __self0_2!: T;
+	if (!matched && true && self.tag === "Copied" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Copied", [__self0_2], [dictionary1]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function readText(input: string, scratch: Ref<RustStringType>): Reference<string> {
+	const call = Island.begin();
+	Island.text.encode(call, input);
+	Island.rustString.encode(call, scratch.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:969", call, (changed) => {
+		scratch.v = Island.rustString.decode(changed);
+	});
+	const value = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export type Rules = {
+	names: number[] | SliceMut<number>;
+	message: OptionType<string>;
+	limit: number;
+};
+export function fmt2(self: Rules, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Rules", [
+		"names",
+		"message",
+		"limit"
+	], [
+		self.names,
+		self.message,
+		self.limit
+	], [
+		Vec.Debug(U16.Debug),
+		Option.Debug(Str.Debug),
+		U8.Debug
+	]);
+}
+export function clone(self: Rules): Rules {
+	const copy: Rules = self;
+	return {
+		names: copy.names,
+		message: copy.message,
+		limit: copy.limit
+	} satisfies Rules;
+}
+export type Labelled = {
+	0: string;
+	1: number;
+};
+export function fmt3(self: Labelled, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Labelled", [self[0], self[1]], [Str.Debug, I32.Debug]);
+}
+export function clone2(self: Labelled): Labelled {
+	const copy: Labelled = self;
+	return {
+		0: copy[0],
+		1: copy[1]
+	} satisfies Labelled;
+}
+export type Pair = {
+	left: string;
+	right: RustStringType[] | SliceMut<RustStringType>;
+};
+export function fmt4(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [Str.Debug, Vec.Debug(RustString.Debug)]);
+}
+export type Shape = {
+	readonly tag: "Empty";
+} | {
+	readonly tag: "Named";
+	0: string;
+	1: Rules;
+} | {
+	readonly tag: "Sized";
+	width: number;
+	label: OptionType<string>;
+};
+export function fmt5(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	let __self0!: string;
+	let __self1!: Rules;
+	if (!matched && true && self.tag === "Named" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Named", [__self0, __self1], [Str.Debug, impl1]);
+	}
+	let __self0_2!: number;
+	let __self1_2!: OptionType<string>;
+	if (!matched && true && self.tag === "Sized" && (__self0_2 = self.width, true) && (__self1_2 = self.label, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Sized", ["width", "label"], [__self0_2, __self1_2], [U32.Debug, Option.Debug(Str.Debug)]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export type Limits = {
+	names: RustStringType[];
+	cap: number;
+};
+export function fmt6(self: Limits, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Limits", ["names", "cap"], [self.names, self.cap], [Vec.Debug(RustString.Debug), U32.Debug]);
+}
+export function drop(self: Limits): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(self.names))] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["limits of ", " dropped\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Finding = {
+	field: RustStringType;
+	kind: string;
+};
+export function fmt7(self: Finding, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Finding", ["field", "kind"], [self.field, self.kind], [RustString.Debug, Str.Debug]);
+}
+export type Table<Cells> = {
+	cells: Cells;
+	stride: number;
+};
+export function fmt8<Cells>(self: Table<Cells>, f: FormatterType, dictionary1: {
+	"fmt"(value: Cells, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Cells) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Table", ["cells", "stride"], [self.cells, self.stride], [dictionary1, U8.Debug]);
+}
+export type Indices = Handle;
+export function indices(text: string): Indices {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1015", call);
+	const value = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function next(self: Indices): OptionType<[number | bigint, string]> {
+	const call = Island.begin();
+	Island.handle.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1018", call);
+	const value = Island.option(Island.of<[number | bigint, string]>({
+		encode: (writer, value2) => {
+			Island.usize.encode(writer, value2[0]);
+			Island.text.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.usize.decode(reader), Island.text.decode(reader)];
+		}
+	})).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function remaining(indices2: Indices): number | bigint {
+	const call = Island.begin();
+	Island.handle.encode(call, indices2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1019", call);
+	const value = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1020");
+}
+export function impl0<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Reference<T>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Reference<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export const impl1 = { fmt: (arg0: Rules, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl3 = { clone: (arg0: Rules, _at?: LocationType): Rules => {
+	return clone(arg0);
+} };
+export const impl4 = { clone: (value: Rules): Rules => {
+	const copy: Rules = value;
+	return {
+		names: copy.names,
+		message: copy.message,
+		limit: copy.limit
+	} satisfies Rules;
+} };
+export const impl5 = { fmt: (arg0: Labelled, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl7 = { clone: (arg0: Labelled, _at?: LocationType): Labelled => {
+	return clone2(arg0);
+} };
+export const impl8 = { clone: (value: Labelled): Labelled => {
+	const copy2: Labelled = value;
+	return {
+		0: copy2[0],
+		1: copy2[1]
+	} satisfies Labelled;
+} };
+export const impl9 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl10 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt5(arg0, arg1);
+} };
+export const impl11 = { fmt: (arg0: Limits, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt6(arg0, arg1);
+} };
+export const impl13 = { fmt: (arg0: Finding, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt7(arg0, arg1);
+} };
+export function impl14<Cells>(dictionary1: {
+	"fmt"(value: Cells, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Cells) => void): {
+	"fmt"(value: Table<Cells>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record2 = { fmt: (arg0: Table<Cells>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt8<Cells>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record2;
+}
+export const impl15 = { next: (arg0: Indices | Ref<Indices>): OptionType<[number | bigint, string]> => {
+	return next(deref(arg0));
+} };

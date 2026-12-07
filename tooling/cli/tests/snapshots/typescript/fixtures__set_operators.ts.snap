@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, Vec, unwinding, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, HashSetType, BTreeSetType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/set_operators.rs", 8, 5);
 function added<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -70,7 +70,7 @@ function checkedWitness(): number {
 	return Iter.sum(Vec.intoIter<number>([40, 2] satisfies number[], void 0, "positional"), U8);
 }
 export function main(): undefined {
-	const hashLeft: HashSet<number, RandomState> = HashSet.from([
+	const hashLeft: HashSetType<number, RandomStateType> = HashSet.from([
 		1,
 		2,
 		3
@@ -82,11 +82,12 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const hashRight: HashSet<number, RandomState> = HashSet.from([
+	const hashRight: HashSetType<number, RandomStateType> = HashSet.from([
 		2,
 		3,
 		4
@@ -98,12 +99,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const hashResults: HashSet<number, RandomState>[] = [
-		{ bitand: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+	const hashResults: HashSetType<number, RandomStateType>[] = [
+		{ bitand: (left: HashSetType<number, RandomStateType>, right: HashSetType<number, RandomStateType>) => {
 			return Iter.collectHashSet(Iter.cloned(HashSet.intersection(left, right), I32.Clone), I32.Hash, {
 				...I32.PartialEq,
 				isEq: true
@@ -112,12 +114,13 @@ export function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitand(hashLeft, hashRight),
-		{ bitor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+		{ bitor: (left: HashSetType<number, RandomStateType>, right: HashSetType<number, RandomStateType>) => {
 			return Iter.collectHashSet(Iter.cloned(HashSet.union(left, right), I32.Clone), I32.Hash, {
 				...I32.PartialEq,
 				isEq: true
@@ -126,12 +129,13 @@ export function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitor(hashLeft, hashRight),
-		{ bitxor: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+		{ bitxor: (left: HashSetType<number, RandomStateType>, right: HashSetType<number, RandomStateType>) => {
 			return Iter.collectHashSet(Iter.cloned(HashSet.symmetricDifference(left, right), I32.Clone), I32.Hash, {
 				...I32.PartialEq,
 				isEq: true
@@ -140,12 +144,13 @@ export function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.bitxor(hashLeft, hashRight),
-		{ sub: (left: HashSet<number, RandomState>, right: HashSet<number, RandomState>) => {
+		{ sub: (left: HashSetType<number, RandomStateType>, right: HashSetType<number, RandomStateType>) => {
 			return Iter.collectHashSet(Iter.cloned(HashSet.difference(left, right), I32.Clone), I32.Hash, {
 				...I32.PartialEq,
 				isEq: true
@@ -154,19 +159,21 @@ export function main(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.sub(hashLeft, hashRight)
-	] satisfies HashSet<number, RandomState>[];
+	] satisfies HashSetType<number, RandomStateType>[];
 	loop: for (const item of hashResults) {
-		const result: HashSet<number, RandomState> = item;
+		const result: HashSetType<number, RandomStateType> = item;
 		let values: number[] = Iter.collectVec(HashSet.iter(result), void 0, {
 			size: 4,
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -176,6 +183,7 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -196,7 +204,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	const treeLeft: BTreeSet<number> = BTreeSet.from([
+	const treeLeft: BTreeSetType<number> = BTreeSet.from([
 		1,
 		2,
 		3
@@ -208,11 +216,12 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const treeRight: BTreeSet<number> = BTreeSet.from([
+	const treeRight: BTreeSetType<number> = BTreeSet.from([
 		2,
 		3,
 		4
@@ -224,12 +233,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v2!: Arguments;
-	const args3: [BTreeSet<number>] = [{ bitand: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+	const args3: [BTreeSetType<number>] = [{ bitand: (left: BTreeSetType<number>, right: BTreeSetType<number>) => {
 		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.intersection(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -238,11 +248,12 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-	} }.bitand(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	} }.bitand(treeLeft, treeRight)] satisfies [BTreeSetType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -257,7 +268,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [BTreeSet<number>] = [{ bitor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+	const args5: [BTreeSetType<number>] = [{ bitor: (left: BTreeSetType<number>, right: BTreeSetType<number>) => {
 		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.union(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -266,11 +277,12 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-	} }.bitor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	} }.bitor(treeLeft, treeRight)] satisfies [BTreeSetType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -285,7 +297,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [BTreeSet<number>] = [{ bitxor: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+	const args7: [BTreeSetType<number>] = [{ bitxor: (left: BTreeSetType<number>, right: BTreeSetType<number>) => {
 		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.symmetricDifference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -294,11 +306,12 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-	} }.bitxor(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	} }.bitxor(treeLeft, treeRight)] satisfies [BTreeSetType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -313,7 +326,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [BTreeSet<number>] = [{ sub: (left: BTreeSet<number>, right: BTreeSet<number>) => {
+	const args9: [BTreeSetType<number>] = [{ sub: (left: BTreeSetType<number>, right: BTreeSetType<number>) => {
 		return Iter.collectBTreeSet(Iter.cloned(BTreeSet.difference(left, right), I32.Clone), I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -322,11 +335,12 @@ export function main(): undefined {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-	} }.sub(treeLeft, treeRight)] satisfies [BTreeSet<number>];
+	} }.sub(treeLeft, treeRight)] satisfies [BTreeSetType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], BTreeSet.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,

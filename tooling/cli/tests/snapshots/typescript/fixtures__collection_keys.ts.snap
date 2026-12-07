@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/collection_keys.rs", 72, 9);
 type Suit = "Clubs" | "Hearts";
-export function fmt(self: Suit, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Suit, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Clubs") {
@@ -32,11 +32,11 @@ export function eq(self: Suit, other: Suit): boolean {
 	const enum_2: Suit = other;
 	return s === (enum_2 === "Clubs" ? 0 : 1);
 }
-export function hash<__H>(self: Suit, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Suit, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	const enum_: Suit = self;
 	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, state);
 }
-export function partialCmp(self: Suit, other: Suit): Option<OrderingType> {
+export function partialCmp(self: Suit, other: Suit): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Suit, other: Suit): OrderingType {
@@ -49,7 +49,7 @@ type Card = {
 	suit: Suit;
 	rank: number;
 };
-export function fmt2(self: Card, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Card, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Card", ["suit", "rank"], [self.suit, self.rank], [impl0, U8.Debug]);
 }
 export function clone2(self: Card): Card {
@@ -64,11 +64,11 @@ export function eq2(self: Card, other: Card): boolean {
 export function assertFieldsAreEq(self: Card): undefined {
 	return;
 }
-export function hash2<__H>(self: Card, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash2<__H>(self: Card, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	impl7.hash(self.suit, state);
 	return U8.Hash.hash(self.rank, state);
 }
-export function partialCmp2(self: Card, other: Card): Option<OrderingType> {
+export function partialCmp2(self: Card, other: Card): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Card, other: Card): OrderingType {
@@ -86,7 +86,7 @@ export function cmp2(self: Card, other: Card): OrderingType {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	let grid: HashMap<[number, number], string, RandomState> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+	let grid: HashMapType<[number, number], string, RandomStateType> = HashMap.new(Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
 		...Tuple.PartialEq<[number, number]>([{
 			...I32.PartialEq,
 			isEq: true
@@ -106,15 +106,16 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "((i32, i32), char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<[number, number], string, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<[number, number], string, RandomStateType>;
 	HashMap.insert(grid, [0, 0] satisfies [number, number], "a");
 	HashMap.insert(grid, [0, 1] satisfies [number, number], "b");
 	HashMap.insert(grid, [0, 0] satisfies [number, number], "c");
 	let v!: Arguments;
-	const args: [number | bigint, Option<string>, Option<string>] = [
+	const args: [number | bigint, OptionType<string>, OptionType<string>] = [
 		IntegerCrossing.wideHybrid(HashMap.len(grid)),
 		HashMap.getBorrowed(grid, [0, 0] satisfies [number, number], { borrow: (value: [number, number]) => {
 			return value;
@@ -140,7 +141,7 @@ export function main(): undefined {
 			}]),
 			isEq: true
 		}, RandomState.BuildHasher)
-	] satisfies [number | bigint, Option<string>, Option<string>];
+	] satisfies [number | bigint, OptionType<string>, OptionType<string>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Option.Debug(Char.Debug).fmt),
@@ -187,13 +188,13 @@ export function main(): undefined {
 		}
 	]);
 	print(v);
-	let ordered: BTreeMap<[number, RustString], number> = BTreeMap.new(Tuple.Ord<[number, RustString]>([U8.Ord, RustString.Ord])) satisfies BTreeMap<[number, RustString], number>;
-	BTreeMap.insert(ordered, [2, RustString.toString("b", Str.Display)] satisfies [number, RustString], 1);
-	BTreeMap.insert(ordered, [1, RustString.toString("z", Str.Display)] satisfies [number, RustString], 2);
-	BTreeMap.insert(ordered, [2, RustString.toString("a", Str.Display)] satisfies [number, RustString], 3);
+	let ordered: BTreeMapType<[number, RustStringType], number> = BTreeMap.new(Tuple.Ord<[number, RustStringType]>([U8.Ord, RustString.Ord])) satisfies BTreeMapType<[number, RustStringType], number>;
+	BTreeMap.insert(ordered, [2, RustString.toString("b", Str.Display)] satisfies [number, RustStringType], 1);
+	BTreeMap.insert(ordered, [1, RustString.toString("z", Str.Display)] satisfies [number, RustStringType], 2);
+	BTreeMap.insert(ordered, [2, RustString.toString("a", Str.Display)] satisfies [number, RustStringType], 3);
 	let v2!: Arguments;
-	const args3: [BTreeMap<[number, RustString], number>] = [ordered] satisfies [BTreeMap<[number, RustString], number>];
-	const args4: Argument[] = [Fmt.arg(args3[0], BTreeMap.Debug(Tuple.Debug<[number, RustString]>([U8.Debug, RustString.Debug]), U32.Debug).fmt)] satisfies Argument[];
+	const args3: [BTreeMapType<[number, RustStringType], number>] = [ordered] satisfies [BTreeMapType<[number, RustStringType], number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], BTreeMap.Debug(Tuple.Debug<[number, RustStringType]>([U8.Debug, RustString.Debug]), U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -206,7 +207,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const letters: BTreeSet<string> = Iter.collectBTreeSet(Iter.filter(Str.chars("hello world"), (letter: string): boolean => {
+	const letters: BTreeSetType<string> = Iter.collectBTreeSet(Iter.filter(Str.chars("hello world"), (letter: string): boolean => {
 		return Cmp.ne({
 			...Char.PartialEq,
 			isEq: true
@@ -225,12 +226,13 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
-	const args5: [BTreeSet<string>] = [letters] satisfies [BTreeSet<string>];
+	const args5: [BTreeSetType<string>] = [letters] satisfies [BTreeSetType<string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], BTreeSet.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -244,7 +246,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let hand: BTreeSet<Card> = BTreeSet.new(impl17) satisfies BTreeSet<Card>;
+	let hand: BTreeSetType<Card> = BTreeSet.new(impl17) satisfies BTreeSetType<Card>;
 	BTreeSet.insert(hand, {
 		suit: ("Hearts" satisfies Suit) as Suit,
 		rank: 2
@@ -258,7 +260,7 @@ export function main(): undefined {
 		rank: 3
 	} satisfies Card);
 	let v4!: Arguments;
-	const args7: [BTreeSet<Card>] = [hand] satisfies [BTreeSet<Card>];
+	const args7: [BTreeSetType<Card>] = [hand] satisfies [BTreeSetType<Card>];
 	const args8: Argument[] = [Fmt.arg(args7[0], BTreeSet.Debug(impl10).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -272,7 +274,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const seen: HashSet<Card, RandomState> = Iter.collectHashSet(Iter.cloned(BTreeSet.iter(hand), impl11), impl15, {
+	const seen: HashSetType<Card, RandomStateType> = Iter.collectHashSet(Iter.cloned(BTreeSet.iter(hand), impl11), impl15, {
 		...impl13,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -286,6 +288,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::collection_keys::Card",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -335,7 +338,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let bySuit: BTreeMap<Suit, number[]> = BTreeMap.new(impl9) satisfies BTreeMap<Suit, number[]>;
+	let bySuit: BTreeMapType<Suit, number[]> = BTreeMap.new(impl9) satisfies BTreeMapType<Suit, number[]>;
 	loop: for (const item of hand) {
 		const card: Card = item;
 		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(bySuit, card.suit), Vec.Default<number>({
@@ -343,13 +346,14 @@ export function main(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})), card.rank);
 	}
 	let v6!: Arguments;
-	const args11: [BTreeMap<Suit, number[]>] = [bySuit] satisfies [BTreeMap<Suit, number[]>];
+	const args11: [BTreeMapType<Suit, number[]>] = [bySuit] satisfies [BTreeMapType<Suit, number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], BTreeMap.Debug(impl0, Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -363,7 +367,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let words: HashMap<RustString, number | bigint, RandomState> = HashMap.new(RustString.Hash, {
+	let words: HashMapType<RustStringType, number | bigint, RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -377,16 +381,17 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(alloc::string::String, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number | bigint, RandomStateType>;
 	loop2: for (const item2 of Str.split("a b a c b a", " ", "char")) {
 		const word: string = item2;
 		const place: Ref<number | bigint> = HashMap.orInsert(HashMap.entry(words, RustString.toString(word, Str.Display)), 0);
 		place.v = Usize.add(place.v, 1, panicSite0);
 	}
-	let counted: [RustString, number | bigint][] = Iter.collectVec(HashMap.iter(words), void 0, {
+	let counted: [RustStringType, number | bigint][] = Iter.collectVec(HashMap.iter(words), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -397,11 +402,12 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&alloc::string::String, &usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sort(counted, Tuple.PartialOrd<[RustString, number | bigint]>([RefRecord.sharedPartialOrd(RustString.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
+	Vec.sort(counted, Tuple.PartialOrd<[RustStringType, number | bigint]>([RefRecord.sharedPartialOrd(RustString.PartialOrd), RefRecord.sharedPartialOrd(Usize.PartialOrd)]), {
 		size: 16,
 		align: 8,
 		niche: {
@@ -412,13 +418,14 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(&alloc::string::String, &usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
-	const args13: [[RustString, number | bigint][]] = [counted] satisfies [[RustString, number | bigint][]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[RustString, number | bigint]>([RustString.Debug, Usize.Debug])).fmt)] satisfies Argument[];
+	const args13: [[RustStringType, number | bigint][]] = [counted] satisfies [[RustStringType, number | bigint][]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Tuple.Debug<[RustStringType, number | bigint]>([RustString.Debug, Usize.Debug])).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -432,8 +439,8 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Option<[[number, RustString], number]>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.bounds<[number, RustString]>([1, RustString.toString("zz", Str.Display)] satisfies [number, RustString]), Tuple.PartialOrd<[number, RustString]>([U8.PartialOrd, RustString.PartialOrd]), {
-		...Tuple.PartialEq<[number, RustString]>([{
+	const args15: [OptionType<[[number, RustStringType], number]>] = [Iter.next(BTreeMap.range(ordered, RangeFrom.bounds<[number, RustStringType]>([1, RustString.toString("zz", Str.Display)] satisfies [number, RustStringType]), Tuple.PartialOrd<[number, RustStringType]>([U8.PartialOrd, RustString.PartialOrd]), {
+		...Tuple.PartialEq<[number, RustStringType]>([{
 			...U8.PartialEq,
 			isEq: true
 		}, {
@@ -441,8 +448,8 @@ export function main(): undefined {
 			isEq: true
 		}]),
 		isEq: true
-	}))] satisfies [Option<[[number, RustString], number]>];
-	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Tuple.Debug<[[number, RustString], number]>([Tuple.Debug<[number, RustString]>([U8.Debug, RustString.Debug]), U32.Debug])).fmt)] satisfies Argument[];
+	}))] satisfies [OptionType<[[number, RustStringType], number]>];
+	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Tuple.Debug<[[number, RustStringType], number]>([Tuple.Debug<[number, RustStringType]>([U8.Debug, RustString.Debug]), U32.Debug])).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -457,42 +464,42 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-export const impl0 = { fmt: (arg0: Suit, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Suit, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Suit, _at?: Location) => {
+export const impl2 = { clone: (arg0: Suit, _at?: LocationType): Suit => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Suit): Suit => {
 	return value;
 } };
-export const impl5 = { eq: (arg0: Suit, arg1: Suit, _at?: Location) => {
+export const impl5 = { eq: (arg0: Suit, arg1: Suit, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { hash: <__H>(arg0: Suit, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl7 = { hash: <__H>(arg0: Suit, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl8 = { partialCmp: (arg0: Suit, arg1: Suit, _at?: Location) => {
+export const impl8 = { partialCmp: (arg0: Suit, arg1: Suit, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl9 = { cmp: (arg0: Suit, arg1: Suit) => {
+export const impl9 = { cmp: (arg0: Suit, arg1: Suit): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl10 = { fmt: (arg0: Card, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Card, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl11 = { clone: (arg0: Card, _at?: Location) => {
+export const impl11 = { clone: (arg0: Card, _at?: LocationType): Card => {
 	return clone2(arg0);
 } };
-export const impl13 = { eq: (arg0: Card, arg1: Card, _at?: Location) => {
+export const impl13 = { eq: (arg0: Card, arg1: Card, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl15 = { hash: <__H>(arg0: Card, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl15 = { hash: <__H>(arg0: Card, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
-export const impl16 = { partialCmp: (arg0: Card, arg1: Card, _at?: Location) => {
+export const impl16 = { partialCmp: (arg0: Card, arg1: Card, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl17 = { cmp: (arg0: Card, arg1: Card) => {
+export const impl17 = { cmp: (arg0: Card, arg1: Card): OrderingType => {
 	return cmp2(arg0, arg1);
 } };

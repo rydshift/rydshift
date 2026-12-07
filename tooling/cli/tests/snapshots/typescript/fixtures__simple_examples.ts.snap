@@ -1,36 +1,36 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Str, RustString, Fmt, print, Vec, some, panicLiteral, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/simple_examples.rs", 2, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/simple_examples.rs", 42, 49);
 export function add(a: number, b: number): number {
 	return I32.add(a, b, panicSite0);
 }
 export type Person = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
-	email: Option<RustString>;
+	email: OptionType<RustStringType>;
 };
 export const Person = {
-	make: function(name: RustString, age: number): Person {
+	make: function(name: RustStringType, age: number): Person {
 		return {
 			name,
 			age,
 			email: null
 		} satisfies Person;
 	},
-	setEmail: function(self: Person, email: RustString): undefined {
-		const value: Option<RustString> = some(email);
+	setEmail: function(self: Person, email: RustStringType): undefined {
+		const value: OptionType<RustStringType> = some(email);
 		self.email = value;
 		return;
 	},
-	greet: function(self: Person): RustString {
-		let v!: RustString;
+	greet: function(self: Person): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [self.name] satisfies [RustString];
+		const args: [RustStringType] = [self.name] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["Hello, my name is ", ""], args2, [{
 			arg: 0,
@@ -56,7 +56,7 @@ export type Message = {
 	y: number;
 } | {
 	readonly tag: "Write";
-	0: RustString;
+	0: RustStringType;
 };
 export function processNumbers(numbers: number[]): number[] {
 	return Iter.collectVec(Iter.map(Iter.filter(Vec.iter(numbers), (parameter: number): boolean => {
@@ -74,6 +74,7 @@ export function processNumbers(numbers: number[]): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -113,7 +114,7 @@ export function main(): undefined {
 	let person: Person = Person.make(RustString.toString("Alice", Str.Display), 30);
 	Person.setEmail(person, RustString.toString("alice@example.com", Str.Display));
 	let v3!: Arguments;
-	const args5: [RustString] = [Person.greet(person)] satisfies [RustString];
+	const args5: [RustStringType] = [Person.greet(person)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -138,6 +139,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -164,6 +166,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -234,7 +237,7 @@ export function main(): undefined {
 		} satisfies Message) as Message
 	] satisfies Message[]) {
 		const message: Message = item2;
-		let v8!: RustString;
+		let v8!: RustStringType;
 		let matched2: boolean = false;
 		if (!matched2 && true && message.tag === "Quit") {
 			matched2 = true;
@@ -244,7 +247,7 @@ export function main(): undefined {
 		let y!: number;
 		if (!matched2 && true && message.tag === "Move" && (x = message.x, true) && (y = message.y, true)) {
 			matched2 = true;
-			let v9!: RustString;
+			let v9!: RustStringType;
 			let v10!: Arguments;
 			const args13: [number, number] = [x, y] satisfies [number, number];
 			const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], I32.Display.fmt)] satisfies Argument[];
@@ -276,12 +279,12 @@ export function main(): undefined {
 			v9 = RustString.format(v10);
 			v8 = v9;
 		}
-		let text!: RustString;
+		let text!: RustStringType;
 		if (!matched2 && true && message.tag === "Write" && (text = message[0], true)) {
 			matched2 = true;
-			let v11!: RustString;
+			let v11!: RustStringType;
 			let v12!: Arguments;
-			const args15: [RustString] = [text] satisfies [RustString];
+			const args15: [RustStringType] = [text] satisfies [RustStringType];
 			const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 			v12 = Fmt.compose(["write:", ""], args16, [{
 				arg: 0,
@@ -300,9 +303,9 @@ export function main(): undefined {
 		if (!matched2) {
 			v8 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const label2: RustString = v8;
+		const label2: RustStringType = v8;
 		let v13!: Arguments;
-		const args17: [RustString] = [label2] satisfies [RustString];
+		const args17: [RustStringType] = [label2] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 		v13 = Fmt.compose(["message = ", "\n"], args18, [{
 			arg: 0,

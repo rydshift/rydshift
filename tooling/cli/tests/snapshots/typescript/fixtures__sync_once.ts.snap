@@ -1,0 +1,895 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Bool, Str, Fmt, Dyn, print, panicArguments, unwinding, Result, Once, OnceState, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, ResultType, Arguments, Argument, OnceType, OnceStateType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/sync_once.rs", 27, 13);
+const panicSite1 = Location.at("tooling/fixtures/src/sync_once.rs", 34, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/sync_once.rs", 39, 10);
+const panicSite3 = Location.at("tooling/fixtures/src/sync_once.rs", 41, 10);
+const panicSite4 = Location.at("tooling/fixtures/src/sync_once.rs", 58, 27);
+const panicSite5 = Location.at("tooling/fixtures/src/sync_once.rs", 58, 14);
+const panicSite6 = Location.at("tooling/fixtures/src/sync_once.rs", 67, 14);
+const panicSite7 = Location.at("tooling/fixtures/src/sync_once.rs", 79, 13);
+const panicSite8 = Location.at("tooling/fixtures/src/sync_once.rs", 95, 27);
+const panicSite9 = Location.at("tooling/fixtures/src/sync_once.rs", 95, 14);
+const panicSite10 = Location.at("tooling/fixtures/src/sync_once.rs", 99, 10);
+const panicSite11 = Location.at("tooling/fixtures/src/sync_once.rs", 106, 27);
+const panicSite12 = Location.at("tooling/fixtures/src/sync_once.rs", 106, 14);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: ResultType<undefined, DynType<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+var STARTEDCell: {
+	v: OnceType;
+} | undefined;
+function STARTED(): OnceType {
+	if (STARTEDCell === void 0) {
+		STARTEDCell = { v: Once.new() };
+	}
+	return STARTEDCell.v;
+}
+var INITIALCell: {
+	v: OnceType;
+} | undefined;
+function INITIAL(): OnceType {
+	if (INITIALCell === void 0) {
+		INITIALCell = { v: Once.new() };
+	}
+	return INITIALCell.v;
+}
+type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function start(by: string): undefined {
+	Once.callOnce(STARTED(), (): undefined => {
+		let v!: Arguments;
+		const args: [string] = [by] satisfies [string];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["started by ", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}, panicSite0);
+	return;
+}
+function runsOnce(): undefined {
+	start("first");
+	start("second");
+	let v!: Arguments;
+	const args: [boolean] = [Once.isCompleted(STARTED())] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["started ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	Once.callOnce(INITIAL(), (): undefined => {
+		print(Fmt.compose(["the initial once runs\n"], [], []));
+		return;
+	}, panicSite1);
+	let v2!: Arguments;
+	const args3: [boolean] = [Once.isCompleted(INITIAL())] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["initial ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const once: OnceType = Once.new();
+	let v3!: Arguments;
+	const args5: [boolean, OnceType] = [Once.isCompleted(once), once] satisfies [boolean, OnceType];
+	const args6: Argument[] = [Fmt.arg(args5[1], Once.Debug.fmt), Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const held: Noisy = { 0: "held" } satisfies Noisy;
+	{
+		let unwound3 = false;
+		try {
+			const s: OnceType = once;
+			const held2: string = held[0];
+			Once.callOnce(s, (): undefined => {
+				let v4!: Arguments;
+				const args7: [string] = [held2] satisfies [string];
+				const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+				v4 = Fmt.compose(["ran with ", "\n"], args8, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v4);
+				return;
+			}, panicSite2);
+			const unused: Noisy = { 0: "unused" } satisfies Noisy;
+			{
+				let unwound2 = false;
+				try {
+					const s2: OnceType = once;
+					const unused2: string = unused[0];
+					Once.callOnce(s2, (): undefined => {
+						let v5!: Arguments;
+						const args9: [string] = [unused2] satisfies [string];
+						const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+						v5 = Fmt.compose(["never with ", "\n"], args10, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v5);
+						return;
+					}, panicSite3);
+					print(Fmt.compose(["after the second call\n"], [], []));
+					Once.wait(once);
+					Once.waitForce(once);
+					const forced: Noisy = { 0: "forced" } satisfies Noisy;
+					{
+						let unwound = false;
+						try {
+							const s3: OnceType = once;
+							const forced2: string = forced[0];
+							Once.callOnceForce(s3, (state: OnceStateType): undefined => {
+								let v6!: Arguments;
+								const args11: [string, OnceStateType] = [forced2, state] satisfies [string, OnceStateType];
+								const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt), Fmt.arg(args11[1], OnceState.Debug.fmt)] satisfies Argument[];
+								v6 = Fmt.compose([
+									"never forced ",
+									" ",
+									"\n"
+								], args12, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v6);
+								return;
+							});
+							let v7!: Arguments;
+							const args13: [boolean, OnceType] = [Once.isCompleted(once), once] satisfies [boolean, OnceType];
+							const args14: Argument[] = [Fmt.arg(args13[1], Once.Debug.fmt), Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+							v7 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v7);
+							let v8!: Arguments;
+							const args15: [boolean] = [Once.isCompleted(Once.Default.default())] satisfies [boolean];
+							const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["default ", "\n"], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+							return;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(forced);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(forced);
+							}
+						}
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(unused);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(unused);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue0(held);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				dropGlue0(held);
+			}
+		}
+	}
+}
+function told(state: OnceStateType): undefined {
+	let v!: Arguments;
+	const args: [boolean, OnceStateType] = [OnceState.isPoisoned(state), state] satisfies [boolean, OnceStateType];
+	const args2: Argument[] = [Fmt.arg(args[1], OnceState.Debug.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+function poisoning(): undefined {
+	const once: OnceType = Once.new();
+	const caught: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+		Once.callOnce(once, (): never => {
+			panicArguments(Fmt.compose(["in the closure"], [], []), panicSite4);
+		}, panicSite5);
+		return;
+	})[0], {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	{
+		let unwound4 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean, boolean] = [Result.isErr(caught), Once.isCompleted(once)] satisfies [boolean, boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"caught ",
+				" completed ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const refused3: ResultType<undefined, DynType<{
+				readonly typeId: string;
+			} & {
+				readonly Any: {
+					readonly typeId: string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+				const refused: Noisy = { 0: "refused" } satisfies Noisy;
+				{
+					let unwound = false;
+					try {
+						const s: OnceType = once;
+						const refused2: string = refused[0];
+						Once.callOnce(s, (): undefined => {
+							let v2!: Arguments;
+							const args3: [string] = [refused2] satisfies [string];
+							const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["never with ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							return;
+						}, panicSite6);
+						return;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue0(refused);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue0(refused);
+						}
+					}
+				}
+			})[0], {
+				literal: "[identity]",
+				formatted: "[identity]",
+				literalLayout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "&str",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				formattedLayout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "alloc::string::String",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}
+			});
+			{
+				let unwound3 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [boolean] = [Result.isErr(refused3)] satisfies [boolean];
+					const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["refused ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					Once.callOnceForce(once, told);
+					let v4!: Arguments;
+					const args7: [boolean] = [Once.isCompleted(once)] satisfies [boolean];
+					const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["completed ", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					Once.wait(once);
+					const fresh: OnceType = Once.new();
+					Once.callOnceForce(fresh, told);
+					const forced: OnceType = Once.new();
+					const again: ResultType<undefined, DynType<{
+						readonly typeId: string;
+					} & {
+						readonly Any: {
+							readonly typeId: string;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+						Once.callOnceForce(forced, (state: OnceStateType): never => {
+							told(state);
+							panicArguments(Fmt.compose(["in the forced closure"], [], []), panicSite7);
+						});
+						return;
+					})[0], {
+						literal: "[identity]",
+						formatted: "[identity]",
+						literalLayout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						formattedLayout: {
+							size: 24,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 0n,
+								end: 9223372036854775807n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "alloc::string::String",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}
+					});
+					{
+						let unwound2 = false;
+						try {
+							let v5!: Arguments;
+							const args9: [boolean] = [Result.isErr(again)] satisfies [boolean];
+							const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+							v5 = Fmt.compose(["again ", "\n"], args10, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v5);
+							Once.callOnceForce(forced, told);
+							return;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue1(again);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue1(again);
+							}
+						}
+					}
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						dropGlue1(refused3);
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						dropGlue1(refused3);
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue1(caught);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue1(caught);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	runsOnce();
+	poisoning();
+	return;
+}
+export function panicCaseCallOncePoisoned(): undefined {
+	const once: OnceType = Once.new();
+	const caught: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+		Once.callOnce(once, (): never => {
+			panicArguments(Fmt.compose(["first"], [], []), panicSite8);
+		}, panicSite9);
+		return;
+	})[0], {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Result.isErr(caught)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const refused: Noisy = { 0: "refused" } satisfies Noisy;
+			{
+				let unwound = false;
+				try {
+					const s: OnceType = once;
+					const refused2: string = refused[0];
+					Once.callOnce(s, (): undefined => {
+						let v2!: Arguments;
+						const args3: [string] = [refused2] satisfies [string];
+						const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["never with ", "\n"], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v2);
+						return;
+					}, panicSite10);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue0(refused);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue0(refused);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(caught);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue1(caught);
+			}
+		}
+	}
+}
+export function panicCaseWaitPoisoned(): undefined {
+	const once: OnceType = Once.new();
+	const caught: ResultType<undefined, DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
+		Once.callOnce(once, (): never => {
+			panicArguments(Fmt.compose(["first"], [], []), panicSite11);
+		}, panicSite12);
+		return;
+	})[0], {
+		literal: "[identity]",
+		formatted: "[identity]",
+		literalLayout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		formattedLayout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	});
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const args: [boolean] = [Result.isErr(caught)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			Once.wait(once);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(caught);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(caught);
+			}
+		}
+	}
+}

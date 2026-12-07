@@ -1,17 +1,23 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, U32, RustString, Fmt, print, Island, Vec, Discriminant, Iter, Layouts, Browser } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, SortLayout, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+export type SpokenRecord<Self> = {
+	"spoken"(arg0: Self): RustStringType;
+};
+export type SpokenObjectRecord<Self> = {
+	"spoken"(arg0: Self): RustStringType;
+};
 function impl0(): number {
 	return 10;
 }
 type First = {
 	0: number;
 };
-export function spoken(self: First): RustString {
-	let v!: RustString;
+export function spoken(self: First): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -29,8 +35,8 @@ export function spoken(self: First): RustString {
 	v = RustString.format(v2);
 	return v;
 }
-export function spoken2(self: number): RustString {
-	let v!: RustString;
+export function spoken2(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -51,29 +57,27 @@ export function spoken2(self: number): RustString {
 function impl1_2(): number {
 	return 11;
 }
-function left(): RustString {
+function left(): RustStringType {
 	return spoken3({} satisfies Held);
 }
 type Held = {};
-export function spoken3(self: Held): RustString {
+export function spoken3(self: Held): RustStringType {
 	return RustString.from("left");
 }
-function right(): RustString {
+function right(): RustStringType {
 	return spoken4({} satisfies Held2);
 }
 type Held2 = {};
-export function spoken4(self: Held2): RustString {
+export function spoken4(self: Held2): RustStringType {
 	return RustString.from("right");
 }
-function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustString;
-}, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:134486:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustString => {
+function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType[] {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:138625:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]), void 0, {
 		size: 24,
 		align: 8,
@@ -85,6 +89,7 @@ function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -121,7 +126,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [spoken({ 0: 1 } satisfies First)] satisfies [RustString];
+	const args3: [RustStringType] = [spoken({ 0: 1 } satisfies First)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -136,7 +141,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [spoken2(2)] satisfies [RustString];
+	const args5: [RustStringType] = [spoken2(2)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -151,15 +156,16 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString[]] = [allSpoken<First>([{ 0: 3 } satisfies First, { 0: 4 } satisfies First] satisfies First[], impl0_2, {
+	const args7: [RustStringType[]] = [allSpoken<First>([{ 0: 3 } satisfies First, { 0: 4 } satisfies First] satisfies First[], impl0_2, {
 		size: 1,
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::impl_names::First",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[]];
+	})] satisfies [RustStringType[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -174,15 +180,16 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [allSpoken<number>([5] satisfies number[], impl1, {
+	const args9: [RustStringType[]] = [allSpoken<number>([5] satisfies number[], impl1, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[]];
+	})] satisfies [RustStringType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -197,7 +204,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString, RustString] = [left(), right()] satisfies [RustString, RustString];
+	const args11: [RustStringType, RustStringType] = [left(), right()] satisfies [RustStringType, RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -227,64 +234,60 @@ export function main(): undefined {
 	print(v6);
 	return;
 }
-export const impl0_2 = { spoken: (arg0: First) => {
+export const impl0_2 = { spoken: (arg0: First): RustStringType => {
 	return spoken(arg0);
 } };
-export const impl1 = { spoken: (arg0: number) => {
+export const impl1 = { spoken: (arg0: number): RustStringType => {
 	return spoken2(arg0);
 } };
-export const impl2 = { spoken: (arg0: Held) => {
+export const impl2 = { spoken: (arg0: Held): RustStringType => {
 	return spoken3(arg0);
 } };
-export const impl3 = { spoken: (arg0: Held2) => {
+export const impl3 = { spoken: (arg0: Held2): RustStringType => {
 	return spoken4(arg0);
 } };
-(function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustString;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:134486:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustString => {
+(function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:138625:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]];
 })(void 0 as never, impl1, {
 	size: 1,
 	align: 1,
 	copy: true,
 	freeze: true,
+	dropFree: true,
 	name: "u8",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-(function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustString;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:134486:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustString => {
+(function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:138625:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]];
 })(void 0 as never, impl0_2, {
 	size: 1,
 	align: 1,
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name: "fixtures::impl_names::First",
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4058", function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"spoken"(arg0: T): RustString;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:134486:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: T): RustString => {
+Island.registerMaker("values:[crate]:4188", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:138625:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]];
 } as never);

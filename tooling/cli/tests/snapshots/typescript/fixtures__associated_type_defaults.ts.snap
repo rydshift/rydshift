@@ -1,16 +1,38 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, print } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
+export type MakeRecord<
+	Self,
+	Associated0
+> = {
+	readonly item_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type MakeObjectRecord<
+	Self,
+	Associated0
+> = {
+	readonly item_0: {
+		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
+	} & {
+		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+	};
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
 type Made = {};
-function identity(value: RustString): RustString {
+function identity(value: RustStringType): RustStringType {
 	return RustString.Clone.clone(value);
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [identity(RustString.from("default"))] satisfies [RustString];
+	const args: [RustStringType] = [identity(RustString.from("default"))] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

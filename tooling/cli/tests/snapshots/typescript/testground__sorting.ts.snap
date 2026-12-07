@@ -143,7 +143,7 @@ function dropGlue15(value: DynType<{
 		"arrange"(arg0: unknown): undefined;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -169,7 +169,7 @@ function dropGlue18<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 		}
 	}
 }
-type Compared = {
+export type Compared = {
 	0: number;
 };
 export function fmt(self: Compared, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -280,7 +280,7 @@ export function cmp(self: Compared, other: Compared): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-type Key = {
+export type Key = {
 	0: number;
 };
 export function assertFieldsAreEq2(self: Key): undefined {
@@ -313,7 +313,7 @@ export function drop(self: Key): undefined {
 	print(v);
 	return;
 }
-type Nothing = {};
+export type Nothing = {};
 export function eq3(self: Nothing, other: Nothing): boolean {
 	return true;
 }
@@ -324,7 +324,7 @@ export function cmp3(self: Nothing, _other: Nothing): OrderingType {
 	print(Fmt.compose(["compared nothing\n"], [], []));
 	return Ordering.Equal;
 }
-type Sorted<T> = {
+export type Sorted<T> = {
 	0: T[];
 	readonly [Destructor.RECORDS]: [{
 		"fmt"(value: T, formatter: FormatterType): unknown;
@@ -338,6 +338,7 @@ type Sorted<T> = {
 		readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: T): undefined;
 	}];
 	readonly [Destructor.LAYOUTS]: [SortLayout];
 };
@@ -353,6 +354,7 @@ export function drop_2<T>(self: Sorted<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sort(self[0], dictionary3, layout0);
 	let v!: Arguments;
@@ -372,7 +374,7 @@ export function drop_2<T>(self: Sorted<T>, dictionary1: {
 	print(v);
 	return;
 }
-function scrambled(count: number, modulus: number): number[] {
+export function scrambled(count: number, modulus: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), modulus, panicSite0);
 	}), void 0, {
@@ -380,23 +382,25 @@ function scrambled(count: number, modulus: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function compared(count: number, modulus: number): Compared[] {
-	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_248110), void 0, {
+export function compared(count: number, modulus: number): Compared[] {
+	return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count, modulus), void 0, "positional"), pointed$[crate]_262409), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function pairs(): [number, string][] {
+export function pairs(): [number, string][] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): [number, string] => {
 		return [U32.rem(index, 3, panicSite1), Char.fromU8(U8.add(97, Result.unwrapOr(U8.tryCast(U32.rem(index, 26, panicSite2), "u32"), 0), panicSite3))] satisfies [number, string];
 	}), void 0, {
@@ -410,18 +414,20 @@ function pairs(): [number, string][] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function orders(): undefined {
+export function orders(): undefined {
 	let values: Compared[] = compared(6, 97);
 	Vec.sort(values, impl4, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -447,6 +453,7 @@ function orders(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -480,6 +487,7 @@ function orders(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -498,6 +506,7 @@ function orders(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -516,6 +525,7 @@ function orders(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -582,6 +592,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -625,6 +636,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -668,6 +680,7 @@ function orders(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -681,15 +694,17 @@ function orders(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let cells: CellType<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_248480), void 0, {
+	let cells: CellType<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(30, 97), void 0, "positional"), pointed$[crate]_262779), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: false,
+		dropFree: true,
 		name: "core::cell::Cell<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -703,6 +718,7 @@ function orders(): undefined {
 		align: 4,
 		copy: false,
 		freeze: false,
+		dropFree: true,
 		name: "core::cell::Cell<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -770,6 +786,7 @@ function orders(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Nothing",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -780,6 +797,7 @@ function orders(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Nothing",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -793,6 +811,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -804,6 +823,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -818,6 +838,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -829,6 +850,7 @@ function orders(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::sorting::Key, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -837,6 +859,7 @@ function orders(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::sorting::Key, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -879,6 +902,7 @@ function orders(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -951,6 +975,7 @@ function orders(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -988,11 +1013,12 @@ function orders(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_248772), void 0, {
+	let values3: Compared[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_263071), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1004,6 +1030,7 @@ function orders(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1037,6 +1064,7 @@ function orders(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1155,7 +1183,7 @@ function orders(): undefined {
 	print(v17);
 	return;
 }
-function sorted<T>(values: T[], dictionary1: {
+export function sorted<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1163,6 +1191,7 @@ function sorted<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
@@ -1188,7 +1217,7 @@ function sorted<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function forwarded<T>(values: T[], dictionary1: {
+export function forwarded<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1196,6 +1225,7 @@ function forwarded<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
@@ -1223,7 +1253,7 @@ function forwarded<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1231,11 +1261,12 @@ function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sortUnstable(values, dictionary2, layout0);
 	return;
 }
-function byKey<
+export function byKey<
 	T,
 	K,
 	Parameter2 extends {
@@ -1249,6 +1280,7 @@ function byKey<
 	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
 	let live = true;
 	{
@@ -1300,7 +1332,7 @@ function byKey<
 		}
 	}
 }
-function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1308,6 +1340,7 @@ function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary4: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
@@ -1342,10 +1375,10 @@ function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 	};
 	return sort(Vec.made(Vec.toVec(values, dictionary4, drop0), layout0));
 }
-type Stack<T> = {
+export type Stack<T> = {
 	items: T[];
 };
-const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
+export const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1353,11 +1386,12 @@ const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sortUnstable(self.items, dictionary2, layout0);
 	return;
 } };
-function sortedPairs<T>(values: T[], dictionary1: {
+export function sortedPairs<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1365,6 +1399,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
@@ -1402,6 +1437,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1415,6 +1451,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1543,7 +1580,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function sortedThrough<T>(values: T[], dictionary1: {
+export function sortedThrough<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1551,6 +1588,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, number | bigint][] {
 	let live = true;
 	{
@@ -1588,6 +1626,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1605,6 +1644,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1628,7 +1668,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
+export function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1636,6 +1676,7 @@ function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): OptionType<T>[] {
 	let live = true;
 	{
@@ -1646,6 +1687,7 @@ function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 				hidesNiche: false,
 				copy: [layout0],
 				freeze: [layout0],
+				dropFree: [layout0],
 				name: [
 					"core::option::Option<",
 					layout0,
@@ -1657,6 +1699,7 @@ function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 				hidesNiche: false,
 				copy: [layout0],
 				freeze: [layout0],
+				dropFree: [layout0],
 				name: [
 					"core::option::Option<",
 					layout0,
@@ -1682,7 +1725,7 @@ function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 		}
 	}
 }
-function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1690,6 +1733,7 @@ function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let references: T[] = Iter.collectVec(Vec.iter(values), void 0, Layouts.laid({
 		size: 8,
@@ -1700,7 +1744,7 @@ function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 			start: 1n,
 			end: 18446744073709551615n
 		}
-	}, true, true, ["&", layout0]));
+	}, true, true, true, ["&", layout0]));
 	Vec.sortUnstableByKey(references, (value: T): ReverseType<T> => {
 		return Reverse.new(value);
 	}, Reverse.PartialOrd(RefRecord.sharedPartialOrd(dictionary2)), Layouts.laid({
@@ -1712,10 +1756,10 @@ function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 			start: 1n,
 			end: 18446744073709551615n
 		}
-	}, true, true, ["&", layout0]));
+	}, true, true, true, ["&", layout0]));
 	return references;
 }
-function cached<
+export function cached<
 	T,
 	K,
 	Parameter2 extends {
@@ -1729,6 +1773,7 @@ function cached<
 	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void, drop1?: (value: K) => void, drop2?: (value: Parameter2) => void): undefined {
 	let live = true;
 	{
@@ -1746,6 +1791,7 @@ function cached<
 						align: 4,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "u32",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1754,6 +1800,7 @@ function cached<
 						align: 8,
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "usize",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1796,7 +1843,7 @@ function cached<
 		}
 	}
 }
-function tree<T>(values: T[], dictionary1: {
+export function tree<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1804,6 +1851,7 @@ function tree<T>(values: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): BTreeSetType<T> {
 	let live = true;
 	{
@@ -1831,7 +1879,7 @@ function tree<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
+export function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1839,6 +1887,7 @@ function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sortUnstable(values, dictionary2, layout0);
 	if (depth > 0) {
@@ -1850,6 +1899,12 @@ function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
 		return;
 	}
 }
+export type ArrangeRecord<Self> = {
+	"arrange"(arg0: Self | Ref<Self>): undefined;
+};
+export type ArrangeObjectRecord<Self> = {
+	"arrange"(arg0: Self | Ref<Self>): undefined;
+};
 export function arrange<T>(self: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
@@ -1858,6 +1913,7 @@ export function arrange<T>(self: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): undefined {
 	Vec.sortUnstable(self, dictionary2, layout0);
 	return;
@@ -1873,6 +1929,7 @@ export function arrange2<
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary5: {
 	readonly cmp: (left: U, right: U) => OrderingType;
 }, dictionary6: {
@@ -1881,18 +1938,23 @@ export function arrange2<
 	readonly eq: (left: U, right: U, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: U): undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
 	Vec.sort(self.v[0], dictionary3, layout0);
 	Vec.sortUnstable(self.v[1], Tuple.PartialOrd<[U, T]>([dictionary6, dictionary3]), Layouts.tuple([layout1, layout0]));
 	return;
 }
-function arrangeTwice<A>(arranged: A | Ref<A>, dictionary1: {
-	"arrange"(arg0: A | Ref<A>): undefined;
-}, drop0?: (value: A) => void): undefined {
+export function arrangeTwice<A>(arranged: A | Ref<A>, dictionary1: ArrangeRecord<A>, drop0?: (value: A) => void): undefined {
 	dictionary1.arrange(arranged);
 	dictionary1.arrange(arranged);
 	return;
 }
+export type RankedRecord<Self> = {
+	"ranked"(arg0: Self[]): Self[];
+	readonly Ord: {
+		readonly cmp: (left: Self, right: Self) => OrderingType;
+	};
+};
 export function ranked<Self>(items: Self[], dictionary1: {
 	readonly cmp: (left: Self, right: Self) => OrderingType;
 }, dictionary2: {
@@ -1901,12 +1963,8 @@ export function ranked<Self>(items: Self[], dictionary1: {
 	readonly eq: (left: Self, right: Self, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, dictionary4: {
-	"ranked"(arg0: Self[]): Self[];
-	readonly Ord: {
-		readonly cmp: (left: Self, right: Self) => OrderingType;
-	};
-}, layout0: SortLayout, drop0?: (value: Self) => void): Self[] {
+	"assertReceiverIsTotalEq"?(value: Self): undefined;
+}, dictionary4: RankedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): Self[] {
 	let live = true;
 	{
 		let unwound = false;
@@ -1931,11 +1989,13 @@ export function ranked<Self>(items: Self[], dictionary1: {
 		}
 	}
 }
-function rank<R>(items: R[], dictionary1: {
-	"ranked"(arg0: R[]): R[];
-	readonly Ord: {
-		readonly cmp: (left: R, right: R) => OrderingType;
-	};
+export function rank<R>(items: R[], dictionary1: RankedRecord<R>, dictionary2: {
+	readonly partialCmp: (left: R, right: R, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: R, right: R, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: R): undefined;
 }, drop0?: (value: R) => void): R[] {
 	let live = true;
 	{
@@ -1960,8 +2020,8 @@ function rank<R>(items: R[], dictionary1: {
 		}
 	}
 }
-type ComparedPairs = [Compared, number][];
-function generic(): undefined {
+export type ComparedPairs = [Compared, number][];
+export function generic(): undefined {
 	let v!: Arguments;
 	const args: [number[], Compared[]] = [sorted<number>(scrambled(30, 37), U32.Ord, U32.PartialOrd, {
 		...U32.PartialEq,
@@ -1971,6 +2031,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1982,6 +2043,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2032,6 +2094,7 @@ function generic(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2066,6 +2129,7 @@ function generic(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2079,6 +2143,7 @@ function generic(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2094,6 +2159,7 @@ function generic(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2106,6 +2172,7 @@ function generic(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2146,6 +2213,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2159,6 +2227,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2199,6 +2268,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2210,6 +2280,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2255,6 +2326,7 @@ function generic(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "core::option::Option<testground::sorting::Compared>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([{
@@ -2272,6 +2344,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2299,6 +2372,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2332,6 +2406,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "core::cmp::Reverse<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2344,6 +2419,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2355,6 +2431,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2395,6 +2472,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2408,6 +2486,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2448,6 +2527,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::sorting::Compared, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2467,6 +2547,7 @@ function generic(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2475,6 +2556,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2517,6 +2599,7 @@ function generic(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::sorting::Compared",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2528,7 +2611,7 @@ function generic(): undefined {
 			"arrange"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -2544,6 +2627,7 @@ function generic(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<testground::sorting::Compared>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2560,7 +2644,7 @@ function generic(): undefined {
 			"arrange"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -2576,6 +2660,7 @@ function generic(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2593,6 +2678,7 @@ function generic(): undefined {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::vec::Vec<u32>",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2626,7 +2712,7 @@ function generic(): undefined {
 			"arrange"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([held, s] satisfies DynType<{
@@ -2636,7 +2722,7 @@ function generic(): undefined {
 			"arrange"(arg0: unknown): undefined;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -2650,6 +2736,7 @@ function generic(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn testground::sorting::Arrange>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2665,7 +2752,7 @@ function generic(): undefined {
 						"arrange"(arg0: unknown): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = item;
@@ -2676,14 +2763,17 @@ function generic(): undefined {
 						"arrange"(arg0: unknown): undefined;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(object_);
 				dyn.vtable.arrange(Dyn.place(dyn));
 			}
 			let v11!: Arguments;
-			const args21: [Compared[], OptionType<number>[]] = [rank<Compared>(compared(5, 37), impl21(impl5)), rank<OptionType<number>>(Vec.made([
+			const args21: [Compared[], OptionType<number>[]] = [rank<Compared>(compared(5, 37), impl21(impl5), impl4, {
+				...impl3,
+				isEq: true
+			}), rank<OptionType<number>>(Vec.made([
 				some(3),
 				null,
 				some(1)
@@ -2698,6 +2788,7 @@ function generic(): undefined {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "core::option::Option<i32>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([{
@@ -2715,10 +2806,17 @@ function generic(): undefined {
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}))] satisfies [Compared[], OptionType<number>[]];
+			}), Option.PartialOrd(I32.PartialOrd), {
+				...Option.PartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			})] satisfies [Compared[], OptionType<number>[]];
 			const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(impl0).fmt), Fmt.arg(args21[1], Vec.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v11 = Fmt.compose([
 				"",
@@ -2748,7 +2846,7 @@ function generic(): undefined {
 			print(v11);
 			const sort: {
 				"call"(arg0: [Compared, number][], caller0?: LocationType, traitCaller?: LocationType): [Compared, number][];
-			}["call"] = pointed$[crate]_249846;
+			}["call"] = pointed$[crate]_264145;
 			let v12!: Arguments;
 			const args23: [[Compared, number][]] = [sort(Vec.made([
 				[{ 0: 2 } satisfies Compared, 1] satisfies [Compared, number],
@@ -2759,6 +2857,7 @@ function generic(): undefined {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: true,
 				name: "(testground::sorting::Compared, u8)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2777,7 +2876,7 @@ function generic(): undefined {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_249898), void 0, {
+			const args25: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4, 37), scrambled(6, 37)] satisfies number[][]), pointed$[crate]_264197), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2788,6 +2887,7 @@ function generic(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<u32>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2815,6 +2915,7 @@ function generic(): undefined {
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2833,6 +2934,7 @@ function generic(): undefined {
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2880,6 +2982,7 @@ export function panicCaseStableComparison(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2905,7 +3008,7 @@ export function panicCaseStableComparison(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite27);
+					return panicArguments(v, panicSite27);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			}, {
@@ -2913,6 +3016,7 @@ export function panicCaseStableComparison(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2939,6 +3043,7 @@ export function panicCaseUnstableComparison(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2964,7 +3069,7 @@ export function panicCaseUnstableComparison(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite29);
+					return panicArguments(v, panicSite29);
 				}
 				return U8.Ord.cmp(left[0], right[0]);
 			}, {
@@ -2972,6 +3077,7 @@ export function panicCaseUnstableComparison(): undefined {
 				align: 1,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "testground::kit::Tick",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3005,6 +3111,7 @@ export function panicCaseNoTotalOrder(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3038,6 +3145,7 @@ export function panicCaseSelectPastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3055,13 +3163,14 @@ export function panicCaseCachedKey(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.sortByCachedKey(values, (value: number): Key => {
 		if (value === 9) {
-			panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite30);
+			return panicArguments(Fmt.compose(["no key for 9"], [], []), panicSite30);
 		}
 		return { 0: value } satisfies Key;
 	}, impl10, {
@@ -3069,6 +3178,7 @@ export function panicCaseCachedKey(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::sorting::Key, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3077,6 +3187,7 @@ export function panicCaseCachedKey(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::sorting::Key, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3129,6 +3240,7 @@ export function impl19<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
 	"arrange"(arg0: T[] | Ref<T[]>): undefined;
 } {
@@ -3148,6 +3260,7 @@ export function impl20<
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, dictionary5: {
 	readonly cmp: (left: U, right: U) => OrderingType;
 }, dictionary6: {
@@ -3156,6 +3269,7 @@ export function impl20<
 	readonly eq: (left: U, right: U, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: U): undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): {
 	"arrange"(arg0: [T[], [U, T][]] | Ref<[T[], [U, T][]]>): undefined;
 } {
@@ -3182,6 +3296,7 @@ export function impl21(supertrait0: {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: true,
 				name: "testground::sorting::Compared",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3199,6 +3314,7 @@ export function impl22<T>(dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, supertrait0: {
 	readonly cmp: (left: OptionType<T>, right: OptionType<T>) => OrderingType;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
@@ -3220,6 +3336,7 @@ export function impl22<T>(dictionary1: {
 				hidesNiche: false,
 				copy: [layout0],
 				freeze: [layout0],
+				dropFree: [layout0],
 				name: [
 					"core::option::Option<",
 					layout0,
@@ -3233,25 +3350,25 @@ export function impl22<T>(dictionary1: {
 	};
 	return record4;
 }
-const pointed$[crate]_248110: {
+const pointed$[crate]_262409: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:248110", pointed$[crate]_248110);
-const pointed$[crate]_248480: {
+Island.registerValue("[crate]:262409", pointed$[crate]_262409);
+const pointed$[crate]_262779: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): CellType<number>;
 }["call"] = (argument0_: number): CellType<number> => {
 	return Cell.new(argument0_);
 };
-Island.registerValue("[crate]:248480", pointed$[crate]_248480);
-const pointed$[crate]_248772: {
+Island.registerValue("[crate]:262779", pointed$[crate]_262779);
+const pointed$[crate]_263071: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Compared;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:248772", pointed$[crate]_248772);
-const pointed$[crate]_249846: {
+Island.registerValue("[crate]:263071", pointed$[crate]_263071);
+const pointed$[crate]_264145: {
 	"call"(arg0: [Compared, number][], caller0?: LocationType, traitCaller?: LocationType): [Compared, number][];
 }["call"] = (argument0: [Compared, number][]): [Compared, number][] => {
 	return sorted<[Compared, number]>(argument0, Tuple.Ord<[Compared, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Compared, number]>([impl4, U8.PartialOrd]), {
@@ -3268,13 +3385,14 @@ const pointed$[crate]_249846: {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::sorting::Compared, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:249846", pointed$[crate]_249846);
-const pointed$[crate]_249898: {
+Island.registerValue("[crate]:264145", pointed$[crate]_264145);
+const pointed$[crate]_264197: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0: number[]): number[] => {
 	return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
@@ -3285,9 +3403,10 @@ const pointed$[crate]_249898: {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:249898", pointed$[crate]_249898);
+Island.registerValue("[crate]:264197", pointed$[crate]_264197);

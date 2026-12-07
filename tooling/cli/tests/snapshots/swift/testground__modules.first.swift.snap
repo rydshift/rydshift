@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -10,7 +10,7 @@ extension crate.modules {
         })
 
         nonisolated(unsafe) public static var DOUBLED: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-            return try RydshiftMirror.Integer<Swift.UInt32>.mul(crate.modules.second.OFFSET, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (246 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.UInt32>.mul(crate.modules.second.OFFSET, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (247 as Swift.UInt32), column: (30 as Swift.UInt32)))
         })
 
         public static func describe() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {

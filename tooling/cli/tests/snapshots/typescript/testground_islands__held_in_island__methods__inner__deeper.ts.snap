@@ -1,0 +1,48 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../../../testground_islands.std-locations.ts";
+import { Island } from "@rydshift/mirror";
+import { described } from "../../methods.ts";
+import type { Meter } from "../inner.ts";
+import "../../../crossed_errors.ts";
+import "../../../crossed_writers.ts";
+import { island } from "../../../testground_islands.island.ts";
+const islandCodec0 = Island.lazy<Meter>(() => {
+	return Island.of<Meter>({
+		encode: (writer, value) => {
+			Island.i64.encode(writer, value.reading);
+		},
+		decode: (reader) => {
+			return { reading: Island.i64.decode(reader) };
+		}
+	});
+});
+export function area(self: Meter): number {
+	const call = Island.begin();
+	islandCodec0.encode(call, self);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2662", call);
+	const value2 = Island.f64.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function name(self: Meter): string {
+	return "meter";
+}
+export function sides(): number {
+	return 1;
+}
+export const impl1 = {
+	area: (arg0: Meter): number => {
+		return area(arg0);
+	},
+	name: (arg0: Meter): string => {
+		return name(arg0);
+	},
+	sides: (): number => {
+		return sides();
+	},
+	described: (arg0: Meter): string => {
+		return described<Meter>(arg0, impl1);
+	}
+};

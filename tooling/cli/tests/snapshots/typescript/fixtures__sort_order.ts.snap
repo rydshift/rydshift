@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, Result, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, RangeTo, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/sort_order.rs", 73, 22);
 const panicSite1 = Location.at("tooling/fixtures/src/sort_order.rs", 81, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/sort_order.rs", 82, 48);
@@ -37,7 +37,7 @@ function dropGlue2(value: Noisy[]): void {
 type Loud = {
 	0: number;
 };
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function eq(self: Loud, other: Loud): boolean {
@@ -46,7 +46,7 @@ export function eq(self: Loud, other: Loud): boolean {
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
-export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function lt(self: Loud, other: Loud): boolean {
@@ -154,7 +154,7 @@ export function eq2(self: Key, other: Key): boolean {
 export function assertFieldsAreEq2(self: Key): undefined {
 	return;
 }
-export function partialCmp2(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp2(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Key, other: Key): OrderingType {
@@ -203,7 +203,7 @@ type Nothing = {};
 export function eq3(self: Nothing, other: Nothing): boolean {
 	return true;
 }
-export function partialCmp3(self: Nothing, other: Nothing): Option<OrderingType> {
+export function partialCmp3(self: Nothing, other: Nothing): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function cmp3(self: Nothing, _other: Nothing): OrderingType {
@@ -218,6 +218,7 @@ function scrambled(count: number): number[] {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -237,17 +238,19 @@ function pairs(): [number, string][] {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
 export function main(): undefined {
-	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(6), void 0, "positional"), pointed$[crate]_284278), void 0, {
+	let louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(6), void 0, "positional"), pointed$[crate]_291935), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -257,6 +260,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -276,11 +280,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_284313), void 0, {
+	let louds2: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_291970), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -290,6 +295,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -323,6 +329,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -356,6 +363,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -389,6 +397,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -418,6 +427,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -461,6 +471,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -504,6 +515,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -517,6 +529,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u64; 13]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -536,21 +549,22 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let cells: Cell<number>[] = Vec.made(Vec.new(), {
+	let cells: CellType<number>[] = Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: false,
+		dropFree: true,
 		name: "core::cell::Cell<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies Cell<number>[];
+	}) satisfies CellType<number>[];
 	loop: for (const item of scrambled(30)) {
 		const value2: number = item;
 		Vec.push(cells, Cell.new(value2));
 	}
 	calls = 0;
-	Vec.sortBy(cells, (left5: Cell<number>, right5: Cell<number>): OrderingType => {
+	Vec.sortBy(cells, (left5: CellType<number>, right5: CellType<number>): OrderingType => {
 		calls = I32.add(calls, 1, panicSite11);
 		return U32.Ord.cmp(Cell.get(left5), Cell.get(right5));
 	}, {
@@ -558,6 +572,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: false,
+		dropFree: true,
 		name: "core::cell::Cell<u32>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -602,6 +617,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Nothing",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -612,6 +628,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Nothing",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -626,6 +643,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -637,6 +655,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -666,6 +685,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -677,6 +697,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::sort_order::Key, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -685,6 +706,7 @@ export function main(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::sort_order::Key, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -713,6 +735,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -785,6 +808,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, char)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -822,11 +846,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_284978), void 0, {
+	let louds3: Loud[] = Iter.collectVec(Iter.map(Range.new<number>(0, 4), pointed$[crate]_292635), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -838,6 +863,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -871,6 +897,7 @@ export function main(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::sort_order::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -993,11 +1020,12 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_285261), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_292918), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::sort_order::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1031,6 +1059,7 @@ export function panicCaseComparisonPanics(): undefined {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::sort_order::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1050,11 +1079,12 @@ export function panicCaseComparisonPanics(): undefined {
 	}
 }
 export function panicCaseUnstableComparisonPanics(): undefined {
-	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_285325), dropGlue1, {
+	let values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(40), void 0, "positional"), pointed$[crate]_292982), dropGlue1, {
 		size: 4,
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures::sort_order::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1088,6 +1118,7 @@ export function panicCaseUnstableComparisonPanics(): undefined {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures::sort_order::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1121,6 +1152,7 @@ export function panicCaseNoTotalOrder(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1154,6 +1186,7 @@ export function panicCaseSelectPastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1171,6 +1204,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1185,6 +1219,7 @@ export function panicCaseCachedKeyPanics(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::sort_order::Key, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1193,77 +1228,78 @@ export function panicCaseCachedKeyPanics(): undefined {
 		align: 8,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(fixtures::sort_order::Key, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	return;
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl2 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl4 = {
-	partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp(arg0, arg1);
 	},
-	lt: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	lt: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 		return lt(arg0, arg1);
 	},
-	le: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	le: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 		return le(arg0, arg1);
 	}
 };
-export const impl5 = { cmp: (arg0: Loud, arg1: Loud) => {
+export const impl5 = { cmp: (arg0: Loud, arg1: Loud): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl9 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl9 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl10 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl10 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl14 = { eq: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+export const impl14 = { eq: (arg0: Nothing, arg1: Nothing, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing, _at?: Location) => {
+export const impl16 = { partialCmp: (arg0: Nothing, arg1: Nothing, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
 } };
-export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing) => {
+export const impl17 = { cmp: (arg0: Nothing, arg1: Nothing): OrderingType => {
 	return cmp3(arg0, arg1);
 } };
-const pointed$[crate]_284278: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+const pointed$[crate]_291935: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:284278", pointed$[crate]_284278);
-const pointed$[crate]_284313: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+Island.registerValue("[crate]:291935", pointed$[crate]_291935);
+const pointed$[crate]_291970: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:284313", pointed$[crate]_284313);
-const pointed$[crate]_284978: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+Island.registerValue("[crate]:291970", pointed$[crate]_291970);
+const pointed$[crate]_292635: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:284978", pointed$[crate]_284978);
-const pointed$[crate]_285261: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:292635", pointed$[crate]_292635);
+const pointed$[crate]_292918: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:285261", pointed$[crate]_285261);
-const pointed$[crate]_285325: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Noisy;
+Island.registerValue("[crate]:292918", pointed$[crate]_292918);
+const pointed$[crate]_292982: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:285325", pointed$[crate]_285325);
+Island.registerValue("[crate]:292982", pointed$[crate]_292982);

@@ -1,0 +1,39 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../../testground_islands.std-locations.ts";
+import { Island } from "@rydshift/mirror";
+import "../../crossed_errors.ts";
+import "../../crossed_writers.ts";
+import { island } from "../../testground_islands.island.ts";
+const islandCodec0 = Island.lazy<Meter>(() => {
+	return Island.of<Meter>({
+		encode: (writer, value) => {
+			Island.i64.encode(writer, value.reading);
+		},
+		decode: (reader) => {
+			return { reading: Island.i64.decode(reader) };
+		}
+	});
+});
+export type Meter = {
+	reading: bigint;
+};
+export const Meter = {
+	doubled: function(self: Meter): bigint {
+		const call = Island.begin();
+		islandCodec0.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2658", call);
+		const value2 = Island.i64.decode(answer);
+		Island.finish(answer);
+		return value2;
+	},
+	halved: function(self: Meter): bigint {
+		const call = Island.begin();
+		islandCodec0.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2660", call);
+		const value = Island.i64.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};

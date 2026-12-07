@@ -7,7 +7,35 @@ import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, O
 const panicSite0 = Location.at("tooling/testground/src/extended_ones.rs", 37, 25);
 const panicSite1 = Location.at("tooling/testground/src/extended_ones.rs", 51, 9);
 const panicSite2 = Location.at("tooling/testground/src/extended_ones.rs", 52, 23);
-const panicSite3 = Location.at("tooling/testground/src/extended_ones.rs", 86, 79);
+const panicSite3 = Location.at("tooling/testground/src/extended_ones.rs", 76, 12);
+const panicSite4 = Location.at("tooling/testground/src/extended_ones.rs", 81, 12);
+const panicSite5 = Location.at("tooling/testground/src/extended_ones.rs", 82, 12);
+const panicSite6 = Location.at("tooling/testground/src/extended_ones.rs", 86, 79);
+const panicSite7 = Location.at("tooling/testground/src/extended_ones.rs", 99, 10);
+const panicSite8 = Location.at("tooling/testground/src/extended_ones.rs", 101, 10);
+const panicSite9 = Location.at("tooling/testground/src/extended_ones.rs", 104, 5);
+const panicSite10 = Location.at("tooling/testground/src/extended_ones.rs", 105, 12);
+const panicSite11 = Location.at("tooling/testground/src/extended_ones.rs", 108, 5);
+const panicSite12 = Location.at("tooling/testground/src/extended_ones.rs", 109, 10);
+const panicSite13 = Location.at("tooling/testground/src/extended_ones.rs", 110, 10);
+const panicSite14 = Location.at("tooling/testground/src/extended_ones.rs", 111, 5);
+const panicSite15 = Location.at("tooling/testground/src/extended_ones.rs", 114, 5);
+const panicSite16 = Location.at("tooling/testground/src/extended_ones.rs", 115, 9);
+const panicSite17 = Location.at("tooling/testground/src/extended_ones.rs", 116, 5);
+const panicSite18 = Location.at("tooling/testground/src/extended_ones.rs", 119, 5);
+const panicSite19 = Location.at("tooling/testground/src/extended_ones.rs", 120, 9);
+const panicSite20 = Location.at("tooling/testground/src/extended_ones.rs", 123, 5);
+const panicSite21 = Location.at("tooling/testground/src/extended_ones.rs", 124, 11);
+const panicSite22 = Location.at("tooling/testground/src/extended_ones.rs", 127, 5);
+const panicSite23 = Location.at("tooling/testground/src/extended_ones.rs", 128, 10);
+const panicSite24 = Location.at("tooling/testground/src/extended_ones.rs", 131, 5);
+const panicSite25 = Location.at("tooling/testground/src/extended_ones.rs", 132, 10);
+const panicSite26 = Location.at("tooling/testground/src/extended_ones.rs", 134, 10);
+const panicSite27 = Location.at("tooling/testground/src/extended_ones.rs", 140, 11);
+const panicSite28 = Location.at("tooling/testground/src/extended_ones.rs", 143, 5);
+const panicSite29 = Location.at("tooling/testground/src/extended_ones.rs", 144, 11);
+const panicSite30 = Location.at("tooling/testground/src/extended_ones.rs", 147, 10);
+const panicSite31 = Location.at("tooling/testground/src/extended_ones.rs", 148, 5);
 export type Log = {
 	0: RustStringType[];
 };
@@ -23,6 +51,7 @@ export function default_(): Log {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -181,6 +210,7 @@ export function default_2(): Plain {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -324,7 +354,7 @@ export function clone(self: Noisy): Noisy {
 	const copy: Noisy = self;
 	return { 0: copy[0] } satisfies Noisy;
 }
-function extendedByReferences<E>(target: E, dictionary1: {
+export function extendedByReferences<E>(target: E, dictionary1: {
 	"extend"<
 		Taken,
 		Made
@@ -353,9 +383,9 @@ function extendedByReferences<E>(target: E, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Noisy) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: E | Ref<E>, item: Noisy): undefined;
-	"extendReserve"?(value: E | Ref<E>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: E | Ref<E>, item: Noisy, at?: LocationType): undefined;
+	"extendReserve"?(value: E | Ref<E>, additional: number | bigint, at?: LocationType): undefined;
 }, dictionary2: {
 	"fmt"(value: E, formatter: FormatterType): unknown;
 } & {
@@ -387,7 +417,7 @@ function extendedByReferences<E>(target: E, dictionary1: {
 						});
 					}
 				}
-			});
+			}, panicSite3);
 			let v!: Arguments;
 			const args: [E] = [target] satisfies [E];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
@@ -421,7 +451,7 @@ function extendedByReferences<E>(target: E, dictionary1: {
 		}
 	}
 }
-function reserveOne<E>(target: E | Ref<E>, dictionary1: {
+export function reserveOne<E>(target: E | Ref<E>, dictionary1: {
 	"extend"<
 		Taken,
 		Made
@@ -450,12 +480,12 @@ function reserveOne<E>(target: E | Ref<E>, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: E | Ref<E>, item: number): undefined;
-	"extendReserve"?(value: E | Ref<E>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: E | Ref<E>, item: number, at?: LocationType): undefined;
+	"extendReserve"?(value: E | Ref<E>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: E) => void): undefined {
-	Iter.extendReserve(dictionary1, target, IntegerCrossing.narrowHybrid(3));
-	Iter.extendOne(dictionary1, target, 7);
+	Iter.extendReserve(dictionary1, target, IntegerCrossing.narrowHybrid(3), panicSite4);
+	Iter.extendOne(dictionary1, target, 7, void 0, panicSite5);
 	return;
 }
 export function main(): undefined {
@@ -466,7 +496,7 @@ export function main(): undefined {
 		2,
 		3
 	] satisfies number[], void 0, "positional"), (value: number): boolean => {
-		return U32.rem(value, 2, panicSite3) === 0;
+		return U32.rem(value, 2, panicSite6) === 0;
 	}, [impl0.default(), impl0.default()], [impl2, impl2], void 0, void 0, void 0);
 	true && (even = patternValue[0], true) && (odd = patternValue[1], true);
 	let v!: Arguments;
@@ -500,7 +530,7 @@ export function main(): undefined {
 	print(v);
 	let left!: Log;
 	let right!: Log;
-	const patternValue2 = Iter.collectTuple<[Log, Log]>(Iter.fromRecordHybrid({ 0: 3 } satisfies Hinted, {
+	const patternValue2 = Iter.collectTuple<[Log, Log], [number, number]>(Iter.fromRecordHybrid({ 0: 3 } satisfies Hinted, {
 		next: (iterator: Hinted) => {
 			return next(iterator);
 		},
@@ -540,7 +570,7 @@ export function main(): undefined {
 	print(v2);
 	let small!: number[];
 	let large!: HashSetType<number, RandomStateType>;
-	const patternValue3 = Iter.collectTuple<[number[], HashSetType<number, RandomStateType>]>(Iter.fromRecordHybrid({ 0: 5 } satisfies Hinted, {
+	const patternValue3 = Iter.collectTuple<[number[], HashSetType<number, RandomStateType>], [number, number]>(Iter.fromRecordHybrid({ 0: 5 } satisfies Hinted, {
 		next: (iterator: Hinted) => {
 			return next(iterator);
 		},
@@ -552,6 +582,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -563,6 +594,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -595,7 +627,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: number[], additional: number | bigint) => {
@@ -630,7 +662,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashSetType<number, RandomStateType>, additional: number | bigint) => {
@@ -709,6 +741,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -742,7 +775,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [impl2, {
 				extend: <
 					Taken,
@@ -772,7 +805,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -810,7 +843,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -848,7 +881,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -878,7 +911,7 @@ export function main(): undefined {
 				});
 			}
 		}
-	});
+	}, panicSite7);
 	let v4!: Arguments;
 	const args7: [Log, number[], number | bigint] = [
 		pair[0],
@@ -960,7 +993,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [impl2, {
 				extend: <
 					Taken,
@@ -990,7 +1023,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1028,7 +1061,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1066,7 +1099,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1090,7 +1123,7 @@ export function main(): undefined {
 				return sizeHint(iterator);
 			}
 		}
-	});
+	}, panicSite8);
 	let v5!: Arguments;
 	const args9: [Log, number[], number | bigint] = [
 		pair[0],
@@ -1148,6 +1181,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1181,13 +1215,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: number[], additional: number | bigint) => {
 			return Vec.extendReserve(deref(value), additional);
 		}
-	}, vector, IntegerCrossing.narrowHybrid(5));
+	}, vector, IntegerCrossing.narrowHybrid(5), panicSite9);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1217,13 +1251,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: number[], additional: number | bigint) => {
 			return Vec.extendReserve(deref(value), additional);
 		}
-	}, vector, 1);
+	}, vector, 1, void 0, panicSite10);
 	let v6!: Arguments;
 	const args11: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.capacity(vector)), vector] satisfies [number | bigint, number[]];
 	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1283,7 +1317,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			const extended: Ref<RustStringType> = value;
 			RustString.extendChars(extended, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
@@ -1294,7 +1328,7 @@ export function main(): undefined {
 		return text;
 	}, (value4: RustStringType) => {
 		text = value4;
-	}), IntegerCrossing.narrowHybrid(9));
+	}), IntegerCrossing.narrowHybrid(9), panicSite11);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1324,7 +1358,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			const extended2: Ref<RustStringType> = value;
 			RustString.extendChars(extended2, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
@@ -1335,7 +1369,7 @@ export function main(): undefined {
 		return text;
 	}, (value5: RustStringType) => {
 		text = value5;
-	}), "a");
+	}), "a", void 0, panicSite12);
 	Iter.extendOne({ extend: <
 		Taken,
 		Made
@@ -1364,14 +1398,14 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended3: Ref<RustStringType> = value;
 		RustString.extendStrs(extended3, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }, ref(() => {
 		return text;
 	}, (value6: RustStringType) => {
 		text = value6;
-	}), "bc");
+	}), "bc", void 0, panicSite13);
 	Iter.extendReserve({ extend: <
 		Taken,
 		Made
@@ -1400,14 +1434,14 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended4: Ref<RustStringType> = value;
 		RustString.extendStrs(extended4, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }, ref(() => {
 		return text;
 	}, (value7: RustStringType) => {
 		text = value7;
-	}), IntegerCrossing.narrowHybrid(40));
+	}), IntegerCrossing.narrowHybrid(40), panicSite14);
 	let v7!: Arguments;
 	const args13: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(RustString.capacity(text)), text] satisfies [number | bigint, RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[1], RustString.Display.fmt), Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1445,6 +1479,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, u32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1478,13 +1513,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashMapType<number, number, RandomStateType>, additional: number | bigint) => {
 			return HashMap.extendReserve(deref(value), additional);
 		}
-	}, map, IntegerCrossing.narrowHybrid(5));
+	}, map, IntegerCrossing.narrowHybrid(5), panicSite15);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1514,13 +1549,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashMapType<number, number, RandomStateType>, additional: number | bigint) => {
 			return HashMap.extendReserve(deref(value), additional);
 		}
-	}, map, [1, 2] satisfies [number, number]);
+	}, map, [1, 2] satisfies [number, number], void 0, panicSite16);
 	Iter.extendReserve({
 		extend: <
 			Taken,
@@ -1550,13 +1585,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashMap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashMapType<number, number, RandomStateType>, additional: number | bigint) => {
 			return HashMap.extendReserve(deref(value), additional);
 		}
-	}, map, IntegerCrossing.narrowHybrid(12));
+	}, map, IntegerCrossing.narrowHybrid(12), panicSite17);
 	let v8!: Arguments;
 	const args15: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(map)), IntegerCrossing.wideHybrid(HashMap.capacity(map))] satisfies [number | bigint, number | bigint];
 	const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1594,6 +1629,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1627,13 +1663,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashSetType<number, RandomStateType>, additional: number | bigint) => {
 			return HashSet.extendReserve(deref(value), additional);
 		}
-	}, set, IntegerCrossing.narrowHybrid(20));
+	}, set, IntegerCrossing.narrowHybrid(20), panicSite18);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1663,13 +1699,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			HashSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: HashSetType<number, RandomStateType>, additional: number | bigint) => {
 			return HashSet.extendReserve(deref(value), additional);
 		}
-	}, set, 4);
+	}, set, 4, void 0, panicSite19);
 	let v9!: Arguments;
 	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(set)), IntegerCrossing.wideHybrid(HashSet.capacity(set))] satisfies [number | bigint, number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1704,6 +1740,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1737,13 +1774,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			VecDeque.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: VecDequeType<number>, additional: number | bigint) => {
 			return VecDeque.extendReserve(deref(value), additional);
 		}
-	}, deque, IntegerCrossing.narrowHybrid(6));
+	}, deque, IntegerCrossing.narrowHybrid(6), panicSite20);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1773,13 +1810,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			VecDeque.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: VecDequeType<number>, additional: number | bigint) => {
 			return VecDeque.extendReserve(deref(value), additional);
 		}
-	}, deque, 1);
+	}, deque, 1, void 0, panicSite21);
 	let v10!: Arguments;
 	const args19: [number | bigint, VecDequeType<number>] = [IntegerCrossing.wideHybrid(VecDeque.capacity(deque)), deque] satisfies [number | bigint, VecDequeType<number>];
 	const args20: Argument[] = [Fmt.arg(args19[1], VecDeque.Debug(U32.Debug).fmt), Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1814,6 +1851,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1847,13 +1885,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			BinaryHeap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: BinaryHeapType<number>, additional: number | bigint) => {
 			return BinaryHeap.extendReserve(deref(value), additional);
 		}
-	}, heap, IntegerCrossing.narrowHybrid(6));
+	}, heap, IntegerCrossing.narrowHybrid(6), panicSite22);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -1883,13 +1921,13 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			BinaryHeap.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
 		extendReserve: (value: BinaryHeapType<number>, additional: number | bigint) => {
 			return BinaryHeap.extendReserve(deref(value), additional);
 		}
-	}, heap, 3);
+	}, heap, 3, void 0, panicSite23);
 	let v11!: Arguments;
 	const args21: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(heap)), IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap))] satisfies [number | bigint, number | bigint];
 	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1948,9 +1986,9 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		BTreeSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-	} }, tree, IntegerCrossing.narrowHybrid(6));
+	} }, tree, IntegerCrossing.narrowHybrid(6), panicSite24);
 	Iter.extendOne({ extend: <
 		Taken,
 		Made
@@ -1979,9 +2017,9 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		BTreeSet.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-	} }, tree, 3);
+	} }, tree, 3, void 0, panicSite25);
 	let list: LinkedListType<number> = LinkedList.new() satisfies LinkedListType<number>;
 	Iter.extendOne({ extend: <
 		Taken,
@@ -2011,9 +2049,9 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		LinkedList.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
-	} }, list, 3);
+	} }, list, 3, void 0, panicSite26);
 	let v12!: Arguments;
 	const args23: [BTreeSetType<number>, LinkedListType<number>] = [tree, list] satisfies [BTreeSetType<number>, LinkedListType<number>];
 	const args24: Argument[] = [Fmt.arg(args23[0], BTreeSet.Debug(U32.Debug).fmt), Fmt.arg(args23[1], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -2047,7 +2085,7 @@ export function main(): undefined {
 	reserveOne<Log>(log, impl2);
 	let plain: Plain = impl3.default();
 	reserveOne<Plain>(plain, impl5);
-	Iter.extendOne(impl5, plain, 8);
+	Iter.extendOne(impl5, plain, 8, void 0, panicSite27);
 	let v13!: Arguments;
 	const args25: [Log, Plain] = [log, plain] satisfies [Log, Plain];
 	const args26: Argument[] = [Fmt.arg(args25[0], impl1.fmt), Fmt.arg(args25[1], impl4.fmt)] satisfies Argument[];
@@ -2082,6 +2120,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2115,7 +2154,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -2145,7 +2184,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2180,7 +2219,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended5: Ref<RustStringType> = value;
 					RustString.extendChars(extended5, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2219,7 +2258,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2254,7 +2293,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended6: Ref<RustStringType> = value;
 					RustString.extendChars(extended6, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2293,7 +2332,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2328,7 +2367,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended7: Ref<RustStringType> = value;
 					RustString.extendChars(extended7, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2341,7 +2380,7 @@ export function main(): undefined {
 		return tuple;
 	}, (value8: [number[], RustStringType]) => {
 		tuple = value8;
-	}), IntegerCrossing.narrowHybrid(3));
+	}), IntegerCrossing.narrowHybrid(3), panicSite28);
 	Iter.extendOne({
 		extend: <
 			Taken,
@@ -2371,7 +2410,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -2401,7 +2440,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2436,7 +2475,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended8: Ref<RustStringType> = value;
 					RustString.extendChars(extended8, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2475,7 +2514,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2510,7 +2549,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended9: Ref<RustStringType> = value;
 					RustString.extendChars(extended9, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2549,7 +2588,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -2584,7 +2623,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended10: Ref<RustStringType> = value;
 					RustString.extendChars(extended10, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -2597,7 +2636,7 @@ export function main(): undefined {
 		return tuple;
 	}, (value9: [number[], RustStringType]) => {
 		tuple = value9;
-	}), [1, "x"] satisfies [number, string]);
+	}), [1, "x"] satisfies [number, string], void 0, panicSite29);
 	let v14!: Arguments;
 	const args27: [number | bigint, number | bigint, [number[], RustStringType]] = [
 		IntegerCrossing.wideHybrid(Vec.capacity(tuple[0])),
@@ -2679,13 +2718,13 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: undefined) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		Iter.extendUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }, ref(() => {
 		return unit;
 	}, (value10: undefined) => {
 		unit = value10;
-	}), void 0);
+	}), void 0, void 0, panicSite30);
 	Iter.extendReserve({ extend: <
 		Taken,
 		Made
@@ -2714,13 +2753,13 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: undefined) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		Iter.extendUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} }, ref(() => {
 		return unit;
 	}, (value11: undefined) => {
 		unit = value11;
-	}), IntegerCrossing.narrowHybrid(4));
+	}), IntegerCrossing.narrowHybrid(4), panicSite31);
 	let v15!: Arguments;
 	const args29: [undefined] = [unit] satisfies [undefined];
 	const args30: Argument[] = [Fmt.arg(args29[0], Unit.Debug.fmt)] satisfies Argument[];
@@ -2742,6 +2781,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2757,6 +2797,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2767,6 +2808,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2780,6 +2822,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2794,6 +2837,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(testground::extended_ones::Noisy, testground::extended_ones::Noisy)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2920,6 +2964,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2952,7 +2997,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: Noisy) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Vec.extend(deref(value), Iter.cloned(Iter.from(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)), impl15));
 		},
 		extendReserve: (value: Noisy[], additional: number | bigint) => {
@@ -2987,7 +3032,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Noisy) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		BTreeSet.extend(deref(value), Iter.cloned(Iter.from(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)), impl15));
 	} }, BTreeSet.Debug(impl8));
 	extendedByReferences<VecDequeType<Noisy>>(VecDeque.new({
@@ -2995,6 +3040,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::extended_ones::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3027,7 +3073,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: Noisy) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			VecDeque.extend(deref(value), Iter.copied(Iter.from(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop))));
 		},
 		extendReserve: (value: VecDequeType<Noisy>, additional: number | bigint) => {
@@ -3073,13 +3119,13 @@ export const impl2 = {
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-	}, drop0?: (value: T) => void): undefined => {
+	}, caller0?: LocationType, drop0?: (value: T) => void): undefined => {
 		return extend(deref(arg0), arg1, dictionary1, drop0);
 	},
-	extendOne: (arg0: Log | Ref<Log>, arg1: number): undefined => {
+	extendOne: (arg0: Log | Ref<Log>, arg1: number, caller0?: LocationType): undefined => {
 		return extendOne(deref(arg0), arg1);
 	},
-	extendReserve: (arg0: Log | Ref<Log>, arg1: number | bigint): undefined => {
+	extendReserve: (arg0: Log | Ref<Log>, arg1: number | bigint, caller0?: LocationType): undefined => {
 		return extendReserve(deref(arg0), arg1);
 	}
 };
@@ -3119,7 +3165,7 @@ export const impl5 = { extend: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: T) => void): undefined => {
 	return extend2(deref(arg0), arg1, dictionary1, drop0);
 } };
 export const impl6 = {

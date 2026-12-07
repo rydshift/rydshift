@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, Isize, U8, U16, U32, Usize, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
-import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, WakerType, CowType, SortLayout, Remade, LocationType } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, WakerType, CowType, SortLayout, Remade, LocationType } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/trait_values.rs", 117, 9);
 const panicSite1 = Location.at("tooling/testground/src/trait_values.rs", 140, 9);
@@ -39,14 +39,14 @@ function dropGlue1(value: Loud): void {
 function dropGlue2(value: Counter): void {
 	drop(value);
 }
-type Marker = {};
+export type Marker = {};
 export function clone(self: Marker): Marker {
 	return self;
 }
 export function fmt(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
-type Tagged<T> = {
+export type Tagged<T> = {
 	id: number;
 	marker: undefined;
 };
@@ -71,7 +71,7 @@ export function fmt2<T>(self: Tagged<T>, f: FormatterType, dictionary1: {
 		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
 	} }]);
 }
-type Local = {
+export type Local = {
 	id: number;
 	local: undefined;
 };
@@ -96,7 +96,7 @@ export function eq(self: Local, other: Local): boolean {
 		isEq: true
 	}.eq(self.local, other.local);
 }
-type Never = never;
+export type Never = never;
 export function clone4(self: Never): Never {
 	return self;
 }
@@ -110,16 +110,16 @@ export function eq2(self: Never, other: Never): boolean {
 	let matched: boolean = false;
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function never_(): OptionType<Never> {
+export function never_(): OptionType<Never> {
 	return null;
 }
-function kept(id: number): Local {
+export function kept(id: number): Local {
 	return {
 		id,
 		local: void 0
 	} satisfies Local;
 }
-function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+export function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [undefined] = [marker] satisfies [undefined];
@@ -140,13 +140,13 @@ function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) =>
 	v = RustString.format(v2);
 	return v;
 }
-function tagged<T>(id: number, drop0?: (value: T) => void): Tagged<T> {
+export function tagged<T>(id: number, drop0?: (value: T) => void): Tagged<T> {
 	return {
 		id,
 		marker: void 0
 	} satisfies Tagged<T>;
 }
-function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+export function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	return marked<T[]>(void 0, Layouts.laid({
 		size: 24,
 		align: 8,
@@ -156,7 +156,7 @@ function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringT
 			start: 0n,
 			end: 9223372036854775807n
 		}
-	}, false, true, [
+	}, false, true, false, [
 		"alloc::vec::Vec<",
 		layout0,
 		">"
@@ -164,7 +164,7 @@ function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringT
 		dropGlue0(value, drop0);
 	});
 }
-function phantoms(): undefined {
+export function phantoms(): undefined {
 	let v!: Arguments;
 	const args: [undefined, undefined, undefined] = [
 		void 0,
@@ -310,6 +310,7 @@ function phantoms(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::trait_values::Marker",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -347,6 +348,7 @@ function phantoms(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::trait_values::Marker",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -403,6 +405,7 @@ function phantoms(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -418,6 +421,7 @@ function phantoms(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -427,6 +431,7 @@ function phantoms(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<(u8, &str)>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -497,6 +502,7 @@ function phantoms(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -509,6 +515,7 @@ function phantoms(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -525,6 +532,7 @@ function phantoms(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -640,7 +648,7 @@ function phantoms(): undefined {
 	print(v8);
 	return;
 }
-function uninhabited(): undefined {
+export function uninhabited(): undefined {
 	const none: OptionType<Never> = never_();
 	const again: OptionType<Never> = none;
 	let v!: Arguments;
@@ -703,22 +711,37 @@ function uninhabited(): undefined {
 	print(v);
 	return;
 }
+export type GenericRecord<
+	Self,
+	Value
+> = {
+	"next"(arg0: Value): Value;
+};
 export function next(value2: number): number {
 	return U8.add(value2, 1, panicSite0);
 }
+export type AssociatedRecord<
+	Self,
+	Associated0
+> = {
+	"value"(): Associated0;
+	readonly Value_drop?: ((value: Associated0) => void) | undefined;
+};
 export function value(): number {
 	return 2;
 }
+export type ApplyRecord<
+	Self,
+	Function
+> = {
+	"apply"(arg0: Function): number;
+};
 export function apply<
 	Self,
 	Function extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
->(function_: Function, dictionary3: DynBound<Self, {
-	"apply"(arg0: Function): number;
-}, {
-	"apply"(arg0: Function): number;
-}>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
+>(function_: Function, dictionary3: ApplyRecord<Self, Function>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -740,6 +763,12 @@ export function apply<
 		}
 	}
 }
+export type MathyRecord<
+	Self,
+	T
+> = {
+	"addThree"(arg0: T, arg1: T, arg2: T): T;
+};
 export function addThree<
 	Self,
 	T
@@ -757,14 +786,10 @@ export function addThree<
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary6: DynBound<Self, {
-	"addThree"(arg0: T, arg1: T, arg2: T): T;
-}, {
-	"addThree"(arg0: T, arg1: T, arg2: T): T;
-}>, drop0?: (value: Self) => void): T {
+}, dictionary6: MathyRecord<Self, T>, drop0?: (value: Self) => void): T {
 	return dictionary2.add(dictionary2.add(dictionary3.clone(first), dictionary3.clone(second), panicSite2), dictionary3.clone(third), panicSite2);
 }
-function apply2<F extends {
+export function apply2<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value2: number, drop0?: (value: F) => void): number {
 	{
@@ -788,7 +813,7 @@ function apply2<F extends {
 		}
 	}
 }
-function twice<F extends {
+export function twice<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(next2: F, drop0?: (value: F) => void): number {
 	{
@@ -820,7 +845,7 @@ function twice<F extends {
 		}
 	}
 }
-function protocols(): undefined {
+export function protocols(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		next(1),
@@ -947,7 +972,7 @@ function protocols(): undefined {
 			let count: number = 0;
 			let v4!: Arguments;
 			const args7: [number, number, number] = [
-				addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl20(I32.Add, I32.Clone, I32.Clone, I32.Debug)),
+				addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl20<number>(I32.Add, I32.Clone, I32.Clone, I32.Debug)),
 				apply2<{
 					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>((value4: number): number => {
@@ -1109,14 +1134,14 @@ function protocols(): undefined {
 		}
 	}
 }
-function cloned<T>(value2: T, dictionary1: {
+export function cloned<T>(value2: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value2, panicSite11);
 }
-function copied<T>(value2: T, dictionary1: {
+export function copied<T>(value2: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -1125,7 +1150,7 @@ function copied<T>(value2: T, dictionary1: {
 }): T {
 	return dictionary1.clone(value2);
 }
-function show<T>(value2: T, dictionary1: {
+export function show<T>(value2: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -1182,18 +1207,28 @@ function show<T>(value2: T, dictionary1: {
 		}
 	}
 }
-function showArguments(value2: Arguments): undefined {
+export function showArguments(value2: Arguments): undefined {
 	show<Arguments>(copied<Arguments>(value2, Fmt.Clone, Fmt.Clone), Fmt.Debug, Fmt.Display);
 	show<Arguments>(cloned<Arguments>(value2, Fmt.Clone), Fmt.Debug, Fmt.Display);
 	return;
 }
-function showLocation(caller0: LocationType): undefined {
+export function showLocation(caller0: LocationType): undefined {
 	const location: LocationType = caller0;
 	show<LocationType>(copied<LocationType>(location, Location.Clone, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));
 	show<LocationType>(cloned<LocationType>(location, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));
 	return;
 }
-type Counter = {
+export type StepRecord<Self> = {
+	"step"(arg0: Self | Ref<Self>): number;
+	"peek"(arg0: Self): number;
+	"finish"(arg0: Self): number;
+};
+export type StepObjectRecord<Self> = {
+	"step"(arg0: Self | Ref<Self>): number;
+	"peek"(arg0: Self): number;
+	"finish"(arg0: Self): number;
+};
+export type Counter = {
 	0: number;
 };
 export function drop(self: Counter): undefined {
@@ -1254,7 +1289,7 @@ export function finish(self: Counter): number {
 		}
 	}
 }
-function runtimeValues(): undefined {
+export function runtimeValues(): undefined {
 	showArguments(Fmt.compose(["fixed"], [], []));
 	showArguments(Fmt.compose(["value 7"], [], []));
 	showLocation(panicSite15);
@@ -1271,7 +1306,7 @@ function runtimeValues(): undefined {
 			"finish"(arg0: unknown): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = {
@@ -1281,6 +1316,7 @@ function runtimeValues(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "testground::trait_values::Counter",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1307,7 +1343,7 @@ function runtimeValues(): undefined {
 					"finish"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1323,7 +1359,7 @@ function runtimeValues(): undefined {
 					"finish"(arg0: unknown): number;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
@@ -1373,7 +1409,7 @@ function runtimeValues(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
@@ -1383,6 +1419,7 @@ function runtimeValues(): undefined {
 							align: 4,
 							copy: false,
 							freeze: true,
+							dropFree: false,
 							name: "testground::trait_values::Counter",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1404,7 +1441,7 @@ function runtimeValues(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(shared);
@@ -1421,7 +1458,7 @@ function runtimeValues(): undefined {
 							"finish"(arg0: unknown): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(boxed);
@@ -1487,22 +1524,22 @@ function runtimeValues(): undefined {
 		}
 	}
 }
-type Borrowed = {
+export type Borrowed = {
 	0: number;
 };
-type Owned = {
+export type Owned = {
 	0: Borrowed;
 };
 export function borrow(self: Owned): Borrowed {
 	if (self[0][0] === 0) {
-		panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite16);
+		return panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite16);
 	}
 	return self[0];
 }
 export function toOwned(self: Borrowed): Owned {
 	return { 0: { 0: U8.add(self[0], 1, panicSite17) } satisfies Borrowed } satisfies Owned;
 }
-function borrowed<
+export function borrowed<
 	Value,
 	Associated0 = unknown
 >(owned: Associated0, dictionary1: ({
@@ -1516,7 +1553,7 @@ function borrowed<
 }, drop0?: (value: Value) => void): Value {
 	return dictionary1.owned_0.borrow(owned);
 }
-function made<
+export function made<
 	Value,
 	Associated0 = unknown
 >(value2: Value, dictionary1: ({
@@ -1530,7 +1567,7 @@ function made<
 }, drop0?: (value: Value) => void): Associated0 {
 	return dictionary1.toOwned(value2);
 }
-function octal<Value>(value2: Value, dictionary1: {
+export function octal<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1551,7 +1588,7 @@ function octal<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function lowerHex<Value>(value2: Value, dictionary1: {
+export function lowerHex<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1572,7 +1609,7 @@ function lowerHex<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function upperHex<Value>(value2: Value, dictionary1: {
+export function upperHex<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1593,7 +1630,7 @@ function upperHex<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function binary<Value>(value2: Value, dictionary1: {
+export function binary<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1614,7 +1651,7 @@ function binary<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function lowerExp<Value>(value2: Value, dictionary1: {
+export function lowerExp<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1635,7 +1672,7 @@ function lowerExp<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function upperExp<Value>(value2: Value, dictionary1: {
+export function upperExp<Value>(value2: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -1656,10 +1693,10 @@ function upperExp<Value>(value2: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Selected<T> = {
+export type Selected<T> = {
 	0: T;
 };
-const Selected = {
+export const Selected = {
 	incremented: function(self: Selected<number>): number {
 		return Option.unwrapOr(U8.checkedAdd(self[0], INCREMENT()), 0);
 	},
@@ -1667,8 +1704,8 @@ const Selected = {
 		return Option.unwrapOr(U16.checkedAdd(self[0], INCREMENT2()), 0);
 	}
 };
-type ConstSelected = {};
-const ConstSelected = {
+export type ConstSelected = {};
+export const ConstSelected = {
 	output: function(): number | bigint {
 		return OUTPUT();
 	},
@@ -1712,7 +1749,7 @@ export function OUTPUT2(): number | bigint {
 	}
 	return OUTPUT2Cell.v;
 }
-function ownedAndSelected(): undefined {
+export function ownedAndSelected(): undefined {
 	const local: Owned = made<Borrowed, Owned>({ 0: 4 } satisfies Borrowed, impl24);
 	let v!: Arguments;
 	const args: [string, number, number] = [
@@ -1781,6 +1818,7 @@ function ownedAndSelected(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1802,6 +1840,7 @@ function ownedAndSelected(): undefined {
 					align: 1,
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "u8",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1823,6 +1862,7 @@ function ownedAndSelected(): undefined {
 							align: 1,
 							copy: true,
 							freeze: true,
+							dropFree: true,
 							name: "u8",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1844,6 +1884,7 @@ function ownedAndSelected(): undefined {
 									align: 1,
 									copy: true,
 									freeze: true,
+									dropFree: true,
 									name: "u8",
 									identity: "[identity]",
 									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1865,6 +1906,7 @@ function ownedAndSelected(): undefined {
 											align: 8,
 											copy: true,
 											freeze: true,
+											dropFree: true,
 											name: "f64",
 											identity: "[identity]",
 											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1886,6 +1928,7 @@ function ownedAndSelected(): undefined {
 													align: 8,
 													copy: true,
 													freeze: true,
+													dropFree: true,
 													name: "f64",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2384,4 +2427,4 @@ export const impl24 = {
 	},
 	owned_0: impl23
 };
-Island.registerValue("[crate]:8115", Selected.incremented);
+Island.registerValue("[crate]:9016", Selected.incremented);

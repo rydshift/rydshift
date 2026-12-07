@@ -1019,27 +1019,27 @@ extension crate {
 
             associatedtype K
 
-            associatedtype _Associated3822_Value
+            associatedtype _Associated3991_Value
 
-            static func _drop_Associated3822_Value(_ param0: _Associated3822_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3991_Value(_ param0: _Associated3991_Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func get(_ param0: Value, _ param1: K) throws(RydshiftMirror.Panic) -> Self._Associated3822_Value
+            static func get(_ param0: Value, _ param1: K) throws(RydshiftMirror.Panic) -> Self._Associated3991_Value
         }
 
-        public enum Keyed__Associated3822_Value_Glue<Witness: Keyed>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3822_Value
+        public enum Keyed__Associated3991_Value_Glue<Witness: Keyed>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3991_Value
 
-            public static func drop(_ value: Witness._Associated3822_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3822_Value(value)
+            public static func drop(_ value: Witness._Associated3991_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3991_Value(value)
             }
         }
 
-        public protocol Object_Keyed<K, _Associated3822_Value>: RydshiftMirror.DynamicLayout {
+        public protocol Object_Keyed<K, _Associated3991_Value>: RydshiftMirror.DynamicLayout {
             associatedtype K
 
-            associatedtype _Associated3822_Value
+            associatedtype _Associated3991_Value
 
-            func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3822_Value
+            func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3991_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1062,9 +1062,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated3822_Value = ObjectImplWitness._Associated3822_Value
+                public typealias _Associated3991_Value = ObjectImplWitness._Associated3991_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3822_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3991_Value {
                     return try ObjectImplWitness.get(self.value.value, param0)
                 }
 
@@ -1092,9 +1092,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated3822_Value = ObjectImplWitness._Associated3822_Value
+                public typealias _Associated3991_Value = ObjectImplWitness._Associated3991_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3822_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3991_Value {
                     return try ObjectImplWitness.get(self.value.value, param0)
                 }
 
@@ -1122,9 +1122,9 @@ extension crate {
 
                 public typealias K = ObjectImplWitness.K
 
-                public typealias _Associated3822_Value = ObjectImplWitness._Associated3822_Value
+                public typealias _Associated3991_Value = ObjectImplWitness._Associated3991_Value
 
-                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3822_Value {
+                public func Keyed_get(_ param0: K) throws(RydshiftMirror.Panic) -> _Associated3991_Value {
                     return try ObjectImplWitness.get(self.value, param0)
                 }
 
@@ -1142,9 +1142,9 @@ extension crate {
 
                 public typealias K = ObjectAssociated0
 
-                public typealias _Associated3822_Value = ObjectAssociated1
+                public typealias _Associated3991_Value = ObjectAssociated1
 
-                public static func _drop_Associated3822_Value(_ param0: _Associated3822_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3991_Value(_ param0: _Associated3991_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop1.drop(param0)
                 }
 
@@ -1235,9 +1235,9 @@ extension crate {
 
             public typealias K = Swift.UInt32
 
-            public typealias _Associated3822_Value = RydshiftMirror.RustString
+            public typealias _Associated3991_Value = RydshiftMirror.RustString
 
-            public static func _drop_Associated3822_Value(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3991_Value(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func get(_ this: crate.held_objects.Table, _ key: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -1283,7 +1283,7 @@ extension crate {
             return try RydshiftMirror.Integer<Swift.UInt64>.add(try Witness1.convert(value), (1 as Swift.UInt64), at: RydshiftMirror.Location(file: "tooling/testground/src/held_objects.rs", line: (224 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func lookup<K, T, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: crate.held_objects.Keyed, DropT: RydshiftMirror.DropGlue>(_ table: T, _ key: K, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness4._Associated3822_Value where Witness2.Value == K, Witness3.Value == K, Witness4.Value == T, Witness4.K == K, DropT.Value == T {
+        public static func lookup<K, T, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, Witness4: crate.held_objects.Keyed, DropT: RydshiftMirror.DropGlue>(_ table: T, _ key: K, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Witness4._Associated3991_Value where Witness2.Value == K, Witness3.Value == K, Witness4.Value == T, Witness4.K == K, DropT.Value == T {
             return try Witness4.get(table, Witness2.copy(key))
         }
 
@@ -3655,6 +3655,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -3677,6 +3681,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -3686,7 +3694,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17591898048307634805, high: 11140944037771661647)
+                return RydshiftMirror.TypeId(low: 7460048715064848433, high: 8334141817086714684)
             }
         }
 
@@ -3699,6 +3707,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -3708,7 +3720,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12099812606080044987, high: 15677371839528272829)
+                return RydshiftMirror.TypeId(low: 16276022996863941216, high: 17393291094813863809)
             }
         }
 
@@ -3721,6 +3733,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -3730,7 +3746,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4133267750730138636, high: 11511946255509230692)
+                return RydshiftMirror.TypeId(low: 5312383054019330336, high: 6690560874691799573)
             }
         }
 
@@ -3743,6 +3759,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -3752,7 +3772,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7753824097241847336, high: 572363931371915607)
+                return RydshiftMirror.TypeId(low: 1830267222663713481, high: 3192864291456453367)
             }
         }
 

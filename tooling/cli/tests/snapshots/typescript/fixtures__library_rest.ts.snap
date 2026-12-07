@@ -1,54 +1,69 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, err, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Discriminant, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/library_rest.rs", 33, 25);
-const panicSite1 = Location.at("tooling/fixtures/src/library_rest.rs", 45, 13);
-const panicSite2 = Location.at("tooling/fixtures/src/library_rest.rs", 51, 28);
-const panicSite3 = Location.at("tooling/fixtures/src/library_rest.rs", 51, 44);
-const panicSite4 = Location.at("tooling/fixtures/src/library_rest.rs", 61, 34);
-const panicSite5 = Location.at("tooling/fixtures/src/library_rest.rs", 73, 38);
-const panicSite6 = Location.at("tooling/fixtures/src/library_rest.rs", 74, 39);
-const panicSite7 = Location.at("tooling/fixtures/src/library_rest.rs", 79, 48);
-const panicSite8 = Location.at("tooling/fixtures/src/library_rest.rs", 80, 49);
-const panicSite9 = Location.at("tooling/fixtures/src/library_rest.rs", 98, 43);
-const panicSite10 = Location.at("tooling/fixtures/src/library_rest.rs", 99, 21);
-const panicSite11 = Location.at("tooling/fixtures/src/library_rest.rs", 143, 12);
-const panicSite12 = Location.at("tooling/fixtures/src/library_rest.rs", 154, 9);
-const panicSite13 = Location.at("tooling/fixtures/src/library_rest.rs", 198, 13);
-const panicSite14 = Location.at("tooling/fixtures/src/library_rest.rs", 248, 9);
-const panicSite15 = Location.at("tooling/fixtures/src/library_rest.rs", 251, 30);
-const panicSite16 = Location.at("tooling/fixtures/src/library_rest.rs", 251, 42);
-const panicSite17 = Location.at("tooling/fixtures/src/library_rest.rs", 322, 13);
-function dropGlue0(value: Rc<RustString>): void {
+import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, err, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, RangeFull, Discriminant, RangeTo, Iter, IterDebug, Location, Bound, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, BorrowErrorType, BorrowMutErrorType, SliceMut, RustStringType, RandomStateType, BuildHasherDefaultType, BoundType, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/library_rest.rs", 35, 25);
+const panicSite1 = Location.at("tooling/fixtures/src/library_rest.rs", 47, 13);
+const panicSite2 = Location.at("tooling/fixtures/src/library_rest.rs", 53, 28);
+const panicSite3 = Location.at("tooling/fixtures/src/library_rest.rs", 53, 44);
+const panicSite4 = Location.at("tooling/fixtures/src/library_rest.rs", 63, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/library_rest.rs", 75, 38);
+const panicSite6 = Location.at("tooling/fixtures/src/library_rest.rs", 76, 39);
+const panicSite7 = Location.at("tooling/fixtures/src/library_rest.rs", 81, 48);
+const panicSite8 = Location.at("tooling/fixtures/src/library_rest.rs", 82, 49);
+const panicSite9 = Location.at("tooling/fixtures/src/library_rest.rs", 100, 43);
+const panicSite10 = Location.at("tooling/fixtures/src/library_rest.rs", 101, 21);
+const panicSite11 = Location.at("tooling/fixtures/src/library_rest.rs", 145, 12);
+const panicSite12 = Location.at("tooling/fixtures/src/library_rest.rs", 148, 11);
+const panicSite13 = Location.at("tooling/fixtures/src/library_rest.rs", 150, 11);
+const panicSite14 = Location.at("tooling/fixtures/src/library_rest.rs", 153, 17);
+const panicSite15 = Location.at("tooling/fixtures/src/library_rest.rs", 155, 16);
+const panicSite16 = Location.at("tooling/fixtures/src/library_rest.rs", 155, 22);
+const panicSite17 = Location.at("tooling/fixtures/src/library_rest.rs", 157, 17);
+const panicSite18 = Location.at("tooling/fixtures/src/library_rest.rs", 160, 44);
+const panicSite19 = Location.at("tooling/fixtures/src/library_rest.rs", 160, 68);
+const panicSite20 = Location.at("tooling/fixtures/src/library_rest.rs", 163, 27);
+const panicSite21 = Location.at("tooling/fixtures/src/library_rest.rs", 169, 18);
+const panicSite22 = Location.at("tooling/fixtures/src/library_rest.rs", 170, 18);
+const panicSite23 = Location.at("tooling/fixtures/src/library_rest.rs", 171, 18);
+const panicSite24 = Location.at("tooling/fixtures/src/library_rest.rs", 184, 9);
+const panicSite25 = Location.at("tooling/fixtures/src/library_rest.rs", 228, 13);
+const panicSite26 = Location.at("tooling/fixtures/src/library_rest.rs", 278, 9);
+const panicSite27 = Location.at("tooling/fixtures/src/library_rest.rs", 281, 30);
+const panicSite28 = Location.at("tooling/fixtures/src/library_rest.rs", 281, 42);
+const panicSite29 = Location.at("tooling/fixtures/src/library_rest.rs", 296, 19);
+const panicSite30 = Location.at("tooling/fixtures/src/library_rest.rs", 382, 12);
+const panicSite31 = Location.at("tooling/fixtures/src/library_rest.rs", 388, 12);
+const panicSite32 = Location.at("tooling/fixtures/src/library_rest.rs", 401, 13);
+function dropGlue0(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: Result<RustString, Rc<RustString>>): void {
+function dropGlue1(value: ResultType<RustStringType, RcType<RustStringType>>): void {
 	if (value.ok) {} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue3(value: Rc<number>): void {
+function dropGlue3(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: Result<number, Rc<number>>): void {
+function dropGlue2(value: ResultType<number, RcType<number>>): void {
 	if (value.ok) {} else {
 		dropGlue3(value.error);
 	}
 }
-function dropGlue4(value: Option<Rc<number>>): void {
+function dropGlue4(value: OptionType<RcType<number>>): void {
 	if (value !== null) {
 		dropGlue3(value);
 	}
 }
-function dropGlue5(value: Result<BorrowRefMut<number>, BorrowMutError>): void {
+function dropGlue5(value: ResultType<BorrowRefMutType<number>, BorrowMutErrorType>): void {
 	if (value.ok) {
 		BorrowRefMut.drop(value.value);
 	} else {}
 }
-function dropGlue6(value: Result<BorrowRef<number>, BorrowError>): void {
+function dropGlue6(value: ResultType<BorrowRefType<number>, BorrowErrorType>): void {
 	if (value.ok) {
 		BorrowRef.drop(value.value);
 	} else {}
@@ -59,19 +74,19 @@ function dropGlue7(value: MaybePanics): void {
 function dropGlue8(value: Loud): void {
 	drop(value);
 }
-function dropGlue9(value: Result<Loud, Loud>): void {
+function dropGlue9(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
 		dropGlue8(value.value);
 	} else {
 		dropGlue8(value.error);
 	}
 }
-function dropGlue10(value: Result<string, Loud>): void {
+function dropGlue10(value: ResultType<string, Loud>): void {
 	if (value.ok) {} else {
 		dropGlue8(value.error);
 	}
 }
-function dropGlue11(value: Option<Loud>): void {
+function dropGlue11(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue8(value);
 	}
@@ -81,12 +96,12 @@ function dropGlue12(value: Loud[]): void {
 		dropGlue8(element);
 	});
 }
-function dropGlue13(value: Option<MaybePanics>): void {
+function dropGlue13(value: OptionType<MaybePanics>): void {
 	if (value !== null) {
 		dropGlue7(value);
 	}
 }
-function dropGlue14(value: Result<MaybePanics, MaybePanics>): void {
+function dropGlue14(value: ResultType<MaybePanics, MaybePanics>): void {
 	if (value.ok) {
 		dropGlue7(value.value);
 	} else {
@@ -99,27 +114,27 @@ function dropGlue15(value: MaybePanics[]): void {
 	});
 }
 function shared(): undefined {
-	const first: Rc<RustString> = Rc.new(RustString.from("rc"));
+	const first: RcType<RustStringType> = Rc.new(RustString.from("rc"));
 	let live = true;
 	{
 		let unwound11 = false;
 		try {
-			const second: Rc<RustString> = Rc.Clone<RustString>().clone(first);
+			const second: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(first);
 			let live2 = true;
 			{
 				let unwound10 = false;
 				try {
 					let v!: Arguments;
 					live = false;
-					const held2: Result<RustString, Rc<RustString>> = Rc.tryUnwrap(first);
+					const held2: ResultType<RustStringType, RcType<RustStringType>> = Rc.tryUnwrap(first);
 					let s!: {
-						"call"(arg0: Rc<RustString>, caller0?: Location, traitCaller?: Location): number | bigint;
+						"call"(arg0: RcType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 					}["call"];
 					let live3 = true;
 					{
 						let unwound2 = false;
 						try {
-							s = (kept: Rc<RustString>): number | bigint => {
+							s = (kept: RcType<RustStringType>): number | bigint => {
 								{
 									let unwound = false;
 									try {
@@ -154,7 +169,7 @@ function shared(): undefined {
 							}
 						}
 					}
-					const args: [Result<RustString, number | bigint>] = [Result.mapErr(held2, s)] satisfies [Result<RustString, number | bigint>];
+					const args: [ResultType<RustStringType, number | bigint>] = [Result.mapErr(held2, s)] satisfies [ResultType<RustStringType, number | bigint>];
 					const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(RustString.Debug, Usize.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
 						arg: 0,
@@ -168,15 +183,15 @@ function shared(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					let tmp!: Result<RustString, Rc<RustString>> | undefined;
+					let tmp!: ResultType<RustStringType, RcType<RustStringType>> | undefined;
 					{
 						let unwound3 = false;
 						try {
 							let v2!: Arguments;
 							live2 = false;
-							const t: Result<RustString, Rc<RustString>> = Rc.tryUnwrap(second);
+							const t: ResultType<RustStringType, RcType<RustStringType>> = Rc.tryUnwrap(second);
 							tmp = t;
-							const args3: [Result<RustString, Rc<RustString>>] = [t] satisfies [Result<RustString, Rc<RustString>>];
+							const args3: [ResultType<RustStringType, RcType<RustStringType>>] = [t] satisfies [ResultType<RustStringType, RcType<RustStringType>>];
 							const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(RustString.Debug, Rc.Debug(RustString.Debug)).fmt)] satisfies Argument[];
 							v2 = Fmt.compose(["", "\n"], args4, [{
 								arg: 0,
@@ -206,14 +221,14 @@ function shared(): undefined {
 							}
 						}
 					}
-					let tmp2!: Result<number, Rc<number>> | undefined;
+					let tmp2!: ResultType<number, RcType<number>> | undefined;
 					{
 						let unwound4 = false;
 						try {
 							let v3!: Arguments;
-							const t2: Result<number, Rc<number>> = Rc.tryUnwrap(Rc.new(5));
+							const t2: ResultType<number, RcType<number>> = Rc.tryUnwrap(Rc.new(5));
 							tmp2 = t2;
-							const args5: [Result<number, Rc<number>>] = [t2] satisfies [Result<number, Rc<number>>];
+							const args5: [ResultType<number, RcType<number>>] = [t2] satisfies [ResultType<number, RcType<number>>];
 							const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U8.Debug, Rc.Debug(U8.Debug)).fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
@@ -243,18 +258,18 @@ function shared(): undefined {
 							}
 						}
 					}
-					const never_: Weak<number> = Weak.new() satisfies Weak<number>;
+					const never_: WeakType<number> = Weak.new() satisfies WeakType<number>;
 					{
 						let unwound9 = false;
 						try {
-							let tmp3!: Option<Rc<number>> | undefined;
+							let tmp3!: OptionType<RcType<number>> | undefined;
 							{
 								let unwound5 = false;
 								try {
 									let v4!: Arguments;
-									const t3: Option<Rc<number>> = Weak.upgrade(never_);
+									const t3: OptionType<RcType<number>> = Weak.upgrade(never_);
 									tmp3 = t3;
-									const args7: [Option<Rc<number>>] = [t3] satisfies [Option<Rc<number>>];
+									const args7: [OptionType<RcType<number>>] = [t3] satisfies [OptionType<RcType<number>>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Rc.Debug(U8.Debug)).fmt)] satisfies Argument[];
 									v4 = Fmt.compose(["", "\n"], args8, [{
 										arg: 0,
@@ -284,16 +299,16 @@ function shared(): undefined {
 									}
 								}
 							}
-							const held3: Rc<number> = Rc.new(1);
+							const held3: RcType<number> = Rc.new(1);
 							let live4 = true;
 							{
 								let unwound8 = false;
 								try {
-									const weak: Weak<number> = Rc.downgrade(held3);
+									const weak: WeakType<number> = Rc.downgrade(held3);
 									{
 										let unwound7 = false;
 										try {
-											const again: Weak<number> = Rc.downgrade(held3);
+											const again: WeakType<number> = Rc.downgrade(held3);
 											{
 												let unwound6 = false;
 												try {
@@ -444,22 +459,22 @@ function shared(): undefined {
 	}
 }
 function cells(): undefined {
-	const cell2: RefCell<number> = RefCell.new(1);
-	const held2: BorrowRefMut<number> = RefCell.borrowMut(cell2, panicSite0);
+	const cell2: RefCellType<number> = RefCell.new(1);
+	const held2: BorrowRefMutType<number> = RefCell.borrowMut(cell2, panicSite0);
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			let tmp!: Result<BorrowRef<number>, BorrowError> | undefined;
-			let tmp2!: Result<BorrowRefMut<number>, BorrowMutError> | undefined;
+			let tmp!: ResultType<BorrowRefType<number>, BorrowErrorType> | undefined;
+			let tmp2!: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> | undefined;
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
+					const t: ResultType<BorrowRefType<number>, BorrowErrorType> = RefCell.tryBorrow(cell2);
 					tmp = t;
 					const s: boolean = Result.isErr(t);
-					const t2: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
+					const t2: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> = RefCell.tryBorrowMut(cell2);
 					tmp2 = t2;
 					const args: [boolean, boolean] = [s, Result.isErr(t2)] satisfies [boolean, boolean];
 					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
@@ -554,15 +569,15 @@ function cells(): undefined {
 		}
 	}
 	let v2!: Arguments;
-	const held3: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
+	const held3: ResultType<BorrowRefType<number>, BorrowErrorType> = RefCell.tryBorrow(cell2);
 	let s2!: {
-		"call"(arg0: BorrowRef<number>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: BorrowRefType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live2 = true;
 	{
 		let unwound4 = false;
 		try {
-			s2 = (value: BorrowRef<number>): number => {
+			s2 = (value: BorrowRefType<number>): number => {
 				{
 					let unwound3 = false;
 					try {
@@ -597,7 +612,7 @@ function cells(): undefined {
 			}
 		}
 	}
-	const args3: [Result<number, BorrowError>] = [Result.map(held3, s2)] satisfies [Result<number, BorrowError>];
+	const args3: [ResultType<number, BorrowErrorType>] = [Result.map(held3, s2)] satisfies [ResultType<number, BorrowErrorType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U8.Debug, BorrowError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -612,15 +627,15 @@ function cells(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const held4: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
+	const held4: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> = RefCell.tryBorrowMut(cell2);
 	let s3!: {
-		"call"(arg0: BorrowRefMut<number>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: BorrowRefMutType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live3 = true;
 	{
 		let unwound6 = false;
 		try {
-			s3 = (value2: BorrowRefMut<number>): number => {
+			s3 = (value2: BorrowRefMutType<number>): number => {
 				{
 					let unwound5 = false;
 					try {
@@ -656,7 +671,7 @@ function cells(): undefined {
 			}
 		}
 	}
-	const args5: [Result<number, BorrowMutError>] = [Result.map(held4, s3)] satisfies [Result<number, BorrowMutError>];
+	const args5: [ResultType<number, BorrowMutErrorType>] = [Result.map(held4, s3)] satisfies [ResultType<number, BorrowMutErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U8.Debug, BorrowMutError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -670,20 +685,20 @@ function cells(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const other: RefCell<number> = RefCell.new(9);
+	const other: RefCellType<number> = RefCell.new(9);
 	RefCell.swap(cell2, other);
-	let tmp3!: BorrowRef<number> | undefined;
-	let tmp4!: BorrowRef<number> | undefined;
+	let tmp3!: BorrowRefType<number> | undefined;
+	let tmp4!: BorrowRefType<number> | undefined;
 	{
 		let unwound7 = false;
 		try {
 			let v4!: Arguments;
-			const t3: BorrowRef<number> = RefCell.borrow(cell2, panicSite2);
+			const t3: BorrowRefType<number> = RefCell.borrow(cell2, panicSite2);
 			tmp3 = t3;
-			const s4: BorrowRef<number> = t3;
-			const t4: BorrowRef<number> = RefCell.borrow(other, panicSite3);
+			const s4: BorrowRefType<number> = t3;
+			const t4: BorrowRefType<number> = RefCell.borrow(other, panicSite3);
 			tmp4 = t4;
-			const args7: [BorrowRef<number>, BorrowRef<number>] = [s4, t4] satisfies [BorrowRef<number>, BorrowRef<number>];
+			const args7: [BorrowRefType<number>, BorrowRefType<number>] = [s4, t4] satisfies [BorrowRefType<number>, BorrowRefType<number>];
 			const args8: Argument[] = [Fmt.arg(args7[0], BorrowRef.Display(U8.Display).fmt), Fmt.arg(args7[1], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
 			v4 = Fmt.compose([
 				"",
@@ -760,7 +775,7 @@ function cells(): undefined {
 	return;
 }
 function optionsAndResults(): undefined {
-	const some2: Option<number> = some(4);
+	const some2: OptionType<number> = some(4);
 	let v!: Arguments;
 	let v2!: number;
 	v2 = Option.unwrapUnchecked(some2, panicSite4);
@@ -779,7 +794,7 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v);
 	let v3!: Arguments;
-	const args5: [Option<number>] = [Option.inspect(some2, (value: number): undefined => {
+	const args5: [OptionType<number>] = [Option.inspect(some2, (value: number): undefined => {
 		let v4!: Arguments;
 		const args3: [number] = [value] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -796,7 +811,7 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v4);
 		return;
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -811,7 +826,7 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v3);
 	let v5!: Arguments;
-	const args7: [Option<string>, Option<string>] = [Option.and(some2, some("b")), Option.and(null, some("b"))] satisfies [Option<string>, Option<string>];
+	const args7: [OptionType<string>, OptionType<string>] = [Option.and(some2, some("b")), Option.and(null, some("b"))] satisfies [OptionType<string>, OptionType<string>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -839,12 +854,12 @@ function optionsAndResults(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const ok2: Result<number, RustString> = ok(3);
-	const err2: Result<number, RustString> = err(RustString.from("no"));
+	const ok2: ResultType<number, RustStringType> = ok(3);
+	const err2: ResultType<number, RustStringType> = err(RustString.from("no"));
 	let v6!: Arguments;
 	const args9: [boolean, boolean] = [Result.isOkAnd(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value2: number): boolean => {
 		return value2 > 2;
-	}), Result.isErrAnd(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error: RustString): boolean => {
+	}), Result.isErrAnd(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error: RustStringType): boolean => {
 		return IntegerCrossing.wideHybrid(RustString.len(error)) === 2;
 	})] satisfies [boolean, boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
@@ -908,8 +923,8 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v7);
 	const length: {
-		"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = (error2: RustString): number => {
+		"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (error2: RustStringType): number => {
 		return Result.unwrapOr(U8.tryCast(IntegerCrossing.wideHybrid(RustString.len(error2)), "usize"), 255);
 	};
 	let v8!: Arguments;
@@ -946,7 +961,7 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args19: [Result<number, RustString>] = [Result.inspectErr(Result.inspect(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value7: number): undefined => {
+	const args19: [ResultType<number, RustStringType>] = [Result.inspectErr(Result.inspect(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value7: number): undefined => {
 		let v10!: Arguments;
 		const args15: [number] = [value7] satisfies [number];
 		const args16: Argument[] = [Fmt.arg(args15[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -963,9 +978,9 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v10);
 		return;
-	}), (error3: RustString): undefined => {
+	}), (error3: RustStringType): undefined => {
 		let v11!: Arguments;
-		const args17: [RustString] = [error3] satisfies [RustString];
+		const args17: [RustStringType] = [error3] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v11 = Fmt.compose(["err ", "\n"], args18, [{
 			arg: 0,
@@ -980,7 +995,7 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v11);
 		return;
-	})] satisfies [Result<number, RustString>];
+	})] satisfies [ResultType<number, RustStringType>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -995,9 +1010,9 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v9);
 	let v12!: Arguments;
-	const args23: [Result<number, RustString>] = [Result.inspectErr(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error4: RustString): undefined => {
+	const args23: [ResultType<number, RustStringType>] = [Result.inspectErr(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error4: RustStringType): undefined => {
 		let v13!: Arguments;
-		const args21: [RustString] = [error4] satisfies [RustString];
+		const args21: [RustStringType] = [error4] satisfies [RustStringType];
 		const args22: Argument[] = [Fmt.arg(args21[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v13 = Fmt.compose(["err ", "\n"], args22, [{
 			arg: 0,
@@ -1012,7 +1027,7 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v13);
 		return;
-	})] satisfies [Result<number, RustString>];
+	})] satisfies [ResultType<number, RustStringType>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -1027,7 +1042,7 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v12);
 	let v14!: Arguments;
-	const args25: [Result<string, RustString>, Result<number, number>] = [Result.and(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), ok("x")), Result.or(Result.Clone(U8.Clone, RustString.Clone).clone(err2), ok(1))] satisfies [Result<string, RustString>, Result<number, number>];
+	const args25: [ResultType<string, RustStringType>, ResultType<number, number>] = [Result.and(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), ok("x")), Result.or(Result.Clone(U8.Clone, RustString.Clone).clone(err2), ok(1))] satisfies [ResultType<string, RustStringType>, ResultType<number, number>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(Str.Debug, RustString.Debug).fmt), Fmt.arg(args25[1], Result.Debug(U8.Debug, U8.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",
@@ -1059,9 +1074,9 @@ function optionsAndResults(): undefined {
 	let v16!: number;
 	v16 = Result.unwrapUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), panicSite9);
 	const s: number = v16;
-	let v17!: RustString;
+	let v17!: RustStringType;
 	v17 = Result.unwrapErrUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(err2), panicSite10);
-	const args27: [number, RustString] = [s, v17] satisfies [number, RustString];
+	const args27: [number, RustStringType] = [s, v17] satisfies [number, RustStringType];
 	const args28: Argument[] = [Fmt.arg(args27[0], U8.Display.fmt), Fmt.arg(args27[1], RustString.Display.fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -1089,9 +1104,9 @@ function optionsAndResults(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const nested: Result<Result<number, RustString>, RustString> = ok(ok(2));
+	const nested: ResultType<ResultType<number, RustStringType>, RustStringType> = ok(ok(2));
 	let v18!: Arguments;
-	const args29: [Result<number, RustString>] = [Result.flatten(nested)] satisfies [Result<number, RustString>];
+	const args29: [ResultType<number, RustStringType>] = [Result.flatten(nested)] satisfies [ResultType<number, RustStringType>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -1120,6 +1135,7 @@ function text(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1190,7 +1206,7 @@ function text(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<string>, Option<string>] = [Str.stripCircumfix("[x]", "[", "]"), Str.stripCircumfix("x]", "[", "]")] satisfies [Option<string>, Option<string>];
+	const args5: [OptionType<string>, OptionType<string>] = [Str.stripCircumfix("[x]", "[", "]"), Str.stripCircumfix("x]", "[", "]")] satisfies [OptionType<string>, OptionType<string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1278,7 +1294,7 @@ function text(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [RustString.collectChars(Char.escapeDebug("\n"))] satisfies [RustString];
+	const args11: [RustStringType] = [RustString.collectChars(Char.escapeDebug("\n"))] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1295,8 +1311,8 @@ function text(): undefined {
 	return;
 }
 function hashers(): undefined {
-	const _state: RandomState = RandomState.new();
-	const _default: BuildHasherDefault = BuildHasherDefault.new() satisfies BuildHasherDefault;
+	const _state: RandomStateType = RandomState.new();
+	const _default: BuildHasherDefaultType = BuildHasherDefault.new() satisfies BuildHasherDefaultType;
 	print(Fmt.compose(["hashers\n"], [], []));
 	return;
 }
@@ -1326,27 +1342,144 @@ function slices(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const from: number[] = Vec.made(Vec.from([4, 5] satisfies number[]), {
-		size: 1,
-		align: 1,
+	let moved: number[] = [
+		1,
+		2,
+		3,
+		4,
+		5
+	] satisfies number[];
+	const slice2: number[] = moved;
+	Vec.copyWithin(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(0), panicSite12);
+	let v2!: Arguments;
+	const args3: [number[]] = [moved] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const slice3: number[] = moved;
+	Vec.copyWithin(Vec.sliceMut(slice3, 0, Vec.len(slice3)), IntegerCrossing.range(RangeTo.new(2), (crossed2) => {
+		return IntegerCrossing.narrowHybrid(crossed2);
+	}), IntegerCrossing.narrowHybrid(3), panicSite13);
+	let v3!: Arguments;
+	const args5: [number[]] = [moved] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let overlapping: number[] = Vec.made([
+		1,
+		2,
+		3,
+		4,
+		5,
+		6
+	] satisfies number[], {
+		size: 4,
+		align: 4,
 		copy: true,
 		freeze: true,
-		name: "u8",
+		dropFree: true,
+		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v2!: Arguments;
-	const args3: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len([
-		1,
-		2,
-		3
-	] satisfies number[])), from] satisfies [number | bigint, number[]];
-	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
-	v2 = Fmt.compose([
+	Vec.copyWithin(overlapping, IntegerCrossing.range(RangeInclusive.new<number | bigint>(0, 2, Usize), (crossed3) => {
+		return IntegerCrossing.narrowHybrid(crossed3);
+	}), IntegerCrossing.narrowHybrid(2), panicSite14);
+	let v4!: Arguments;
+	const args7: [number[]] = [overlapping] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	Vec.copyWithin(Vec.indexMutRange(overlapping, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite15), IntegerCrossing.range(RangeFrom.new<number | bigint>(3, Usize.MAX), (crossed4) => {
+		return IntegerCrossing.narrowHybrid(crossed4);
+	}), IntegerCrossing.narrowHybrid(0), panicSite16);
+	let v5!: Arguments;
+	const args9: [number[]] = [overlapping] satisfies [number[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const s2: number[] | SliceMut<number> = overlapping;
+	const variant: BoundType<number | bigint> = {
+		tag: "Excluded",
+		0: 0
+	};
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
+		tag: "Included",
+		0: 2
+	};
+	Vec.copyWithin(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), IntegerCrossing.narrowHybrid(4), panicSite17);
+	let v6!: Arguments;
+	const args11: [number[]] = [overlapping] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let third!: number;
+	let middle!: number[] | SliceMut<number>;
+	let v7!: [number, number[] | SliceMut<number>];
+	v7 = [Option.unwrapUnchecked(Vec.get(moved, 2), panicSite18), Option.unwrapUnchecked(Vec.getRange(moved, Range.new<number | bigint>(1, 3)), panicSite19)] satisfies [number, number[] | SliceMut<number>];
+	let patternValue: [number, number[] | SliceMut<number>] = v7;
+	true && (third = patternValue[0], true) && (middle = patternValue[1], true);
+	let v8!: Arguments;
+	const args13: [number, number[] | SliceMut<number>] = [third, middle] satisfies [number, number[] | SliceMut<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt), Fmt.arg(args13[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args4, [{
+	], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1367,12 +1500,136 @@ function slices(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v2);
+	print(v8);
+	Option.unwrapUnchecked(Vec.getMut(overlapping, 0), panicSite20).v = 9;
+	let v9!: Arguments;
+	const args15: [number[]] = [overlapping] satisfies [number[]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const text2: string = "añb✓c";
+	let head!: string;
+	let tail!: string;
+	let whole!: string;
+	let v10!: [string, string, string];
+	v10 = [
+		Option.unwrapUnchecked(Str.getRange(text2, RangeTo.new(3)), panicSite21),
+		Option.unwrapUnchecked(Str.getRange(text2, RangeFrom.new<number | bigint>(3, Usize.MAX)), panicSite22),
+		Option.unwrapUnchecked(Str.getRange(text2, RangeFull.new()), panicSite23)
+	] satisfies [string, string, string];
+	let patternValue2: [string, string, string] = v10;
+	true && (head = patternValue2[0], true) && (tail = patternValue2[1], true) && (whole = patternValue2[2], true);
+	let v11!: Arguments;
+	const args17: [string, string, string] = [
+		head,
+		tail,
+		whole
+	] satisfies [string, string, string];
+	const args18: Argument[] = [
+		Fmt.arg(args17[0], Str.Display.fmt),
+		Fmt.arg(args17[1], Str.Display.fmt),
+		Fmt.arg(args17[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args18, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	const from: number[] = Vec.made(Vec.from([4, 5] satisfies number[]), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v12!: Arguments;
+	const args19: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len([
+		1,
+		2,
+		3
+	] satisfies number[])), from] satisfies [number | bigint, number[]];
+	const args20: Argument[] = [Fmt.arg(args19[1], Vec.Debug(U8.Debug).fmt), Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
 	let left: number[] = Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1382,31 +1639,32 @@ function slices(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.append(left, right);
-	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>, number[], number[]] = [
+	let v13!: Arguments;
+	const args21: [OptionType<number>, OptionType<number>, number[], number[]] = [
 		Vec.first(left),
 		Vec.last(left),
 		left,
 		right
-	] satisfies [Option<number>, Option<number>, number[], number[]];
-	const args6: Argument[] = [
-		Fmt.arg(args5[2], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args5[3], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
-		Fmt.arg(args5[1], Option.Debug(I32.Debug).fmt)
+	] satisfies [OptionType<number>, OptionType<number>, number[], number[]];
+	const args22: Argument[] = [
+		Fmt.arg(args21[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[3], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt),
+		Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt)
 	] satisfies Argument[];
-	v3 = Fmt.compose([
+	v13 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args6, [
+	], args22, [
 		{
 			arg: 0,
 			fill: " ",
@@ -1452,21 +1710,21 @@ function slices(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v3);
+	print(v13);
 	let counter: number = 0;
 	const repeat2: number = 0;
 	let filled: number[] = Array.from({ length: 4 }, () => {
 		return repeat2;
 	});
-	const slice2: number[] = filled;
-	Vec.fillWith(Vec.sliceMut(slice2, 0, Vec.len(slice2)), (): number => {
-		counter = I32.add(counter, 1, panicSite12);
+	const slice4: number[] = filled;
+	Vec.fillWith(Vec.sliceMut(slice4, 0, Vec.len(slice4)), (): number => {
+		counter = I32.add(counter, 1, panicSite24);
 		return counter;
 	});
-	let v4!: Arguments;
-	const args7: [number[]] = [filled] satisfies [number[]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["", "\n"], args8, [{
+	let v14!: Arguments;
+	const args23: [number[]] = [filled] satisfies [number[]];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -1477,32 +1735,32 @@ function slices(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v4);
+	print(v14);
 	let rotated: number[] = [
 		1,
 		2,
 		3,
 		4
 	] satisfies number[];
-	const slice3: number[] = rotated;
-	Vec.rotateRight(Vec.sliceMut(slice3, 0, Vec.len(slice3)), IntegerCrossing.narrowHybrid(1));
-	let v5!: Arguments;
-	const args9: [Option<[number, number[] | SliceMut<number>]>, Option<[number, number[] | SliceMut<number>]>, number[]] = [
+	const slice5: number[] = rotated;
+	Vec.rotateRight(Vec.sliceMut(slice5, 0, Vec.len(slice5)), IntegerCrossing.narrowHybrid(1));
+	let v15!: Arguments;
+	const args25: [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[]] = [
 		Vec.splitFirst(rotated),
 		Vec.splitLast(rotated),
 		rotated
-	] satisfies [Option<[number, number[] | SliceMut<number>]>, Option<[number, number[] | SliceMut<number>]>, number[]];
-	const args10: Argument[] = [
-		Fmt.arg(args9[2], Vec.Debug(I32.Debug).fmt),
-		Fmt.arg(args9[0], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt),
-		Fmt.arg(args9[1], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt)
+	] satisfies [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[]];
+	const args26: Argument[] = [
+		Fmt.arg(args25[2], Vec.Debug(I32.Debug).fmt),
+		Fmt.arg(args25[0], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt),
+		Fmt.arg(args25[1], Option.Debug(Tuple.Debug<[number, number[] | SliceMut<number>]>([I32.Debug, Vec.Debug(I32.Debug)])).fmt)
 	] satisfies Argument[];
-	v5 = Fmt.compose([
+	v15 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		"\n"
-	], args10, [
+	], args26, [
 		{
 			arg: 0,
 			fill: " ",
@@ -1537,7 +1795,7 @@ function slices(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v5);
+	print(v15);
 	return;
 }
 type Loud = {
@@ -1610,10 +1868,10 @@ export function drop_2(self: MaybePanics): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite13);
+		panicArguments(v2, panicSite25);
 	}
 }
-function held(value: MaybePanics): Option<MaybePanics> {
+function held(value: MaybePanics): OptionType<MaybePanics> {
 	let live = true;
 	{
 		let unwound = false;
@@ -1637,7 +1895,7 @@ function held(value: MaybePanics): Option<MaybePanics> {
 		}
 	}
 }
-function succeeded(value: MaybePanics): Result<MaybePanics, MaybePanics> {
+function succeeded(value: MaybePanics): ResultType<MaybePanics, MaybePanics> {
 	let live = true;
 	{
 		let unwound = false;
@@ -1661,7 +1919,7 @@ function succeeded(value: MaybePanics): Result<MaybePanics, MaybePanics> {
 		}
 	}
 }
-function failed(error: MaybePanics): Result<MaybePanics, MaybePanics> {
+function failed(error: MaybePanics): ResultType<MaybePanics, MaybePanics> {
 	let live = true;
 	{
 		let unwound = false;
@@ -1685,15 +1943,15 @@ function failed(error: MaybePanics): Result<MaybePanics, MaybePanics> {
 		}
 	}
 }
-function named(result: Result<Loud, Loud>): Result<string, string> {
+function named(result: ResultType<Loud, Loud>): ResultType<string, string> {
 	let live = true;
 	{
 		let unwound5 = false;
 		try {
 			live = false;
-			const held2: Result<Loud, Loud> = result;
+			const held2: ResultType<Loud, Loud> = result;
 			let s!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 			}["call"];
 			let live2 = true;
 			{
@@ -1734,9 +1992,9 @@ function named(result: Result<Loud, Loud>): Result<string, string> {
 					}
 				}
 			}
-			const held3: Result<string, Loud> = Result.map(held2, s);
+			const held3: ResultType<string, Loud> = Result.map(held2, s);
 			let s2!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 			}["call"];
 			let live3 = true;
 			{
@@ -1797,8 +2055,8 @@ function named(result: Result<Loud, Loud>): Result<string, string> {
 }
 function dropping(): undefined {
 	let v!: Arguments;
-	const held2: Option<Loud> = some({ 0: "a" } satisfies Loud);
-	let s!: Option<Loud>;
+	const held2: OptionType<Loud> = some({ 0: "a" } satisfies Loud);
+	let s!: OptionType<Loud>;
 	let live = true;
 	{
 		let unwound = false;
@@ -1821,9 +2079,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand: Option<Loud> = held2;
-	const operand2: Option<Loud> = s;
-	let v2!: Option<Loud>;
+	const operand: OptionType<Loud> = held2;
+	const operand2: OptionType<Loud> = s;
+	let v2!: OptionType<Loud>;
 	{
 		let unwound2 = false;
 		try {
@@ -1848,9 +2106,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const held3: Option<Loud> = v2;
+	const held3: OptionType<Loud> = v2;
 	let s2!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live2 = true;
 	{
@@ -1891,7 +2149,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args: [Option<string>] = [Option.map(held3, s2)] satisfies [Option<string>];
+	const args: [OptionType<string>] = [Option.map(held3, s2)] satisfies [OptionType<string>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1906,8 +2164,8 @@ function dropping(): undefined {
 	}]);
 	print(v);
 	let v3!: Arguments;
-	const held4: Option<Loud> = null;
-	let s3!: Option<Loud>;
+	const held4: OptionType<Loud> = null;
+	let s3!: OptionType<Loud>;
 	let live3 = true;
 	{
 		let unwound5 = false;
@@ -1930,9 +2188,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand3: Option<Loud> = held4;
-	const operand4: Option<Loud> = s3;
-	let v4!: Option<Loud>;
+	const operand3: OptionType<Loud> = held4;
+	const operand4: OptionType<Loud> = s3;
+	let v4!: OptionType<Loud>;
 	{
 		let unwound6 = false;
 		try {
@@ -1957,9 +2215,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const held5: Option<Loud> = v4;
+	const held5: OptionType<Loud> = v4;
 	let s4!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live4 = true;
 	{
@@ -2000,7 +2258,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args3: [Option<string>] = [Option.map(held5, s4)] satisfies [Option<string>];
+	const args3: [OptionType<string>] = [Option.map(held5, s4)] satisfies [OptionType<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -2014,15 +2272,15 @@ function dropping(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const ok2: Result<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
+	const ok2: ResultType<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
 	let live5 = true;
 	{
 		let unwound42 = false;
 		try {
 			let v5!: Arguments;
 			live5 = false;
-			const held6: Result<Loud, Loud> = ok2;
-			let s5!: Result<Loud, Loud>;
+			const held6: ResultType<Loud, Loud> = ok2;
+			let s5!: ResultType<Loud, Loud>;
 			let live6 = true;
 			{
 				let unwound9 = false;
@@ -2045,9 +2303,9 @@ function dropping(): undefined {
 					}
 				}
 			}
-			const operand5: Result<Loud, Loud> = held6;
-			const operand6: Result<Loud, Loud> = s5;
-			let v6!: Result<Loud, Loud>;
+			const operand5: ResultType<Loud, Loud> = held6;
+			const operand6: ResultType<Loud, Loud> = s5;
+			let v6!: ResultType<Loud, Loud>;
 			{
 				let unwound10 = false;
 				try {
@@ -2072,7 +2330,7 @@ function dropping(): undefined {
 					}
 				}
 			}
-			const args5: [Result<string, string>] = [named(v6)] satisfies [Result<string, string>];
+			const args5: [ResultType<string, string>] = [named(v6)] satisfies [ResultType<string, string>];
 			const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 			v5 = Fmt.compose(["", "\n"], args6, [{
 				arg: 0,
@@ -2086,15 +2344,15 @@ function dropping(): undefined {
 				debugHex: null
 			}]);
 			print(v5);
-			const err2: Result<Loud, Loud> = err({ 0: "err" } satisfies Loud);
+			const err2: ResultType<Loud, Loud> = err({ 0: "err" } satisfies Loud);
 			let live7 = true;
 			{
 				let unwound41 = false;
 				try {
 					let v7!: Arguments;
 					live7 = false;
-					const held7: Result<Loud, Loud> = err2;
-					let s6!: Result<Loud, Loud>;
+					const held7: ResultType<Loud, Loud> = err2;
+					let s6!: ResultType<Loud, Loud>;
 					let live8 = true;
 					{
 						let unwound11 = false;
@@ -2117,9 +2375,9 @@ function dropping(): undefined {
 							}
 						}
 					}
-					const operand7: Result<Loud, Loud> = held7;
-					const operand8: Result<Loud, Loud> = s6;
-					let v8!: Result<Loud, Loud>;
+					const operand7: ResultType<Loud, Loud> = held7;
+					const operand8: ResultType<Loud, Loud> = s6;
+					let v8!: ResultType<Loud, Loud>;
 					{
 						let unwound12 = false;
 						try {
@@ -2144,7 +2402,7 @@ function dropping(): undefined {
 							}
 						}
 					}
-					const args7: [Result<string, string>] = [named(v8)] satisfies [Result<string, string>];
+					const args7: [ResultType<string, string>] = [named(v8)] satisfies [ResultType<string, string>];
 					const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["", "\n"], args8, [{
 						arg: 0,
@@ -2158,15 +2416,15 @@ function dropping(): undefined {
 						debugHex: null
 					}]);
 					print(v7);
-					const ok3: Result<Loud, Loud> = ok({ 0: "kept" } satisfies Loud);
+					const ok3: ResultType<Loud, Loud> = ok({ 0: "kept" } satisfies Loud);
 					let live9 = true;
 					{
 						let unwound40 = false;
 						try {
 							let v9!: Arguments;
 							live9 = false;
-							const held8: Result<Loud, Loud> = ok3;
-							let s7!: Result<Loud, Loud>;
+							const held8: ResultType<Loud, Loud> = ok3;
+							let s7!: ResultType<Loud, Loud>;
 							let live10 = true;
 							{
 								let unwound13 = false;
@@ -2189,9 +2447,9 @@ function dropping(): undefined {
 									}
 								}
 							}
-							const operand9: Result<Loud, Loud> = held8;
-							const operand10: Result<Loud, Loud> = s7;
-							let v10!: Result<Loud, Loud>;
+							const operand9: ResultType<Loud, Loud> = held8;
+							const operand10: ResultType<Loud, Loud> = s7;
+							let v10!: ResultType<Loud, Loud>;
 							{
 								let unwound14 = false;
 								try {
@@ -2216,7 +2474,7 @@ function dropping(): undefined {
 									}
 								}
 							}
-							const args9: [Result<string, string>] = [named(v10)] satisfies [Result<string, string>];
+							const args9: [ResultType<string, string>] = [named(v10)] satisfies [ResultType<string, string>];
 							const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 							v9 = Fmt.compose(["", "\n"], args10, [{
 								arg: 0,
@@ -2230,15 +2488,15 @@ function dropping(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							const err3: Result<Loud, Loud> = err({ 0: "first" } satisfies Loud);
+							const err3: ResultType<Loud, Loud> = err({ 0: "first" } satisfies Loud);
 							let live11 = true;
 							{
 								let unwound39 = false;
 								try {
 									let v11!: Arguments;
 									live11 = false;
-									const held9: Result<Loud, Loud> = err3;
-									let s8!: Result<Loud, Loud>;
+									const held9: ResultType<Loud, Loud> = err3;
+									let s8!: ResultType<Loud, Loud>;
 									let live12 = true;
 									{
 										let unwound15 = false;
@@ -2261,9 +2519,9 @@ function dropping(): undefined {
 											}
 										}
 									}
-									const operand11: Result<Loud, Loud> = held9;
-									const operand12: Result<Loud, Loud> = s8;
-									let v12!: Result<Loud, Loud>;
+									const operand11: ResultType<Loud, Loud> = held9;
+									const operand12: ResultType<Loud, Loud> = s8;
+									let v12!: ResultType<Loud, Loud>;
 									{
 										let unwound16 = false;
 										try {
@@ -2288,7 +2546,7 @@ function dropping(): undefined {
 											}
 										}
 									}
-									const args11: [Result<string, string>] = [named(v12)] satisfies [Result<string, string>];
+									const args11: [ResultType<string, string>] = [named(v12)] satisfies [ResultType<string, string>];
 									const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 									v11 = Fmt.compose(["", "\n"], args12, [{
 										arg: 0,
@@ -2302,7 +2560,7 @@ function dropping(): undefined {
 										debugHex: null
 									}]);
 									print(v11);
-									const ok4: Result<Loud, Loud> = ok({ 0: "mapped" } satisfies Loud);
+									const ok4: ResultType<Loud, Loud> = ok({ 0: "mapped" } satisfies Loud);
 									let live13 = true;
 									{
 										let unwound38 = false;
@@ -2313,10 +2571,10 @@ function dropping(): undefined {
 												try {
 													let v13!: Arguments;
 													live13 = false;
-													const held11: Result<Loud, Loud> = ok4;
+													const held11: ResultType<Loud, Loud> = ok4;
 													let s10!: Loud;
 													let s11!: {
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 													}["call"];
 													let live16 = true;
 													{
@@ -2324,7 +2582,7 @@ function dropping(): undefined {
 														try {
 															const held10: Loud = { 0: "fallback" } satisfies Loud;
 															let s9!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"];
 															let live15 = true;
 															{
@@ -2390,10 +2648,10 @@ function dropping(): undefined {
 															}
 														}
 													}
-													const operand13: Result<Loud, Loud> = held11;
+													const operand13: ResultType<Loud, Loud> = held11;
 													const operand14: Loud = s10;
 													const operand15: {
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 													}["call"] = s11;
 													let v14!: Loud;
 													{
@@ -2452,7 +2710,7 @@ function dropping(): undefined {
 													}
 												}
 											}
-											const err4: Result<Loud, Loud> = err({ 0: "failed" } satisfies Loud);
+											const err4: ResultType<Loud, Loud> = err({ 0: "failed" } satisfies Loud);
 											let live17 = true;
 											{
 												let unwound37 = false;
@@ -2463,10 +2721,10 @@ function dropping(): undefined {
 														try {
 															let v15!: Arguments;
 															live17 = false;
-															const held13: Result<Loud, Loud> = err4;
+															const held13: ResultType<Loud, Loud> = err4;
 															let s13!: Loud;
 															let s14!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"];
 															let live20 = true;
 															{
@@ -2474,7 +2732,7 @@ function dropping(): undefined {
 																try {
 																	const held12: Loud = { 0: "fallen back" } satisfies Loud;
 																	let s12!: {
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 																	}["call"];
 																	let live19 = true;
 																	{
@@ -2540,10 +2798,10 @@ function dropping(): undefined {
 																	}
 																}
 															}
-															const operand16: Result<Loud, Loud> = held13;
+															const operand16: ResultType<Loud, Loud> = held13;
 															const operand17: Loud = s13;
 															const operand18: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"] = s14;
 															let v16!: Loud;
 															{
@@ -2602,16 +2860,16 @@ function dropping(): undefined {
 															}
 														}
 													}
-													const err5: Result<Loud, Loud> = err({ 0: "tested" } satisfies Loud);
+													const err5: ResultType<Loud, Loud> = err({ 0: "tested" } satisfies Loud);
 													let live21 = true;
 													{
 														let unwound36 = false;
 														try {
 															let v17!: Arguments;
 															live21 = false;
-															const held14: Result<Loud, Loud> = err5;
+															const held14: ResultType<Loud, Loud> = err5;
 															let s15!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"];
 															let live22 = true;
 															{
@@ -2652,9 +2910,9 @@ function dropping(): undefined {
 																	}
 																}
 															}
-															const operand19: Result<Loud, Loud> = held14;
+															const operand19: ResultType<Loud, Loud> = held14;
 															const operand20: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"] = s15;
 															let v18!: boolean;
 															{
@@ -2691,16 +2949,16 @@ function dropping(): undefined {
 																debugHex: null
 															}]);
 															print(v17);
-															const ok5: Result<Loud, Loud> = ok({ 0: "checked" } satisfies Loud);
+															const ok5: ResultType<Loud, Loud> = ok({ 0: "checked" } satisfies Loud);
 															let live23 = true;
 															{
 																let unwound35 = false;
 																try {
 																	let v19!: Arguments;
 																	live23 = false;
-																	const held15: Result<Loud, Loud> = ok5;
+																	const held15: ResultType<Loud, Loud> = ok5;
 																	let s16!: {
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"];
 																	let live24 = true;
 																	{
@@ -2741,9 +2999,9 @@ function dropping(): undefined {
 																			}
 																		}
 																	}
-																	const operand21: Result<Loud, Loud> = held15;
+																	const operand21: ResultType<Loud, Loud> = held15;
 																	const operand22: {
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"] = s16;
 																	let v20!: boolean;
 																	{
@@ -2811,7 +3069,7 @@ function dropping(): undefined {
 																			let made: number = 0;
 																			const slice: Loud[] = louds;
 																			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): Loud => {
-																				made = I32.add(made, 1, panicSite14);
+																				made = I32.add(made, 1, panicSite26);
 																				if (made === 1) {
 																					return { 0: "p" } satisfies Loud;
 																				} else {
@@ -2819,7 +3077,7 @@ function dropping(): undefined {
 																				}
 																			}, dropGlue8);
 																			let v21!: Arguments;
-																			const args21: [string, string] = [Vec.index(louds, IntegerCrossing.narrowHybrid(0), panicSite15)[0], Vec.index(louds, IntegerCrossing.narrowHybrid(1), panicSite16)[0]] satisfies [string, string];
+																			const args21: [string, string] = [Vec.index(louds, IntegerCrossing.narrowHybrid(0), panicSite27)[0], Vec.index(louds, IntegerCrossing.narrowHybrid(1), panicSite28)[0]] satisfies [string, string];
 																			const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], Str.Display.fmt)] satisfies Argument[];
 																			v21 = Fmt.compose([
 																				"filled ",
@@ -2989,6 +3247,339 @@ function dropping(): undefined {
 		}
 	}
 }
+function escapesAndViews(): undefined {
+	let escape: ArrayIter<number> = Vec.asciiEscapeDefault(10);
+	let v!: Arguments;
+	const args: [number | bigint, OptionType<number>, ArrayIter<number>] = [
+		IntegerCrossing.wideHybrid(Iter.len(escape)),
+		Iter.next(escape),
+		escape
+	] satisfies [number | bigint, OptionType<number>, ArrayIter<number>];
+	const args2: Argument[] = [
+		Fmt.arg(args[2], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args[2], IterDebug.asciiEscapeDefault.fmt),
+		Fmt.arg(args[0], Usize.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" [",
+		"] ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 0,
+			fill: " ",
+			align: "right",
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: 6,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [OptionType<number>, OptionType<number>, ArrayIter<number>] = [
+		Iter.nextBack(escape),
+		Iter.next(escape),
+		escape
+	] satisfies [OptionType<number>, OptionType<number>, ArrayIter<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[2], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const tab: ArrayIter<number> = Vec.asciiEscapeDefault(9);
+	let v3!: Arguments;
+	const args5: [number[], number | bigint] = [Iter.collectVec(Iter.cloneArray<number>().clone(tab), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(Iter.count(Iter.rev(tab), void 0, panicSite29))] satisfies [number[], number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const bytes: number[] = Iter.collectVec(Vec.asciiEscapeDefault(127), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v4!: Arguments;
+	const args7: [ArrayIter<number>, ArrayIter<number>, number[]] = [
+		Vec.asciiEscapeDefault(34),
+		Vec.asciiEscapeDefault(97),
+		bytes
+	] satisfies [ArrayIter<number>, ArrayIter<number>, number[]];
+	const args8: Argument[] = [
+		Fmt.arg(args7[2], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args7[0], Vec.DisplayAsciiEscape.fmt),
+		Fmt.arg(args7[1], Vec.DisplayAsciiEscape.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" [",
+		"] [",
+		"]\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const values: number[] = [
+		1,
+		2,
+		3,
+		4
+	] satisfies number[];
+	let iter: ArrayIter<number> = Vec.iter(values);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Iter.next(iter)] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number[] | SliceMut<number>] = [Vec.iterAsSlice(iter)] satisfies [number[] | SliceMut<number>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [OptionType<number>] = [Iter.nextBack(iter)] satisfies [OptionType<number>];
+	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [number[] | SliceMut<number>, number | bigint] = [Vec.iterAsSlice(iter), IntegerCrossing.wideHybrid(Vec.len(Vec.iterAsSlice(iter)))] satisfies [number[] | SliceMut<number>, number | bigint];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: string[];
+	v9 = [Char.fromU32Unchecked(65), Char.fromU32Unchecked(128512)] satisfies string[];
+	const decoded: string[] = v9;
+	let v10!: Arguments;
+	const args17: [string[]] = [decoded] satisfies [string[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
 export function main(): undefined {
 	dropping();
 	shared();
@@ -2997,29 +3588,30 @@ export function main(): undefined {
 	text();
 	hashers();
 	slices();
+	escapesAndViews();
 	return;
 }
 export function panicCaseOptionAndDropPanics(): undefined {
-	const first: Option<MaybePanics> = held(MaybePanics.panicking("option and first"));
+	const first: OptionType<MaybePanics> = held(MaybePanics.panicking("option and first"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const second: Option<MaybePanics> = held(MaybePanics.quiet("option and second while unwinding"));
+			const second: OptionType<MaybePanics> = held(MaybePanics.quiet("option and second while unwinding"));
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: Option<MaybePanics> | undefined;
+					let tmp!: OptionType<MaybePanics> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							live = false;
-							const s: Option<MaybePanics> = first;
+							const s: OptionType<MaybePanics> = first;
 							live2 = false;
-							const operand: Option<MaybePanics> = s;
-							const operand2: Option<MaybePanics> = second;
-							let v!: Option<MaybePanics>;
+							const operand: OptionType<MaybePanics> = s;
+							const operand2: OptionType<MaybePanics> = second;
+							let v!: OptionType<MaybePanics>;
 							{
 								let unwound = false;
 								try {
@@ -3044,7 +3636,7 @@ export function panicCaseOptionAndDropPanics(): undefined {
 									}
 								}
 							}
-							const t: Option<MaybePanics> = v;
+							const t: OptionType<MaybePanics> = v;
 							tmp = t;
 						} catch (thrown2) {
 							unwound2 = true;
@@ -3097,26 +3689,26 @@ export function panicCaseOptionAndDropPanics(): undefined {
 	}
 }
 export function panicCaseResultAndValueDropPanics(): undefined {
-	const first: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("result and value"));
+	const first: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("result and value"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const second: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result and second while unwinding"));
+			const second: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result and second while unwinding"));
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: Result<MaybePanics, MaybePanics> | undefined;
+					let tmp!: ResultType<MaybePanics, MaybePanics> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							live = false;
-							const s: Result<MaybePanics, MaybePanics> = first;
+							const s: ResultType<MaybePanics, MaybePanics> = first;
 							live2 = false;
-							const operand: Result<MaybePanics, MaybePanics> = s;
-							const operand2: Result<MaybePanics, MaybePanics> = second;
-							let v!: Result<MaybePanics, MaybePanics>;
+							const operand: ResultType<MaybePanics, MaybePanics> = s;
+							const operand2: ResultType<MaybePanics, MaybePanics> = second;
+							let v!: ResultType<MaybePanics, MaybePanics>;
 							{
 								let unwound = false;
 								try {
@@ -3141,7 +3733,7 @@ export function panicCaseResultAndValueDropPanics(): undefined {
 									}
 								}
 							}
-							const t: Result<MaybePanics, MaybePanics> = v;
+							const t: ResultType<MaybePanics, MaybePanics> = v;
 							tmp = t;
 						} catch (thrown2) {
 							unwound2 = true;
@@ -3194,26 +3786,26 @@ export function panicCaseResultAndValueDropPanics(): undefined {
 	}
 }
 export function panicCaseResultAndOtherDropPanics(): undefined {
-	const first: Result<MaybePanics, MaybePanics> = failed(MaybePanics.quiet("result and error while unwinding"));
+	const first: ResultType<MaybePanics, MaybePanics> = failed(MaybePanics.quiet("result and error while unwinding"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const second: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("result and unused other"));
+			const second: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("result and unused other"));
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: Result<MaybePanics, MaybePanics> | undefined;
+					let tmp!: ResultType<MaybePanics, MaybePanics> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							live = false;
-							const s: Result<MaybePanics, MaybePanics> = first;
+							const s: ResultType<MaybePanics, MaybePanics> = first;
 							live2 = false;
-							const operand: Result<MaybePanics, MaybePanics> = s;
-							const operand2: Result<MaybePanics, MaybePanics> = second;
-							let v!: Result<MaybePanics, MaybePanics>;
+							const operand: ResultType<MaybePanics, MaybePanics> = s;
+							const operand2: ResultType<MaybePanics, MaybePanics> = second;
+							let v!: ResultType<MaybePanics, MaybePanics>;
 							{
 								let unwound = false;
 								try {
@@ -3238,7 +3830,7 @@ export function panicCaseResultAndOtherDropPanics(): undefined {
 									}
 								}
 							}
-							const t: Result<MaybePanics, MaybePanics> = v;
+							const t: ResultType<MaybePanics, MaybePanics> = v;
 							tmp = t;
 						} catch (thrown2) {
 							unwound2 = true;
@@ -3291,26 +3883,26 @@ export function panicCaseResultAndOtherDropPanics(): undefined {
 	}
 }
 export function panicCaseResultOrOtherDropPanics(): undefined {
-	const first: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result or value while unwinding"));
+	const first: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result or value while unwinding"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const second: Result<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("result or unused other"));
+			const second: ResultType<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("result or unused other"));
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: Result<MaybePanics, MaybePanics> | undefined;
+					let tmp!: ResultType<MaybePanics, MaybePanics> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							live = false;
-							const s: Result<MaybePanics, MaybePanics> = first;
+							const s: ResultType<MaybePanics, MaybePanics> = first;
 							live2 = false;
-							const operand: Result<MaybePanics, MaybePanics> = s;
-							const operand2: Result<MaybePanics, MaybePanics> = second;
-							let v!: Result<MaybePanics, MaybePanics>;
+							const operand: ResultType<MaybePanics, MaybePanics> = s;
+							const operand2: ResultType<MaybePanics, MaybePanics> = second;
+							let v!: ResultType<MaybePanics, MaybePanics>;
 							{
 								let unwound = false;
 								try {
@@ -3335,7 +3927,7 @@ export function panicCaseResultOrOtherDropPanics(): undefined {
 									}
 								}
 							}
-							const t: Result<MaybePanics, MaybePanics> = v;
+							const t: ResultType<MaybePanics, MaybePanics> = v;
 							tmp = t;
 						} catch (thrown2) {
 							unwound2 = true;
@@ -3388,26 +3980,26 @@ export function panicCaseResultOrOtherDropPanics(): undefined {
 	}
 }
 export function panicCaseResultOrErrorDropPanics(): undefined {
-	const first: Result<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("result or error"));
+	const first: ResultType<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("result or error"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
-			const second: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result or second while unwinding"));
+			const second: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result or second while unwinding"));
 			let live2 = true;
 			{
 				let unwound3 = false;
 				try {
-					let tmp!: Result<MaybePanics, MaybePanics> | undefined;
+					let tmp!: ResultType<MaybePanics, MaybePanics> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							live = false;
-							const s: Result<MaybePanics, MaybePanics> = first;
+							const s: ResultType<MaybePanics, MaybePanics> = first;
 							live2 = false;
-							const operand: Result<MaybePanics, MaybePanics> = s;
-							const operand2: Result<MaybePanics, MaybePanics> = second;
-							let v!: Result<MaybePanics, MaybePanics>;
+							const operand: ResultType<MaybePanics, MaybePanics> = s;
+							const operand2: ResultType<MaybePanics, MaybePanics> = second;
+							let v!: ResultType<MaybePanics, MaybePanics>;
 							{
 								let unwound = false;
 								try {
@@ -3432,7 +4024,7 @@ export function panicCaseResultOrErrorDropPanics(): undefined {
 									}
 								}
 							}
-							const t: Result<MaybePanics, MaybePanics> = v;
+							const t: ResultType<MaybePanics, MaybePanics> = v;
 							tmp = t;
 						} catch (thrown2) {
 							unwound2 = true;
@@ -3485,7 +4077,7 @@ export function panicCaseResultOrErrorDropPanics(): undefined {
 	}
 }
 export function panicCaseResultMapOrFallbackDropPanics(): undefined {
-	const first: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result map input"));
+	const first: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.quiet("result map input"));
 	let live = true;
 	{
 		let unwound6 = false;
@@ -3495,10 +4087,10 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 				let unwound5 = false;
 				try {
 					live = false;
-					const held3: Result<MaybePanics, MaybePanics> = first;
+					const held3: ResultType<MaybePanics, MaybePanics> = first;
 					let s2!: MaybePanics;
 					let s3!: {
-						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+						"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): MaybePanics;
 					}["call"];
 					let live4 = true;
 					{
@@ -3506,7 +4098,7 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 						try {
 							const held2: MaybePanics = MaybePanics.panicking("result map fallback");
 							let s!: {
-								"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+								"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): MaybePanics;
 							}["call"];
 							let live3 = true;
 							{
@@ -3588,10 +4180,10 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 							}
 						}
 					}
-					const operand: Result<MaybePanics, MaybePanics> = held3;
+					const operand: ResultType<MaybePanics, MaybePanics> = held3;
 					const operand2: MaybePanics = s2;
 					const operand3: {
-						"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): MaybePanics;
+						"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): MaybePanics;
 					}["call"] = s3;
 					let v2!: MaybePanics;
 					{
@@ -3655,15 +4247,15 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 	}
 }
 export function panicCaseResultIsOkAndDropPanics(): undefined {
-	const value: Result<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("is_ok_and error"));
+	const value: ResultType<MaybePanics, MaybePanics> = failed(MaybePanics.panicking("is_ok_and error"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
 			live = false;
-			const held2: Result<MaybePanics, MaybePanics> = value;
+			const held2: ResultType<MaybePanics, MaybePanics> = value;
 			let s!: {
-				"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live2 = true;
 			{
@@ -3704,9 +4296,9 @@ export function panicCaseResultIsOkAndDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<MaybePanics, MaybePanics> = held2;
+			const operand: ResultType<MaybePanics, MaybePanics> = held2;
 			const operand2: {
-				"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = s;
 			let v!: boolean;
 			{
@@ -3748,15 +4340,15 @@ export function panicCaseResultIsOkAndDropPanics(): undefined {
 	}
 }
 export function panicCaseResultIsErrAndDropPanics(): undefined {
-	const value: Result<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("is_err_and value"));
+	const value: ResultType<MaybePanics, MaybePanics> = succeeded(MaybePanics.panicking("is_err_and value"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
 			live = false;
-			const held2: Result<MaybePanics, MaybePanics> = value;
+			const held2: ResultType<MaybePanics, MaybePanics> = value;
 			let s!: {
-				"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live2 = true;
 			{
@@ -3797,9 +4389,9 @@ export function panicCaseResultIsErrAndDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<MaybePanics, MaybePanics> = held2;
+			const operand: ResultType<MaybePanics, MaybePanics> = held2;
 			const operand2: {
-				"call"(arg0: MaybePanics, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: MaybePanics, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = s;
 			let v!: boolean;
 			{
@@ -3840,6 +4432,60 @@ export function panicCaseResultIsErrAndDropPanics(): undefined {
 		}
 	}
 }
+export function panicCaseCopyWithinFromPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.copyWithin(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.range(Range.new<number | bigint>(1, 5), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(0), panicSite30);
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function panicCaseCopyWithinToPastTheEnd(): undefined {
+	let values: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const slice: number[] = values;
+	Vec.copyWithin(Vec.sliceMut(slice, 0, Vec.len(slice)), IntegerCrossing.range(Range.new<number | bigint>(1, 3), (crossed) => {
+		return IntegerCrossing.narrowHybrid(crossed);
+	}), IntegerCrossing.narrowHybrid(2), panicSite31);
+	let v!: Arguments;
+	const args: [number[]] = [values] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
 export function panicCaseSliceFillWithPanics(): undefined {
 	const held2: MaybePanics = MaybePanics.quiet("fill old first");
 	let s!: MaybePanics;
@@ -3874,7 +4520,7 @@ export function panicCaseSliceFillWithPanics(): undefined {
 			Vec.fillWith(Vec.sliceMut(slice, 0, Vec.len(slice)), (): MaybePanics => {
 				made = U8.saturatingAdd(made, 1);
 				if (made === 2) {
-					panicArguments(Fmt.compose(["fill maker panics"], [], []), panicSite17);
+					panicArguments(Fmt.compose(["fill maker panics"], [], []), panicSite32);
 				}
 				return MaybePanics.quiet("fill new first");
 			}, dropGlue7);

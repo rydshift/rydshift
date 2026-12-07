@@ -1,0 +1,42 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { I8, RustString, Fmt } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
+export type OffsetFormat = {
+	hours: number;
+};
+export const OffsetFormat = { format: function(self: OffsetFormat): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [self.hours] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", ":00"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: "+",
+		alternate: false,
+		zeroPad: true,
+		width: 3,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+} };
+export function clone(self: OffsetFormat): OffsetFormat {
+	const copy: OffsetFormat = self;
+	return { hours: copy.hours } satisfies OffsetFormat;
+}
+export function written(format2: OffsetFormat): RustStringType {
+	return OffsetFormat.format(format2);
+}
+export const impl1 = { clone: (arg0: OffsetFormat, _at?: LocationType): OffsetFormat => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: OffsetFormat): OffsetFormat => {
+	const copy: OffsetFormat = value;
+	return { hours: copy.hours } satisfies OffsetFormat;
+} };

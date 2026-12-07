@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, ref, deref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, Iter, Location, Future, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, SliceMut, HashMapType, RustStringType, RandomStateType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 import { Loud, drop as drop_2, made } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/temporaries.rs", 31, 14);
@@ -94,11 +94,11 @@ function dropGlue4(value: Loud[] | SliceMut<Loud>): void {
 		dropGlue0(element);
 	});
 }
-type Pair = {
+export type Pair = {
 	0: Loud;
 	1: Loud;
 };
-type Tagged = {
+export type Tagged = {
 	label: string;
 	first: Loud;
 	second: Loud;
@@ -121,7 +121,7 @@ export function drop(self: Tagged): undefined {
 	print(v);
 	return;
 }
-function borrowsInConditions(items: RefCellType<number[]>, cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>): undefined {
+export function borrowsInConditions(items: RefCellType<number[]>, cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>): undefined {
 	let v!: boolean;
 	let tmp!: BorrowRefType<number[]> | undefined;
 	{
@@ -477,7 +477,7 @@ function borrowsInConditions(items: RefCellType<number[]>, cache: RefCellType<Ha
 	print(v7);
 	return;
 }
-function cached(cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>, key: string): OptionType<number> {
+export function cached(cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>, key: string): OptionType<number> {
 	let v!: number;
 	let tmp!: BorrowRefType<HashMapType<RustStringType, number, RandomStateType>> | undefined;
 	{
@@ -554,7 +554,7 @@ function cached(cache: RefCellType<HashMapType<RustStringType, number, RandomSta
 	}
 	return some(found);
 }
-function findOrPush(items: RefCellType<number[]>, wanted: number): boolean {
+export function findOrPush(items: RefCellType<number[]>, wanted: number): boolean {
 	loop: for (const item of Range.new<number | bigint>(0, 3)) {
 		const index: number | bigint = item;
 		let v!: boolean;
@@ -616,7 +616,7 @@ function findOrPush(items: RefCellType<number[]>, wanted: number): boolean {
 	}
 	return false;
 }
-function tail(): number | bigint {
+export function tail(): number | bigint {
 	const local: Loud = { 0: "tail local" } satisfies Loud;
 	{
 		let unwound2 = false;
@@ -672,7 +672,7 @@ function tail(): number | bigint {
 		}
 	}
 }
-function early(flag: boolean): number | bigint {
+export function early(flag: boolean): number | bigint {
 	const guard: Loud = { 0: "guard" } satisfies Loud;
 	{
 		let unwound5 = false;
@@ -744,7 +744,7 @@ function early(flag: boolean): number | bigint {
 		}
 	}
 }
-function looped(): undefined {
+export function looped(): undefined {
 	loop: for (const item of Range.new<number | bigint>(0, 4)) {
 		const round: number | bigint = item;
 		const each: Loud = { 0: "each" } satisfies Loud;
@@ -811,7 +811,7 @@ function looped(): undefined {
 	}
 	return;
 }
-function ifLet(present: boolean): undefined {
+export function ifLet(present: boolean): undefined {
 	let else_ = false;
 	let tmp!: Loud | undefined;
 	{
@@ -862,7 +862,7 @@ function ifLet(present: boolean): undefined {
 	print(Fmt.compose(["after if let\n"], [], []));
 	return;
 }
-function scrutinee(flag: boolean): string {
+export function scrutinee(flag: boolean): string {
 	let tmp!: Loud | undefined;
 	{
 		let unwound = false;
@@ -900,7 +900,7 @@ function scrutinee(flag: boolean): string {
 		}
 	}
 }
-function conditions(limit: number | bigint): undefined {
+export function conditions(limit: number | bigint): undefined {
 	let v!: boolean;
 	let tmp!: Loud | undefined;
 	{
@@ -1038,7 +1038,7 @@ function conditions(limit: number | bigint): undefined {
 		}
 	}
 }
-function fallible(input: string): ResultType<number, ParseIntErrorType> {
+export function fallible(input: string): ResultType<number, ParseIntErrorType> {
 	const guard: Loud = { 0: "fallible" } satisfies Loud;
 	{
 		let unwound = false;
@@ -1091,7 +1091,7 @@ function fallible(input: string): ResultType<number, ParseIntErrorType> {
 		}
 	}
 }
-function statements(): undefined {
+export function statements(): undefined {
 	let tmp!: Loud | undefined;
 	{
 		let unwound13 = false;
@@ -1597,7 +1597,7 @@ function statements(): undefined {
 		}
 	}
 }
-function parts(): undefined {
+export function parts(): undefined {
 	const held: Loud = { 0: "boxed first" } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -2001,7 +2001,7 @@ function parts(): undefined {
 		}
 	}
 }
-function readPinned(value: Loud): undefined {
+export function readPinned(value: Loud): undefined {
 	let v!: Arguments;
 	const args: [string] = [value[0]] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -2019,7 +2019,7 @@ function readPinned(value: Loud): undefined {
 	print(v);
 	return;
 }
-function acrossAwait(): FutureType<undefined> {
+export function acrossAwait(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let tmp!: Loud | undefined;
 		{
@@ -2087,7 +2087,7 @@ function acrossAwait(): FutureType<undefined> {
 					polled[0];
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				let v2!: Arguments;
 				const args3: [string] = [borrowed[0]] satisfies [string];
@@ -2130,6 +2130,7 @@ export function mainFuture(): FutureType<undefined> {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2148,6 +2149,7 @@ export function mainFuture(): FutureType<undefined> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "(alloc::string::String, i32)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2277,7 +2279,7 @@ export function mainFuture(): FutureType<undefined> {
 			}
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return;
 	});
@@ -2285,10 +2287,9 @@ export function mainFuture(): FutureType<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-function boom(): number | bigint {
+export function boom(): number | bigint {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), panicSite23);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["boom"], [], []), panicSite23);
 }
 export function panicCaseLaterOperand(): undefined {
 	const held: Loud = { 0: "held" } satisfies Loud;
@@ -2346,7 +2347,7 @@ export function panicCaseLaterOperand(): undefined {
 		}
 	}
 }
-function panicPinned(value: Loud): undefined {
+export function panicPinned(value: Loud): undefined {
 	let v!: Arguments;
 	const args: [string] = [value[0]] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -2362,8 +2363,7 @@ function panicPinned(value: Loud): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	panicArguments(Fmt.compose(["panic in pinned call"], [], []), panicSite25);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["panic in pinned call"], [], []), panicSite25);
 }
 export function panicCaseSuperLet(): undefined {
 	let pinned!: Loud;
@@ -2425,7 +2425,7 @@ export function panicCaseAcrossAwaitFuture(): FutureType<undefined> {
 					polled[0];
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				let v!: Arguments;
 				const args: [string] = [borrowed[0]] satisfies [string];
@@ -2442,7 +2442,7 @@ export function panicCaseAcrossAwaitFuture(): FutureType<undefined> {
 					debugHex: null
 				}]);
 				print(v);
-				panicArguments(Fmt.compose(["panic with async temporary"], [], []), panicSite27);
+				return panicArguments(Fmt.compose(["panic with async temporary"], [], []), panicSite27);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {

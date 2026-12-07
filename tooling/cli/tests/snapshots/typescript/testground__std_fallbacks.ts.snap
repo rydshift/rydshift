@@ -123,16 +123,16 @@ function dropGlue14(value: HashMapType<Keyed, Keyed, RandomStateType>): void {
 		}
 	}
 }
-function some(name: string): OptionType<Brittle> {
+export function some(name: string): OptionType<Brittle> {
 	return mirrorSome(Brittle.quiet(name));
 }
-function ok(name: string): ResultType<Brittle, Brittle> {
+export function ok(name: string): ResultType<Brittle, Brittle> {
 	return mirrorOk(Brittle.quiet(name));
 }
-function err(name: string): ResultType<Brittle, Brittle> {
+export function err(name: string): ResultType<Brittle, Brittle> {
 	return mirrorErr(Brittle.quiet(name));
 }
-function named(value: OptionType<Brittle>): string {
+export function named(value: OptionType<Brittle>): string {
 	{
 		let unwound = false;
 		try {
@@ -152,7 +152,7 @@ function named(value: OptionType<Brittle>): string {
 		}
 	}
 }
-function closures(): undefined {
+export function closures(): undefined {
 	const held2: ResultType<Brittle, Brittle> = ok("map_or_else value");
 	let s2!: Remade<{
 		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
@@ -1762,14 +1762,14 @@ function closures(): undefined {
 		}
 	}
 }
-type Keyed = {
+export type Keyed = {
 	held: Brittle;
 	key: number;
 };
 export function fmt(self: Keyed, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Keyed", ["held", "key"], [self.held, self.key], [impl10, U8.Debug]);
 }
-function keyed(name: string, key: number): Keyed {
+export function keyed(name: string, key: number): Keyed {
 	return {
 		held: Brittle.quiet(name),
 		key
@@ -1788,12 +1788,12 @@ export function hash<H>(self: Keyed, state: HasherType, drop0?: (value: HasherTy
 	U8.Hash.hash(self.key, state);
 	return;
 }
-function namedKeyed(value: OptionType<Keyed>): string {
+export function namedKeyed(value: OptionType<Keyed>): string {
 	return Option.mapOr(value, "none", (value2: Keyed): string => {
 		return value2.held.name;
 	});
 }
-function trees(): undefined {
+export function trees(): undefined {
 	let tree: BTreeMapType<Keyed, Keyed> = BTreeMap.new(impl4) satisfies BTreeMapType<Keyed, Keyed>;
 	{
 		let unwound19 = false;
@@ -2022,6 +2022,7 @@ function trees(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::std_fallbacks::Keyed",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2147,6 +2148,7 @@ function trees(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2173,6 +2175,7 @@ function trees(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::std_fallbacks::Keyed",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2236,6 +2239,7 @@ function trees(): undefined {
 																},
 																copy: false,
 																freeze: true,
+																dropFree: false,
 																name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2262,6 +2266,7 @@ function trees(): undefined {
 																		},
 																		copy: false,
 																		freeze: true,
+																		dropFree: false,
 																		name: "testground::std_fallbacks::Keyed",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2418,7 +2423,7 @@ function trees(): undefined {
 		}
 	}
 }
-function hashed(): undefined {
+export function hashed(): undefined {
 	let map: HashMapType<Keyed, Keyed, RandomStateType> = HashMap.new(impl5, {
 		...impl1,
 		isEq: true
@@ -2433,6 +2438,7 @@ function hashed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2659,6 +2665,7 @@ function hashed(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "testground::std_fallbacks::Keyed",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2930,7 +2937,7 @@ export function panicCaseMapOrClosure(): undefined {
 						{
 							let unwound = false;
 							try {
-								panicArguments(Fmt.compose(["map_or closure panics"], [], []), panicSite2);
+								return panicArguments(Fmt.compose(["map_or closure panics"], [], []), panicSite2);
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -3171,7 +3178,7 @@ export function panicCaseFilterPredicate(): undefined {
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((_value: Brittle): boolean => {
-							panicArguments(Fmt.compose(["filter predicate panics"], [], []), panicSite3);
+							return panicArguments(Fmt.compose(["filter predicate panics"], [], []), panicSite3);
 						}, (): void => {
 							if (owned) {
 								dropGlue2(capture2);
@@ -3354,7 +3361,7 @@ export function panicCaseUnwrapOrElseClosure(): undefined {
 							{
 								let unwound = false;
 								try {
-									panicArguments(Fmt.compose(["unwrap_or_else closure panics"], [], []), panicSite4);
+									return panicArguments(Fmt.compose(["unwrap_or_else closure panics"], [], []), panicSite4);
 								} catch (thrown) {
 									unwound = true;
 									unwinding(thrown, () => {
@@ -3554,7 +3561,7 @@ export function panicCaseMapOrElseMap(): undefined {
 									{
 										let unwound3 = false;
 										try {
-											panicArguments(Fmt.compose(["map_or_else map panics"], [], []), panicSite6);
+											return panicArguments(Fmt.compose(["map_or_else map panics"], [], []), panicSite6);
 										} catch (thrown3) {
 											unwound3 = true;
 											unwinding(thrown3, () => {
@@ -3666,7 +3673,7 @@ export function panicCaseThenWith(): undefined {
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): OrderingType => {
-					panicArguments(Fmt.compose(["then_with panics"], [], []), panicSite7);
+					return panicArguments(Fmt.compose(["then_with panics"], [], []), panicSite7);
 				}, (): void => {
 					if (owned) {
 						dropGlue2(capture2);
@@ -3896,6 +3903,7 @@ export function panicCaseMapInsertKey(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

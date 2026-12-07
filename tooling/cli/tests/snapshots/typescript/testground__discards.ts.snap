@@ -131,11 +131,11 @@ function dropGlue16(value: ResultType<Brittle, Brittle>): void {
 		dropGlue12(value.error);
 	}
 }
-type Node = {
+export type Node = {
 	parent: RefCellType<WeakType<Node>>;
 	children: RefCellType<RcType<Node>[]>;
 };
-function node(): RcType<Node> {
+export function node(): RcType<Node> {
 	const held2: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
 	let s!: RefCellType<RcType<Node>[]>;
 	let live = true;
@@ -153,6 +153,7 @@ function node(): RcType<Node> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::rcs::rc::Rc<testground::discards::Node>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -179,19 +180,19 @@ function node(): RcType<Node> {
 		children: s
 	} satisfies Node);
 }
-function ok(label: string): ResultType<Loud, Loud> {
+export function ok(label: string): ResultType<Loud, Loud> {
 	return mirrorOk({ 0: label } satisfies Loud);
 }
-function err(label: string): ResultType<Loud, Loud> {
+export function err(label: string): ResultType<Loud, Loud> {
 	return mirrorErr({ 0: label } satisfies Loud);
 }
-function some(label: string): OptionType<Loud> {
+export function some(label: string): OptionType<Loud> {
 	return mirrorSome({ 0: label } satisfies Loud);
 }
-function none(): OptionType<Loud> {
+export function none(): OptionType<Loud> {
 	return null;
 }
-function removed(): undefined {
+export function removed(): undefined {
 	const s4: unknown = Vec.new() satisfies unknown;
 	const held3: Loud = { 0: "a" } satisfies Loud;
 	let s2!: Loud;
@@ -258,6 +259,7 @@ function removed(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Loud",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -755,6 +757,7 @@ function removed(): undefined {
 														},
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::kit::Loud",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -843,7 +846,7 @@ function removed(): undefined {
 		}
 	}
 }
-function combinators(): undefined {
+export function combinators(): undefined {
 	let tmp!: OptionType<Loud> | undefined;
 	let tmp2!: OptionType<Loud> | undefined;
 	{
@@ -2873,7 +2876,7 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-function held(value: Brittle): OptionType<Brittle> {
+export function held(value: Brittle): OptionType<Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -2897,10 +2900,10 @@ function held(value: Brittle): OptionType<Brittle> {
 		}
 	}
 }
-function empty(): OptionType<Brittle> {
+export function empty(): OptionType<Brittle> {
 	return null;
 }
-function failed(error: Brittle): ResultType<Brittle, Brittle> {
+export function failed(error: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;

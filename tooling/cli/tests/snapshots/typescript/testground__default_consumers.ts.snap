@@ -88,11 +88,11 @@ function dropGlue9(value: OptionType<Fragile>): void {
 		dropGlue8(value);
 	}
 }
-type Numbers = {
+export type Numbers = {
 	given: number;
 	end: number;
 };
-function numbers(end: number): Numbers {
+export function numbers(end: number): Numbers {
 	return {
 		given: 0,
 		end
@@ -123,7 +123,7 @@ export function drop(self: Numbers): undefined {
 	print(v);
 	return;
 }
-type Tally = {
+export type Tally = {
 	left: number | bigint;
 };
 export function next2(self: Tally): OptionType<Tick> {
@@ -186,7 +186,7 @@ export function drop_2(self: Tally): undefined {
 	print(v);
 	return;
 }
-type Folded = {
+export type Folded = {
 	left: number;
 };
 export function next3(self: Folded): OptionType<undefined> {
@@ -346,7 +346,7 @@ export function drop_3(self: Folded): undefined {
 	print(v);
 	return;
 }
-type Fragile = {
+export type Fragile = {
 	0: number;
 };
 export function drop_4(self: Fragile): undefined {
@@ -366,10 +366,10 @@ export function drop_4(self: Fragile): undefined {
 	}]);
 	print(v);
 	if (self[0] === 2) {
-		panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite2);
+		return panicArguments(Fmt.compose(["fragile 2 broke"], [], []), panicSite2);
 	}
 }
-type Fragiles = {
+export type Fragiles = {
 	given: number;
 };
 export function next4(self: Fragiles): OptionType<Fragile> {
@@ -397,7 +397,7 @@ export function drop_5(self: Fragiles): undefined {
 	print(v);
 	return;
 }
-function counted<
+export function counted<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -449,7 +449,7 @@ function counted<
 		}
 	}
 }
-function lasted<
+export function lasted<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -501,7 +501,7 @@ function lasted<
 		}
 	}
 }
-function nthOf<
+export function nthOf<
 	I,
 	Associated0 = unknown
 >(items: I, index: number | bigint, dictionary1: {
@@ -570,7 +570,7 @@ function nthOf<
 		}
 	}
 }
-function countedAll<
+export function countedAll<
 	J,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -629,7 +629,7 @@ function countedAll<
 		}
 	}
 }
-function lastedAll<
+export function lastedAll<
 	J,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -688,7 +688,7 @@ function lastedAll<
 		}
 	}
 }
-function folded<
+export function folded<
 	Items,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): Items;
@@ -825,7 +825,7 @@ function folded<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: undefined) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					return Iter.collectUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				} }, panicSite11);
 			} else {
@@ -948,7 +948,7 @@ function folded<
 		}
 	}
 }
-function ticked<
+export function ticked<
 	Items,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): Items;
@@ -1113,12 +1113,13 @@ function ticked<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Tick) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): Tick[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): Tick[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dropGlue3, {
 						size: 1,
 						align: 1,
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "testground::kit::Tick",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1130,6 +1131,7 @@ function ticked<
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "testground::kit::Tick",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1198,12 +1200,12 @@ function ticked<
 		}
 	}
 }
-function held(item: OptionType<Tick>): number {
+export function held(item: OptionType<Tick>): number {
 	return Option.mapOr(item, 0, (item2: Tick): number => {
 		return item2[0];
 	});
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next5(self: Countdown): OptionType<number> {
@@ -1429,7 +1431,7 @@ export function maxBy<F extends {
 		}
 	}
 }
-function consumed<
+export function consumed<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -1836,7 +1838,7 @@ function consumed<
 		}
 	}
 }
-function ownConsumers(): undefined {
+export function ownConsumers(): undefined {
 	let v!: Arguments;
 	const args: [boolean] = [any_<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -2156,6 +2158,7 @@ export function main(): undefined {
 												align: 1,
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Tick",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2220,6 +2223,7 @@ export function main(): undefined {
 												align: 1,
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Tick",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2290,6 +2294,7 @@ export function main(): undefined {
 												align: 1,
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Tick",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2361,6 +2366,7 @@ export function main(): undefined {
 														align: 1,
 														copy: false,
 														freeze: true,
+														dropFree: false,
 														name: "testground::kit::Tick",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

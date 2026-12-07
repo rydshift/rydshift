@@ -1,0 +1,1421 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U16, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, ref, deref, Utf8Error, Discriminant, CStr, IntoStringError } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, IoError, NulErrorType, IntoStringErrorType, OptionType, ResultType, Arguments, Argument, Utf8ErrorType, FormatterType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+function dropGlue0(value: ResultType<Missing, DynType<ErrorVtable>>): void {
+	if (value.ok) {} else {
+		Dyn.drop(value.error);
+	}
+}
+type Missing = {
+	key: number;
+};
+export function fmt(self: Missing, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Missing", ["key"], [self.key], [U16.Debug]);
+}
+export function eq(self: Missing, other: Missing): boolean {
+	return self.key === other.key;
+}
+export function fmt2(self: Missing, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [number] = [self.key] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U16.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["missing ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+type Wrapped<T> = {
+	0: T;
+};
+export function fmt3<T>(self: Wrapped<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Wrapped", [self[0]], [dictionary1]);
+}
+export function fmt4<T>(self: Wrapped<T>, formatter: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [T] = [self[0]] satisfies [T];
+	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+	v = Fmt.compose(["wrapped ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export type FailureRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export type FailureObjectRecord<Self> = {
+	"code"(arg0: Self): number;
+	readonly Error: {
+		readonly source: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Self) => string;
+	} & {
+		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
+	};
+};
+export function code(self: Missing): number {
+	return 4;
+}
+function boxed<E>(error: E, dictionary1: {
+	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: E) => string;
+} & {
+	readonly cause: (value: E) => OptionType<DynType<ErrorVtable>>;
+}, dictionary2: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+}, dictionary3: {
+	"fmt"(value: E, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: E) => void): DynType<ErrorVtable> {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let v!: DynType<ErrorVtable>;
+			live = false;
+			const vt = dictionary1;
+			v = {
+				data: error,
+				layout: layout0,
+				vtable: {
+					...vt,
+					Error: vt,
+					Debug: dictionary3,
+					Display: dictionary2,
+					[Dyn.DROP_GLUE]: drop0,
+					[Dyn.PLACED]: true
+				}
+			};
+			return v;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(error);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(error);
+					}
+				}
+			}
+		}
+	}
+}
+function told(label: string, error: DynType<ErrorVtable>): undefined {
+	let v!: Arguments;
+	const object_: DynType<ErrorVtable> = error;
+	const identity = "[identity]";
+	const s: boolean = Dyn.holdsError<Missing>(object_.data, object_.layout, identity);
+	const object_2: DynType<ErrorVtable> = error;
+	const identity2 = "[identity]";
+	const s2: boolean = s;
+	const s3: OptionType<number> = Option.map(Dyn.holdsError<Missing>(object_2.data, object_2.layout, identity2) ? some(object_2.data) : null, (missing: Missing): number => {
+		return missing.key;
+	});
+	const object_3: DynType<ErrorVtable> = error;
+	const identity3 = "[identity]";
+	const s4: boolean = s2;
+	const s5: OptionType<number> = s3;
+	const s6: boolean = Dyn.holdsError<Wrapped<number>>(object_3.data, object_3.layout, identity3);
+	const object_4: DynType<ErrorVtable> = error;
+	const identity4 = "[identity]";
+	const s7: boolean = s4;
+	const s8: OptionType<number> = s5;
+	const s9: boolean = s6;
+	const s10: boolean = Dyn.holdsError<Wrapped<number>>(object_4.data, object_4.layout, identity4);
+	const object_5: DynType<ErrorVtable> = error;
+	const identity5 = "[identity]";
+	const args: [boolean, OptionType<number>, boolean, boolean, boolean, string] = [
+		s7,
+		s8,
+		s9,
+		s10,
+		Dyn.holdsError<FmtErrorType>(object_5.data, object_5.layout, identity5),
+		label
+	] satisfies [boolean, OptionType<number>, boolean, boolean, boolean, string];
+	const args2: Argument[] = [
+		Fmt.arg(args[5], Str.Display.fmt),
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Option.Debug(U16.Debug).fmt),
+		Fmt.arg(args[2], Bool.Display.fmt),
+		Fmt.arg(args[3], Bool.Display.fmt),
+		Fmt.arg(args[4], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		": missing ",
+		" ",
+		", wrapped u8 ",
+		", wrapped i8 ",
+		", fmt ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 5,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	return;
+}
+export function main(): undefined {
+	const vt = impl4;
+	const made: DynType<ErrorVtable> = {
+		data: { key: 1 } satisfies Missing,
+		layout: {
+			size: 2,
+			align: 2,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::error_downcasts::Missing",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Error: vt,
+			Debug: impl0,
+			Display: impl3
+		}
+	};
+	{
+		let unwound15 = false;
+		try {
+			told("made", made);
+			let tmp!: DynType<ErrorVtable> | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: DynType<ErrorVtable> = boxed<Wrapped<number>>({ 0: 3 } satisfies Wrapped<number>, impl7<number>(U8.Debug), impl6<number>(U8.Debug), impl5<number>(U8.Debug), {
+						size: 1,
+						align: 1,
+						copy: false,
+						freeze: true,
+						dropFree: true,
+						name: "fixtures::error_downcasts::Wrapped<u8>",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					tmp = t;
+					told("generic", t);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					}
+				}
+			}
+			let tmp2!: DynType<ErrorVtable> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					const t2: DynType<ErrorVtable> = boxed<Missing>({ key: 2 } satisfies Missing, impl4, impl3, impl0, {
+						size: 2,
+						align: 2,
+						copy: false,
+						freeze: true,
+						dropFree: true,
+						name: "fixtures::error_downcasts::Missing",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					tmp2 = t2;
+					told("generic missing", t2);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp2 !== void 0) {
+							Dyn.drop(tmp2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp2 !== void 0) {
+							Dyn.drop(tmp2);
+						}
+					}
+				}
+			}
+			const text: DynType<ErrorVtable> = Dyn.textError("no such key", {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			{
+				let unwound14 = false;
+				try {
+					told("text", text);
+					const vt3 = impl4;
+					const sendable: DynType<ErrorVtable> = {
+						data: { key: 5 } satisfies Missing,
+						layout: {
+							size: 2,
+							align: 2,
+							copy: false,
+							freeze: true,
+							dropFree: true,
+							name: "fixtures::error_downcasts::Missing",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt3,
+							Error: vt3,
+							Debug: impl0,
+							Display: impl3,
+							[Dyn.COPY_KEY]: "[crate]:98841"
+						}
+					};
+					{
+						let unwound13 = false;
+						try {
+							let v!: Arguments;
+							const object_: DynType<ErrorVtable> = sendable;
+							const identity = "[identity]";
+							const s: boolean = Dyn.holdsError<Missing>(object_.data, object_.layout, identity);
+							const object_2: DynType<ErrorVtable> = sendable;
+							const identity2 = "[identity]";
+							const args: [boolean, OptionType<Missing>] = [s, Dyn.holdsError<Missing>(object_2.data, object_2.layout, identity2) ? some(object_2.data) : null] satisfies [boolean, OptionType<Missing>];
+							const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Option.Debug(impl0).fmt)] satisfies Argument[];
+							v = Fmt.compose([
+								"sendable ",
+								" ",
+								"\n"
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v);
+							const vt4 = impl8(impl4);
+							const failure: DynType<{
+								"code"(arg0: unknown): number;
+							} & {
+								readonly Failure: {
+									"code"(arg0: unknown): number;
+								};
+								readonly Error: {
+									"source"(value: unknown): OptionType<DynType<ErrorVtable>>;
+								} & {
+									"description"(value: unknown): string;
+								} & {
+									"cause"(value: unknown): OptionType<DynType<ErrorVtable>>;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = {
+								data: { key: 6 } satisfies Missing,
+								layout: {
+									size: 2,
+									align: 2,
+									copy: false,
+									freeze: true,
+									dropFree: true,
+									name: "fixtures::error_downcasts::Missing",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt4,
+									Failure: vt4,
+									Error: impl4,
+									Debug: impl0,
+									Display: impl3
+								}
+							};
+							let v2!: Arguments;
+							const dyn: DynType<{
+								"code"(arg0: unknown): number;
+							} & {
+								readonly Failure: {
+									"code"(arg0: unknown): number;
+								};
+								readonly Error: {
+									"source"(value: unknown): OptionType<DynType<ErrorVtable>>;
+								} & {
+									"description"(value: unknown): string;
+								} & {
+									"cause"(value: unknown): OptionType<DynType<ErrorVtable>>;
+								};
+								readonly Debug: {
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								};
+								readonly Display: {
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = deref(failure);
+							const args3: [number] = [dyn.vtable.code(dyn.data)] satisfies [number];
+							const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose(["code ", "\n"], args4, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v2);
+							const dyn2 = failure;
+							const upcast: DynType<ErrorVtable> = Dyn.viewed(dyn2, {
+								...dyn2.vtable,
+								...dyn2.vtable.Error
+							});
+							told("upcast", upcast);
+							const vt5 = impl4;
+							let changed: DynType<ErrorVtable> = {
+								data: { key: 7 } satisfies Missing,
+								layout: {
+									size: 2,
+									align: 2,
+									copy: false,
+									freeze: true,
+									dropFree: true,
+									name: "fixtures::error_downcasts::Missing",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt5,
+									Error: vt5,
+									Debug: impl0,
+									Display: impl3
+								}
+							};
+							{
+								let unwound12 = false;
+								try {
+									let missing!: Missing;
+									const object_3: DynType<ErrorVtable> = changed;
+									const identity3 = "[identity]";
+									let patternValue: OptionType<Missing> = Dyn.holdsError<Missing>(object_3.data, object_3.layout, identity3) ? some(object_3.data) : null;
+									if (true && patternValue !== null && (missing = patternValue, true)) {
+										missing.key = 70;
+									}
+									let v3!: Arguments;
+									const object_4: DynType<ErrorVtable> = changed;
+									const identity4 = "[identity]";
+									const args5: [boolean, DynType<ErrorVtable>] = [Option.isSome(Dyn.holdsError<Wrapped<number>>(object_4.data, object_4.layout, identity4) ? some(object_4.data) : null), changed] satisfies [boolean, DynType<ErrorVtable>];
+									const args6: Argument[] = [Fmt.arg(args5[1], (Dyn.Display as {
+										"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+									}).fmt), Fmt.arg(args5[0], Bool.Debug.fmt)] satisfies Argument[];
+									v3 = Fmt.compose([
+										"changed ",
+										", other ",
+										"\n"
+									], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									const object_5: DynType<ErrorVtable> = boxed<Wrapped<number>>({ 0: 9 } satisfies Wrapped<number>, impl7<number>(U8.Debug), impl6<number>(U8.Debug), impl5<number>(U8.Debug), {
+										size: 1,
+										align: 1,
+										copy: false,
+										freeze: true,
+										dropFree: true,
+										name: "fixtures::error_downcasts::Wrapped<u8>",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									const identity5 = "[identity]";
+									let patternValue2: ResultType<Missing, DynType<ErrorVtable>> = Dyn.holdsError<Missing>(object_5.data, object_5.layout, identity5) ? ok(object_5.data) : err(object_5);
+									let matched: boolean = false;
+									let missing2!: Missing;
+									if (!matched && true && patternValue2.ok && (missing2 = patternValue2.value, true)) {
+										matched = true;
+										let v4!: Arguments;
+										const args7: [Missing] = [missing2] satisfies [Missing];
+										const args8: Argument[] = [Fmt.arg(args7[0], impl3.fmt)] satisfies Argument[];
+										v4 = Fmt.compose(["downcast to the wrong type ", "\n"], args8, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v4);
+									}
+									let back!: DynType<ErrorVtable>;
+									let live = false;
+									if (!matched && true && !patternValue2.ok && (back = patternValue2.error, live = true, true)) {
+										{
+											let unwound4 = false;
+											try {
+												matched = true;
+												live = false;
+												const object_6: DynType<ErrorVtable> = back;
+												const identity6 = "[identity]";
+												let patternValue3: ResultType<Wrapped<number>, DynType<ErrorVtable>> = Dyn.holdsError<Wrapped<number>>(object_6.data, object_6.layout, identity6) ? ok(object_6.data) : err(object_6);
+												let matched2: boolean = false;
+												let wrapped!: Wrapped<number>;
+												if (!matched2 && true && patternValue3.ok && (wrapped = patternValue3.value, true)) {
+													matched2 = true;
+													let v5!: Arguments;
+													const args9: [number] = [wrapped[0]] satisfies [number];
+													const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose(["downcast back ", "\n"], args10, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+												}
+												let other!: DynType<ErrorVtable>;
+												if (!matched2 && true && !patternValue3.ok && (other = patternValue3.error, true)) {
+													{
+														let unwound3 = false;
+														try {
+															matched2 = true;
+															let v6!: Arguments;
+															const args11: [DynType<ErrorVtable>] = [other] satisfies [DynType<ErrorVtable>];
+															const args12: Argument[] = [Fmt.arg(args11[0], (Dyn.Display as {
+																"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+															}).fmt)] satisfies Argument[];
+															v6 = Fmt.compose(["not downcast ", "\n"], args12, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v6);
+														} catch (thrown3) {
+															unwound3 = true;
+															unwinding(thrown3, () => {
+																Dyn.drop(other);
+															});
+															throw thrown3;
+														} finally {
+															if (!unwound3) {
+																Dyn.drop(other);
+															}
+														}
+													}
+												}
+												if (!matched2) {
+													panicLiteral("internal error: entered unreachable code: no match arm matched");
+												}
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													if (live) {
+														Dyn.drop(back);
+													}
+												});
+												throw thrown4;
+											} finally {
+												if (!unwound4) {
+													if (live) {
+														Dyn.drop(back);
+													}
+												}
+											}
+										}
+									}
+									if (!matched) {
+										panicLiteral("internal error: entered unreachable code: no match arm matched");
+									}
+									const vt7 = impl4;
+									const sent: DynType<ErrorVtable> = {
+										data: { key: 8 } satisfies Missing,
+										layout: {
+											size: 2,
+											align: 2,
+											copy: false,
+											freeze: true,
+											dropFree: true,
+											name: "fixtures::error_downcasts::Missing",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt7,
+											Error: vt7,
+											Debug: impl0,
+											Display: impl3,
+											[Dyn.COPY_KEY]: "[crate]:99050"
+										}
+									};
+									let live2 = true;
+									{
+										let unwound11 = false;
+										try {
+											live2 = false;
+											const object_7: DynType<ErrorVtable> = sent;
+											const identity7 = "[identity]";
+											let patternValue4: ResultType<Missing, DynType<ErrorVtable>> = Dyn.holdsError<Missing>(object_7.data, object_7.layout, identity7) ? ok(object_7.data) : err(object_7);
+											let matched3: boolean = false;
+											let missing3!: Missing;
+											if (!matched3 && true && patternValue4.ok && (missing3 = patternValue4.value, true)) {
+												matched3 = true;
+												let v7!: Arguments;
+												const args13: [number] = [missing3.key] satisfies [number];
+												const args14: Argument[] = [Fmt.arg(args13[0], U16.Display.fmt)] satisfies Argument[];
+												v7 = Fmt.compose(["sent ", "\n"], args14, [{
+													arg: 0,
+													fill: " ",
+													align: null,
+													sign: null,
+													alternate: false,
+													zeroPad: false,
+													width: null,
+													precision: null,
+													debugHex: null
+												}]);
+												print(v7);
+											}
+											let other2!: DynType<ErrorVtable>;
+											if (!matched3 && true && !patternValue4.ok && (other2 = patternValue4.error, true)) {
+												{
+													let unwound5 = false;
+													try {
+														matched3 = true;
+														let v8!: Arguments;
+														const args15: [DynType<ErrorVtable>] = [other2] satisfies [DynType<ErrorVtable>];
+														const args16: Argument[] = [Fmt.arg(args15[0], (Dyn.Display as {
+															"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+														}).fmt)] satisfies Argument[];
+														v8 = Fmt.compose(["not sent ", "\n"], args16, [{
+															arg: 0,
+															fill: " ",
+															align: null,
+															sign: null,
+															alternate: false,
+															zeroPad: false,
+															width: null,
+															precision: null,
+															debugHex: null
+														}]);
+														print(v8);
+													} catch (thrown5) {
+														unwound5 = true;
+														unwinding(thrown5, () => {
+															Dyn.drop(other2);
+														});
+														throw thrown5;
+													} finally {
+														if (!unwound5) {
+															Dyn.drop(other2);
+														}
+													}
+												}
+											}
+											if (!matched3) {
+												panicLiteral("internal error: entered unreachable code: no match arm matched");
+											}
+											const vt9 = impl4;
+											const io: IoError = Io.other({ from: (value: Missing) => {
+												return {
+													data: value,
+													layout: {
+														size: 2,
+														align: 2,
+														copy: false,
+														freeze: true,
+														dropFree: true,
+														name: "fixtures::error_downcasts::Missing",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													},
+													vtable: {
+														...vt9,
+														Error: vt9,
+														Debug: impl0,
+														Display: impl3,
+														[Dyn.COPY_KEY]: "[crate]:99105"
+													}
+												};
+											} }.from({ key: 10 } satisfies Missing));
+											{
+												let unwound10 = false;
+												try {
+													let v9!: Arguments;
+													const args17: [OptionType<Missing>, OptionType<boolean>] = [Option.andThen(Io.getRef(io), (inner: DynType<ErrorVtable>): OptionType<Missing> => {
+														const object_8: DynType<ErrorVtable> = inner;
+														const identity8 = "[identity]";
+														return Dyn.holdsError<Missing>(object_8.data, object_8.layout, identity8) ? some(object_8.data) : null;
+													}), Option.map(Io.getRef(io), (inner2: DynType<ErrorVtable>): boolean => {
+														const object_9: DynType<ErrorVtable> = inner2;
+														const identity9 = "[identity]";
+														return Dyn.holdsError<Wrapped<number>>(object_9.data, object_9.layout, identity9);
+													})] satisfies [OptionType<Missing>, OptionType<boolean>];
+													const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(impl0).fmt), Fmt.arg(args17[1], Option.Debug(Bool.Debug).fmt)] satisfies Argument[];
+													v9 = Fmt.compose([
+														"io ",
+														" ",
+														"\n"
+													], args18, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v9);
+													const vt11 = impl4;
+													let owned: IoError = Io.other({ from: (value: Missing) => {
+														return {
+															data: value,
+															layout: {
+																size: 2,
+																align: 2,
+																copy: false,
+																freeze: true,
+																dropFree: true,
+																name: "fixtures::error_downcasts::Missing",
+																identity: "[identity]",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															},
+															vtable: {
+																...vt11,
+																Error: vt11,
+																Debug: impl0,
+																Display: impl3,
+																[Dyn.COPY_KEY]: "[crate]:99154"
+															}
+														};
+													} }.from({ key: 11 } satisfies Missing));
+													let live3 = true;
+													{
+														let unwound9 = false;
+														try {
+															let missing4!: Missing;
+															let patternValue5: OptionType<Missing> = Option.andThen(Io.getMut(ref(() => {
+																return owned;
+															}, (value5: IoError) => {
+																owned = value5;
+															})), (inner3: DynType<ErrorVtable>): OptionType<Missing> => {
+																const object_10: DynType<ErrorVtable> = inner3;
+																const identity10 = "[identity]";
+																return Dyn.holdsError<Missing>(object_10.data, object_10.layout, identity10) ? some(object_10.data) : null;
+															});
+															if (true && patternValue5 !== null && (missing4 = patternValue5, true)) {
+																missing4.key = 110;
+															}
+															let v10!: Arguments;
+															const args19: [IoError] = [owned] satisfies [IoError];
+															const args20: Argument[] = [Fmt.arg(args19[0], Io.Display.fmt)] satisfies Argument[];
+															v10 = Fmt.compose(["owned ", "\n"], args20, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v10);
+															let inner4!: DynType<ErrorVtable>;
+															let live4 = false;
+															live3 = false;
+															let patternValue6: OptionType<DynType<ErrorVtable>> = Io.intoInner(owned);
+															if (true && patternValue6 !== null && (inner4 = patternValue6, live4 = true, true)) {
+																{
+																	let unwound8 = false;
+																	try {
+																		let v11!: Arguments;
+																		live4 = false;
+																		const object_11: DynType<ErrorVtable> = inner4;
+																		const identity11 = "[identity]";
+																		const held: ResultType<Missing, DynType<ErrorVtable>> = Dyn.holdsError<Missing>(object_11.data, object_11.layout, identity11) ? ok(object_11.data) : err(object_11);
+																		let s2!: {
+																			"call"(arg0: Missing, caller0?: LocationType, traitCaller?: LocationType): number;
+																		}["call"];
+																		let live5 = true;
+																		{
+																			let unwound6 = false;
+																			try {
+																				s2 = (missing5: Missing): number => {
+																					return missing5.key;
+																				};
+																				live5 = false;
+																			} catch (thrown6) {
+																				unwound6 = true;
+																				unwinding(thrown6, () => {
+																					if (live5) {
+																						dropGlue0(held);
+																					}
+																				});
+																				throw thrown6;
+																			} finally {
+																				if (!unwound6) {
+																					if (live5) {
+																						dropGlue0(held);
+																					}
+																				}
+																			}
+																		}
+																		const operand: ResultType<number, DynType<ErrorVtable>> = Result.map(held, s2);
+																		let v12!: OptionType<number>;
+																		{
+																			let unwound7 = false;
+																			try {
+																				v12 = Result.ok(operand);
+																			} catch (thrown7) {
+																				unwound7 = true;
+																				unwinding(thrown7, () => {
+																					if (!operand.ok) {
+																						Dyn.drop(operand.error);
+																					}
+																				});
+																				throw thrown7;
+																			} finally {
+																				if (!unwound7) {
+																					if (!operand.ok) {
+																						Dyn.drop(operand.error);
+																					}
+																				}
+																			}
+																		}
+																		const args21: [OptionType<number>] = [v12] satisfies [OptionType<number>];
+																		const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U16.Debug).fmt)] satisfies Argument[];
+																		v11 = Fmt.compose(["inner ", "\n"], args22, [{
+																			arg: 0,
+																			fill: " ",
+																			align: null,
+																			sign: null,
+																			alternate: false,
+																			zeroPad: false,
+																			width: null,
+																			precision: null,
+																			debugHex: null
+																		}]);
+																		print(v11);
+																	} catch (thrown8) {
+																		unwound8 = true;
+																		unwinding(thrown8, () => {
+																			if (live4) {
+																				Dyn.drop(inner4);
+																			}
+																		});
+																		throw thrown8;
+																	} finally {
+																		if (!unwound8) {
+																			if (live4) {
+																				Dyn.drop(inner4);
+																			}
+																		}
+																	}
+																}
+															}
+															const invalid: ResultType<ResultType<RustStringType, IntoStringErrorType>, NulErrorType> = Result.map(CStr.newOfVec({ into: (value: number[], at?: LocationType) => {
+																return value;
+															} }.into(Vec.made([255, 97] satisfies number[], {
+																size: 1,
+																align: 1,
+																copy: true,
+																freeze: true,
+																dropFree: true,
+																name: "u8",
+																identity: "[identity]",
+																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+															}))), pointed$[crate]_99243);
+															let error!: IntoStringErrorType;
+															let b: boolean = true && invalid.ok && true && !invalid.value.ok && (error = invalid.value.error, true);
+															let source!: DynType<ErrorVtable>;
+															if (b) {
+																let patternValue7: OptionType<DynType<ErrorVtable>> = {
+																	source: (value: IntoStringErrorType) => {
+																		return IntoStringError.source(value, {
+																			size: 16,
+																			align: 8,
+																			niche: {
+																				offset: 8,
+																				bytes: 1,
+																				start: 0n,
+																				end: 1n
+																			},
+																			copy: true,
+																			freeze: true,
+																			dropFree: true,
+																			name: "core::str::error::Utf8Error",
+																			identity: "[identity]",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		});
+																	},
+																	description: (value: IntoStringErrorType) => {
+																		return Dyn.DEPRECATED_DESCRIPTION;
+																	},
+																	cause: (value: IntoStringErrorType) => {
+																		return IntoStringError.source(value, {
+																			size: 16,
+																			align: 8,
+																			niche: {
+																				offset: 8,
+																				bytes: 1,
+																				start: 0n,
+																				end: 1n
+																			},
+																			copy: true,
+																			freeze: true,
+																			dropFree: true,
+																			name: "core::str::error::Utf8Error",
+																			identity: "[identity]",
+																			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+																		});
+																	}
+																}.source(error);
+																b = true && patternValue7 !== null && (source = patternValue7, true);
+															}
+															if (b) {
+																let v13!: Arguments;
+																const object_12: DynType<ErrorVtable> = source;
+																const identity12 = "[identity]";
+																const s3: boolean = Dyn.holdsError<Utf8ErrorType>(object_12.data, object_12.layout, identity12);
+																const object_13: DynType<ErrorVtable> = source;
+																const identity13 = "[identity]";
+																const args23: [boolean, number | bigint] = [s3, Option.mapOr(Dyn.holdsError<Utf8ErrorType>(object_13.data, object_13.layout, identity13) ? some(object_13.data) : null, 0, (utf8: Utf8ErrorType): number | bigint => {
+																	return IntegerCrossing.wideHybrid(Utf8Error.validUpTo(utf8));
+																})] satisfies [boolean, number | bigint];
+																const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
+																v13 = Fmt.compose([
+																	"utf8 ",
+																	" ",
+																	"\n"
+																], args24, [{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}, {
+																	arg: 1,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}]);
+																print(v13);
+																return;
+															}
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																if (live3) {
+																	Io.dropError(owned);
+																}
+															});
+															throw thrown9;
+														} finally {
+															if (!unwound9) {
+																if (live3) {
+																	Io.dropError(owned);
+																}
+															}
+														}
+													}
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
+														Io.dropError(io);
+													});
+													throw thrown10;
+												} finally {
+													if (!unwound10) {
+														Io.dropError(io);
+													}
+												}
+											}
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
+												if (live2) {
+													Dyn.drop(sent);
+												}
+											});
+											throw thrown11;
+										} finally {
+											if (!unwound11) {
+												if (live2) {
+													Dyn.drop(sent);
+												}
+											}
+										}
+									}
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
+										Dyn.drop(changed);
+									});
+									throw thrown12;
+								} finally {
+									if (!unwound12) {
+										Dyn.drop(changed);
+									}
+								}
+							}
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
+								Dyn.drop(sendable);
+							});
+							throw thrown13;
+						} finally {
+							if (!unwound13) {
+								Dyn.drop(sendable);
+							}
+						}
+					}
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
+						Dyn.drop(text);
+					});
+					throw thrown14;
+				} finally {
+					if (!unwound14) {
+						Dyn.drop(text);
+					}
+				}
+			}
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
+				Dyn.drop(made);
+			});
+			throw thrown15;
+		} finally {
+			if (!unwound15) {
+				Dyn.drop(made);
+			}
+		}
+	}
+}
+export const impl0 = { fmt: (arg0: Missing, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { eq: (arg0: Missing, arg1: Missing, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export const impl3 = { fmt: (arg0: Missing, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl4 = {
+	source: (value: Missing): null => {
+		return null;
+	},
+	description: (value: Missing): string => {
+		return Dyn.DEPRECATED_DESCRIPTION;
+	},
+	cause: (value: Missing) => {
+		return impl4.source(value);
+	}
+};
+export function impl5<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Wrapped<T>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Wrapped<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt3<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl6<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Wrapped<T>, formatter: FormatterType): unknown;
+} {
+	const record2 = { fmt: (arg0: Wrapped<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt4<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl7<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	readonly source: (value: Wrapped<T>) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Wrapped<T>) => string;
+} & {
+	readonly cause: (value: Wrapped<T>) => OptionType<DynType<ErrorVtable>>;
+} {
+	const record3 = {
+		source: (value: Wrapped<T>): null => {
+			return null;
+		},
+		description: (value: Wrapped<T>): string => {
+			return Dyn.DEPRECATED_DESCRIPTION;
+		},
+		cause: (value: Wrapped<T>) => {
+			return record3.source(value);
+		}
+	};
+	return record3;
+}
+export function impl8(supertrait0: {
+	readonly source: (value: Missing) => OptionType<DynType<ErrorVtable>>;
+} & {
+	readonly description: (value: Missing) => string;
+} & {
+	readonly cause: (value: Missing) => OptionType<DynType<ErrorVtable>>;
+}): {
+	"code"(arg0: Missing): number;
+	readonly Error: {
+		readonly source: (value: Missing) => OptionType<DynType<ErrorVtable>>;
+	} & {
+		readonly description: (value: Missing) => string;
+	} & {
+		readonly cause: (value: Missing) => OptionType<DynType<ErrorVtable>>;
+	};
+} {
+	const record4 = {
+		code: (arg0: Missing): number => {
+			return code(arg0);
+		},
+		Error: supertrait0
+	};
+	return record4;
+}
+Dyn.textErrorLayout({
+	size: 24,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 0n,
+		end: 9223372036854775807n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: false,
+	name: "alloc::string::String",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:98841", Island.of<Missing>({
+	encode: (writer, value) => {
+		Island.u16.encode(writer, value.key);
+	},
+	decode: (reader) => {
+		return { key: Island.u16.decode(reader) };
+	}
+}), () => {
+	const vt2 = impl4;
+	return {
+		...vt2,
+		Error: vt2,
+		Debug: impl0,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:98841"
+	};
+}, {
+	size: 2,
+	align: 2,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::error_downcasts::Missing",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:99050", Island.of<Missing>({
+	encode: (writer2, value2) => {
+		Island.u16.encode(writer2, value2.key);
+	},
+	decode: (reader2) => {
+		return { key: Island.u16.decode(reader2) };
+	}
+}), () => {
+	const vt6 = impl4;
+	return {
+		...vt6,
+		Error: vt6,
+		Debug: impl0,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:99050"
+	};
+}, {
+	size: 2,
+	align: 2,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::error_downcasts::Missing",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:99105", Island.of<Missing>({
+	encode: (writer3, value3) => {
+		Island.u16.encode(writer3, value3.key);
+	},
+	decode: (reader3) => {
+		return { key: Island.u16.decode(reader3) };
+	}
+}), () => {
+	const vt8 = impl4;
+	return {
+		...vt8,
+		Error: vt8,
+		Debug: impl0,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:99105"
+	};
+}, {
+	size: 2,
+	align: 2,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::error_downcasts::Missing",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerObject("[crate]:99154", Island.of<Missing>({
+	encode: (writer4, value4) => {
+		Island.u16.encode(writer4, value4.key);
+	},
+	decode: (reader4) => {
+		return { key: Island.u16.decode(reader4) };
+	}
+}), () => {
+	const vt10 = impl4;
+	return {
+		...vt10,
+		Error: vt10,
+		Debug: impl0,
+		Display: impl3,
+		[Dyn.COPY_KEY]: "[crate]:99154"
+	};
+}, {
+	size: 2,
+	align: 2,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::error_downcasts::Missing",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+const pointed$[crate]_99243: {
+	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): ResultType<RustStringType, IntoStringErrorType>;
+}["call"] = (argument0_: number[]): ResultType<RustStringType, IntoStringErrorType> => {
+	return CStr.intoRustString(argument0_);
+};
+Island.registerValue("[crate]:99243", pointed$[crate]_99243);

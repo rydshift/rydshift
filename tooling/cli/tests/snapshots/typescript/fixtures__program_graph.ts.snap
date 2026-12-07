@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Isize, U8, U64, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Mem, some, Option, Tuple, Range, ref, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, ReverseType, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/fixtures/src/program_graph.rs", 13, 22);
 const panicSite1 = Location.at("tooling/fixtures/src/program_graph.rs", 34, 16);
@@ -49,6 +49,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(usize, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -63,6 +64,7 @@ const Graph = {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<(usize, u64)>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -89,6 +91,7 @@ const Graph = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "(usize, u64)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -102,6 +105,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(usize, usize, u64)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -138,15 +142,17 @@ const Graph = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-		let queue: VecDeque<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
+		let queue: VecDequeType<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
 			size: 8,
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -156,6 +162,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -163,7 +170,7 @@ const Graph = {
 		Vec.indexMut(visited, start, panicSite1).v = true;
 		loop: while (true) {
 			let node!: number | bigint;
-			let patternValue: Option<number | bigint> = VecDeque.popFront(queue);
+			let patternValue: OptionType<number | bigint> = VecDeque.popFront(queue);
 			if (true && patternValue !== null && (node = patternValue, true)) {
 				Vec.push(order, node);
 				loop2: for (const item of Vec.index(self.adjacency, node, panicSite2)) {
@@ -194,6 +201,7 @@ const Graph = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "bool",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -203,6 +211,7 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -210,12 +219,13 @@ const Graph = {
 		visit(self, start, visited, order);
 		return order;
 	},
-	topologicalSort: function(self: Graph): Option<(number | bigint)[]> {
+	topologicalSort: function(self: Graph): OptionType<(number | bigint)[]> {
 		let incoming: number[] = Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), I32.Clone), {
 			size: 4,
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -231,15 +241,16 @@ const Graph = {
 				place.v = I32.add(place.v, 1, panicSite6);
 			}
 		}
-		let ready: BinaryHeap<Reverse<number | bigint>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd), {
+		let ready: BinaryHeapType<ReverseType<number | bigint>> = BinaryHeap.new(Reverse.PartialOrd(Usize.PartialOrd), {
 			size: 8,
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Reverse<usize>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies BinaryHeap<Reverse<number | bigint>>;
+		}) satisfies BinaryHeapType<ReverseType<number | bigint>>;
 		loop3: for (const item4 of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
 			return IntegerCrossing.pair(crossed, (crossed2) => {
 				return IntegerCrossing.wideHybrid(crossed2);
@@ -259,13 +270,14 @@ const Graph = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies (number | bigint)[];
 		loop4: while (true) {
 			let node2!: number | bigint;
-			let patternValue3: Option<Reverse<number | bigint>> = BinaryHeap.pop(ready);
+			let patternValue3: OptionType<ReverseType<number | bigint>> = BinaryHeap.pop(ready);
 			if (true && patternValue3 !== null && true && true && (node2 = patternValue3[0], true)) {
 				Vec.push(order, node2);
 				loop5: for (const item6 of Vec.index(self.adjacency, node2, panicSite7)) {
@@ -285,8 +297,8 @@ const Graph = {
 		}
 		return IntegerCrossing.wideHybrid(Vec.len(order)) === IntegerCrossing.wideHybrid(Vec.len(self.adjacency)) ? some(order) : null;
 	},
-	dijkstra: function(self: Graph, start: number | bigint): Option<bigint>[] {
-		let distances: Option<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
+	dijkstra: function(self: Graph, start: number | bigint): OptionType<bigint>[] {
+		let distances: OptionType<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
 			size: 16,
 			align: 8,
 			niche: {
@@ -297,6 +309,7 @@ const Graph = {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<u64>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -307,22 +320,23 @@ const Graph = {
 				value: 1
 			}], Isize.Debug, Isize.Hash)
 		});
-		let queue: BinaryHeap<Reverse<[bigint, number | bigint]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number | bigint]>([U64.PartialOrd, Usize.PartialOrd])), {
+		let queue: BinaryHeapType<ReverseType<[bigint, number | bigint]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number | bigint]>([U64.PartialOrd, Usize.PartialOrd])), {
 			size: 16,
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::cmp::Reverse<(u64, usize)>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies BinaryHeap<Reverse<[bigint, number | bigint]>>;
-		const value: Option<bigint> = some(0n);
+		}) satisfies BinaryHeapType<ReverseType<[bigint, number | bigint]>>;
+		const value: OptionType<bigint> = some(0n);
 		Vec.indexMut(distances, start, panicSite11).v = value;
 		BinaryHeap.push(queue, Reverse.new([0n, start] satisfies [bigint, number | bigint]));
 		loop: while (true) {
 			let distance!: bigint;
 			let node!: number | bigint;
-			let patternValue: Option<Reverse<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
+			let patternValue: OptionType<ReverseType<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
 			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
 				if (Option.isSomeAnd(Vec.index(distances, node, panicSite12), (known: bigint): boolean => {
 					return distance > known;
@@ -339,7 +353,7 @@ const Graph = {
 					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite15), (known2: bigint): boolean => {
 						return candidate < known2;
 					})) {
-						const value2: Option<bigint> = some(candidate);
+						const value2: OptionType<bigint> = some(candidate);
 						Vec.indexMut(distances, neighbor, panicSite16).v = value2;
 						BinaryHeap.push(queue, Reverse.new([candidate, neighbor] satisfies [bigint, number | bigint]));
 					}
@@ -351,7 +365,7 @@ const Graph = {
 		return distances;
 	}
 };
-export function fmt(self: Graph, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Graph, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Graph", ["adjacency"], [self.adjacency], [Vec.Debug(Vec.Debug(Tuple.Debug<[number | bigint, bigint]>([Usize.Debug, U64.Debug])))]);
 }
 export function clone(self: Graph): Graph {
@@ -385,6 +399,7 @@ const UnionFind = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -394,6 +409,7 @@ const UnionFind = {
 				align: 8,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "usize",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -438,6 +454,7 @@ const UnionFind = {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "usize",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -452,6 +469,7 @@ const UnionFind = {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<usize>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -477,6 +495,7 @@ const UnionFind = {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<usize>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -484,7 +503,7 @@ const UnionFind = {
 		return groups;
 	}
 };
-export function fmt2(self: UnionFind, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: UnionFind, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "UnionFind", [
 		"parent",
 		"size",
@@ -509,6 +528,7 @@ function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigi
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -533,6 +553,7 @@ function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigi
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -543,6 +564,7 @@ function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigi
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "(usize, usize, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -641,7 +663,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<bigint>[]] = [Graph.dijkstra(graph, 0)] satisfies [Option<bigint>[]];
+	const args5: [OptionType<bigint>[]] = [Graph.dijkstra(graph, 0)] satisfies [OptionType<bigint>[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Option.Debug(U64.Debug)).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["distances ", "\n"], args6, [{
 		arg: 0,
@@ -656,7 +678,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<(number | bigint)[]>] = [Graph.topologicalSort(graph)] satisfies [Option<(number | bigint)[]>];
+	const args7: [OptionType<(number | bigint)[]>] = [Graph.topologicalSort(graph)] satisfies [OptionType<(number | bigint)[]>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["topological ", "\n"], args8, [{
 		arg: 0,
@@ -688,7 +710,7 @@ export function main(): undefined {
 		] satisfies [number | bigint, number | bigint, bigint]
 	] satisfies [number | bigint, number | bigint, bigint][]);
 	let v5!: Arguments;
-	const args9: [Option<(number | bigint)[]>] = [Graph.topologicalSort(cyclic)] satisfies [Option<(number | bigint)[]>];
+	const args9: [OptionType<(number | bigint)[]>] = [Graph.topologicalSort(cyclic)] satisfies [OptionType<(number | bigint)[]>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["cycle topological ", "\n"], args10, [{
 		arg: 0,
@@ -908,12 +930,12 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-export const impl0 = { fmt: (arg0: Graph, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Graph, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { clone: (arg0: Graph, _at?: Location) => {
+export const impl1 = { clone: (arg0: Graph, _at?: LocationType): Graph => {
 	return clone(arg0);
 } };
-export const impl3 = { fmt: (arg0: UnionFind, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: UnionFind, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

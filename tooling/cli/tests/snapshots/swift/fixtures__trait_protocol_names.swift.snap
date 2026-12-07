@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -118,23 +118,23 @@ extension crate {
         public protocol Associated {
             associatedtype Value
 
-            associatedtype _Associated9548_Value
+            associatedtype _Associated10068_Value
 
-            static func _drop_Associated9548_Value(_ param0: _Associated9548_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated10068_Value(_ param0: _Associated10068_Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func value() throws(RydshiftMirror.Panic) -> Self._Associated9548_Value
+            static func value() throws(RydshiftMirror.Panic) -> Self._Associated10068_Value
         }
 
-        public enum Associated__Associated9548_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated9548_Value
+        public enum Associated__Associated10068_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated10068_Value
 
-            public static func drop(_ value: Witness._Associated9548_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated9548_Value(value)
+            public static func drop(_ value: Witness._Associated10068_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated10068_Value(value)
             }
         }
 
-        public protocol Object_Associated<_Associated9548_Value>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated9548_Value
+        public protocol Object_Associated<_Associated10068_Value>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated10068_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -155,7 +155,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9548_Value = ObjectImplWitness._Associated9548_Value
+                public typealias _Associated10068_Value = ObjectImplWitness._Associated10068_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -179,7 +179,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9548_Value = ObjectImplWitness._Associated9548_Value
+                public typealias _Associated10068_Value = ObjectImplWitness._Associated10068_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -203,7 +203,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated9548_Value = ObjectImplWitness._Associated9548_Value
+                public typealias _Associated10068_Value = ObjectImplWitness._Associated10068_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -217,13 +217,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.trait_protocol_names.Associated where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.trait_protocol_names.Object_Associated<ObjectAssociated0>
 
-                public typealias _Associated9548_Value = ObjectAssociated0
+                public typealias _Associated10068_Value = ObjectAssociated0
 
-                public static func _drop_Associated9548_Value(_ param0: _Associated9548_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated10068_Value(_ param0: _Associated10068_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated9548_Value {
+                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated10068_Value {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -232,9 +232,9 @@ extension crate {
         public enum impl1: crate.trait_protocol_names.Associated {
             public typealias Value = ()
 
-            public typealias _Associated9548_Value = Swift.UInt8
+            public typealias _Associated10068_Value = Swift.UInt8
 
-            public static func _drop_Associated9548_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated10068_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, Vec, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, ref, deref, Never, Location, Future } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, Context, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 45, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 56, 15);
 const panicSite2 = Location.at("tooling/fixtures/src/ownership_outside_calls.rs", 62, 15);
@@ -498,8 +498,8 @@ function superLetTemporaryScope(): undefined {
 	print(Fmt.compose(["after super let\n"], [], []));
 	return;
 }
-function asyncTemporaries(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+function asyncTemporaries(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let tmp!: Loud | undefined;
 		{
 			let unwound = false;
@@ -530,18 +530,18 @@ function asyncTemporaries(): Future<undefined> {
 				const t2: Loud = { 0: "async ready" } satisfies Loud;
 				tmp2 = t2;
 				const borrowed: Loud = t2;
-				let patternValue: Future<undefined> = Future.ready(void 0);
+				let patternValue: FutureType<undefined> = Future.ready(void 0);
 				let matched: boolean = false;
-				let __awaitee!: Future<undefined>;
+				let __awaitee!: FutureType<undefined>;
 				if (!matched && (__awaitee = patternValue, true)) {
 					matched = true;
-					let polled!: Poll<undefined>;
+					let polled!: PollType<undefined>;
 					while (true) {
-						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<undefined>) => {
+						}, (value: FutureType<undefined>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite1);
 						if (polled.tag !== "Pending") {
@@ -574,8 +574,8 @@ function asyncTemporaries(): Future<undefined> {
 		}
 	});
 }
-function panickingTemporary(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+function panickingTemporary(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let tmp!: Loud | undefined;
 		{
 			let unwound = false;
@@ -583,18 +583,18 @@ function panickingTemporary(): Future<undefined> {
 				const t: Loud = { 0: "async panic" } satisfies Loud;
 				tmp = t;
 				const borrowed: Loud = t;
-				let patternValue: Future<undefined> = Future.ready(void 0);
+				let patternValue: FutureType<undefined> = Future.ready(void 0);
 				let matched: boolean = false;
-				let __awaitee!: Future<undefined>;
+				let __awaitee!: FutureType<undefined>;
 				if (!matched && (__awaitee = patternValue, true)) {
 					matched = true;
-					let polled!: Poll<undefined>;
+					let polled!: PollType<undefined>;
 					while (true) {
-						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<undefined>) => {
+						}, (value: FutureType<undefined>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite2);
 						if (polled.tag !== "Pending") {
@@ -627,26 +627,26 @@ function panickingTemporary(): Future<undefined> {
 		}
 	});
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		boxedArrayAsSlice();
 		movedTemporaryParts();
 		superLetTemporaryScope();
-		let patternValue: Future<undefined> = asyncTemporaries();
+		let patternValue: FutureType<undefined> = asyncTemporaries();
 		let matched: boolean = false;
-		let __awaitee!: Future<undefined>;
+		let __awaitee!: FutureType<undefined>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
 				let unwound = false;
 				try {
 					matched = true;
-					let polled!: Poll<undefined>;
+					let polled!: PollType<undefined>;
 					while (true) {
-						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<undefined>) => {
+						}, (value: FutureType<undefined>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite4);
 						if (polled.tag !== "Pending") {
@@ -677,23 +677,23 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-export function panicCaseAsyncTemporaryFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
-		let patternValue: Future<undefined> = panickingTemporary();
+export function panicCaseAsyncTemporaryFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
+		let patternValue: FutureType<undefined> = panickingTemporary();
 		let matched: boolean = false;
-		let __awaitee!: Future<undefined>;
+		let __awaitee!: FutureType<undefined>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
 				let unwound = false;
 				try {
 					matched = true;
-					let polled!: Poll<undefined>;
+					let polled!: PollType<undefined>;
 					while (true) {
-						polled = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<undefined>) => {
+						}, (value: FutureType<undefined>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite5);
 						if (polled.tag !== "Pending") {

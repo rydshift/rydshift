@@ -897,7 +897,7 @@ extension crate.program_values {
             }
         }
 
-        public static func counted_bytes<Witness2: RydshiftMirror.IoReadWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ bytes: RydshiftMirror.IoBytes<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+        public static func counted_bytes<Witness2: RydshiftMirror.IoReadWitness>(_ bytes: RydshiftMirror.IoBytes<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
             var live_bytes: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_bytes = false
@@ -955,7 +955,7 @@ extension crate.program_values {
             }
         }
 
-        public static func counted_lines<Witness2: RydshiftMirror.IoBufReadWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ lines: RydshiftMirror.IoLines<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+        public static func counted_lines<Witness2: RydshiftMirror.IoBufReadWitness>(_ lines: RydshiftMirror.IoLines<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
             var live_lines: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_lines = false
@@ -1013,7 +1013,7 @@ extension crate.program_values {
             }
         }
 
-        public static func counted_pieces<Witness2: RydshiftMirror.IoBufReadWitness, Layout0: RydshiftMirror.TypeLayoutKind>(_ pieces: RydshiftMirror.IoSplit<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type, _ layout0: Layout0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+        public static func counted_pieces<Witness2: RydshiftMirror.IoBufReadWitness>(_ pieces: RydshiftMirror.IoSplit<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
             var live_pieces: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_pieces = false
@@ -1175,7 +1175,7 @@ extension crate.program_values {
                                     let crossed_6: crate.program_values.io.Pipe = crossing_6.programValue(crate.program_values.io.Pipe.self)
                                     return crossed_6
                                 }
-                                let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_bytes(bytes.crossed(called_closure_10, called_closure_11), RydshiftMirror.ProgramIoRead<crate.program_values.io.impl5, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self, crate.program_values.io._Layout0.self))
+                                let args_8: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_bytes(bytes.crossed(called_closure_10, called_closure_11), RydshiftMirror.ProgramIoRead<crate.program_values.io.impl5, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self))
                                 let value_9: Swift.UInt = args_8._0
                                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_9, formatter_4)
@@ -1201,7 +1201,7 @@ extension crate.program_values {
                                         let crossed_8: crate.program_values.io.Pipe = crossing_8.programValue(crate.program_values.io.Pipe.self)
                                         return crossed_8
                                     }
-                                    let args_10: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_lines(lines.crossed(called_closure_13, called_closure_14), RydshiftMirror.ProgramIoBufRead<crate.program_values.io.impl6, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self, crate.program_values.io._Layout0.self))
+                                    let args_10: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_lines(lines.crossed(called_closure_13, called_closure_14), RydshiftMirror.ProgramIoBufRead<crate.program_values.io.impl6, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self))
                                     let value_11: Swift.UInt = args_10._0
                                     let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_11, formatter_5)
@@ -1227,7 +1227,7 @@ extension crate.program_values {
                                             let crossed_10: crate.program_values.io.Pipe = crossing_10.programValue(crate.program_values.io.Pipe.self)
                                             return crossed_10
                                         }
-                                        let args_12: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_pieces(pieces.crossed(called_closure_16, called_closure_17), RydshiftMirror.ProgramIoBufRead<crate.program_values.io.impl6, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self, crate.program_values.io._Layout0.self))
+                                        let args_12: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.program_values.io.counted_pieces(pieces.crossed(called_closure_16, called_closure_17), RydshiftMirror.ProgramIoBufRead<crate.program_values.io.impl6, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.self))
                                         let value_13: Swift.UInt = args_12._0
                                         let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_13, formatter_6)
@@ -1314,28 +1314,6 @@ extension crate.program_values {
                 }
                 RydshiftMirror.Panics.unwinding(panic_5, called_closure_24)
                 throw panic_5
-            }
-        }
-
-        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
-            public static var rust: RydshiftMirror.RustLayout {
-                    return RydshiftMirror.RustLayout(size: (32 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
-            }
-
-            public static var layout: RydshiftMirror.SortLayout {
-                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
-            }
-
-            public static var discriminant: RydshiftMirror.DiscriminantLayout {
-                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
-            }
-
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("testground::program_values::io::Pipe")
-            }
-
-            public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12905308962843703148, high: 5075079887041458762)
             }
         }
     }

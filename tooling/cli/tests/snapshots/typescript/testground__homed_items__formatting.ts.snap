@@ -1,0 +1,9 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import type { RustStringType } from "@rydshift/mirror";
+import { OffsetFormat } from "./offsets.ts";
+export function formatted(hours: number): RustStringType {
+	return OffsetFormat.format({ hours } satisfies OffsetFormat);
+}

@@ -1,0 +1,641 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I8, U8, U16, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/payload_narrowing.rs", 65, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const panicSite1 = Location.at("tooling/testground/src/payload_narrowing.rs", 67, 9);
+const panicSite2 = Location.at("tooling/testground/src/payload_narrowing.rs", 72, 5);
+const panicSite3 = Location.at("tooling/testground/src/payload_narrowing.rs", 128, 25);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+export type Date = {
+	year: number;
+	month: number;
+};
+export function clone(self: Date): Date {
+	const copy: Date = self;
+	return {
+		year: copy.year,
+		month: copy.month
+	} satisfies Date;
+}
+export function fmt(self: Date, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Date", ["year", "month"], [self.year, self.month], [U16.Debug, U8.Debug]);
+}
+export type Datetime = {
+	date: OptionType<Date>;
+	offset: OptionType<number>;
+};
+export function clone2(self: Datetime): Datetime {
+	const copy: Datetime = self;
+	const copy2: OptionType<Date> = copy.date;
+	return {
+		date: copy2 === null ? null : function(): OptionType<Date> {
+			const copy3: Date = unwrapSome(copy2) as Date;
+			return some({
+				year: copy3.year,
+				month: copy3.month
+			} satisfies Date);
+		}(),
+		offset: copy.offset
+	} satisfies Datetime;
+}
+export function fmt2(self: Datetime, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Datetime", ["date", "offset"], [self.date, self.offset], [Option.Debug(impl3), Option.Debug(I8.Debug)]);
+}
+export type VisitMap = {
+	readonly tag: "Datetime";
+	0: Datetime;
+} | {
+	readonly tag: "Key";
+	0: RustStringType;
+};
+export function fmt3(self: VisitMap, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: Datetime;
+	if (!matched && true && self.tag === "Datetime" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Datetime", [__self0], [impl7]);
+	}
+	let __self0_2!: RustStringType;
+	if (!matched && true && self.tag === "Key" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Key", [__self0_2], [RustString.Debug]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function nextKey(step: number): OptionType<VisitMap> {
+	let matched: boolean = false;
+	if (!matched && step === 0) {
+		matched = true;
+		return some(({
+			tag: "Datetime",
+			0: {
+				date: some({
+					year: 1979,
+					month: 5
+				} satisfies Date),
+				offset: null
+			} satisfies Datetime
+		} satisfies VisitMap) as VisitMap);
+	}
+	if (!matched && step === 1) {
+		matched = true;
+		return some(({
+			tag: "Key",
+			0: RustString.toString("title", Str.Display)
+		} satisfies VisitMap) as VisitMap);
+	}
+	if (!matched && true) {
+		matched = true;
+		return null;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function visited(step: number): RustStringType {
+	let patternValue: OptionType<VisitMap> = nextKey(step);
+	let matched: boolean = false;
+	let datetime!: Datetime;
+	if (!matched && true && patternValue !== null && true && patternValue.tag === "Datetime" && (datetime = function(): Datetime {
+		const copy4: Datetime = unwrapSome(patternValue)[0];
+		const copy5: OptionType<Date> = copy4.date;
+		return {
+			date: copy5 === null ? null : function(): OptionType<Date> {
+				const copy6: Date = unwrapSome(copy5) as Date;
+				return some({
+					year: copy6.year,
+					month: copy6.month
+				} satisfies Date);
+			}(),
+			offset: copy4.offset
+		} satisfies Datetime;
+	}(), true)) {
+		matched = true;
+		const copy7: Datetime = datetime;
+		const copy8: OptionType<Date> = copy7.date;
+		let patternValue2: Datetime = {
+			date: copy8 === null ? null : function(): OptionType<Date> {
+				const copy9: Date = unwrapSome(copy8) as Date;
+				return some({
+					year: copy9.year,
+					month: copy9.month
+				} satisfies Date);
+			}(),
+			offset: copy7.offset
+		} satisfies Datetime;
+		let matched2: boolean = false;
+		let date!: Date;
+		if (!matched2 && true && patternValue2.date !== null && (date = function(): Date {
+			const copy11: Date = unwrapSome(patternValue2.date);
+			return {
+				year: copy11.year,
+				month: copy11.month
+			} satisfies Date;
+		}(), true)) {
+			matched2 = true;
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [number, number, OptionType<number>] = [
+				date.year,
+				date.month,
+				datetime.offset
+			] satisfies [number, number, OptionType<number>];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], U16.Display.fmt),
+				Fmt.arg(args[1], U8.Display.fmt),
+				Fmt.arg(args[2], Option.Debug(I8.Debug).fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				"-",
+				" ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: true,
+					width: 2,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+			return v;
+		}
+		if (!matched2 && true && patternValue2.date === null) {
+			matched2 = true;
+			return RustString.toString("no date", Str.Display);
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let key!: RustStringType;
+	if (!matched && true && patternValue !== null && true && patternValue.tag === "Key" && (key = patternValue[0], true)) {
+		matched = true;
+		let v3!: RustStringType;
+		let v4!: Arguments;
+		const args3: [RustStringType] = [key] satisfies [RustStringType];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose(["key ", ""], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return RustString.toString("end", Str.Display);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function nextValue<S extends {
+	"call"(arg0: Date, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"]>(slot: Ref<OptionType<Date>>, seed: S, _guard: Noisy, drop0?: (value: S) => void): RustStringType {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					let date!: Date;
+					let patternValue: OptionType<Date> = Option.take(slot);
+					if (true && patternValue !== null && (date = function(): Date {
+						const copy2: Date = unwrapSome(patternValue);
+						return {
+							year: copy2.year,
+							month: copy2.month
+						} satisfies Date;
+					}(), true)) {
+						live = false;
+						const once: S = seed;
+						const copy3: Date = date;
+						let v!: RustStringType;
+						{
+							let unwound = false;
+							try {
+								v = once({
+									year: copy3.year,
+									month: copy3.month
+								} satisfies Date, panicSite0, Location.stdAt(stdSite0));
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(once);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(once);
+									}
+								}
+							}
+						}
+						return v;
+					} else {
+						return panicArguments(Fmt.compose(["next_value called before next_key"], [], []), panicSite1);
+					}
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(_guard);
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						dropGlue0(_guard);
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(seed);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(seed);
+					}
+				}
+			}
+		}
+	}
+}
+export function stop(reason: string): never {
+	let v!: Arguments;
+	const args: [string] = [reason] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["stopped: ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return panicArguments(v, panicSite2);
+}
+export function firstYear(values: OptionType<Datetime>[] | SliceMut<OptionType<Datetime>>, _guard: Noisy): number {
+	{
+		let unwound = false;
+		try {
+			let patternValue: OptionType<OptionType<Datetime>> = Vec.first(values);
+			let matched: boolean = false;
+			let date!: Date;
+			if (!matched && true && patternValue !== null && true && unwrapSome<OptionType<Datetime>>(patternValue) !== null && true && true && unwrapSome<Datetime>(unwrapSome<OptionType<Datetime>>(patternValue)).date !== null && (date = unwrapSome<Date>(unwrapSome<Datetime>(unwrapSome<OptionType<Datetime>>(patternValue)).date), true)) {
+				matched = true;
+				return date.year;
+			}
+			if (!matched && true && patternValue !== null && true) {
+				matched = true;
+				return 0;
+			}
+			if (!matched && true && patternValue === null) {
+				matched = true;
+				return stop("no values");
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(_guard);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(_guard);
+			}
+		}
+	}
+}
+export function years(values: Datetime[] | SliceMut<Datetime>): number[] {
+	return Iter.collectVec(Iter.filterMap(Iter.copied(Vec.iter(values), (value: Datetime): Datetime => {
+		const copy: Datetime = value;
+		const copy2: OptionType<Date> = copy.date;
+		return {
+			date: copy2 === null ? null : function(): OptionType<Date> {
+				const copy3: Date = unwrapSome(copy2) as Date;
+				return some({
+					year: copy3.year,
+					month: copy3.month
+				} satisfies Date);
+			}(),
+			offset: copy.offset
+		} satisfies Datetime;
+	}), (datetime: Datetime): OptionType<number> => {
+		const copy4: OptionType<Date> = datetime.date;
+		return Option.map(copy4 === null ? null : function(): OptionType<Date> {
+			const copy5: Date = unwrapSome(copy4) as Date;
+			return some({
+				year: copy5.year,
+				month: copy5.month
+			} satisfies Date);
+		}(), (date: Date): number => {
+			return date.year;
+		});
+	}), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	loop: for (const item of Range.new<number>(0, 3)) {
+		const step: number = item;
+		let v!: Arguments;
+		const args: [RustStringType] = [visited(step)] satisfies [RustStringType];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+	}
+	let slot: OptionType<Date> = some({
+		year: 2001,
+		month: 9
+	} satisfies Date);
+	const named: RustStringType = nextValue<{
+		"call"(arg0: Date, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]>(ref(() => {
+		return slot;
+	}, (value: OptionType<Date>) => {
+		slot = value;
+	}), (date: Date): RustStringType => {
+		let v2!: RustStringType;
+		let v3!: Arguments;
+		const args3: [number, number] = [date.year, date.month] satisfies [number, number];
+		const args4: Argument[] = [Fmt.arg(args3[0], U16.Display.fmt), Fmt.arg(args3[1], U8.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose([
+			"",
+			"/",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v2 = RustString.format(v3);
+		return v2;
+	}, { 0: "guard" } satisfies Noisy);
+	let v4!: Arguments;
+	const args5: [RustStringType, OptionType<Date>] = [named, slot] satisfies [RustStringType, OptionType<Date>];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Option.Debug(impl3).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const datetimes: Datetime[] = [
+		{
+			date: some({
+				year: 1990,
+				month: 1
+			} satisfies Date),
+			offset: some(2)
+		} satisfies Datetime,
+		{
+			date: null,
+			offset: null
+		} satisfies Datetime,
+		{
+			date: some({
+				year: 2020,
+				month: 12
+			} satisfies Date),
+			offset: null
+		} satisfies Datetime
+	] satisfies Datetime[];
+	let v5!: Arguments;
+	const args7: [number[]] = [years(datetimes)] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U16.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const copy: Datetime = Vec.index(datetimes, IntegerCrossing.narrowHybrid(0), panicSite3);
+	const copy2: OptionType<Date> = copy.date;
+	const options: OptionType<Datetime>[] = [some({
+		date: copy2 === null ? null : function(): OptionType<Date> {
+			const copy3: Date = unwrapSome(copy2) as Date;
+			return some({
+				year: copy3.year,
+				month: copy3.month
+			} satisfies Date);
+		}(),
+		offset: copy.offset
+	} satisfies Datetime), null] satisfies OptionType<Datetime>[];
+	let v6!: Arguments;
+	const args9: [number] = [firstYear(options, { 0: "year guard" } satisfies Noisy)] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U16.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function panicCaseNeverReturns(): undefined {
+	const _year: number = firstYear([] satisfies OptionType<Datetime>[], { 0: "stopped guard" } satisfies Noisy);
+	return;
+}
+export function panicCaseNextValueBeforeKey(): undefined {
+	let slot: OptionType<Date> = null;
+	const _never: RustStringType = nextValue<{
+		"call"(arg0: Date, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]>(ref(() => {
+		return slot;
+	}, (value: OptionType<Date>) => {
+		slot = value;
+	}), (date: Date): RustStringType => {
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [Date] = [date] satisfies [Date];
+		const args2: Argument[] = [Fmt.arg(args[0], impl3.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}, { 0: "unwound guard" } satisfies Noisy);
+	return;
+}
+export const impl1 = { clone: (arg0: Date, _at?: LocationType): Date => {
+	return clone(arg0);
+} };
+export const impl2 = { clone: (value: Date): Date => {
+	const copy: Date = value;
+	return {
+		year: copy.year,
+		month: copy.month
+	} satisfies Date;
+} };
+export const impl3 = { fmt: (arg0: Date, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: Datetime, _at?: LocationType): Datetime => {
+	return clone2(arg0);
+} };
+export const impl6 = { clone: (value: Datetime): Datetime => {
+	const copy2: Datetime = value;
+	const copy3: OptionType<Date> = copy2.date;
+	return {
+		date: copy3 === null ? null : function(): OptionType<Date> {
+			const copy4: Date = unwrapSome(copy3) as Date;
+			return some({
+				year: copy4.year,
+				month: copy4.month
+			} satisfies Date);
+		}(),
+		offset: copy2.offset
+	} satisfies Datetime;
+} };
+export const impl7 = { fmt: (arg0: Datetime, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl8 = { fmt: (arg0: VisitMap, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };

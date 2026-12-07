@@ -44,7 +44,15 @@ function dropGlue3<V>(value: Listed<[V, number][], [V, number]>, drop0?: (value:
 		throw continueUnwinding(failure);
 	}
 }
-type Listed<
+function dropGlue4<V>(value: Sack<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+export type Listed<
 	C,
 	Associated0
 > = {
@@ -106,7 +114,140 @@ export function fmt<
 		U8.Debug
 	]);
 }
-type Sack<V> = {
+export type BaggedRecord<
+	Self,
+	Associated0,
+	Associated1,
+	Associated2
+> = {
+	"listed"(arg0: Self): Listed<Associated2, Associated1>;
+	"unlisted"(arg0: Self, arg1: Listed<Associated2, Associated1>): RustStringType;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly bag_0: {
+		"fmt"(value: Associated2, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly bag_1: {
+		readonly clone: (value: Associated2, at?: LocationType) => Associated2;
+	} & {
+		"cloneFrom"?(target: Associated2 | Ref<Associated2>, source: Associated2, at?: LocationType): undefined;
+	};
+	readonly bag_2: {
+		readonly intoIter: (value: Associated2) => Associated0;
+		readonly intoIter_0: {
+			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+			readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+			"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+			"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Bag_drop?: ((value: Associated2) => void) | undefined;
+};
+export type BaggedObjectRecord<
+	Self,
+	Associated0,
+	Associated1,
+	Associated2
+> = {
+	"listed"(arg0: Self): Listed<Associated2, Associated1>;
+	"unlisted"(arg0: Self, arg1: Listed<Associated2, Associated1>): RustStringType;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly bag_0: {
+		"fmt"(value: Associated2, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly bag_1: {
+		readonly clone: (value: Associated2, at?: LocationType) => Associated2;
+	} & {
+		"cloneFrom"?(target: Associated2 | Ref<Associated2>, source: Associated2, at?: LocationType): undefined;
+	};
+	readonly bag_2: {
+		readonly intoIter: (value: Associated2) => Associated0;
+		readonly intoIter_0: {
+			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+			readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
+			"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+			"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: Associated1) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+	};
+	readonly Bag_drop?: ((value: Associated2) => void) | undefined;
+};
+export type BaggerRecord<
+	Self,
+	Associated0 extends TypeLambda,
+	Associated1 extends TypeLambda,
+	Associated2 extends TypeLambda,
+	Associated3 extends TypeLambda
+> = {
+	"bagging"<V>(arg0: Self, arg1: V, dictionary3: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary4: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, drop1?: (value: V) => void): Applied<Associated3, [V]>;
+	readonly bagging_0: <V>(dictionary1: {
+		"fmt"(value: V, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}, dictionary2: {
+		readonly clone: (value: V, at?: LocationType) => V;
+	} & {
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+	}, required0: SortLayout | undefined) => DynBound<Applied<Associated3, [V]>, BaggedObjectRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>, BaggedRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>>;
+	readonly Bagging_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated3, [V]>) => void) | undefined) | undefined;
+};
+export type Sack<V> = {
 	0: V;
 	1: number;
 };
@@ -184,6 +325,7 @@ export function listed<V>(self: Sack<V>, dictionary1: {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -352,7 +494,7 @@ export function unlisted<V>(self: Sack<V>, listed2: Listed<[V, number][], [V, nu
 		}
 	}
 }
-type Bagging = {
+export type Bagging = {
 	0: number;
 };
 export function bagging<V>(self: Bagging, value: V, dictionary1: {
@@ -422,411 +564,334 @@ export function bagging<V>(self: Bagging, value: V, dictionary1: {
 		}
 	}
 }
-function bags<
+export function bags<
 	B,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda,
 	Associated2 extends TypeLambda = TypeLambda,
 	Associated3 extends TypeLambda = TypeLambda
->(bagger: B, dictionary1: {
-	"bagging"<V>(arg0: B, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, drop1?: (value: V) => void): Applied<Associated3, [V]>;
-	readonly bagging_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, dictionary2: {
-		readonly clone: (value: V, at?: LocationType) => V;
-	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, required0: SortLayout | undefined) => DynBound<Applied<Associated3, [V]>, {
-		"listed"(arg0: Applied<Associated3, [V]>): Listed<Applied<Associated2, [V]>, Applied<Associated1, [V]>>;
-		"unlisted"(arg0: Applied<Associated3, [V]>, arg1: Listed<Applied<Associated2, [V]>, Applied<Associated1, [V]>>): RustStringType;
-		readonly Debug: {
-			"fmt"(value: Applied<Associated3, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly bag_0: {
-			"fmt"(value: Applied<Associated2, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly bag_1: {
-			readonly clone: (value: Applied<Associated2, [V]>, at?: LocationType) => Applied<Associated2, [V]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, source: Applied<Associated2, [V]>, at?: LocationType): undefined;
-		};
-		readonly bag_2: {
-			readonly intoIter: (value: Applied<Associated2, [V]>) => Applied<Associated0, [V]>;
-			readonly intoIter_0: {
-				readonly next: (iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>;
-				readonly sizeHint?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>) | undefined;
-				readonly nth?: ((iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>) | undefined;
-				"fold"?<Folded>(iterator: Applied<Associated0, [V]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [V]>) => Folded): Folded;
-				"any"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"rfind"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"position"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"maxBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"minBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"nthBack"?(iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"findMap"?<Mapped>(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-			};
-			readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-		} & {
-			readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-			readonly IntoIter_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-		};
-		readonly Bag_drop?: ((value: Applied<Associated2, [V]>) => void) | undefined;
-	}, {
-		"listed"(arg0: Applied<Associated3, [V]>): Listed<Applied<Associated2, [V]>, Applied<Associated1, [V]>>;
-		"unlisted"(arg0: Applied<Associated3, [V]>, arg1: Listed<Applied<Associated2, [V]>, Applied<Associated1, [V]>>): RustStringType;
-		readonly Debug: {
-			"fmt"(value: Applied<Associated3, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly bag_0: {
-			"fmt"(value: Applied<Associated2, [V]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly bag_1: {
-			readonly clone: (value: Applied<Associated2, [V]>, at?: LocationType) => Applied<Associated2, [V]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated2, [V]> | Ref<Applied<Associated2, [V]>>, source: Applied<Associated2, [V]>, at?: LocationType): undefined;
-		};
-		readonly bag_2: {
-			readonly intoIter: (value: Applied<Associated2, [V]>) => Applied<Associated0, [V]>;
-			readonly intoIter_0: {
-				readonly next: (iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>;
-				readonly sizeHint?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Applied<Associated0, [V]>, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>) | undefined;
-				readonly nth?: ((iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [V]>>) | undefined;
-				"fold"?<Folded>(iterator: Applied<Associated0, [V]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [V]>) => Folded): Folded;
-				"any"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"rfind"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"position"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"maxBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"minBy"?(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"nthBack"?(iterator: Applied<Associated0, [V]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [V]>>;
-				"findMap"?<Mapped>(iterator: Applied<Associated0, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-			};
-			readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-		} & {
-			readonly Item_drop?: ((value: Applied<Associated1, [V]>) => void) | undefined;
-			readonly IntoIter_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
-		};
-		readonly Bag_drop?: ((value: Applied<Associated2, [V]>) => void) | undefined;
-	}>;
-}, drop0?: (value: B) => void): RustStringType {
+>(bagger: B, dictionary1: BaggerRecord<B, Associated0, Associated1, Associated2, Associated3>, drop0?: (value: B) => void): RustStringType {
 	const sack: Applied<Associated3, [string]> = dictionary1.bagging(bagger, "s", Char.Debug, Char.Clone);
-	let items!: Applied<Associated2, [string]>;
-	let first!: OptionType<Applied<Associated1, [string]>>;
-	let tag!: number;
-	const patternValue = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).listed(sack);
-	true && (items = patternValue.items, true) && (first = patternValue.first, true) && (tag = patternValue.tag, true);
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated2, [string]>] = [items] satisfies [Applied<Associated2, [string]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_0.fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
-	const shown: RustStringType = v;
-	const again: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).unlisted(sack, {
-		items: dictionary1.bagging_0(Char.Debug, Char.Clone, {
-			size: 4,
-			align: 4,
-			niche: {
-				offset: 0,
-				bytes: 4,
-				start: 0n,
-				end: 1114111n
-			},
-			copy: true,
-			freeze: true,
-			name: "char",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).bag_1.clone(items, panicSite2),
-		first,
-		tag: U8.wrappingAdd(tag, 1)
-	} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
-	const emptied: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).unlisted(sack, {
-		items,
-		first: null,
-		tag
-	} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
-	const given: Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>> = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).listed(sack);
-	const count: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter(dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_1.clone(given.items, panicSite3)), dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter_0), dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter_0.Item_drop, panicSite4));
-	let v3!: RustStringType;
-	let v4!: Arguments;
-	const args3: [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint] = [
-		dictionary1.bagging_0(Char.Debug, Char.Clone, {
-			size: 4,
-			align: 4,
-			niche: {
-				offset: 0,
-				bytes: 4,
-				start: 0n,
-				end: 1114111n
-			},
-			copy: true,
-			freeze: true,
-			name: "char",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).unlisted(sack, given),
-		shown,
-		tag,
-		again,
-		emptied,
-		count
-	] satisfies [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint];
-	const args4: Argument[] = [
-		Fmt.arg(args3[1], RustString.Display.fmt),
-		Fmt.arg(args3[2], U8.Display.fmt),
-		Fmt.arg(args3[3], RustString.Display.fmt),
-		Fmt.arg(args3[4], RustString.Display.fmt),
-		Fmt.arg(args3[5], Usize.Display.fmt),
-		Fmt.arg(args3[0], RustString.Display.fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" | ",
-		" | ",
-		" | ",
-		" ",
-		""
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+	{
+		let unwound = false;
+		try {
+			let items!: Applied<Associated2, [string]>;
+			let first!: OptionType<Applied<Associated1, [string]>>;
+			let tag!: number;
+			const patternValue = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).listed(sack);
+			true && (items = patternValue.items, true) && (first = patternValue.first, true) && (tag = patternValue.tag, true);
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [Applied<Associated2, [string]>] = [items] satisfies [Applied<Associated2, [string]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_0.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			const shown: RustStringType = v;
+			const again: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).unlisted(sack, {
+				items: dictionary1.bagging_0(Char.Debug, Char.Clone, {
+					size: 4,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "char",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).bag_1.clone(items, panicSite2),
+				first,
+				tag: U8.wrappingAdd(tag, 1)
+			} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
+			const emptied: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).unlisted(sack, {
+				items,
+				first: null,
+				tag
+			} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
+			const given: Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>> = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).listed(sack);
+			const count: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter(dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_1.clone(given.items, panicSite3)), dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter_0), dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter_0.Item_drop, panicSite4));
+			let v3!: RustStringType;
+			let v4!: Arguments;
+			const args3: [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint] = [
+				dictionary1.bagging_0(Char.Debug, Char.Clone, {
+					size: 4,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "char",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).unlisted(sack, given),
+				shown,
+				tag,
+				again,
+				emptied,
+				count
+			] satisfies [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint];
+			const args4: Argument[] = [
+				Fmt.arg(args3[1], RustString.Display.fmt),
+				Fmt.arg(args3[2], U8.Display.fmt),
+				Fmt.arg(args3[3], RustString.Display.fmt),
+				Fmt.arg(args3[4], RustString.Display.fmt),
+				Fmt.arg(args3[5], Usize.Display.fmt),
+				Fmt.arg(args3[0], RustString.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" | ",
+				" | ",
+				" | ",
+				" ",
+				""
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v3 = RustString.format(v4);
+			return v3;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const glue = dictionary1.Bagging_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(sack);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const glue = dictionary1.Bagging_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(sack);
+					}
+				}
+			}
 		}
-	]);
-	v3 = RustString.format(v4);
-	return v3;
+	}
 }
 export function openProjections(): undefined {
 	let v!: Arguments;
@@ -1125,6 +1190,11 @@ export const impl3 = {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, drop0?: (value: V) => void): Sack<V> => {
 		return bagging(arg0, arg1, dictionary1, dictionary2, drop0);
+	},
+	Bagging_drop: <V>(drop?: (value: V) => void): ((value: Sack<V>) => void) | undefined => {
+		return (value: Sack<V>): void => {
+			dropGlue4(value, drop);
+		};
 	},
 	bagging_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;

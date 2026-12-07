@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, RefRecord, Cell, Never, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, Hasher, RandomState, RepeatIter } from "@rydshift/mirror";
+import type { DynBound, OptionType, Arguments, Argument, Ref, CellType, LocalKeyType, HashMapType, HasherType, RandomStateType, RepeatIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_generation.rs", 53, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_generation.rs", 86, 26);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_generation.rs", 193, 26);
@@ -15,12 +15,12 @@ const panicSite7 = Location.at("tooling/fixtures/src/drop_generation.rs", 228, 5
 function dropGlue2(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Option<Noisy>): void {
+function dropGlue1(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue2(value);
 	}
 }
-function dropGlue0(value: Cell<Option<Noisy>>): void {
+function dropGlue0(value: CellType<OptionType<Noisy>>): void {
 	dropGlue1(Cell.intoInner(value));
 }
 function dropGlue3(value: Noisy[]): void {
@@ -47,7 +47,7 @@ function dropGlue5(value: [Key, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue6(value: HashMap<Key, Noisy, RandomState>): void {
+function dropGlue6(value: HashMapType<Key, Noisy, RandomStateType>): void {
 	for (const entry of value) {
 		let failure2!: unknown;
 		try {
@@ -65,7 +65,7 @@ function dropGlue6(value: HashMap<Key, Noisy, RandomState>): void {
 		}
 	}
 }
-function dropGlue7(value: Cell<Noisy>): void {
+function dropGlue7(value: CellType<Noisy>): void {
 	dropGlue2(Cell.intoInner(value));
 }
 type Noisy = {
@@ -107,7 +107,7 @@ export function eq(self: Key, other: Key): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function hash<State>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<State>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	Str.Hash.hash(self[0], state);
 	return;
 }
@@ -130,12 +130,12 @@ export function drop_2(self: Key): undefined {
 	return;
 }
 var LOCALCell: {
-	v: LocalKey<Cell<Option<Noisy>>>;
+	v: LocalKeyType<CellType<OptionType<Noisy>>>;
 } | undefined;
-function LOCAL(): LocalKey<Cell<Option<Noisy>>> {
+function LOCAL(): LocalKeyType<CellType<OptionType<Noisy>>> {
 	if (LOCALCell === void 0) {
-		LOCALCell = { v: LocalKey.newConstant((): Cell<Option<Noisy>> => {
-			let v!: Cell<Option<Noisy>>;
+		LOCALCell = { v: LocalKey.newConstant((): CellType<OptionType<Noisy>> => {
+			let v!: CellType<OptionType<Noisy>>;
 			v = Cell.new(null);
 			return v;
 		}, dropGlue0) };
@@ -312,14 +312,14 @@ function temporaryForms(flag: boolean): undefined {
 										debugHex: null
 									}]);
 									print(v6);
-									let tmp5!: Option<Noisy> | undefined;
+									let tmp5!: OptionType<Noisy> | undefined;
 									{
 										let unwound4 = false;
 										try {
 											let refutable!: Noisy;
-											const t5: Option<Noisy> = some(make("refutable temporary"));
+											const t5: OptionType<Noisy> = some(make("refutable temporary"));
 											tmp5 = t5;
-											let patternValue2: Option<Noisy> = t5;
+											let patternValue2: OptionType<Noisy> = t5;
 											if (!(true && patternValue2 !== null && (refutable = patternValue2, true))) {
 												return;
 											}
@@ -622,15 +622,15 @@ function matchGuard(flag: boolean): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function tryTemporary(): Option<undefined> {
+function tryTemporary(): OptionType<undefined> {
 	let v!: string;
-	let tmp!: Option<Noisy> | undefined;
+	let tmp!: OptionType<Noisy> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: Option<Noisy> = some(make("try temporary"));
+			const t: OptionType<Noisy> = some(make("try temporary"));
 			tmp = t;
-			const try_: Option<Noisy> = Option.asRef(t);
+			const try_: OptionType<Noisy> = Option.asRef(t);
 			if (try_ === null) {
 				return null;
 			}
@@ -669,15 +669,25 @@ function tryTemporary(): Option<undefined> {
 	print(v2);
 	return some(void 0);
 }
+export type ParentBoundRecord<Self> = {
+	"parent"(arg0: Self): string;
+};
+export type ParentBoundObjectRecord<Self> = {
+	"parent"(arg0: Self): string;
+};
+export type ChildBoundRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parentBound: DynBound<Self, ParentBoundObjectRecord<Self>, ParentBoundRecord<Self>>;
+};
+export type ChildBoundObjectRecord<Self> = {
+	"child"(arg0: Self): string;
+	readonly parentBound: DynBound<Self, ParentBoundObjectRecord<Self>, ParentBoundRecord<Self>>;
+};
+export type RedundantBoundRecord<Self> = {
+	"choose"<T>(arg0: Self, arg1: T, dictionary3: DynBound<T, ChildBoundObjectRecord<T>, ChildBoundRecord<T>>, drop1?: (value: T) => void): string;
+};
 type Chooser = {};
-export function choose<T>(self: Chooser, value: T, dictionary1: {
-	"child"(arg0: T): string;
-	readonly parentBound: {
-		"parent"(arg0: T): string;
-	};
-}, dictionary2: {
-	"parent"(arg0: T): string;
-}, drop0?: (value: T) => void): string {
+export function choose<T>(self: Chooser, value: T, dictionary1: ChildBoundRecord<T>, dictionary2: ParentBoundRecord<T>, drop0?: (value: T) => void): string {
 	{
 		let unwound = false;
 		try {
@@ -827,7 +837,7 @@ export function main(): undefined {
 		}
 	}
 	print(Fmt.compose(["after statement\n"], [], []));
-	const cell2: Cell<Noisy> = Cell.new(make("cell old"));
+	const cell2: CellType<Noisy> = Cell.new(make("cell old"));
 	{
 		let unwound14 = false;
 		try {
@@ -860,13 +870,13 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v5);
-							let option: Option<Noisy> = some(make("option old"));
+							let option: OptionType<Noisy> = some(make("option old"));
 							{
 								let unwound11 = false;
 								try {
 									Option.getOrInsert(ref(() => {
 										return option;
-									}, (value: Option<Noisy>) => {
+									}, (value: OptionType<Noisy>) => {
 										option = value;
 									}), make("option unused"), false, dropGlue2);
 									print(Fmt.compose(["after get or insert\n"], [], []));
@@ -942,7 +952,7 @@ export function main(): undefined {
 											}
 										}
 									}
-									const map: HashMap<Key, Noisy, RandomState> = HashMap.from([held3, s3] satisfies [Key, Noisy][], impl4, {
+									const map: HashMapType<Key, Noisy, RandomStateType> = HashMap.from([held3, s3] satisfies [Key, Noisy][], impl4, {
 										...impl2,
 										isEq: true
 									}, {
@@ -956,6 +966,7 @@ export function main(): undefined {
 										},
 										copy: false,
 										freeze: true,
+										dropFree: false,
 										name: "(fixtures::drop_generation::Key, fixtures::drop_generation::Noisy)",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -987,7 +998,7 @@ export function main(): undefined {
 												let unwound9 = false;
 												try {
 													let repeatedValue!: Noisy;
-													let patternValue: Option<Noisy> = Iter.next(repeated);
+													let patternValue: OptionType<Noisy> = Iter.next(repeated);
 													if (!(true && patternValue !== null && (repeatedValue = patternValue, true))) {
 														return;
 													}
@@ -1322,7 +1333,7 @@ export function panicCaseScopeEnd(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseStandardDrop(): undefined {
-	const cell2: Cell<Noisy> = Cell.new(make("standard old"));
+	const cell2: CellType<Noisy> = Cell.new(make("standard old"));
 	{
 		let unwound = false;
 		try {
@@ -1409,33 +1420,19 @@ export function panicCaseImpliedBounds(): undefined {
 	panicArguments(Fmt.compose(["after bound"], [], []), panicSite7);
 	return Never.unreachable();
 }
-export const impl0 = { clone: (arg0: Noisy, _at?: Location) => {
+export const impl0 = { clone: (arg0: Noisy, _at?: LocationType): Noisy => {
 	return clone(arg0);
 } };
-export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <State>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl4 = { hash: <State>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl6 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: DynBound<T, {
-	"child"(arg0: T): string;
-	readonly parentBound: DynBound<T, {
-		"parent"(arg0: T): string;
-	}, {
-		"parent"(arg0: T): string;
-	}>;
-}, {
-	"child"(arg0: T): string;
-	readonly parentBound: DynBound<T, {
-		"parent"(arg0: T): string;
-	}, {
-		"parent"(arg0: T): string;
-	}>;
-}>, drop0?: (value: T) => void): string => {
+export const impl6 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: DynBound<T, ChildBoundObjectRecord<T>, ChildBoundRecord<T>>, drop0?: (value: T) => void): string => {
 	return choose(arg0, arg1, dictionary1, dictionary1.parentBound, drop0);
 } };
-export const impl7 = { parent: (arg0: Noisy) => {
+export const impl7 = { parent: (arg0: Noisy): string => {
 	return parent(arg0);
 } };
 export function impl8(supertrait0: {
@@ -1447,11 +1444,11 @@ export function impl8(supertrait0: {
 	};
 } {
 	const record = {
-		child: (arg0: Noisy) => {
+		child: (arg0: Noisy): string => {
 			return child(arg0);
 		},
 		parentBound: supertrait0
 	};
 	return record;
 }
-Island.registerValue("[crate]:2535", LOCAL());
+Island.registerValue("[crate]:2602", LOCAL());

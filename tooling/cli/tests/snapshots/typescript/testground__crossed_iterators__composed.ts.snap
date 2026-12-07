@@ -42,6 +42,18 @@ function dropGlue3<E>(value: E[], drop0?: (value: E) => void): void {
 		}
 	});
 }
+export type SpendsRecord<
+	Self,
+	G
+> = {
+	"spent"(arg0: Self, arg1: G): number;
+};
+export type SpendsObjectRecord<
+	Self,
+	G
+> = {
+	"spent"(arg0: Self, arg1: G): number;
+};
 export function spent<
 	I,
 	F extends {
@@ -95,7 +107,25 @@ export function spent<
 		}
 	}
 }
-type Spender = {};
+export type SpendersRecord<
+	Self,
+	T,
+	E
+> = {
+	"spend"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"spent"(arg0: T, arg1: E[]): number;
+	}): number;
+};
+export type SpendersObjectRecord<
+	Self,
+	T,
+	E
+> = {
+	"spend"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"spent"(arg0: T, arg1: E[]): number;
+	}): number;
+};
+export type Spender = {};
 export function spend<
 	T,
 	E
@@ -126,6 +156,26 @@ export function spend<
 		}
 	}
 }
+export type SpentRecord<
+	Self,
+	E
+> = {
+	"spender"(arg0: Self): DynType<{
+		"spend"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+			"spent"(arg0: Self, arg1: E[]): number;
+		}): number;
+	} & {
+		readonly Spenders: {
+			"spend"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+				"spent"(arg0: Self, arg1: E[]): number;
+			}): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
 export function spender<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
@@ -139,7 +189,7 @@ export function spender<F extends {
 		}): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -154,7 +204,7 @@ export function spender<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -168,6 +218,7 @@ export function spender<F extends {
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_iterators::composed::Spender",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -179,7 +230,7 @@ export function spender<F extends {
 	};
 	return v;
 }
-function spentOf<
+export function spentOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -205,23 +256,7 @@ function spentOf<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"spender"(arg0: I): DynType<{
-		"spend"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-			"spent"(arg0: I, arg1: F[]): number;
-		}): number;
-	} & {
-		readonly Spenders: {
-			"spend"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-				"spent"(arg0: I, arg1: F[]): number;
-			}): number;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, dictionary4: {
+}, dictionary3: SpentRecord<I, F>, dictionary4: {
 	"spent"(arg0: I, arg1: F[]): number;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
 	let live = true;
@@ -247,7 +282,7 @@ function spentOf<
 									}): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = dictionary3.spender(items);
@@ -265,7 +300,7 @@ function spentOf<
 											}): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = spender2;
@@ -285,7 +320,7 @@ function spentOf<
 											}): number;
 										};
 									} & {
-										[Dyn.DROP_GLUE]?(value: unknown): void;
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(s3);
@@ -476,6 +511,18 @@ function spentOf<
 		}
 	}
 }
+export type StoresRecord<
+	Self,
+	G
+> = {
+	"stored"(arg0: Self, arg1: G): number;
+};
+export type StoresObjectRecord<
+	Self,
+	G
+> = {
+	"stored"(arg0: Self, arg1: G): number;
+};
 export function stored<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: F[], drop0?: (value: F) => void): number {
@@ -499,7 +546,25 @@ export function stored<F extends {
 		}
 	}
 }
-type Storer = {};
+export type StorersRecord<
+	Self,
+	T,
+	E
+> = {
+	"store"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"stored"(arg0: T, arg1: E[]): number;
+	}): number;
+};
+export type StorersObjectRecord<
+	Self,
+	T,
+	E
+> = {
+	"store"(arg0: Self, arg1: T, arg2: E[], dictionary4: {
+		"stored"(arg0: T, arg1: E[]): number;
+	}): number;
+};
+export type Storer = {};
 export function store<
 	T,
 	E
@@ -530,6 +595,26 @@ export function store<
 		}
 	}
 }
+export type StoredRecord<
+	Self,
+	E
+> = {
+	"storer"(arg0: Self): DynType<{
+		"store"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+			"stored"(arg0: Self, arg1: E[]): number;
+		}): number;
+	} & {
+		readonly Storers: {
+			"store"(arg0: unknown, arg1: Self, arg2: E[], dictionary4: {
+				"stored"(arg0: Self, arg1: E[]): number;
+			}): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+};
 export function storer<
 	I,
 	F extends {
@@ -567,7 +652,7 @@ export function storer<
 		}): number;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
@@ -582,7 +667,7 @@ export function storer<
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -594,6 +679,7 @@ export function storer<
 			align: 1,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::crossed_iterators::composed::Storer",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -605,7 +691,7 @@ export function storer<
 	};
 	return v;
 }
-function storedOf<
+export function storedOf<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -631,23 +717,7 @@ function storedOf<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, dictionary3: {
-	"storer"(arg0: I): DynType<{
-		"store"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-			"stored"(arg0: I, arg1: F[]): number;
-		}): number;
-	} & {
-		readonly Storers: {
-			"store"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-				"stored"(arg0: I, arg1: F[]): number;
-			}): number;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-}, dictionary4: {
+}, dictionary3: StoredRecord<I, F>, dictionary4: {
 	"stored"(arg0: I, arg1: F[]): number;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
 	let live = true;
@@ -669,7 +739,7 @@ function storedOf<
 							}): number;
 						};
 					} & {
-						[Dyn.DROP_GLUE]?(value: unknown): void;
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = dictionary3.storer(items);
@@ -687,7 +757,7 @@ function storedOf<
 									}): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = storer2;
@@ -705,7 +775,7 @@ function storedOf<
 									}): number;
 								};
 							} & {
-								[Dyn.DROP_GLUE]?(value: unknown): void;
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(s2);
@@ -896,6 +966,7 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -923,10 +994,15 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), impl0({
+	}), impl0<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -948,6 +1024,7 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -979,6 +1056,7 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -999,7 +1077,11 @@ export function composedObjects(): undefined {
 				});
 			});
 		}
-	}, impl5({
+	}, impl5<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -1027,6 +1109,7 @@ export function composedObjects(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::into_iter::IntoIter<testground::crossed_iterators::offset::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1035,6 +1118,7 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1045,6 +1129,7 @@ export function composedObjects(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::crossed_iterators::offset::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1127,7 +1212,7 @@ export function impl2<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -1143,7 +1228,7 @@ export function impl2<F extends {
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> => {
@@ -1202,23 +1287,7 @@ export function impl5<
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
-}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): {
-	"storer"(arg0: I): DynType<{
-		"store"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-			"stored"(arg0: I, arg1: F[]): number;
-		}): number;
-	} & {
-		readonly Storers: {
-			"store"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
-				"stored"(arg0: I, arg1: F[]): number;
-			}): number;
-		};
-	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}>;
-} {
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): StoredRecord<I, F> {
 	const record6 = { storer: (arg0: I): DynType<{
 		"store"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 			"stored"(arg0: I, arg1: F[]): number;
@@ -1230,7 +1299,7 @@ export function impl5<
 			}): number;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> => {

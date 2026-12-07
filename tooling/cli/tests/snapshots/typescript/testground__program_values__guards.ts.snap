@@ -16,12 +16,12 @@ const panicSite5 = Location.at("tooling/testground/src/program_values/guards.rs"
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-function entered<F extends {
+export function entered<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(steps: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): EntryType<number, F> {
 	return HashMap.entry(steps, 1, { value: drop0 });
 }
-function appliedEntry<F extends {
+export function appliedEntry<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: EntryType<number, F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
@@ -48,6 +48,7 @@ export function heldInEntries(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "(u32, testground::program_values::Adder)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -155,7 +156,7 @@ export function heldInEntries(): undefined {
 		print(Fmt.compose(["vacant\n"], [], []));
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v3!: Arguments;
 	const held6: EntryType<number, Adder> = HashMap.entry(steps, 2);
@@ -203,12 +204,12 @@ export function heldInEntries(): undefined {
 	print(v3);
 	return;
 }
-function borrowed<F extends {
+export function borrowed<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(cell2: RefCellType<F>, drop0?: (value: F) => void): BorrowRefType<F> {
 	return RefCell.borrow(cell2, panicSite1);
 }
-function appliedBorrow<F extends {
+export function appliedBorrow<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: BorrowRefType<F>, drop0?: (value: F) => void): number {
 	{
@@ -228,7 +229,7 @@ function appliedBorrow<F extends {
 		}
 	}
 }
-function appliedLock<F extends {
+export function appliedLock<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: MutexGuardType<F>, drop0?: (value: F) => void): number {
 	{

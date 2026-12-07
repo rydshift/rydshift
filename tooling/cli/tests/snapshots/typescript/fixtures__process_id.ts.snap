@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Bool, Fmt, print, Process, Island } from "@rydshift/mirror";
-import type { Arguments, Argument, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_237685;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = pointed$[crate]_244347;
 	const indirect: number = Process.id();
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
@@ -64,9 +64,9 @@ export function main(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_237685: {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+const pointed$[crate]_244347: {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:237685", pointed$[crate]_237685);
+Island.registerValue("[crate]:244347", pointed$[crate]_244347);

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Bool, Str, Fmt, Closure, print, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Ordering, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 28, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 149, 44);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 155, 45);
@@ -16,12 +16,12 @@ const panicSite8 = Location.at("tooling/fixtures/src/std_drop_fallbacks.rs", 330
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue0(value: Option<Noisy>): void {
+function dropGlue0(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue2(value: Result<Noisy, Noisy>): void {
+function dropGlue2(value: ResultType<Noisy, Noisy>): void {
 	if (value.ok) {
 		dropGlue1(value.value);
 	} else {
@@ -44,7 +44,7 @@ function dropGlue4(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: Option<[Noisy, Noisy]>): void {
+function dropGlue3(value: OptionType<[Noisy, Noisy]>): void {
 	if (value !== null) {
 		dropGlue4(value);
 	}
@@ -70,7 +70,7 @@ const Noisy = {
 		} satisfies Noisy;
 	}
 };
-export function fmt(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "panic"], [self.name, self.panic], [Str.Debug, Bool.Debug]);
 }
 export function drop(self: Noisy): undefined {
@@ -107,16 +107,16 @@ export function drop(self: Noisy): undefined {
 		panicArguments(v2, panicSite0);
 	}
 }
-function some(name: string): Option<Noisy> {
+function some(name: string): OptionType<Noisy> {
 	return mirrorSome(Noisy.quiet(name));
 }
-function ok(name: string): Result<Noisy, Noisy> {
+function ok(name: string): ResultType<Noisy, Noisy> {
 	return mirrorOk(Noisy.quiet(name));
 }
-function err(name: string): Result<Noisy, Noisy> {
+function err(name: string): ResultType<Noisy, Noisy> {
 	return mirrorErr(Noisy.quiet(name));
 }
-function named(value: Option<Noisy>): string {
+function named(value: OptionType<Noisy>): string {
 	{
 		let unwound = false;
 		try {
@@ -140,7 +140,7 @@ function fallbacks(): undefined {
 	const operand: boolean = true;
 	const operand2: Noisy = Noisy.quiet("then_some kept");
 	const unused: boolean = !operand;
-	let v!: Option<Noisy>;
+	let v!: OptionType<Noisy>;
 	{
 		let unwound = false;
 		try {
@@ -161,7 +161,7 @@ function fallbacks(): undefined {
 			}
 		}
 	}
-	const chosen: Option<Noisy> = v;
+	const chosen: OptionType<Noisy> = v;
 	let live = true;
 	{
 		let unwound32 = false;
@@ -185,7 +185,7 @@ function fallbacks(): undefined {
 			const operand3: boolean = false;
 			const operand4: Noisy = Noisy.quiet("then_some refused");
 			const unused2: boolean = !operand3;
-			let v3!: Option<Noisy>;
+			let v3!: OptionType<Noisy>;
 			{
 				let unwound2 = false;
 				try {
@@ -206,7 +206,7 @@ function fallbacks(): undefined {
 					}
 				}
 			}
-			const refused: Option<Noisy> = v3;
+			const refused: OptionType<Noisy> = v3;
 			let live2 = true;
 			{
 				let unwound31 = false;
@@ -227,8 +227,8 @@ function fallbacks(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const held: Option<Noisy> = some("or first");
-					let s!: Option<Noisy>;
+					const held: OptionType<Noisy> = some("or first");
+					let s!: OptionType<Noisy>;
 					let live3 = true;
 					{
 						let unwound3 = false;
@@ -251,10 +251,10 @@ function fallbacks(): undefined {
 							}
 						}
 					}
-					const operand5: Option<Noisy> = held;
-					const operand6: Option<Noisy> = s;
+					const operand5: OptionType<Noisy> = held;
+					const operand6: OptionType<Noisy> = s;
 					const unused3: boolean = operand5 !== null;
-					let v5!: Option<Noisy>;
+					let v5!: OptionType<Noisy>;
 					{
 						let unwound4 = false;
 						try {
@@ -275,7 +275,7 @@ function fallbacks(): undefined {
 							}
 						}
 					}
-					const either: Option<Noisy> = v5;
+					const either: OptionType<Noisy> = v5;
 					let live4 = true;
 					{
 						let unwound30 = false;
@@ -296,8 +296,8 @@ function fallbacks(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const held2: Option<Noisy> = null;
-							let s2!: Option<Noisy>;
+							const held2: OptionType<Noisy> = null;
+							let s2!: OptionType<Noisy>;
 							let live5 = true;
 							{
 								let unwound5 = false;
@@ -320,10 +320,10 @@ function fallbacks(): undefined {
 									}
 								}
 							}
-							const operand7: Option<Noisy> = held2;
-							const operand8: Option<Noisy> = s2;
+							const operand7: OptionType<Noisy> = held2;
+							const operand8: OptionType<Noisy> = s2;
 							const unused4: boolean = operand7 !== null;
-							let v7!: Option<Noisy>;
+							let v7!: OptionType<Noisy>;
 							{
 								let unwound6 = false;
 								try {
@@ -344,7 +344,7 @@ function fallbacks(): undefined {
 									}
 								}
 							}
-							const either2: Option<Noisy> = v7;
+							const either2: OptionType<Noisy> = v7;
 							let live6 = true;
 							{
 								let unwound29 = false;
@@ -365,7 +365,7 @@ function fallbacks(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									const held3: Option<Noisy> = some("unwrap_or value");
+									const held3: OptionType<Noisy> = some("unwrap_or value");
 									let s3!: Noisy;
 									let live7 = true;
 									{
@@ -389,7 +389,7 @@ function fallbacks(): undefined {
 											}
 										}
 									}
-									const operand9: Option<Noisy> = held3;
+									const operand9: OptionType<Noisy> = held3;
 									const operand10: Noisy = s3;
 									const unused5: boolean = operand9 !== null;
 									let v9!: Noisy;
@@ -432,7 +432,7 @@ function fallbacks(): undefined {
 												debugHex: null
 											}]);
 											print(v10);
-											const held4: Option<Noisy> = null;
+											const held4: OptionType<Noisy> = null;
 											let s4!: Noisy;
 											let live8 = true;
 											{
@@ -456,7 +456,7 @@ function fallbacks(): undefined {
 													}
 												}
 											}
-											const operand11: Option<Noisy> = held4;
+											const operand11: OptionType<Noisy> = held4;
 											const operand12: Noisy = s4;
 											const unused6: boolean = operand11 !== null;
 											let v11!: Noisy;
@@ -499,7 +499,7 @@ function fallbacks(): undefined {
 														debugHex: null
 													}]);
 													print(v12);
-													const held5: Option<Noisy> = some("ok_or value");
+													const held5: OptionType<Noisy> = some("ok_or value");
 													let s5!: Noisy;
 													let live9 = true;
 													{
@@ -523,10 +523,10 @@ function fallbacks(): undefined {
 															}
 														}
 													}
-													const operand13: Option<Noisy> = held5;
+													const operand13: OptionType<Noisy> = held5;
 													const operand14: Noisy = s5;
 													const unused7: boolean = operand13 !== null;
-													let v13!: Result<Noisy, Noisy>;
+													let v13!: ResultType<Noisy, Noisy>;
 													{
 														let unwound12 = false;
 														try {
@@ -547,7 +547,7 @@ function fallbacks(): undefined {
 															}
 														}
 													}
-													const result: Result<Noisy, Noisy> = v13;
+													const result: ResultType<Noisy, Noisy> = v13;
 													{
 														let unwound26 = false;
 														try {
@@ -566,7 +566,7 @@ function fallbacks(): undefined {
 																debugHex: null
 															}]);
 															print(v14);
-															const held6: Option<Noisy> = null;
+															const held6: OptionType<Noisy> = null;
 															let s6!: Noisy;
 															let live10 = true;
 															{
@@ -590,10 +590,10 @@ function fallbacks(): undefined {
 																	}
 																}
 															}
-															const operand15: Option<Noisy> = held6;
+															const operand15: OptionType<Noisy> = held6;
 															const operand16: Noisy = s6;
 															const unused8: boolean = operand15 !== null;
-															let v15!: Result<Noisy, Noisy>;
+															let v15!: ResultType<Noisy, Noisy>;
 															{
 																let unwound14 = false;
 																try {
@@ -614,7 +614,7 @@ function fallbacks(): undefined {
 																	}
 																}
 															}
-															const result2: Result<Noisy, Noisy> = v15;
+															const result2: ResultType<Noisy, Noisy> = v15;
 															{
 																let unwound25 = false;
 																try {
@@ -633,10 +633,10 @@ function fallbacks(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v16);
-																	const held8: Option<Noisy> = some("map_or value");
+																	const held8: OptionType<Noisy> = some("map_or value");
 																	let s8!: Noisy;
 																	let s9!: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																	}["call"];
 																	let live12 = true;
 																	{
@@ -644,7 +644,7 @@ function fallbacks(): undefined {
 																		try {
 																			const held7: Noisy = Noisy.quiet("map_or unused");
 																			let s7!: {
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																			}["call"];
 																			let live11 = true;
 																			{
@@ -711,10 +711,10 @@ function fallbacks(): undefined {
 																			}
 																		}
 																	}
-																	const operand17: Option<Noisy> = held8;
+																	const operand17: OptionType<Noisy> = held8;
 																	const operand18: Noisy = s8;
 																	const operand19: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																	}["call"] = s9;
 																	const unused9: boolean = operand17 !== null;
 																	let v20!: Noisy;
@@ -757,10 +757,10 @@ function fallbacks(): undefined {
 																				debugHex: null
 																			}]);
 																			print(v21);
-																			const held10: Option<Noisy> = null;
+																			const held10: OptionType<Noisy> = null;
 																			let s11!: Noisy;
 																			let s12!: {
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																			}["call"];
 																			let live15 = true;
 																			{
@@ -768,7 +768,7 @@ function fallbacks(): undefined {
 																				try {
 																					const held9: Noisy = Noisy.quiet("map_or fallback");
 																					let s10!: {
-																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																					}["call"];
 																					let live14 = true;
 																					{
@@ -834,10 +834,10 @@ function fallbacks(): undefined {
 																					}
 																				}
 																			}
-																			const operand20: Option<Noisy> = held10;
+																			const operand20: OptionType<Noisy> = held10;
 																			const operand21: Noisy = s11;
 																			const operand22: {
-																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																			}["call"] = s12;
 																			const unused10: boolean = operand20 !== null;
 																			let v22!: Noisy;
@@ -1019,9 +1019,9 @@ function fallbacks(): undefined {
 	}
 }
 function parts(): undefined {
-	const held: Option<Noisy> = some("filter kept");
+	const held: OptionType<Noisy> = some("filter kept");
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -1047,11 +1047,11 @@ function parts(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
+	const operand: OptionType<Noisy> = held;
 	const operand2: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s;
-	let v!: Option<Noisy>;
+	let v!: OptionType<Noisy>;
 	let kept = false;
 	{
 		let unwound2 = false;
@@ -1074,7 +1074,7 @@ function parts(): undefined {
 			}
 		}
 	}
-	const kept2: Option<Noisy> = v;
+	const kept2: OptionType<Noisy> = v;
 	let live2 = true;
 	{
 		let unwound20 = false;
@@ -1095,9 +1095,9 @@ function parts(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			const held2: Option<Noisy> = some("filter rejected");
+			const held2: OptionType<Noisy> = some("filter rejected");
 			let s2!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live3 = true;
 			{
@@ -1123,11 +1123,11 @@ function parts(): undefined {
 					}
 				}
 			}
-			const operand3: Option<Noisy> = held2;
+			const operand3: OptionType<Noisy> = held2;
 			const operand4: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = s2;
-			let v3!: Option<Noisy>;
+			let v3!: OptionType<Noisy>;
 			let kept3 = false;
 			{
 				let unwound4 = false;
@@ -1150,7 +1150,7 @@ function parts(): undefined {
 					}
 				}
 			}
-			const rejected: Option<Noisy> = v3;
+			const rejected: OptionType<Noisy> = v3;
 			let live4 = true;
 			{
 				let unwound19 = false;
@@ -1171,8 +1171,8 @@ function parts(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const operand5: Result<Noisy, Noisy> = ok("ok value");
-					let v5!: Option<Noisy>;
+					const operand5: ResultType<Noisy, Noisy> = ok("ok value");
+					let v5!: OptionType<Noisy>;
 					{
 						let unwound5 = false;
 						try {
@@ -1193,7 +1193,7 @@ function parts(): undefined {
 							}
 						}
 					}
-					const value3: Option<Noisy> = v5;
+					const value3: OptionType<Noisy> = v5;
 					let live5 = true;
 					{
 						let unwound18 = false;
@@ -1214,8 +1214,8 @@ function parts(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const operand6: Result<Noisy, Noisy> = err("ok error");
-							let v7!: Option<Noisy>;
+							const operand6: ResultType<Noisy, Noisy> = err("ok error");
+							let v7!: OptionType<Noisy>;
 							{
 								let unwound6 = false;
 								try {
@@ -1236,7 +1236,7 @@ function parts(): undefined {
 									}
 								}
 							}
-							const value4: Option<Noisy> = v7;
+							const value4: OptionType<Noisy> = v7;
 							let live6 = true;
 							{
 								let unwound17 = false;
@@ -1257,8 +1257,8 @@ function parts(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									const operand7: Result<Noisy, Noisy> = err("err error");
-									let v9!: Option<Noisy>;
+									const operand7: ResultType<Noisy, Noisy> = err("err error");
+									let v9!: OptionType<Noisy>;
 									{
 										let unwound7 = false;
 										try {
@@ -1279,7 +1279,7 @@ function parts(): undefined {
 											}
 										}
 									}
-									const error: Option<Noisy> = v9;
+									const error: OptionType<Noisy> = v9;
 									let live7 = true;
 									{
 										let unwound16 = false;
@@ -1300,8 +1300,8 @@ function parts(): undefined {
 												debugHex: null
 											}]);
 											print(v10);
-											const operand8: Result<Noisy, Noisy> = ok("err value");
-											let v11!: Option<Noisy>;
+											const operand8: ResultType<Noisy, Noisy> = ok("err value");
+											let v11!: OptionType<Noisy>;
 											{
 												let unwound8 = false;
 												try {
@@ -1322,7 +1322,7 @@ function parts(): undefined {
 													}
 												}
 											}
-											const error2: Option<Noisy> = v11;
+											const error2: OptionType<Noisy> = v11;
 											let live8 = true;
 											{
 												let unwound15 = false;
@@ -1343,7 +1343,7 @@ function parts(): undefined {
 														debugHex: null
 													}]);
 													print(v12);
-													const held3: Result<Noisy, Noisy> = ok("result unwrap_or value");
+													const held3: ResultType<Noisy, Noisy> = ok("result unwrap_or value");
 													let s3!: Noisy;
 													let live9 = true;
 													{
@@ -1367,7 +1367,7 @@ function parts(): undefined {
 															}
 														}
 													}
-													const operand9: Result<Noisy, Noisy> = held3;
+													const operand9: ResultType<Noisy, Noisy> = held3;
 													const operand10: Noisy = s3;
 													let v13!: Noisy;
 													{
@@ -1413,7 +1413,7 @@ function parts(): undefined {
 																debugHex: null
 															}]);
 															print(v14);
-															const held4: Result<Noisy, Noisy> = err("result unwrap_or error");
+															const held4: ResultType<Noisy, Noisy> = err("result unwrap_or error");
 															let s4!: Noisy;
 															let live10 = true;
 															{
@@ -1437,7 +1437,7 @@ function parts(): undefined {
 																	}
 																}
 															}
-															const operand11: Result<Noisy, Noisy> = held4;
+															const operand11: ResultType<Noisy, Noisy> = held4;
 															const operand12: Noisy = s4;
 															let v15!: Noisy;
 															{
@@ -1606,8 +1606,8 @@ function parts(): undefined {
 	}
 }
 function pairs(): undefined {
-	const held: Option<Noisy> = some("zip left");
-	let s!: Option<Noisy>;
+	const held: OptionType<Noisy> = some("zip left");
+	let s!: OptionType<Noisy>;
 	let live = true;
 	{
 		let unwound = false;
@@ -1630,9 +1630,9 @@ function pairs(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
-	const operand2: Option<Noisy> = s;
-	let v!: Option<[Noisy, Noisy]>;
+	const operand: OptionType<Noisy> = held;
+	const operand2: OptionType<Noisy> = s;
+	let v!: OptionType<[Noisy, Noisy]>;
 	v = Option.zip(operand, operand2);
 	if (v === null) {
 		{
@@ -1652,7 +1652,7 @@ function pairs(): undefined {
 			}
 		}
 	}
-	const pair: Option<[Noisy, Noisy]> = v;
+	const pair: OptionType<[Noisy, Noisy]> = v;
 	let live2 = true;
 	{
 		let unwound16 = false;
@@ -1674,9 +1674,9 @@ function pairs(): undefined {
 			print(v2);
 			live2 = false;
 			dropGlue3(pair);
-			const operand3: Option<Noisy> = some("zip alone left");
-			const operand4: Option<Noisy> = null;
-			let v3!: Option<[Noisy, Noisy]>;
+			const operand3: OptionType<Noisy> = some("zip alone left");
+			const operand4: OptionType<Noisy> = null;
+			let v3!: OptionType<[Noisy, Noisy]>;
 			v3 = Option.zip(operand3, operand4);
 			if (v3 === null) {
 				{
@@ -1696,7 +1696,7 @@ function pairs(): undefined {
 					}
 				}
 			}
-			const pair2: Option<[Noisy, Noisy]> = v3;
+			const pair2: OptionType<[Noisy, Noisy]> = v3;
 			{
 				let unwound15 = false;
 				try {
@@ -1715,8 +1715,8 @@ function pairs(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const held2: Option<Noisy> = null;
-					let s2!: Option<Noisy>;
+					const held2: OptionType<Noisy> = null;
+					let s2!: OptionType<Noisy>;
 					let live3 = true;
 					{
 						let unwound4 = false;
@@ -1739,9 +1739,9 @@ function pairs(): undefined {
 							}
 						}
 					}
-					const operand5: Option<Noisy> = held2;
-					const operand6: Option<Noisy> = s2;
-					let v5!: Option<[Noisy, Noisy]>;
+					const operand5: OptionType<Noisy> = held2;
+					const operand6: OptionType<Noisy> = s2;
+					let v5!: OptionType<[Noisy, Noisy]>;
 					v5 = Option.zip(operand5, operand6);
 					if (v5 === null) {
 						{
@@ -1761,7 +1761,7 @@ function pairs(): undefined {
 							}
 						}
 					}
-					const pair3: Option<[Noisy, Noisy]> = v5;
+					const pair3: OptionType<[Noisy, Noisy]> = v5;
 					{
 						let unwound14 = false;
 						try {
@@ -1780,9 +1780,9 @@ function pairs(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const operand7: Option<Noisy> = some("xor only");
-							const operand8: Option<Noisy> = null;
-							let v7!: Option<Noisy>;
+							const operand7: OptionType<Noisy> = some("xor only");
+							const operand8: OptionType<Noisy> = null;
+							let v7!: OptionType<Noisy>;
 							v7 = Option.xor(operand7, operand8);
 							if (v7 === null) {
 								{
@@ -1802,7 +1802,7 @@ function pairs(): undefined {
 									}
 								}
 							}
-							const one: Option<Noisy> = v7;
+							const one: OptionType<Noisy> = v7;
 							let live4 = true;
 							{
 								let unwound13 = false;
@@ -1823,8 +1823,8 @@ function pairs(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									const held3: Option<Noisy> = some("xor first");
-									let s3!: Option<Noisy>;
+									const held3: OptionType<Noisy> = some("xor first");
+									let s3!: OptionType<Noisy>;
 									let live5 = true;
 									{
 										let unwound7 = false;
@@ -1847,9 +1847,9 @@ function pairs(): undefined {
 											}
 										}
 									}
-									const operand9: Option<Noisy> = held3;
-									const operand10: Option<Noisy> = s3;
-									let v9!: Option<Noisy>;
+									const operand9: OptionType<Noisy> = held3;
+									const operand10: OptionType<Noisy> = s3;
+									let v9!: OptionType<Noisy>;
 									v9 = Option.xor(operand9, operand10);
 									if (v9 === null) {
 										{
@@ -1869,7 +1869,7 @@ function pairs(): undefined {
 											}
 										}
 									}
-									const none: Option<Noisy> = v9;
+									const none: OptionType<Noisy> = v9;
 									let live6 = true;
 									{
 										let unwound12 = false;
@@ -1890,8 +1890,8 @@ function pairs(): undefined {
 												debugHex: null
 											}]);
 											print(v10);
-											const held4: Option<Noisy> = null;
-											let s4!: Option<Noisy>;
+											const held4: OptionType<Noisy> = null;
+											let s4!: OptionType<Noisy>;
 											let live7 = true;
 											{
 												let unwound9 = false;
@@ -1914,9 +1914,9 @@ function pairs(): undefined {
 													}
 												}
 											}
-											const operand11: Option<Noisy> = held4;
-											const operand12: Option<Noisy> = s4;
-											let v11!: Option<Noisy>;
+											const operand11: OptionType<Noisy> = held4;
+											const operand12: OptionType<Noisy> = s4;
+											let v11!: OptionType<Noisy>;
 											v11 = Option.xor(operand11, operand12);
 											if (v11 === null) {
 												{
@@ -1936,7 +1936,7 @@ function pairs(): undefined {
 													}
 												}
 											}
-											const one2: Option<Noisy> = v11;
+											const one2: OptionType<Noisy> = v11;
 											let live8 = true;
 											{
 												let unwound11 = false;
@@ -2079,12 +2079,12 @@ function closures(): undefined {
 			{
 				let unwound48 = false;
 				try {
-					const held4: Result<Noisy, Noisy> = ok("map_or_else value");
+					const held4: ResultType<Noisy, Noisy> = ok("map_or_else value");
 					let s2!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 					}["call"];
 					let s3!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 					}["call"];
 					let live6 = true;
 					{
@@ -2094,7 +2094,7 @@ function closures(): undefined {
 							const held2: Held = held;
 							let owned = true;
 							const held3: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 							}["call"] = Closure.owning((error: Noisy): Noisy => {
 								let live3 = true;
 								{
@@ -2124,7 +2124,7 @@ function closures(): undefined {
 								}
 							});
 							let s!: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 							}["call"];
 							let live5 = true;
 							{
@@ -2221,9 +2221,9 @@ function closures(): undefined {
 							{
 								let unwound46 = false;
 								try {
-									const held7: Result<Noisy, Noisy> = ok("unwrap_or_else value");
+									const held7: ResultType<Noisy, Noisy> = ok("unwrap_or_else value");
 									let s4!: {
-										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 									}["call"];
 									let live9 = true;
 									{
@@ -2278,7 +2278,7 @@ function closures(): undefined {
 										}
 									}
 									const closure: {
-										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 									}["call"] = s4;
 									let v2!: Noisy;
 									{
@@ -2321,9 +2321,9 @@ function closures(): undefined {
 											{
 												let unwound44 = false;
 												try {
-													const held10: Result<Noisy, Noisy> = err("unwrap_or_else error");
+													const held10: ResultType<Noisy, Noisy> = err("unwrap_or_else error");
 													let s5!: {
-														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 													}["call"];
 													let live11 = true;
 													{
@@ -2387,7 +2387,7 @@ function closures(): undefined {
 														}
 													}
 													const closure2: {
-														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 													}["call"] = s5;
 													let v5!: Noisy;
 													{
@@ -2430,9 +2430,9 @@ function closures(): undefined {
 															{
 																let unwound42 = false;
 																try {
-																	const held13: Option<Noisy> = some("inspected");
+																	const held13: OptionType<Noisy> = some("inspected");
 																	let s6!: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																	}["call"];
 																	let live13 = true;
 																	{
@@ -2481,9 +2481,9 @@ function closures(): undefined {
 																		}
 																	}
 																	const closure3: {
-																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																	}["call"] = s6;
-																	let v8!: Option<Noisy>;
+																	let v8!: OptionType<Noisy>;
 																	{
 																		let unwound12 = false;
 																		try {
@@ -2500,7 +2500,7 @@ function closures(): undefined {
 																			}
 																		}
 																	}
-																	const inspected: Option<Noisy> = v8;
+																	const inspected: OptionType<Noisy> = v8;
 																	let live14 = true;
 																	{
 																		let unwound41 = false;
@@ -2526,9 +2526,9 @@ function closures(): undefined {
 																			{
 																				let unwound40 = false;
 																				try {
-																					const held16: Option<Noisy> = null;
+																					const held16: OptionType<Noisy> = null;
 																					let s7!: {
-																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																					}["call"];
 																					let live16 = true;
 																					{
@@ -2577,9 +2577,9 @@ function closures(): undefined {
 																						}
 																					}
 																					const closure4: {
-																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																					}["call"] = s7;
-																					let v11!: Option<Noisy>;
+																					let v11!: OptionType<Noisy>;
 																					{
 																						let unwound14 = false;
 																						try {
@@ -2596,7 +2596,7 @@ function closures(): undefined {
 																							}
 																						}
 																					}
-																					const inspected2: Option<Noisy> = v11;
+																					const inspected2: OptionType<Noisy> = v11;
 																					let live17 = true;
 																					{
 																						let unwound39 = false;
@@ -2622,9 +2622,9 @@ function closures(): undefined {
 																							{
 																								let unwound38 = false;
 																								try {
-																									const held19: Result<Noisy, Noisy> = ok("result inspected");
+																									const held19: ResultType<Noisy, Noisy> = ok("result inspected");
 																									let s8!: {
-																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"];
 																									let live19 = true;
 																									{
@@ -2673,9 +2673,9 @@ function closures(): undefined {
 																										}
 																									}
 																									const closure5: {
-																										"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"] = s8;
-																									let v14!: Result<Noisy, Noisy>;
+																									let v14!: ResultType<Noisy, Noisy>;
 																									{
 																										let unwound16 = false;
 																										try {
@@ -2692,7 +2692,7 @@ function closures(): undefined {
 																											}
 																										}
 																									}
-																									const inspected3: Result<Noisy, Noisy> = v14;
+																									const inspected3: ResultType<Noisy, Noisy> = v14;
 																									{
 																										let unwound37 = false;
 																										try {
@@ -2716,9 +2716,9 @@ function closures(): undefined {
 																											{
 																												let unwound36 = false;
 																												try {
-																													const held22: Result<Noisy, Noisy> = ok("inspect_err value");
+																													const held22: ResultType<Noisy, Noisy> = ok("inspect_err value");
 																													let s9!: {
-																														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																													}["call"];
 																													let live21 = true;
 																													{
@@ -2767,9 +2767,9 @@ function closures(): undefined {
 																														}
 																													}
 																													const closure6: {
-																														"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): undefined;
+																														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																													}["call"] = s9;
-																													let v17!: Result<Noisy, Noisy>;
+																													let v17!: ResultType<Noisy, Noisy>;
 																													{
 																														let unwound18 = false;
 																														try {
@@ -2786,7 +2786,7 @@ function closures(): undefined {
 																															}
 																														}
 																													}
-																													const inspected4: Result<Noisy, Noisy> = v17;
+																													const inspected4: ResultType<Noisy, Noisy> = v17;
 																													{
 																														let unwound35 = false;
 																														try {
@@ -2810,9 +2810,9 @@ function closures(): undefined {
 																															{
 																																let unwound34 = false;
 																																try {
-																																	const held25: Result<Noisy, Noisy> = ok("is_ok_and value");
+																																	const held25: ResultType<Noisy, Noisy> = ok("is_ok_and value");
 																																	let s10!: {
-																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																	}["call"];
 																																	let live23 = true;
 																																	{
@@ -2860,9 +2860,9 @@ function closures(): undefined {
 																																			}
 																																		}
 																																	}
-																																	const operand: Result<Noisy, Noisy> = held25;
+																																	const operand: ResultType<Noisy, Noisy> = held25;
 																																	const operand2: {
-																																		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																	}["call"] = s10;
 																																	let v19!: boolean;
 																																	{
@@ -2906,9 +2906,9 @@ function closures(): undefined {
 																																	{
 																																		let unwound33 = false;
 																																		try {
-																																			const held28: Result<Noisy, Noisy> = err("is_ok_and error");
+																																			const held28: ResultType<Noisy, Noisy> = err("is_ok_and error");
 																																			let s11!: {
-																																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																			}["call"];
 																																			let live25 = true;
 																																			{
@@ -2956,9 +2956,9 @@ function closures(): undefined {
 																																					}
 																																				}
 																																			}
-																																			const operand3: Result<Noisy, Noisy> = held28;
+																																			const operand3: ResultType<Noisy, Noisy> = held28;
 																																			const operand4: {
-																																				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																			}["call"] = s11;
 																																			let v21!: boolean;
 																																			{
@@ -3002,9 +3002,9 @@ function closures(): undefined {
 																																			{
 																																				let unwound32 = false;
 																																				try {
-																																					const held31: Option<Noisy> = some("filter by owning closure");
+																																					const held31: OptionType<Noisy> = some("filter by owning closure");
 																																					let s12!: {
-																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																					}["call"];
 																																					let live27 = true;
 																																					{
@@ -3037,11 +3037,11 @@ function closures(): undefined {
 																																							}
 																																						}
 																																					}
-																																					const operand5: Option<Noisy> = held31;
+																																					const operand5: OptionType<Noisy> = held31;
 																																					const operand6: {
-																																						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+																																						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																																					}["call"] = s12;
-																																					let v23!: Option<Noisy>;
+																																					let v23!: OptionType<Noisy>;
 																																					let kept = false;
 																																					{
 																																						let unwound26 = false;
@@ -3064,7 +3064,7 @@ function closures(): undefined {
 																																							}
 																																						}
 																																					}
-																																					const kept2: Option<Noisy> = v23;
+																																					const kept2: OptionType<Noisy> = v23;
 																																					let live28 = true;
 																																					{
 																																						let unwound31 = false;
@@ -3095,7 +3095,7 @@ function closures(): undefined {
 																																									const held33: Held = held32;
 																																									let owned12 = true;
 																																									const closure7: {
-																																										"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																																										"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																																									}["call"] = Closure.owning((): OrderingType => {
 																																										return Ordering.Less;
 																																									}, (): void => {
@@ -3146,7 +3146,7 @@ function closures(): undefined {
 																																											const held35: Held = held34;
 																																											let owned13 = true;
 																																											const closure8: {
-																																												"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																																												"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																																											}["call"] = Closure.owning((): OrderingType => {
 																																												return Ordering.Less;
 																																											}, (): void => {
@@ -3516,7 +3516,7 @@ export function panicCaseThenSomeRefusedDropPanics(): undefined {
 	const operand: boolean = false;
 	const operand2: Noisy = Noisy.panicking("then_some refused panics");
 	const unused: boolean = !operand;
-	let v!: Option<Noisy>;
+	let v!: OptionType<Noisy>;
 	{
 		let unwound = false;
 		try {
@@ -3537,7 +3537,7 @@ export function panicCaseThenSomeRefusedDropPanics(): undefined {
 			}
 		}
 	}
-	const _refused: Option<Noisy> = v;
+	const _refused: OptionType<Noisy> = v;
 	{
 		let unwound2 = false;
 		try {
@@ -3556,8 +3556,8 @@ export function panicCaseThenSomeRefusedDropPanics(): undefined {
 	}
 }
 export function panicCaseOrUnusedDropPanics(): undefined {
-	const held: Option<Noisy> = some("or first kept");
-	let s!: Option<Noisy>;
+	const held: OptionType<Noisy> = some("or first kept");
+	let s!: OptionType<Noisy>;
 	let live = true;
 	{
 		let unwound = false;
@@ -3580,10 +3580,10 @@ export function panicCaseOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
-	const operand2: Option<Noisy> = s;
+	const operand: OptionType<Noisy> = held;
+	const operand2: OptionType<Noisy> = s;
 	const unused: boolean = operand !== null;
-	let v!: Option<Noisy>;
+	let v!: OptionType<Noisy>;
 	{
 		let unwound2 = false;
 		try {
@@ -3604,7 +3604,7 @@ export function panicCaseOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const _either: Option<Noisy> = v;
+	const _either: OptionType<Noisy> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -3623,7 +3623,7 @@ export function panicCaseOrUnusedDropPanics(): undefined {
 	}
 }
 export function panicCaseUnwrapOrUnusedDropPanics(): undefined {
-	const held: Option<Noisy> = some("unwrap_or value kept");
+	const held: OptionType<Noisy> = some("unwrap_or value kept");
 	let s!: Noisy;
 	let live = true;
 	{
@@ -3647,7 +3647,7 @@ export function panicCaseUnwrapOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
+	const operand: OptionType<Noisy> = held;
 	const operand2: Noisy = s;
 	const unused: boolean = operand !== null;
 	let v!: Noisy;
@@ -3690,7 +3690,7 @@ export function panicCaseUnwrapOrUnusedDropPanics(): undefined {
 	}
 }
 export function panicCaseOkOrUnusedDropPanics(): undefined {
-	const held: Option<Noisy> = some("ok_or value kept");
+	const held: OptionType<Noisy> = some("ok_or value kept");
 	let s!: Noisy;
 	let live = true;
 	{
@@ -3714,10 +3714,10 @@ export function panicCaseOkOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
+	const operand: OptionType<Noisy> = held;
 	const operand2: Noisy = s;
 	const unused: boolean = operand !== null;
-	let v!: Result<Noisy, Noisy>;
+	let v!: ResultType<Noisy, Noisy>;
 	{
 		let unwound2 = false;
 		try {
@@ -3738,7 +3738,7 @@ export function panicCaseOkOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const _result: Result<Noisy, Noisy> = v;
+	const _result: ResultType<Noisy, Noisy> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -3757,10 +3757,10 @@ export function panicCaseOkOrUnusedDropPanics(): undefined {
 	}
 }
 export function panicCaseMapOrClosurePanics(): undefined {
-	const held2: Option<Noisy> = some("map_or value handed");
+	const held2: OptionType<Noisy> = some("map_or value handed");
 	let s2!: Noisy;
 	let s3!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 	}["call"];
 	let live2 = true;
 	{
@@ -3768,7 +3768,7 @@ export function panicCaseMapOrClosurePanics(): undefined {
 		try {
 			const held: Noisy = Noisy.quiet("map_or fallback held");
 			let s!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 			}["call"];
 			let live = true;
 			{
@@ -3828,10 +3828,10 @@ export function panicCaseMapOrClosurePanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held2;
+	const operand: OptionType<Noisy> = held2;
 	const operand2: Noisy = s2;
 	const operand3: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 	}["call"] = s3;
 	const unused: boolean = operand !== null;
 	let v!: Noisy;
@@ -3874,10 +3874,10 @@ export function panicCaseMapOrClosurePanics(): undefined {
 	}
 }
 export function panicCaseMapOrUnusedDropPanics(): undefined {
-	const held2: Option<Noisy> = some("map_or value mapped");
+	const held2: OptionType<Noisy> = some("map_or value mapped");
 	let s2!: Noisy;
 	let s3!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 	}["call"];
 	let live3 = true;
 	{
@@ -3885,7 +3885,7 @@ export function panicCaseMapOrUnusedDropPanics(): undefined {
 		try {
 			const held: Noisy = Noisy.panicking("map_or unused panics");
 			let s!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 			}["call"];
 			let live2 = true;
 			{
@@ -3951,10 +3951,10 @@ export function panicCaseMapOrUnusedDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held2;
+	const operand: OptionType<Noisy> = held2;
 	const operand2: Noisy = s2;
 	const operand3: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 	}["call"] = s3;
 	const unused: boolean = operand !== null;
 	let v!: Noisy;
@@ -3997,9 +3997,9 @@ export function panicCaseMapOrUnusedDropPanics(): undefined {
 	}
 }
 export function panicCaseFilterRejectedDropPanics(): undefined {
-	const held: Option<Noisy> = mirrorSome(Noisy.panicking("filter rejected panics"));
+	const held: OptionType<Noisy> = mirrorSome(Noisy.panicking("filter rejected panics"));
 	let s!: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -4025,11 +4025,11 @@ export function panicCaseFilterRejectedDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
+	const operand: OptionType<Noisy> = held;
 	const operand2: {
-		"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s;
-	let v!: Option<Noisy>;
+	let v!: OptionType<Noisy>;
 	let kept = false;
 	{
 		let unwound2 = false;
@@ -4052,7 +4052,7 @@ export function panicCaseFilterRejectedDropPanics(): undefined {
 			}
 		}
 	}
-	const _rejected: Option<Noisy> = v;
+	const _rejected: OptionType<Noisy> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -4076,9 +4076,9 @@ export function panicCaseFilterPredicatePanics(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const held3: Option<Noisy> = some("filter value held");
+			const held3: OptionType<Noisy> = some("filter value held");
 			let s!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live2 = true;
 			{
@@ -4111,11 +4111,11 @@ export function panicCaseFilterPredicatePanics(): undefined {
 					}
 				}
 			}
-			const operand: Option<Noisy> = held3;
+			const operand: OptionType<Noisy> = held3;
 			const operand2: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = s;
-			let v!: Option<Noisy>;
+			let v!: OptionType<Noisy>;
 			let kept = false;
 			{
 				let unwound2 = false;
@@ -4138,7 +4138,7 @@ export function panicCaseFilterPredicatePanics(): undefined {
 					}
 				}
 			}
-			const _kept: Option<Noisy> = v;
+			const _kept: OptionType<Noisy> = v;
 			{
 				let unwound3 = false;
 				try {
@@ -4173,14 +4173,14 @@ export function panicCaseFilterPredicatePanics(): undefined {
 	}
 }
 export function panicCaseOkDiscardedErrorPanics(): undefined {
-	const failed: Result<Noisy, Noisy> = mirrorErr(Noisy.panicking("ok error panics"));
+	const failed: ResultType<Noisy, Noisy> = mirrorErr(Noisy.panicking("ok error panics"));
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
-			const operand: Result<Noisy, Noisy> = failed;
-			let v!: Option<Noisy>;
+			const operand: ResultType<Noisy, Noisy> = failed;
+			let v!: OptionType<Noisy>;
 			{
 				let unwound = false;
 				try {
@@ -4201,7 +4201,7 @@ export function panicCaseOkDiscardedErrorPanics(): undefined {
 					}
 				}
 			}
-			const _value: Option<Noisy> = v;
+			const _value: OptionType<Noisy> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -4236,14 +4236,14 @@ export function panicCaseOkDiscardedErrorPanics(): undefined {
 	}
 }
 export function panicCaseErrDiscardedValuePanics(): undefined {
-	const succeeded: Result<Noisy, Noisy> = mirrorOk(Noisy.panicking("err value panics"));
+	const succeeded: ResultType<Noisy, Noisy> = mirrorOk(Noisy.panicking("err value panics"));
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
-			const operand: Result<Noisy, Noisy> = succeeded;
-			let v!: Option<Noisy>;
+			const operand: ResultType<Noisy, Noisy> = succeeded;
+			let v!: OptionType<Noisy>;
 			{
 				let unwound = false;
 				try {
@@ -4264,7 +4264,7 @@ export function panicCaseErrDiscardedValuePanics(): undefined {
 					}
 				}
 			}
-			const _error: Option<Noisy> = v;
+			const _error: OptionType<Noisy> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -4299,13 +4299,13 @@ export function panicCaseErrDiscardedValuePanics(): undefined {
 	}
 }
 export function panicCaseResultUnwrapOrErrorDropPanics(): undefined {
-	const failed: Result<Noisy, Noisy> = mirrorErr(Noisy.panicking("result unwrap_or error panics"));
+	const failed: ResultType<Noisy, Noisy> = mirrorErr(Noisy.panicking("result unwrap_or error panics"));
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
 			live = false;
-			const held: Result<Noisy, Noisy> = failed;
+			const held: ResultType<Noisy, Noisy> = failed;
 			let s!: Noisy;
 			let live2 = true;
 			{
@@ -4329,7 +4329,7 @@ export function panicCaseResultUnwrapOrErrorDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Noisy, Noisy> = held;
+			const operand: ResultType<Noisy, Noisy> = held;
 			const operand2: Noisy = s;
 			let v!: Noisy;
 			{
@@ -4391,9 +4391,9 @@ export function panicCaseResultUnwrapOrErrorDropPanics(): undefined {
 	}
 }
 export function panicCaseZipAloneDropPanics(): undefined {
-	const operand: Option<Noisy> = mirrorSome(Noisy.panicking("zip alone panics"));
-	const operand2: Option<Noisy> = null;
-	let v!: Option<[Noisy, Noisy]>;
+	const operand: OptionType<Noisy> = mirrorSome(Noisy.panicking("zip alone panics"));
+	const operand2: OptionType<Noisy> = null;
+	let v!: OptionType<[Noisy, Noisy]>;
 	v = Option.zip(operand, operand2);
 	if (v === null) {
 		{
@@ -4413,7 +4413,7 @@ export function panicCaseZipAloneDropPanics(): undefined {
 			}
 		}
 	}
-	const _pair: Option<[Noisy, Noisy]> = v;
+	const _pair: OptionType<[Noisy, Noisy]> = v;
 	{
 		let unwound2 = false;
 		try {
@@ -4432,8 +4432,8 @@ export function panicCaseZipAloneDropPanics(): undefined {
 	}
 }
 export function panicCaseXorBothFirstDropPanics(): undefined {
-	const held: Option<Noisy> = mirrorSome(Noisy.panicking("xor first panics"));
-	let s!: Option<Noisy>;
+	const held: OptionType<Noisy> = mirrorSome(Noisy.panicking("xor first panics"));
+	let s!: OptionType<Noisy>;
 	let live = true;
 	{
 		let unwound = false;
@@ -4456,9 +4456,9 @@ export function panicCaseXorBothFirstDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Option<Noisy> = held;
-	const operand2: Option<Noisy> = s;
-	let v!: Option<Noisy>;
+	const operand: OptionType<Noisy> = held;
+	const operand2: OptionType<Noisy> = s;
+	let v!: OptionType<Noisy>;
 	v = Option.xor(operand, operand2);
 	if (v === null) {
 		{
@@ -4478,7 +4478,7 @@ export function panicCaseXorBothFirstDropPanics(): undefined {
 			}
 		}
 	}
-	const _none: Option<Noisy> = v;
+	const _none: OptionType<Noisy> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -4502,9 +4502,9 @@ export function panicCaseUnwrapOrElseClosurePanics(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			const held3: Result<Noisy, Noisy> = err("unwrap_or_else error handed");
+			const held3: ResultType<Noisy, Noisy> = err("unwrap_or_else error handed");
 			let s!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 			}["call"];
 			let live2 = true;
 			{
@@ -4553,7 +4553,7 @@ export function panicCaseUnwrapOrElseClosurePanics(): undefined {
 				}
 			}
 			const closure: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 			}["call"] = s;
 			let v!: Noisy;
 			{
@@ -4617,12 +4617,12 @@ export function panicCaseMapOrElseMapPanics(): undefined {
 			{
 				let unwound6 = false;
 				try {
-					const held4: Result<Noisy, Noisy> = ok("map_or_else value handed");
+					const held4: ResultType<Noisy, Noisy> = ok("map_or_else value handed");
 					let s2!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 					}["call"];
 					let s3!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 					}["call"];
 					let live5 = true;
 					{
@@ -4632,7 +4632,7 @@ export function panicCaseMapOrElseMapPanics(): undefined {
 							const held2: Held = held;
 							let owned = true;
 							const held3: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 							}["call"] = Closure.owning((error: Noisy): Noisy => {
 								let live3 = true;
 								{
@@ -4662,7 +4662,7 @@ export function panicCaseMapOrElseMapPanics(): undefined {
 								}
 							});
 							let s!: {
-								"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Noisy;
+								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 							}["call"];
 							let live4 = true;
 							{
@@ -4790,7 +4790,7 @@ export function panicCaseThenWithPanics(): undefined {
 			const held2: Held = held;
 			let owned = true;
 			const closure: {
-				"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = Closure.owning((): OrderingType => {
 				panicArguments(Fmt.compose(["then_with panics"], [], []), panicSite8);
 			}, (): void => {
@@ -4834,6 +4834,6 @@ export function panicCaseThenWithPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

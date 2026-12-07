@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Fmt, print, some, panicLiteral, Result, ParseIntError, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/shadowing_test.rs", 7, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/shadowing_test.rs", 9, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/shadowing_test.rs", 15, 30);
@@ -39,7 +39,7 @@ export function nestedShadow(): number {
 export function closureShadow(): number {
 	const x: number = 5;
 	const getX: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
 		return x;
 	};
@@ -71,7 +71,7 @@ export function multiShadow(): number {
 	const a3: number = I32.add(a2, b2, panicSite12);
 	return I32.add(a3, b2, panicSite13);
 }
-export function matchShadow(opt: Option<number>): number {
+export function matchShadow(opt: OptionType<number>): number {
 	const x: number = 100;
 	let matched: boolean = false;
 	let x2!: number;

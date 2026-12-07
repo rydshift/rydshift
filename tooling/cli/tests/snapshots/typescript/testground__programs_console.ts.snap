@@ -121,6 +121,7 @@ export function main(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -338,11 +339,11 @@ export function main(): undefined {
 	print(v5);
 	return;
 }
-type Record = {
+export type Record = {
 	fieldName: RustStringType;
 	numberValue: number;
 	isEnabled: boolean;
 };
-const Record = { fieldName: function(self: Record): RustStringType {
+export const Record = { fieldName: function(self: Record): RustStringType {
 	return RustString.Clone.clone(self.fieldName);
 } };

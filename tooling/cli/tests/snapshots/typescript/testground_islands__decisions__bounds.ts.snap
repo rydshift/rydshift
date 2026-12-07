@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/testground/islands/src/decisions.rs", 97
 const panicSite6 = Location.at("tooling/testground/islands/src/decisions.rs", 103, 17);
 const panicSite7 = Location.at("tooling/testground/islands/src/decisions.rs", 107, 17);
 const panicSite8 = Location.at("tooling/testground/islands/src/decisions.rs", 123, 9);
-function scaled(values: number[] | SliceMut<number>, factor: number): number {
+export function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	let total: number = 0;
 	let index: number | bigint = 0;
 	loop: while (true) {
@@ -28,7 +28,7 @@ function scaled(values: number[] | SliceMut<number>, factor: number): number {
 	}
 	return total;
 }
-function picked(index: number | bigint): [number, number, number, number | bigint] {
+export function picked(index: number | bigint): [number, number, number, number | bigint] {
 	const array: number[] = [
 		3,
 		5,
@@ -40,6 +40,7 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -52,6 +53,7 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -67,7 +69,7 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		IntegerCrossing.wideHybrid(Vec.len(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index))))
 	] satisfies [number, number, number, number | bigint];
 }
-function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, string>, failed: ResultType<number, string>): [number, number, string, string, number, number] {
+export function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, string>, failed: ResultType<number, string>): [number, number, string, string, number, number] {
 	let asked: number = 0;
 	const s: OptionType<number> = Option.unwrapUnchecked(nested);
 	let v!: string;

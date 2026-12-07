@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, IntegerCrossing, Str, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RefCellType, BorrowRefType, BorrowRefMutType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/refcell_guards.rs", 12, 29);
 const panicSite1 = Location.at("tooling/fixtures/src/refcell_guards.rs", 13, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/refcell_guards.rs", 18, 12);
@@ -36,8 +36,8 @@ type Counter = {
 	hits: number;
 	name: string;
 };
-function bump(counter: RefCell<Counter>): number {
-	let guard: BorrowRefMut<Counter> = RefCell.borrowMut(counter, panicSite0);
+function bump(counter: RefCellType<Counter>): number {
+	let guard: BorrowRefMutType<Counter> = RefCell.borrowMut(counter, panicSite0);
 	{
 		let unwound = false;
 		try {
@@ -57,12 +57,12 @@ function bump(counter: RefCell<Counter>): number {
 		}
 	}
 }
-function total(values: RefCell<number[]>): number {
-	let tmp!: BorrowRef<number[]> | undefined;
+function total(values: RefCellType<number[]>): number {
+	let tmp!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite2);
+			const t: BorrowRefType<number[]> = RefCell.borrow(values, panicSite2);
 			tmp = t;
 			return Iter.sum(Vec.iter(t.v), I32);
 		} catch (thrown) {
@@ -82,14 +82,14 @@ function total(values: RefCell<number[]>): number {
 		}
 	}
 }
-function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
+function grow(values: RefCellType<number[]>, limit: number | bigint): undefined {
 	loop: while (true) {
 		let v!: boolean;
-		let tmp!: BorrowRef<number[]> | undefined;
+		let tmp!: BorrowRefType<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite3);
+				const t: BorrowRefType<number[]> = RefCell.borrow(values, panicSite3);
 				tmp = t;
 				v = IntegerCrossing.wideHybrid(Vec.len(t.v)) < limit;
 			} catch (thrown) {
@@ -110,11 +110,11 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 		}
 		if (v) {
 			let v2!: number;
-			let tmp2!: BorrowRef<number[]> | undefined;
+			let tmp2!: BorrowRefType<number[]> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const t2: BorrowRef<number[]> = RefCell.borrow(values, panicSite4);
+					const t2: BorrowRefType<number[]> = RefCell.borrow(values, panicSite4);
 					tmp2 = t2;
 					v2 = I32.cast(IntegerCrossing.wideHybrid(Vec.len(t2.v)), "usize");
 				} catch (thrown2) {
@@ -134,11 +134,11 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 				}
 			}
 			const next: number = v2;
-			let tmp3!: BorrowRefMut<number[]> | undefined;
+			let tmp3!: BorrowRefMutType<number[]> | undefined;
 			{
 				let unwound3 = false;
 				try {
-					const t3: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite5);
+					const t3: BorrowRefMutType<number[]> = RefCell.borrowMut(values, panicSite5);
 					tmp3 = t3;
 					Vec.push(t3.v, I32.mul(next, 2, panicSite6));
 				} catch (thrown3) {
@@ -162,15 +162,15 @@ function grow(values: RefCell<number[]>, limit: number | bigint): undefined {
 		}
 	}
 }
-function pick(values: RefCell<number[]>, which: number): number {
+function pick(values: RefCellType<number[]>, which: number): number {
 	let matched: boolean = false;
 	if (!matched && which === 0) {
 		matched = true;
-		let tmp!: BorrowRef<number[]> | undefined;
+		let tmp!: BorrowRefType<number[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite7);
+				const t: BorrowRefType<number[]> = RefCell.borrow(values, panicSite7);
 				tmp = t;
 				return I32.cast(IntegerCrossing.wideHybrid(Vec.len(t.v)), "usize");
 			} catch (thrown) {
@@ -192,11 +192,11 @@ function pick(values: RefCell<number[]>, which: number): number {
 	}
 	if (!matched && which === 1) {
 		matched = true;
-		let tmp2!: BorrowRef<number[]> | undefined;
+		let tmp2!: BorrowRefType<number[]> | undefined;
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRef<number[]> = RefCell.borrow(values, panicSite8);
+				const t2: BorrowRefType<number[]> = RefCell.borrow(values, panicSite8);
 				tmp2 = t2;
 				return Iter.sum(Vec.iter(t2.v), I32);
 			} catch (thrown2) {
@@ -218,11 +218,11 @@ function pick(values: RefCell<number[]>, which: number): number {
 	}
 	if (!matched && true) {
 		matched = true;
-		let tmp3!: BorrowRefMut<number[]> | undefined;
+		let tmp3!: BorrowRefMutType<number[]> | undefined;
 		{
 			let unwound3 = false;
 			try {
-				const t3: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite9);
+				const t3: BorrowRefMutType<number[]> = RefCell.borrowMut(values, panicSite9);
 				tmp3 = t3;
 				Vec.push(t3.v, -1);
 			} catch (thrown3) {
@@ -245,15 +245,15 @@ function pick(values: RefCell<number[]>, which: number): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstEven(values: RefCell<number[]>): Option<number> {
-	let tmp!: BorrowRef<number[]> | undefined;
+function firstEven(values: RefCellType<number[]>): OptionType<number> {
+	let tmp!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound = false;
 		try {
 			let found!: number;
-			const t: BorrowRef<number[]> = RefCell.borrow(values, panicSite10);
+			const t: BorrowRefType<number[]> = RefCell.borrow(values, panicSite10);
 			tmp = t;
-			let patternValue: Option<number> = Iter.find(Vec.iter(t.v), (value: number): boolean => {
+			let patternValue: OptionType<number> = Iter.find(Vec.iter(t.v), (value: number): boolean => {
 				return I32.rem(value, 2, panicSite11) === 0;
 			});
 			if (true && patternValue !== null && (found = patternValue, true)) {
@@ -275,11 +275,11 @@ function firstEven(values: RefCell<number[]>): Option<number> {
 			}
 		}
 	}
-	let tmp2!: BorrowRefMut<number[]> | undefined;
+	let tmp2!: BorrowRefMutType<number[]> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const t2: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite12);
+			const t2: BorrowRefMutType<number[]> = RefCell.borrowMut(values, panicSite12);
 			tmp2 = t2;
 			Vec.push(t2.v, 0);
 		} catch (thrown2) {
@@ -301,7 +301,7 @@ function firstEven(values: RefCell<number[]>): Option<number> {
 	return null;
 }
 export function main(): undefined {
-	const counter: RefCell<Counter> = RefCell.new({
+	const counter: RefCellType<Counter> = RefCell.new({
 		hits: 0,
 		name: "hits"
 	} satisfies Counter);
@@ -334,16 +334,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let tmp!: BorrowRef<Counter> | undefined;
-	let tmp2!: BorrowRef<Counter> | undefined;
+	let tmp!: BorrowRefType<Counter> | undefined;
+	let tmp2!: BorrowRefType<Counter> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v2!: Arguments;
-			const t: BorrowRef<Counter> = RefCell.borrow(counter, panicSite13);
+			const t: BorrowRefType<Counter> = RefCell.borrow(counter, panicSite13);
 			tmp = t;
 			const s: string = t.v.name;
-			const t2: BorrowRef<Counter> = RefCell.borrow(counter, panicSite14);
+			const t2: BorrowRefType<Counter> = RefCell.borrow(counter, panicSite14);
 			tmp2 = t2;
 			const args3: [string, number] = [s, t2.v.hits] satisfies [string, number];
 			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -419,11 +419,11 @@ export function main(): undefined {
 			}
 		}
 	}
-	let tmp3!: BorrowRefMut<Counter> | undefined;
+	let tmp3!: BorrowRefMutType<Counter> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const t3: BorrowRefMut<Counter> = RefCell.borrowMut(counter, panicSite15);
+			const t3: BorrowRefMutType<Counter> = RefCell.borrowMut(counter, panicSite15);
 			tmp3 = t3;
 			t3.v.hits = 10;
 		} catch (thrown2) {
@@ -442,12 +442,12 @@ export function main(): undefined {
 			}
 		}
 	}
-	let tmp4!: BorrowRef<Counter> | undefined;
+	let tmp4!: BorrowRefType<Counter> | undefined;
 	{
 		let unwound3 = false;
 		try {
 			let v3!: Arguments;
-			const t4: BorrowRef<Counter> = RefCell.borrow(counter, panicSite16);
+			const t4: BorrowRefType<Counter> = RefCell.borrow(counter, panicSite16);
 			tmp4 = t4;
 			const args5: [number] = [t4.v.hits] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
@@ -479,24 +479,25 @@ export function main(): undefined {
 			}
 		}
 	}
-	const values: RefCell<number[]> = RefCell.new(Vec.made(Vec.new(), {
+	const values: RefCellType<number[]> = RefCell.new(Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
 	grow(values, 4);
-	let tmp5!: BorrowRef<number[]> | undefined;
+	let tmp5!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound4 = false;
 		try {
 			let v4!: Arguments;
-			const t5: BorrowRef<number[]> = RefCell.borrow(values, panicSite17);
+			const t5: BorrowRefType<number[]> = RefCell.borrow(values, panicSite17);
 			tmp5 = t5;
-			const args7: [BorrowRef<number[]>, number] = [t5, total(values)] satisfies [BorrowRef<number[]>, number];
+			const args7: [BorrowRefType<number[]>, number] = [t5, total(values)] satisfies [BorrowRefType<number[]>, number];
 			const args8: Argument[] = [Fmt.arg(args7[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose([
 				"",
@@ -541,7 +542,7 @@ export function main(): undefined {
 		}
 	}
 	let v5!: Arguments;
-	const args9: [Option<number>] = [firstEven(values)] satisfies [Option<number>];
+	const args9: [OptionType<number>] = [firstEven(values)] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -555,7 +556,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let guard: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite18);
+	let guard: BorrowRefMutType<number[]> = RefCell.borrowMut(values, panicSite18);
 	let live = true;
 	{
 		let unwound6 = false;
@@ -564,11 +565,11 @@ export function main(): undefined {
 			Vec.push(guard.v, 7);
 			live = false;
 			BorrowRefMut.drop(guard);
-			let tmp6!: BorrowRefMut<number[]> | undefined;
+			let tmp6!: BorrowRefMutType<number[]> | undefined;
 			{
 				let unwound5 = false;
 				try {
-					const t6: BorrowRefMut<number[]> = RefCell.borrowMut(values, panicSite19);
+					const t6: BorrowRefMutType<number[]> = RefCell.borrowMut(values, panicSite19);
 					tmp6 = t6;
 					Vec.push(t6.v, 9);
 				} catch (thrown5) {
@@ -603,15 +604,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	let tmp7!: BorrowRef<number[]> | undefined;
+	let tmp7!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound7 = false;
 		try {
 			let v6!: Arguments;
-			const s2: Option<number> = firstEven(values);
-			const t7: BorrowRef<number[]> = RefCell.borrow(values, panicSite20);
+			const s2: OptionType<number> = firstEven(values);
+			const t7: BorrowRefType<number[]> = RefCell.borrow(values, panicSite20);
 			tmp7 = t7;
-			const args11: [Option<number>, BorrowRef<number[]>] = [s2, t7] satisfies [Option<number>, BorrowRef<number[]>];
+			const args11: [OptionType<number>, BorrowRefType<number[]>] = [s2, t7] satisfies [OptionType<number>, BorrowRefType<number[]>];
 			const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v6 = Fmt.compose([
 				"",
@@ -707,15 +708,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v7);
-	let tmp8!: BorrowRef<number[]> | undefined;
+	let tmp8!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound8 = false;
 		try {
 			let v8!: Arguments;
 			const s3: number = pick(values, 0);
-			const t8: BorrowRef<number[]> = RefCell.borrow(values, panicSite21);
+			const t8: BorrowRefType<number[]> = RefCell.borrow(values, panicSite21);
 			tmp8 = t8;
-			const args15: [number, BorrowRef<number[]>] = [s3, t8] satisfies [number, BorrowRef<number[]>];
+			const args15: [number, BorrowRefType<number[]>] = [s3, t8] satisfies [number, BorrowRefType<number[]>];
 			const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v8 = Fmt.compose([
 				"",
@@ -759,12 +760,12 @@ export function main(): undefined {
 			}
 		}
 	}
-	const number_: RefCell<number> = RefCell.new(5);
-	let tmp9!: BorrowRefMut<number> | undefined;
+	const number_: RefCellType<number> = RefCell.new(5);
+	let tmp9!: BorrowRefMutType<number> | undefined;
 	{
 		let unwound9 = false;
 		try {
-			const t9: BorrowRefMut<number> = RefCell.borrowMut(number_, panicSite22);
+			const t9: BorrowRefMutType<number> = RefCell.borrowMut(number_, panicSite22);
 			tmp9 = t9;
 			t9.v = I32.add(t9.v, 1, panicSite23);
 		} catch (thrown9) {
@@ -783,7 +784,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	let scalar: BorrowRefMut<number> = RefCell.borrowMut(number_, panicSite24);
+	let scalar: BorrowRefMutType<number> = RefCell.borrowMut(number_, panicSite24);
 	{
 		let unwound10 = false;
 		try {
@@ -800,14 +801,14 @@ export function main(): undefined {
 			}
 		}
 	}
-	let tmp10!: BorrowRef<number> | undefined;
+	let tmp10!: BorrowRefType<number> | undefined;
 	{
 		let unwound11 = false;
 		try {
 			let v9!: Arguments;
-			const t10: BorrowRef<number> = RefCell.borrow(number_, panicSite26);
+			const t10: BorrowRefType<number> = RefCell.borrow(number_, panicSite26);
 			tmp10 = t10;
-			const args17: [BorrowRef<number>] = [t10] satisfies [BorrowRef<number>];
+			const args17: [BorrowRefType<number>] = [t10] satisfies [BorrowRefType<number>];
 			const args18: Argument[] = [Fmt.arg(args17[0], BorrowRef.Display(I32.Display).fmt)] satisfies Argument[];
 			v9 = Fmt.compose(["", "\n"], args18, [{
 				arg: 0,

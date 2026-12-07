@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, RustString, Fmt, print, some, ok, err, Option, Result, ref, RefRecord, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/loop_option_result.rs", 17, 9);
 export function main(): undefined {
 	loop: for (const item of Result.intoIter(ok(3))) {
@@ -42,10 +42,10 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	let optional: Option<number> = some(4);
+	let optional: OptionType<number> = some(4);
 	loop3: for (const item3 of Option.iterMut(ref(() => {
 		return optional;
-	}, (value3: Option<number>) => {
+	}, (value3: OptionType<number>) => {
 		optional = value3;
 	}), true)) {
 		const value4: Ref<number> = item3;
@@ -67,7 +67,7 @@ export function main(): undefined {
 		print(v3);
 	}
 	let v4!: Arguments;
-	const args7: [Option<number>] = [optional] satisfies [Option<number>];
+	const args7: [OptionType<number>] = [optional] satisfies [OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["after ", "\n"], args8, [{
 		arg: 0,

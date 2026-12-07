@@ -1,0 +1,781 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, Discriminant } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
+export type NamedRecord<Self> = {
+	readonly AsRef: {
+		"asRef"(value: Self): number[] | SliceMut<number>;
+	};
+};
+export type NamedObjectRecord<Self> = {
+	readonly AsRef: {
+		"asRef"(value: Self): number[] | SliceMut<number>;
+	};
+};
+export type TextRecord<Self> = {
+	"length"(arg0: Self): number | bigint;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+	readonly AsRef: {
+		"asRef"(value: Self): string;
+	};
+};
+export type TextObjectRecord<Self> = {
+	"length"(arg0: Self): number | bigint;
+	readonly named: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>;
+	readonly AsRef: {
+		"asRef"(value: Self): string;
+	};
+};
+export function length<Self>(self: Self, dictionary1: DynBound<Self, NamedObjectRecord<Self>, NamedRecord<Self>>, dictionary2: {
+	"asRef"(value: Self): string;
+}, dictionary3: DynBound<Self, TextObjectRecord<Self>, TextRecord<Self>>, drop0?: (value: Self) => void): number | bigint {
+	const text2: string = dictionary2.asRef(self);
+	return IntegerCrossing.wideHybrid(Str.len(text2));
+}
+type Words = {
+	0: RustStringType;
+	1: number[];
+};
+export function asRef(self: Words): string {
+	return self[0].text;
+}
+export function asRef2(self: Words): number[] | SliceMut<number> {
+	return self[1];
+}
+function bytes<Value>(value: Value, dictionary1: {
+	"asRef"(value: Value): number[] | SliceMut<number>;
+}, drop0?: (value: Value) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asRef(value)));
+}
+function text<Value>(value: Value, dictionary1: {
+	"asRef"(value: Value): string;
+}, drop0?: (value: Value) => void): number | bigint {
+	return IntegerCrossing.wideHybrid(Str.len(dictionary1.asRef(value)));
+}
+function all<Value>(value: Value, dictionary1: DynBound<Value, TextObjectRecord<Value>, TextRecord<Value>>, drop0?: (value: Value) => void): [number | bigint, number | bigint, number | bigint] {
+	return [
+		bytes<Value>(value, dictionary1.named.AsRef, drop0),
+		text<Value>(value, dictionary1.AsRef, drop0),
+		dictionary1.length(value)
+	] satisfies [number | bigint, number | bigint, number | bigint];
+}
+function named<Value>(value: Value, dictionary1: DynBound<Value, NamedObjectRecord<Value>, NamedRecord<Value>>, drop0?: (value: Value) => void): number | bigint {
+	return bytes<Value>(value, dictionary1.AsRef, drop0);
+}
+function words(text2: string): Words {
+	return {
+		0: RustString.from(text2),
+		1: Vec.made(Vec.fromElem(7, IntegerCrossing.narrowHybrid(2), U8.Clone), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	} satisfies Words;
+}
+export function run(): undefined {
+	const made: Words = words("héllo");
+	let v!: Arguments;
+	const args: [[number | bigint, number | bigint, number | bigint], number | bigint] = [all<Words>(made, impl3(impl2(impl1), impl0)), named<Words>(made, impl2(impl1))] satisfies [[number | bigint, number | bigint, number | bigint], number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint]>([
+		Usize.Debug,
+		Usize.Debug,
+		Usize.Debug
+	]).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const vt = impl3(impl2(impl1), impl0);
+	const object_: DynType<{
+		"length"(arg0: unknown): number | bigint;
+	} & {
+		readonly Text: {
+			"length"(arg0: unknown): number | bigint;
+		};
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+		readonly AsRef$1: {
+			"asRef"(value: unknown): string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: made,
+		layout: {
+			size: 48,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::operator_supertraits::views::Words",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Text: vt,
+			Named: impl2(impl1),
+			AsRef: impl1,
+			AsRef$1: impl0
+		}
+	};
+	let v2!: Arguments;
+	const args3: [[number | bigint, number | bigint, number | bigint], number | bigint, number | bigint, number | bigint] = [
+		all<DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(object_, {
+			length: (arg0: DynType<{
+				"length"(arg0: unknown): number | bigint;
+			} & {
+				readonly Text: {
+					"length"(arg0: unknown): number | bigint;
+				};
+				readonly Named: {};
+				readonly AsRef: {
+					"asRef"(value: unknown): number[] | SliceMut<number>;
+				};
+				readonly AsRef$1: {
+					"asRef"(value: unknown): string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): number | bigint => {
+				return arg0.vtable.length(arg0.data);
+			},
+			named: { AsRef: { asRef: (value: DynType<{
+				"length"(arg0: unknown): number | bigint;
+			} & {
+				readonly Text: {
+					"length"(arg0: unknown): number | bigint;
+				};
+				readonly Named: {};
+				readonly AsRef: {
+					"asRef"(value: unknown): number[] | SliceMut<number>;
+				};
+				readonly AsRef$1: {
+					"asRef"(value: unknown): string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable.AsRef.asRef(value.data);
+			} } },
+			AsRef: { asRef: (value: DynType<{
+				"length"(arg0: unknown): number | bigint;
+			} & {
+				readonly Text: {
+					"length"(arg0: unknown): number | bigint;
+				};
+				readonly Named: {};
+				readonly AsRef: {
+					"asRef"(value: unknown): number[] | SliceMut<number>;
+				};
+				readonly AsRef$1: {
+					"asRef"(value: unknown): string;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable.AsRef$1.asRef(value.data);
+			} }
+		}, (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		}),
+		named<DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(object_, { AsRef: { asRef: (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.AsRef.asRef(value.data);
+		} } }, (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		}),
+		bytes<DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(object_, { asRef: (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.AsRef.asRef(value.data);
+		} }, (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		}),
+		text<DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>(object_, { asRef: (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>) => {
+			return value.vtable.AsRef$1.asRef(value.data);
+		} }, (value: DynType<{
+			"length"(arg0: unknown): number | bigint;
+		} & {
+			readonly Text: {
+				"length"(arg0: unknown): number | bigint;
+			};
+			readonly Named: {};
+			readonly AsRef: {
+				"asRef"(value: unknown): number[] | SliceMut<number>;
+			};
+			readonly AsRef$1: {
+				"asRef"(value: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): void => {
+			Dyn.drop(value);
+		})
+	] satisfies [[number | bigint, number | bigint, number | bigint], number | bigint, number | bigint, number | bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint]>([
+			Usize.Debug,
+			Usize.Debug,
+			Usize.Debug
+		]).fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt),
+		Fmt.arg(args3[3], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const dyn = object_;
+	const upcast: DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Dyn.viewed(dyn, {
+		...dyn.vtable,
+		...dyn.vtable.Named
+	});
+	let v3!: Arguments;
+	const args5: [number | bigint, number | bigint] = [named<DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(upcast, { AsRef: { asRef: (value: DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.AsRef.asRef(value.data);
+	} } }, (value: DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	}), bytes<DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(upcast, { asRef: (value: DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.AsRef.asRef(value.data);
+	} }, (value: DynType<{} & {
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
+	})] satisfies [number | bigint, number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vt2 = impl3(impl2(impl1), impl0);
+	const boxed: DynType<{
+		"length"(arg0: unknown): number | bigint;
+	} & {
+		readonly Text: {
+			"length"(arg0: unknown): number | bigint;
+		};
+		readonly Named: {};
+		readonly AsRef: {
+			"asRef"(value: unknown): number[] | SliceMut<number>;
+		};
+		readonly AsRef$1: {
+			"asRef"(value: unknown): string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: words("xy"),
+		layout: {
+			size: 48,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::operator_supertraits::views::Words",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Text: vt2,
+			Named: impl2(impl1),
+			AsRef: impl1,
+			AsRef$1: impl0
+		}
+	};
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const dyn2 = boxed;
+			const boxed2: DynType<{} & {
+				readonly Named: {};
+				readonly AsRef: {
+					"asRef"(value: unknown): number[] | SliceMut<number>;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = Dyn.viewed(dyn2, {
+				...dyn2.vtable,
+				...dyn2.vtable.Named
+			});
+			{
+				let unwound = false;
+				try {
+					let v4!: Arguments;
+					const args7: [number | bigint] = [bytes<DynType<{} & {
+						readonly Named: {};
+						readonly AsRef: {
+							"asRef"(value: unknown): number[] | SliceMut<number>;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>(boxed2, { asRef: (value: DynType<{} & {
+						readonly Named: {};
+						readonly AsRef: {
+							"asRef"(value: unknown): number[] | SliceMut<number>;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>) => {
+						return value.vtable.AsRef.asRef(value.data);
+					} }, (value: DynType<{} & {
+						readonly Named: {};
+						readonly AsRef: {
+							"asRef"(value: unknown): number[] | SliceMut<number>;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>): void => {
+						Dyn.drop(value);
+					})] satisfies [number | bigint];
+					const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(boxed2);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(boxed2);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					Dyn.drop(boxed);
+				}
+			}
+		}
+	}
+}
+export const impl0 = { asRef: (arg0: Words): string => {
+	return asRef(arg0);
+} };
+export const impl1 = { asRef: (arg0: Words): number[] | SliceMut<number> => {
+	return asRef2(arg0);
+} };
+export function impl2(supertrait0: {
+	"asRef"(value: Words): number[] | SliceMut<number>;
+}): {
+	readonly AsRef: {
+		"asRef"(value: Words): number[] | SliceMut<number>;
+	};
+} {
+	const record = { AsRef: supertrait0 };
+	return record;
+}
+export function impl3(supertrait0: {
+	readonly AsRef: {
+		"asRef"(value: Words): number[] | SliceMut<number>;
+	};
+}, supertrait1: {
+	"asRef"(value: Words): string;
+}): {
+	"length"(arg0: Words): number | bigint;
+	readonly named: {
+		readonly AsRef: {
+			"asRef"(value: Words): number[] | SliceMut<number>;
+		};
+	};
+	readonly AsRef: {
+		"asRef"(value: Words): string;
+	};
+} {
+	const record2 = {
+		length: (arg0: Words): number | bigint => {
+			return length<Words>(arg0, supertrait0, supertrait1, record2);
+		},
+		named: supertrait0,
+		AsRef: supertrait1
+	};
+	return record2;
+}

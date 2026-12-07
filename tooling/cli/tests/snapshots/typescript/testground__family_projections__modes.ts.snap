@@ -1,0 +1,136 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { unwinding, Location } from "@rydshift/mirror";
+import type { TypeLambda, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/family_projections.rs", 39, 13);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+export type Emit = {};
+export type Check = {};
+export function bind<
+	T,
+	F extends {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+	}["call"]
+>(make: F, drop0?: (value: T) => void, drop1?: (value: F) => void): T {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const once: F = make;
+			let v!: T;
+			{
+				let unwound = false;
+				try {
+					v = once(panicSite0, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop1 !== void 0) {
+							drop1(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop1 !== void 0) {
+							drop1(once);
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(make);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(make);
+					}
+				}
+			}
+		}
+	}
+}
+export function describe<T>(_output: T, drop0?: (value: T) => void): string {
+	return "emitted";
+}
+export function bind2<
+	T,
+	F extends {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+	}["call"]
+>(_make: F, drop0?: (value: T) => void, drop1?: (value: F) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(_make);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(_make);
+				}
+			}
+		}
+	}
+}
+export function describe2<T>(_output: undefined, drop0?: (value: T) => void): string {
+	return "checked";
+}
+export interface impl0_Output extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export const impl0 = {
+	bind: <
+		T,
+		F extends {
+			"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+		}["call"]
+	>(arg0: F, drop0?: (value: T) => void, drop1?: (value: F) => void): T => {
+		return bind(arg0, drop0, drop1);
+	},
+	describe: <T>(arg0: T, drop0?: (value: T) => void): string => {
+		return describe(arg0, drop0);
+	},
+	Output_drop: <T>(drop?: (value: T) => void): ((value: T) => void) | undefined => {
+		return drop;
+	}
+};
+export interface impl1_Output extends TypeLambda {
+	readonly target: undefined;
+}
+export const impl1 = {
+	bind: <
+		T,
+		F extends {
+			"call"(caller0?: LocationType, traitCaller?: LocationType): T;
+		}["call"]
+	>(arg0: F, drop0?: (value: T) => void, drop1?: (value: F) => void): undefined => {
+		return bind2(arg0, drop0, drop1);
+	},
+	describe: <T>(arg0: undefined, drop0?: (value: T) => void): string => {
+		return describe2(arg0, drop0);
+	},
+	Output_drop: <T>(drop_2?: (value: T) => void): ((value: undefined) => void) | undefined => {
+		return void 0;
+	}
+};

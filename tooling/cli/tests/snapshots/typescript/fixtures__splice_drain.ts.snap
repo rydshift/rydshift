@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, unwinding, Option, Range, RangeFrom, Discriminant, RangeTo, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, SpliceIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType, SpliceIter } from "@rydshift/mirror";
 export function main(): undefined {
 	let numbers: number[] = Vec.made([
 		1,
@@ -16,6 +16,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -70,6 +71,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -103,11 +105,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let words: RustString[] = Vec.made([
+	let words: RustStringType[] = Vec.made([
 		RustString.toString("a", Str.Display),
 		RustString.toString("b", Str.Display),
 		RustString.toString("c", Str.Display)
-	] satisfies RustString[], {
+	] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -118,18 +120,19 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v3!: Option<RustString>;
-	let tmp2!: SpliceIter<RustString> | undefined;
+	let v3!: OptionType<RustStringType>;
+	let tmp2!: SpliceIter<RustStringType> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const t2: SpliceIter<RustString> = Vec.splice(words, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed3) => {
+			const t2: SpliceIter<RustStringType> = Vec.splice(words, IntegerCrossing.range(RangeFrom.new<number | bigint>(1, Usize.MAX), (crossed3) => {
 				return IntegerCrossing.narrowHybrid(crossed3);
-			}), [RustString.toString("x", Str.Display), RustString.toString("y", Str.Display)] satisfies RustString[]);
+			}), [RustString.toString("x", Str.Display), RustString.toString("y", Str.Display)] satisfies RustStringType[]);
 			tmp2 = t2;
 			v3 = Iter.next(t2);
 		} catch (thrown2) {
@@ -148,9 +151,9 @@ export function main(): undefined {
 			}
 		}
 	}
-	const first: Option<RustString> = v3;
+	const first: OptionType<RustStringType> = v3;
 	let v4!: Arguments;
-	const args5: [Option<RustString>, RustString[]] = [first, words] satisfies [Option<RustString>, RustString[]];
+	const args5: [OptionType<RustStringType>, RustStringType[]] = [first, words] satisfies [OptionType<RustStringType>, RustStringType[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"partial = ",
@@ -185,6 +188,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

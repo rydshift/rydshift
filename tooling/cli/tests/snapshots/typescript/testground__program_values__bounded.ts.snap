@@ -70,11 +70,11 @@ export function call<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
 }): number {
 	return U32.saturatingMul(arguments_[0], dictionary3.into(dictionary1.clone(self.factor), panicSite1));
 }
-type Bounded<F> = {
+export type Bounded<F> = {
 	label: string;
 	step: F;
 };
-const Bounded = { applied: function<F extends {
+export const Bounded = { applied: function<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Bounded<F>, value: number, drop0?: (value: F) => void): number {
 	const place: Bounded<F> = self;
@@ -461,7 +461,7 @@ export function heldByBounded(): undefined {
 	print(v7);
 	return;
 }
-function copiedBack<F extends {
+export function copiedBack<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F) => F;
@@ -472,7 +472,7 @@ function copiedBack<F extends {
 }): [number, F] {
 	return [function_(2, panicSite3, Location.stdAt(stdSite1)), dictionary2.clone(function_)] satisfies [number, F];
 }
-function replaced<F extends {
+export function replaced<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(place: F | Ref<F>, other: F, dictionary2: {
 	readonly clone: (value: F) => F;
@@ -486,7 +486,7 @@ function replaced<F extends {
 	assignThrough(place, value);
 	return U32.saturatingAdd(before, deref(place)(1, panicSite5, Location.stdAt(stdSite1)));
 }
-function writtenByDebug<F extends {
+export function writtenByDebug<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F) => F;

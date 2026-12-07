@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/indexed_assignment.rs", 4, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/indexed_assignment.rs", 9, 11);
 const panicSite2 = Location.at("tooling/fixtures/src/indexed_assignment.rs", 10, 11);
@@ -42,6 +42,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -137,6 +138,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -151,6 +153,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -173,7 +176,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let names: RustString[] = Vec.made([RustString.from("ann"), RustString.from("bob")] satisfies RustString[], {
+	let names: RustStringType[] = Vec.made([RustString.from("ann"), RustString.from("bob")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -184,16 +187,17 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const value: RustString = RustString.from("cy");
+	const value: RustStringType = RustString.from("cy");
 	Vec.indexMut(names, 1, panicSite13).v = value;
-	const string_: Ref<RustString> = Vec.indexMut(names, 0, panicSite14);
+	const string_: Ref<RustStringType> = Vec.indexMut(names, 0, panicSite14);
 	string_.v = RustString.push(string_.v, "e");
 	let v5!: Arguments;
-	const args9: [RustString[]] = [names] satisfies [RustString[]];
+	const args9: [RustStringType[]] = [names] satisfies [RustStringType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["names = ", "\n"], args10, [{
 		arg: 0,
@@ -219,6 +223,7 @@ export function panicCaseVecStorePastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -251,6 +256,7 @@ export function panicCaseVecCompoundStorePastTheEnd(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -326,6 +332,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -340,6 +347,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u8>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -363,7 +371,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseEmptyVecStore(): undefined {
-	let values: RustString[] = Vec.made(Vec.new(), {
+	let values: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -374,14 +382,15 @@ export function panicCaseEmptyVecStore(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
-	const value: RustString = RustString.from("first");
+	}) satisfies RustStringType[];
+	const value: RustStringType = RustString.from("first");
 	Vec.indexMut(values, 0, panicSite22).v = value;
 	let v!: Arguments;
-	const args: [RustString[]] = [values] satisfies [RustString[]];
+	const args: [RustStringType[]] = [values] satisfies [RustStringType[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreachable ", "\n"], args2, [{
 		arg: 0,

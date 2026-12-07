@@ -4,8 +4,9 @@ source: tooling/cli/tests/generated.rs
 import "./testground.std-locations.ts";
 import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, RcType, CellType, RefCellType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, ReverseType, SortLayout, LocationType } from "@rydshift/mirror";
+import { floatOrder } from "./comparisons/float_order.ts";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-const panicSite0 = Location.at("tooling/testground/src/comparisons.rs", 351, 15);
+const panicSite0 = Location.at("tooling/testground/src/comparisons.rs", 326, 15);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -18,7 +19,7 @@ function dropGlue2(value: RcType<number>): void {
 var BELOWCell: {
 	v: string;
 } | undefined;
-function BELOW(): string {
+export function BELOW(): string {
 	if (BELOWCell === void 0) {
 		BELOWCell = { v: "￿" };
 	}
@@ -27,13 +28,13 @@ function BELOW(): string {
 var ABOVECell: {
 	v: string;
 } | undefined;
-function ABOVE(): string {
+export function ABOVE(): string {
 	if (ABOVECell === void 0) {
 		ABOVECell = { v: "𐀀" };
 	}
 	return ABOVECell.v;
 }
-type Tag = {
+export type Tag = {
 	0: string;
 };
 export function fmt(self: Tag, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -46,7 +47,7 @@ export function clone(self: Tag): Tag {
 export function eq(self: Tag, other: Tag): boolean {
 	return Char.eqIgnoreAsciiCase(self[0], other[0]);
 }
-type Label = {
+export type Label = {
 	tag: Tag;
 	weight: number;
 };
@@ -56,7 +57,7 @@ export function fmt2(self: Label, f: FormatterType): ResultType<undefined, FmtEr
 export function eq2(self: Label, other: Label): boolean {
 	return self.weight === other.weight && eq(self.tag, other.tag);
 }
-type Version = {
+export type Version = {
 	major: number;
 	name: string;
 };
@@ -86,7 +87,7 @@ export function partialCmp(self: Version, other: Version): OptionType<OrderingTy
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = {
+export type Level = {
 	readonly tag: "Low";
 } | {
 	readonly tag: "Mid";
@@ -201,7 +202,7 @@ export function clone2(self: Level): Level {
 		}).boost
 	} satisfies Level;
 }
-function textOrder(): undefined {
+export function textOrder(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), BELOW(), ABOVE()), Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), ABOVE(), BELOW())] satisfies [boolean, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
@@ -382,6 +383,7 @@ function textOrder(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -393,6 +395,7 @@ function textOrder(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "usize",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -414,7 +417,7 @@ function textOrder(): undefined {
 	print(v7);
 	return;
 }
-function optionOrder(): undefined {
+export function optionOrder(): undefined {
 	const none: OptionType<string> = null;
 	const otherNone: OptionType<string> = null;
 	const below2: OptionType<string> = some(BELOW());
@@ -657,7 +660,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_64292)] satisfies [OptionType<number | bigint>];
+	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_69082)] satisfies [OptionType<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -838,219 +841,7 @@ function optionOrder(): undefined {
 	print(v9);
 	return;
 }
-function floatOrder(): undefined {
-	const nan: number = Number.NaN;
-	const otherNan: number = Number.NaN;
-	let v!: Arguments;
-	const args: [OptionType<OrderingType>, OptionType<OrderingType>, OptionType<OrderingType>] = [
-		F64.PartialOrd.partialCmp(1, 2),
-		F64.PartialOrd.partialCmp(nan, 1),
-		F64.PartialOrd.partialCmp(0, -0)
-	] satisfies [OptionType<OrderingType>, OptionType<OrderingType>, OptionType<OrderingType>];
-	const args2: Argument[] = [
-		Fmt.arg(args[0], Option.Debug(Ordering.Debug).fmt),
-		Fmt.arg(args[1], Option.Debug(Ordering.Debug).fmt),
-		Fmt.arg(args[2], Option.Debug(Ordering.Debug).fmt)
-	] satisfies Argument[];
-	v = Fmt.compose([
-		"float cmp = ",
-		" ",
-		" ",
-		"\n"
-	], args2, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v);
-	let v2!: Arguments;
-	const args3: [number, number] = [F64.max(nan, 1), F64.max(1, nan)] satisfies [number, number];
-	const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt), Fmt.arg(args3[1], F64.Display.fmt)] satisfies Argument[];
-	v2 = Fmt.compose([
-		"float max = ",
-		" ",
-		"\n"
-	], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v2);
-	let v3!: Arguments;
-	const args5: [boolean, boolean, boolean] = [
-		nan < 1,
-		nan >= 1,
-		nan !== otherNan
-	] satisfies [boolean, boolean, boolean];
-	const args6: Argument[] = [
-		Fmt.arg(args5[0], Bool.Display.fmt),
-		Fmt.arg(args5[1], Bool.Display.fmt),
-		Fmt.arg(args5[2], Bool.Display.fmt)
-	] satisfies Argument[];
-	v3 = Fmt.compose([
-		"float lt = ",
-		" ",
-		" ",
-		"\n"
-	], args6, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v3);
-	const someNan: OptionType<number> = some(nan);
-	const noFloat: OptionType<number> = null;
-	let v4!: Arguments;
-	const args7: [boolean, boolean, boolean, boolean] = [
-		Cmp.lt(Option.PartialOrd(F64.PartialOrd), someNan, some(1)),
-		Cmp.ge(Option.PartialOrd(F64.PartialOrd), someNan, some(1)),
-		Cmp.lt(Option.PartialOrd(F64.PartialOrd), noFloat, someNan),
-		{
-			...Option.PartialEq({
-				...F64.PartialEq,
-				isEq: false
-			}),
-			isEq: false
-		}.eq(someNan, some(otherNan))
-	] satisfies [boolean, boolean, boolean, boolean];
-	const args8: Argument[] = [
-		Fmt.arg(args7[0], Bool.Display.fmt),
-		Fmt.arg(args7[1], Bool.Display.fmt),
-		Fmt.arg(args7[2], Bool.Display.fmt),
-		Fmt.arg(args7[3], Bool.Display.fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"option float = ",
-		" ",
-		" ",
-		" ",
-		"\n"
-	], args8, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v4);
-	return;
-}
-function userEquality(): undefined {
+export function userEquality(): undefined {
 	const upper: Tag = { 0: "A" } satisfies Tag;
 	const lower: Tag = { 0: "a" } satisfies Tag;
 	const noTag: OptionType<Tag> = null;
@@ -1219,6 +1010,7 @@ function userEquality(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::comparisons::Tag",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1244,6 +1036,7 @@ function userEquality(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::comparisons::Tag",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1305,7 +1098,7 @@ function userEquality(): undefined {
 	print(v7);
 	return;
 }
-function derivedOrder(): undefined {
+export function derivedOrder(): undefined {
 	const old: Version = {
 		major: 1,
 		name: ABOVE()
@@ -1384,6 +1177,7 @@ function derivedOrder(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "testground::comparisons::Level",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([
@@ -1538,7 +1332,7 @@ function derivedOrder(): undefined {
 	print(v5);
 	return;
 }
-function semantics(): undefined {
+export function semantics(): undefined {
 	textOrder();
 	optionOrder();
 	floatOrder();
@@ -1546,7 +1340,7 @@ function semantics(): undefined {
 	derivedOrder();
 	return;
 }
-type Loud = {
+export type Loud = {
 	0: number;
 	1: string;
 };
@@ -1832,7 +1626,7 @@ export function cmp2(self: Loud, other: Loud): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function fmt6(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1868,7 +1662,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Picky = {
+export type Picky = {
 	0: number;
 };
 export function fmt7(self: Picky, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1894,30 +1688,33 @@ export function max(self: Picky, other: Picky): Picky {
 		return other;
 	}
 }
-function below<T>(left: T, right: T, dictionary1: {
+export function below<T>(left: T, right: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.lt(RefRecord.sharedPartialOrd(dictionary1), left, right);
 }
-function differ<T>(left: T, right: T, dictionary1: {
+export function differ<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.ne(RefRecord.sharedPartialEq(dictionary1), left, right);
 }
-function sharedEqual<T>(left: RcType<T>, right: RcType<T>, dictionary1: {
+export function sharedEqual<T>(left: RcType<T>, right: RcType<T>, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): boolean {
 	return RefRecord.sharedPartialEq(Rc.PartialEqAdaptive(dictionary1)).eq(left, right);
 }
-function largest<T>(left: T, right: T, dictionary1: {
+export function largest<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1925,6 +1722,7 @@ function largest<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	let live2 = true;
@@ -1979,7 +1777,7 @@ function largest<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function order(): undefined {
+export function order(): undefined {
 	let v!: Arguments;
 	const args: [Loud] = [Cmp.max({
 		0: 1,
@@ -2832,12 +2630,42 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v23);
+	let v24!: Arguments;
+	const args47: [OptionType<ReverseType<Loud>>] = [Iter.max(Iter.map(Vec.intoIter<Loud>([
+		{
+			0: 1,
+			1: "a"
+		} satisfies Loud,
+		{
+			0: 3,
+			1: "b"
+		} satisfies Loud,
+		{
+			0: 2,
+			1: "c"
+		} satisfies Loud
+	] satisfies Loud[]), (value: Loud): ReverseType<Loud> => {
+		return Reverse.new(value);
+	}), Reverse.Ord(impl25), Reverse.PartialOrd(impl24))] satisfies [OptionType<ReverseType<Loud>>];
+	const args48: Argument[] = [Fmt.arg(args47[0], Option.Debug(Reverse.Debug(impl21)).fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["", "\n"], args48, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
 	let tmp7!: RcType<Loud> | undefined;
 	let tmp8!: RcType<Loud> | undefined;
 	{
 		let unwound15 = false;
 		try {
-			let v24!: Arguments;
+			let v25!: Arguments;
 			const t7: RcType<Loud> = Rc.new({
 				0: 1,
 				1: "a"
@@ -2849,15 +2677,15 @@ function order(): undefined {
 				1: "b"
 			} satisfies Loud);
 			tmp8 = t8;
-			const args47: [boolean] = [below<RcType<Loud>>(s11, t8, Rc.PartialOrd(impl24), {
+			const args49: [boolean] = [below<RcType<Loud>>(s11, t8, Rc.PartialOrd(impl24), {
 				...Rc.PartialEqIdentity({
 					...impl22,
 					isEq: true
 				}),
 				isEq: true
 			}, dropGlue1)] satisfies [boolean];
-			const args48: Argument[] = [Fmt.arg(args47[0], Bool.Display.fmt)] satisfies Argument[];
-			v24 = Fmt.compose(["", "\n"], args48, [{
+			const args50: Argument[] = [Fmt.arg(args49[0], Bool.Display.fmt)] satisfies Argument[];
+			v25 = Fmt.compose(["", "\n"], args50, [{
 				arg: 0,
 				fill: " ",
 				align: null,
@@ -2868,7 +2696,7 @@ function order(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			print(v24);
+			print(v25);
 		} catch (thrown15) {
 			unwound15 = true;
 			unwinding(thrown15, () => {
@@ -2915,8 +2743,8 @@ function order(): undefined {
 			}
 		}
 	}
-	let v25!: Arguments;
-	const args49: [boolean] = [below<RefCellType<Loud>>(RefCell.new({
+	let v26!: Arguments;
+	const args51: [boolean] = [below<RefCellType<Loud>>(RefCell.new({
 		0: 1,
 		1: "a"
 	} satisfies Loud), RefCell.new({
@@ -2925,27 +2753,6 @@ function order(): undefined {
 	} satisfies Loud), RefCell.PartialOrd(impl24), {
 		...RefCell.PartialEq({
 			...impl22,
-			isEq: true
-		}),
-		isEq: true
-	})] satisfies [boolean];
-	const args50: Argument[] = [Fmt.arg(args49[0], Bool.Display.fmt)] satisfies Argument[];
-	v25 = Fmt.compose(["", "\n"], args50, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	print(v25);
-	let v26!: Arguments;
-	const args51: [boolean] = [below<CellType<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd), {
-		...Cell.PartialEq({
-			...I32.PartialEq,
 			isEq: true
 		}),
 		isEq: true
@@ -2964,15 +2771,9 @@ function order(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [boolean] = [below<OptionType<Loud>>(some({
-		0: 1,
-		1: "a"
-	} satisfies Loud), some({
-		0: 2,
-		1: "b"
-	} satisfies Loud), Option.PartialOrd(impl24), {
-		...Option.PartialEq({
-			...impl22,
+	const args53: [boolean] = [below<CellType<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd), {
+		...Cell.PartialEq({
+			...I32.PartialEq,
 			isEq: true
 		}),
 		isEq: true
@@ -2990,6 +2791,33 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
+	let v28!: Arguments;
+	const args55: [boolean] = [below<OptionType<Loud>>(some({
+		0: 1,
+		1: "a"
+	} satisfies Loud), some({
+		0: 2,
+		1: "b"
+	} satisfies Loud), Option.PartialOrd(impl24), {
+		...Option.PartialEq({
+			...impl22,
+			isEq: true
+		}),
+		isEq: true
+	})] satisfies [boolean];
+	const args56: Argument[] = [Fmt.arg(args55[0], Bool.Display.fmt)] satisfies Argument[];
+	v28 = Fmt.compose(["", "\n"], args56, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v28);
 	const nan: RcType<number> = Rc.new(Number.NaN);
 	{
 		let unwound23 = false;
@@ -2998,19 +2826,19 @@ function order(): undefined {
 			{
 				let unwound16 = false;
 				try {
-					let v28!: Arguments;
+					let v29!: Arguments;
 					const s12: RcType<number> = nan;
 					const t9: RcType<number> = Rc.Clone<number>().clone(nan);
 					tmp9 = t9;
-					const args55: [boolean] = [{
+					const args57: [boolean] = [{
 						...Rc.PartialEq({
 							...F64.PartialEq,
 							isEq: false
 						}),
 						isEq: false
 					}.eq(s12, t9)] satisfies [boolean];
-					const args56: Argument[] = [Fmt.arg(args55[0], Bool.Display.fmt)] satisfies Argument[];
-					v28 = Fmt.compose(["", "\n"], args56, [{
+					const args58: Argument[] = [Fmt.arg(args57[0], Bool.Display.fmt)] satisfies Argument[];
+					v29 = Fmt.compose(["", "\n"], args58, [{
 						arg: 0,
 						fill: " ",
 						align: null,
@@ -3021,7 +2849,7 @@ function order(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					print(v28);
+					print(v29);
 				} catch (thrown16) {
 					unwound16 = true;
 					unwinding(thrown16, () => {
@@ -3050,7 +2878,7 @@ function order(): undefined {
 					{
 						let unwound17 = false;
 						try {
-							let v29!: Arguments;
+							let v30!: Arguments;
 							const s13: RcType<Loud> = loud2;
 							const t10: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp10 = t10;
@@ -3064,19 +2892,19 @@ function order(): undefined {
 							const s14: RcType<Loud> = loud2;
 							const t11: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp11 = t11;
-							const args57: [boolean, boolean] = [s15, Cmp.ne({
+							const args59: [boolean, boolean] = [s15, Cmp.ne({
 								...Rc.PartialEqIdentity({
 									...impl22,
 									isEq: true
 								}),
 								isEq: true
 							}, s14, t11)] satisfies [boolean, boolean];
-							const args58: Argument[] = [Fmt.arg(args57[0], Bool.Display.fmt), Fmt.arg(args57[1], Bool.Display.fmt)] satisfies Argument[];
-							v29 = Fmt.compose([
+							const args60: Argument[] = [Fmt.arg(args59[0], Bool.Display.fmt), Fmt.arg(args59[1], Bool.Display.fmt)] satisfies Argument[];
+							v30 = Fmt.compose([
 								"",
 								" ",
 								"\n"
-							], args58, [{
+							], args60, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -3097,7 +2925,7 @@ function order(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v29);
+							print(v30);
 						} catch (thrown17) {
 							unwound17 = true;
 							unwinding(thrown17, () => {
@@ -3148,22 +2976,22 @@ function order(): undefined {
 					{
 						let unwound18 = false;
 						try {
-							let v30!: Arguments;
+							let v31!: Arguments;
 							const s16: RcType<Loud> = loud2;
 							const t12: RcType<Loud> = Rc.new({
 								0: 1,
 								1: "b"
 							} satisfies Loud);
 							tmp12 = t12;
-							const args59: [boolean] = [{
+							const args61: [boolean] = [{
 								...Rc.PartialEqIdentity({
 									...impl22,
 									isEq: true
 								}),
 								isEq: true
 							}.eq(s16, t12)] satisfies [boolean];
-							const args60: Argument[] = [Fmt.arg(args59[0], Bool.Display.fmt)] satisfies Argument[];
-							v30 = Fmt.compose(["", "\n"], args60, [{
+							const args62: Argument[] = [Fmt.arg(args61[0], Bool.Display.fmt)] satisfies Argument[];
+							v31 = Fmt.compose(["", "\n"], args62, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -3174,7 +3002,7 @@ function order(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v30);
+							print(v31);
 						} catch (thrown18) {
 							unwound18 = true;
 							unwinding(thrown18, () => {
@@ -3195,16 +3023,16 @@ function order(): undefined {
 					{
 						let unwound19 = false;
 						try {
-							let v31!: Arguments;
+							let v32!: Arguments;
 							const s17: RcType<Loud> = loud2;
 							const t13: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp13 = t13;
-							const args61: [boolean] = [sharedEqual<Loud>(s17, t13, {
+							const args63: [boolean] = [sharedEqual<Loud>(s17, t13, {
 								...impl22,
 								isEq: true
 							})] satisfies [boolean];
-							const args62: Argument[] = [Fmt.arg(args61[0], Bool.Display.fmt)] satisfies Argument[];
-							v31 = Fmt.compose(["", "\n"], args62, [{
+							const args64: Argument[] = [Fmt.arg(args63[0], Bool.Display.fmt)] satisfies Argument[];
+							v32 = Fmt.compose(["", "\n"], args64, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -3215,7 +3043,7 @@ function order(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v31);
+							print(v32);
 						} catch (thrown19) {
 							unwound19 = true;
 							unwinding(thrown19, () => {
@@ -3236,19 +3064,19 @@ function order(): undefined {
 					{
 						let unwound20 = false;
 						try {
-							let v32!: Arguments;
+							let v33!: Arguments;
 							const s18: RcType<Loud> = loud2;
 							const t14: RcType<Loud> = Rc.new({
 								0: 1,
 								1: "c"
 							} satisfies Loud);
 							tmp14 = t14;
-							const args63: [boolean] = [sharedEqual<Loud>(s18, t14, {
+							const args65: [boolean] = [sharedEqual<Loud>(s18, t14, {
 								...impl22,
 								isEq: true
 							})] satisfies [boolean];
-							const args64: Argument[] = [Fmt.arg(args63[0], Bool.Display.fmt)] satisfies Argument[];
-							v32 = Fmt.compose(["", "\n"], args64, [{
+							const args66: Argument[] = [Fmt.arg(args65[0], Bool.Display.fmt)] satisfies Argument[];
+							v33 = Fmt.compose(["", "\n"], args66, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -3259,7 +3087,7 @@ function order(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v32);
+							print(v33);
 						} catch (thrown20) {
 							unwound20 = true;
 							unwinding(thrown20, () => {
@@ -3280,16 +3108,16 @@ function order(): undefined {
 					{
 						let unwound21 = false;
 						try {
-							let v33!: Arguments;
+							let v34!: Arguments;
 							const s19: RcType<number> = nan;
 							const t15: RcType<number> = Rc.Clone<number>().clone(nan);
 							tmp15 = t15;
-							const args65: [boolean] = [sharedEqual<number>(s19, t15, {
+							const args67: [boolean] = [sharedEqual<number>(s19, t15, {
 								...F64.PartialEq,
 								isEq: false
 							})] satisfies [boolean];
-							const args66: Argument[] = [Fmt.arg(args65[0], Bool.Display.fmt)] satisfies Argument[];
-							v33 = Fmt.compose(["", "\n"], args66, [{
+							const args68: Argument[] = [Fmt.arg(args67[0], Bool.Display.fmt)] satisfies Argument[];
+							v34 = Fmt.compose(["", "\n"], args68, [{
 								arg: 0,
 								fill: " ",
 								align: null,
@@ -3300,7 +3128,7 @@ function order(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							print(v33);
+							print(v34);
 						} catch (thrown21) {
 							unwound21 = true;
 							unwinding(thrown21, () => {
@@ -3487,6 +3315,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3506,6 +3335,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3526,6 +3356,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::comparisons::Celsius",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3546,6 +3377,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "f64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3574,6 +3406,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::vec::Vec<u16>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3596,6 +3429,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "core::option::Option<&str>",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([{
@@ -3633,6 +3467,7 @@ export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, Fmt
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&bool",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3663,6 +3498,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3682,6 +3518,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3708,6 +3545,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "char",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3735,6 +3573,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3757,6 +3596,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "(u8, u8)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3787,6 +3627,7 @@ export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErr
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&[u8; 2]",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3855,6 +3696,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3874,6 +3716,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3894,6 +3737,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 2,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3915,6 +3759,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 4,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "f32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3943,6 +3788,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::vec::Vec<i8>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -3972,6 +3818,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&bool",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4001,6 +3848,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4020,6 +3868,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4040,6 +3889,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4061,6 +3911,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4083,6 +3934,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4113,6 +3965,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&testground::comparisons::Celsius",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4180,6 +4033,7 @@ export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
 			hidesNiche: false,
 			copy: [layout0],
 			freeze: [layout0],
+			dropFree: [layout0],
 			name: [
 				"core::option::Option<",
 				layout0,
@@ -4207,7 +4061,7 @@ export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
 				start: 0n,
 				end: 9223372036854775807n
 			}
-		}, false, true, [
+		}, false, true, false, [
 			"alloc::vec::Vec<",
 			layout0,
 			">"
@@ -4229,6 +4083,7 @@ export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4259,6 +4114,7 @@ export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4272,7 +4128,7 @@ export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
 	] satisfies unknown[];
 	return Formatter.debugStructFieldsFinish(f, "Wide", names, values);
 }
-function derives(): undefined {
+export function derives(): undefined {
 	const reading: Reading = {
 		station: RustString.from("north"),
 		hour: 7,
@@ -4283,6 +4139,7 @@ function derives(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4371,6 +4228,7 @@ function derives(): undefined {
 				align: 1,
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "i8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4413,6 +4271,7 @@ function derives(): undefined {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: true,
 			name: "testground::comparisons::Celsius",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4427,6 +4286,7 @@ function derives(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: true,
 		name: "testground::comparisons::Celsius",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4453,6 +4313,7 @@ function derives(): undefined {
 			align: 1,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4465,6 +4326,7 @@ function derives(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -4621,9 +4483,9 @@ export function impl43<T>(dictionary1: {
 	} };
 	return record;
 }
-const pointed$[crate]_64292: {
+const pointed$[crate]_69082: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:64292", pointed$[crate]_64292);
+Island.registerValue("[crate]:69082", pointed$[crate]_69082);

@@ -1,43 +1,43 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, U16, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Option, ref, Discriminant, VecDeque, BinaryHeap } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, VecDequeType, BinaryHeapType, RustStringType } from "@rydshift/mirror";
 export function main(): undefined {
-	let text: RustString = RustString.withCapacity(4);
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.withCapacity(4);
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.pushStr(string_.v, "room");
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	string_2.v = RustString.reserve(string_2.v, 16);
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	string_3.v = RustString.reserveExact(string_3.v, 2);
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	});
 	string_4.v = RustString.shrinkToFit(string_4.v);
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text = value5;
 	});
 	string_5.v = RustString.shrinkTo(string_5.v, IntegerCrossing.narrowHybrid(1));
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -56,6 +56,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -70,6 +71,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -79,6 +81,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -100,11 +103,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let deque: VecDeque<number> = VecDeque.withCapacity(1, {
+	let deque: VecDequeType<number> = VecDeque.withCapacity(1, {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -115,6 +119,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -124,16 +129,18 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.shrinkToFit(deque);
-	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -148,13 +155,14 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	BinaryHeap.shrinkTo(heap, IntegerCrossing.narrowHybrid(0));
 	let v3!: Arguments;
-	const args5: [Option<number>, VecDeque<number>] = [BinaryHeap.peek(heap), deque] satisfies [Option<number>, VecDeque<number>];
+	const args5: [OptionType<number>, VecDequeType<number>] = [BinaryHeap.peek(heap), deque] satisfies [OptionType<number>, VecDequeType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[1], VecDeque.Debug(U8.Debug).fmt), Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -187,6 +195,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -197,6 +206,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -219,9 +229,9 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseStringPastIsize(): undefined {
-	const text: RustString = RustString.withCapacity(18446744073709551615n);
+	const text: RustStringType = RustString.withCapacity(18446744073709551615n);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -238,15 +248,15 @@ export function panicCaseStringPastIsize(): undefined {
 	return;
 }
 export function panicCaseStringReserveOverflows(): undefined {
-	let text: RustString = RustString.from("ab");
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("ab");
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.reserve(string_.v, 18446744073709551615n);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -268,6 +278,7 @@ export function panicCaseVectorPastIsize(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -295,6 +306,7 @@ export function panicCaseVectorReservePastIsize(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -304,6 +316,7 @@ export function panicCaseVectorReservePastIsize(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -331,6 +344,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -340,6 +354,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "()",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -362,11 +377,12 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseDequeReserveOverflows(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[], {
+	let deque: VecDequeType<number> = VecDeque.from([1, 2] satisfies number[], {
 		size: 1,
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -376,12 +392,13 @@ export function panicCaseDequeReserveOverflows(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [VecDeque<number>] = [deque] satisfies [VecDeque<number>];
+	const args: [VecDequeType<number>] = [deque] satisfies [VecDequeType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], VecDeque.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -398,11 +415,12 @@ export function panicCaseDequeReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseHeapPastIsize(): undefined {
-	const heap: BinaryHeap<bigint> = BinaryHeap.withCapacity(18446744073709551615n, U64.PartialOrd, {
+	const heap: BinaryHeapType<bigint> = BinaryHeap.withCapacity(18446744073709551615n, U64.PartialOrd, {
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

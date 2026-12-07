@@ -233,11 +233,11 @@ function dropGlue20(value: VecDequeType<Tick>): void {
 		dropGlue0(element);
 	});
 }
-type Pair = {
+export type Pair = {
 	left: Loud;
 	right: Loud;
 };
-type Holder = {
+export type Holder = {
 	readonly tag: "Two";
 	0: Loud;
 	1: Loud;
@@ -245,7 +245,7 @@ type Holder = {
 	readonly tag: "Named";
 	only: Loud;
 };
-const Holder = { names: function(self: Holder): RustStringType {
+export const Holder = { names: function(self: Holder): RustStringType {
 	let matched: boolean = false;
 	let first!: Loud;
 	let second!: Loud;
@@ -290,19 +290,18 @@ const Holder = { names: function(self: Holder): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
-type Guarded = {
+export type Guarded = {
 	_inner: Brittle;
 };
 export function drop(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
-	panicArguments(Fmt.compose(["guarded"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["guarded"], [], []), panicSite0);
 }
-type Boxed = {
+export type Boxed = {
 	inner: Tick;
 	other: Tick;
 };
-function ticked(left: number, right: number): [Tick, Tick] {
+export function ticked(left: number, right: number): [Tick, Tick] {
 	const held: Tick = { 0: left } satisfies Tick;
 	let s!: Tick;
 	let live = true;
@@ -329,7 +328,7 @@ function ticked(left: number, right: number): [Tick, Tick] {
 	}
 	return [held, s] satisfies [Tick, Tick];
 }
-function maybe(value: number): [OptionType<Tick>, Tick] {
+export function maybe(value: number): [OptionType<Tick>, Tick] {
 	const held: OptionType<Tick> = some({ 0: value } satisfies Tick);
 	let s!: Tick;
 	let live = true;
@@ -356,7 +355,7 @@ function maybe(value: number): [OptionType<Tick>, Tick] {
 	}
 	return [held, s] satisfies [OptionType<Tick>, Tick];
 }
-function aggregates(): undefined {
+export function aggregates(): undefined {
 	const _first: Loud = { 0: "local first" } satisfies Loud;
 	{
 		let unwound12 = false;
@@ -463,6 +462,7 @@ function aggregates(): undefined {
 												},
 												copy: false,
 												freeze: true,
+												dropFree: false,
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -750,7 +750,7 @@ function aggregates(): undefined {
 		}
 	}
 }
-function labelled(): undefined {
+export function labelled(): undefined {
 	let v!: number;
 	block: {
 		const _outer: Tick = { 0: 1 } satisfies Tick;
@@ -892,7 +892,7 @@ function labelled(): undefined {
 	print(v3);
 	return;
 }
-function forgotten(): undefined {
+export function forgotten(): undefined {
 	({ 0: "forgotten" }) satisfies Loud;
 	const manual: Loud = { 0: "manual" } satisfies Loud;
 	const released: Loud = { 0: "released" } satisfies Loud;
@@ -1005,6 +1005,7 @@ function forgotten(): undefined {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -1178,7 +1179,7 @@ function forgotten(): undefined {
 		}
 	}
 }
-function temporaryParts(): undefined {
+export function temporaryParts(): undefined {
 	let v!: Tick;
 	let temporary!: [Tick, Tick];
 	let live = false;
@@ -1387,7 +1388,7 @@ function temporaryParts(): undefined {
 						}
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown6) {
 					unwound6 = true;
@@ -1961,6 +1962,7 @@ export function panicCaseElement(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Brittle",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2051,6 +2053,7 @@ export function panicCaseEntry(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "(i32, testground::kit::Brittle)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2124,7 +2127,7 @@ export function panicCaseCollect(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, panicSite10);
+			return panicArguments(v, panicSite10);
 		}
 		return { 0: name } satisfies Tick;
 	}), dropGlue0, {
@@ -2132,6 +2135,7 @@ export function panicCaseCollect(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2170,7 +2174,7 @@ export function panicCaseCollectDeque(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, panicSite11);
+			return panicArguments(v, panicSite11);
 		}
 		return { 0: name } satisfies Tick;
 	}), {
@@ -2178,6 +2182,7 @@ export function panicCaseCollectDeque(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -2212,7 +2217,7 @@ export function panicCaseWhileUnwinding(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), panicSite12);
+							return panicArguments(Fmt.compose(["first panic"], [], []), panicSite12);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
@@ -2307,7 +2312,7 @@ export function panicCaseTemporaryPattern(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			panicArguments(Fmt.compose(["panic after temporary pattern"], [], []), panicSite13);
+			return panicArguments(Fmt.compose(["panic after temporary pattern"], [], []), panicSite13);
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {

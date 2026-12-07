@@ -1,15 +1,17 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { I64, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Char, RustString, Fmt, print, Island, Vec, Option, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_bytes.rs", 135, 21);
 function sum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:0", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1029", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -17,7 +19,7 @@ function sum(bytes: number[] | SliceMut<number>): number {
 function reversed(bytes: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1030", call);
 	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -26,7 +28,7 @@ function filled(length: number, seed: number): number[] {
 	const call = Island.begin();
 	Island.u32.encode(call, length);
 	Island.u8.encode(call, seed);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1031", call);
 	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -34,7 +36,7 @@ function filled(length: number, seed: number): number[] {
 function checksum(bytes: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1032", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -42,7 +44,7 @@ function checksum(bytes: number[] | SliceMut<number>): bigint {
 function doubled(numbers: number[] | SliceMut<number>): number[] {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:4", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1033", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -50,7 +52,7 @@ function doubled(numbers: number[] | SliceMut<number>): number[] {
 function reversedNumbers(numbers: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:5", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1034", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -58,23 +60,23 @@ function reversedNumbers(numbers: number[]): number[] {
 function widest(numbers: bigint[]): bigint {
 	const call = Island.begin();
 	Island.ownedVec(Island.i64).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:6", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1035", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function lengths(words2: RustString[] | SliceMut<RustString>): number[] {
+function lengths(words2: RustStringType[] | SliceMut<RustStringType>): number[] {
 	const call = Island.begin();
 	Island.vec(Island.rustString).encode(call, words2);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:7", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1036", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function words(text: string): RustString[] {
+function words(text: string): RustStringType[] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:8", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1037", call);
 	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -82,7 +84,7 @@ function words(text: string): RustString[] {
 function flattened(rows: number[][]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.ownedVec(Island.u16)).encode(call, rows);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:9", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1038", call);
 	const value = Island.ownedVec(Island.u16).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -91,7 +93,7 @@ function chunked(numbers: number[] | SliceMut<number>, size: number): number[][]
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, numbers);
 	Island.u32.encode(call, size);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:10", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1039", call);
 	const value = Island.ownedVec(Island.ownedVec(Island.u16)).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -99,7 +101,7 @@ function chunked(numbers: number[] | SliceMut<number>, size: number): number[][]
 function countTrue(flags: boolean[] | SliceMut<boolean>): number {
 	const call = Island.begin();
 	Island.vec(Island.bool).encode(call, flags);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:11", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1040", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -107,7 +109,7 @@ function countTrue(flags: boolean[] | SliceMut<boolean>): number {
 function letters(text: string): string[] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:12", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1041", call);
 	const value = Island.ownedVec(Island.char).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -115,7 +117,7 @@ function letters(text: string): string[] {
 function halves(numbers: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.f64).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:13", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1042", call);
 	const value = Island.ownedVec(Island.f64).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -123,7 +125,7 @@ function halves(numbers: number[]): number[] {
 function ownedBorrow(numbers: number[]): number {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:14", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1043", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -173,6 +175,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -181,6 +184,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -317,11 +321,11 @@ export function main(): undefined {
 	print(v5);
 	const back: number[] = reversed(megabytes);
 	let v6!: Arguments;
-	const args11: [number | bigint, Option<number>, Option<number>] = [
+	const args11: [number | bigint, OptionType<number>, OptionType<number>] = [
 		IntegerCrossing.wideHybrid(Vec.len(back)),
 		Vec.first(back),
 		Vec.last(back)
-	] satisfies [number | bigint, Option<number>, Option<number>];
+	] satisfies [number | bigint, OptionType<number>, OptionType<number>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Usize.Display.fmt),
 		Fmt.arg(args11[1], Option.Debug(U8.Debug).fmt),
@@ -415,6 +419,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -423,6 +428,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -465,6 +471,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -474,6 +481,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -483,6 +491,7 @@ export function main(): undefined {
 			align: 8,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -534,11 +543,11 @@ export function main(): undefined {
 		}
 	]);
 	print(v10);
-	const named: RustString[] = Vec.made([
+	const named: RustStringType[] = Vec.made([
 		RustString.from("one"),
 		RustString.new(),
 		RustString.from("grün")
-	] satisfies RustString[], {
+	] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -549,6 +558,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -569,7 +579,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [RustString[]] = [words("  the quick	brown\nfox  ")] satisfies [RustString[]];
+	const args23: [RustStringType[]] = [words("  the quick	brown\nfox  ")] satisfies [RustStringType[]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["words: ", "\n"], args24, [{
 		arg: 0,
@@ -584,7 +594,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [RustString[]] = [words("")] satisfies [RustString[]];
+	const args25: [RustStringType[]] = [words("")] satisfies [RustStringType[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["no words: ", "\n"], args26, [{
 		arg: 0,
@@ -605,6 +615,7 @@ export function main(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -614,6 +625,7 @@ export function main(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -623,6 +635,7 @@ export function main(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -636,6 +649,7 @@ export function main(): undefined {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -651,6 +665,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::vec::Vec<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -750,6 +765,7 @@ export function main(): undefined {
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -777,6 +793,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

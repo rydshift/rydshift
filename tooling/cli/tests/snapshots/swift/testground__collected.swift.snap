@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -14,6 +14,10 @@ extension crate {
             public typealias Value = crate.collected.Ignored
 
             public typealias A = Swift.UInt
+
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.fromIter(_iter, witness1)
+            }
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var live__iter: Swift.Bool = true
@@ -42,6 +46,10 @@ extension crate {
 
             public typealias A = crate.kit.Loud
 
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
+                return try Self.fromIter(_iter, witness1)
+            }
+
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
                 var live__iter: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -68,6 +76,10 @@ extension crate {
             public typealias Value = crate.collected.Ignored
 
             public typealias A = crate.kit.Loud
+
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
+                return try Self.fromIter(_iter, witness1)
+            }
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.collected.Ignored where Witness1.Value == I, Witness1.Item == crate.kit.Loud {
                 var live__iter: Swift.Bool = true
@@ -103,6 +115,10 @@ extension crate {
             public typealias Value = crate.collected.Head
 
             public typealias A = Swift.UInt
+
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.collected.Head where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.fromIter(iter, witness1)
+            }
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.collected.Head where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var live_iter: Swift.Bool = true
@@ -160,6 +176,10 @@ extension crate {
             public typealias Value = crate.collected.Checked
 
             public typealias A = Swift.UInt
+
+            public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.collected.Checked where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.fromIter(iter, witness1)
+            }
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> crate.collected.Checked where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 var live_iter: Swift.Bool = true
@@ -221,6 +241,14 @@ extension crate {
             public typealias Value = crate.collected.Deaf
 
             public typealias A = Swift.UInt
+
+            public static func extend<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: inout crate.collected.Deaf, _ _iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.extend(&this, _iter, witness1)
+            }
+
+            public static func extend<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.collected.Deaf>, _ _iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness1.Item == Swift.UInt {
+                return try Self.extend(this, _iter, witness1)
+            }
 
             public static func extend<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.collected.Deaf>, _ _iter: I, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == I, Witness1.Item == Swift.UInt {
                 return try Self.extend(&this.value, _iter, witness1)
@@ -408,7 +436,7 @@ extension crate {
         }
 
         public static func extended<E, Witness1: RydshiftMirror.ExtendWitness, DropE: RydshiftMirror.DropGlue>(_ target: RydshiftMirror.MutRef<E>, _ from: crate.collected.Stack, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == E, Witness1.A == Swift.UInt, DropE.Value == E {
-            try Witness1.extend(target, from, crate.collected.impl9.self)
+            try Witness1.extend(target, from, crate.collected.impl9.self, at: RydshiftMirror.Location(file: "tooling/testground/src/collected.rs", line: (114 as Swift.UInt32), column: (12 as Swift.UInt32)))
             return
         }
 
@@ -476,7 +504,7 @@ extension crate {
             var live_names: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_names = false
-                let result: C = try Witness1.fromIter(try crate.collected.lengths(names), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self)
+                let result: C = try Witness1.fromIter(try crate.collected.lengths(names), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                 if RydshiftMirror.Live.holds(live_names) {
                     live_names = false
                     let called_closure_0: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (element: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
@@ -500,8 +528,8 @@ extension crate {
         }
 
         public static func collections() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.collected.impl0.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("a"), RydshiftMirror.Str("bc")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self)
-            let head: crate.collected.Head = try crate.collected.impl3.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("de"), RydshiftMirror.Str("f"), RydshiftMirror.Str("ghi")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self)
+            _ = try crate.collected.impl0.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("a"), RydshiftMirror.Str("bc")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
+            let head: crate.collected.Head = try crate.collected.impl3.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("de"), RydshiftMirror.Str("f"), RydshiftMirror.Str("ghi")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(head._0)
@@ -537,11 +565,11 @@ extension crate {
             let held: RydshiftMirror.Vec<crate.kit.Loud> = try crate.collected.louds([RydshiftMirror.Str("z")][...])
             var live_held: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                _ = try crate.collected.impl1.fromIter(RydshiftMirror.Elements(held.elements[...], .coercible), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.kit.Loud, RydshiftMirror.Elements<crate.kit.Loud>>>.self)
+                _ = try crate.collected.impl1.fromIter(RydshiftMirror.Elements(held.elements[...], .coercible), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.kit.Loud, RydshiftMirror.Elements<crate.kit.Loud>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                 var deaf: crate.collected.Deaf = crate.collected.Deaf((0 as Swift.UInt))
                 try crate.collected.impl5.extend(&deaf, try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("aa"), RydshiftMirror.Str("b")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self)
-                let head_2: crate.collected.Head = try crate.collected.impl3.fromIter(crate.collected.Countdown((3 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self)
-                _ = try crate.collected.impl0.fromIter(crate.collected.Countdown((2 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self)
+                let head_2: crate.collected.Head = try crate.collected.impl3.fromIter(crate.collected.Countdown((3 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
+                _ = try crate.collected.impl0.fromIter(crate.collected.Countdown((2 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                 let stacked: crate.collected.Head = try crate.collected.impl3.fromIter(crate.collected.Stack((4 as Swift.UInt)), crate.collected.impl9.self)
                 _ = try crate.collected.impl0.fromIter(crate.collected.Stack((2 as Swift.UInt)), crate.collected.impl9.self)
                 try crate.collected.impl5.extend(&deaf, crate.collected.Countdown((2 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self)
@@ -1089,7 +1117,7 @@ extension crate {
         }
 
         public static func panic_case_from_iter_holding_countdown() throws(RydshiftMirror.Panic) -> () {
-            let checked: crate.collected.Checked = try crate.collected.impl4.fromIter(crate.collected.Countdown((3 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self)
+            let checked: crate.collected.Checked = try crate.collected.impl4.fromIter(crate.collected.Countdown((3 as Swift.UInt)), RydshiftMirror.GluedIterable<crate.collected.impl7, crate.collected.drop_glue_1>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(checked._0)
@@ -1105,7 +1133,7 @@ extension crate {
         }
 
         public static func panic_case_from_iter_holding_iterator() throws(RydshiftMirror.Panic) -> () {
-            let checked: crate.collected.Checked = try crate.collected.impl4.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cd")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self)
+            let checked: crate.collected.Checked = try crate.collected.impl4.fromIter(try crate.collected.lengths(try crate.collected.louds([RydshiftMirror.Str("ab"), RydshiftMirror.Str(""), RydshiftMirror.Str("cd")][...])), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.UInt, RydshiftMirror.MapIter<crate.kit.Loud, Swift.UInt>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(checked._0)
@@ -1195,6 +1223,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

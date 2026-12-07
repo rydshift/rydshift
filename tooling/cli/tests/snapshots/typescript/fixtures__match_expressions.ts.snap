@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Char, Str, RustString, Fmt, print, some, ok, err, panicLiteral, Option, Tuple, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/match_expressions.rs", 103, 22);
 export type Color = {
 	readonly tag: "Red";
@@ -18,13 +18,13 @@ export type Color = {
 	2: number;
 } | {
 	readonly tag: "Named";
-	name: RustString;
+	name: RustStringType;
 };
 export type Point = {
 	x: number;
 	y: number;
 };
-export function testBasicMatch(value: number): RustString {
+export function testBasicMatch(value: number): RustStringType {
 	let matched: boolean = false;
 	if (!matched && value === 0) {
 		matched = true;
@@ -44,7 +44,7 @@ export function testBasicMatch(value: number): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testEnumMatch(color: Color): RustString {
+export function testEnumMatch(color: Color): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && color.tag === "Red") {
 		matched = true;
@@ -63,7 +63,7 @@ export function testEnumMatch(color: Color): RustString {
 	let b!: number;
 	if (!matched && true && color.tag === "Rgb" && (r = color[0], true) && (g = color[1], true) && (b = color[2], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number, number, number] = [
 			r,
@@ -118,12 +118,12 @@ export function testEnumMatch(color: Color): RustString {
 		v = RustString.format(v2);
 		return v;
 	}
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && color.tag === "Named" && (name = color.name, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [name] satisfies [RustString];
+		const args3: [RustStringType] = [name] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["named: ", ""], args4, [{
 			arg: 0,
@@ -141,7 +141,7 @@ export function testEnumMatch(color: Color): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testTupleMatch(point: [number, number]): RustString {
+export function testTupleMatch(point: [number, number]): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && point[0] === 0 && point[1] === 0) {
 		matched = true;
@@ -150,7 +150,7 @@ export function testTupleMatch(point: [number, number]): RustString {
 	let y!: number;
 	if (!matched && true && point[0] === 0 && (y = point[1], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [y] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -171,7 +171,7 @@ export function testTupleMatch(point: [number, number]): RustString {
 	let x!: number;
 	if (!matched && true && (x = point[0], true) && point[1] === 0) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [x] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -193,7 +193,7 @@ export function testTupleMatch(point: [number, number]): RustString {
 	let y2!: number;
 	if (!matched && true && (x2 = point[0], true) && (y2 = point[1], true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args5: [number, number] = [x2, y2] satisfies [number, number];
 		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
@@ -227,7 +227,7 @@ export function testTupleMatch(point: [number, number]): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testStructMatch(point: Point): RustString {
+export function testStructMatch(point: Point): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && point.x === 0 && point.y === 0) {
 		matched = true;
@@ -236,7 +236,7 @@ export function testStructMatch(point: Point): RustString {
 	let y!: number;
 	if (!matched && true && point.x === 0 && (y = point.y, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [y] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -257,7 +257,7 @@ export function testStructMatch(point: Point): RustString {
 	let x!: number;
 	if (!matched && true && (x = point.x, true) && point.y === 0) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [x] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -279,7 +279,7 @@ export function testStructMatch(point: Point): RustString {
 	let y2!: number;
 	if (!matched && true && (x2 = point.x, true) && (y2 = point.y, true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args5: [number, number] = [x2, y2] satisfies [number, number];
 		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
@@ -313,7 +313,7 @@ export function testStructMatch(point: Point): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testGuardClauses(value: number): RustString {
+export function testGuardClauses(value: number): RustStringType {
 	let matched: boolean = false;
 	let x!: number;
 	if (!matched && (x = value, true)) {
@@ -349,7 +349,7 @@ export function testGuardClauses(value: number): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testRangeMatch(value: number): RustString {
+export function testRangeMatch(value: number): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && 1 <= value && value <= 5) {
 		matched = true;
@@ -369,7 +369,7 @@ export function testRangeMatch(value: number): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testOrPatterns(value: string): RustString {
+export function testOrPatterns(value: string): RustStringType {
 	let matched: boolean = false;
 	if (!matched && (false || value === "a" || value === "e" || value === "i" || value === "o" || value === "u")) {
 		matched = true;
@@ -389,7 +389,7 @@ export function testOrPatterns(value: string): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testNestedMatch(optionTuple: Option<[number, number]>): RustString {
+export function testNestedMatch(optionTuple: OptionType<[number, number]>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && optionTuple === null) {
 		matched = true;
@@ -404,7 +404,7 @@ export function testNestedMatch(optionTuple: Option<[number, number]>): RustStri
 	if (!matched && true && optionTuple !== null && true && (x = optionTuple[0], true) && (y = optionTuple[1], true)) {
 		if (x === y) {
 			matched = true;
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [number] = [x] satisfies [number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -427,7 +427,7 @@ export function testNestedMatch(optionTuple: Option<[number, number]>): RustStri
 	let y2!: number;
 	if (!matched && true && optionTuple !== null && true && (x2 = optionTuple[0], true) && (y2 = optionTuple[1], true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number, number] = [x2, y2] satisfies [number, number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
@@ -461,7 +461,7 @@ export function testNestedMatch(optionTuple: Option<[number, number]>): RustStri
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function testComplexEnumMatch(result: Result<Point, RustString>): RustString {
+export function testComplexEnumMatch(result: ResultType<Point, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && result.ok && true && result.value.x === 0 && result.value.y === 0) {
 		matched = true;
@@ -478,7 +478,7 @@ export function testComplexEnumMatch(result: Result<Point, RustString>): RustStr
 	let point!: Point;
 	if (!matched && true && result.ok && (point = result.value, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number, number] = [point.x, point.y] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -510,12 +510,12 @@ export function testComplexEnumMatch(result: Result<Point, RustString>): RustStr
 		v = RustString.format(v2);
 		return v;
 	}
-	let msg!: RustString;
+	let msg!: RustStringType;
 	if (!matched && true && !result.ok && (msg = result.error, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [msg] satisfies [RustString];
+		const args3: [RustStringType] = [msg] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["error: ", ""], args4, [{
 			arg: 0,
@@ -574,7 +574,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value: number = item;
 		let v!: Arguments;
-		const args: [RustString, number] = [testBasicMatch(value), value] satisfies [RustString, number];
+		const args: [RustStringType, number] = [testBasicMatch(value), value] satisfies [RustStringType, number];
 		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"test_basic_match(",
@@ -620,7 +620,7 @@ export function main(): undefined {
 	] satisfies Color[]) {
 		const color: Color = item2;
 		let v2!: Arguments;
-		const args3: [RustString] = [testEnumMatch(color)] satisfies [RustString];
+		const args3: [RustStringType] = [testEnumMatch(color)] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["test_enum_match(color) = ", "\n"], args4, [{
 			arg: 0,
@@ -643,7 +643,7 @@ export function main(): undefined {
 	] satisfies [number, number][]) {
 		const point: [number, number] = item3;
 		let v3!: Arguments;
-		const args5: [RustString, [number, number]] = [testTupleMatch(point), point] satisfies [RustString, [number, number]];
+		const args5: [RustStringType, [number, number]] = [testTupleMatch(point), point] satisfies [RustStringType, [number, number]];
 		const args6: Argument[] = [Fmt.arg(args5[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"test_tuple_match(",
@@ -692,7 +692,7 @@ export function main(): undefined {
 	] satisfies Point[]) {
 		const point2: Point = item4;
 		let v4!: Arguments;
-		const args7: [RustString] = [testStructMatch(point2)] satisfies [RustString];
+		const args7: [RustStringType] = [testStructMatch(point2)] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["test_struct_match(point) = ", "\n"], args8, [{
 			arg: 0,
@@ -715,7 +715,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value2: number = item5;
 		let v5!: Arguments;
-		const args9: [RustString, number] = [testGuardClauses(value2), value2] satisfies [RustString, number];
+		const args9: [RustStringType, number] = [testGuardClauses(value2), value2] satisfies [RustStringType, number];
 		const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"test_guard_clauses(",
@@ -753,7 +753,7 @@ export function main(): undefined {
 	] satisfies number[]) {
 		const value3: number = item6;
 		let v6!: Arguments;
-		const args11: [RustString, number] = [testRangeMatch(value3), value3] satisfies [RustString, number];
+		const args11: [RustStringType, number] = [testRangeMatch(value3), value3] satisfies [RustStringType, number];
 		const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"test_range_match(",
@@ -791,7 +791,7 @@ export function main(): undefined {
 	] satisfies string[]) {
 		const value4: string = item7;
 		let v7!: Arguments;
-		const args13: [RustString, string] = [testOrPatterns(value4), value4] satisfies [RustString, string];
+		const args13: [RustStringType, string] = [testOrPatterns(value4), value4] satisfies [RustStringType, string];
 		const args14: Argument[] = [Fmt.arg(args13[1], Char.Debug.fmt), Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 		v7 = Fmt.compose([
 			"test_or_patterns(",
@@ -825,10 +825,10 @@ export function main(): undefined {
 		some([0, 0] satisfies [number, number]),
 		some([4, 4] satisfies [number, number]),
 		some([2, 3] satisfies [number, number])
-	] satisfies Option<[number, number]>[]) {
-		const value5: Option<[number, number]> = item8;
+	] satisfies OptionType<[number, number]>[]) {
+		const value5: OptionType<[number, number]> = item8;
 		let v8!: Arguments;
-		const args15: [RustString, Option<[number, number]>] = [testNestedMatch(value5), value5] satisfies [RustString, Option<[number, number]>];
+		const args15: [RustStringType, OptionType<[number, number]>] = [testNestedMatch(value5), value5] satisfies [RustStringType, OptionType<[number, number]>];
 		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt), Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 		v8 = Fmt.compose([
 			"test_nested_match(",
@@ -871,10 +871,10 @@ export function main(): undefined {
 			y: 2
 		} satisfies Point),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies Result<Point, RustString>[]) {
-		const result: Result<Point, RustString> = item9;
+	] satisfies ResultType<Point, RustStringType>[]) {
+		const result: ResultType<Point, RustStringType> = item9;
 		let v9!: Arguments;
-		const args17: [RustString] = [testComplexEnumMatch(result)] satisfies [RustString];
+		const args17: [RustStringType] = [testComplexEnumMatch(result)] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
 		v9 = Fmt.compose(["test_complex_enum_match(result) = ", "\n"], args18, [{
 			arg: 0,

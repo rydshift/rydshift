@@ -7,6 +7,8 @@ import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 import { width } from "./island_reach/inner.ts";
 import { width as width2, shown } from "./island_reach/inner/deeper.ts";
 import { width as width3 } from "./island_reach/of_one_line.ts";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/island_reach.rs", 131, 5);
 const panicSite1 = Location.at("tooling/testground/islands/src/island_reach.rs", 139, 13);
@@ -19,7 +21,7 @@ const panicSite7 = Location.at("tooling/testground/islands/src/island_reach.rs",
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {
@@ -40,85 +42,88 @@ export function drop(self: Guard): undefined {
 	print(v);
 	return;
 }
-function checked(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:425", Island.u32.lower(value)));
+export function checked(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2745", Island.u32.lower(value)));
 }
-function incremented(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:426", Island.u8.lower(value)));
+export function incremented(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2746", Island.u8.lower(value)));
 }
-function divided(dividend: number, divisor: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:427", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+export function divided(dividend: number, divisor: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2747", Island.i32.lower(dividend), Island.i32.lower(divisor)));
 }
-function indexed(index: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:428", Island.u32.lower(index)));
+export function indexed(index: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2748", Island.u32.lower(index)));
 }
-function unwrapped(present: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:429", Island.bool.lower(present)));
+export function unwrapped(present: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2749", Island.bool.lower(present)));
 }
-function parsed(valid: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:430", Island.bool.lower(valid)));
+export function parsed(valid: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2750", Island.bool.lower(valid)));
 }
-function guarded(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:431", Island.u32.lower(value)));
+export function guarded(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2751", Island.u32.lower(value)));
 }
-function plain(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:432", Island.bool.lower(panics));
+export function plain(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2752", Island.bool.lower(panics));
 }
-function withAPayload(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:433", Island.bool.lower(panics));
+export function withAPayload(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2753", Island.bool.lower(panics));
 }
-function withText(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:434", Island.bool.lower(panics));
+export function withText(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:testground_islands:island:2754", Island.bool.lower(panics));
 }
-function halfALine(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:435", Island.u32.lower(value)));
+export function halfALine(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2755", Island.u32.lower(value)));
 }
-function caught(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:436", Island.u32.lower(value)));
+export function caught(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2756", Island.u32.lower(value)));
 }
-function fromAMacro(): number {
+export function fromAMacro(): number {
 	return U32.cast({
 		size: 10,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "[u16; 5]",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function aroundAFunction(): number {
+export function aroundAFunction(): number {
 	return U32.add(within(), 100, panicSite0);
 }
-function within(): number {
+export function within(): number {
 	return U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function aroundAType(scale: number): number {
+export function aroundAType(scale: number): number {
 	return Within.measured({ 0: scale } satisfies Within);
 }
-type Within = {
+export type Within = {
 	0: number;
 };
-const Within = { measured: function(self: Within): number {
+export const Within = { measured: function(self: Within): number {
 	return U32.mul(self[0], U32.cast({
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), panicSite1);
 } };
-function aroundAClosure(scale: number): number {
+export function aroundAClosure(scale: number): number {
 	const measure: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
@@ -127,6 +132,7 @@ function aroundAClosure(scale: number): number {
 			align: 2,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "u16",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -140,17 +146,19 @@ export function unchecked(value: number): number {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), panicSite3);
 }
-function loop(type: number): number {
+export function loop(type: number): number {
 	return U32.add(type, U32.cast({
 		size: 2,
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -163,6 +171,7 @@ export function exported(value: number, flag: boolean): number {
 			align: 4,
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "i32",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -171,34 +180,37 @@ export function exported(value: number, flag: boolean): number {
 		return value;
 	}
 }
-function withTheCConvention(value: number): number {
+export function withTheCConvention(value: number): number {
 	return U32.mul(value, U32.cast({
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align, "usize"), panicSite6);
 }
-function withAttributes(): number {
+export function withAttributes(): number {
 	return U32.cast({
 		size: 8,
 		align: 8,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "i64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function constant(value: number): number {
+export function constant(value: number): number {
 	return U32.add(value, U32.cast({
 		size: 4,
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

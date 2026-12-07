@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import RydshiftIsland_fixtures_islands
@@ -8,114 +8,114 @@ extension crate {
     public enum island_floats {
         public static func bits_of(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
             let called_closure_0: () -> Swift.UInt64 = { () -> Swift.UInt64 in
-                return rydshift_lib_fixtures_islands_island_64(value)
+                return rydshift_lib_fixtures_islands_island_1207(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func from_bits(_ bits: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_65(bits)
+                return rydshift_lib_fixtures_islands_island_1208(bits)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func single_bits_of(_ value: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_66(value)
+                return rydshift_lib_fixtures_islands_island_1209(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func single_from_bits(_ bits: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Float {
             let called_closure_0: () -> Swift.Float = { () -> Swift.Float in
-                return rydshift_lib_fixtures_islands_island_67(bits)
+                return rydshift_lib_fixtures_islands_island_1210(bits)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func halve(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_68(value)
+                return rydshift_lib_fixtures_islands_island_1211(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func add_singles(_ left: Swift.Float, _ right: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float {
             let called_closure_0: () -> Swift.Float = { () -> Swift.Float in
-                return rydshift_lib_fixtures_islands_island_69(left, right)
+                return rydshift_lib_fixtures_islands_island_1212(left, right)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func multiply_singles(_ left: Swift.Float, _ right: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float {
             let called_closure_0: () -> Swift.Float = { () -> Swift.Float in
-                return rydshift_lib_fixtures_islands_island_70(left, right)
+                return rydshift_lib_fixtures_islands_island_1213(left, right)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func narrow(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Float {
             let called_closure_0: () -> Swift.Float = { () -> Swift.Float in
-                return rydshift_lib_fixtures_islands_island_71(value)
+                return rydshift_lib_fixtures_islands_island_1214(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func widen(_ value: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_72(value)
+                return rydshift_lib_fixtures_islands_island_1215(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func root(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_73(value)
+                return rydshift_lib_fixtures_islands_island_1216(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func is_nan(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Bool {
             let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_74(value)
+                return rydshift_lib_fixtures_islands_island_1217(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func is_single_nan(_ value: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Bool {
             let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_75(value)
+                return rydshift_lib_fixtures_islands_island_1218(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func not_a_number() throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_76()
+                return rydshift_lib_fixtures_islands_island_1219()
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func truncate(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
-                return rydshift_lib_fixtures_islands_island_77(value)
+                return rydshift_lib_fixtures_islands_island_1220(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func truncate_wide(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
             let called_closure_0: () -> Swift.UInt64 = { () -> Swift.UInt64 in
-                return rydshift_lib_fixtures_islands_island_78(value)
+                return rydshift_lib_fixtures_islands_island_1221(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func from_integer(_ value: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Double {
             let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                return rydshift_lib_fixtures_islands_island_79(value)
+                return rydshift_lib_fixtures_islands_island_1222(value)
             }
-            return try RydshiftMirror.Island.call(RydshiftMirror.IslandEntries(key: "lib:fixtures_islands", outcome: rydshift_lib_fixtures_islands_outcome, message: rydshift_lib_fixtures_islands_message, messageLength: rydshift_lib_fixtures_islands_message_length, locationFile: rydshift_lib_fixtures_islands_location_file, locationFileLength: rydshift_lib_fixtures_islands_location_file_length, locationLine: rydshift_lib_fixtures_islands_location_line, locationColumn: rydshift_lib_fixtures_islands_location_column, input: rydshift_lib_fixtures_islands_input, output: rydshift_lib_fixtures_islands_output, outputLength: rydshift_lib_fixtures_islands_output_length, writeOut: rydshift_lib_fixtures_islands_write_out, flushOut: rydshift_lib_fixtures_islands_flush_out, nameThread: rydshift_lib_fixtures_islands_name_thread), called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

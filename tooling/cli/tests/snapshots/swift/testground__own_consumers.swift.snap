@@ -55,7 +55,10 @@ extension crate {
             }
 
             public static func reduce(_ this: crate.own_consumers.Consumers, _ _f: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("reduced")), at: caller)
+                let called_closure_0: (@escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { (_f: @escaping (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("reduced")), at: caller)
+                }
+                return try withoutActuallyEscaping(_f, do: called_closure_0)
             }
 
             public static func all(_ this: inout crate.own_consumers.Consumers, _ _f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
@@ -71,7 +74,10 @@ extension crate {
             }
 
             public static func all(_ this: inout crate.own_consumers.Consumers, _ _f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("all of it")), at: caller)
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool = { (_f: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("all of it")), at: caller)
+                }
+                return try withoutActuallyEscaping(_f, do: called_closure_0)
             }
         }
 
@@ -133,7 +139,10 @@ extension crate {
             }
 
             public static func `any`(_ this: inout crate.own_consumers.Anything, _ _f: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("any of it")), at: caller)
+                let called_closure_0: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool = { (_f: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("any of it")), at: caller)
+                }
+                return try withoutActuallyEscaping(_f, do: called_closure_0)
             }
         }
 
@@ -365,21 +374,23 @@ extension crate {
             }
 
             public static func find(_ this_place: inout crate.own_consumers.Finds, _ _predicate: (RydshiftMirror.MutRef<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.Bool, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Swift.UInt32>> {
-                var this_held: crate.own_consumers.Finds = this_place
-                defer {
-                    this_place = this_held
-                }
-                let called_closure_0: () -> crate.own_consumers.Finds = { () -> crate.own_consumers.Finds in
-                    return this_held
-                }
-                let called_closure_1: (crate.own_consumers.Finds) -> () = { (written: crate.own_consumers.Finds) -> () in
-                    this_held = written
-                }
-                let this: RydshiftMirror.MutRef<crate.own_consumers.Finds> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
-                if try crate.own_consumers.impl11.eq(this.value.tracked, crate.own_consumers.Tracked.Find) {
-                    try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("found")), at: caller)
-                }
-                return try this.value.items.next()
+                return try withoutActuallyEscaping(_predicate, do: { (_predicate: @escaping (RydshiftMirror.MutRef<Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Swift.UInt32>> in
+                    var this_held: crate.own_consumers.Finds = this_place
+                    defer {
+                        this_place = this_held
+                    }
+                    let called_closure_0: () -> crate.own_consumers.Finds = { () -> crate.own_consumers.Finds in
+                        return this_held
+                    }
+                    let called_closure_1: (crate.own_consumers.Finds) -> () = { (written: crate.own_consumers.Finds) -> () in
+                        this_held = written
+                    }
+                    let this: RydshiftMirror.MutRef<crate.own_consumers.Finds> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    if try crate.own_consumers.impl11.eq(this.value.tracked, crate.own_consumers.Tracked.Find) {
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("found")), at: caller)
+                    }
+                    return try this.value.items.next()
+                })
             }
         }
 
@@ -516,7 +527,7 @@ extension crate {
             }
         }
 
-        public static func largest_by<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ items: I, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
+        public static func largest_by<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
@@ -551,7 +562,7 @@ extension crate {
             }
         }
 
-        public static func smallest_by<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ items: I, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
+        public static func smallest_by<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
@@ -862,12 +873,12 @@ extension crate {
         }
 
         public static func panic_case_max_by_reaches_reduce() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.own_consumers.largest_by(crate.own_consumers.Consumers(Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))), crate.own_consumers.impl0.self, crate.own_consumers._Layout0.self, RydshiftMirror.NoGlue<crate.own_consumers.Consumers>.self)
+            _ = try crate.own_consumers.largest_by(crate.own_consumers.Consumers(Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))), crate.own_consumers.impl0.self, RydshiftMirror.NoGlue<crate.own_consumers.Consumers>.self)
             return
         }
 
         public static func panic_case_min_by_reaches_reduce() throws(RydshiftMirror.Panic) -> () {
-            _ = try crate.own_consumers.smallest_by(crate.own_consumers.Consumers(Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))), crate.own_consumers.impl0.self, crate.own_consumers._Layout0.self, RydshiftMirror.NoGlue<crate.own_consumers.Consumers>.self)
+            _ = try crate.own_consumers.smallest_by(crate.own_consumers.Consumers(Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))), crate.own_consumers.impl0.self, RydshiftMirror.NoGlue<crate.own_consumers.Consumers>.self)
             return
         }
 
@@ -1014,28 +1025,6 @@ extension crate {
                 try RydshiftMirror.Io.print(value_13)
             }
             return
-        }
-
-        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
-            public static var rust: RydshiftMirror.RustLayout {
-                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (4 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
-            }
-
-            public static var layout: RydshiftMirror.SortLayout {
-                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
-            }
-
-            public static var discriminant: RydshiftMirror.DiscriminantLayout {
-                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
-            }
-
-            public static func name() -> RydshiftMirror.Str {
-                return RydshiftMirror.Str("testground::own_consumers::Consumers")
-            }
-
-            public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13371391192802602481, high: 9014215597825861449)
-            }
         }
     }
 }

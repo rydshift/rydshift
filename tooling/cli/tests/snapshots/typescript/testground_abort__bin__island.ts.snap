@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./island.std-locations.ts";
 import { U8, U32, Str, Fmt, print, Process, panicArguments, unwinding, abortOnPanic, Discriminant, Location } from "@rydshift/mirror";
@@ -9,7 +9,7 @@ const panicSite0 = Location.at("src/bin/island.rs", 18, 5);
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {
@@ -36,6 +36,7 @@ function checked(value: number): number {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -59,7 +60,7 @@ function checked(value: number): number {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite0);
+				return panicArguments(v, panicSite0);
 			}
 			return value;
 		} catch (thrown) {

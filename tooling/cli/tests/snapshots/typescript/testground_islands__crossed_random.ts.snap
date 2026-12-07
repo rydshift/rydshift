@@ -1,0 +1,109 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U32, Usize, Bool, Str, Fmt, print, Island, Vec, Result, Tuple } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+export function wordCounts(text: string): [string, number][] {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1976", call);
+	const value = Island.ownedVec(Island.of<[string, number]>({
+		encode: (writer, value2) => {
+			Island.string.encode(writer, value2[0]);
+			Island.u32.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.string.decode(reader), Island.u32.decode(reader)];
+		}
+	})).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function fillEach(length: number | bigint): ResultType<boolean, string>[] {
+	const call = Island.begin();
+	Island.usize.encode(call, length);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1978", call);
+	const value = Island.array(Island.result(Island.bool, Island.string), 3).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function words(): ResultType<boolean, string> {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1979", call);
+	const value = Island.result(Island.bool, Island.string).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[string, number][]] = [wordCounts("the cat saw the other cat")] satisfies [[string, number][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	loop: for (const item of [
+		0,
+		64,
+		1e5
+	] satisfies (number | bigint)[]) {
+		const length: number | bigint = item;
+		let v2!: Arguments;
+		const args3: [ResultType<boolean, string>[], number | bigint] = [fillEach(length), length] satisfies [ResultType<boolean, string>[], number | bigint];
+		const args4: Argument[] = [Fmt.arg(args3[1], Usize.Display.fmt), Fmt.arg(args3[0], Vec.Debug(Result.Debug(Bool.Debug, Str.Debug)).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" bytes: ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [ResultType<boolean, string>] = [words()] satisfies [ResultType<boolean, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Bool.Debug, Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["words: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}

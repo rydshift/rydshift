@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Never, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_array_moves.rs", 72, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -29,12 +29,12 @@ function dropGlue2(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue4(value: Option<Noisy>): void {
+function dropGlue4(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue3(value: [Option<Noisy>, Option<Noisy>]): void {
+function dropGlue3(value: [OptionType<Noisy>, OptionType<Noisy>]): void {
 	let failure!: unknown;
 	try {
 		dropGlue4(value[0]);
@@ -50,7 +50,7 @@ function dropGlue3(value: [Option<Noisy>, Option<Noisy>]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue6(value: [Option<Noisy>, Noisy]): void {
+function dropGlue6(value: [OptionType<Noisy>, Noisy]): void {
 	let failure!: unknown;
 	try {
 		dropGlue4(value[0]);
@@ -66,7 +66,7 @@ function dropGlue6(value: [Option<Noisy>, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue5(value: [Option<Noisy>, [Option<Noisy>, Noisy]]): void {
+function dropGlue5(value: [OptionType<Noisy>, [OptionType<Noisy>, Noisy]]): void {
 	let failure2!: unknown;
 	try {
 		dropGlue4(value[0]);
@@ -1338,7 +1338,7 @@ export function panicCaseArrayPartialMove(): undefined {
 	}
 	return Never.unreachable();
 }
-function either(pair: [Option<Noisy>, Option<Noisy>]): undefined {
+function either(pair: [OptionType<Noisy>, OptionType<Noisy>]): undefined {
 	let moved = false;
 	let moved2 = false;
 	{
@@ -1439,8 +1439,8 @@ function either(pair: [Option<Noisy>, Option<Noisy>]): undefined {
 	}
 }
 function alternatives(): undefined {
-	const held: Option<Noisy> = some({ 0: 20 } satisfies Noisy);
-	let s!: Option<Noisy>;
+	const held: OptionType<Noisy> = some({ 0: 20 } satisfies Noisy);
+	let s!: OptionType<Noisy>;
 	let live = true;
 	{
 		let unwound = false;
@@ -1463,9 +1463,9 @@ function alternatives(): undefined {
 			}
 		}
 	}
-	either([held, s] satisfies [Option<Noisy>, Option<Noisy>]);
-	const held2: Option<Noisy> = null;
-	let s2!: Option<Noisy>;
+	either([held, s] satisfies [OptionType<Noisy>, OptionType<Noisy>]);
+	const held2: OptionType<Noisy> = null;
+	let s2!: OptionType<Noisy>;
 	let live2 = true;
 	{
 		let unwound2 = false;
@@ -1488,15 +1488,15 @@ function alternatives(): undefined {
 			}
 		}
 	}
-	either([held2, s2] satisfies [Option<Noisy>, Option<Noisy>]);
-	either([null, null] satisfies [Option<Noisy>, Option<Noisy>]);
-	const held4: Option<Noisy> = some({ 0: 23 } satisfies Noisy);
-	let s4!: [Option<Noisy>, Noisy];
+	either([held2, s2] satisfies [OptionType<Noisy>, OptionType<Noisy>]);
+	either([null, null] satisfies [OptionType<Noisy>, OptionType<Noisy>]);
+	const held4: OptionType<Noisy> = some({ 0: 23 } satisfies Noisy);
+	let s4!: [OptionType<Noisy>, Noisy];
 	let live4 = true;
 	{
 		let unwound4 = false;
 		try {
-			const held3: Option<Noisy> = some({ 0: 24 } satisfies Noisy);
+			const held3: OptionType<Noisy> = some({ 0: 24 } satisfies Noisy);
 			let s3!: Noisy;
 			let live3 = true;
 			{
@@ -1520,7 +1520,7 @@ function alternatives(): undefined {
 					}
 				}
 			}
-			s4 = [held3, s3] satisfies [Option<Noisy>, Noisy];
+			s4 = [held3, s3] satisfies [OptionType<Noisy>, Noisy];
 			live4 = false;
 		} catch (thrown4) {
 			unwound4 = true;
@@ -1538,7 +1538,7 @@ function alternatives(): undefined {
 			}
 		}
 	}
-	const nested2: [Option<Noisy>, [Option<Noisy>, Noisy]] = [held4, s4] satisfies [Option<Noisy>, [Option<Noisy>, Noisy]];
+	const nested2: [OptionType<Noisy>, [OptionType<Noisy>, Noisy]] = [held4, s4] satisfies [OptionType<Noisy>, [OptionType<Noisy>, Noisy]];
 	let moved = false;
 	let moved2 = false;
 	{

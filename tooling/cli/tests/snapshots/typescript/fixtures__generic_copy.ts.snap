@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, IntegerCrossing, Fmt, Formatter, print, Vec, panicLiteral, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, FmtError, SortLayout } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_copy.rs", 49, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_copy.rs", 84, 5);
 export type Point = {
 	x: number;
 	y: number;
 };
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function clone(self: Point): Point {
@@ -26,18 +26,18 @@ export function eq(self: Point, other: Point): boolean {
 function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
 function fill<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined): T[] {
 	let items: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 	loop: for (const item of Range.new<number | bigint>(0, count)) {
@@ -49,9 +49,9 @@ function fill<T>(value: T, count: number | bigint, dictionary1: {
 function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): undefined {
 	let first!: T;
 	let second!: T;
@@ -68,9 +68,9 @@ const Holder = {
 	make: function<T>(value: T, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}): Holder<T> {
 		return {
 			current: dictionary1.clone(value),
@@ -80,9 +80,9 @@ const Holder = {
 	set: function<T>(self: Holder<T>, value: T, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}): undefined {
 		const value2: T = dictionary1.clone(self.current);
 		self.previous = value2;
@@ -149,6 +149,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures::generic_copy::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -516,7 +517,7 @@ export type Shape = {
 } | {
 	readonly tag: "Empty";
 };
-export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: Point;
 	if (!matched && true && self.tag === "Dot" && (__self0 = self[0], true)) {
@@ -623,9 +624,9 @@ export function eq2(self: Shape, other: Shape): boolean {
 function both<T>(items: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T[], T[]] {
 	const copy: T[] = items.map((element: T): T => {
 		return dictionary1.clone(element);
@@ -636,10 +637,10 @@ function both<T>(items: T[], dictionary1: {
 		return dictionary1.clone(element3);
 	})] satisfies [T[], T[]];
 }
-export const impl0 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Point, _at?: Location) => {
+export const impl2 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Point): Point => {
@@ -649,13 +650,13 @@ export const impl3 = { clone: (value: Point): Point => {
 		y: copy2.y
 	} satisfies Point;
 } };
-export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl5 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl9 = { clone: (arg0: Shape, _at?: Location) => {
+export const impl9 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 	return clone2(arg0);
 } };
 export const impl10 = { clone: (value: Shape): Shape => {
@@ -691,6 +692,6 @@ export const impl10 = { clone: (value: Shape): Shape => {
 		} satisfies Shape;
 	}() : { tag: "Empty" } satisfies Shape;
 } };
-export const impl12 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl12 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };

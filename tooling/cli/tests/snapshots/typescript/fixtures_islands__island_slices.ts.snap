@@ -1,9 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { I64, U8, U32, U64, IntegerCrossing, F32, F64, Char, RustString, Fmt, print, Island, Vec, unwinding, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 109, 49);
 const panicSite1 = Location.at("tooling/fixtures/islands/src/island_slices.rs", 117, 65);
@@ -17,7 +19,7 @@ function dropGlue0(value: Holder): void {
 function total(bytes: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:380", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1930", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -25,7 +27,7 @@ function total(bytes: number[] | SliceMut<number>): bigint {
 function spread(values: bigint[] | SliceMut<bigint>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.i64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:381", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1931", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -33,7 +35,7 @@ function spread(values: bigint[] | SliceMut<bigint>): bigint {
 function mean(values: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:382", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1932", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -41,7 +43,7 @@ function mean(values: number[] | SliceMut<number>): number {
 function lastLetter(letters: string[] | SliceMut<string>): string {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, letters);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:383", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1933", call);
 	const value = Island.char.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -49,7 +51,7 @@ function lastLetter(letters: string[] | SliceMut<string>): string {
 function countSet(flags: boolean[] | SliceMut<boolean>): number {
 	const call = Island.begin();
 	Island.vec(Island.bool).encode(call, flags);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:384", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1934", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -57,7 +59,7 @@ function countSet(flags: boolean[] | SliceMut<boolean>): number {
 function widest(text: string): number {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:385", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1935", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -66,7 +68,7 @@ function common(left: number[] | SliceMut<number>, right: number[] | SliceMut<nu
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, left);
 	Island.vec(Island.u16).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:386", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1936", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -74,7 +76,7 @@ function common(left: number[] | SliceMut<number>, right: number[] | SliceMut<nu
 function halve(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.f32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:387", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1937", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f32).decode(changed));
 	});
 	Island.finish(answer);
@@ -83,7 +85,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:388", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1938", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
@@ -91,7 +93,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 function shout(letters: string[] | SliceMut<string>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, Vec.toVec(letters));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:389", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1939", call, (changed) => {
 		Vec.copyFromSlice(letters, Island.vec(Island.char).decode(changed));
 	});
 	Island.finish(answer);
@@ -99,16 +101,16 @@ function shout(letters: string[] | SliceMut<string>): undefined {
 function doubleEach(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:390", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1940", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
 }
-function labelled(values: number[] | SliceMut<number>, label: string): RustString {
+function labelled(values: number[] | SliceMut<number>, label: string): RustStringType {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, values);
 	Island.text.encode(call, label);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:391", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1941", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -145,6 +147,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -421,6 +424,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -522,7 +526,7 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	let v21!: Arguments;
-	const args41: [RustString] = [labelled(Vec.indexRange(bytes, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite4), "first")] satisfies [RustString];
+	const args41: [RustStringType] = [labelled(Vec.indexRange(bytes, IntegerCrossing.narrowRangeHybrid(RangeTo.new(2)), panicSite4), "first")] satisfies [RustStringType];
 	const args42: Argument[] = [Fmt.arg(args41[0], RustString.Display.fmt)] satisfies Argument[];
 	v21 = Fmt.compose(["", "\n"], args42, [{
 		arg: 0,
@@ -549,6 +553,7 @@ export function panicCaseWhatASliceHadChangedBeforeAPanicStaysChanged(): undefin
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
