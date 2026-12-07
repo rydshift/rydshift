@@ -72,6 +72,14 @@ the text of `rydshift_island`'s sources.
     impl of its own reaches it (`impl<T: Sub> Super for T` where `trait Sub: Super`), is
     `Recurrence::Enclosing`: its record is the enclosing proof's, and it carries what chooses its
     impl but no supertraits. It is made where it is met, never reused from elsewhere.
+    A `Proof` is a handle on a shared `ProofNode`: a bound met again inside the proofs of other
+    bounds, as typenum's `UInt<U, B>` meets `U: Unsigned` through its own impl's bound and again
+    through its supertrait `Sealed`'s, is one proof, so the proofs of `n` levels are `n` nodes,
+    not `2^n`. A clone shares the node and a change copies it first (`call/proofs/`). Within
+    `proofs::sharing`, which the plugin request and a kept library are written and read in, a
+    shared proof is written whole once and each later time as the number it was written as. A
+    walk over the proofs a proof holds remembers the places it met (`Proof::place`), as
+    `map_types` and `references` do, or it walks each shared proof again at every place.
     A call of a method of a trait of the crate's on a trait object holds, after the proofs of the
     method's own bounds, the proof at the call's types of each function-trait bound the trait
     declares on one of its parameters (`Call::proofs`): what a back end that holds a value of the

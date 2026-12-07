@@ -253,9 +253,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let record = self.trait_record(proof, span)?;
-        let standard = |trait_id: StdTrait, nested: Vec<Proof>| Proof {
-            overflow: proof.overflow,
-            ..Proof::standard(
+        let standard = |trait_id: StdTrait, nested: Vec<Proof>| {
+            Proof::standard(
                 TraitRef {
                     trait_id: TraitId::Std(trait_id),
                     self_ty: stepped.clone(),
@@ -263,6 +262,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
                 nested,
             )
+            .with_overflow(proof.overflow)
         };
         let iterable = standard(
             StdTrait::IntoIterator,
@@ -366,17 +366,15 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let record = self.trait_record(proof, span)?;
         let stepped = Type::Std(StdType::Iterator, vec![item.clone()]);
-        let iterating = Proof {
-            overflow: proof.overflow,
-            ..Proof::standard(
-                TraitRef {
-                    trait_id: TraitId::Std(StdTrait::Iterator),
-                    self_ty: stepped.clone(),
-                    arguments: Vec::new(),
-                },
-                Vec::new(),
-            )
-        };
+        let iterating = Proof::standard(
+            TraitRef {
+                trait_id: TraitId::Std(StdTrait::Iterator),
+                self_ty: stepped.clone(),
+                arguments: Vec::new(),
+            },
+            Vec::new(),
+        )
+        .with_overflow(proof.overflow);
         // The shunt's `sum` or `product` calls the impl's, where it reports; the shunt owns the
         // iterator it shunts, which its drop drops what that still holds of.
         let (method, site) = if function == IterFunction::Sum {

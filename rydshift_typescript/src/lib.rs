@@ -58,7 +58,7 @@ use rydshift_ir::backend::{
     Package,
 };
 use rydshift_ir::body::{Body, PartStep};
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::pattern::AlternativesId;
@@ -295,6 +295,11 @@ pub struct TsCodegen<'ir, 'a> {
     break_targets: RefCell<HashMap<TargetId, (String, body::Dest)>>,
     /// Where statements go: the innermost open statement list last.
     sinks: RefCell<Vec<Vec<Statement<'a>>>>,
+    /// For each open statement list past the first, the constant each closed proof's record is
+    /// declared in there, by the proof's place (`calls/records/shared.rs`).
+    shared_records: RefCell<Vec<HashMap<usize, (Proof, String)>>>,
+    /// Whether each proof met is closed, by its place, which the proof held keeps its own.
+    closed_proofs: RefCell<HashMap<usize, (Proof, bool)>>,
     drop_glue_names: RefCell<HashMap<Type, String>>,
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     /// Named types and conversion functions for recursive values crossing the web boundary.
@@ -420,6 +425,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),
+            shared_records: RefCell::default(),
+            closed_proofs: RefCell::default(),
             drop_glue_names: RefCell::default(),
             drop_glue_statements: RefCell::default(),
             recursive_statements: RefCell::default(),

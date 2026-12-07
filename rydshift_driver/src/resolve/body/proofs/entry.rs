@@ -8,7 +8,9 @@ use crate::resolve::selection::{obligation_arguments, select_impl, std_trait_def
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{EqCapability, Proof, ProofSource, Recurrence, TraitId, TrustedCapability};
+use rydshift_ir::call::{
+    EqCapability, Proof, ProofNode, ProofSource, Recurrence, TraitId, TrustedCapability,
+};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
 
@@ -176,7 +178,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         let Some(def_id) = std_trait_def(self.resolver.tcx, trait_id) else {
             self.resolver
                 .error(span, "rydshift: this standard trait has no definition");
-            return Proof {
+            return Proof::new(ProofNode {
                 trait_ref: TraitRef::of_types(
                     TraitId::Std(trait_id),
                     self.ty(self_ty, span),
@@ -204,7 +206,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 trusted: TrustedCapability::No,
                 object_copy: None,
                 recurrence: Recurrence::Own,
-            };
+            });
         };
         self.selected_proof(
             RustTraitRef::new(

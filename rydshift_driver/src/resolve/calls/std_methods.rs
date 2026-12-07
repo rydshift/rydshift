@@ -40,6 +40,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         self.selected_proof(RustTraitRef::new(tcx, from_iterator, [output, item]), span)
             .nested
+            .clone()
     }
 
     /// Whether `method` is one of `fmt::Write` on a `String` or a `Formatter`, or of `io::Write`

@@ -523,6 +523,7 @@ pub mod mem_runtime_objects;
 pub mod module_homes;
 pub mod module_visibility;
 pub mod narrowed_payloads;
+pub mod nested_bits;
 pub mod object_traits;
 pub mod operand_order_places;
 pub mod option_closure_drops;

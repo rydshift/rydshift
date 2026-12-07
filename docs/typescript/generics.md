@@ -17,7 +17,13 @@ such a value, whose own bounds' records read the value the function made of it h
 ## Bounds and trait objects
 
 A concrete trait bound is proved where written and occupies no record argument; a bound that
-mentions a parameter is handed its selected record. For a possibly unsized parameter, `DynBound`
+mentions a parameter is handed its selected record. The record of an impl of the program's by a
+closed proof, one that reads nothing of the code it is made in (no dictionary, handed layout or
+codec, type parameter, or proof it is made inside of), is made once where a body makes it: a
+constant declared before the statement that first needs it, which every later use in its scope
+reads, so the records of proofs that share proofs are as many as the proofs
+(`calls/records/shared.rs`). A standard record stays where it is handed, as the parameter it is
+handed to gives its factory's type arguments. For a possibly unsized parameter, `DynBound`
 selects the object-safe record when that parameter is instantiated with `Dyn`, and the full record
 otherwise. A parameter known to be `Sized`, or a trait whose generic methods make it unavailable as
 a trait object, takes the full record directly, so its generic methods remain callable.

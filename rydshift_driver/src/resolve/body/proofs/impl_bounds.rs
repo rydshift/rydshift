@@ -47,8 +47,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 } else {
                     proof
                         .supertraits
-                        .into_iter()
+                        .iter()
                         .filter(|supertrait| !declared.contains(&supertrait.trait_ref))
+                        .cloned()
                         .collect()
                 }
             })

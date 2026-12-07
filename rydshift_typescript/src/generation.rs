@@ -1,5 +1,7 @@
 //! Each item of a module generated, and the expressions, types, patterns and statements of its bodies compiled.
 
+use std::collections::HashSet;
+
 use super::TsCodegen;
 use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use rydshift_ir::adt::Adt;
@@ -157,7 +159,7 @@ fn ordered_implementations(module: &rydshift_ir::Module) -> Vec<&Impl> {
         })
         .collect();
     let mut ordered = Vec::new();
-    let mut visiting = std::collections::HashSet::new();
+    let mut visiting = HashSet::new();
     let mut complete = std::collections::HashSet::new();
     for implementation in &implementations {
         visit_implementation(
@@ -210,13 +212,26 @@ fn visit_implementation<'ir>(
 }
 
 fn proof_dependencies(proof: &Proof, dependencies: &mut Vec<rydshift_ir::symbol::SymbolId>) {
+    proof_impls(proof, dependencies, &mut HashSet::new());
+}
+
+/// The impls `proof` selects past the proofs `met` holds the places of: a proof met again inside
+/// the proofs of other bounds is the same proof, whose impls are already there.
+fn proof_impls(
+    proof: &Proof,
+    dependencies: &mut Vec<rydshift_ir::symbol::SymbolId>,
+    met: &mut HashSet<usize>,
+) {
+    if !met.insert(proof.place()) {
+        return;
+    }
     if let ProofSource::Local(symbol) = &proof.source {
         dependencies.push(*symbol);
     }
     for nested in proof.nested.iter().chain(&proof.supertraits) {
-        proof_dependencies(nested, dependencies);
+        proof_impls(nested, dependencies, met);
     }
     if let ProofSource::AssociatedTypeBound { source, .. } = &proof.source {
-        proof_dependencies(source, dependencies);
+        proof_impls(source, dependencies, met);
     }
 }

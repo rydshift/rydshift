@@ -23,8 +23,11 @@ pub(super) fn write_library(
         .and_then(|()| File::create(&path))
         .map_err(|error| format!("cannot write {}: {error}", path.display()))
         .and_then(|file| {
-            serde_json::to_writer(BufWriter::new(file), library)
-                .map_err(|error| format!("cannot write {}: {error}", path.display()))
+            // Each proof the library holds in many places is written once (`read_library`).
+            rydshift_ir::call::proofs::sharing(|| {
+                serde_json::to_writer(BufWriter::new(file), library)
+            })
+            .map_err(|error| format!("cannot write {}: {error}", path.display()))
         })
 }
 

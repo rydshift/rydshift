@@ -2,7 +2,7 @@
 //! `DoubleEndedIterator`, `ExactSizeIterator`, `Sum`, `Product` and `Extend`: the runtime's, by
 //! the collection, the iterator or the number they are of, handed the glue of what they drop.
 
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, ProofNode, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -279,7 +279,7 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a collection without its parameters");
             return None;
         };
-        let gathered = Proof {
+        let gathered = Proof::new(ProofNode {
             trait_ref: TraitRef::of_types(
                 TraitId::Std(StdTrait::FromIterator),
                 held.clone(),
@@ -300,7 +300,7 @@ impl SwiftCodegen<'_> {
             asserted: None,
             object_copy: None,
             recurrence: proof.recurrence,
-        };
+        });
         self.witness_type(&gathered, span)
     }
 

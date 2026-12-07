@@ -1,5 +1,7 @@
 //! Statements: where the value of an expression goes, and the statement lists it is built in.
 
+use std::collections::HashMap;
+
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::{Block, MoveSite, Statement as IrStatement};
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
@@ -33,7 +35,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The statements `build` emits, gathered instead of going to the enclosing list.
     pub fn collect(&self, build: impl FnOnce()) -> Vec<Statement<'a>> {
         self.sinks.borrow_mut().push(Vec::new());
+        self.shared_records.borrow_mut().push(HashMap::new());
         build();
+        self.shared_records.borrow_mut().pop();
         self.sinks.borrow_mut().pop().unwrap_or_default()
     }
 

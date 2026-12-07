@@ -1,6 +1,8 @@
 //! The record of an impl that a record it holds refers back to, as the record of a supertrait
 //! reaches the blanket impl bounded by its subtrait (`Recurrence::Enclosing`).
 
+use std::collections::HashSet;
+
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, Recurrence};
 use rydshift_ir::generics::TraitRef;
@@ -29,7 +31,15 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return Some(self.js.ident(name));
         }
-        if !recurs(bound, &bound.trait_ref) {
+        if let Some(record) = self.shared_record(bound) {
+            return Some(record);
+        }
+        // A closed proof refers back to none it is made inside of.
+        if self.closed_proof(bound) {
+            let record = self.handed_record(bound, span)?;
+            return Some(self.share_record(bound, record));
+        }
+        if !recurs(bound, &bound.trait_ref, &mut HashSet::new()) {
             return self.handed_record(bound, span);
         }
         let name = self.temp("knot");
@@ -52,7 +62,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// Whether a proof `proof` holds refers back to the one of `trait_ref` it is made inside of: one
 /// it holds of that trait at those types is that proof's own, which those inside it refer to.
-fn recurs(proof: &Proof, trait_ref: &TraitRef) -> bool {
+/// `met` holds the places of the proofs asked already, as a proof shared by others answers once.
+fn recurs(proof: &Proof, trait_ref: &TraitRef, met: &mut HashSet<usize>) -> bool {
+    if !met.insert(proof.place()) {
+        return false;
+    }
     proof
         .nested
         .iter()
@@ -62,7 +76,7 @@ fn recurs(proof: &Proof, trait_ref: &TraitRef) -> bool {
             if held.trait_ref == *trait_ref {
                 held.recurrence == Recurrence::Enclosing
             } else {
-                recurs(held, trait_ref)
+                recurs(held, trait_ref, met)
             }
         })
 }

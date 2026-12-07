@@ -8,6 +8,7 @@ use super::std_item::item::StdItem;
 use super::symbol::{CallerLocation, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
+pub mod proofs;
 mod std_method_paths;
 pub mod std_methods;
 pub mod supertraits;
@@ -129,8 +130,15 @@ pub enum TraitMethodId {
     Std(std_methods::StdTraitMethod),
 }
 
+/// The proof of a bound. One proof stands in many places: a bound met again inside the proofs of
+/// other bounds is the same proof, so a clone shares it, and serialization within
+/// `proofs::sharing` writes it once (`call/proofs.rs`).
+#[derive(Clone, Debug)]
+pub struct Proof(std::sync::Arc<ProofNode>);
+
+/// What a proof holds.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
-pub struct Proof {
+pub struct ProofNode {
     pub trait_ref: TraitRef,
     /// The same bound before a callee's type arguments are substituted, where this proof is
     /// handed to that callee. A back end uses its parameter forms to preserve representations
@@ -193,124 +201,6 @@ pub enum TrustedCapability {
     No,
     Yes,
     Handed,
-}
-
-impl Proof {
-    /// The proof with each type it names, and each its nested proofs name, as `replace` makes it.
-    pub fn map_types(&self, replace: &impl Fn(&Type) -> Type) -> Self {
-        let source = match &self.source {
-            ProofSource::AssociatedTypeBound {
-                source,
-                associated,
-                bound_index,
-                supertraits,
-                own,
-                layouts,
-            } => ProofSource::AssociatedTypeBound {
-                source: Box::new(source.map_types(replace)),
-                associated: associated.clone(),
-                bound_index: *bound_index,
-                supertraits: supertraits.clone(),
-                own: own
-                    .iter()
-                    .map(|proof| proof.as_ref().map(|proof| proof.map_types(replace)))
-                    .collect(),
-                layouts: *layouts,
-            },
-            other @ (ProofSource::Local(_)
-            | ProofSource::Standard
-            | ProofSource::Builtin
-            | ProofSource::Platform
-            | ProofSource::EnclosingBound { .. }
-            | ProofSource::Vtable { .. }
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_)
-            | ProofSource::HandedTypeIdentity(_)
-            | ProofSource::OpaqueZip) => other.clone(),
-        };
-        Self {
-            trait_ref: self.trait_ref.map_types(replace),
-            declared_trait_ref: self
-                .declared_trait_ref
-                .as_ref()
-                .map(|declared| Box::new(declared.map_types(replace))),
-            source,
-            type_arguments: self.type_arguments.iter().map(replace).collect(),
-            nested: self
-                .nested
-                .iter()
-                .map(|proof| proof.map_types(replace))
-                .collect(),
-            supertraits: self
-                .supertraits
-                .iter()
-                .map(|proof| proof.map_types(replace))
-                .collect(),
-            asserted: self
-                .asserted
-                .as_ref()
-                .map(|asserted| Box::new(asserted.map_types(replace))),
-            ..self.clone()
-        }
-    }
-
-    /// A proof by the standard library's own impl of `trait_ref`, standing on `nested`.
-    pub fn standard(trait_ref: TraitRef, nested: Vec<Proof>) -> Self {
-        Self {
-            trait_ref,
-            declared_trait_ref: None,
-            source: ProofSource::Standard,
-            type_arguments: Vec::new(),
-            const_arguments: Vec::new(),
-            nested: nested.into_boxed_slice(),
-            supertraits: Vec::new(),
-            members: Vec::new(),
-            objects: Vec::new(),
-            overflow: None,
-            layouts: None,
-            eq: EqCapability::No,
-            asserted: None,
-            trusted: TrustedCapability::No,
-            object_copy: None,
-            recurrence: Recurrence::Own,
-        }
-    }
-
-    /// The standard library's `Extend` of `extended` by `item`: a tuple's extends each of its
-    /// collections by the matching part of each item, as Rust's impl for tuples does.
-    pub fn standard_extend(extended: Type, item: Type) -> Self {
-        let nested = match (&extended, &item) {
-            (Type::Tuple(fields), Type::Tuple(items)) => fields
-                .iter()
-                .zip(items)
-                .map(|(field, item)| Self::standard_extend(field.clone(), item.clone()))
-                .collect(),
-            _ => Vec::new(),
-        };
-        Self::standard(
-            TraitRef::of_types(TraitId::Std(StdTrait::Extend), extended, vec![item]),
-            nested,
-        )
-    }
-
-    /// The `Clone` a conversion of the standard library's this proves clones what it borrows by:
-    /// a bound of the `From` impl it selects, of the `From` an `Into` holds, or of the `ToOwned`
-    /// by which a `Cow` owns what it borrows.
-    pub fn conversion_clone(&self) -> Option<&Proof> {
-        self.nested.iter().find_map(|nested| {
-            if nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone) {
-                Some(nested)
-            } else if [StdTrait::From, StdTrait::ToOwned]
-                .into_iter()
-                .any(|trait_id| nested.trait_ref.trait_id == TraitId::Std(trait_id))
-            {
-                nested.conversion_clone()
-            } else {
-                None
-            }
-        })
-    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

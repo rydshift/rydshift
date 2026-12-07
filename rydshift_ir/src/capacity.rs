@@ -2,6 +2,8 @@
 //! capacity of the byte vector, or the `OsString` or `PathBuf`, a string hands its buffer to. A back end that cannot carry a
 //! string's capacity at no cost carries it only for a program that can.
 
+use std::collections::HashSet;
+
 use crate::Module;
 use crate::call::std_methods::StdTraitMethodName;
 use crate::call::{CallItem, Proof, TraitId, TraitMethodId};
@@ -145,6 +147,15 @@ fn takes_buffer(ty: &Type) -> bool {
 /// Whether `proof`, or a proof it holds, converts a `String` into a vector, an `OsString` or a
 /// `PathBuf`, which keeps its buffer.
 fn hands_string_buffer(proof: &Proof) -> bool {
+    hands_buffer(proof, &mut HashSet::new())
+}
+
+/// `hands_string_buffer` past the proofs `met` holds the places of: a proof met again inside the
+/// proofs of other bounds is the same proof, asked once.
+fn hands_buffer(proof: &Proof, met: &mut HashSet<usize>) -> bool {
+    if !met.insert(proof.place()) {
+        return false;
+    }
     let trait_ref = &proof.trait_ref;
     let converts = (trait_ref.trait_id == TraitId::Std(StdTrait::From)
         && takes_buffer(&trait_ref.self_ty)
@@ -153,6 +164,9 @@ fn hands_string_buffer(proof: &Proof) -> bool {
             && owned_string(&trait_ref.self_ty)
             && trait_ref.types().next().is_some_and(takes_buffer));
     converts
-        || proof.nested.iter().any(hands_string_buffer)
-        || proof.supertraits.iter().any(hands_string_buffer)
+        || proof
+            .nested
+            .iter()
+            .chain(&proof.supertraits)
+            .any(|held| hands_buffer(held, met))
 }

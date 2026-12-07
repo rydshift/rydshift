@@ -20,6 +20,7 @@ mod own;
 pub(crate) mod paths;
 mod proc_macros;
 mod references;
+mod shared;
 pub(crate) mod slice_index;
 mod standard;
 pub(crate) mod supertraits;

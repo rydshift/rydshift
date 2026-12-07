@@ -401,7 +401,8 @@ pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, 
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
     };
-    crate::json::from_reader(BufReader::new(file))
+    // Written with its proofs shared (`write_library`).
+    crate::call::proofs::sharing(|| crate::json::from_reader(BufReader::new(file)))
         .map(Some)
         .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }

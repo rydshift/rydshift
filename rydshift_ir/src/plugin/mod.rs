@@ -187,7 +187,8 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
 /// Asks the plugin at `path` `envelope`, and gives its answer, or why there is none. A plugin is
 /// given no deadline: what it does is bounded by what it is handed, as what rustc compiles is.
 pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
-    let bytes = serde_json::to_vec(envelope)
+    // A proof the request holds in many places is written once, and read back shared.
+    let bytes = crate::call::proofs::sharing(|| serde_json::to_vec(envelope))
         .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
     let mut child = Command::new(path)
         .stdin(Stdio::piped())
@@ -319,7 +320,8 @@ fn answer_request<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
         eprintln!("error: cannot read the request: {error}");
         return ExitCode::FAILURE;
     }
-    let envelope: Envelope = match crate::json::from_slice(&input) {
+    let read = crate::call::proofs::sharing(|| crate::json::from_slice::<Envelope>(&input));
+    let envelope = match read {
         Ok(envelope) => envelope,
         Err(error) => {
             eprintln!("error: cannot read the request: {error}");

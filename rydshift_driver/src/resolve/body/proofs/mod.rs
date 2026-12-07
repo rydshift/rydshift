@@ -22,7 +22,9 @@ use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, ProofSource, Recurrence, TraitId, TrustedCapability, TypeIdentity};
+use rydshift_ir::call::{
+    Proof, ProofNode, ProofSource, Recurrence, TraitId, TrustedCapability, TypeIdentity,
+};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
@@ -345,7 +347,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         } else {
             Vec::new()
         };
-        Proof {
+        Proof::new(ProofNode {
             trait_ref,
             declared_trait_ref: None,
             source,
@@ -362,7 +364,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             trusted,
             object_copy,
             recurrence,
-        }
+        })
     }
 
     fn builtin_product(&self, selected: RustTraitRef<'tcx>) -> bool {
