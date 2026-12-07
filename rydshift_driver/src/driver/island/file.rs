@@ -46,7 +46,14 @@ pub(in crate::driver) struct FileCrate {
 }
 
 impl FileCrate {
-    pub(in crate::driver) fn of(file: &Path, kind: CrateKind) -> Result<Self, String> {
+    /// The crate of `file`, compiled with `back_end` into `out`: compilations that differ in
+    /// either may run at once, so each has a package of its own.
+    pub(in crate::driver) fn of(
+        file: &Path,
+        kind: CrateKind,
+        back_end: &str,
+        out: &Path,
+    ) -> Result<Self, String> {
         let file = std::fs::canonicalize(file)
             .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
         let crate_name = file
@@ -65,6 +72,8 @@ impl FileCrate {
         };
         let mut hasher = std::hash::DefaultHasher::new();
         std::hash::Hash::hash(&file, &mut hasher);
+        std::hash::Hash::hash(back_end, &mut hasher);
+        std::hash::Hash::hash(out, &mut hasher);
         let package = shared.join("packages").join(format!(
             "{crate_name}-{:016x}",
             std::hash::Hasher::finish(&hasher)

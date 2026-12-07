@@ -307,7 +307,7 @@ pub(super) fn compile_file(
         CrateKind::Library => "lib",
         CrateKind::Binary => "bin",
     };
-    let alone = match FileCrate::of(file, kind) {
+    let alone = match FileCrate::of(file, kind, back_end, out) {
         Ok(alone) => alone,
         Err(message) => {
             eprintln!("error: {message}");
