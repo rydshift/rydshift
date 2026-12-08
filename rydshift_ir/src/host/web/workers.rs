@@ -1,7 +1,11 @@
 //! The functions a worker runs, as a place in the program writes them where they become values.
 
 use super::{WebClass, WebType};
-use crate::symbol::SymbolId;
+use crate::Module;
+use crate::expression::{Expression, ExpressionKind};
+use crate::item::{Code, Function};
+use crate::references::{References, function_symbols};
+use crate::symbol::{LocalId, SpanId, SymbolId};
 use crate::types::Type;
 
 /// What a worker's function is written of where it becomes a value: one entry, or one for each
@@ -45,6 +49,79 @@ pub struct ClosureInstances {
     /// The enclosing function's const parameters, whose values key an instance after its types.
     pub consts: Vec<crate::generics::GenericParamId>,
     pub instances: Vec<EnclosingInstance>,
+    /// The generic function it is written in.
+    pub enclosing: SymbolId,
+    /// The types of what it captures, in the enclosing function's generics, as `captured_types`
+    /// gives them: what a crate that links this one, which does not hold the function's body,
+    /// registers it with. None where that function did not resolve, whose failure is reported
+    /// or kept with it.
+    pub captured: Option<Vec<Type>>,
+}
+
+impl ClosureInstances {
+    /// Each of `closures` with the types of what it captures, read from the function in `modules`
+    /// it is written in.
+    pub fn with_captured(mut closures: Vec<Self>, modules: &[Module]) -> Vec<Self> {
+        for closure in &mut closures {
+            closure.captured = modules
+                .iter()
+                .flat_map(|module| &module.items)
+                .find_map(|item| item.function(closure.enclosing))
+                .and_then(|function| captured_types(function, closure.span));
+        }
+        closures
+    }
+}
+
+/// The types of what the closure written at `span` in `function` captures, as its module's
+/// function takes them: what it takes by value, what it reads of parts of locals, then the whole
+/// locals it borrows.
+pub fn captured_types(function: &Function, span: SpanId) -> Option<Vec<Type>> {
+    let Code::Body { body, .. } = &function.code else {
+        return None;
+    };
+    let mut finder = ClosureAt { span, found: None };
+    function_symbols(function, &mut finder);
+    let (mut captured, borrowed) = finder.found?;
+    captured.extend(
+        borrowed
+            .iter()
+            .filter_map(|local| body.local(*local).map(|declared| declared.ty.clone())),
+    );
+    Some(captured)
+}
+
+/// What finds the closure written at `span`, with the types of what it takes and reads and the
+/// locals it borrows.
+struct ClosureAt {
+    span: SpanId,
+    found: Option<(Vec<Type>, Vec<LocalId>)>,
+}
+
+impl References for ClosureAt {
+    fn symbol(&mut self, _symbol: SymbolId) {}
+
+    fn closure(&mut self, closure: &Expression) {
+        if closure.span != self.span {
+            return;
+        }
+        if let ExpressionKind::Closure {
+            captures,
+            lent,
+            borrowed,
+            ..
+        } = &closure.kind
+        {
+            self.found = Some((
+                captures
+                    .iter()
+                    .chain(lent)
+                    .map(|capture| capture.value.ty.clone())
+                    .collect(),
+                borrowed.clone(),
+            ));
+        }
+    }
 }
 
 /// A closure written in a generic function of a linked crate that a worker's message of this

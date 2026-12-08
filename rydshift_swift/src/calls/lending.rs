@@ -26,7 +26,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let Code::Body { params, .. } = &function.code else {
+        let (Code::Body { params, .. } | Code::Declared { params, .. }) = &function.code else {
             return Some(());
         };
         let functions = erased(&function.generics, ErasedOf::Function);

@@ -1,5 +1,6 @@
 //! The parts of the IR's items that are reached, generated and failed on their own.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::backend::Items;
@@ -16,6 +17,7 @@ use crate::{Crate, CrateKey, Module, Origin};
 /// an associated constant of an inherent impl, which the impl's other members do not need, or a
 /// method of a trait that stands for a protocol of the platform's, which its other methods do not
 /// need. A trait impl is one, since its record needs every member.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct ReachUnit {
     pub symbol: SymbolId,
     /// The symbols declared in it, each of which names it.
@@ -140,19 +142,28 @@ pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
     units
 }
 
+/// The units of `modules`, which a crate that links theirs reads in place of their bodies.
+pub fn units(modules: &[Module]) -> Vec<ReachUnit> {
+    modules
+        .iter()
+        .flat_map(|module| &module.items)
+        .flat_map(reach_units)
+        .collect()
+}
+
 /// The units of a crate's modules, found by any symbol declared in each.
-pub struct UnitIndex {
-    units: Vec<ReachUnit>,
+pub struct UnitIndex<'units> {
+    units: Cow<'units, [ReachUnit]>,
     declaring: BTreeMap<SymbolId, usize>,
 }
 
-impl UnitIndex {
-    pub fn new(modules: &[Module]) -> UnitIndex {
-        let units: Vec<ReachUnit> = modules
-            .iter()
-            .flat_map(|module| &module.items)
-            .flat_map(reach_units)
-            .collect();
+impl<'units> UnitIndex<'units> {
+    pub fn new(modules: &[Module]) -> UnitIndex<'static> {
+        UnitIndex::of(Cow::Owned(units(modules)))
+    }
+
+    /// The index of `units`, as `units` gives them of a crate's modules.
+    pub fn of(units: Cow<'units, [ReachUnit]>) -> Self {
         let declaring = units
             .iter()
             .enumerate()
@@ -200,7 +211,7 @@ pub fn reached_dependency_units(
         .linked
         .iter()
         .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
-        .map(|linked| (linked.key, UnitIndex::new(&linked.modules)))
+        .map(|linked| (linked.key, UnitIndex::of(Cow::Borrowed(&linked.units))))
         .collect();
     let Ok(reached) = reach_from::<std::convert::Infallible>(roots, |symbol| {
         Ok(generated

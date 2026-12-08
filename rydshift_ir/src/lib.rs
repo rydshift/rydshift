@@ -183,6 +183,9 @@ pub struct Crate {
     pub table_group: TableGroup,
     /// The crate root first, then its modules in path order.
     pub modules: Vec<Module>,
+    /// What the code of its modules reads of capacities, which the crates that link it read in
+    /// place of its bodies.
+    pub capacity: capacity::CapacityReads,
     /// The crates whose items the crate's code reaches.
     pub linked: Vec<Linked>,
     /// The items of the crate and of the crates it links.
@@ -245,12 +248,13 @@ impl Crate {
     /// session that resolved the crate linked them.
     pub fn relink(&mut self, links: &std::path::Path, keys: &[CrateKey]) -> Result<(), String> {
         for key in keys {
-            let library = link::read_library(links, *key)?.ok_or_else(|| {
-                format!(
-                    "rydshift: the IR of the crate {:016x}, which a crate links, was not kept",
-                    key.0
-                )
-            })?;
+            let library = link::read_library(links, *key, link::Holding::Declarations)?
+                .ok_or_else(|| {
+                    format!(
+                        "rydshift: the IR of the crate {:016x}, which a crate links, was not kept",
+                        key.0
+                    )
+                })?;
             let parts = library.into_linked();
             self.symbols.link(parts.linked.key, parts.symbols);
             self.linked.push(parts.linked);
@@ -303,6 +307,12 @@ pub struct Linked {
     /// The generic functions that make functions values a worker's message may hold, with the
     /// instances each value is registered for.
     pub value_instances: Vec<host::web::workers::ValueInstances>,
+    /// What the crate that links it reads of its bodies, which it holds as declarations
+    /// (`link::Holding`): what each unit of its modules names, what its code reads of
+    /// capacities, and what each function's body says of the main actor.
+    pub units: Vec<reach::ReachUnit>,
+    pub capacity: capacity::CapacityReads,
+    pub digests: Vec<(SymbolId, host::swift::isolation::BodyDigest)>,
 }
 
 /// Where the generated code of a linked crate is.

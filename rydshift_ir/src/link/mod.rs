@@ -2,19 +2,22 @@
 //! items as its own generated code has them. The session that analysed the crate writes it; the
 //! session of each crate that depends on it reads it.
 
-use std::fs::File;
-use std::io::{BufReader, ErrorKind};
-use std::path::Path;
+mod held;
 
 use serde::{Deserialize, Serialize};
+
+pub use held::{Holding, bodies_file_name, read_library, write_library};
 
 use crate::Program;
 use crate::call::PayloadIdentities;
 use crate::call::TypeIdentity;
+use crate::capacity::CapacityReads;
 use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
+use crate::host::swift::isolation::BodyDigest;
 use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
+use crate::reach::ReachUnit;
 use crate::symbol::{CrateKey, Location, SpanId, Symbol, SymbolId};
 use crate::types::{FloatType, IntType};
 use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
@@ -309,6 +312,12 @@ pub struct Library {
     /// The generic functions that make functions values a worker's message may hold.
     #[serde(default)]
     pub value_instances: Vec<crate::host::web::workers::ValueInstances>,
+    /// What a crate that links it reads of its bodies, which it does not hold: what each unit of
+    /// its modules names, what its code reads of capacities, and what each function's body
+    /// says of the main actor.
+    pub units: Vec<ReachUnit>,
+    pub capacity: CapacityReads,
+    pub digests: Vec<(SymbolId, BodyDigest)>,
 }
 
 impl Library {
@@ -326,6 +335,9 @@ impl Library {
                 plain_values: self.plain_values,
                 closure_instances: self.closure_instances,
                 value_instances: self.value_instances,
+                units: self.units,
+                capacity: self.capacity,
+                digests: self.digests,
             },
             symbols: self.symbols,
             keys: self.keys,
@@ -385,24 +397,13 @@ pub struct LibraryRef<'ir> {
     pub plain_values: &'ir [SpanId],
     pub closure_instances: &'ir [crate::host::web::workers::ClosureInstances],
     pub value_instances: &'ir [crate::host::web::workers::ValueInstances],
+    pub units: Vec<ReachUnit>,
+    pub capacity: CapacityReads,
+    pub digests: Vec<(SymbolId, BodyDigest)>,
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share
 /// one.
 pub fn file_name(key: CrateKey) -> String {
     format!("lib-{:016x}.json", key.0)
-}
-
-/// The crate `key`, when it was kept in `directory`.
-pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, String> {
-    let path = directory.join(file_name(key));
-    let file = match File::open(&path) {
-        Ok(file) => file,
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
-        Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
-    };
-    // Written with its proofs shared (`write_library`).
-    crate::call::proofs::sharing(|| crate::json::from_reader(BufReader::new(file)))
-        .map(Some)
-        .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }

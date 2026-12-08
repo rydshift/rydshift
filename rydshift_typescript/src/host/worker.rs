@@ -382,7 +382,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .and_then(|within| self.index.function(within))
                         .and_then(|declaration| match &declaration.function.code {
                             Code::Body { body, .. } => Some(body.as_ref()),
-                            Code::Island(_) => None,
+                            Code::Island(_) | Code::Declared { .. } => None,
                         })
                     {
                         self.start_body(body);

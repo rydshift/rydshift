@@ -8,28 +8,9 @@ use std::path::{Path, PathBuf};
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::Unit;
-use rydshift_ir::link::{Library, LibraryRef, file_name, read_library};
+use rydshift_ir::link::{Holding, Library, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use serde::{Deserialize, Serialize};
-
-/// Keeps the crate `key` in `directory`, for the crates that link it.
-pub(super) fn write_library(
-    directory: &Path,
-    key: CrateKey,
-    library: &LibraryRef<'_>,
-) -> Result<(), String> {
-    let path = directory.join(file_name(key));
-    std::fs::create_dir_all(directory)
-        .and_then(|()| File::create(&path))
-        .map_err(|error| format!("cannot write {}: {error}", path.display()))
-        .and_then(|file| {
-            // Each proof the library holds in many places is written once (`read_library`).
-            rydshift_ir::call::proofs::sharing(|| {
-                serde_json::to_writer(BufWriter::new(file), library)
-            })
-            .map_err(|error| format!("cannot write {}: {error}", path.display()))
-        })
-}
 
 /// The crates among those this one depends on, directly or not, that were analysed in this
 /// build.
@@ -37,7 +18,7 @@ pub(super) fn linked_crates(directory: &Path, tcx: TyCtxt<'_>) -> Result<Vec<Lib
     let mut linked = Vec::new();
     for dependency in tcx.crates(()) {
         let key = CrateKey(tcx.stable_crate_id(*dependency).as_u64());
-        linked.extend(read_library(directory, key)?);
+        linked.extend(read_library(directory, key, Holding::Declarations)?);
     }
     Ok(linked)
 }

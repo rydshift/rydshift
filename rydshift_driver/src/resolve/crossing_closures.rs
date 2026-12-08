@@ -147,7 +147,7 @@ impl Resolver<'_> {
         for closure in closures {
             let owner = tcx.typeck_root_def_id(closure.to_def_id());
             let span_id = self.closure_spans.borrow().get(&closure).copied();
-            let Some(span_id) = span_id else {
+            let (Some(span_id), Some(enclosing)) = (span_id, self.symbol_of(owner)) else {
                 continue;
             };
             if listed.iter().any(|known| known.span == span_id) {
@@ -164,6 +164,8 @@ impl Resolver<'_> {
                 keyed_by,
                 consts,
                 instances,
+                enclosing,
+                captured: None,
             });
         }
         found

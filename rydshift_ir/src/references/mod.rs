@@ -147,14 +147,10 @@ pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn Refe
     generics_symbols(&function.generics, symbols);
     match &function.code {
         Code::Body { params, body } => {
-            for param in params {
-                type_symbols(&param.ty, symbols);
-                if let Some(pattern) = &param.pattern {
-                    pattern_symbols(pattern, symbols);
-                }
-            }
+            params_symbols(params, symbols);
             body_symbols(body, symbols);
         }
+        Code::Declared { params, .. } => params_symbols(params, symbols),
         Code::Island(island) => {
             for param in &island.params {
                 type_symbols(&param.ty, symbols);
@@ -169,6 +165,15 @@ pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn Refe
                     type_symbols(&method.output, symbols);
                 }
             }
+        }
+    }
+}
+
+fn params_symbols(params: &[crate::item::Param], symbols: &mut dyn References) {
+    for param in params {
+        type_symbols(&param.ty, symbols);
+        if let Some(pattern) = &param.pattern {
+            pattern_symbols(pattern, symbols);
         }
     }
 }

@@ -38,6 +38,7 @@ use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
+    Type as SwiftType,
 };
 
 /// Where a declaration of an item goes in its module's file.
@@ -77,6 +78,41 @@ impl<'ir> SwiftCodegen<'ir> {
         function: &'ir Function,
         member: Member<'ir>,
     ) -> Option<Declaration> {
+        let declared = self.member_scoped(function, member, || {
+            self.declared_function(function, member)
+        });
+        // A member of a witness runs where the witness conforms, which says so for all of them.
+        match member {
+            Member::TraitImpl { .. } => declared,
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => {
+                declared.map(|declared| self.isolated(function.symbol, declared))
+            }
+        }
+    }
+
+    /// The Swift type `function`, a member of `member`, gives, as its declaration gives it: what a
+    /// crate that holds a linked function as its declaration reads in place of the declaration.
+    pub(crate) fn member_output(
+        &self,
+        function: &'ir Function,
+        member: Member<'ir>,
+    ) -> Option<SwiftType> {
+        self.member_scoped(function, member, || {
+            self.swift_type(&function.output, self.symbol_span(function.symbol))
+        })
+    }
+
+    /// What `scoped` makes while what `function`, a member of `member`, is declared in is known:
+    /// what of its generics is erased, its bounds, and what it is handed and drops.
+    fn member_scoped<Made>(
+        &self,
+        function: &'ir Function,
+        member: Member<'ir>,
+        scoped: impl FnOnce() -> Made,
+    ) -> Made {
         let parent = match member {
             Member::Module => None,
             Member::Inherent(parent)
@@ -125,7 +161,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let outer_consts = self.consts.replace(self.member_consts(member));
         let main_actor = self.context.main_actor.runs_on_main(function.symbol);
         let outer_main_actor = self.on_main_actor.replace(main_actor);
-        let declared = self.declared_function(function, member);
+        let made = scoped();
         self.on_main_actor.set(outer_main_actor);
         self.erased.replace(previous);
         self.try_fold.replace(previous_try_fold);
@@ -137,16 +173,7 @@ impl<'ir> SwiftCodegen<'ir> {
         self.required.replace(outer_required);
         self.held_glues.replace(outer_glues);
         self.consts.replace(outer_consts);
-        // A member of a witness runs where the witness conforms, which says so for all of them.
-        match member {
-            Member::TraitImpl { .. } => declared,
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => {
-                declared.map(|declared| self.isolated(function.symbol, declared))
-            }
-        }
+        made
     }
 
     fn declared_function(
@@ -167,6 +194,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 };
                 self.island_signature.set(outer);
                 return binding;
+            }
+            Code::Declared { .. } => {
+                self.error_unplaced(
+                    "rydshift: a function of a linked crate declared without its body; this is a bug in rydshift",
+                );
+                return None;
             }
         };
         // What the signature drops of a value held as `Any` is dropped by a witness its proof

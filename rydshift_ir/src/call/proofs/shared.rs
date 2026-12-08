@@ -29,6 +29,21 @@ pub fn sharing<Made>(body: impl FnOnce() -> Made) -> Made {
     made
 }
 
+/// What `body` makes, with each proof it serializes shared within `written`, which it goes on
+/// filling, in place of the scope around it: a value written to a file of its own, a piece at a
+/// time, inside the writing of another.
+pub(crate) fn writing_within<Made>(
+    written: &mut HashMap<usize, u32>,
+    body: impl FnOnce() -> Made,
+) -> Made {
+    let outer = WRITTEN.with(|current| current.replace(Some(std::mem::take(written))));
+    let made = body();
+    if let Some(filled) = WRITTEN.with(|current| current.replace(outer)) {
+        *written = filled;
+    }
+    made
+}
+
 /// A proof as written: whole, or as the number of the same proof written before. A proof is
 /// numbered once it is written whole, after the proofs it holds, which are read first too.
 #[derive(Serialize)]

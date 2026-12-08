@@ -14,14 +14,14 @@ use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
 use rydshift_ir::island::shim::values::{Families, program_module};
-use rydshift_ir::link::ItemPath;
+use rydshift_ir::link::{ItemPath, write_library};
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
 use super::back_end::{self, Plugin};
 use super::injected::Appending;
 use super::island::write_manifest;
-use super::link::{Reach, linked_crates, write_library, write_reach};
+use super::link::{Reach, linked_crates, write_reach};
 use super::packaging::Kept;
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;

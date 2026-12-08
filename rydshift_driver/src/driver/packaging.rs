@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use rydshift_ir::Origin;
 use rydshift_ir::backend::{Codegen, Package, REGISTRY_ENTRY};
 use rydshift_ir::decisions::Chosen;
-use rydshift_ir::link::{Failure, ItemPath, read_library};
+use rydshift_ir::link::{Failure, Holding, ItemPath, read_library};
 use rydshift_ir::symbol::CrateKey;
 use serde::{Deserialize, Serialize};
 
@@ -109,7 +109,7 @@ fn unpublished(packaged: &Packaged<'_>) -> Result<BTreeSet<String>, String> {
         .collect();
     let mut unpublished = BTreeSet::new();
     for key in crates {
-        if let Some(library) = read_library(packaged.links, key)?
+        if let Some(library) = read_library(packaged.links, key, Holding::Declarations)?
             && matches!(library.origin, Origin::Dependency { .. })
         {
             unpublished.insert(library.name);

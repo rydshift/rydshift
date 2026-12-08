@@ -2,6 +2,7 @@
 //! package reaches of each, and whatever that reaches in turn. Code generation reads only the
 //! IR the dependencies' sessions kept, so no rustc session is needed here.
 
+use std::borrow::Cow;
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -10,7 +11,7 @@ use rydshift_ir::backend::{Codegen, Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
-use rydshift_ir::link::{Library, read_library};
+use rydshift_ir::link::{Holding, Library, read_library};
 use rydshift_ir::reach::{UnitIndex, instance_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
@@ -157,14 +158,15 @@ struct Crates<'path> {
 /// A crate's IR, and the units it is reached by.
 struct Indexed {
     library: Library,
-    units: UnitIndex,
+    units: UnitIndex<'static>,
 }
 
 impl Crates<'_> {
     fn library(&mut self, key: CrateKey) -> Result<&Indexed, String> {
         if !self.libraries.contains_key(&key) {
-            let library = read_library(self.links, key)?.ok_or_else(|| not_kept(key))?;
-            let units = UnitIndex::new(&library.modules);
+            let mut library = read_library(self.links, key, Holding::Declarations)?
+                .ok_or_else(|| not_kept(key))?;
+            let units = UnitIndex::of(Cow::Owned(std::mem::take(&mut library.units)));
             self.libraries.insert(key, Indexed { library, units });
         }
         self.libraries.get(&key).ok_or_else(|| not_kept(key))
@@ -210,11 +212,12 @@ impl Crates<'_> {
     /// The dependency `key` as a crate of its own, with the crates it links, where its spans
     /// are, and how its island is built when it has one.
     fn assemble(&self, key: CrateKey) -> Result<Assembled, String> {
-        let own = read_library(self.links, key)?.ok_or_else(|| not_kept(key))?;
+        let own = read_library(self.links, key, Holding::Bodies)?.ok_or_else(|| not_kept(key))?;
         let mut symbols = SymbolTable::new(key);
         let mut linked = Vec::with_capacity(own.links.len());
         for link in &own.links {
-            let library = read_library(self.links, *link)?.ok_or_else(|| not_kept(*link))?;
+            let library = read_library(self.links, *link, Holding::Declarations)?
+                .ok_or_else(|| not_kept(*link))?;
             let parts = library.into_linked();
             symbols.link(parts.linked.key, parts.symbols);
             linked.push(parts.linked);
@@ -248,6 +251,7 @@ impl Crates<'_> {
             target_family,
             table_group,
             modules: parts.linked.modules,
+            capacity: parts.linked.capacity,
             linked,
             symbols,
             layouts: parts.linked.layouts,

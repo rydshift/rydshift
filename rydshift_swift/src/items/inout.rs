@@ -16,7 +16,7 @@ use crate::types::mutable_reference_is_object;
 /// only passes, or the reference is the runtime's object it refers to.
 pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type> {
     let ty = match &function.code {
-        Code::Body { params, .. } => &params.get(position)?.ty,
+        Code::Body { params, .. } | Code::Declared { params, .. } => &params.get(position)?.ty,
         Code::Island(island) => &island.params.get(position)?.ty,
     };
     passed_type(ty, function.lending.get(position))

@@ -340,6 +340,9 @@ impl Resolved<'_> {
             plain_values: &self.krate.plain_values,
             closure_instances: &self.krate.closure_instances,
             value_instances: &self.krate.value_instances,
+            units: rydshift_ir::reach::units(&self.krate.modules),
+            capacity: self.krate.capacity,
+            digests: rydshift_ir::host::swift::isolation::digests(&self.krate),
         }
     }
 
@@ -378,15 +381,13 @@ impl Resolved<'_> {
             CrateKind::Library => Unit::Library,
             CrateKind::Binary { .. } => Unit::Binary,
         };
-        let read = CapacityReads::of(
-            krate.modules.iter_mut().chain(
-                krate
-                    .linked
-                    .iter_mut()
-                    .flat_map(|linked| &mut linked.modules),
-            ),
-        )
-        .string_capacity();
+        let read = krate
+            .linked
+            .iter()
+            .fold(CapacityReads::of(&mut krate.modules), |reads, linked| {
+                reads.with(linked.capacity)
+            })
+            .string_capacity();
         let string_capacity = program.map_or(read, |decided| decided.with(read));
         krate.program.string_capacity = string_capacity;
         let name = krate.name.clone();

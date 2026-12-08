@@ -100,10 +100,15 @@ pub(super) fn fitted_fold(
         }
         Fold::ShortCircuiting => match (&function.output, &function.code) {
             // `try_for_each` folds nothing.
-            (Type::Parameter(result), Code::Body { .. }) if name == "try_for_each" => {
+            (Type::Parameter(result), Code::Body { .. } | Code::Declared { .. })
+                if name == "try_for_each" =>
+            {
                 Some((result.clone(), Type::Unit))
             }
-            (Type::Parameter(result), Code::Body { params, .. }) => params
+            (
+                Type::Parameter(result),
+                Code::Body { params, .. } | Code::Declared { params, .. },
+            ) => params
                 .get(1)
                 .map(|initial| (result.clone(), initial.ty.clone())),
             (

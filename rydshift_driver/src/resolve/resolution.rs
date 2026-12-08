@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use rustc_hir::def_id::{CRATE_DEF_ID, LOCAL_CRATE, LocalDefId};
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::call::TypeIdentity;
+use rydshift_ir::capacity::CapacityReads;
 use rydshift_ir::decisions::Decisions;
+use rydshift_ir::host::web::workers::ClosureInstances;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
@@ -104,6 +106,7 @@ pub fn resolve_crate<'tcx>(
     // demands the layouts it hands.
     resolver.record_hidden_closures();
     let (closure_instances, linked_closure_instances) = resolver.crossing_instances();
+    let closure_instances = ClosureInstances::with_captured(closure_instances, &modules);
     let value_instances = resolver.value_instances();
     let linked_value_instances = resolver.linked_value_instances();
     let island_payloads = resolver.island_payloads(payloads);
@@ -129,6 +132,7 @@ pub fn resolve_crate<'tcx>(
     resolver.leave_out_dependents(&modules);
     let failed = resolver.failed_modules.borrow().clone();
     modules.retain(|module| !failed.contains(&module.id));
+    let capacity = CapacityReads::of(&mut modules);
     let keys = resolver
         .symbol_ids
         .borrow()
@@ -192,6 +196,7 @@ pub fn resolve_crate<'tcx>(
             },
             table_group: target::table_group(tcx),
             modules,
+            capacity,
             linked: resolver.linked_crates,
             symbols: resolver.symbols.into_inner(),
             layouts: settled.layouts,

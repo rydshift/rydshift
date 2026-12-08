@@ -8,8 +8,7 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use oxc_span::SPAN;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Code;
-use rydshift_ir::references::References;
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -46,9 +45,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ) else {
                 continue;
             };
-            let Code::Body {
+            let (Code::Body {
                 params: parameters, ..
-            } = &declaration.function.code
+            }
+            | Code::Declared {
+                params: parameters, ..
+            }) = &declaration.function.code
             else {
                 continue;
             };
@@ -129,7 +131,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ) else {
                 continue;
             };
-            let Code::Body { params: values, .. } = &declaration.function.code else {
+            let (Code::Body { params: values, .. } | Code::Declared { params: values, .. }) =
+                &declaration.function.code
+            else {
                 continue;
             };
             for instance in &linked.instances {
@@ -290,25 +294,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let Some(declaration) = self.index.function(within) else {
                     continue;
                 };
-                let Code::Body { params: values, .. } = &declaration.function.code else {
+                let (Code::Body { params: values, .. } | Code::Declared { params: values, .. }) =
+                    &declaration.function.code
+                else {
                     continue;
                 };
-                let mut finder = ClosureAt {
-                    span: written.span,
-                    found: None,
-                };
-                rydshift_ir::references::function_symbols(declaration.function, &mut finder);
-                let Some((mut captured, borrowed)) = finder.found else {
+                let Some(captured) = &written.captured else {
                     continue;
                 };
-                let Code::Body { body, .. } = &declaration.function.code else {
-                    continue;
-                };
-                captured.extend(
-                    borrowed
-                        .iter()
-                        .filter_map(|local| body.local(*local).map(|declared| declared.ty.clone())),
-                );
                 let captured = Type::Tuple(
                     captured
                         .iter()
@@ -333,40 +326,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
         }
         statements
-    }
-}
-
-/// What finds the closure written at `span` and the types of what it captures, as its module's
-/// function takes them: what it takes by value, what it reads of parts of locals, then the whole
-/// locals it borrows.
-struct ClosureAt {
-    span: SpanId,
-    found: Option<(Vec<Type>, Vec<rydshift_ir::symbol::LocalId>)>,
-}
-
-impl References for ClosureAt {
-    fn symbol(&mut self, _symbol: SymbolId) {}
-
-    fn closure(&mut self, closure: &Expression) {
-        if closure.span != self.span {
-            return;
-        }
-        if let ExpressionKind::Closure {
-            captures,
-            lent,
-            borrowed,
-            ..
-        } = &closure.kind
-        {
-            self.found = Some((
-                captures
-                    .iter()
-                    .chain(lent)
-                    .map(|capture| capture.value.ty.clone())
-                    .collect(),
-                borrowed.clone(),
-            ));
-        }
     }
 }
 

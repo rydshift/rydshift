@@ -265,6 +265,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.island_signature.set(outer);
                 return binding;
             }
+            Code::Declared { .. } => {
+                self.error_unplaced("rydshift: a function of a linked crate declared without its body; this is a bug in rydshift");
+                return JsFunction {
+                    type_params: Vec::new(),
+                    params: Vec::new(),
+                    return_type: self.js.ty_never(),
+                    body: Vec::new(),
+                };
+            }
         };
         let try_fold = self.try_fold_override(function);
         self.try_fold.replace(try_fold);

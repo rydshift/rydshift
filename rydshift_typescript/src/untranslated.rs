@@ -480,7 +480,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// A function's parameters, each where it is declared, and what it gives, at the function.
     fn reject_signature(&self, function: &Function) {
-        if let Code::Body { params, .. } = &function.code {
+        if let Code::Body { params, .. } | Code::Declared { params, .. } = &function.code {
             for param in params {
                 if let Some(family) = untranslated_in(&param.ty) {
                     self.error(param.span, family.message());

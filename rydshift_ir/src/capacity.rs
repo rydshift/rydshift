@@ -43,7 +43,7 @@ impl StringCapacity {
 }
 
 /// What the code of some crates reads of the capacities a string's can reach.
-#[derive(Clone, Copy, Default, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Default, Debug)]
 pub struct CapacityReads {
     /// A call of `String::capacity`.
     string: bool,
@@ -61,6 +61,15 @@ impl CapacityReads {
             module_expressions(module, &mut |expression| reads.note(expression));
         }
         reads
+    }
+
+    /// What the code of `self`'s crates and of `other`'s reads.
+    pub const fn with(self, other: Self) -> Self {
+        Self {
+            string: self.string || other.string,
+            string_buffer: self.string_buffer || other.string_buffer,
+            buffers: self.buffers || other.buffers,
+        }
     }
 
     /// Whether a string's capacity can be read: a byte vector's capacity can be one only where a

@@ -126,9 +126,13 @@ the text of `rydshift_island`'s sources.
     `rydshift_kotlin/` and `rydshift_csharp/` are the smallest plugins there are: each answers
     its capabilities (no need expressed, no islands hosted, no platform called) and refuses
     every crate, island and package it is asked for, until its back end is written.
-  - `src/link.rs`: what a crate hands the crates that link it: its modules and items, where
+  - `src/link/`: what a crate hands the crates that link it: its modules and items, where
     its spans are, the key of each item (rustc's hash of its path), what cannot be
-    translated in it, where its generated code is and how its island is built.
+    translated in it, where its generated code is and how its island is built. `held.rs` keeps
+    its functions' bodies in a file of their own, each file sharing its proofs within itself:
+    a crate that links it reads each function as `Code::Declared`, and reads the summaries the
+    library carries (`reach::units`, `CapacityReads`, `isolation::digests`) in place of the
+    bodies; only the generation of the crate itself reads them (`Holding::Bodies`).
   - `src/translation/`: the translation decisions a build configures, read once into typed
     `Settings`.
 

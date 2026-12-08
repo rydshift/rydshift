@@ -56,8 +56,9 @@ impl<'ir> SwiftCodegen<'ir> {
             let Some(default) = &method.default else {
                 continue;
             };
-            if !matches!(default.code, Code::Body { .. }) {
-                continue;
+            match default.code {
+                Code::Body { .. } | Code::Declared { .. } => {}
+                Code::Island(_) => continue,
             }
             let needs = self.needed_layouts(default.symbol);
             let Some(name) = self.symbol_name(method.symbol) else {
@@ -95,12 +96,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 .cloned()
                 .collect();
             let consts = self.const_argument_values(&trait_consts, place)?;
-            let Some(own) = own_bound(trait_item) else {
+            let Some(own_index) = own_bound(trait_item) else {
                 self.error(place, "rydshift: a trait without its bound of `Self`");
                 return None;
             };
-            let requirement =
-                self.trait_scoped(trait_item, own, || self.requirement(method, trait_item))?;
+            let requirement = self.trait_scoped(trait_item, own_index, || {
+                self.requirement(method, trait_item)
+            })?;
             let Declaration::Function(mut requirement) = requirement else {
                 self.error(
                     place,
@@ -192,17 +194,11 @@ impl<'ir> SwiftCodegen<'ir> {
             // A call of the method on the impl's type is given the type the default gives, as
             // an impl's own method is beside the member that meets its requirement.
             if erases_output(trait_item, method) {
-                let written = own_bound(trait_item).and_then(|bound| {
-                    self.trait_scoped(trait_item, bound, || {
-                        self.function(default, super::Member::TraitDefault(trait_item))
-                    })
-                });
-                let Some(Declaration::Function(written)) = written else {
-                    self.error(place, "rydshift: a default of a trait that is no function");
-                    return None;
-                };
+                let output = self.trait_scoped(trait_item, own_index, || {
+                    self.member_output(default, super::Member::TraitDefault(trait_item))
+                })?;
                 let mut given = requirement.clone();
-                given.output = written.output;
+                given.output = output;
                 members.push(Declaration::Function(given));
             }
             members.push(Declaration::Function(requirement));

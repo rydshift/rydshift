@@ -165,7 +165,8 @@ pub enum FunctionKind {
 }
 
 /// What a function is made of: a body to translate, or an export of an island to reach.
-#[derive(serde::Serialize, serde::Deserialize, Debug)]
+/// Serialized as `link/held.rs` writes it.
+#[derive(Debug)]
 pub enum Code {
     /// The parameters bind locals of the body.
     Body {
@@ -173,6 +174,12 @@ pub enum Code {
         body: Box<Body>,
     },
     Island(Island),
+    /// A function of a crate linked as its declarations, whose body only the generation of its
+    /// own crate holds: its parameters, and the proofs `Body::erased` gives of its body.
+    Declared {
+        params: Vec<Param>,
+        erased: Vec<Proof>,
+    },
 }
 
 impl Function {
@@ -180,7 +187,7 @@ impl Function {
     /// outside needs of its parameters, and all it needs.
     pub fn parameter_types(&self) -> Vec<Cow<'_, Type>> {
         match &self.code {
-            Code::Body { params, .. } => params
+            Code::Body { params, .. } | Code::Declared { params, .. } => params
                 .iter()
                 .map(|param| Cow::Borrowed(&param.ty))
                 .collect(),

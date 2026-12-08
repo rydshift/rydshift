@@ -15,8 +15,11 @@ use crate::references::{References, function_symbols, item_symbols};
 use crate::symbol::{SymbolId, SymbolTable};
 use crate::types::Type;
 
+mod digests;
 mod requirements;
 
+use digests::Known;
+pub use digests::{BodyDigest, digests};
 use requirements::{conforms_itself, requirement_nodes};
 
 /// What runs on the main actor, of a crate and the crates it links.
@@ -38,9 +41,9 @@ pub struct MainActorItems {
 
 impl MainActorItems {
     pub fn of(krate: &Crate) -> MainActorItems {
-        let bound = bound_types(krate);
-        let nodes = nodes(krate, &bound);
-        settle(&nodes, bound)
+        let known = Known::of(krate);
+        let nodes = nodes(krate, &known);
+        settle(&nodes, known.bound)
     }
 
     /// Whether the function, method, default or constant made at each read `symbol` runs on the
@@ -262,35 +265,9 @@ fn field_types(adt: &Adt) -> impl Iterator<Item = &Type> {
         .map(|field| &field.ty)
 }
 
-/// The structs and enums whose values are bound to the main thread by what their fields hold.
-fn bound_types(krate: &Crate) -> BTreeSet<SymbolId> {
-    let adts: Vec<&Adt> = items(krate)
-        .filter_map(|item| {
-            if let Item::Adt(adt) = item {
-                Some(adt)
-            } else {
-                None
-            }
-        })
-        .collect();
-    let mut bound = BTreeSet::new();
-    loop {
-        let mut grew = false;
-        for adt in &adts {
-            if !bound.contains(&adt.symbol)
-                && field_types(adt).any(|ty| holds(ty, Held::Bound, &bound))
-            {
-                grew |= bound.insert(adt.symbol);
-            }
-        }
-        if !grew {
-            return bound;
-        }
-    }
-}
-
 /// Every node of `krate`'s items and its links'.
-fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
+fn nodes<'ir>(krate: &'ir Crate, known: &Known<'ir>) -> Vec<Node<'ir>> {
+    let bound = &known.bound;
     let traits: Vec<&Trait> = items(krate)
         .filter_map(|item| {
             if let Item::Trait(trait_item) = item {
@@ -303,7 +280,7 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
     let mut nodes = Vec::new();
     for item in items(krate) {
         match item {
-            Item::Function(function) => nodes.push(function_node(function, None, bound)),
+            Item::Function(function) => nodes.push(function_node(function, None, known)),
             Item::Trait(trait_item) => {
                 nodes.extend(requirement_nodes(krate, trait_item, bound));
                 nodes.extend(
@@ -311,7 +288,7 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
                         .methods
                         .iter()
                         .filter_map(|method| method.default.as_ref())
-                        .map(|default| function_node(default, None, bound)),
+                        .map(|default| function_node(default, None, known)),
                 );
             }
             Item::Impl(implementation) => {
@@ -320,7 +297,7 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
                     &traits,
                     item,
                     implementation,
-                    bound,
+                    known,
                     &mut nodes,
                 );
             }
@@ -345,8 +322,12 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
 fn function_node<'ir>(
     function: &'ir Function,
     conformance: Option<SymbolId>,
-    bound: &BTreeSet<SymbolId>,
+    known: &Known<'ir>,
 ) -> Node<'ir> {
+    if let Some(node) = known.declared(function, NodeKind::Function { conformance }) {
+        return node;
+    }
+    let bound = &known.bound;
     let mut named = Named::default();
     function_symbols(function, &mut named);
     let held = |ty: &Type| holds(ty, Held::Bound, bound);
@@ -357,6 +338,7 @@ fn function_node<'ir>(
             .chain(body.locals.iter().map(|local| &local.ty))
             .any(held),
         Code::Island(island) => island.params.iter().any(|param| held(&param.ty)),
+        Code::Declared { params, .. } => params.iter().map(|param| &param.ty).any(held),
     };
     Node {
         symbol: function.symbol,
@@ -375,7 +357,7 @@ fn impl_nodes<'ir>(
     traits: &[&Trait],
     item: &Item,
     implementation: &'ir Impl,
-    bound: &BTreeSet<SymbolId>,
+    known: &Known<'ir>,
     nodes: &mut Vec<Node<'ir>>,
 ) {
     let Some(trait_ref) = &implementation.trait_ref else {
@@ -383,7 +365,7 @@ fn impl_nodes<'ir>(
             implementation
                 .functions
                 .iter()
-                .map(|function| function_node(function, None, bound)),
+                .map(|function| function_node(function, None, known)),
         );
         return;
     };
@@ -408,7 +390,7 @@ fn impl_nodes<'ir>(
         implementation
             .functions
             .iter()
-            .map(|function| function_node(function, conformance, bound)),
+            .map(|function| function_node(function, conformance, known)),
     );
     if direct {
         return;
@@ -433,6 +415,9 @@ fn impl_nodes<'ir>(
         .collect();
     let mut named = Named::default();
     item_symbols(item, &mut named);
+    let (declared, asked) = known.declared_names(&implementation.functions);
+    named.symbols.extend(declared);
+    named.asked.extend(asked);
     for proof in implementation.trait_bounds.iter().flatten() {
         proofs_symbols(std::slice::from_ref(proof), &mut named);
     }

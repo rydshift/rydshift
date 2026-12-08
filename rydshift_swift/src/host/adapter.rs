@@ -142,6 +142,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 Code::Body { params, body } => {
                     (body, params.iter().map(|param| &param.ty).collect())
                 }
+                Code::Declared { .. } => {
+                    self.error(place, "rydshift: a function of a linked crate declared without its body; this is a bug in rydshift");
+                    return None;
+                }
                 Code::Island(island) => {
                     empty = Body::empty(place);
                     (

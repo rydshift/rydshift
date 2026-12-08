@@ -73,8 +73,8 @@ and a program imports only one that shares it. Each decision's strategies are a 
 table, the driver's in `translation/strategy.rs` and a back end's beside it.
 
 Whether a program reads a `String`'s capacity is no setting: it is what its code does. Each
-crate of the package decides it from its own code and the crates it links (`CapacityReads`,
-in `Resolved::generate`) and says so in its reach; where the package's binary reads it and its
+crate of the package decides it from its own code and what the crates it links say their code
+reads (`CapacityReads`, in `Resolved::generate`) and says so in its reach; where the package's binary reads it and its
 library, analysed first, could not see that, the build analyses the package's crates again
 with `RYDSHIFT_STRING_CAPACITY` set, and generates the dependencies deciding it alike
 (`driver/build.rs`, `driver/dependencies.rs`).
@@ -185,10 +185,16 @@ finds a module's file by the layout the back end describes (`rydshift_ir`'s
 
 An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
 index in it. Each crate's session writes its resolved IR under the build's target directory
-(`RYDSHIFT_LINKS`, a file per crate key), and the session of each crate that depends on it,
-which cargo runs after it, links every such file of the crates it depends on: their items
-keep their ids and are found by their keys, their modules are `Crate.linked`, named as each
-names them and never generated again, and the crate imports them from where each is generated.
+(`RYDSHIFT_LINKS`, two files per crate key: its declarations, and its functions' bodies), and the
+session of each crate that depends on it, which cargo runs after it, links the declarations of
+the crates it depends on: their items keep their ids and are found by their keys, their modules
+are `Crate.linked`, named as each names them and never generated again, and the crate imports
+them from where each is generated. A linked crate's functions are `Code::Declared`, their
+parameters without their bodies; what the crate that links them reads of those bodies crosses as
+summaries the library writes: the reach units of its modules, what its code reads of capacities
+and what each body says of the main actor. Only the generation of a dependency after the build
+reads its bodies (`link::Holding`), so a session holds the IR of its own crate whole and of the
+crates it links as declarations.
 A binary links its package's library this way. Whatever decides between translated code and
 the standard library's asks `Resolver::is_user`, never `is_local`.
 

@@ -46,13 +46,10 @@ fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
 pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut Expression)) {
     match &mut function.code {
         Code::Body { params, body } => {
-            for param in params {
-                if let Some(pattern) = &mut param.pattern {
-                    pattern_expressions(pattern, visit);
-                }
-            }
+            params_expressions(params, visit);
             expression(&mut body.value, visit);
         }
+        Code::Declared { params, .. } => params_expressions(params, visit),
         Code::Island(island) => {
             if let Some(proxied) = &mut island.proxied {
                 expression(&mut proxied.body.value, visit);
@@ -60,6 +57,14 @@ pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut 
                     expression(&mut method.call, visit);
                 }
             }
+        }
+    }
+}
+
+fn params_expressions(params: &mut [crate::item::Param], visit: &mut dyn FnMut(&mut Expression)) {
+    for param in params {
+        if let Some(pattern) = &mut param.pattern {
+            pattern_expressions(pattern, visit);
         }
     }
 }
