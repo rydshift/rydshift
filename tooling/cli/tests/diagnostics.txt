@@ -1333,3 +1333,9 @@ internal: rydshift: the payloads of `io::Error` cross without the standard libra
 internal: rydshift: the payload of an `io::Error` is a type the crate does not name
 internal: rydshift: the payload of an `io::Error` without its `Error` proof
 internal: rydshift: the payload of an `io::Error` without the layout of the error it boxes
+internal: rydshift: the interface of the associated types an impl gives was not named; this is a bug in rydshift
+internal: rydshift: the associated types of an associated type this impl gives are not known; this is a bug in rydshift
+internal: rydshift: the associated types of a bound's associated types are not known where its record is named; this is a bug in rydshift
+internal: rydshift: the associated types of an impl's bounds' associated types are not known where its record is made; this is a bug in rydshift
+internal: rydshift: the associated types of a default method's bounds' associated types are not known where the impl calls it; this is a bug in rydshift
+internal: rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift

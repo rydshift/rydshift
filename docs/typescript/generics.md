@@ -51,6 +51,27 @@ of a type the scope knows, or by a trait argument it knows, is told apart as a p
 type: an impl's record of `Self::Output: Mode` projects what the impl fixes `Output` at, and so
 does `G: Parser<Self::Output>`.
 
+A record holds the records of the bounds its trait declares on its associated types, whose
+projections are those of a projection in turn, and a trait may bound its associated types by
+itself, as ndarray's `Dimension` bounds `Smaller` and `Larger`: written as parameters of the
+record, they would multiply with every bound followed and never end. Each associated type of a
+trait or of one of its supertraits, with a bound it is declared with whose trait has associated
+types of its own, is a nested pair of the trait instead (`items/types_objects/`). Beside its record
+types the trait declares `TraitTypes`, a member `A0`, `A1`, ... for each projection its records are
+generic over and a member `N` of `TraitNested`, which has a member `N0`, `N1`, ... holding the
+`Types` of each pair's bound. A record type of a trait with nested pairs is generic over one more
+parameter, of its `Nested`, and so is a function, an impl's factory or a method for each bound of
+its own of such a trait: a projection reached through nested pairs is a path into that parameter,
+`Nested0["N1"]["N"]["N0"]["A0"]`, which TypeScript reads only where a member is named, however
+deep. A pair
+the trait fixes as `Self` or a projection of it is that type's. Each impl of a trait with nested
+pairs declares the interface of what it gives, generic over its type parameters and the `Types` of
+each of its bounds, whose nested members are the interfaces of the impls its proofs select, so a
+chain of impls that reach one another, as `Ix1`'s `Smaller` is `Ix0`, is a chain of names. A call
+hands the nested types of each bound from its proof (`proof_types_object`), and a record type names
+them in a member no record holds, `"#nested"`, which a call that leaves its type arguments to
+inference infers them from; a record with no factory states its type for that.
+
 Trait-object vtables carry the records of every runtime supertrait transitively, so a standard trait
 such as `Debug` remains directly reachable through multiple user-trait steps, and an `Iterator`
 supertrait can be called or upcast to its runtime iterator. The record of `Any` of a trait object
@@ -88,7 +109,15 @@ calls, an upcast to the function's object is, and generic code that takes a func
 (`expressions/callable_objects.rs`).
 
 Local impl records are declared after item bodies, in dependency order, so an associated-type bound
-record is initialized before a record that embeds it. A bound of an impl that names none of its
+record is initialized before a record that embeds it. Records whose impls reach one another, as
+`Dimension for IxDyn` holds the records of its `DimAdd` supertraits, whose outputs are `IxDyn`'s
+`Dimension` again, have no such order: each a record before it in that order holds is declared
+first by the runtime's `unfilled`, which every record and factory holds without reading, and
+filled by `fill` where it would be declared (`generation.rs`). For that an impl at no type
+parameters of its own writes its supertraits' records into its record from its proofs, rather
+than its factory being handed them, and so has no factory; an associated type's bound the impl
+proves itself at its own types, as `IxDyn`'s `Smaller` is `IxDyn`, is the record being made, read
+by a getter (`items/impl_records/value/extras.rs`). A bound of an impl that names none of its
 parameters, as serde's derive writes `Config: Default` for a container with `#[serde(default)]`,
 is proved where the impl is written, and its record's factory takes no record for it
 (`items/impl_records.rs`). A record that a record it holds refers back to

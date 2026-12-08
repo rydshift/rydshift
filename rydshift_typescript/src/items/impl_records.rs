@@ -18,6 +18,7 @@ use super::super::calls::instantiate::instantiate_type;
 use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Function as JsFunction, Param as JsParam, Visibility};
 use super::super::names::Positional;
+use super::super::runtime::RuntimeValue;
 use super::super::{BoundDictionary, TsCodegen};
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
@@ -38,12 +39,16 @@ impl<'a> TsCodegen<'_, 'a> {
             .clone_from(&implementation.generics.bounds);
         self.bind_impl_projections(implementation, trait_ref);
         let mut statements = self.family_lambdas(implementation);
+        statements.extend(self.impl_types_interface(implementation, trait_ref));
         // Each associated type of its own parameters that the records of its bounds or the type
         // it is for name is a type parameter of the record's factory, as of a generic function.
+        self.types.scope.borrow_mut().clear();
+        self.types.nested.borrow_mut().clear();
         let (before, associated) = self.bind_own_projections(
             &implementation.generics,
             std::iter::once(&implementation.self_ty).chain(trait_ref.types()),
         );
+        self.bind_impl_types(implementation, trait_ref);
         statements.extend(self.within_item(implementation.symbol, || {
             self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
         }));
@@ -223,8 +228,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // nothing for it.
             .filter(|(_, bound)| runtime_bound(bound.trait_id) && bound.mentions_parameters())
             .collect();
+        // An impl at no parameters of its own writes its supertraits' records itself.
         let runtime_supertraits: Vec<_> = trait_item
             .into_iter()
+            .filter(|_| !holds_supertraits(implementation))
             .flat_map(|trait_item| &trait_item.supertraits)
             .filter(|bound| runtime_bound(bound.trait_id))
             .collect();
@@ -257,10 +264,35 @@ impl<'a> TsCodegen<'_, 'a> {
             span,
         )?;
         if !factory {
-            return Some(if self.naming.exports.contains(&implementation.symbol) {
-                self.js.export_const(name, None, value)
+            let exported = self.naming.exports.contains(&implementation.symbol);
+            // A record one written before it holds is declared unfilled before them all.
+            if self
+                .unfilled
+                .reached_early
+                .borrow()
+                .contains(&implementation.symbol)
+            {
+                let unfilled = self.js.call(self.runtime(RuntimeValue::Unfilled), []);
+                let declared = Some(self.record_type(trait_ref));
+                self.unfilled.declarations.borrow_mut().push(if exported {
+                    self.js.export_const(name, declared, unfilled)
+                } else {
+                    self.js.let_decl(name, declared, Some(unfilled), true)
+                });
+                return Some(self.js.expr_stmt(self.js.call(
+                    self.runtime(RuntimeValue::Fill),
+                    [self.js.ident(name), value],
+                )));
+            }
+            // A record of a trait with nested pairs states its type, whose nested types a generic
+            // caller it is handed to infers.
+            let declared = trait_item
+                .is_some_and(|trait_item| !self.trait_types(trait_item).nested.is_empty())
+                .then(|| self.record_type(trait_ref));
+            return Some(if exported {
+                self.js.export_const(name, declared, value)
             } else {
-                self.js.let_decl(name, None, Some(value), true)
+                self.js.let_decl(name, declared, Some(value), true)
             });
         }
 
@@ -346,4 +378,11 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
         )
     }
+}
+
+/// Whether the record of `implementation` holds the records of its trait's supertraits that its
+/// own proofs give, rather than its factory being handed them: an impl at no type parameters of
+/// its own makes the one record wherever it is used.
+pub(crate) fn holds_supertraits(implementation: &Impl) -> bool {
+    implementation.generics.params.is_empty()
 }

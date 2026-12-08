@@ -16,8 +16,9 @@ use super::super::super::runtime::types::RuntimeType;
 impl<'a> TsCodegen<'_, 'a> {
     /// The type arguments a call writes out, of a callee that takes `given` and gives `output`
     /// here: those of its type parameters, then those of the associated types it declares a
-    /// type parameter for, each what the call's own types, which rustc normalizes, show it is.
-    /// A call that cannot show one leaves them all to inference.
+    /// type parameter for, each what the call's own types, which rustc normalizes, show it is, and
+    /// the nested types of each bound that has some, as its proof gives them. A call that cannot
+    /// show one leaves them all to inference.
     pub(crate) fn explicit_type_arguments<'t>(
         &self,
         call: &Call,
@@ -96,6 +97,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(associated) = associated else {
             return Vec::new();
         };
+        let Some(nested) = self.nested_arguments(
+            parent
+                .into_iter()
+                .flat_map(|generics| &generics.bounds)
+                .chain(&function.generics.bounds),
+            |bound| bound.map_types(instantiated),
+            &call.proofs,
+        ) else {
+            return Vec::new();
+        };
         // An object with a function supertrait is handed as the function it holds.
         let handed =
             self.callable_object_arguments(&call.type_arguments, parent, &function.generics);
@@ -115,6 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             })
             .chain(associated)
+            .chain(nested)
             .collect()
     }
 }
@@ -146,7 +158,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// What a call hands the parameter that stands for `key`, which the types it is handed do not
     /// show: what the impls `proofs` prove give it, where that names no projection left.
     pub(crate) fn proved_argument(&self, key: &Type, proofs: &[Proof]) -> Option<Type> {
-        let proved = self.proved(key, proofs);
+        // What no proof shows, at types that select an impl, is what that impl gives.
+        let proved = self.concrete_projections(&self.proved(key, proofs));
         let mut left = Vec::new();
         collect_projections(&proved, &mut left);
         left.retain(|projection| {

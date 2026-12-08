@@ -1,5 +1,6 @@
 //! Each item of a module generated, and the expressions, types, patterns and statements of its bodies compiled.
 
+use std::cell::RefCell;
 use std::collections::HashSet;
 
 use super::TsCodegen;
@@ -10,7 +11,16 @@ use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::{Constant, Function, Impl, Item, Trait, TypeAlias};
 use rydshift_ir::pattern::Pattern;
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
+
+/// The records of impls a record written before them holds, declared unfilled before every
+/// record and filled where they are written.
+#[derive(Default)]
+pub(crate) struct Unfilled<'a> {
+    pub(crate) reached_early: RefCell<HashSet<SymbolId>>,
+    pub(crate) declarations: RefCell<Vec<Statement<'a>>>,
+}
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Every item of the module that is transpiled, in order.
@@ -22,12 +32,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .filter(|item| self.items.includes(item.symbol()))
             .map(|item| self.generate_item(item))
             .collect();
-        generated.extend(
-            ordered_implementations(self.module)
-                .into_iter()
-                .filter(|implementation| self.items.includes(implementation.symbol))
-                .map(|implementation| self.generate_impl_record(implementation)),
-        );
+        let (ordered, reached_early) = ordered_implementations(self.module);
+        *self.unfilled.reached_early.borrow_mut() = reached_early;
+        let records: Vec<_> = ordered
+            .into_iter()
+            .filter(|implementation| self.items.includes(implementation.symbol))
+            .map(|implementation| self.generate_impl_record(implementation))
+            .collect();
+        generated.push(self.unfilled.declarations.take());
+        generated.extend(records);
         generated
     }
 
@@ -144,8 +157,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 }
 
-/// Implementations in dependency order, so a record exists before another record embeds it.
-fn ordered_implementations(module: &rydshift_ir::Module) -> Vec<&Impl> {
+/// Implementations in dependency order, so a record exists before another record embeds it, and
+/// those a record before them embeds, as records whose impls reach one another do.
+fn ordered_implementations(module: &rydshift_ir::Module) -> (Vec<&Impl>, HashSet<SymbolId>) {
     let implementations: Vec<_> = module
         .items
         .iter()
@@ -158,29 +172,33 @@ fn ordered_implementations(module: &rydshift_ir::Module) -> Vec<&Impl> {
             | Item::Trait(_) => None,
         })
         .collect();
-    let mut ordered = Vec::new();
-    let mut visiting = HashSet::new();
-    let mut complete = std::collections::HashSet::new();
+    let mut walk = Walk::default();
     for implementation in &implementations {
-        visit_implementation(
-            implementation,
-            &implementations,
-            &mut visiting,
-            &mut complete,
-            &mut ordered,
-        );
+        visit_implementation(implementation, &implementations, &mut walk);
     }
-    ordered
+    (walk.ordered, walk.early)
+}
+
+/// The walk of impls in dependency order.
+#[derive(Default)]
+struct Walk<'ir> {
+    visiting: HashSet<SymbolId>,
+    complete: HashSet<SymbolId>,
+    ordered: Vec<&'ir Impl>,
+    /// Each impl a dependency of an impl being visited reaches again, written after it.
+    early: HashSet<SymbolId>,
 }
 
 fn visit_implementation<'ir>(
     implementation: &'ir Impl,
     implementations: &[&'ir Impl],
-    visiting: &mut std::collections::HashSet<rydshift_ir::symbol::SymbolId>,
-    complete: &mut std::collections::HashSet<rydshift_ir::symbol::SymbolId>,
-    ordered: &mut Vec<&'ir Impl>,
+    walk: &mut Walk<'ir>,
 ) {
-    if complete.contains(&implementation.symbol) || !visiting.insert(implementation.symbol) {
+    if walk.complete.contains(&implementation.symbol) {
+        return;
+    }
+    if !walk.visiting.insert(implementation.symbol) {
+        walk.early.insert(implementation.symbol);
         return;
     }
     let mut dependencies = Vec::new();
@@ -202,26 +220,22 @@ fn visit_implementation<'ir>(
             .iter()
             .find(|candidate| candidate.symbol == dependency)
         {
-            visit_implementation(required, implementations, visiting, complete, ordered);
+            visit_implementation(required, implementations, walk);
         }
     }
-    visiting.remove(&implementation.symbol);
-    if complete.insert(implementation.symbol) {
-        ordered.push(implementation);
+    walk.visiting.remove(&implementation.symbol);
+    if walk.complete.insert(implementation.symbol) {
+        walk.ordered.push(implementation);
     }
 }
 
-fn proof_dependencies(proof: &Proof, dependencies: &mut Vec<rydshift_ir::symbol::SymbolId>) {
+fn proof_dependencies(proof: &Proof, dependencies: &mut Vec<SymbolId>) {
     proof_impls(proof, dependencies, &mut HashSet::new());
 }
 
 /// The impls `proof` selects past the proofs `met` holds the places of: a proof met again inside
 /// the proofs of other bounds is the same proof, whose impls are already there.
-fn proof_impls(
-    proof: &Proof,
-    dependencies: &mut Vec<rydshift_ir::symbol::SymbolId>,
-    met: &mut HashSet<usize>,
-) {
+fn proof_impls(proof: &Proof, dependencies: &mut Vec<SymbolId>, met: &mut HashSet<usize>) {
     if !met.insert(proof.place()) {
         return;
     }

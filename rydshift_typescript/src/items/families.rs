@@ -16,6 +16,7 @@ use super::super::TsCodegen;
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::TypeParam;
 use super::super::names::Positional;
+use super::super::naming::records::RecordForm;
 use super::super::runtime::types::RuntimeType;
 use super::projections::collect_projections;
 
@@ -121,6 +122,20 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The type parameter `name` declares, of the associated types the item it is of names: a
     /// `TypeLambda` where it stands for a type generic over types of its own.
     pub(crate) fn associated_type_param(&self, name: &str) -> TypeParam<'a> {
+        let nested = self
+            .types
+            .nested
+            .borrow()
+            .iter()
+            .find(|(_, named)| named == name)
+            .map(|(bound, _)| bound.trait_id);
+        if let Some(trait_id) = nested {
+            return TypeParam {
+                name: name.to_owned(),
+                constraint: Some(self.trait_interface(trait_id, RecordForm::Nested)),
+                default: Some(self.trait_interface(trait_id, RecordForm::Nested)),
+            };
+        }
         let applied = self
             .applied_names
             .borrow()
@@ -423,7 +438,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     &named,
                     true,
                     type_params(),
-                    &self.runtime_type_name(RuntimeType::TypeLambda),
+                    Some(&self.runtime_type_name(RuntimeType::TypeLambda)),
                     vec![self.js.property_signature(TARGET, target, true)],
                 )
             })

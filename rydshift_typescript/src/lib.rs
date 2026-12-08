@@ -47,7 +47,8 @@ use island::{has_island, island_loader};
 use js::Js;
 use kernels::KernelUse;
 use names::NameScope;
-use naming::{Naming, RecordForm};
+use naming::Naming;
+use naming::records::RecordForm;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use paths::module_file;
@@ -217,6 +218,10 @@ pub struct TsCodegen<'ir, 'a> {
     lambda_imports: RefCell<BTreeMap<(SymbolId, String), String>>,
     /// The projections each trait's record types are generic over, after its parameters.
     record_parameters: RefCell<HashMap<SymbolId, std::rc::Rc<Vec<Type>>>>,
+    /// The objects of the associated types of traits and bounds (`items/types_objects`).
+    types: items::types_objects::TypesState,
+    /// The records declared unfilled before every record (`generation.rs`).
+    unfilled: generation::Unfilled<'a>,
     /// The traits whose record types are being written out at a bound, outermost first, inside
     /// which a record of one of them again is named.
     written_out_records: RefCell<Vec<SymbolId>>,
@@ -384,6 +389,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             record_imports: RefCell::default(),
             lambda_imports: RefCell::default(),
             record_parameters: RefCell::default(),
+            types: items::types_objects::TypesState::default(),
+            unfilled: generation::Unfilled::default(),
             written_out_records: RefCell::default(),
             island_local: RefCell::default(),
             linked_islands: RefCell::default(),
@@ -481,16 +488,5 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn rejected(&self, span: SpanId, message: impl Into<String>) -> JsExpression<'a> {
         self.error(span, message);
         self.js.undefined()
-    }
-
-    fn generic_parameter(&self, id: &GenericParamId) -> String {
-        if let Some(name) = self.renamed_parameters.borrow().get(id) {
-            return name.clone();
-        }
-        naming::generic_parameter(id, self.naming.scopes.get(&self.module.id))
-    }
-
-    fn const_parameter(&self, id: &GenericParamId) -> String {
-        naming::const_parameter(id, self.naming.scopes.get(&self.module.id))
     }
 }

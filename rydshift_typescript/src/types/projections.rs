@@ -123,6 +123,12 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A type generic over types of its own that an impl in scope gives a value.
             None if let Some(value) = self.family_value(ty) => self.compile_type(&value),
+            // A projection at types that select an impl of the crate's, as that impl gives it.
+            None if let Some(value) = self.selected_projection(ty) => self.compile_type(&value),
+            // A projection the object of another's types holds, read from it.
+            None if let Some(value) = self.projection_through_types(ty) => {
+                self.type_value_type(&value)
+            }
             None => {
                 let name = self
                     .projection_names

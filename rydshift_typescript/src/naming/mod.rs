@@ -13,10 +13,14 @@ use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind, Module};
 
+pub(crate) mod records;
+
+use super::TsCodegen;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::AdtField;
 use super::runtime::types::RuntimeType;
+use records::RecordNames;
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {
@@ -148,31 +152,9 @@ pub(super) struct Naming {
     pub(super) promised: HashMap<SymbolId, String>,
     /// The names of each trait's record types, which its module declares and exports with it.
     pub(super) records: HashMap<SymbolId, RecordNames>,
-}
-
-/// The names of a trait's record types: of every record of it, and of the part of one a trait
-/// object calls through, which a trait whose objects can be made declares.
-pub(super) struct RecordNames {
-    record: String,
-    object: String,
-}
-
-/// Which of a trait's record types is meant.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-pub(super) enum RecordForm {
-    /// Every record of the trait.
-    Record,
-    /// What a trait object of it calls through: the record without its generic methods.
-    Object,
-}
-
-impl RecordNames {
-    pub(super) fn get(&self, form: RecordForm) -> &str {
-        match form {
-            RecordForm::Record => &self.record,
-            RecordForm::Object => &self.object,
-        }
-    }
+    /// The name of the interface of the associated types each trait impl gives, which its module
+    /// declares and exports where the trait's records name the associated types of nested ones.
+    pub(super) impl_types: HashMap<SymbolId, String>,
 }
 
 pub(super) struct ItemName {
@@ -192,6 +174,7 @@ impl Naming {
             runtime_aliases: HashMap::new(),
             promised: HashMap::new(),
             records: HashMap::new(),
+            impl_types: HashMap::new(),
         };
         let runtime = runtime_names();
         for module in modules.iter().copied() {
@@ -330,11 +313,21 @@ impl Naming {
                 if let Item::Trait(trait_item) = item
                     && let Some(symbol) = krate.symbols.get(trait_item.symbol)
                 {
-                    let record = scope.fresh(&format!("{}Record", symbol.name));
-                    let object = scope.fresh(&format!("{}ObjectRecord", symbol.name));
                     naming
                         .records
-                        .insert(trait_item.symbol, RecordNames { record, object });
+                        .insert(trait_item.symbol, RecordNames::fresh(scope, &symbol.name));
+                }
+            }
+            for item in &module.items {
+                if let Item::Impl(implementation) = item
+                    && implementation.trait_ref.is_some()
+                    && let Some(binding) = naming
+                        .symbols
+                        .get(&implementation.symbol)
+                        .map(|name| format!("{}Types", name.binding))
+                {
+                    let types = scope.fresh(&binding);
+                    naming.impl_types.insert(implementation.symbol, types);
                 }
             }
         }
@@ -466,4 +459,19 @@ impl Naming {
 /// crate and gives a future of the runtime's.
 fn promises(function: &Function) -> bool {
     function.reachable && matches!(function.output, Type::Std(StdType::Future, _))
+}
+
+impl TsCodegen<'_, '_> {
+    /// The name of the type parameter `id` in the module being written.
+    pub(crate) fn generic_parameter(&self, id: &GenericParamId) -> String {
+        if let Some(name) = self.renamed_parameters.borrow().get(id) {
+            return name.clone();
+        }
+        generic_parameter(id, self.naming.scopes.get(&self.module.id))
+    }
+
+    /// The name of the const parameter `id` in the module being written.
+    pub(crate) fn const_parameter(&self, id: &GenericParamId) -> String {
+        const_parameter(id, self.naming.scopes.get(&self.module.id))
+    }
 }

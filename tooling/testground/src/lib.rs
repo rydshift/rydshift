@@ -75,6 +75,7 @@ pub mod bounded_adapters;
 pub mod bounded_records;
 pub mod bounded_std_impls;
 pub mod bounded_std_values;
+pub mod broadcast_dimensions;
 pub mod buffered;
 pub mod c_text;
 pub mod callable_objects;

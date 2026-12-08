@@ -4,8 +4,8 @@
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use oxc_span::SPAN;
-use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -15,6 +15,7 @@ use crate::calls::records::knots::refers_back;
 use crate::calls::records::members::runtime_bound;
 use crate::calls::records::supertraits::is_own_record;
 use crate::drops::carries_associated_glue;
+use crate::items::impl_records::holds_supertraits;
 use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
@@ -130,15 +131,32 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 {
                     continue;
                 }
+                // A bound the impl proves itself at its own types, as `IxDyn`'s `Smaller` is
+                // `IxDyn`, is the record being made, read once it is made.
+                if matches!(proof.source, ProofSource::Local(symbol) if symbol == implementation.symbol)
+                    && own_arguments(implementation, proof)
+                    && own.is_empty()
+                {
+                    getters.push((
+                        self.associated_bound_member_name(&associated.id, bound_index)?,
+                        self.record_type(&proof.trait_ref),
+                        self.js.ident(record_name),
+                    ));
+                    continue;
+                }
                 let mut record = self.trait_record(proof, span)?;
                 let mut ty = self.record_type(&proof.trait_ref);
                 let from = proof.trait_ref.trait_id;
+                // The record of an impl of the crate's holds its supertraits' already, and may be
+                // one not yet filled, which a spread would read.
+                let local = matches!(proof.source, ProofSource::Local(_));
                 let supertraits: Vec<_> = proof
                     .supertraits
                     .iter()
                     .enumerate()
                     .filter(|(_, nested)| {
-                        runtime_bound(nested.trait_ref.trait_id)
+                        !local
+                            && runtime_bound(nested.trait_ref.trait_id)
                             && !is_own_record(from, nested.trait_ref.trait_id)
                     })
                     .collect();
@@ -241,10 +259,32 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .is_some_and(|supertrait| runtime_bound(supertrait.trait_id))
             });
         for (place, (declaration, index)) in declared.enumerate() {
-            properties.push((
-                self.supertrait_member_at(declaration, index, span)?,
-                self.js.ident(&Positional::Supertrait.name(place)),
-            ));
+            let record = if holds_supertraits(implementation) {
+                // The proof of the bound the supertrait is, among those the trait declares.
+                let proof = declaration
+                    .supertraits
+                    .get(index)
+                    .and_then(|supertrait| {
+                        declaration
+                            .generics
+                            .bounds
+                            .iter()
+                            .position(|bound| bound == supertrait)
+                    })
+                    .and_then(|position| implementation.trait_bounds.get(position))
+                    .and_then(Option::as_ref);
+                let Some(proof) = proof else {
+                    self.error(
+                        span,
+                        "rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift",
+                    );
+                    return None;
+                };
+                self.trait_record(proof, span)?
+            } else {
+                self.js.ident(&Positional::Supertrait.name(place))
+            };
+            properties.push((self.supertrait_member_at(declaration, index, span)?, record));
         }
         if trait_ref.trait_id == TraitId::Std(StdTrait::Copy) {
             properties.push((
@@ -428,4 +468,20 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             glue.unwrap_or_else(|| self.js.undefined()),
         )
     }
+}
+
+/// Whether `proof`, of an impl, is at that impl's own type parameters.
+fn own_arguments(implementation: &Impl, proof: &Proof) -> bool {
+    let own: Vec<&GenericParamId> = implementation
+        .generics
+        .params
+        .iter()
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+        .map(|param| &param.id)
+        .collect();
+    own.len() == proof.type_arguments.len()
+        && own
+            .iter()
+            .zip(&proof.type_arguments)
+            .all(|(param, argument)| matches!(argument, Type::Parameter(held) if held == *param))
 }

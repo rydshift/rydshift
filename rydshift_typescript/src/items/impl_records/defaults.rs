@@ -306,6 +306,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 given.unwrap_or_else(|| substitute_trait_type(&projection, declaration, trait_ref));
             type_arguments.push(self.compile_type(&given));
         }
+        // Then the nested types of each of its bounds that has some, as the impl's scope holds
+        // them.
+        match self.nested_arguments(
+            declaration
+                .generics
+                .bounds
+                .iter()
+                .chain(&default.generics.bounds),
+            |bound| substitute_trait_ref(bound, declaration, trait_ref),
+            &[],
+        ) {
+            Some(nested) => type_arguments.extend(nested),
+            None => self.error(
+                span,
+                "rydshift: the associated types of a default method's bounds' associated types are not known where the impl calls it; this is a bug in rydshift",
+            ),
+        }
         let call = self
             .js
             .call_typed(self.symbol(default.symbol, span), type_arguments, arguments);

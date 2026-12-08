@@ -41,7 +41,6 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::runtime::records::{HasherForwarding, RefRecordMethod};
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use members::runtime_bound;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record `bound` proves. It is the program's own wherever it is handed, so its members
@@ -188,78 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ProofSource::Vtable { ref supertraits } => {
                 return self.vtable_record(bound, supertraits, span);
             }
-            ProofSource::Local(symbol) => {
-                let mut arguments: Vec<_> = bound
-                    .const_arguments
-                    .iter()
-                    .map(|argument| self.const_argument(argument, span))
-                    .collect();
-                for proof in bound
-                    .nested
-                    .iter()
-                    .filter(|proof| runtime_bound(proof.trait_ref.trait_id))
-                {
-                    arguments.push(self.trait_record(proof, span)?);
-                }
-                if matches!(bound.trait_ref.trait_id, TraitId::User(_)) {
-                    for proof in bound
-                        .supertraits
-                        .iter()
-                        .filter(|proof| runtime_bound(proof.trait_ref.trait_id))
-                    {
-                        arguments.push(self.trait_record(proof, span)?);
-                    }
-                }
-                arguments.extend(self.site_layouts(bound.layouts, span));
-                arguments.extend(self.site_codecs(bound.layouts, span));
-                if let Some(implementation) = self.index.implementation_of(symbol) {
-                    arguments.extend(self.glue_arguments(
-                        None,
-                        &implementation.generics,
-                        &bound.type_arguments,
-                    ));
-                }
-                let record = self.symbol(symbol, span);
-                let factory = !bound.type_arguments.is_empty() || !arguments.is_empty();
-                // A factory that declares the associated types its bounds name leaves its type
-                // arguments to be inferred, as a generic function's call does.
-                let inferred = self
-                    .index
-                    .implementation_of(symbol)
-                    .is_some_and(|implementation| {
-                        !self
-                            .bound_projections(None, &implementation.generics)
-                            .is_empty()
-                    });
-                return Some(if !factory {
-                    record
-                } else if inferred {
-                    match self.factory_type_arguments(symbol, bound) {
-                        Some(types) => self.js.call_typed(record, types, arguments),
-                        None => self.js.call(record, arguments),
-                    }
-                } else {
-                    // After its own type arguments, the types of the associated types the type it
-                    // is for names, which its factory declares.
-                    let projected = self
-                        .index
-                        .implementation_of(symbol)
-                        .map(|implementation| {
-                            self.factory_projections(implementation, &bound.trait_ref.self_ty)
-                        })
-                        .unwrap_or_default();
-                    self.js.call_typed(
-                        record,
-                        bound
-                            .type_arguments
-                            .iter()
-                            .chain(&projected)
-                            .map(|ty| self.compile_type(ty))
-                            .collect(),
-                        arguments,
-                    )
-                });
-            }
+            ProofSource::Local(symbol) => return self.local_record(symbol, bound, span),
             ProofSource::Standard
             | ProofSource::Builtin
             | ProofSource::TypeName(_)

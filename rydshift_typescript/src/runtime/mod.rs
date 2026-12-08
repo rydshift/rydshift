@@ -58,6 +58,8 @@ runtime_names! {
         Closure => "Closure",
         Format => "format",
         Knot => "knot",
+        Unfilled => "unfilled",
+        Fill => "fill",
         Print => "print",
         Eprint => "eprint",
         Io => "Io",

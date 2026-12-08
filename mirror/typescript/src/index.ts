@@ -15,6 +15,7 @@ export {
   Destructor,
   Dyn,
   fieldRef,
+  fill,
   indexRef,
   isRef,
   knot,
@@ -31,6 +32,7 @@ export {
   Tuple,
   TypeId,
   Unit,
+  unfilled,
   Unwind,
   unwinding,
 } from "./lang/index.ts";

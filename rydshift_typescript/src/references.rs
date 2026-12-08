@@ -5,7 +5,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::TsCodegen;
-use super::naming::RecordForm;
+use super::naming::records::RecordForm;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The key a field of the type `adt` has in the object that is a value of the type.

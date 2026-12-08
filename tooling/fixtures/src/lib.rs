@@ -297,6 +297,7 @@ pub mod operand_order;
 pub mod temporary_drops;
 
 // RefCell guards release their borrow where they are dropped
+pub mod recursive_dimensions;
 pub mod refcell_guards;
 
 // Boxes: recursive types, values through them, clones, forwarded impls and drops

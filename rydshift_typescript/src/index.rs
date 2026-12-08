@@ -19,6 +19,7 @@ pub(super) struct CrateIndex<'ir> {
     items: HashMap<SymbolId, &'ir Item>,
     modules: HashMap<ModuleId, &'ir Module>,
     implementations: HashMap<(TraitId, SymbolId), &'ir Impl>,
+    trait_implementations: HashMap<TraitId, Vec<&'ir Impl>>,
 }
 
 impl<'ir> CrateIndex<'ir> {
@@ -28,6 +29,7 @@ impl<'ir> CrateIndex<'ir> {
             items: HashMap::new(),
             modules: HashMap::new(),
             implementations: HashMap::new(),
+            trait_implementations: HashMap::new(),
         };
         for module in modules.iter().copied() {
             index.modules.insert(module.id, module);
@@ -124,6 +126,13 @@ impl<'ir> CrateIndex<'ir> {
         self.implementations.get(&(trait_id, host)).copied()
     }
 
+    /// Every impl of `trait_id` the crate and the crates it links declare, blanket ones too.
+    pub fn implementations_of(&self, trait_id: TraitId) -> &[&'ir Impl] {
+        self.trait_implementations
+            .get(&trait_id)
+            .map_or(&[], Vec::as_slice)
+    }
+
     fn insert_item(&mut self, item: &'ir Item) {
         match item {
             Item::Adt(adt) => {
@@ -160,6 +169,12 @@ impl<'ir> CrateIndex<'ir> {
                 }
                 for constant in &implementation.associated_constants {
                     self.items.insert(constant.symbol, item);
+                }
+                if let Some(trait_ref) = &implementation.trait_ref {
+                    self.trait_implementations
+                        .entry(trait_ref.trait_id)
+                        .or_default()
+                        .push(implementation);
                 }
                 if let (Some(trait_ref), Type::Adt(host, _, _)) = (
                     implementation.trait_ref.as_ref(),

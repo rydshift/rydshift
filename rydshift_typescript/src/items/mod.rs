@@ -11,7 +11,7 @@ mod defaults;
 pub(crate) mod dictionaries;
 mod families;
 mod generic_scope;
-mod impl_records;
+pub(crate) mod impl_records;
 mod method_generics;
 mod overloads;
 mod projected_bounds;
@@ -20,6 +20,7 @@ mod promised;
 mod proved_families;
 pub(super) mod substitutions;
 mod try_fold;
+pub(crate) mod types_objects;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::TraitId;

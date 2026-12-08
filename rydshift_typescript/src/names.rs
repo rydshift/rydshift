@@ -128,6 +128,9 @@ pub enum Positional {
     StdSite,
     /// A type parameter standing for an associated type that is not known.
     Associated,
+    /// A type parameter standing for the associated types of the associated types a bound's
+    /// trait declares bounded by traits with associated types of their own.
+    Nested,
     /// A type parameter Rust gives no usable name.
     Parameter,
     /// A module's codec of a struct or an enum that crosses to its island.
@@ -135,7 +138,7 @@ pub enum Positional {
 }
 
 impl Positional {
-    const ALL: [Self; 15] = [
+    const ALL: [Self; 16] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -149,6 +152,7 @@ impl Positional {
         Self::PanicSite,
         Self::StdSite,
         Self::Associated,
+        Self::Nested,
         Self::Parameter,
         Self::IslandCodec,
     ];
@@ -168,6 +172,7 @@ impl Positional {
             Self::PanicSite => "panicSite",
             Self::StdSite => "stdSite",
             Self::Associated => "Associated",
+            Self::Nested => "Nested",
             Self::Parameter => "Parameter",
             Self::IslandCodec => "islandCodec",
         }

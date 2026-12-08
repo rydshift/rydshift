@@ -1,14 +1,14 @@
 //! Associated projections appearing in function signatures.
 
+mod bounds;
+
 use std::collections::{HashMap, HashSet};
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, TraitId};
 use rydshift_ir::generics::{GenericArgument, Generics, TraitRef};
 use rydshift_ir::item::Impl;
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::traits::place_projection;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
@@ -16,6 +16,7 @@ use super::super::names::Positional;
 use super::super::types::held_as_runtime_hasher;
 use super::super::types::known::Computed;
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
+use super::types_objects::TypesEntry;
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
 /// associated types. A trait whose associated type is bound by the trait itself never ends.
@@ -72,13 +73,16 @@ pub(super) struct BoundProjections {
     values: HashMap<Type, Type>,
     names: HashMap<Type, String>,
     bound_names: HashSet<Type>,
+    types: Vec<TypesEntry>,
+    nested: Vec<(TraitRef, String)>,
 }
 
 impl TsCodegen<'_, '_> {
     /// Binds the associated types the signature of a method with generics of its own mentions,
-    /// for its member of an impl's record: each equality it declares, and a type parameter for
-    /// each other projection of its own type parameters, named after those already bound. Gives
-    /// what was bound before, and the names the member declares as its own.
+    /// for its member of an impl's record: each equality it declares, a type parameter for each
+    /// other projection of its own type parameters, named after those already bound, and one for
+    /// the nested types of each bound of its own that has some. Gives what was bound before, and
+    /// the names the member declares as its own.
     pub(super) fn bind_own_projections<'t>(
         &self,
         own: &Generics,
@@ -88,6 +92,8 @@ impl TsCodegen<'_, '_> {
             values: self.projections.snapshot(),
             names: self.projection_names.borrow().clone(),
             bound_names: self.bound_names.borrow().clone(),
+            types: self.types.scope.borrow().clone(),
+            nested: self.types.nested.borrow().clone(),
         };
         self.projections.extend(
             own.projections
@@ -130,6 +136,7 @@ impl TsCodegen<'_, '_> {
             };
             !fixed
                 && !held_as_runtime_hasher(projection)
+                && !self.nested_projection(projection)
                 && (mentioned
                     .iter()
                     .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
@@ -161,6 +168,12 @@ impl TsCodegen<'_, '_> {
         self.projection_names
             .borrow_mut()
             .extend(unresolved.into_iter().zip(names.iter().cloned()));
+        // The nested types of each bound of its own that has some, a parameter after those.
+        let first = self.types.nested.borrow().len();
+        let nested = self.bind_bound_types(&own.bounds, first);
+        let mut names = names;
+        names.extend(nested.iter().map(|(_, name)| name.clone()));
+        self.types.nested.borrow_mut().extend(nested);
         (before, names)
     }
 
@@ -337,6 +350,7 @@ impl TsCodegen<'_, '_> {
         unresolved.retain(|projection| {
             !bound.contains(&projection)
                 && !held_as_runtime_hasher(projection)
+                && !self.nested_projection(projection)
                 && self.declared_projection(projection).is_none()
         });
         let mut unresolved: Vec<Type> = unresolved
@@ -353,129 +367,7 @@ impl TsCodegen<'_, '_> {
         self.projections.replace(before.values);
         *self.projection_names.borrow_mut() = before.names;
         *self.bound_names.borrow_mut() = before.bound_names;
-    }
-
-    /// The associated types the dictionary of `bound` is written with: every one of a trait
-    /// of this crate, and the one a standard trait's methods return.
-    pub(crate) fn dictionary_projections(&self, bound: &TraitRef) -> Vec<Type> {
-        let returned = |associated: StdAssociatedType| vec![AssociatedTypeId::Std(associated)];
-        let associated: Vec<AssociatedTypeId> = if let TraitId::User(_) = bound.trait_id {
-            self.index
-                .user_trait(bound.trait_id)
-                .map(|declaration| {
-                    declaration
-                        .associated_types
-                        .iter()
-                        .map(|associated| associated.id.clone())
-                        .collect()
-                })
-                .unwrap_or_default()
-        } else if matches!(
-            bound.trait_id,
-            TraitId::Std(
-                StdTrait::Binary(_)
-                    | StdTrait::Unary(_)
-                    | StdTrait::Index
-                    | StdTrait::SliceIndex
-                    | StdTrait::Future
-            )
-        ) {
-            returned(StdAssociatedType::Output)
-        } else if bound.trait_id == TraitId::Std(StdTrait::Iterator) {
-            returned(StdAssociatedType::Item)
-        } else if bound.trait_id == TraitId::Std(StdTrait::IntoIterator) {
-            vec![
-                AssociatedTypeId::Std(StdAssociatedType::Item),
-                AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-            ]
-        } else if bound.trait_id == TraitId::Std(StdTrait::FromStr) {
-            returned(StdAssociatedType::Err)
-        } else if bound.trait_id == TraitId::Std(StdTrait::ToOwned) {
-            returned(StdAssociatedType::Owned)
-        } else if bound.trait_id == TraitId::Std(StdTrait::BuildHasher) {
-            returned(StdAssociatedType::Hasher)
-        } else if matches!(
-            bound.trait_id,
-            TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto)
-        ) {
-            returned(StdAssociatedType::Error)
-        } else if bound.trait_id == TraitId::Std(StdTrait::Try) {
-            vec![
-                AssociatedTypeId::Std(StdAssociatedType::Output),
-                AssociatedTypeId::Std(StdAssociatedType::Residual),
-            ]
-        } else if bound.trait_id == TraitId::Std(StdTrait::Residual) {
-            returned(StdAssociatedType::TryType)
-        } else if let Some(borrowed) = place_projection(bound) {
-            // What the method borrows is named by the supertrait that declares it.
-            return vec![borrowed];
-        } else {
-            Vec::new()
-        };
-        associated
-            .into_iter()
-            .map(|associated| Type::Projection {
-                trait_ref: Box::new(bound.clone()),
-                associated,
-            })
-            .collect()
-    }
-
-    /// The associated types the signature of a function with these bounds mentions through
-    /// its dictionaries, beside the ones its own types name.
-    pub(crate) fn bound_projections(&self, parent: Option<&Generics>, own: &Generics) -> Vec<Type> {
-        let mut found = Vec::new();
-        for bound in parent
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .chain(&own.bounds)
-            .filter(|bound| runtime_bound(bound.trait_id))
-        {
-            self.collect_dictionary_projections(bound, &mut found, NESTED_BOUNDS);
-        }
-        found
-    }
-
-    /// The associated types a record of `bound` is written with, as far as `NESTED_BOUNDS`
-    /// follows its trait's supertraits and the bounds it declares on its associated types.
-    pub(super) fn record_projections(&self, bound: &TraitRef) -> Vec<Type> {
-        let mut found = Vec::new();
-        self.collect_dictionary_projections(bound, &mut found, NESTED_BOUNDS);
-        found
-    }
-
-    /// The associated types the dictionary of `bound` is written with, and those of the
-    /// records it keeps for its trait's supertraits and for the bounds its trait declares on its
-    /// associated types.
-    fn collect_dictionary_projections(
-        &self,
-        bound: &TraitRef,
-        found: &mut Vec<Type>,
-        depth: usize,
-    ) {
-        collect_projections(&bound.self_ty, found);
-        for argument in bound.types() {
-            collect_projections(argument, found);
-        }
-        found.extend(self.dictionary_projections(bound));
-        let (Some(declaration), Some(deeper)) =
-            (self.index.user_trait(bound.trait_id), depth.checked_sub(1))
-        else {
-            return;
-        };
-        for supertrait in &declaration.supertraits {
-            if runtime_bound(supertrait.trait_id) {
-                let selected = substitute_trait_ref(supertrait, declaration, bound);
-                self.collect_dictionary_projections(&selected, found, deeper);
-            }
-        }
-        for associated in &declaration.associated_types {
-            for associated_bound in &associated.bounds {
-                if runtime_bound(associated_bound.trait_id) {
-                    let selected = substitute_trait_ref(associated_bound, declaration, bound);
-                    self.collect_dictionary_projections(&selected, found, deeper);
-                }
-            }
-        }
+        *self.types.scope.borrow_mut() = before.types;
+        *self.types.nested.borrow_mut() = before.nested;
     }
 }

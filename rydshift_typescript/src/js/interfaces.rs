@@ -35,19 +35,21 @@ impl<'a> Js<'a> {
         name: &str,
         exported: bool,
         type_params: Vec<TypeParam<'a>>,
-        heritage: &str,
+        heritage: Option<&str>,
         members: Vec<TSSignature<'a>>,
     ) -> Statement<'a> {
         let declaration = Declaration::new_ts_interface_declaration(
             SPAN,
             BindingIdentifier::new(SPAN, self.ident_str(name), self),
             self.constrained_type_parameters(type_params),
-            self.vec([TSInterfaceHeritage::new(
-                SPAN,
-                TSTypeName::new_identifier_reference(SPAN, self.ident_str(heritage), self),
-                None,
-                self,
-            )]),
+            self.vec(heritage.map(|heritage| {
+                TSInterfaceHeritage::new(
+                    SPAN,
+                    TSTypeName::new_identifier_reference(SPAN, self.ident_str(heritage), self),
+                    None,
+                    self,
+                )
+            })),
             TSInterfaceBody::boxed(SPAN, self.vec(members), self),
             false,
             self,

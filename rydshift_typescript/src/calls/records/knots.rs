@@ -61,6 +61,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .push((trait_ref.clone(), name.clone()));
         let record = make();
         self.knots.borrow_mut().pop();
+        let record = record?;
+        // A record that is another's name holds nothing that refers back, and may name one not yet
+        // filled, which a knot would read.
+        if matches!(record, JsExpression::Identifier(_)) {
+            return Some(record);
+        }
         let itself = JsParam {
             name,
             ty: Some(ty),
@@ -68,7 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         Some(self.js.call(
             self.runtime(RuntimeValue::Knot),
-            [self.js.arrow_expr(vec![itself], record?)],
+            [self.js.arrow_expr(vec![itself], record)],
         ))
     }
 }

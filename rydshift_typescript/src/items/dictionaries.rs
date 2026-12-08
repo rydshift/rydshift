@@ -24,7 +24,7 @@ use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
-use super::super::naming::RecordForm;
+use super::super::naming::records::RecordForm;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
@@ -377,6 +377,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.associated_drop_signature(bound, &associated.id)
             }
         });
+        // A member no record holds, of the nested types of the bound, which a generic caller
+        // handed the record infers its parameter of them from.
+        let nested = (!self.trait_types(trait_item).nested.is_empty())
+            .then(|| self.symbol_span(trait_id))
+            .flatten()
+            .map(|span| {
+                self.js
+                    .optional_property_signature(NESTED_MEMBER, self.nested_argument(bound, span))
+            });
         self.js.ty_literal(
             methods
                 .chain(
@@ -386,7 +395,12 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|(key, ty, readonly)| self.js.property_signature(&key, ty, readonly)),
                 )
                 .chain(associated_drops)
+                .chain(nested)
                 .collect(),
         )
     }
 }
+
+/// The member of a record type that names the nested types of its bound, which no record holds:
+/// its name is no member a trait's own could be given.
+const NESTED_MEMBER: &str = "#nested";

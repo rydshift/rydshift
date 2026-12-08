@@ -8,3 +8,17 @@ export function knot<Record extends object>(make: (itself: Record) => Record): R
   Object.defineProperties(itself, Object.getOwnPropertyDescriptors(make(itself)));
   return itself;
 }
+
+/**
+ * A record another refers to before it is made, as the records of impls that reach one another
+ * are: held, but not read, until `fill` gives it what it is made of.
+ */
+export function unfilled<Record extends object>(): Record {
+  const record: Record = Object.create(Object.prototype);
+  return record;
+}
+
+/** Gives `record`, made by `unfilled`, the members of `made`. */
+export function fill<Record extends object>(record: Record, made: Record): void {
+  Object.defineProperties(record, Object.getOwnPropertyDescriptors(made));
+}

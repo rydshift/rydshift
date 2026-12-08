@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { knot } from "../src/lang/knot.ts";
+import { fill, knot, unfilled } from "../src/lang/knot.ts";
 
 interface Super { name(): string; sub: Sub }
 interface Sub { kind: number; superRecord: Super }
@@ -25,5 +25,15 @@ describe("knot", () => {
     expect(record.again()).toBe(7);
     expect(record.value).toBe(7);
     expect(reads).toBe(2);
+  });
+
+  it("makes records that refer to one another before either is filled", () => {
+    const sub = unfilled<Sub>();
+    const record = unfilled<Super>();
+    fill(sub, { kind: 5, superRecord: record });
+    fill(record, { name: () => "pair", sub });
+    expect(record.sub.superRecord).toBe(record);
+    expect(sub.superRecord.name()).toBe("pair");
+    expect(record.sub.kind).toBe(5);
   });
 });

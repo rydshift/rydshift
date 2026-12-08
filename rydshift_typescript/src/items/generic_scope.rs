@@ -47,6 +47,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 (projection.clone(), Positional::Associated.name(index))
             }),
         );
+        self.types.scope.borrow_mut().clear();
+        let bounds = self.bounds.borrow().clone();
+        let nested = self.bind_bound_types(&bounds, 0);
+        *self.types.nested.borrow_mut() = nested;
         self.callable_parameters.borrow_mut().clear();
         for param in parent
             .into_iter()
@@ -121,8 +125,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         params.extend(self.bind_parameter_glue(parent, &function.generics));
     }
 
-    /// The type parameters of `function` within `parent`, and one for each of the `unresolved`
-    /// projections its signature leaves.
+    /// The type parameters of `function` within `parent`, one for each of the `unresolved`
+    /// projections its signature leaves, and one for the nested types of each bound that has some.
     pub(crate) fn generic_type_params(
         &self,
         function: &'ir Function,
@@ -150,6 +154,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 (0..unresolved)
                     .map(|index| self.associated_type_param(&Positional::Associated.name(index))),
             )
+            .chain(self.nested_type_params(&self.types.nested.borrow()))
             .collect()
     }
 }
