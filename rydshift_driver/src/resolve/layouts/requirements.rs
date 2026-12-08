@@ -241,7 +241,7 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Rebasing<'tcx> {
     }
 
     fn fold_ty(&mut self, ty: Ty<'tcx>) -> Ty<'tcx> {
-        if let Some((_, target)) = self.types.iter().find(|(source, _)| *source == ty) {
+        if let Some((_, target)) = self.types.iter().find(|(source, _)| same_type(*source, ty)) {
             return *target;
         }
         if matches!(ty.kind(), ty::TyKind::Param(parameter) if parameter.index < self.parent) {
@@ -255,7 +255,7 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Rebasing<'tcx> {
         if let Some((_, target)) = self
             .constants
             .iter()
-            .find(|(source, _)| *source == constant)
+            .find(|(source, _)| same_const(*source, constant))
         {
             return *target;
         }
@@ -265,5 +265,23 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Rebasing<'tcx> {
             return constant;
         }
         constant.super_fold_with(self)
+    }
+}
+
+/// Whether `source` and `ty` are one type, a parameter by its index alone: an impl's item that
+/// rustc makes of a trait's, as the opaque type a method returns, names the parameters it shares
+/// with the impl's method by the trait's names.
+fn same_type<'tcx>(source: Ty<'tcx>, ty: Ty<'tcx>) -> bool {
+    match (source.kind(), ty.kind()) {
+        (ty::TyKind::Param(source), ty::TyKind::Param(param)) => source.index == param.index,
+        _ => source == ty,
+    }
+}
+
+/// Whether `source` and `constant` are one constant, a parameter by its index alone.
+fn same_const<'tcx>(source: Const<'tcx>, constant: Const<'tcx>) -> bool {
+    match (source.kind(), constant.kind()) {
+        (ty::ConstKind::Param(source), ty::ConstKind::Param(param)) => source.index == param.index,
+        _ => source == constant,
     }
 }

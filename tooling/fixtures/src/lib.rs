@@ -296,9 +296,14 @@ pub mod operand_order;
 // Temporaries are dropped where their scope ends
 pub mod temporary_drops;
 
-// RefCell guards release their borrow where they are dropped
+// A trait whose associated types are bound by itself, as ndarray's dimensions are
 pub mod recursive_dimensions;
+
+// RefCell guards release their borrow where they are dropped
 pub mod refcell_guards;
+
+// An impl's method that returns a future under other names for the trait method's parameters
+pub mod renamed_opaque_parameters;
 
 // Boxes: recursive types, values through them, clones, forwarded impls and drops
 pub mod box_as_mut;
