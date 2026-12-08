@@ -10,7 +10,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type};
 
 use super::shape::{
     Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixing, inherited_object,
@@ -196,7 +196,7 @@ impl SwiftCodegen<'_> {
         let lent = |ty: &Option<Type>| {
             ty.as_ref().map(|ty| Type::Reference {
                 mutable: true,
-                pointee: Box::new(ty.clone()),
+                pointee: Ty::new(ty.clone()),
             })
         };
         let (name, arguments) = match asked {

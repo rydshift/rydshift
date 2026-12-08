@@ -132,7 +132,7 @@ pub enum TraitMethodId {
 
 /// The proof of a bound. One proof stands in many places: a bound met again inside the proofs of
 /// other bounds is the same proof, so a clone shares it, and serialization within
-/// `proofs::sharing` writes it once (`call/proofs.rs`).
+/// `shared::sharing` writes it once (`crate::shared`).
 #[derive(Clone, Debug)]
 pub struct Proof(std::sync::Arc<ProofNode>);
 

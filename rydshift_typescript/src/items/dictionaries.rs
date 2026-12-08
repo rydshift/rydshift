@@ -16,7 +16,9 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{
+    AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys,
+};
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
@@ -62,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::Std(StdTrait::DoubleEndedIterator) => Some((
                     IteratorSupertrait::DoubleEnded,
                     IteratorRecordMethod::NextBack,
-                    Type::Std(StdType::Option, vec![item.clone()]),
+                    Type::Std(StdType::Option, Tys::new(vec![item.clone()])),
                 )),
                 TraitId::Std(StdTrait::ExactSizeIterator) => Some((
                     IteratorSupertrait::ExactSize,
@@ -180,7 +182,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map_or(Type::Never, |(_, output)| output.clone());
         let context_ref = Type::Reference {
             mutable: true,
-            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+            pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),
         };
         let poll = || {
             js.method_signature(
@@ -198,7 +200,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         optional: false,
                     },
                 ],
-                self.compile_type(&Type::Std(StdType::Poll, vec![output.clone()])),
+                self.compile_type(&Type::Std(StdType::Poll, Tys::new(vec![output.clone()]))),
             )
         };
         let drop = js.optional_computed_method_signature(

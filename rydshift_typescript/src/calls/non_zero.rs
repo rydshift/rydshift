@@ -10,7 +10,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::non_zero::{NonZeroFunction, held_integer, integer_of};
 use rydshift_ir::std_item::num::{NumMethod, Numeric};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -347,7 +347,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if source == held {
             let output = Type::Std(
                 StdType::Result,
-                vec![to.clone(), Type::Std(StdType::TryFromIntError, Vec::new())],
+                Tys::new(vec![
+                    to.clone(),
+                    Type::Std(StdType::TryFromIntError, Tys::new(Vec::new())),
+                ]),
             );
             return Ok(self.checked_non_zero(Checked::TryFrom, value, held, &output, span));
         }

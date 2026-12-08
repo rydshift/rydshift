@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::proof_of;
 use crate::body::Lowering;
@@ -82,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
         // An element is joined by itself, and a slice by its elements.
         let name = if is_shared(&separator.ty, element) {
             "join"
-        } else if is_shared(&separator.ty, &Type::Slice(Box::new(element.clone()))) {
+        } else if is_shared(&separator.ty, &Type::Slice(Ty::new(element.clone()))) {
             "joinSlice"
         } else {
             self.module.error(

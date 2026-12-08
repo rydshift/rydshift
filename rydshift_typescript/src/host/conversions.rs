@@ -411,7 +411,7 @@ impl<'a> TsCodegen<'_, 'a> {
 /// The types of a tuple's parts.
 pub(super) fn tuple_parts(ty: &Type) -> Vec<Type> {
     if let Type::Tuple(parts) = ty.peel_references() {
-        parts.clone()
+        parts.to_vec()
     } else {
         Vec::new()
     }

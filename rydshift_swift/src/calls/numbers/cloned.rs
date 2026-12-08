@@ -6,7 +6,7 @@ use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_sites::{CollectionsSite, LibrarySite};
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::body::Lowering;
 use crate::body::locations::std_location;
@@ -154,10 +154,10 @@ impl Lowering<'_, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let dropping = self.glue_drop(element, span)?;
-        let vector = SwiftExpression::TypeName(
-            self.module
-                .swift_type(&Type::Std(StdType::Vec, vec![element.clone()]), Some(span))?,
-        );
+        let vector = SwiftExpression::TypeName(self.module.swift_type(
+            &Type::Std(StdType::Vec, Tys::new(vec![element.clone()])),
+            Some(span),
+        )?);
         // A boxed slice clones as `CloneToUninit` of a slice does, and a shared one through the
         // `Cloned` iterator `from_iter_exact` is handed.
         let site = if matches!(target, Type::Std(StdType::Box, _)) {

@@ -11,7 +11,7 @@ use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::pattern::{BindingRead, Pattern, ReferenceMutability};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::Lowering;
 use super::adts::VariantOf;
@@ -220,7 +220,7 @@ impl<'ir> Lowering<'ir, '_> {
             Pattern::Tuple(fields) => {
                 let parts = match ty.peel_references() {
                     Type::Tuple(parts) => parts.clone(),
-                    Type::Unit => Vec::new(),
+                    Type::Unit => Tys::new(Vec::new()),
                     Type::Never
                     | Type::Bool
                     | Type::Char

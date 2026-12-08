@@ -7,7 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -211,7 +211,7 @@ impl<'a> TsCodegen<'_, 'a> {
             name: RecordParameter::Value.as_str().to_string(),
             ty: Some(self.compile_type(&Type::Reference {
                 mutable: false,
-                pointee: Box::new(self_ty.clone()),
+                pointee: Ty::new(self_ty.clone()),
             })),
             optional: false,
         }

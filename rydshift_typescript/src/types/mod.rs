@@ -14,7 +14,7 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type, Tys};
 
 use super::TsCodegen;
 use super::runtime::types::RuntimeType;
@@ -24,7 +24,10 @@ use boxed::boxed_mutable_reference;
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
 pub(crate) fn size_hint_type() -> Type {
     let usize = Type::Int(IntType::Usize);
-    Type::Tuple(vec![usize.clone(), Type::Std(StdType::Option, vec![usize])])
+    Type::Tuple(Tys::new(vec![
+        usize.clone(),
+        Type::Std(StdType::Option, Tys::new(vec![usize])),
+    ]))
 }
 
 /// Whether `ty` is the hasher a `BuildHasher` makes, which generic code holds as the runtime's

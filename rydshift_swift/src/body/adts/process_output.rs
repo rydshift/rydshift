@@ -6,7 +6,7 @@ use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use super::standard::std_field_member;
 use crate::body::Lowering;
@@ -19,11 +19,12 @@ pub(in crate::body) fn output_field_type(field: StdField) -> Option<Type> {
     match field {
         StdField::OutputStatus => Some(Type::Std(
             StdType::Process(ProcessType::ExitStatus),
-            Vec::new(),
+            Tys::new(Vec::new()),
         )),
-        StdField::OutputStdout | StdField::OutputStderr => {
-            Some(Type::Std(StdType::Vec, vec![Type::Int(IntType::U8)]))
-        }
+        StdField::OutputStdout | StdField::OutputStderr => Some(Type::Std(
+            StdType::Vec,
+            Tys::new(vec![Type::Int(IntType::U8)]),
+        )),
         StdField::RangeStart
         | StdField::RangeEnd
         | StdField::ReverseValue

@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::runtime_type;
 use crate::SwiftCodegen;
@@ -66,7 +66,7 @@ impl SwiftCodegen<'_> {
             vec![
                 runtime_type(Runtime::TupleDefault, defaults),
                 self.tuple_extend_type(extensions, parts, span)?,
-                self.drop_glue_type(&Type::Tuple(fields.to_vec()), span)?,
+                self.drop_glue_type(&Type::Tuple(Tys::new(fields.to_vec())), span)?,
             ],
         ))
     }

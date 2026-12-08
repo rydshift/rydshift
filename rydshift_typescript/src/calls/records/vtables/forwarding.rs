@@ -8,7 +8,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
@@ -44,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let called = js.call(js.member(holder, method.as_str()), [data]);
         let borrowed = Type::Reference {
             mutable: lent,
-            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+            pointee: Ty::new(bound.trait_ref.self_ty.clone()),
         };
         Some(js.object([(
             method.as_str().to_string(),
@@ -78,7 +78,7 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let target = Type::Reference {
             mutable: true,
-            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+            pointee: Ty::new(bound.trait_ref.self_ty.clone()),
         };
         let Some(operand) = bound.trait_ref.types().next() else {
             self.error(
@@ -122,7 +122,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let holder = self.vtable_holder(js.ident(object), &bound.trait_ref.self_ty, steps, span)?;
         let borrowed = Type::Reference {
             mutable: lent,
-            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+            pointee: Ty::new(bound.trait_ref.self_ty.clone()),
         };
         let held = js.arrow_expr(
             vec![JsParam {
@@ -186,7 +186,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         name: context.to_string(),
                         ty: Some(self.compile_type(&Type::Reference {
                             mutable: true,
-                            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+                            pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),
                         })),
                         optional: false,
                     },

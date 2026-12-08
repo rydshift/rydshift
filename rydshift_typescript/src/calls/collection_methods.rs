@@ -9,7 +9,7 @@ use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperati
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -316,7 +316,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 } else if operation == CollectionOperation::Drain {
                     if let (Some(key), Some(value)) = (first, second) {
-                        let entry = Type::Tuple(vec![key.clone(), value.clone()]);
+                        let entry = Type::Tuple(Tys::new(vec![key.clone(), value.clone()]));
                         values.extend(self.drop_function(&entry));
                     }
                 } else if removes_entries {

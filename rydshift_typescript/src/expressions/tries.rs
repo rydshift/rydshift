@@ -5,7 +5,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, TryType};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -134,7 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.runtime_member(RuntimeValue::Poll, error_method.as_str()),
                         [js.ident(&name)],
                     ),
-                    &Type::Std(StdType::Option, vec![error_type.clone()]),
+                    &Type::Std(StdType::Option, Tys::new(vec![error_type.clone()])),
                 );
                 let error = js.call_typed(
                     self.runtime(RuntimeValue::UnwrapSome),

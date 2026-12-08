@@ -7,7 +7,7 @@ use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::TargetId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::TsCodegen;
 use crate::body::Dest;
@@ -151,7 +151,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.spill(
                 "items",
                 gathered,
-                &Type::Std(StdType::Vec, vec![owned.element.clone()]),
+                &Type::Std(StdType::Vec, Tys::new(vec![owned.element.clone()])),
             )
         };
         let taken = self.temp("taken");
@@ -388,7 +388,7 @@ fn owned_items(ty: &Type) -> Option<OwnedItems> {
             arguments,
         ) => (arguments.first()?.clone(), false),
         Type::Std(StdType::HashMap | StdType::BTreeMap, arguments) => {
-            (Type::Tuple(arguments.get(..2)?.to_vec()), false)
+            (Type::Tuple(Tys::new(arguments.get(..2)?.to_vec())), false)
         }
         Type::Unit
         | Type::Never

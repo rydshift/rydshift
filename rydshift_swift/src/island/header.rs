@@ -288,7 +288,7 @@ fn c_type(scalar: Scalar) -> Result<&'static str, String> {
 mod tests {
     use rydshift_ir::island::home::{Convention, Island, IslandParam};
     use rydshift_ir::island::shim::entry_exports;
-    use rydshift_ir::types::{IntType, Type};
+    use rydshift_ir::types::{IntType, Ty, Type};
 
     use super::{ENTRIES, Native, c_function, export_name, island_declaration};
 
@@ -356,21 +356,21 @@ mod tests {
                     "bytes",
                     Type::Reference {
                         mutable: false,
-                        pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                        pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
                     },
                 ),
                 param(
                     "letters",
                     Type::Reference {
                         mutable: true,
-                        pointee: Box::new(Type::Slice(Box::new(Type::Char))),
+                        pointee: Ty::new(Type::Slice(Ty::new(Type::Char))),
                     },
                 ),
                 param(
                     "text",
                     Type::Reference {
                         mutable: false,
-                        pointee: Box::new(Type::Str),
+                        pointee: Ty::new(Type::Str),
                     },
                 ),
             ],

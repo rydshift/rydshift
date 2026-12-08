@@ -8,7 +8,8 @@ use rustc_span::Span;
 use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
+use rydshift_ir::types::Ty as IrTy;
+use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type, Tys};
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::selection::select_impl;
@@ -167,7 +168,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             },
             ty: Type::Reference {
                 mutable,
-                pointee: Box::new(held_ty.clone()),
+                pointee: IrTy::new(held_ty.clone()),
             },
             span: at,
         };
@@ -212,9 +213,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             });
         let ty = Type::Function {
             params: params.iter().map(|param| param.ty.clone()).collect(),
-            output: Box::new(self.ty(output, span)),
+            output: IrTy::new(self.ty(output, span)),
             captures: if operand.needs_drop(tcx, typing_env) {
-                Captures::Owned(vec![operand_ty])
+                Captures::Owned(Tys::new(vec![operand_ty]))
             } else {
                 Captures::None
             },

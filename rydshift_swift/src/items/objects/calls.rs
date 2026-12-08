@@ -7,7 +7,7 @@ use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{TraitObject, Ty, Type};
 
 use super::declaration::object_method_name;
 use super::layout::LAYOUT;
@@ -106,7 +106,7 @@ impl<'ir> Lowering<'ir, '_> {
             };
             lent_type = Type::Reference {
                 mutable: true,
-                pointee: Box::new(Type::TraitObject(object.clone())),
+                pointee: Ty::new(Type::TraitObject(object.clone())),
             };
             let rest = self.passed_arguments(
                 passed.get(1..).unwrap_or_default(),

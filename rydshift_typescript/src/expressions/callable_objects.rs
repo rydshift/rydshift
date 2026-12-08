@@ -7,7 +7,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{
-    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Type,
+    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Ty, Type, Tys,
 };
 
 use super::super::TsCodegen;
@@ -97,8 +97,8 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let params = match bound.types().next() {
                 Some(Type::Tuple(params)) => params.clone(),
-                Some(Type::Unit) | None => Vec::new(),
-                Some(other) => vec![other.clone()],
+                Some(Type::Unit) | None => Tys::new(Vec::new()),
+                Some(other) => Tys::new(vec![other.clone()]),
             };
             let output = declaration
                 .generics
@@ -113,7 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map_or(Type::Unit, |equality| equality.value.clone());
             let function = Type::Function {
                 params,
-                output: Box::new(output),
+                output: Ty::new(output),
                 captures: Captures::Unknown,
                 cloning: Cloning::Shares,
                 caller: CallerTracking::Own,

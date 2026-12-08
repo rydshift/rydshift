@@ -29,7 +29,7 @@ use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, TypeAlias};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{
-    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Type,
+    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, Ty, Type, Tys,
 };
 
 use super::TsCodegen;
@@ -166,8 +166,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 | Type::Projection { .. } => None,
             })?;
         Some(Type::Function {
-            params: params.to_vec(),
-            output: Box::new(output.clone()),
+            params: Tys::new(params.to_vec()),
+            output: Ty::new(output.clone()),
             captures: Captures::None,
             cloning: Cloning::Shares,
             // Generic code hands the location to whatever callable it is given, which a

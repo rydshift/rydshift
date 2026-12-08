@@ -1,6 +1,6 @@
 //! The types the standard library implements `Try` for, and the outputs and errors they hold.
 
-use super::{AssociatedTypeId, StdAssociatedType, Type};
+use super::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 use crate::call::TraitId;
 use crate::generics::TraitRef;
 use crate::std_item::{StdTrait, StdType};
@@ -62,22 +62,30 @@ pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) 
     let Type::Std(std_type, held) = &trait_ref.self_ty else {
         return None;
     };
-    let residual = |error: &Type| Type::Std(StdType::Result, vec![Type::Never, error.clone()]);
+    let residual =
+        |error: &Type| Type::Std(StdType::Result, Tys::new(vec![Type::Never, error.clone()]));
     match (trait_ref.trait_id, associated) {
         (TraitId::Std(StdTrait::Try), StdAssociatedType::Output) => {
             Some(match family(&trait_ref.self_ty)? {
                 Family::Option(output) | Family::Result(output, _) => output.clone(),
-                Family::PollResult(output, _) => Type::Std(StdType::Poll, vec![output.clone()]),
+                Family::PollResult(output, _) => {
+                    Type::Std(StdType::Poll, Tys::new(vec![output.clone()]))
+                }
                 Family::PollOptionResult(output, _) => Type::Std(
                     StdType::Poll,
-                    vec![Type::Std(StdType::Option, vec![output.clone()])],
+                    Tys::new(vec![Type::Std(
+                        StdType::Option,
+                        Tys::new(vec![output.clone()]),
+                    )]),
                 ),
             })
         }
         (TraitId::Std(StdTrait::Try), StdAssociatedType::Residual) => {
             Some(match family(&trait_ref.self_ty)? {
-                Family::Option(_) => Type::Std(StdType::Option, vec![Type::Never]),
-                Family::Result(_, error) => Type::Std(*std_type, vec![Type::Never, error.clone()]),
+                Family::Option(_) => Type::Std(StdType::Option, Tys::new(vec![Type::Never])),
+                Family::Result(_, error) => {
+                    Type::Std(*std_type, Tys::new(vec![Type::Never, error.clone()]))
+                }
                 Family::PollResult(_, error) | Family::PollOptionResult(_, error) => {
                     residual(error)
                 }
@@ -86,10 +94,13 @@ pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) 
         (TraitId::Std(StdTrait::Residual), StdAssociatedType::TryType) => {
             let output = trait_ref.types().next()?.clone();
             if *std_type == StdType::Option {
-                return Some(Type::Std(StdType::Option, vec![output]));
+                return Some(Type::Std(StdType::Option, Tys::new(vec![output])));
             }
             if matches!(std_type, StdType::Result | StdType::ControlFlow) {
-                return Some(Type::Std(*std_type, vec![output, held.get(1)?.clone()]));
+                return Some(Type::Std(
+                    *std_type,
+                    Tys::new(vec![output, held.get(1)?.clone()]),
+                ));
             }
             None
         }

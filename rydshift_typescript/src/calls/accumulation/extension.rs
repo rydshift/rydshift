@@ -12,7 +12,7 @@ use rydshift_ir::std_item::proc_macro::StreamExtension;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{CallerLocation, SpanId};
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
@@ -44,11 +44,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let target_value = self.extended_value(extended);
         let borrowed = Type::Reference {
             mutable: true,
-            pointee: Box::new(extended.clone()),
+            pointee: Ty::new(extended.clone()),
         };
         let operands = [
             type_operand(borrowed.clone(), span),
-            type_operand(Type::Std(StdType::Iterator, vec![element.clone()]), span),
+            type_operand(
+                Type::Std(StdType::Iterator, Tys::new(vec![element.clone()])),
+                span,
+            ),
         ];
         let field_records = || {
             bound

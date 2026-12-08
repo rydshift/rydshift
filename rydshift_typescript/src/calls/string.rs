@@ -9,7 +9,7 @@ use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 mod compound_assign;
 
@@ -274,7 +274,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let pair = self.spill(
                     "stringMutation",
                     updated,
-                    &Type::Tuple(vec![Type::Std(StdType::String, Vec::new()), output.clone()]),
+                    &Type::Tuple(Tys::new(vec![
+                        Type::Std(StdType::String, Tys::new(Vec::new())),
+                        output.clone(),
+                    ])),
                 );
                 let target = js.target_member(js.ident(&text), ReferenceField::Value.as_str());
                 self.push(

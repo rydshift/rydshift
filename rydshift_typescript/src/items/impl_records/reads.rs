@@ -6,7 +6,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::calls::records::held::Counting;
@@ -48,17 +48,17 @@ impl Operand {
         let byte = Type::Int(IntType::U8);
         let borrowed = |pointee: Type| Type::Reference {
             mutable: true,
-            pointee: Box::new(pointee),
+            pointee: Ty::new(pointee),
         };
         match self {
-            Self::Bytes => borrowed(Type::Slice(Box::new(byte))),
-            Self::ByteVec => borrowed(Type::Std(StdType::Vec, vec![byte])),
-            Self::Text => borrowed(Type::Std(StdType::String, Vec::new())),
+            Self::Bytes => borrowed(Type::Slice(Ty::new(byte))),
+            Self::ByteVec => borrowed(Type::Std(StdType::Vec, Tys::new(vec![byte]))),
+            Self::Text => borrowed(Type::Std(StdType::String, Tys::new(Vec::new()))),
             Self::Byte => byte,
             Self::Offset => Type::Int(IntType::I64),
-            Self::Buffers => borrowed(Type::Slice(Box::new(Type::Std(
+            Self::Buffers => borrowed(Type::Slice(Ty::new(Type::Std(
                 StdType::IoSliceMut,
-                Vec::new(),
+                Tys::new(Vec::new()),
             )))),
         }
     }
@@ -91,7 +91,10 @@ impl Given {
 pub(super) fn io_result(value: Type) -> Type {
     Type::Std(
         StdType::Result,
-        vec![value, Type::Std(StdType::IoError, Vec::new())],
+        Tys::new(vec![
+            value,
+            Type::Std(StdType::IoError, Tys::new(Vec::new())),
+        ]),
     )
 }
 

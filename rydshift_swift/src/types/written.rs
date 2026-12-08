@@ -9,7 +9,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Captures, IntType, Type};
+use rydshift_ir::types::{Captures, IntType, Ty, Type};
 
 use super::plain::{Holds, plain};
 use super::threads::threaded;
@@ -121,7 +121,7 @@ impl SwiftCodegen<'_> {
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(
                 &Type::Reference {
                     mutable: *standard == StdType::IoSliceMut,
-                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
                 },
                 span,
             )?,
@@ -238,7 +238,7 @@ impl SwiftCodegen<'_> {
                     self.swift_type(
                         &Type::Reference {
                             mutable: false,
-                            pointee: Box::new(borrowed.clone()),
+                            pointee: Ty::new(borrowed.clone()),
                         },
                         span,
                     )?,

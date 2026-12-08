@@ -10,10 +10,11 @@ use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{
     ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, ComputedLength, FloatType,
-    IntType, StdAssociatedType, TraitObject, Type,
+    IntType, StdAssociatedType, TraitObject, Type, Tys,
 };
 
 use super::Resolver;
@@ -79,7 +80,7 @@ impl<'tcx> Resolver<'tcx> {
                 .map_or(Type::Never, Type::Parameter),
             TyKind::Ref(_, pointee, mutability) => Type::Reference {
                 mutable: mutability.is_mut(),
-                pointee: Box::new(self.resolve_type(*pointee, span)),
+                pointee: IrTy::new(self.resolve_type(*pointee, span)),
             },
             TyKind::RawPtr(..) => {
                 self.need(span, Need::RawPointer);
@@ -95,20 +96,20 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Array(element, length) => match length.kind() {
                 ty::ConstKind::Param(param) => match self.param_id(param.index, param.name, span) {
                     Some(length) => Type::Array {
-                        element: Box::new(self.resolve_type(*element, span)),
+                        element: IrTy::new(self.resolve_type(*element, span)),
                         length: ArrayLength::Parameter(length),
                     },
                     None => Type::Never,
                 },
                 _ => match length.try_to_target_usize(self.tcx) {
                     Some(length) => Type::Array {
-                        element: Box::new(self.resolve_type(*element, span)),
+                        element: IrTy::new(self.resolve_type(*element, span)),
                         length: ArrayLength::Constant(length),
                     },
                     // A length generic code computes, under `generic_const_exprs`.
                     None => match self.const_expression(*length, span) {
                         Some(expression) => Type::Array {
-                            element: Box::new(self.resolve_type(*element, span)),
+                            element: IrTy::new(self.resolve_type(*element, span)),
                             length: ArrayLength::Computed(ComputedLength {
                                 expression: Box::new(expression),
                                 key: length.to_string(),
@@ -118,7 +119,7 @@ impl<'tcx> Resolver<'tcx> {
                     },
                 },
             },
-            TyKind::Slice(element) => Type::Slice(Box::new(self.resolve_type(*element, span))),
+            TyKind::Slice(element) => Type::Slice(IrTy::new(self.resolve_type(*element, span))),
             TyKind::FnDef(..) | TyKind::FnPtr(..) => {
                 let signature = self
                     .tcx
@@ -138,7 +139,7 @@ impl<'tcx> Resolver<'tcx> {
                         .iter()
                         .map(|input| self.resolve_type(*input, span))
                         .collect(),
-                    output: Box::new(self.resolve_type(signature.output(), span)),
+                    output: IrTy::new(self.resolve_type(signature.output(), span)),
                     captures: if matches!(ty.kind(), TyKind::FnPtr(..)) {
                         Captures::Pointer
                     } else {
@@ -171,11 +172,11 @@ impl<'tcx> Resolver<'tcx> {
                         .iter()
                         .map(|input| self.resolve_type(*input, span))
                         .collect(),
-                    output: Box::new(self.resolve_type(signature.output(), span)),
+                    output: IrTy::new(self.resolve_type(signature.output(), span)),
                     captures: if owned.is_empty() {
                         Captures::None
                     } else {
-                        Captures::Owned(owned)
+                        Captures::Owned(Tys::new(owned))
                     },
                     cloning: self.closure_cloning(*definition, span),
                     caller: self.caller_tracking(*definition),
@@ -207,7 +208,7 @@ impl<'tcx> Resolver<'tcx> {
                         }
                     }
                 }
-                Type::Std(StdType::Future, arguments)
+                Type::Std(StdType::Future, Tys::new(arguments))
             }
             TyKind::Dynamic(predicates, ..) => {
                 // An object of auto traits alone has nothing to call: it is named by the first.
@@ -259,8 +260,8 @@ impl<'tcx> Resolver<'tcx> {
                         })
                         .map_or(Type::Never, |output| self.resolve_type(output, span));
                     Type::Function {
-                        params,
-                        output: Box::new(output),
+                        params: Tys::new(params),
+                        output: IrTy::new(output),
                         captures: Captures::Unknown,
                         cloning: Cloning::Shares,
                         caller: CallerTracking::Own,

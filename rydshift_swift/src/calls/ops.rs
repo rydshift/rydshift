@@ -9,7 +9,7 @@ use rydshift_ir::std_item::cmp::CmpFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::iterators::owning::Called;
 use crate::body::Lowering;
@@ -296,7 +296,7 @@ impl<'ir> Lowering<'ir, '_> {
                     Handed::Closure => self.dropping_owned_after_made(
                         called.tried(),
                         owned,
-                        &Type::Std(StdType::Ordering, Vec::new()),
+                        &Type::Std(StdType::Ordering, Tys::new(Vec::new())),
                         span,
                     ),
                 }

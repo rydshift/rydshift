@@ -11,7 +11,7 @@ use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -49,7 +49,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if function.takes_stream() {
             // A stream made of anything but a `Stdio` holds a descriptor the command would own.
             let streamed = arguments.get(1).map(|argument| &argument.ty);
-            if streamed != Some(&Type::Std(StdType::Process(ProcessType::Stdio), Vec::new())) {
+            if streamed
+                != Some(&Type::Std(
+                    StdType::Process(ProcessType::Stdio),
+                    Tys::new(Vec::new()),
+                ))
+            {
                 return self.rejected(
                     span,
                     "rydshift: a child's stream made of anything but a `Stdio`",
@@ -128,10 +133,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         "rydshift: a command's `args` or `envs` without its iterator or the views of its items",
                     );
             };
-            let pair = Type::Tuple(vec![
+            let pair = Type::Tuple(Tys::new(vec![
                 name.trait_ref.self_ty.clone(),
                 value.trait_ref.self_ty.clone(),
-            ]);
+            ]));
             let viewed = js.array([
                 self.view_of(
                     js.index(js.ident(&item), js.number(0.0)),

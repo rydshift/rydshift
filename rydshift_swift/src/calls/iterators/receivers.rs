@@ -9,7 +9,7 @@ mod types;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
 
 use crate::body::Lowering;
 use crate::index::Owner;
@@ -116,7 +116,7 @@ impl<'ir> Lowering<'ir, '_> {
             let (inner, held_value) = if borrowed && !matches!(held, Type::TraitObject(_)) {
                 let reference = Type::Reference {
                     mutable: true,
-                    pointee: Box::new(held.clone()),
+                    pointee: Ty::new(held.clone()),
                 };
                 (reference, self.boxed_place(value, iterator, held, span)?)
             } else {

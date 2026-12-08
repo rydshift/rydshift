@@ -11,11 +11,14 @@ use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
 pub mod folded;
+mod interned;
 mod made;
 pub mod operated;
 mod queries;
 mod replace;
 pub mod tried;
+
+pub use interned::{Ty, Tys};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IntType {
@@ -90,7 +93,8 @@ impl std::hash::Hash for ComputedLength {
     }
 }
 
-/// The type of a value. Lifetimes are checked by rustc and are not part of it.
+/// The type of a value. Lifetimes are checked by rustc and are not part of it. Its parts are
+/// interned (`Ty`, `Tys`): a type is a node of its own over the trees every place shares.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Type {
     Unit,
@@ -108,17 +112,17 @@ pub enum Type {
     },
     Reference {
         mutable: bool,
-        pointee: Box<Type>,
+        pointee: Ty,
     },
-    Tuple(Vec<Type>),
+    Tuple(Tys),
     Array {
-        element: Box<Type>,
+        element: Ty,
         length: ArrayLength,
     },
-    Slice(Box<Type>),
+    Slice(Ty),
     Function {
-        params: Vec<Type>,
-        output: Box<Type>,
+        params: Tys,
+        output: Ty,
         captures: Captures,
         cloning: Cloning,
         /// Whether a call hands it the caller's location: a `#[track_caller]` closure. A
@@ -130,9 +134,9 @@ pub enum Type {
     /// An algebraic data type declared by this crate, with its type arguments, then each of its
     /// projections (`Adt::projections`) at them, as the code that names it normalizes it, and
     /// its const arguments.
-    Adt(SymbolId, Vec<Type>, Box<Vec<ConstArgument>>),
+    Adt(SymbolId, Tys, Box<Vec<ConstArgument>>),
     /// A type of the standard library, with its type arguments.
-    Std(StdType, Vec<Type>),
+    Std(StdType, Tys),
     /// A type a platform provides: boxed, since few types are one and what it says of the
     /// platform's is larger than any other type.
     Host(Box<HostType>),
@@ -222,7 +226,7 @@ pub enum Captures {
     /// which a back end keeps with it wherever generic code holds it.
     Pointer,
     /// A closure that owns the values it captured by move: their types.
-    Owned(Vec<Type>),
+    Owned(Tys),
     /// `dyn Fn…`: what it owns is known only to the closure behind it.
     Unknown,
 }

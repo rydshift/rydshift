@@ -12,7 +12,7 @@ use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type, Tys};
 
 use super::super::body::Dest;
 use super::super::js::Param as JsParam;
@@ -128,7 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let held = if self.resolved_slice_element(&capture.value.ty).is_some() {
                 Type::Reference {
                     mutable: false,
-                    pointee: Box::new(capture.value.ty.clone()),
+                    pointee: Ty::new(capture.value.ty.clone()),
                 }
             } else {
                 capture.value.ty.clone()
@@ -237,7 +237,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let make = self.temp("make");
         let parts: Vec<Type> = bindings.iter().map(|binding| binding.ty.clone()).collect();
-        let tuple = Type::Tuple(parts.clone());
+        let tuple = Type::Tuple(Tys::new(parts.clone()));
         let records: Option<Vec<_>> = proofs
             .iter()
             .map(|proof| self.trait_record(proof, span))

@@ -12,7 +12,7 @@ use rydshift_ir::generics::Generics;
 use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use self::fallbacks::{Answer, Comparison, Mapped, Through, fallbacks};
 use super::functions::trait_methods::WitnessCall;
@@ -73,7 +73,7 @@ fn linked_output(method: ProvidedMethod, output: &Type) -> Type {
     ) {
         Type::Std(
             StdType::Option,
-            vec![Type::Std(StdType::Ordering, Vec::new())],
+            Tys::new(vec![Type::Std(StdType::Ordering, Tys::new(Vec::new()))]),
         )
     } else {
         output.clone()
@@ -244,7 +244,7 @@ impl<'ir> Lowering<'ir, '_> {
         // gives a type.
         self.module.standard_drop_glues(
             map,
-            &[Type::Tuple(vec![key, item]), Type::Unit],
+            &[Type::Tuple(Tys::new(vec![key, item])), Type::Unit],
             &[],
             site.span,
         )

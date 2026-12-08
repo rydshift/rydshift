@@ -3,7 +3,7 @@
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::SwiftCodegen;
 use crate::items::adts::VARIANT;
@@ -47,7 +47,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .filter(|param| matches!(param.kind, GenericParamKind::Type))
                 .map(|param| Type::Parameter(param.id.clone()))
                 .collect();
-            let own = Type::Adt(adt.symbol, parameters.clone(), Box::default());
+            let own = Type::Adt(adt.symbol, Tys::new(parameters.clone()), Box::default());
             if self
                 .context
                 .index
@@ -59,7 +59,10 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             parameters.extend(adt.projections.iter().cloned());
             let written = self.holding_projections(&adt.projections, || {
-                self.swift_type(&Type::Adt(adt.symbol, parameters, Box::default()), None)
+                self.swift_type(
+                    &Type::Adt(adt.symbol, Tys::new(parameters), Box::default()),
+                    None,
+                )
             })?;
             let SwiftType::Named {
                 path: at,

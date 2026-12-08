@@ -7,7 +7,7 @@ use rydshift_ir::call::Call;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
+use rydshift_ir::types::{CallerTracking, Captures, Cloning, Ty, Type, Tys};
 
 use crate::body::Lowering;
 use crate::index::Owner;
@@ -47,8 +47,8 @@ impl<'ir> Lowering<'ir, '_> {
             // the one its function value holds where the code that has it reads it.
             None => {
                 let function = Type::Function {
-                    params: function_params(ty),
-                    output: Box::new(function_output(ty)),
+                    params: Tys::new(function_params(ty)),
+                    output: Ty::new(function_output(ty)),
                     captures: Captures::None,
                     cloning: Cloning::Shares,
                     caller: function_caller(ty),
@@ -109,7 +109,7 @@ impl<'ir> Lowering<'ir, '_> {
 /// The parameters of the function type `ty`.
 fn function_params(ty: &Type) -> Vec<Type> {
     if let Type::Function { params, .. } = ty {
-        params.clone()
+        params.to_vec()
     } else {
         Vec::new()
     }
@@ -138,8 +138,8 @@ fn function_caller(ty: &Type) -> CallerTracking {
 /// definition's.
 pub(super) fn held_function(ty: &Type) -> Type {
     Type::Function {
-        params: function_params(ty),
-        output: Box::new(function_output(ty)),
+        params: Tys::new(function_params(ty)),
+        output: Ty::new(function_output(ty)),
         captures: Captures::None,
         cloning: Cloning::Shares,
         caller: function_caller(ty),

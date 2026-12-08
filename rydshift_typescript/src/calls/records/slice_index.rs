@@ -7,7 +7,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{IntType, StdAssociatedType, Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -84,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         container,
                         &Type::Reference {
                             mutable,
-                            pointee: Box::new(output.clone()),
+                            pointee: Ty::new(output.clone()),
                         },
                     )
                 };
@@ -172,7 +172,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     name: target.to_string(),
                     ty: Some(self.compile_type(&Type::Reference {
                         mutable,
-                        pointee: Box::new(container.clone()),
+                        pointee: Ty::new(container.clone()),
                     })),
                     optional: false,
                 },

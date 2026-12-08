@@ -9,6 +9,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
 use rydshift_ir::island::home::{FixedParameter, Proxied, ProxiedMethod};
+use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
 
 use super::super::Resolver;
@@ -132,7 +133,7 @@ pub(in crate::resolve) fn proxied<'tcx>(
                 };
                 let ty = Type::Function {
                     params: params.iter().map(|param| param.ty.clone()).collect(),
-                    output: Box::new(body.ty(called.output, span)),
+                    output: IrTy::new(body.ty(called.output, span)),
                     captures: Captures::None,
                     cloning: Cloning::Shares,
                     caller: CallerTracking::Own,

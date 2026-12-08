@@ -24,7 +24,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // The walk every substitution goes through, which reads each part here.
         ty.replaced(&|part| {
             if let Type::Adt(symbol, arguments, _) = part {
-                held.borrow_mut().push((*symbol, arguments.clone()));
+                held.borrow_mut().push((*symbol, arguments.to_vec()));
             }
             None
         });

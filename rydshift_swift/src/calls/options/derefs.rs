@@ -3,7 +3,7 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::{Panics, deref_call, payload};
 use crate::body::Lowering;
@@ -88,7 +88,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Panics::Never,
             ),
             Type::Std(StdType::Vec, elements) if let Some(element) = elements.first() => (
-                self.named_ty(&Type::Slice(Box::new(element.clone())), span)?,
+                self.named_ty(&Type::Slice(Ty::new(element.clone())), span)?,
                 Expression::Whole(Box::new(bound.member("elements"))),
                 Panics::Never,
             ),
@@ -231,7 +231,7 @@ impl<'ir> Lowering<'ir, '_> {
         let (target, lent) = match held {
             Type::Std(StdType::String, _) => (Type::Str, bound.member("lentStr").call(Vec::new())),
             Type::Std(StdType::Vec, elements) if let Some(element) = elements.first() => (
-                Type::Slice(Box::new(element.clone())),
+                Type::Slice(Ty::new(element.clone())),
                 self.mutable_slice(bound, held, span)?,
             ),
             Type::Std(StdType::Box, parts)
@@ -276,7 +276,7 @@ impl<'ir> Lowering<'ir, '_> {
         let output = self.named_ty(
             &Type::Reference {
                 mutable: true,
-                pointee: Box::new(target),
+                pointee: Ty::new(target),
             },
             span,
         )?;

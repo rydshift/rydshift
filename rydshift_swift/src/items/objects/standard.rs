@@ -12,7 +12,7 @@ use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type};
 
 use super::made::{Made, Pointer, shared_receiver, unwritten};
 use super::standard_kinds::Standard;
@@ -78,7 +78,7 @@ impl SwiftCodegen<'_> {
         };
         let lent = |viewed: &Type| Type::Reference {
             mutable: true,
-            pointee: Box::new(viewed.clone()),
+            pointee: Ty::new(viewed.clone()),
         };
         // What a dereference or an index gives, which the object's type binds.
         let bound = |name: StdAssociatedType| match object

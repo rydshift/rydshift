@@ -7,7 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
@@ -269,7 +269,7 @@ fn yielded(ty: &Type) -> Option<Type> {
     {
         return Some(Type::Reference {
             mutable: *mutable,
-            pointee: Box::new(element.clone()),
+            pointee: Ty::new(element.clone()),
         });
     }
     if let Some(element) = element_held(ty) {
@@ -303,7 +303,7 @@ fn yielded(ty: &Type) -> Option<Type> {
     if matches!(std_type, StdType::SliceIter | StdType::SliceIterMut) {
         return parts.first().map(|element| Type::Reference {
             mutable: *std_type == StdType::SliceIterMut,
-            pointee: Box::new(element.clone()),
+            pointee: Ty::new(element.clone()),
         });
     }
     None

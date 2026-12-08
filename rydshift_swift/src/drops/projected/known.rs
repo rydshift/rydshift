@@ -7,7 +7,7 @@ use rydshift_ir::generics::{GenericArgument, GenericParam, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::folded::{Folded, folded};
 use rydshift_ir::types::tried::standard_projection;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::given;
 use crate::SwiftCodegen;
@@ -83,7 +83,7 @@ impl SwiftCodegen<'_> {
             {
                 match &trait_ref.self_ty {
                     Type::Std(StdType::RandomState, _) => {
-                        Some(Type::Std(StdType::DefaultHasher, Vec::new()))
+                        Some(Type::Std(StdType::DefaultHasher, Tys::new(Vec::new())))
                     }
                     Type::Std(StdType::BuildHasherDefault, arguments) => arguments.first().cloned(),
                     Type::Unit

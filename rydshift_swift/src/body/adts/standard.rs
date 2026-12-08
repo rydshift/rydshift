@@ -8,7 +8,7 @@ use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::path_patterns::path_variant;
 use super::standard_names::{
@@ -202,7 +202,7 @@ impl<'ir> Lowering<'ir, '_> {
         let arguments = if let Type::Std(_, arguments) = ty.peel_references() {
             arguments.clone()
         } else {
-            Vec::new()
+            Tys::new(Vec::new())
         };
         if let StdConstructor::Tagged(variant) = constructor
             && let Some(index) = path_variant(*variant)
@@ -257,7 +257,7 @@ impl<'ir> Lowering<'ir, '_> {
                     TaggedVariant::CowBorrowed => {
                         arguments.first().map(|borrowed| Type::Reference {
                             mutable: false,
-                            pointee: Box::new(borrowed.clone()),
+                            pointee: Ty::new(borrowed.clone()),
                         })
                     }
                     TaggedVariant::CowOwned => arguments.get(1).cloned(),
@@ -270,7 +270,7 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::PollPending
                     | TaggedVariant::TryLockWouldBlock => arguments.first().cloned(),
                     TaggedVariant::TryLockPoisoned => {
-                        Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
+                        Some(Type::Std(StdType::PoisonError, arguments.clone()))
                     }
                     TaggedVariant::SeekStart => Some(Type::Int(IntType::U64)),
                     TaggedVariant::SeekEnd | TaggedVariant::SeekCurrent => {
@@ -326,7 +326,7 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
                 Some(self.module.asserted_field(
                     place,
-                    &Type::Std(StdType::AssertUnwindSafe, arguments.to_vec()),
+                    &Type::Std(StdType::AssertUnwindSafe, arguments.clone()),
                 )),
                 arguments.first().cloned(),
             ),
@@ -446,7 +446,7 @@ pub(in crate::body) fn entry_held(
         | CollectionKind::BinaryHeap
         | CollectionKind::LinkedList => return None,
     };
-    Some(Type::Std(entry, arguments.to_vec()))
+    Some(Type::Std(entry, Tys::new(arguments.to_vec())))
 }
 
 /// `field` of `value`, of `ty`: its stored member or its lowered representation.

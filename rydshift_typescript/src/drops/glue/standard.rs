@@ -8,7 +8,7 @@ use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::library::LibraryFunction;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::shapes::{StdDrop, std_drop};
 use crate::TsCodegen;
@@ -251,7 +251,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .into_iter()
                 .collect(),
             StdDrop::TryLocked => {
-                let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+                let poisoned = Type::Std(StdType::PoisonError, Tys::new(arguments.to_vec()));
                 self.drop_call(&poisoned, js.index(read(), js.number(index_number(0))))
                     .map(|inner| {
                         let holding = js.binary(

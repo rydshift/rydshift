@@ -10,7 +10,7 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use crate::runtime::Runtime;
 
@@ -36,8 +36,8 @@ fn viewed<'held>(
     held: &'held Type,
     target: &Type,
 ) -> Option<(Runtime, Option<&'held Type>, Viewed)> {
-    let element_of = |element: &Type| Type::Slice(Box::new(element.clone())) == *target;
-    let bytes = Type::Slice(Box::new(Type::Int(IntType::U8))) == *target;
+    let element_of = |element: &Type| Type::Slice(Ty::new(element.clone())) == *target;
+    let bytes = Type::Slice(Ty::new(Type::Int(IntType::U8))) == *target;
     match held {
         Type::Std(StdType::Vec, arguments)
             if let Some(element) = arguments.first()
@@ -101,11 +101,11 @@ pub(super) fn viewed_bytes(trait_id: TraitId) -> Proof {
         )
     };
     let element = proved(byte.clone(), Vec::new());
-    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
+    let slice = proved(Type::Slice(Ty::new(byte.clone())), vec![element]);
     proved(
         Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(byte))),
+            pointee: Ty::new(Type::Slice(Ty::new(byte))),
         },
         vec![slice],
     )

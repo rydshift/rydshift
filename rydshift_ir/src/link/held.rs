@@ -1,10 +1,9 @@
 //! A library's bodies, kept in a file of their own: a crate that links the library reads its
 //! declarations alone, and only the generation of the crate itself reads its bodies as well. Each
-//! file shares its proofs within itself (`call::proofs::sharing`), so what one holds never names a
+//! file shares its proofs and types within itself (`crate::shared`), so what one holds never names a
 //! proof the other wrote.
 
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufReader, BufWriter, ErrorKind, Write};
 use std::path::Path;
@@ -16,9 +15,9 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::{Library, LibraryRef, file_name};
 use crate::body::Body;
 use crate::call::Proof;
-use crate::call::proofs::{sharing, writing_within};
 use crate::island::home::Island;
 use crate::item::{Code, Param};
+use crate::shared::{self, sharing, writing_within};
 use crate::symbol::CrateKey;
 
 thread_local! {
@@ -47,8 +46,8 @@ pub fn bodies_file_name(key: CrateKey) -> String {
 struct Bodies {
     out: BufWriter<File>,
     count: u32,
-    /// The number each proof written among the bodies was written as.
-    written: HashMap<usize, u32>,
+    /// The number each value written among the bodies was written as.
+    written: shared::Written,
 }
 
 impl Bodies {
@@ -94,7 +93,7 @@ pub fn write_library(
     let bodies = Bodies {
         out: BufWriter::new(created(&bodies_path)?),
         count: 0,
-        written: HashMap::new(),
+        written: shared::Written::default(),
     };
     let declarations = created(&path)?;
     let outer = WRITING.replace(Some(bodies));

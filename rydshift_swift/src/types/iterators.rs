@@ -4,7 +4,7 @@
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::stepped;
 
@@ -224,31 +224,34 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::Iterated(_) | StdType::Iterator | StdType::Peekable => first.cloned(),
         StdType::SliceIter => first.map(|element| Type::Reference {
             mutable: false,
-            pointee: Box::new(element.clone()),
+            pointee: Ty::new(element.clone()),
         }),
         StdType::SliceIterMut => first.map(|element| Type::Reference {
             mutable: true,
-            pointee: Box::new(element.clone()),
+            pointee: Ty::new(element.clone()),
         }),
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
-        StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
+        StdType::CharIndices => Some(Type::Tuple(Tys::new(vec![
+            Type::Int(IntType::Usize),
+            Type::Char,
+        ]))),
         StdType::Bytes => Some(Type::Int(IntType::U8)),
         // The trees of a stream, of which there are none.
         StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => Some(Type::Std(
             StdType::ProcMacro(ProcMacroType::TokenTree),
-            Vec::new(),
+            Tys::new(Vec::new()),
         )),
         StdType::Lines | StdType::StrSplit | StdType::SplitWhitespace => Some(Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Str),
+            pointee: Ty::new(Type::Str),
         }),
         StdType::Windows | StdType::Chunks => first.map(|element| Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(element.clone()))),
+            pointee: Ty::new(Type::Slice(Ty::new(element.clone()))),
         }),
         StdType::OptionIter => first.map(|payload| Type::Reference {
             mutable: false,
-            pointee: Box::new(payload.clone()),
+            pointee: Ty::new(payload.clone()),
         }),
         StdType::VecSplice => first.cloned(),
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {

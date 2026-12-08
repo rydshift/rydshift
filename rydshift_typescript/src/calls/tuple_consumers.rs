@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -94,7 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
                 vec![
                     self.compile_type(output),
-                    self.compile_type(&Type::Tuple(parts.clone())),
+                    self.compile_type(&Type::Tuple(Tys::new(parts.clone()))),
                 ],
                 [
                     receiver,

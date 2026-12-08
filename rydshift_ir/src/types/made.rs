@@ -3,7 +3,7 @@
 use crate::std_item::StdType;
 use crate::std_item::iterator_type::{Owner, StdIterator};
 
-use super::Type;
+use super::{Ty, Type, Tys};
 
 /// Each collection whose `into_iter` gives up its elements by value, with what owns them then.
 const OWNERS: [(StdType, Owner); 8] = [
@@ -23,7 +23,7 @@ fn owning(owner: Owner, item: &Type) -> (Type, Type) {
         item.clone(),
         Type::Std(
             StdType::Iterated(StdIterator::Owning(owner)),
-            vec![item.clone()],
+            Tys::new(vec![item.clone()]),
         ),
     )
 }
@@ -43,8 +43,8 @@ impl Type {
                     let key = first?.clone();
                     let value = arguments.get(1)?.clone();
                     return Some((
-                        Type::Tuple(vec![key.clone(), value.clone()]),
-                        Type::Std(StdType::HashMapIntoIter, vec![key, value]),
+                        Type::Tuple(Tys::new(vec![key.clone(), value.clone()])),
+                        Type::Std(StdType::HashMapIntoIter, Tys::new(vec![key, value])),
                     ));
                 }
                 // A range and an iterator are their own iterators.
@@ -88,9 +88,9 @@ impl Type {
                 Some((
                     Type::Reference {
                         mutable: *mutable,
-                        pointee: Box::new(element.clone()),
+                        pointee: Ty::new(element.clone()),
                     },
-                    Type::Std(lent, vec![element.clone()]),
+                    Type::Std(lent, Tys::new(vec![element.clone()])),
                 ))
             }
             Type::Unit
@@ -116,18 +116,18 @@ impl Type {
 mod tests {
     use crate::std_item::StdType;
     use crate::std_item::iterator_type::{Owner, StdIterator};
-    use crate::types::Type;
+    use crate::types::{Ty, Type, Tys};
 
     #[test]
     fn a_vector_gives_up_its_elements_by_value() {
-        let made = Type::Std(StdType::Vec, vec![Type::Char]).made_into_iterator();
+        let made = Type::Std(StdType::Vec, Tys::new(vec![Type::Char])).made_into_iterator();
         assert_eq!(
             made,
             Some((
                 Type::Char,
                 Type::Std(
                     StdType::Iterated(StdIterator::Owning(Owner::Vec)),
-                    vec![Type::Char]
+                    Tys::new(vec![Type::Char])
                 )
             ))
         );
@@ -135,12 +135,16 @@ mod tests {
 
     #[test]
     fn a_map_gives_up_its_entries() {
-        let made = Type::Std(StdType::HashMap, vec![Type::Char, Type::Bool]).made_into_iterator();
+        let made = Type::Std(StdType::HashMap, Tys::new(vec![Type::Char, Type::Bool]))
+            .made_into_iterator();
         assert_eq!(
             made,
             Some((
-                Type::Tuple(vec![Type::Char, Type::Bool]),
-                Type::Std(StdType::HashMapIntoIter, vec![Type::Char, Type::Bool])
+                Type::Tuple(Tys::new(vec![Type::Char, Type::Bool])),
+                Type::Std(
+                    StdType::HashMapIntoIter,
+                    Tys::new(vec![Type::Char, Type::Bool])
+                )
             ))
         );
     }
@@ -149,7 +153,7 @@ mod tests {
     fn a_mutable_borrow_of_a_slice_lends_its_elements_mutably() {
         let made = Type::Reference {
             mutable: true,
-            pointee: Box::new(Type::Slice(Box::new(Type::Char))),
+            pointee: Ty::new(Type::Slice(Ty::new(Type::Char))),
         }
         .made_into_iterator();
         assert_eq!(
@@ -157,16 +161,16 @@ mod tests {
             Some((
                 Type::Reference {
                     mutable: true,
-                    pointee: Box::new(Type::Char),
+                    pointee: Ty::new(Type::Char),
                 },
-                Type::Std(StdType::SliceIterMut, vec![Type::Char])
+                Type::Std(StdType::SliceIterMut, Tys::new(vec![Type::Char]))
             ))
         );
     }
 
     #[test]
     fn a_range_is_its_own_iterator() {
-        let range = Type::Std(StdType::Range, vec![Type::Char]);
+        let range = Type::Std(StdType::Range, Tys::new(vec![Type::Char]));
         assert_eq!(
             range.made_into_iterator(),
             Some((Type::Char, range.clone()))
@@ -179,7 +183,7 @@ mod tests {
         assert_eq!(
             Type::Reference {
                 mutable: false,
-                pointee: Box::new(Type::Bool),
+                pointee: Ty::new(Type::Bool),
             }
             .made_into_iterator(),
             None

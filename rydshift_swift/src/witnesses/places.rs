@@ -9,7 +9,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::traits::{place_projection, supertrait_projection};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{IntType, StdAssociatedType, Ty, Type};
 
 use super::conversions::Library;
 use super::owning_boxes::Reach;
@@ -40,7 +40,7 @@ fn lent_projection(bound: &TraitRef) -> Option<Type> {
 fn mutable(place: &Type) -> Type {
     Type::Reference {
         mutable: true,
-        pointee: Box::new(place.clone()),
+        pointee: Ty::new(place.clone()),
     }
 }
 

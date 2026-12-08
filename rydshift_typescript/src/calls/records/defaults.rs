@@ -4,7 +4,7 @@ use super::super::super::TsCodegen;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{ArrayLength, Type};
+use rydshift_ir::types::{ArrayLength, Ty, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The value of a `Default` that asks none of what it holds: an empty `str` or slice, borrowed
@@ -22,7 +22,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(self.default_value(
                     &Type::Reference {
                         mutable: false,
-                        pointee: Box::new(inner.clone()),
+                        pointee: Ty::new(inner.clone()),
                     },
                     span,
                 ))

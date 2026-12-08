@@ -10,7 +10,7 @@ use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
 use rydshift_ir::island::home::{Island, Proxied, ProxiedMethod};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::js::{Function as JsFunction, Param as JsParam};
@@ -205,7 +205,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let reference = self.names.borrow_mut().fresh("reference");
         let mutable = Type::Reference {
             mutable: true,
-            pointee: Box::new(slot.clone()),
+            pointee: Ty::new(slot.clone()),
         };
         let (to_reference, from_reference) = if self.reference_is_boxed(slot) {
             // Generic code may hold the value itself or its place.

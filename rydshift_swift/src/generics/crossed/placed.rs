@@ -10,7 +10,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::{Instantiation, Toward};
 use crate::SwiftCodegen;
@@ -246,7 +246,7 @@ impl Lowering<'_, '_> {
             Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
                 let lent = Type::Reference {
                     mutable: false,
-                    pointee: Box::new(borrowed.clone()),
+                    pointee: Ty::new(borrowed.clone()),
                 };
                 let borrowing = self.placed_crossing(&lent, instantiation, toward, span)?;
                 let owning = self.placed_value_crossing(owned, instantiation, toward, span)?;

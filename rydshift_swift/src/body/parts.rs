@@ -373,7 +373,7 @@ impl Lowering<'_, '_> {
                 )
             }
             Type::Std(StdType::TryLockError, arguments) => {
-                let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+                let poisoned = Type::Std(StdType::PoisonError, arguments.clone());
                 Some(vec![case(
                     0,
                     "poisoned",

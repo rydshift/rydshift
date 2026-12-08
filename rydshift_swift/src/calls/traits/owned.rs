@@ -5,7 +5,7 @@ use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -89,7 +89,9 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let owned = match borrowed {
-            Type::Slice(element) => Type::Std(StdType::Vec, vec![element.as_ref().clone()]),
+            Type::Slice(element) => {
+                Type::Std(StdType::Vec, Tys::new(vec![element.as_ref().clone()]))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

@@ -4,7 +4,7 @@ use oxc_ast::ast::{TSSignature, TSType};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericArgument, GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::{AssociatedTypeId, Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::drops::carries_associated_glue;
@@ -30,7 +30,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let held = match self.fixed_projection(&projection) {
             Some(slice @ Type::Slice(_)) => Type::Reference {
                 mutable: true,
-                pointee: Box::new(slice),
+                pointee: Ty::new(slice),
             },
             Some(_) | None => projection,
         };

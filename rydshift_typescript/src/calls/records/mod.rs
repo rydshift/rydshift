@@ -34,7 +34,7 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -337,7 +337,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let borrowed = Type::Reference {
                 mutable: false,
-                pointee: Box::new(inner.clone()),
+                pointee: Ty::new(inner.clone()),
             };
             let empty = self.js.object([(
                 TraitMethod::Default.as_str().to_string(),
@@ -488,11 +488,11 @@ pub(crate) fn viewed_bytes(trait_id: TraitId) -> Proof {
         )
     };
     let element = proved(byte.clone(), Vec::new());
-    let slice = proved(Type::Slice(Box::new(byte.clone())), vec![element]);
+    let slice = proved(Type::Slice(Ty::new(byte.clone())), vec![element]);
     proved(
         Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(byte))),
+            pointee: Ty::new(Type::Slice(Ty::new(byte))),
         },
         vec![slice],
     )

@@ -6,7 +6,7 @@ use rustc_span::sym;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
@@ -133,7 +133,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         let proof = self
                             .selected_proof(TraitRef::new(tcx, bound.def_id(), [ty, item]), span);
                         Expression {
-                            ty: Type::Std(StdType::RangeView, vec![self.ty(item, span)]),
+                            ty: Type::Std(StdType::RangeView, Tys::new(vec![self.ty(item, span)])),
                             span: value.span,
                             kind: ExpressionKind::Coerce {
                                 kind: CoercionKind::RangeBounds {
@@ -152,7 +152,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         let proof =
                             self.selected_proof(TraitRef::new(tcx, definition, [ty, usize]), span);
                         Expression {
-                            ty: Type::Std(StdType::RangeView, vec![self.ty(usize, span)]),
+                            ty: Type::Std(StdType::RangeView, Tys::new(vec![self.ty(usize, span)])),
                             span: value.span,
                             kind: ExpressionKind::Coerce {
                                 kind: CoercionKind::RangeBounds {

@@ -9,7 +9,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::decisions::IntegerHolding;
@@ -38,7 +38,7 @@ fn inner(kind: StdIterator, arguments: &[Type]) -> Option<&Type> {
 fn referenced(item: &Type) -> Type {
     Type::Reference {
         mutable: false,
-        pointee: Box::new(item.clone()),
+        pointee: Ty::new(item.clone()),
     }
 }
 
@@ -205,7 +205,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let tree_operation = |member: IslandIterator| {
             let element = part(0)?;
-            let set = Type::Std(StdType::BTreeSet, vec![element.clone()]);
+            let set = Type::Std(StdType::BTreeSet, Tys::new(vec![element.clone()]));
             codec(member, vec![wire(Some(element)), wire(Some(&set))])
         };
         // What makes the program's strings is made again holding them as it holds them.
@@ -419,7 +419,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::HashSetUnion
             | StdIterator::HashSetSymmetricDifference => {
                 let (element, state) = (part(0)?, part(1)?);
-                let set = Type::Std(StdType::HashSet, vec![element.clone(), state.clone()]);
+                let set = Type::Std(
+                    StdType::HashSet,
+                    Tys::new(vec![element.clone(), state.clone()]),
+                );
                 codec(
                     IslandIterator::HashSetOperation,
                     vec![wire(Some(element)), wire(Some(&set))],

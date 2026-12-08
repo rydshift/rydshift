@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{TraitObject, Type, Tys};
 
 use super::ErrorMethod;
 use super::made::{Made, Making, Pointer, shared_receiver};
@@ -300,7 +300,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let target = Type::Std(StdType::Box, vec![error_object()]);
+        let target = Type::Std(StdType::Box, Tys::new(vec![error_object()]));
         let borrowed = matches!(
             source,
             Type::Reference { mutable: false, pointee } if **pointee == Type::Str
@@ -338,7 +338,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(identity) = self.payload_identity(source) {
             return self.payload_error(value, source, identity, proof, layout, span);
         }
-        let boxed = Type::Std(StdType::Box, vec![source.clone()]);
+        let boxed = Type::Std(StdType::Box, Tys::new(vec![source.clone()]));
         let making = Making {
             pointer: Pointer::Boxed,
             pointer_type: &boxed,

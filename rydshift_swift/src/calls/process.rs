@@ -10,7 +10,7 @@ use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::library::called::{Called, Panics};
 use crate::body::Lowering;
@@ -55,7 +55,12 @@ impl<'ir> Lowering<'ir, '_> {
         if function.takes_stream() {
             // A stream made of anything but a `Stdio` holds a descriptor the command would own.
             let streamed = arguments.get(1).map(|argument| &argument.ty);
-            if streamed != Some(&Type::Std(StdType::Process(ProcessType::Stdio), Vec::new())) {
+            if streamed
+                != Some(&Type::Std(
+                    StdType::Process(ProcessType::Stdio),
+                    Tys::new(Vec::new()),
+                ))
+            {
                 self.module.error(
                     span,
                     "rydshift: a child's stream made of anything but a `Stdio`",
@@ -132,10 +137,10 @@ impl<'ir> Lowering<'ir, '_> {
             .filter(|proof| views_as(proof, ProcessViewed::OsStr))
             .collect();
         let item = match (function == ProcessFunction::CommandEnvs, views.as_slice()) {
-            (true, [name, value]) => Some(Type::Tuple(vec![
+            (true, [name, value]) => Some(Type::Tuple(Tys::new(vec![
                 name.trait_ref.self_ty.clone(),
                 value.trait_ref.self_ty.clone(),
-            ])),
+            ]))),
             (false, [view]) => Some(view.trait_ref.self_ty.clone()),
             (true | false, _) => None,
         };

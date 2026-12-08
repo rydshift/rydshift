@@ -8,7 +8,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
@@ -114,7 +114,10 @@ impl<'a> TsCodegen<'_, 'a> {
             });
             return Some(self.collection_record_of(element, collected, body));
         };
-        let iterator = type_operand(Type::Std(StdType::Iterator, vec![element.clone()]), span);
+        let iterator = type_operand(
+            Type::Std(StdType::Iterator, Tys::new(vec![element.clone()])),
+            span,
+        );
         let body = self.collect(|| {
             let gathered = self.std_call_with(
                 StdCall {
@@ -210,10 +213,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // Shared or boxed text is the text of the string gathered.
             Type::Std(StdType::Rc, parts) if parts.first() == Some(&Type::Str) => self.js.call(
                 self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
-                [self.text_of(gathered, &Type::Std(StdType::String, Vec::new()))],
+                [self.text_of(gathered, &Type::Std(StdType::String, Tys::new(Vec::new())))],
             ),
             Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => {
-                self.text_of(gathered, &Type::Std(StdType::String, Vec::new()))
+                self.text_of(gathered, &Type::Std(StdType::String, Tys::new(Vec::new())))
             }
             Type::Std(StdType::Rc, _) => self.js.call(
                 self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
@@ -385,7 +388,7 @@ pub(crate) fn gathering_type(collected: &Type) -> Option<Type> {
         Type::Std(StdType::Cow | StdType::Box | StdType::Rc, parts)
             if parts.first() == Some(&Type::Str) =>
         {
-            Some(Type::Std(StdType::String, Vec::new()))
+            Some(Type::Std(StdType::String, Tys::new(Vec::new())))
         }
         Type::Std(residual @ (StdType::Option | StdType::Result), parts) => {
             let (held, rest) = parts.split_first()?;

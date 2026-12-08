@@ -4,7 +4,7 @@
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{Captures, Ty, Type};
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -159,7 +159,7 @@ impl<'ir> Lowering<'ir, '_> {
             // Through the `&mut`, which drops nothing of the function it reaches.
             let borrowed = Type::Reference {
                 mutable: true,
-                pointee: Box::new(source.clone()),
+                pointee: Ty::new(source.clone()),
             };
             self.trait_object_callable(held, &borrowed, trait_id, span, &mut body)?
         } else {

@@ -5,7 +5,7 @@
 
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::body::Lowering;
 use crate::calls::collections::collection_parts;
@@ -31,7 +31,9 @@ impl Lowering<'_, '_> {
             }
             CollectionKind::HashSet => (parts.first().cloned(), parts.get(1)),
             CollectionKind::HashMap => (
-                parts.get(..2).map(|entry| Type::Tuple(entry.to_vec())),
+                parts
+                    .get(..2)
+                    .map(|entry| Type::Tuple(Tys::new(entry.to_vec()))),
                 parts.get(2),
             ),
         };

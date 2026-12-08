@@ -4,7 +4,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
+use rydshift_ir::types::{CallerTracking, Captures, Cloning, Ty, Type, Tys};
 
 use super::Instantiation;
 use crate::SwiftCodegen;
@@ -33,7 +33,7 @@ impl SwiftCodegen<'_> {
                     {
                         Some(erased) => Type::Function {
                             params: erased.params.clone(),
-                            output: Box::new(erased.output.clone()),
+                            output: Ty::new(erased.output.clone()),
                             captures: captures.clone(),
                             cloning: Cloning::Shares,
                             caller,
@@ -51,7 +51,10 @@ impl SwiftCodegen<'_> {
         function.is_some()
             && function
                 == written(
-                    Captures::Owned(vec![Type::Std(StdType::String, Vec::new())]),
+                    Captures::Owned(Tys::new(vec![Type::Std(
+                        StdType::String,
+                        Tys::new(Vec::new()),
+                    )])),
                     CallerTracking::Own,
                 )
             && function == written(Captures::None, CallerTracking::Tracked)

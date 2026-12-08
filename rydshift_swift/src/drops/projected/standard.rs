@@ -5,7 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::tried::standard_projection;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
 
 use crate::SwiftCodegen;
 
@@ -73,7 +73,7 @@ impl SwiftCodegen<'_> {
 
 /// The C string type `kind`.
 fn c_str(kind: CStrType) -> Type {
-    Type::Std(StdType::CStr(kind), Vec::new())
+    Type::Std(StdType::CStr(kind), Tys::new(Vec::new()))
 }
 
 /// Whether `ty` is the C string type `kind`.
@@ -89,7 +89,7 @@ fn deref_target(ty: &Type) -> Option<Type> {
         Type::Reference { pointee, .. } => Some((**pointee).clone()),
         Type::Std(StdType::Vec, arguments) => arguments
             .first()
-            .map(|element| Type::Slice(Box::new(element.clone()))),
+            .map(|element| Type::Slice(Ty::new(element.clone()))),
         Type::Std(StdType::String, _) => Some(Type::Str),
         // A pointer, a guard, a `Cow` and a `ManuallyDrop` dereference to what they hold.
         Type::Std(
@@ -134,8 +134,8 @@ fn deref_target(ty: &Type) -> Option<Type> {
 /// blanket impl owns another value of its cloned self type.
 fn owned_type(proof: &Proof) -> Option<Type> {
     match &proof.trait_ref.self_ty {
-        Type::Str => Some(Type::Std(StdType::String, Vec::new())),
-        Type::Slice(element) => Some(Type::Std(StdType::Vec, vec![(**element).clone()])),
+        Type::Str => Some(Type::Std(StdType::String, Tys::new(Vec::new()))),
+        Type::Slice(element) => Some(Type::Std(StdType::Vec, Tys::new(vec![(**element).clone()]))),
         Type::Std(StdType::CStr(CStrType::CStr), _) => Some(c_str(CStrType::CString)),
         self_ty
             if proof.nested.iter().any(|nested| {
@@ -172,7 +172,7 @@ fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
         Type::Std(StdType::Vec, arguments) => {
             let element = arguments.first()?;
             Some(if ranged {
-                Type::Slice(Box::new(element.clone()))
+                Type::Slice(Ty::new(element.clone()))
             } else {
                 element.clone()
             })
@@ -248,7 +248,9 @@ fn range_index(index: &Type) -> bool {
 /// The hasher a supported standard `BuildHasher` impl makes.
 fn hasher_type(ty: &Type) -> Option<Type> {
     match ty {
-        Type::Std(StdType::RandomState, _) => Some(Type::Std(StdType::DefaultHasher, Vec::new())),
+        Type::Std(StdType::RandomState, _) => {
+            Some(Type::Std(StdType::DefaultHasher, Tys::new(Vec::new())))
+        }
         Type::Std(StdType::BuildHasherDefault, arguments) => arguments.first().cloned(),
         Type::Unit
         | Type::Never

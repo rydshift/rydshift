@@ -6,7 +6,7 @@ use rydshift_ir::expression::StdField;
 use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use crate::body::Lowering;
 use crate::body::adts::process_output::output_field_type;
@@ -106,9 +106,10 @@ impl Lowering<'_, '_> {
                     StdConstructor::Tagged(TaggedVariant::SeekEnd | TaggedVariant::SeekCurrent) => {
                         Some(Type::Int(IntType::I64))
                     }
-                    StdConstructor::Tagged(TaggedVariant::TryLockPoisoned) => {
-                        Some(Type::Std(StdType::PoisonError, arguments.to_vec()))
-                    }
+                    StdConstructor::Tagged(TaggedVariant::TryLockPoisoned) => Some(Type::Std(
+                        StdType::PoisonError,
+                        Tys::new(arguments.to_vec()),
+                    )),
                     StdConstructor::ResultErr | StdConstructor::Tagged(TaggedVariant::CowOwned) => {
                         arguments.get(1).cloned()
                     }

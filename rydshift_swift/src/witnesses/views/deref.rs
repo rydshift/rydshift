@@ -3,7 +3,7 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::owning_boxes::Reach;
 use super::super::runtime_type;
@@ -151,7 +151,7 @@ impl SwiftCodegen<'_> {
         let target = match held {
             Type::Std(StdType::Vec, arguments) => arguments
                 .first()
-                .map(|element| Type::Slice(Box::new(element.clone()))),
+                .map(|element| Type::Slice(Ty::new(element.clone()))),
             Type::Std(StdType::String, _) => Some(Type::Str),
             Type::Std(StdType::Box | StdType::Rc, arguments) => arguments.first().cloned(),
             Type::Unit

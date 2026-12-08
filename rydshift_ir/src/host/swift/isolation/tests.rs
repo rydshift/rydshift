@@ -6,7 +6,7 @@ use crate::host::swift::availability::Availability;
 use crate::host::swift::{Isolation, SwiftHostType, SwiftPath};
 use crate::std_item::StdType;
 use crate::symbol::{CrateKey, SymbolId};
-use crate::types::Type;
+use crate::types::{Ty, Type, Tys};
 
 fn symbol(index: usize) -> SymbolId {
     SymbolId {
@@ -66,21 +66,21 @@ fn a_value_is_bound_where_it_or_what_it_holds_is_the_main_threads() {
     let proof = host(SwiftHostType::MainThread);
     assert!(holds(&proof, Held::Bound, &none));
     assert!(holds(
-        &Type::Std(StdType::Option, vec![proof.clone()]),
+        &Type::Std(StdType::Option, Tys::new(vec![proof.clone()])),
         Held::Bound,
         &none
     ));
     assert!(holds(
         &Type::Reference {
             mutable: false,
-            pointee: Box::new(class(Isolation::MainActor)),
+            pointee: Ty::new(class(Isolation::MainActor)),
         },
         Held::Bound,
         &none
     ));
     assert!(!holds(&class(Isolation::Nonisolated), Held::Bound, &none));
     assert!(!holds(&host(SwiftHostType::Platform), Held::Bound, &none));
-    let wrapper = Type::Adt(symbol(3), vec![Type::Bool], Box::default());
+    let wrapper = Type::Adt(symbol(3), Tys::new(vec![Type::Bool]), Box::default());
     assert!(!holds(&wrapper, Held::Bound, &none));
     assert!(holds(&wrapper, Held::Bound, &BTreeSet::from([symbol(3)])));
 }
@@ -88,16 +88,16 @@ fn a_value_is_bound_where_it_or_what_it_holds_is_the_main_threads() {
 #[test]
 fn glue_is_what_a_value_owns_and_not_what_it_borrows() {
     let glued = BTreeSet::from([symbol(5)]);
-    let guard = Type::Adt(symbol(5), Vec::new(), Box::default());
+    let guard = Type::Adt(symbol(5), Tys::new(Vec::new()), Box::default());
     assert!(holds(
-        &Type::Std(StdType::Vec, vec![guard.clone()]),
+        &Type::Std(StdType::Vec, Tys::new(vec![guard.clone()])),
         Held::Glue,
         &glued
     ));
     assert!(!holds(
         &Type::Reference {
             mutable: true,
-            pointee: Box::new(guard),
+            pointee: Ty::new(guard),
         },
         Held::Glue,
         &glued
@@ -164,8 +164,8 @@ fn generic_code_runs_where_a_requirement_it_asks_does() {
 
 #[test]
 fn glue_runs_where_its_destructor_does_and_a_static_made_there_is_known() {
-    let guard = Type::Adt(symbol(20), Vec::new(), Box::default());
-    let boxed = Type::Std(StdType::Box, vec![guard]);
+    let guard = Type::Adt(symbol(20), Tys::new(Vec::new()), Box::default());
+    let boxed = Type::Std(StdType::Box, Tys::new(vec![guard]));
     let nodes = [
         function(21, true, &[]),
         node(

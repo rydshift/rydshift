@@ -5,7 +5,7 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::{Param as JsParam, TypeParam};
@@ -39,7 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         name: RecordParameter::Value.as_str().to_string(),
                         ty: Some(self.compile_type(&Type::Reference {
                             mutable: true,
-                            pointee: Box::new(self_ty.clone()),
+                            pointee: Ty::new(self_ty.clone()),
                         })),
                         optional: false,
                     }],
@@ -87,7 +87,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 name: RecordParameter::Value.as_str().to_string(),
                 ty: Some(self.compile_type(&Type::Reference {
                     mutable: true,
-                    pointee: Box::new(self_ty.clone()),
+                    pointee: Ty::new(self_ty.clone()),
                 })),
                 optional: false,
             };

@@ -3,7 +3,7 @@
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
 
 use crate::types::iterators::yielded;
 
@@ -86,7 +86,7 @@ pub(crate) fn iterable_item(iterable: &Type) -> Option<Type> {
     if ProcMacroType::of(held) == Some(ProcMacroType::TokenStream) {
         return Some(Type::Std(
             StdType::ProcMacro(ProcMacroType::TokenTree),
-            Vec::new(),
+            Tys::new(Vec::new()),
         ));
     }
     let element = if let Type::Std(StdType::Vec | StdType::Option, parts) = held {
@@ -99,7 +99,7 @@ pub(crate) fn iterable_item(iterable: &Type) -> Option<Type> {
     Some(match mutable {
         Some(mutable) => Type::Reference {
             mutable,
-            pointee: Box::new(element.clone()),
+            pointee: Ty::new(element.clone()),
         },
         None => element.clone(),
     })

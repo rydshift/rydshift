@@ -5,7 +5,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::call::{ProvidedLink, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::Site;
 use super::fallbacks::{Answer, Comparison, Mapped};
@@ -101,7 +101,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 let keyed_to = types
                     .get(1)
-                    .map(|key_ty| Type::Tuple(vec![key_ty.clone(), item.clone()]));
+                    .map(|key_ty| Type::Tuple(Tys::new(vec![key_ty.clone(), item.clone()])));
                 (keyed, keyed_to, types.get(2))
             }
             Mapped::Itself => (closure, types.get(2).cloned(), types.get(1)),

@@ -6,7 +6,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::atomic::AtomicMethod;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -159,7 +159,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Value::IoErrorKind => self.named_wire(ty, &ERROR_KINDS),
             Value::IoError => self.js.call(
                 self.island_member(IslandMember::IoError),
-                [self.named_wire(&Type::Std(StdType::IoErrorKind, Vec::new()), &ERROR_KINDS)],
+                [self.named_wire(
+                    &Type::Std(StdType::IoErrorKind, Tys::new(Vec::new())),
+                    &ERROR_KINDS,
+                )],
             ),
         }
     }

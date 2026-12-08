@@ -7,7 +7,7 @@ use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -106,7 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 name: target.to_string(),
                 ty: Some(self.compile_type(&Type::Reference {
                     mutable: true,
-                    pointee: Box::new(own.clone()),
+                    pointee: Ty::new(own.clone()),
                 })),
                 optional: false,
             });

@@ -7,7 +7,7 @@ use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::proc_macro::StreamCollection;
 use rydshift_ir::std_sites::IteratorsSite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::receivers::iterable_item;
 use crate::body::Lowering;
@@ -355,17 +355,23 @@ impl Lowering<'_, '_> {
                 vec![
                     SwiftExpression::TypeName(Runtime::VecGrowth.ty(Vec::new())).member("unknown"),
                 ],
-                self.ty(&Type::Std(StdType::Vec, vec![element.clone()]), span)?,
+                self.ty(
+                    &Type::Std(StdType::Vec, Tys::new(vec![element.clone()])),
+                    span,
+                )?,
             ),
             Converted::OwnedSlice(element) => (
                 "Vec",
                 vec![self.vec_growth(layouts, span)?],
-                self.ty(&Type::Std(StdType::Vec, vec![element.clone()]), span)?,
+                self.ty(
+                    &Type::Std(StdType::Vec, Tys::new(vec![element.clone()])),
+                    span,
+                )?,
             ),
             Converted::OwnedText | Converted::BoxedText => (
                 "String",
                 Vec::new(),
-                self.ty(&Type::Std(StdType::String, Vec::new()), span)?,
+                self.ty(&Type::Std(StdType::String, Tys::new(Vec::new())), span)?,
             ),
         };
         let wrap = |value: SwiftExpression| match converted {

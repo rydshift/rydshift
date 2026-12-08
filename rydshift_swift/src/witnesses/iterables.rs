@@ -7,7 +7,7 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 pub(in crate::witnesses) use self::gathered::Table;
 use super::conversions::Library;
@@ -78,7 +78,7 @@ impl SwiftCodegen<'_> {
                     &Proof::standard(
                         TraitRef::of_types(
                             TraitId::Std(StdTrait::FromIterator),
-                            Type::Std(StdType::String, Vec::new()),
+                            Type::Std(StdType::String, Tys::new(Vec::new())),
                             vec![item.clone()],
                         ),
                         Vec::new(),

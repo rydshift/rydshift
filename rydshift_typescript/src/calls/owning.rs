@@ -10,7 +10,7 @@ use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -239,16 +239,16 @@ impl<'a> TsCodegen<'_, 'a> {
 /// What the standard impl of `ToOwned` for `self_ty` makes.
 fn owned_type(self_ty: &Type) -> Type {
     match self_ty {
-        Type::Str => Type::Std(StdType::String, Vec::new()),
-        Type::Slice(element) => Type::Std(StdType::Vec, vec![element.as_ref().clone()]),
+        Type::Str => Type::Std(StdType::String, Tys::new(Vec::new())),
+        Type::Slice(element) => Type::Std(StdType::Vec, Tys::new(vec![element.as_ref().clone()])),
         Type::Std(StdType::Path(PathType::OsStr), _) => {
-            Type::Std(StdType::Path(PathType::OsString), Vec::new())
+            Type::Std(StdType::Path(PathType::OsString), Tys::new(Vec::new()))
         }
         Type::Std(StdType::Path(PathType::Path), _) => {
-            Type::Std(StdType::Path(PathType::PathBuf), Vec::new())
+            Type::Std(StdType::Path(PathType::PathBuf), Tys::new(Vec::new()))
         }
         Type::Std(StdType::CStr(CStrType::CStr), _) => {
-            Type::Std(StdType::CStr(CStrType::CString), Vec::new())
+            Type::Std(StdType::CStr(CStrType::CString), Tys::new(Vec::new()))
         }
         Type::Unit
         | Type::Never

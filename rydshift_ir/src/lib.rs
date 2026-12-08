@@ -59,6 +59,7 @@ pub mod plugin;
 pub mod provided;
 pub mod reach;
 pub mod references;
+pub mod shared;
 pub mod std_item;
 pub mod std_sites;
 pub mod symbol;

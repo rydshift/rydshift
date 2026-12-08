@@ -7,7 +7,7 @@ use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
@@ -146,7 +146,7 @@ impl Lending {
             Lending::Value => argument.clone(),
             Lending::Mutable => Type::Reference {
                 mutable: true,
-                pointee: Box::new(argument.clone()),
+                pointee: Ty::new(argument.clone()),
             },
         }
     }

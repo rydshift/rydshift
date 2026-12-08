@@ -4,7 +4,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::SwiftCodegen;
 use crate::runtime::thrown::panics;
@@ -45,7 +45,7 @@ impl SwiftCodegen<'_> {
         error: Expression,
         span: SpanId,
     ) -> Option<Vec<Statement>> {
-        let poisoned = Type::Std(StdType::PoisonError, arguments.to_vec());
+        let poisoned = Type::Std(StdType::PoisonError, Tys::new(arguments.to_vec()));
         Some(vec![Statement::IfCase {
             case: "poisoned".to_owned(),
             bindings: vec![Some("poisoned".to_owned())],

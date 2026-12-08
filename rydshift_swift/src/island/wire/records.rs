@@ -7,7 +7,7 @@ use rydshift_ir::adt::{Adt, AdtKind, Fields, Opaque, Pointer, Representation, Va
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::{CODEC, HANDLE, codecs, decoded, encoded, inout};
 use crate::SwiftCodegen;
@@ -148,7 +148,7 @@ impl SwiftCodegen<'_> {
             return Some(None);
         }
         let ty = self.swift_type(
-            &Type::Adt(adt.symbol, Vec::new(), Box::default()),
+            &Type::Adt(adt.symbol, Tys::new(Vec::new()), Box::default()),
             Some(span),
         )?;
         let own = Arguments {

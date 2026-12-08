@@ -8,7 +8,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -155,7 +155,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(argument?),
                 Given::Value(Type::Std(
                     StdType::Option,
-                    vec![Type::Std(StdType::Ordering, Vec::new())],
+                    Tys::new(vec![Type::Std(StdType::Ordering, Tys::new(Vec::new()))]),
                 )),
             ),
             Erased::Deref => self.erased_method(
@@ -190,7 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Erased::ToString => self.erased_method(
                 TraitMethod::ToString,
                 None,
-                Given::Value(Type::Std(StdType::String, Vec::new())),
+                Given::Value(Type::Std(StdType::String, Tys::new(Vec::new()))),
             ),
             // The place it changes, which a value-like type's is a reference object of.
             Erased::Assign(op) => self.erased_method(
@@ -225,7 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let output = match given {
             Given::Shared(ty) => self.compile_type(&Type::Reference {
                 mutable: false,
-                pointee: Box::new(ty.clone()),
+                pointee: Ty::new(ty.clone()),
             }),
             Given::Lent(ty) => self.mutable_target(ty),
             Given::Value(ty) => self.compile_type(&ty),

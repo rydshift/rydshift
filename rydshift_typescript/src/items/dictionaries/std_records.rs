@@ -11,7 +11,9 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
+use rydshift_ir::types::{
+    AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys,
+};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -80,12 +82,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             TraitId::Std(StdTrait::PartialOrd) => binary(
                 TraitMethod::PartialCmp,
-                Type::Std(StdType::Option, vec![Type::Std(StdType::Ordering, vec![])]),
+                Type::Std(
+                    StdType::Option,
+                    Tys::new(vec![Type::Std(StdType::Ordering, Tys::new(vec![]))]),
+                ),
                 true,
             ),
             TraitId::Std(StdTrait::Ord) => binary(
                 TraitMethod::Cmp,
-                Type::Std(StdType::Ordering, vec![]),
+                Type::Std(StdType::Ordering, Tys::new(vec![])),
                 false,
             ),
             TraitId::Std(StdTrait::Default) => self.js.ty_object(vec![(
@@ -97,7 +102,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Termination) => self.unary_record(
                 TraitMethod::Report,
                 self_ty,
-                &Type::Std(StdType::ExitCode, Vec::new()),
+                &Type::Std(StdType::ExitCode, Tys::new(Vec::new())),
                 false,
             ),
             // A conversion through a bound hands its location to an impl that tracks its caller
@@ -123,7 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.unary_record(
                     TraitMethod::TryFrom,
                     bound.types().next().unwrap_or(self_ty),
-                    &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
+                    &Type::Std(StdType::Result, Tys::new(vec![self_ty.clone(), error])),
                     true,
                 )
             }
@@ -136,7 +141,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.unary_record(
                     TraitMethod::TryInto,
                     self_ty,
-                    &Type::Std(StdType::Result, vec![target, error]),
+                    &Type::Std(StdType::Result, Tys::new(vec![target, error])),
                     true,
                 )
             }
@@ -148,7 +153,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.unary_record(
                     TraitMethod::FromStr,
                     &Type::Str,
-                    &Type::Std(StdType::Result, vec![self_ty.clone(), error]),
+                    &Type::Std(StdType::Result, Tys::new(vec![self_ty.clone(), error])),
                     false,
                 )
             }
@@ -239,7 +244,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(if matches!(self_ty, Type::Slice(_)) {
                             self.compile_type(&Type::Reference {
                                 mutable: false,
-                                pointee: Box::new(self_ty.clone()),
+                                pointee: Ty::new(self_ty.clone()),
                             })
                         } else {
                             self.compile_type(self_ty)
@@ -344,7 +349,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.iterator_method_record(
                     IteratorRecordMethod::NextBack,
                     self_ty,
-                    &Type::Std(StdType::Option, vec![item]),
+                    &Type::Std(StdType::Option, Tys::new(vec![item])),
                 )
             }
             // The identity of the type, and of a trait object that of the value it was made of.
@@ -376,22 +381,22 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Error) => {
                 let value = Type::Reference {
                     mutable: false,
-                    pointee: Box::new(self_ty.clone()),
+                    pointee: Ty::new(self_ty.clone()),
                 };
                 let caused = Type::Std(
                     StdType::Option,
-                    vec![Type::Reference {
+                    Tys::new(vec![Type::Reference {
                         mutable: false,
-                        pointee: Box::new(Type::TraitObject(Box::new(TraitObject {
+                        pointee: Ty::new(Type::TraitObject(Box::new(TraitObject {
                             trait_id: TraitId::Std(StdTrait::Error),
                             arguments: Vec::new(),
                             associated: Vec::new(),
                         }))),
-                    }],
+                    }]),
                 );
                 let text = Type::Reference {
                     mutable: false,
-                    pointee: Box::new(Type::Str),
+                    pointee: Ty::new(Type::Str),
                 };
                 self.js.ty_intersection(vec![
                     self.unary_record(TraitMethod::Source, &value, &caused, false),
@@ -402,7 +407,7 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::ToString) => self.unary_record(
                 TraitMethod::ToString,
                 self_ty,
-                &Type::Std(StdType::String, Vec::new()),
+                &Type::Std(StdType::String, Tys::new(Vec::new())),
                 false,
             ),
             TraitId::Std(StdTrait::ToOwned) => {
@@ -444,7 +449,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     } else {
                         self.compile_type(&Type::Reference {
                             mutable: view.mutable(),
-                            pointee: Box::new(pointee.clone()),
+                            pointee: Ty::new(pointee.clone()),
                         })
                     }
                 };

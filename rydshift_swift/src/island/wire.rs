@@ -6,6 +6,7 @@
 
 mod records;
 
+use rydshift_ir::types::Tys;
 use std::collections::BTreeSet;
 
 use rydshift_ir::call::TraitId;
@@ -266,7 +267,7 @@ impl SwiftCodegen<'_> {
         let mut found = BTreeSet::new();
         for payload in &self.context.krate.island_payloads {
             self.crossing_types(
-                &Type::Adt(payload.symbol, Vec::new(), Box::default()),
+                &Type::Adt(payload.symbol, Tys::new(Vec::new()), Box::default()),
                 &mut found,
             );
         }

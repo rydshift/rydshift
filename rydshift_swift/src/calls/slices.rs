@@ -5,7 +5,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::slice::{SliceFunction, generic_index};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use self::queries::Compared;
 use super::iterators::owning::Called;
@@ -380,7 +380,7 @@ impl<'ir> Lowering<'ir, '_> {
             .call(values)
             .tried();
         let index = Type::Int(IntType::Usize);
-        let found = Type::Std(StdType::Result, vec![index.clone(), index]);
+        let found = Type::Std(StdType::Result, Tys::new(vec![index.clone(), index]));
         self.dropping_owned_after_made(made, owned, &found, span)
     }
 

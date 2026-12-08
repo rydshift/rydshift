@@ -9,7 +9,8 @@ use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{
-    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, TraitObject, Type,
+    AssociatedTypeId, CallerTracking, Captures, Cloning, StdAssociatedType, TraitObject, Ty, Type,
+    Tys,
 };
 
 use super::made::{Made, Pointer, unwritten};
@@ -46,8 +47,8 @@ pub(super) fn object_callable(
     }
     let params = match supertrait.types().next() {
         Some(Type::Tuple(params)) => params.clone(),
-        Some(Type::Unit) | None => Vec::new(),
-        Some(other) => vec![other.clone()],
+        Some(Type::Unit) | None => Tys::new(Vec::new()),
+        Some(other) => Tys::new(vec![other.clone()]),
     };
     let output = trait_item
         .generics
@@ -65,7 +66,7 @@ pub(super) fn object_callable(
         kind,
         function: Type::Function {
             params,
-            output: Box::new(output),
+            output: Ty::new(output),
             captures: Captures::Unknown,
             cloning: Cloning::Shares,
             caller: CallerTracking::Own,
@@ -192,13 +193,15 @@ impl SwiftCodegen<'_> {
             match ty {
                 Type::Reference { mutable, pointee } => Type::Reference {
                     mutable: *mutable,
-                    pointee: Box::new(behind(pointee, function)),
+                    pointee: Ty::new(behind(pointee, function)),
                 },
                 Type::Std(rydshift_ir::std_item::StdType::Box, held) => Type::Std(
                     rydshift_ir::std_item::StdType::Box,
-                    held.first()
-                        .map(|inner| vec![behind(inner, function.clone())])
-                        .unwrap_or_default(),
+                    Tys::new(
+                        held.first()
+                            .map(|inner| vec![behind(inner, function.clone())])
+                            .unwrap_or_default(),
+                    ),
                 ),
                 Type::Unit
                 | Type::Never
@@ -276,7 +279,7 @@ impl Lowering<'_, '_> {
             };
             let borrowed = Type::Reference {
                 mutable: false,
-                pointee: Box::new(made.concrete.clone()),
+                pointee: Ty::new(made.concrete.clone()),
             };
             let function = if self.module.takes_locations(&borrowed) {
                 let mut body = Vec::new();

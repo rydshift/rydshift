@@ -9,7 +9,7 @@ use rydshift_ir::std_item::iterator_type::{Drainer, Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -120,7 +120,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             let borrowed = Type::Reference {
                 mutable: true,
-                pointee: Box::new(bound.trait_ref.self_ty.clone()),
+                pointee: Ty::new(bound.trait_ref.self_ty.clone()),
             };
             return Some(self.js.object([(
                 method.to_string(),
@@ -153,7 +153,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let borrowed = Type::Reference {
             mutable: view.mutable(),
-            pointee: Box::new(bound.trait_ref.self_ty.clone()),
+            pointee: Ty::new(bound.trait_ref.self_ty.clone()),
         };
         Some(self.js.object([(
             TraitMethod::of_view(view).as_str().to_string(),

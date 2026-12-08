@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::{Param as JsParam, TypeParam};
@@ -218,7 +218,7 @@ impl<'a> TsCodegen<'_, 'a> {
         item: &Type,
     ) -> (String, JsExpression<'a>) {
         let stop = "Stop";
-        let found = Type::Std(StdType::Option, vec![item.clone()]);
+        let found = Type::Std(StdType::Option, Tys::new(vec![item.clone()]));
         // What the closure takes and goes on with, and what the method goes on with.
         let (taken, goes_on, gives): (Vec<&Type>, &Type, &Type) = match overridden {
             IteratorOverride::TryFind => (vec![item], &Type::Bool, &found),

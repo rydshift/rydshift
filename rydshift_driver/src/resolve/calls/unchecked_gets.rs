@@ -12,7 +12,7 @@ use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::string::StringFunction;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_key;
@@ -65,7 +65,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
                 arguments: self.std_arguments(callee, generic_args, site, operands),
             },
-            ty: Type::Std(StdType::Option, vec![reached.clone()]),
+            ty: Type::Std(StdType::Option, Tys::new(vec![reached.clone()])),
             span,
         };
         // `unwrap_unchecked` tracks its caller, which is the unchecked access's.

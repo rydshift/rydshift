@@ -2,6 +2,7 @@
 //! `<I as Iterator>::Item`: the IR names it at each of them, after its type arguments, as the
 //! code that names it normalizes it, since a back end may hold the type generic at them.
 
+use rydshift_ir::types::Tys;
 use std::rc::Rc;
 
 use rustc_hir::def_id::DefId;
@@ -151,7 +152,7 @@ impl<'tcx> Resolver<'tcx> {
         }
         Type::Adt(
             symbol,
-            arguments,
+            Tys::new(arguments),
             Box::new(self.const_arguments(args, span)),
         )
     }

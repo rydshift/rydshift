@@ -7,7 +7,7 @@ use rydshift_ir::operator::{BinaryOp, Overflow, UnaryOp};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::{FloatType, IntType, Type};
+use rydshift_ir::types::{FloatType, IntType, Ty, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
@@ -163,7 +163,7 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let iterator = Expression {
             kind: ExpressionKind::Literal(Literal::Unit),
-            ty: Type::Std(StdType::Iterator, vec![element.clone()]),
+            ty: Type::Std(StdType::Iterator, Tys::new(vec![element.clone()])),
             span,
         };
         let gathered = self.std_call_with(
@@ -428,7 +428,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.compile_type(&Type::Reference {
                 mutable: true,
-                pointee: Box::new(self_ty.clone()),
+                pointee: Ty::new(self_ty.clone()),
             })
         };
         let function = js.arrow(

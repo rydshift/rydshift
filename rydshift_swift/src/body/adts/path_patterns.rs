@@ -8,7 +8,7 @@ use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
@@ -69,12 +69,18 @@ impl Held {
         match self {
             Self::Text => Type::Reference {
                 mutable: false,
-                pointee: Box::new(Type::Std(StdType::Path(PathType::OsStr), Vec::new())),
+                pointee: Ty::new(Type::Std(
+                    StdType::Path(PathType::OsStr),
+                    Tys::new(Vec::new()),
+                )),
             },
             Self::Disk => Type::Int(IntType::U8),
-            Self::Prefix => Type::Std(StdType::Path(PathType::PrefixComponent), Vec::new()),
-            Self::Buffer => Type::Std(StdType::Path(PathType::OsString), Vec::new()),
-            Self::Error => Type::Std(StdType::IoError, Vec::new()),
+            Self::Prefix => Type::Std(
+                StdType::Path(PathType::PrefixComponent),
+                Tys::new(Vec::new()),
+            ),
+            Self::Buffer => Type::Std(StdType::Path(PathType::OsString), Tys::new(Vec::new())),
+            Self::Error => Type::Std(StdType::IoError, Tys::new(Vec::new())),
             Self::Position => Type::Int(IntType::Usize),
         }
     }

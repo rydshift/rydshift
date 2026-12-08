@@ -11,7 +11,7 @@ use rydshift_ir::host::web::workers::ValueInstances;
 use rydshift_ir::island::payloads::IslandPayload;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::host::functions::plain_function;
@@ -155,7 +155,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             if !declared {
                 continue;
             }
-            let source = Type::Adt(payload.symbol, Vec::new(), Box::default());
+            let source = Type::Adt(payload.symbol, Tys::new(Vec::new()), Box::default());
             let Some(proof) = payload
                 .boxed
                 .nested

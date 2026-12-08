@@ -8,7 +8,7 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         name: parameter.to_string(),
                         ty: Some(self.compile_type(&Type::Reference {
                             mutable: false,
-                            pointee: Box::new(self_ty.clone()),
+                            pointee: Ty::new(self_ty.clone()),
                         })),
                         optional: false,
                     }],
@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let through_reference = mutable
             && self.reference_is_boxed(&Type::Reference {
                 mutable: true,
-                pointee: Box::new(target.clone()),
+                pointee: Ty::new(target.clone()),
             });
         let dereferenced = match held {
             Held::Shared => value,
@@ -161,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let borrowed = self.compile_type(&Type::Reference {
             mutable,
-            pointee: Box::new(self_ty.clone()),
+            pointee: Ty::new(self_ty.clone()),
         });
         let parameter_type = if either {
             self.js.ty_union(vec![
@@ -274,13 +274,13 @@ fn standard_target(ty: &Type, objects: bool) -> Option<(Held, Type)> {
         return Some((Held::Shared, Type::Str));
     }
     if *std_type == StdType::Vec {
-        return Some((Held::Shared, Type::Slice(Box::new(first()?))));
+        return Some((Held::Shared, Type::Slice(Ty::new(first()?))));
     }
     // A `CString` is the bytes of the `CStr` it dereferences to.
     if *std_type == StdType::CStr(CStrType::CString) {
         return Some((
             Held::Shared,
-            Type::Std(StdType::CStr(CStrType::CStr), Vec::new()),
+            Type::Std(StdType::CStr(CStrType::CStr), Tys::new(Vec::new())),
         ));
     }
     if matches!(std_type, StdType::Box | StdType::ManuallyDrop) {

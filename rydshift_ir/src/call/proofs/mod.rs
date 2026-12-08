@@ -10,8 +10,6 @@ use super::{EqCapability, Proof, ProofNode, ProofSource, Recurrence, TraitId, Tr
 use crate::generics::TraitRef;
 use crate::std_item::StdTrait;
 use crate::types::Type;
-pub use shared::sharing;
-pub(crate) use shared::writing_within;
 
 impl Proof {
     pub fn new(node: ProofNode) -> Self {

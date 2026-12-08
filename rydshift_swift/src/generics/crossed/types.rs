@@ -4,7 +4,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{Captures, Ty, Type};
 
 use super::adapters::stepped_range;
 use super::{CROSSING, ERASED_UNBOUND, Held, Instantiation, owns_owning};
@@ -186,7 +186,7 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Cow, parts) if let [borrowed, owned] = parts.as_slice() => {
                 let lent = Type::Reference {
                     mutable: false,
-                    pointee: Box::new(borrowed.clone()),
+                    pointee: Ty::new(borrowed.clone()),
                 };
                 Some(Runtime::Cow.ty(vec![
                     self.callee_type(&lent, instantiation, span)?,

@@ -7,7 +7,7 @@ use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::island::IslandMember;
@@ -316,7 +316,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::IoSlice => self.crossing_wire(
                 &Type::Reference {
                     mutable: false,
-                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
                 },
                 crossing,
                 span,
@@ -340,7 +340,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 IslandMember::IntoInnerError,
                 vec![
                     part(0),
-                    self.crossing_wire(&Type::Std(StdType::IoError, Vec::new()), crossing, span),
+                    self.crossing_wire(
+                        &Type::Std(StdType::IoError, Tys::new(Vec::new())),
+                        crossing,
+                        span,
+                    ),
                 ],
             ),
             Message::WriterPanicked => self.island_member(IslandMember::WriterPanicked),
@@ -358,24 +362,26 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::LentIter(lent) => {
                 let lent_type = |element: &Type| Type::Reference {
                     mutable: false,
-                    pointee: Box::new(element.clone()),
+                    pointee: Ty::new(element.clone()),
                 };
                 let item = match lent {
                     Lent::Chars => Some(Type::Char),
                     Lent::Bytes => Some(Type::Int(IntType::U8)),
-                    Lent::CharIndices => {
-                        Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char]))
-                    }
+                    Lent::CharIndices => Some(Type::Tuple(Tys::new(vec![
+                        Type::Int(IntType::Usize),
+                        Type::Char,
+                    ]))),
                     Lent::Elements | Lent::Keys => element.map(lent_type),
                     Lent::Values => arguments.get(1).map(lent_type),
                     Lent::Entries => match arguments {
-                        [key, value, ..] => {
-                            Some(Type::Tuple(vec![lent_type(key), lent_type(value)]))
-                        }
+                        [key, value, ..] => Some(Type::Tuple(Tys::new(vec![
+                            lent_type(key),
+                            lent_type(value),
+                        ]))),
                         [] | [_] => None,
                     },
                     Lent::Pieces => {
-                        element.map(|element| lent_type(&Type::Slice(Box::new(element.clone()))))
+                        element.map(|element| lent_type(&Type::Slice(Ty::new(element.clone()))))
                     }
                     Lent::TextPieces => Some(lent_type(&Type::Str)),
                 };
@@ -388,7 +394,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             Message::MapIntoIter => {
-                let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());
+                let entry = Type::Tuple(Tys::new(arguments.get(..2).unwrap_or_default().to_vec()));
                 let glue = self
                     .drop_function(&entry)
                     .unwrap_or_else(|| self.js.undefined());
@@ -399,7 +405,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A map's keys or values by value hold the entries left, each half dropped by its glue.
             Message::MapIntoHalf(half) => {
-                let entry = Type::Tuple(arguments.get(..2).unwrap_or_default().to_vec());
+                let entry = Type::Tuple(Tys::new(arguments.get(..2).unwrap_or_default().to_vec()));
                 let glue = |held: Option<&Type>| {
                     held.and_then(|held| self.drop_function(held))
                         .unwrap_or_else(|| self.js.undefined())
@@ -428,7 +434,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Message::FsTryLockError => member(
                 IslandMember::FsTryLockError,
-                vec![self.crossing_wire(&Type::Std(StdType::IoError, Vec::new()), crossing, span)],
+                vec![self.crossing_wire(
+                    &Type::Std(StdType::IoError, Tys::new(Vec::new())),
+                    crossing,
+                    span,
+                )],
             ),
             Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Message::Bound => member(IslandMember::Bound, vec![part(0)]),

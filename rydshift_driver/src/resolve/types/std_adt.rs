@@ -5,8 +5,8 @@ use rustc_span::Span;
 use rydshift_ir::std_item::iterator_type::{NamedTypes, StdIterator};
 use rydshift_ir::std_item::sync::holds_receiver;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::StdAssociatedType;
 use rydshift_ir::types::Type;
+use rydshift_ir::types::{StdAssociatedType, Tys};
 
 use super::super::Resolver;
 use super::super::classify::scan::has_needs;
@@ -32,7 +32,10 @@ impl<'tcx> Resolver<'tcx> {
                 return self.unresolved_type(ty, span);
             };
             let owned = self.owned_type(borrowed, span);
-            return Type::Std(StdType::Cow, vec![self.resolve_type(borrowed, span), owned]);
+            return Type::Std(
+                StdType::Cow,
+                Tys::new(vec![self.resolve_type(borrowed, span), owned]),
+            );
         }
         let path = std_path(self.tcx, adt.did());
         // `future::ready`'s future is a future of what it holds, which it drops unpolled.
@@ -44,7 +47,7 @@ impl<'tcx> Resolver<'tcx> {
             if held.needs_drop(self.tcx, self.typing_env()) {
                 arguments.push(output);
             }
-            return Type::Std(StdType::Future, arguments);
+            return Type::Std(StdType::Future, Tys::new(arguments));
         }
         match StdType::parse(&path) {
             Some(kind @ (StdType::Peekable | StdType::VecSplice)) => self
@@ -55,19 +58,19 @@ impl<'tcx> Resolver<'tcx> {
                 if std_type == StdType::IpAddr {
                     return Type::Std(
                         StdType::IpAddr,
-                        vec![
-                            Type::Std(StdType::Ipv4Addr, Vec::new()),
-                            Type::Std(StdType::Ipv6Addr, Vec::new()),
-                        ],
+                        Tys::new(vec![
+                            Type::Std(StdType::Ipv4Addr, Tys::new(Vec::new())),
+                            Type::Std(StdType::Ipv6Addr, Tys::new(Vec::new())),
+                        ]),
                     );
                 }
                 if std_type == StdType::SocketAddr {
                     return Type::Std(
                         StdType::SocketAddr,
-                        vec![
-                            Type::Std(StdType::SocketAddrV4, Vec::new()),
-                            Type::Std(StdType::SocketAddrV6, Vec::new()),
-                        ],
+                        Tys::new(vec![
+                            Type::Std(StdType::SocketAddrV4, Tys::new(Vec::new())),
+                            Type::Std(StdType::SocketAddrV6, Tys::new(Vec::new())),
+                        ]),
                     );
                 }
                 let arity = match std_type {
@@ -262,7 +265,7 @@ impl<'tcx> Resolver<'tcx> {
                 if std_type == StdType::ControlFlow {
                     arguments.reverse();
                 }
-                Type::Std(std_type, arguments)
+                Type::Std(std_type, Tys::new(arguments))
             }
             // An iterator of a type the IR names keeps that name, which says what it is.
             None => self
@@ -306,7 +309,7 @@ impl<'tcx> Resolver<'tcx> {
         {
             arguments.push(item_type);
         }
-        Some(Type::Std(kind, arguments))
+        Some(Type::Std(kind, Tys::new(arguments)))
     }
 
     /// The types a back end names a standard iterator `iterator` of type `ty` by beside its
@@ -420,7 +423,7 @@ impl<'tcx> Resolver<'tcx> {
         {
             owned.push(Type::Std(
                 StdType::Receiver,
-                vec![self.resolve_type(message, span)],
+                Tys::new(vec![self.resolve_type(message, span)]),
             ));
         }
         for argument in args.types() {

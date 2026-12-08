@@ -8,7 +8,7 @@ use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::non_zero::integer_of;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::runtime_type;
 use super::net::net_from;
@@ -367,7 +367,7 @@ impl SwiftCodegen<'_> {
             return Some(conversion(
                 Conversion::CowOfOwned,
                 vec![
-                    swift(&Type::Slice(Box::new(element.clone())))?,
+                    swift(&Type::Slice(Ty::new(element.clone())))?,
                     swift(source)?,
                 ],
             ));

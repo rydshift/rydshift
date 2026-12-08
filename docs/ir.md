@@ -21,7 +21,11 @@ the text of `rydshift_island`'s sources.
     supplies their operation;
     compiler hints are their own family: `black_box` preserves its operand and `spin_loop`
     permits an output target's processor hint without changing program state;
-    `std_item/ownership.rs` says what each can drop inside the library. A type is substituted
+    `std_item/ownership.rs` says what each can drop inside the library. A type's parts are
+    interned, as rustc's are (`types/interned.rs`): a `Ty` or a `Tys` is a handle on the one node
+    the process holds of that type or list, so every place that names a type shares one tree,
+    two handles are equal exactly when they are the same node, and each node keeps the hash of
+    what it holds, so a table of types orders the same in every run. A type is substituted
     by one walk, `Type::replaced` and `Type::with_parameters` (`types/replace.rs`), which every
     back end uses, so a projection, a function's types and a trait object's are reached as the
     rest are; `Type::with_arguments` and `TraitRef::with_arguments` substitute const parameters
@@ -76,8 +80,9 @@ the text of `rydshift_island`'s sources.
     bounds, as typenum's `UInt<U, B>` meets `U: Unsigned` through its own impl's bound and again
     through its supertrait `Sealed`'s, is one proof, so the proofs of `n` levels are `n` nodes,
     not `2^n`. A clone shares the node and a change copies it first (`call/proofs/`). Within
-    `proofs::sharing`, which the plugin request and a kept library are written and read in, a
-    shared proof is written whole once and each later time as the number it was written as. A
+    `shared::sharing`, which the plugin request and a kept library are written and read in, a
+    shared proof or interned type is written whole once and each later time as the number it
+    was written as (`shared.rs`). A
     walk over the proofs a proof holds remembers the places it met (`Proof::place`), as
     `map_types` and `references` do, or it walks each shared proof again at every place.
     A call of a method of a trait of the crate's on a trait object holds, after the proofs of the
@@ -129,7 +134,7 @@ the text of `rydshift_island`'s sources.
   - `src/link/`: what a crate hands the crates that link it: its modules and items, where
     its spans are, the key of each item (rustc's hash of its path), what cannot be
     translated in it, where its generated code is and how its island is built. `held.rs` keeps
-    its functions' bodies in a file of their own, each file sharing its proofs within itself:
+    its functions' bodies in a file of their own, each file sharing its proofs and types within itself:
     a crate that links it reads each function as `Code::Declared`, and reads the summaries the
     library carries (`reach::units`, `CapacityReads`, `isolation::digests`) in place of the
     bodies; only the generation of the crate itself reads them (`Holding::Bodies`).

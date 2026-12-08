@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use crate::TsCodegen;
 use crate::runtime::types::RuntimeType;
@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let borrowed = |mutable: bool, ty: &Type| {
             self.compile_type(&Type::Reference {
                 mutable,
-                pointee: Box::new(ty.clone()),
+                pointee: Ty::new(ty.clone()),
             })
         };
         // One the item neither fixes nor names is whatever the index reaches, which the

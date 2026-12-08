@@ -2,7 +2,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -11,7 +11,7 @@ use crate::swift::Type as SwiftType;
 impl SwiftCodegen<'_> {
     /// What a value of `ty` takes and gives, where it is a function value or a box of or a
     /// reference to one, as Rust's impls of the function traits for each reach the function.
-    pub(in crate::generics) fn called_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
+    pub(in crate::generics) fn called_signature(&self, ty: &Type) -> Option<(Tys, Type)> {
         match ty {
             Type::Std(StdType::Box, held) => {
                 held.first().and_then(|inner| self.called_signature(inner))

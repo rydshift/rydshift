@@ -6,6 +6,7 @@
 //! function of its own where it is written, under the key of the place and of the instance the
 //! code runs as, and the module registers that function once for each instance.
 
+use rydshift_ir::types::Tys;
 use std::collections::HashMap;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
@@ -214,7 +215,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         match crossing {
             Crossing::Plain => {
                 let registration = js.expr_stmt(registered(self.message_wire(
-                    &Type::Tuple(types),
+                    &Type::Tuple(Tys::new(types)),
                     &[],
                     span,
                 )));

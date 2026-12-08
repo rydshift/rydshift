@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::{TSSignature, TSType};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::{Param as JsParam, TypeParam};
@@ -76,7 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             };
         let item_type = item.clone();
-        let optional_item = Type::Std(StdType::Option, vec![item]);
+        let optional_item = Type::Std(StdType::Option, Tys::new(vec![item]));
         let usize_type = Type::Int(IntType::Usize);
         vec![
             member(
@@ -147,9 +147,10 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             let output = match consumer {
                 OwnConsumer::Any | OwnConsumer::All => self.js.ty_boolean(),
-                OwnConsumer::Position | OwnConsumer::Rposition => {
-                    self.compile_type(&Type::Std(StdType::Option, vec![usize_type.clone()]))
-                }
+                OwnConsumer::Position | OwnConsumer::Rposition => self.compile_type(&Type::Std(
+                    StdType::Option,
+                    Tys::new(vec![usize_type.clone()]),
+                )),
                 OwnConsumer::ForEach => self.compile_type(&Type::Unit),
                 OwnConsumer::Find
                 | OwnConsumer::Rfind

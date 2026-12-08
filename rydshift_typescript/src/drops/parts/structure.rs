@@ -6,7 +6,7 @@ use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::StdField;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{EntryVariant, StdType};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::calls::collections::collection_namespace;
@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 parts: vec![(
                     PartStep::Payload(StdPayload::Vacant),
                     place.clone(),
-                    Type::Std(entry(EntryVariant::Vacant), arguments.to_vec()),
+                    Type::Std(entry(EntryVariant::Vacant), Tys::new(arguments.to_vec())),
                 )],
             },
             Parts {
@@ -54,7 +54,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 parts: vec![(
                     PartStep::Payload(StdPayload::Occupied),
                     place.clone(),
-                    Type::Std(entry(EntryVariant::Occupied), arguments.to_vec()),
+                    Type::Std(entry(EntryVariant::Occupied), Tys::new(arguments.to_vec())),
                 )],
             },
         ]

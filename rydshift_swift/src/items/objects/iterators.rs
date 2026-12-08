@@ -5,7 +5,7 @@
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::counted::{Counted, counted_of};
 use super::levels::{Holder, holder_of, level_reads};
@@ -100,7 +100,7 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     let borrowed = Type::Reference {
                         mutable: false,
-                        pointee: Box::new(concrete.clone()),
+                        pointee: Ty::new(concrete.clone()),
                     };
                     self.iterator_asked(leaf, &borrowed, proofs, Asked::ByObject, span)?
                 };
@@ -160,7 +160,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let borrowed = Type::Reference {
             mutable: true,
-            pointee: Box::new(concrete.clone()),
+            pointee: Ty::new(concrete.clone()),
         };
         self.iterator_asked(lent, &borrowed, proofs, Asked::ByObject, span)
     }
@@ -185,7 +185,7 @@ impl<'ir> Lowering<'ir, '_> {
         let place_value = SwiftExpression::Name(place.clone());
         let borrowed = Type::Reference {
             mutable: true,
-            pointee: Box::new(concrete.clone()),
+            pointee: Ty::new(concrete.clone()),
         };
         let iterator = if mutable_reference_is_object(concrete) {
             place_value.member("value")

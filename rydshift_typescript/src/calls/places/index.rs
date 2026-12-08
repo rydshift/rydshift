@@ -19,7 +19,7 @@ use rydshift_ir::std_item::slice::generic_index;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, StdAssociatedType, Type};
+use rydshift_ir::types::{IntType, StdAssociatedType, Ty, Type};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of a standard impl of `Index` or `IndexMut` of a sequence: its method indexes
@@ -57,7 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if *index == Type::Int(IntType::Usize) {
                     element
                 } else {
-                    Type::Slice(Box::new(element))
+                    Type::Slice(Ty::new(element))
                 }
             }),
         });
@@ -68,7 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self_ty,
                     &Type::Reference {
                         mutable,
-                        pointee: Box::new(output.clone()),
+                        pointee: Ty::new(output.clone()),
                     },
                 )
             }),
@@ -97,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let (method, indexed) = if mutable {
             let indexed = Type::Reference {
                 mutable: true,
-                pointee: Box::new(self_ty.clone()),
+                pointee: Ty::new(self_ty.clone()),
             };
             (TraitMethod::IndexMut, self.compile_type(&indexed))
         } else {
@@ -408,7 +408,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let (method, indexed) = if mutable {
             let indexed = Type::Reference {
                 mutable: true,
-                pointee: Box::new(self_ty.clone()),
+                pointee: Ty::new(self_ty.clone()),
             };
             (TraitMethod::IndexMut, self.compile_type(&indexed))
         } else {

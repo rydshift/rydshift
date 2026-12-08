@@ -5,7 +5,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -73,7 +73,10 @@ impl WriteDefault {
         match self {
             Self::Char | Self::Fmt => Type::Std(
                 StdType::Result,
-                vec![Type::Unit, Type::Std(StdType::FmtError, Vec::new())],
+                Tys::new(vec![
+                    Type::Unit,
+                    Type::Std(StdType::FmtError, Tys::new(Vec::new())),
+                ]),
             ),
             Self::IoAll | Self::IoFmt | Self::IoAllVectored => io_result(Type::Unit),
             Self::IoVectored => io_result(Type::Int(IntType::Usize)),
@@ -114,15 +117,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 WriteDefault::IoAll => self.compile_type(&Type::Reference {
                     mutable: false,
-                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
                 }),
                 // A run of `IoSlice`s, shared or mutable.
                 WriteDefault::IoVectored | WriteDefault::IoAllVectored => {
                     self.compile_type(&Type::Reference {
                         mutable: matches!(default, WriteDefault::IoAllVectored),
-                        pointee: Box::new(Type::Slice(Box::new(Type::Std(
+                        pointee: Ty::new(Type::Slice(Ty::new(Type::Std(
                             StdType::IoSlice,
-                            Vec::new(),
+                            Tys::new(Vec::new()),
                         )))),
                     })
                 }

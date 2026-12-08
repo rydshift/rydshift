@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::runtime::records::AssertKind;
 use super::super::{TsCodegen, runtime::types::RuntimeType};
@@ -82,7 +82,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         if index == 0 {
                             self.compile_type(&Type::Reference {
                                 mutable: false,
-                                pointee: Box::new(argument.clone()),
+                                pointee: Ty::new(argument.clone()),
                             })
                         } else {
                             self.compile_type(argument)
@@ -256,7 +256,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => {
                 self.compile_type(&Type::Reference {
                     mutable: *standard == StdType::IoSliceMut,
-                    pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
                 })
             }
             Type::Std(StdType::IoTake, arguments) => {

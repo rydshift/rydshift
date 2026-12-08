@@ -7,7 +7,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -242,14 +242,14 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn io_write_vtable_record(&self, bound: &Proof) -> JsExpression<'a> {
         let bytes = Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(Type::Int(IntType::U8)))),
+            pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
         };
         // A run of `IoSlice`s, shared or mutable.
         let buffers = |mutable: bool| Type::Reference {
             mutable,
-            pointee: Box::new(Type::Slice(Box::new(Type::Std(
+            pointee: Ty::new(Type::Slice(Ty::new(Type::Std(
                 StdType::IoSlice,
-                Vec::new(),
+                Tys::new(Vec::new()),
             )))),
         };
         self.writer_vtable_record(
@@ -281,7 +281,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn fmt_write_vtable_record(&self, bound: &Proof) -> JsExpression<'a> {
         let text = self.compile_type(&Type::Reference {
             mutable: false,
-            pointee: Box::new(Type::Str),
+            pointee: Ty::new(Type::Str),
         });
         self.writer_vtable_record(
             bound,

@@ -3,7 +3,7 @@
 use oxc_ast::ast::TSType;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -19,11 +19,11 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let pinned = Type::Reference {
             mutable: true,
-            pointee: Box::new(bound.self_ty.clone()),
+            pointee: Ty::new(bound.self_ty.clone()),
         };
         let context = Type::Reference {
             mutable: true,
-            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+            pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),
         };
         self.js.ty_object(vec![(
             TraitMethod::Poll.as_str().to_string(),
@@ -44,7 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     },
                     self.location_param(),
                 ],
-                self.compile_type(&Type::Std(StdType::Poll, vec![output])),
+                self.compile_type(&Type::Std(StdType::Poll, Tys::new(vec![output]))),
             ),
             true,
         )])

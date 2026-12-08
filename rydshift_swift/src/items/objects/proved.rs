@@ -6,7 +6,7 @@
 
 use rydshift_ir::body::ObjectProofs;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{TraitObject, Type, Tys};
 
 use crate::SwiftCodegen;
 use crate::drops::Glue;
@@ -43,7 +43,7 @@ impl SwiftCodegen<'_> {
                     kept.push(argument);
                 }
             }
-            Some(Type::Std(*kind, kept))
+            Some(Type::Std(*kind, Tys::new(kept)))
         })
     }
 }

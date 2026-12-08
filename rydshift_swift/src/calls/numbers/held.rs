@@ -4,7 +4,7 @@
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use crate::body::Lowering;
 use crate::swift::{Argument, Expression as SwiftExpression, Type as SwiftType};
@@ -188,7 +188,7 @@ fn owned_elements(
         return Some(value);
     }
     if let Type::Std(StdType::Box, boxed) = source
-        && boxed.first() == Some(&Type::Slice(Box::new(element.clone())))
+        && boxed.first() == Some(&Type::Slice(Ty::new(element.clone())))
     {
         return Some(value.member("value"));
     }

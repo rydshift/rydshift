@@ -10,7 +10,7 @@ use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperati
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::map_halves::Half;
 use crate::body::Lowering;
@@ -29,7 +29,7 @@ pub(super) enum Hashed {
 /// What a drain of a table of `parts` gives: a map's key and value, or a set's element.
 fn drained_item(hashed: Hashed, parts: &[Type]) -> Option<Type> {
     match hashed {
-        Hashed::Map => Some(Type::Tuple(parts.get(..2)?.to_vec())),
+        Hashed::Map => Some(Type::Tuple(Tys::new(parts.get(..2)?.to_vec()))),
         Hashed::Set => parts.first().cloned(),
     }
 }

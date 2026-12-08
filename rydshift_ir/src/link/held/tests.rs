@@ -34,7 +34,7 @@ fn written(directory: &std::path::Path) -> Result<String, String> {
     WRITING.replace(Some(Bodies {
         out: BufWriter::new(file),
         count: 0,
-        written: std::collections::HashMap::new(),
+        written: crate::shared::Written::default(),
     }));
     let json = serde_json::to_string(&code()).map_err(|error| error.to_string());
     let bodies = WRITING.take().ok_or("the bodies stopped being written")?;

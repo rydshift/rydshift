@@ -12,7 +12,7 @@ use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::IteratorsSite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
@@ -118,7 +118,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.push(self.js.ret(Some(total)));
             }
         });
-        let stepped = Type::Std(StdType::Iterator, vec![payload.clone(), item.clone()]);
+        let stepped = Type::Std(
+            StdType::Iterator,
+            Tys::new(vec![payload.clone(), item.clone()]),
+        );
         Some(self.shunt_call(shunted, iterator, output, (held, payload, &stepped), body))
     }
 
@@ -175,7 +178,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromIterator));
         // The shunt yields payloads and owns the items of its source it has not read.
-        let stepped = Type::Std(StdType::Iterator, vec![payload.clone(), element.clone()]);
+        let stepped = Type::Std(
+            StdType::Iterator,
+            Tys::new(vec![payload.clone(), element.clone()]),
+        );
         let body = self.collect(|| {
             if let Some(made) = self.gathered_payloads(held, &stepped, inner, span) {
                 self.push(self.js.ret(Some(made)));
@@ -365,7 +371,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let record = self.trait_record(proof, span)?;
-        let stepped = Type::Std(StdType::Iterator, vec![item.clone()]);
+        let stepped = Type::Std(StdType::Iterator, Tys::new(vec![item.clone()]));
         let iterating = Proof::standard(
             TraitRef {
                 trait_id: TraitId::Std(StdTrait::Iterator),

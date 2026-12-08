@@ -12,7 +12,7 @@ use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use super::{DROP, Glue, drop_each};
 use crate::SwiftCodegen;
@@ -144,7 +144,7 @@ impl SwiftCodegen<'_> {
     /// by its type without arguments, which no generic type has; one met again counts as running
     /// glue, as the one following it decides.
     fn declared_glue(&self, adt: &Adt, visiting: &[Type]) -> Glue {
-        let marker = Type::Adt(adt.symbol, Vec::new(), Box::default());
+        let marker = Type::Adt(adt.symbol, Tys::new(Vec::new()), Box::default());
         if visiting.contains(&marker) {
             return Glue::Runs;
         }

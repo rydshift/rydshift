@@ -6,7 +6,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::decisions::IntegerHolding;
@@ -27,7 +27,7 @@ pub(super) enum Reading {
 fn referenced(item: &Type) -> Type {
     Type::Reference {
         mutable: false,
-        pointee: Box::new(item.clone()),
+        pointee: Ty::new(item.clone()),
     }
 }
 

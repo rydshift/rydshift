@@ -4,7 +4,7 @@
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 mod held;
 
@@ -94,7 +94,7 @@ impl SwiftCodegen<'_> {
                 Some(wrapped) if std_type == StdType::AssertUnwindSafe => {
                     let held = self.asserted_field(
                         value,
-                        &Type::Std(StdType::AssertUnwindSafe, vec![wrapped.clone()]),
+                        &Type::Std(StdType::AssertUnwindSafe, Tys::new(vec![wrapped.clone()])),
                     );
                     self.drop_value(wrapped, held, span)?
                 }

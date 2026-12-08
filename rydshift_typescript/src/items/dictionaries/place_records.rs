@@ -6,7 +6,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::supertrait_projection;
-use rydshift_ir::types::{StdAssociatedType, Type};
+use rydshift_ir::types::{StdAssociatedType, Ty, Type};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -30,7 +30,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.compile_type(&Type::Reference {
                 mutable: true,
-                pointee: Box::new(self_ty.clone()),
+                pointee: Ty::new(self_ty.clone()),
             })
         }
     }
@@ -47,7 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::Deref,
                 self.compile_type(&Type::Reference {
                     mutable: false,
-                    pointee: Box::new(self_ty.clone()),
+                    pointee: Ty::new(self_ty.clone()),
                 }),
             )
         };
@@ -103,7 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.compile_type(&Type::Reference {
                 mutable,
-                pointee: Box::new(bound.unwrap_or_else(|| borrowed.clone())),
+                pointee: Ty::new(bound.unwrap_or_else(|| borrowed.clone())),
             })
         };
         self.js.ty_literal(vec![self.js.method_signature(

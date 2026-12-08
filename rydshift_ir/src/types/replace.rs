@@ -5,7 +5,7 @@ use crate::call::ConstArgument;
 use crate::expression::Literal;
 use crate::generics::{GenericArgument, GenericParamId, TraitRef};
 
-use super::{ArrayLength, Captures, ComputedLength, TraitObject, Type};
+use super::{ArrayLength, Captures, ComputedLength, TraitObject, Ty, Type, Tys};
 
 impl Type {
     /// The type with each part of it that `replace` gives a replacement for replaced, outermost
@@ -20,14 +20,14 @@ impl Type {
         match self {
             Type::Reference { mutable, pointee } => Type::Reference {
                 mutable: *mutable,
-                pointee: Box::new(pointee.replaced(replace)),
+                pointee: Ty::new(pointee.replaced(replace)),
             },
-            Type::Tuple(parts) => Type::Tuple(each(parts)),
+            Type::Tuple(parts) => Type::Tuple(Tys::new(each(parts))),
             Type::Array { element, length } => Type::Array {
-                element: Box::new(element.replaced(replace)),
+                element: Ty::new(element.replaced(replace)),
                 length: length.clone(),
             },
-            Type::Slice(element) => Type::Slice(Box::new(element.replaced(replace))),
+            Type::Slice(element) => Type::Slice(Ty::new(element.replaced(replace))),
             Type::Function {
                 params,
                 output,
@@ -35,10 +35,10 @@ impl Type {
                 cloning,
                 caller,
             } => Type::Function {
-                params: each(params),
-                output: Box::new(output.replaced(replace)),
+                params: Tys::new(each(params)),
+                output: Ty::new(output.replaced(replace)),
                 captures: match captures {
-                    Captures::Owned(owned) => Captures::Owned(each(owned)),
+                    Captures::Owned(owned) => Captures::Owned(Tys::new(each(owned))),
                     Captures::None => Captures::None,
                     Captures::Pointer => Captures::Pointer,
                     Captures::Unknown => Captures::Unknown,
@@ -59,8 +59,10 @@ impl Type {
                     .map(|(id, ty)| (id.clone(), ty.replaced(replace)))
                     .collect(),
             })),
-            Type::Adt(symbol, parts, consts) => Type::Adt(*symbol, each(parts), consts.clone()),
-            Type::Std(std_type, parts) => Type::Std(*std_type, each(parts)),
+            Type::Adt(symbol, parts, consts) => {
+                Type::Adt(*symbol, Tys::new(each(parts)), consts.clone())
+            }
+            Type::Std(std_type, parts) => Type::Std(*std_type, Tys::new(each(parts))),
             Type::Projection {
                 trait_ref,
                 associated,
@@ -142,7 +144,7 @@ impl Type {
                 ),
             )),
             Type::Array { element, length } => Some(Type::Array {
-                element: Box::new(element.with_arguments(replace)),
+                element: Ty::new(element.with_arguments(replace)),
                 length: length.with_arguments(replace),
             }),
             Type::TraitObject(object) => Some(Type::TraitObject(Box::new(TraitObject {
@@ -255,7 +257,7 @@ mod tests {
     use crate::std_item::StdTrait;
     use crate::symbol::{CrateKey, SymbolId};
 
-    use super::super::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type};
+    use super::super::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type, Tys};
 
     fn parameter(name: &str) -> Type {
         Type::Parameter(GenericParamId {
@@ -294,13 +296,16 @@ mod tests {
 
     #[test]
     fn a_parameter_a_projection_is_of_is_replaced() {
-        let projected = Type::Tuple(vec![item_of(item_of(parameter("S"))), parameter("T")]);
+        let projected = Type::Tuple(Tys::new(vec![
+            item_of(item_of(parameter("S"))),
+            parameter("T"),
+        ]));
         assert_eq!(
             projected.with_parameters(&bytes),
-            Type::Tuple(vec![
+            Type::Tuple(Tys::new(vec![
                 item_of(item_of(Type::Int(IntType::U8))),
                 parameter("T")
-            ])
+            ]))
         );
     }
 

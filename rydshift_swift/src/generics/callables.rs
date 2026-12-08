@@ -6,7 +6,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -65,7 +65,7 @@ pub(crate) struct Erased {
     /// The function trait whose bound erases it, which a value of the program's that implements
     /// it is called by.
     pub(crate) called: Called,
-    pub(crate) params: Vec<Type>,
+    pub(crate) params: Tys,
     pub(crate) output: Type,
     pub(crate) held: ErasedAs,
     /// Whether calls carry the caller and function-trait locations.
@@ -105,7 +105,7 @@ pub(crate) fn erased(generics: &Generics, of: ErasedOf) -> Vec<Erased> {
         }
         let params = match bound.types().next() {
             Some(Type::Tuple(parts)) => parts.clone(),
-            Some(_) | None => Vec::new(),
+            Some(_) | None => Tys::empty(),
         };
         let output = generics
             .projections
@@ -155,7 +155,7 @@ pub(crate) fn owning_params(generics: &Generics) -> Vec<GenericParamId> {
 /// What a callable takes and gives, and whether a call of it hands it the two locations a
 /// function-trait call reports, after what it takes.
 pub(crate) struct Signature {
-    pub(crate) params: Vec<Type>,
+    pub(crate) params: Tys,
     pub(crate) output: Type,
     pub(crate) located: bool,
 }
@@ -281,7 +281,7 @@ impl SwiftCodegen<'_> {
 
     /// What a value of `ty` takes and gives where it is a function value: a closure, a function,
     /// a `dyn Fn…`, or a type parameter the item being generated takes as a function.
-    pub(crate) fn callable_signature(&self, ty: &Type) -> Option<(Vec<Type>, Type)> {
+    pub(crate) fn callable_signature(&self, ty: &Type) -> Option<(Tys, Type)> {
         match ty {
             Type::Function { params, output, .. } => Some((params.clone(), (**output).clone())),
             Type::Parameter(param) => self

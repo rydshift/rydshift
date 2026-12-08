@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -145,14 +145,14 @@ impl<'a> TsCodegen<'_, 'a> {
 
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
         let output = arguments.first()?;
-        let future = Type::Std(StdType::Future, vec![output.clone()]);
+        let future = Type::Std(StdType::Future, Tys::new(vec![output.clone()]));
         let future_ref = Type::Reference {
             mutable: true,
-            pointee: Box::new(future.clone()),
+            pointee: Ty::new(future.clone()),
         };
         let context_ref = Type::Reference {
             mutable: true,
-            pointee: Box::new(Type::Std(StdType::Context, Vec::new())),
+            pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),
         };
         let value = RecordParameter::Value.as_str();
         let context = RecordParameter::Right.as_str();

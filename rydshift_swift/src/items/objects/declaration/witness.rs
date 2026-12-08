@@ -4,7 +4,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, TraitObject, Ty, Type, Tys};
 
 pub(super) mod generics;
 mod omitted;
@@ -331,24 +331,24 @@ impl<'ir> SwiftCodegen<'ir> {
                 Receiver::Shared => (
                     Type::Reference {
                         mutable: false,
-                        pointee: Box::new(dynamic.clone()),
+                        pointee: Ty::new(dynamic.clone()),
                     },
                     Expression::name("param0"),
                 ),
                 Receiver::Mutable => (
                     Type::Reference {
                         mutable: true,
-                        pointee: Box::new(dynamic.clone()),
+                        pointee: Ty::new(dynamic.clone()),
                     },
                     Expression::name("param0").member("value"),
                 ),
                 Receiver::Passed => (dynamic.clone(), Expression::name("param0")),
                 Receiver::Boxed => (
-                    Type::Std(StdType::Box, vec![dynamic.clone()]),
+                    Type::Std(StdType::Box, Tys::new(vec![dynamic.clone()])),
                     Expression::name("param0").member("value"),
                 ),
                 Receiver::Counted => (
-                    Type::Std(StdType::Rc, vec![dynamic.clone()]),
+                    Type::Std(StdType::Rc, Tys::new(vec![dynamic.clone()])),
                     Expression::name("param0").member("value"),
                 ),
             };

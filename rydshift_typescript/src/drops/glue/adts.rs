@@ -6,7 +6,7 @@ use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::Destructor;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Type, Tys};
 
 use crate::calls::records::members::runtime_dictionary;
 use crate::js::{Accessor, Param as JsParam};
@@ -62,7 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 AdtKind::Struct => self
                     .unsized_field(&Type::Adt(
                         adt.symbol,
-                        arguments.to_vec(),
+                        Tys::new(arguments.to_vec()),
                         Box::new(constants.to_vec()),
                     ))
                     .and(fields.variants.first()),
@@ -380,7 +380,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // trait object a pair of its own.
         let unsized_field = self.unsized_field(&Type::Adt(
             adt.symbol,
-            arguments.to_vec(),
+            Tys::new(arguments.to_vec()),
             Box::new(constants.to_vec()),
         ));
         variant

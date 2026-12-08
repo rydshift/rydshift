@@ -8,6 +8,7 @@ use rustc_span::Span;
 use rydshift_ir::expression::{CallReceiver, ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::symbol::CallerLocation;
+use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
 
 use super::super::body::{BodyResolver, FnTrait};
@@ -196,7 +197,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let answer = self.ty(output, span);
         let ty = Type::Function {
             params: params.iter().map(|param| param.ty.clone()).collect(),
-            output: Box::new(answer.clone()),
+            output: IrTy::new(answer.clone()),
             captures: Captures::None,
             cloning: Cloning::Shares,
             caller: CallerTracking::Own,
