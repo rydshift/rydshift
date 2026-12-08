@@ -159,6 +159,7 @@ pub mod lists;
 pub mod matching;
 pub mod modules;
 pub mod moves;
+pub mod nested_operators;
 pub mod net;
 pub mod nonzero;
 pub mod nonzero_operators;

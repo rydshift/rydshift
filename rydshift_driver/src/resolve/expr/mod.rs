@@ -27,8 +27,18 @@ use helpers::{
     binary_op, binary_panics, contains_dynamic, dynamic_behind_references, index_expression,
 };
 
+/// The stack left below which resolving an expression first grows the stack, and by how much.
+const RED_ZONE: usize = 100 * 1024;
+const GROWN_BY: usize = 1024 * 1024;
+
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The expression `id`, on a stack grown as it nests: code a macro writes can nest an
+    /// expression far deeper than the compiler thread's stack holds, as rustc's own passes allow.
     pub fn expr(&mut self, id: ExprId) -> Expression {
+        stacker::maybe_grow(RED_ZONE, GROWN_BY, || self.expr_here(id))
+    }
+
+    fn expr_here(&mut self, id: ExprId) -> Expression {
         let thir = self.thir;
         let expr = &thir[id];
         let span = expr.span;

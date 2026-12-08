@@ -451,6 +451,7 @@ pub mod composed_layouts;
 pub mod const_values;
 pub mod counted_object_receivers;
 pub mod cycle_repeats;
+pub mod deep_expressions;
 pub mod destructor_panics;
 pub mod drop_array_moves;
 pub mod drop_assignments;
