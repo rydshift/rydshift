@@ -11,7 +11,7 @@
 
 use std::cell::Cell;
 use std::collections::BTreeSet;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
@@ -26,12 +26,12 @@ use rydshift_ir::island::select::select;
 use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
-    Failure, ItemKey, ItemPath, LibraryRef, LinkedParts, PortableNeed, PortableTemplate,
-    PortableType,
+    BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, LinkedParts, PortableNeed,
+    PortableTemplate, PortableType, restore_bodies,
 };
-use rydshift_ir::symbol::{Location, SpanId, SymbolId};
+use rydshift_ir::symbol::{Location, SymbolId};
 use rydshift_ir::translation::Translation;
-use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
+use rydshift_ir::{Crate, CrateKind, Origin};
 
 use crate::resolve::Resolver;
 use crate::resolve::classify::classify;
@@ -42,8 +42,10 @@ use crate::resolve::resolution::resolve_crate;
 use crate::resolve::spans::SpanTable;
 
 mod reach;
+mod reporter;
 
 use reach::{dependency_roots, reaches_dependency_islands};
+use reporter::Reporter;
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
@@ -57,6 +59,8 @@ pub struct Analyzed<'tcx> {
     translation: Translation,
     /// The code of the island values the crate is analysed with.
     injected: Families,
+    /// What writes out each item's bodies once it is resolved, where the build keeps its IR.
+    bodies: Option<BodyWriter>,
 }
 
 impl<'tcx> Analyzed<'tcx> {
@@ -70,6 +74,7 @@ impl<'tcx> Analyzed<'tcx> {
             absent: BTreeSet::new(),
             translation: Translation::default(),
             injected: Families::default(),
+            bodies: None,
         }
     }
 
@@ -84,6 +89,7 @@ impl<'tcx> Analyzed<'tcx> {
             absent: BTreeSet::new(),
             translation: Translation::default(),
             injected: Families::default(),
+            bodies: None,
         }
     }
 
@@ -99,6 +105,7 @@ impl<'tcx> Analyzed<'tcx> {
             absent,
             translation: Translation::default(),
             injected: Families::default(),
+            bodies: None,
         }
     }
 
@@ -106,6 +113,15 @@ impl<'tcx> Analyzed<'tcx> {
     /// build.
     pub fn linking(self, linked: Vec<LinkedParts>) -> Self {
         Analyzed { linked, ..self }
+    }
+
+    /// Each item's bodies are written out with `bodies` once it is resolved, so that the session
+    /// never holds those of the whole crate.
+    pub fn holding(self, bodies: BodyWriter) -> Self {
+        Analyzed {
+            bodies: Some(bodies),
+            ..self
+        }
     }
 
     /// The crate is analysed with `injected`, the code of island values.
@@ -134,6 +150,9 @@ impl<'tcx> Analyzed<'tcx> {
             self.translation,
         );
         resolver.analysed_with(self.injected);
+        if let Some(bodies) = self.bodies {
+            resolver.writing_bodies(bodies);
+        }
         let classification = classify(&resolver, &modules, forced, crossing, &BTreeSet::new());
         Classified {
             resolver,
@@ -261,6 +280,7 @@ impl<'tcx> Selected<'tcx> {
         }
         Resolved {
             tcx,
+            bodies: resolution.bodies,
             krate: resolution.krate,
             spans: resolution.spans,
             island,
@@ -283,6 +303,8 @@ impl<'tcx> Selected<'tcx> {
 pub struct Resolved<'tcx> {
     tcx: TyCtxt<'tcx>,
     krate: Crate,
+    /// What wrote out its bodies, until the library or the restore finishes it.
+    bodies: Option<BodyWriter>,
     spans: SpanTable,
     island: Option<IslandBuild>,
     /// Its generic functions only an island runs, which the crates that name them instantiate.
@@ -341,7 +363,7 @@ impl Resolved<'_> {
             plain_values: &self.krate.plain_values,
             closure_instances: &self.krate.closure_instances,
             value_instances: &self.krate.value_instances,
-            units: rydshift_ir::reach::units(&self.krate.modules),
+            units: rydshift_ir::reach::units(&self.krate.modules, &self.krate.held),
             capacity: self.krate.capacity,
             digests: rydshift_ir::host::swift::isolation::digests(&self.krate),
             bound: rydshift_ir::host::swift::isolation::bound_types(&self.krate)
@@ -352,6 +374,20 @@ impl Resolved<'_> {
     }
 
     /// Whether the crate has an island: functions of its own set aside, or of its dependencies.
+    /// What wrote out its bodies, for the library to finish.
+    pub fn take_bodies(&mut self) -> Option<BodyWriter> {
+        self.bodies.take()
+    }
+
+    /// Gives its functions back the bodies written out to `directory` as each item resolved,
+    /// for its generation.
+    pub fn restore_bodies(&mut self, directory: &Path) -> Result<(), String> {
+        if let Some(bodies) = self.bodies.take() {
+            bodies.finish()?;
+        }
+        restore_bodies(directory, self.krate.key, &mut self.krate.modules)
+    }
+
     pub fn has_island(&self) -> bool {
         self.island.is_some()
     }
@@ -389,9 +425,10 @@ impl Resolved<'_> {
         let read = krate
             .linked
             .iter()
-            .fold(CapacityReads::of(&mut krate.modules), |reads, linked| {
-                reads.with(linked.capacity)
-            })
+            .fold(
+                CapacityReads::of(&mut krate.modules).with(krate.held.capacity()),
+                |reads, linked| reads.with(linked.capacity),
+            )
             .string_capacity();
         let string_capacity = program.map_or(read, |decided| decided.with(read));
         krate.program.string_capacity = string_capacity;
@@ -420,41 +457,6 @@ impl Resolved<'_> {
             files,
             failure,
             string_capacity,
-        }
-    }
-}
-
-/// Reports a back end's errors at the source positions the IR carries.
-struct Reporter<'r, 'tcx> {
-    tcx: TyCtxt<'tcx>,
-    /// The crate's own spans.
-    spans: &'r SpanTable,
-    /// Where the spans of the crates it links are.
-    linked: &'r LinkedLocations,
-    failure: Cell<Option<ErrorGuaranteed>>,
-}
-
-impl Diagnostics for Reporter<'_, '_> {
-    fn error(&self, span: SpanId, message: String) {
-        let dcx = self.tcx.dcx();
-        let guarantee = match (self.spans.get(span), self.linked.get(span)) {
-            (Some(span), _) => dcx.span_err(span, message),
-            (None, Some(location)) => dcx.err(format!("{message}\n  --> {location}")),
-            (None, None) => dcx.err(message),
-        };
-        self.failure.set(Some(guarantee));
-    }
-
-    fn error_unplaced(&self, message: String) {
-        self.failure.set(Some(self.tcx.dcx().err(message)));
-    }
-
-    fn note(&self, span: SpanId, message: String) {
-        let dcx = self.tcx.dcx();
-        match (self.spans.get(span), self.linked.get(span)) {
-            (Some(span), _) => dcx.span_note(span, message),
-            (None, Some(location)) => dcx.note(format!("{message}\n  --> {location}")),
-            (None, None) => dcx.note(message),
         }
     }
 }

@@ -182,6 +182,10 @@ pub struct Resolver<'tcx> {
     /// A body that walked a worker's message, whose context what the crate registers for linked
     /// crates' generic functions is resolved in.
     messages_owner: Cell<Option<LocalDefId>>,
+    /// Where each item's bodies are written out once it is resolved, where the build keeps the
+    /// crate's IR, and what is kept of them (`held::HeldItems`).
+    bodies: RefCell<Option<rydshift_ir::link::BodyWriter>>,
+    held: RefCell<rydshift_ir::held::HeldItems>,
 }
 
 impl<'tcx> Resolver<'tcx> {
@@ -377,6 +381,29 @@ impl Resolver<'_> {
         let mut values = self.island_values.borrow_mut();
         values.injected = injected.code.into_keys().collect();
         values.injected_features = injected.features;
+    }
+
+    /// Each item's bodies are written out with `bodies` once it is resolved.
+    pub fn writing_bodies(&self, bodies: rydshift_ir::link::BodyWriter) {
+        self.bodies.replace(Some(bodies));
+    }
+
+    /// Writes out the bodies of `item`, resolved, where the crate's are written out, and keeps
+    /// what the passes after resolution read of them.
+    pub(in crate::resolve) fn hold(&self, item: &mut rydshift_ir::item::Item) {
+        let mut bodies = self.bodies.borrow_mut();
+        let Some(writer) = bodies.as_mut() else {
+            return;
+        };
+        let held = self
+            .held
+            .borrow_mut()
+            .hold(item, &mut |body| writer.write(body));
+        if let Err(message) = held {
+            self.error_unplaced(format!(
+                "rydshift: cannot write out the bodies of the crate: {message}"
+            ));
+        }
     }
 
     /// Whether the crate enables the unstable feature `feature` itself, not for the code of

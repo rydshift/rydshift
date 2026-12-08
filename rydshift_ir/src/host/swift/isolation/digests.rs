@@ -1,6 +1,6 @@
 //! What each function's body says of the main actor, which a crate writes for the crates that
-//! link it: they hold its functions as declarations (`link::Holding`), and read this in place of
-//! the bodies they do not hold.
+//! link it: they hold its functions as declarations, and read this in place of the bodies they do
+//! not hold.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -14,9 +14,9 @@ use crate::symbol::SymbolId;
 /// calls, and whether what it takes, holds or calls puts it there whatever else does.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct BodyDigest {
-    named: BTreeSet<SymbolId>,
-    asked: BTreeSet<SymbolId>,
-    itself: bool,
+    pub(super) named: BTreeSet<SymbolId>,
+    pub(super) asked: BTreeSet<SymbolId>,
+    pub(super) itself: bool,
 }
 
 /// What the analysis knows before it walks an item: the types bound to the main thread, and the
@@ -96,17 +96,24 @@ pub fn digests(krate: &Crate) -> Vec<(SymbolId, BodyDigest)> {
             }
         });
     functions
-        .filter(|function| matches!(function.code, Code::Body { .. }))
-        .map(|function| {
-            let node = function_node(function, None, &known);
-            (
-                function.symbol,
-                BodyDigest {
-                    named: node.named,
-                    asked: node.asked,
-                    itself: node.itself,
-                },
-            )
+        .filter_map(|function| match &function.code {
+            Code::Body { .. } => {
+                let node = function_node(function, None, &known);
+                Some((
+                    function.symbol,
+                    BodyDigest {
+                        named: node.named,
+                        asked: node.asked,
+                        itself: node.itself,
+                    },
+                ))
+            }
+            // A body the session wrote out says what it said where it kept what it says.
+            Code::Declared { held: Some(_), .. } => krate
+                .held
+                .facts(function.symbol)
+                .map(|facts| (function.symbol, facts.digest(&known.bound))),
+            Code::Declared { held: None, .. } | Code::Island(_) => None,
         })
         .collect()
 }

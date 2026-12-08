@@ -26,6 +26,8 @@ use super::{Resolver, item_key, item_path, items, local_crate_key, target};
 /// did not.
 pub struct Resolution {
     pub krate: Crate,
+    /// What wrote out its bodies as each item resolved, where they were written out.
+    pub bodies: Option<rydshift_ir::link::BodyWriter>,
     pub spans: SpanTable,
     pub failure: Option<ErrorGuaranteed>,
     /// The key of each item of the crate, by which the crates that use it find it.
@@ -72,6 +74,8 @@ pub fn resolve_crate<'tcx>(
         });
     }
     resolver.current.set(resolver.module_of(root));
+    let held = resolver.held.take();
+    let bodies = resolver.bodies.take();
     let crate_wide = resolver.crate_decided();
     let items: Vec<_> = resolver
         .symbol_ids
@@ -106,7 +110,7 @@ pub fn resolve_crate<'tcx>(
     // demands the layouts it hands.
     resolver.record_hidden_closures();
     let (closure_instances, linked_closure_instances) = resolver.crossing_instances();
-    let closure_instances = ClosureInstances::with_captured(closure_instances, &modules);
+    let closure_instances = ClosureInstances::with_captured(closure_instances, &modules, &held);
     let value_instances = resolver.value_instances();
     let linked_value_instances = resolver.linked_value_instances();
     let island_payloads = resolver.island_payloads(payloads);
@@ -123,16 +127,16 @@ pub fn resolve_crate<'tcx>(
         add_entry(&mut composed_identities, entry);
     }
     let failures = match resolver.errors {
-        Errors::Deferred => resolver.settle_failures(&mut modules),
+        Errors::Deferred => resolver.settle_failures(&mut modules, &held),
         Errors::Reported => {
-            resolver.reject_linked_failures(&modules);
+            resolver.reject_linked_failures(&modules, &held);
             Vec::new()
         }
     };
-    resolver.leave_out_dependents(&modules);
+    resolver.leave_out_dependents(&modules, &held);
     let failed = resolver.failed_modules.borrow().clone();
     modules.retain(|module| !failed.contains(&module.id));
-    let capacity = CapacityReads::of(&mut modules);
+    let capacity = CapacityReads::of(&mut modules).with(held.capacity());
     let keys = resolver
         .symbol_ids
         .borrow()
@@ -160,6 +164,7 @@ pub fn resolve_crate<'tcx>(
     let spans = resolver.spans.into_inner();
     let source_files = spans.source_files().to_vec();
     Resolution {
+        bodies,
         failure,
         keys,
         failures,
@@ -197,6 +202,7 @@ pub fn resolve_crate<'tcx>(
             table_group: target::table_group(tcx),
             modules,
             capacity,
+            held,
             linked: resolver.linked_crates,
             symbols: resolver.symbols.into_inner(),
             layouts: settled.layouts,

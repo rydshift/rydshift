@@ -1,7 +1,4 @@
-use std::fs::File;
-use std::io::BufWriter;
-
-use super::{Bodies, READING, WRITING, read_bodies};
+use super::{BodyWriter, READING, WRITING, read_bodies};
 use crate::body::Body;
 use crate::item::{Code, Param};
 use crate::symbol::{CrateKey, LocalId, SpanId};
@@ -28,17 +25,12 @@ fn code() -> Code {
 
 /// `code` written as a library writes it, and the bodies it wrote beside it.
 fn written(directory: &std::path::Path) -> Result<String, String> {
-    let key = CrateKey(7);
-    let file = File::create(directory.join(super::bodies_file_name(key)))
-        .map_err(|error| error.to_string())?;
-    WRITING.replace(Some(Bodies {
-        out: BufWriter::new(file),
-        count: 0,
-        written: crate::shared::Written::default(),
-    }));
+    WRITING.replace(Some(BodyWriter::create(directory, CrateKey(7))?));
     let json = serde_json::to_string(&code()).map_err(|error| error.to_string());
-    let bodies = WRITING.take().ok_or("the bodies stopped being written")?;
-    bodies.finish().map_err(|error| error.to_string())?;
+    WRITING
+        .take()
+        .ok_or("the bodies stopped being written")?
+        .finish()?;
     json
 }
 
@@ -63,13 +55,19 @@ fn a_library_read_with_its_bodies_holds_them_and_one_read_as_declarations_does_n
 -> Result<(), String> {
     let directory = directory("both")?;
     let json = written(&directory)?;
-    assert!(json.starts_with(r#"{"Held":"#), "{json}");
+    assert!(json.starts_with(r#"{"Declared":"#), "{json}");
     let read: Code = serde_json::from_str(&json).map_err(|error| error.to_string())?;
-    let Code::Declared { params, erased } = read else {
+    let Code::Declared {
+        params,
+        erased,
+        held,
+    } = read
+    else {
         return Err(format!("read as its declaration: {read:?}"));
     };
     assert_eq!(params.len(), 1);
     assert!(erased.is_empty());
+    assert_eq!(held, Some(0));
     READING.replace(Some(read_bodies(&directory, CrateKey(7))?));
     let read = serde_json::from_str::<Code>(&json).map_err(|error| error.to_string());
     READING.replace(None);

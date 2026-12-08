@@ -252,6 +252,7 @@ impl Crates<'_> {
             table_group,
             modules,
             capacity: parts.linked.capacity,
+            held: rydshift_ir::held::HeldItems::default(),
             linked,
             symbols,
             layouts: parts.linked.layouts,

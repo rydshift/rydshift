@@ -7,7 +7,9 @@ mod store;
 
 use serde::{Deserialize, Serialize};
 
-pub use held::{bodies_file_name, read_crate, read_library, write_library};
+pub use held::{
+    BodyWriter, bodies_file_name, read_crate, read_library, restore_bodies, write_library,
+};
 pub use store::{Extras, ItemEntry, LinkedItems, ModuleEntry};
 
 use crate::Program;

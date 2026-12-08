@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::backend::Items;
 use crate::call::CallItem;
+use crate::held::HeldItems;
 use crate::host::web::workers::{ClosureInstances, ValueInstances};
 use crate::item::{Item, Trait};
 use crate::references::calls::call_symbols;
@@ -142,12 +143,13 @@ pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
     units
 }
 
-/// The units of `modules`, which a crate that links theirs reads in place of their bodies.
-pub fn units(modules: &[Module]) -> Vec<ReachUnit> {
+/// The units of `modules`, which a crate that links theirs reads in place of their bodies, as
+/// `held` kept them of the bodies written out.
+pub fn units(modules: &[Module], held: &HeldItems) -> Vec<ReachUnit> {
     modules
         .iter()
         .flat_map(|module| &module.items)
-        .flat_map(reach_units)
+        .flat_map(|item| held.units_of(item))
         .collect()
 }
 
@@ -158,10 +160,6 @@ pub struct UnitIndex<'units> {
 }
 
 impl<'units> UnitIndex<'units> {
-    pub fn new(modules: &[Module]) -> UnitIndex<'static> {
-        UnitIndex::of(Cow::Owned(units(modules)))
-    }
-
     /// The index of `units`, as `units` gives them of a crate's modules.
     pub fn of(units: Cow<'units, [ReachUnit]>) -> Self {
         let declaring = units

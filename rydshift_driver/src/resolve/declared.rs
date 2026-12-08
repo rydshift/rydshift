@@ -164,6 +164,8 @@ pub fn declare_crate(
         messages_walked: Cell::new(false),
         linked_crossing: RefCell::default(),
         messages_owner: Cell::new(None),
+        bodies: RefCell::new(None),
+        held: RefCell::default(),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

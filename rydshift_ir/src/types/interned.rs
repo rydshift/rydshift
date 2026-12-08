@@ -262,8 +262,7 @@ impl Serialize for Ty {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         write_shared(
             serializer,
-            Kind::Type,
-            self.place(),
+            Value::Type(self.clone()),
             &Entry::Type(&self.0.held),
             |serializer| Whole::Type(&self.0.held).serialize(serializer),
             |serializer, number| Whole::<Type>::Seen(number).serialize(serializer),
@@ -289,8 +288,7 @@ impl Serialize for Tys {
         let held: &[Type] = &self.0.held;
         write_shared(
             serializer,
-            Kind::List,
-            self.place(),
+            Value::List(self.clone()),
             &Entry::List(held),
             |serializer| Whole::Type(held).serialize(serializer),
             |serializer, number| Whole::<[Type]>::Seen(number).serialize(serializer),

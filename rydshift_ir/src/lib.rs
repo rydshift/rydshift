@@ -45,6 +45,7 @@ pub mod expression;
 pub mod facility;
 pub mod format;
 pub mod generics;
+pub mod held;
 pub mod host;
 pub mod island;
 pub mod item;
@@ -187,6 +188,10 @@ pub struct Crate {
     /// What the code of its modules reads of capacities, which the crates that link it read in
     /// place of its bodies.
     pub capacity: capacity::CapacityReads,
+    /// What the session that resolved it keeps of the bodies it wrote out, which its passes read
+    /// in their place until its generation reads them back.
+    #[serde(skip)]
+    pub held: held::HeldItems,
     /// The crates whose items the crate's code reaches, which cross to a back end by their keys
     /// alone (`unlink`).
     #[serde(skip)]

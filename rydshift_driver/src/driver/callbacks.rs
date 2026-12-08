@@ -15,7 +15,7 @@ use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
 use rydshift_ir::island::shim::values::{Families, program_module};
-use rydshift_ir::link::{ItemPath, write_library};
+use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
@@ -179,7 +179,9 @@ impl Callbacks {
         if let Some(links) = &self.links {
             let linked =
                 linked_crates(links, tcx).map_err(|message| format!("rydshift: {message}"))?;
-            analyzed = analyzed.linking(linked);
+            let bodies = BodyWriter::create(links, local_crate_key(tcx))
+                .map_err(|message| format!("rydshift: {message}"))?;
+            analyzed = analyzed.linking(linked).holding(bodies);
         }
         analyzed = analyzed
             .translating(self.translation.clone())
@@ -206,20 +208,26 @@ impl Callbacks {
                 return Ok(());
             }
         };
-        let resolved = selected.resolve();
+        let mut resolved = selected.resolve();
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()
         {
+            let bodies = resolved.take_bodies();
             write_library(
                 links,
                 local_crate_key(tcx),
                 &resolved.library(&resolved.locations()),
+                bodies,
             )
             .map_err(|message| format!("rydshift: {message}"))?;
         }
         match &self.role {
-            Role::Dependency { .. } => Ok(()),
+            // What it wrote out of a crate no other links is never read again.
+            Role::Dependency { .. } => resolved
+                .take_bodies()
+                .map_or(Ok(()), BodyWriter::finish)
+                .map_err(|message| format!("rydshift: {message}")),
             Role::Package {
                 out,
                 manifests,
@@ -228,6 +236,12 @@ impl Callbacks {
                 string_capacity,
                 ..
             } => {
+                // Its generation reads the bodies it wrote out.
+                if let Some(links) = &self.links {
+                    resolved
+                        .restore_bodies(links)
+                        .map_err(|message| format!("rydshift: {message}"))?;
+                }
                 let reached = resolved.reached_dependencies();
                 // A program that uses a published package holds the package's island beside its
                 // own, which would hold the statics the package's island functions share again.

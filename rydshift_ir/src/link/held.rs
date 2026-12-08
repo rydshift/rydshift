@@ -8,7 +8,7 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::{BufReader, BufWriter, ErrorKind, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use serde::de::Error as _;
@@ -31,7 +31,7 @@ use crate::symbol::{CrateKey, SymbolId};
 
 thread_local! {
     /// Where the bodies of the library being written go.
-    static WRITING: RefCell<Option<Bodies>> = const { RefCell::new(None) };
+    static WRITING: RefCell<Option<BodyWriter>> = const { RefCell::new(None) };
     /// The bodies of the crate being read with them, read first, each until its function takes
     /// it. None where a library is read as its declarations.
     static READING: RefCell<Option<Vec<Option<Box<Body>>>>> = const { RefCell::new(None) };
@@ -52,17 +52,34 @@ fn places_file_name(key: CrateKey) -> String {
     format!("lib-{:016x}.places", key.0)
 }
 
-/// The bodies written so far, a JSON array as it is written.
-struct Bodies {
+/// The bodies of a crate written so far, a JSON array as it is written: by its session as it
+/// resolves each item (`held::HeldItems`), and by `write_library` of a body still held then.
+pub struct BodyWriter {
     out: BufWriter<File>,
+    path: PathBuf,
     count: u32,
     /// The number each value written among the bodies was written as.
     written: shared::Written,
 }
 
-impl Bodies {
+impl BodyWriter {
+    /// A writer of the bodies of the crate `key`, kept in `directory`, none written yet.
+    pub fn create(directory: &Path, key: CrateKey) -> Result<Self, String> {
+        std::fs::create_dir_all(directory)
+            .map_err(|error| format!("cannot write {}: {error}", directory.display()))?;
+        let path = directory.join(bodies_file_name(key));
+        let file = File::create(&path)
+            .map_err(|error| format!("cannot write {}: {error}", path.display()))?;
+        Ok(Self {
+            out: BufWriter::new(file),
+            path,
+            count: 0,
+            written: shared::Written::default(),
+        })
+    }
+
     /// Writes `body` as the next of the bodies, and gives the index it is at.
-    fn write(&mut self, body: &Body) -> Result<u32, String> {
+    pub fn write(&mut self, body: &Body) -> Result<u32, String> {
         let index = self.count;
         let separator: &[u8] = if index == 0 { b"[" } else { b"," };
         let Self { out, written, .. } = self;
@@ -71,7 +88,8 @@ impl Bodies {
             .and_then(|()| {
                 writing_within(written, || serde_json::to_writer(&mut *out, body))
                     .map_err(|error| error.to_string())
-            })?;
+            })
+            .map_err(|error| format!("cannot write {}: {error}", self.path.display()))?;
         self.count = index
             .checked_add(1)
             .ok_or("more bodies than can be numbered")?;
@@ -79,10 +97,12 @@ impl Bodies {
     }
 
     /// Closes the array and writes out what is left of it.
-    fn finish(mut self) -> std::io::Result<()> {
+    pub fn finish(mut self) -> Result<(), String> {
         let end: &[u8] = if self.count == 0 { b"[]" } else { b"]" };
-        self.out.write_all(end)?;
-        self.out.flush()
+        self.out
+            .write_all(end)
+            .and_then(|()| self.out.flush())
+            .map_err(|error| format!("cannot write {}: {error}", self.path.display()))
     }
 }
 
@@ -107,28 +127,23 @@ struct Header<'ir, 'library> {
 
 /// Keeps `library`, the crate `key`, in `directory`: what a crate that links it reads first in
 /// the file `file_name` names, its items and the values they share as records beside it, and its
-/// bodies in the file `bodies_file_name` names.
+/// bodies in the file `bodies_file_name` names, which `bodies` has written those of so far that
+/// its session wrote out, where it did.
 pub fn write_library(
     directory: &Path,
     key: CrateKey,
     library: &LibraryRef<'_>,
+    bodies: Option<BodyWriter>,
 ) -> Result<(), String> {
     let path = directory.join(file_name(key));
-    let bodies_path = directory.join(bodies_file_name(key));
-    std::fs::create_dir_all(directory)
-        .map_err(|error| format!("cannot write {}: {error}", directory.display()))?;
+    let bodies = match bodies {
+        Some(bodies) => bodies,
+        None => BodyWriter::create(directory, key)?,
+    };
     let pool = Pool::create(
         &directory.join(records_file_name(key)),
         &directory.join(places_file_name(key)),
     )?;
-    let bodies = Bodies {
-        out: BufWriter::new(
-            File::create(&bodies_path)
-                .map_err(|error| format!("cannot write {}: {error}", bodies_path.display()))?,
-        ),
-        count: 0,
-        written: shared::Written::default(),
-    };
     let outer = WRITING.replace(Some(bodies));
     let (written, pool) = pooled(pool, || write_header(&path, library));
     let bodies = WRITING.replace(outer);
@@ -138,7 +153,6 @@ pub fn write_library(
     bodies
         .ok_or_else(|| "the bodies stopped being written while the library was".to_string())?
         .finish()
-        .map_err(|error| format!("cannot write {}: {error}", bodies_path.display()))
 }
 
 /// Writes the records of `library`'s items, then its file at `path`.
@@ -248,6 +262,53 @@ pub fn read_crate(
     Ok(Some((library, modules?)))
 }
 
+/// Gives each function of `modules`, the crate `key`'s, that its session wrote the body of out
+/// the body again, from the crate's bodies kept in `directory`.
+pub fn restore_bodies(
+    directory: &Path,
+    key: CrateKey,
+    modules: &mut [Module],
+) -> Result<(), String> {
+    let mut bodies = read_bodies(directory, key)?;
+    let mut missing = None;
+    for module in modules.iter_mut() {
+        for item in &mut module.items {
+            item.functions_mut(&mut |function| {
+                let Code::Declared {
+                    held: Some(index), ..
+                } = function.code
+                else {
+                    return;
+                };
+                let body = usize::try_from(index)
+                    .ok()
+                    .and_then(|at| bodies.get_mut(at))
+                    .and_then(Option::take);
+                let Some(body) = body else {
+                    missing = Some(index);
+                    return;
+                };
+                if let Code::Declared { params, .. } = std::mem::replace(
+                    &mut function.code,
+                    Code::Declared {
+                        params: Vec::new(),
+                        erased: Vec::new(),
+                        held: None,
+                    },
+                ) {
+                    function.code = Code::Body { params, body };
+                }
+            });
+        }
+    }
+    match missing {
+        Some(index) => Err(format!(
+            "the bodies of the crate hold no body {index} among them"
+        )),
+        None => Ok(()),
+    }
+}
+
 fn read_bodies(directory: &Path, key: CrateKey) -> Result<Vec<Option<Box<Body>>>, String> {
     let path = directory.join(bodies_file_name(key));
     let file =
@@ -257,7 +318,8 @@ fn read_bodies(directory: &Path, key: CrateKey) -> Result<Vec<Option<Box<Body>>>
         .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }
 
-/// `Code` as written: a body is held among the library's bodies where a library is written.
+/// `Code` as written: a body is written among the library's bodies where a library is written,
+/// and the function as its declaration with where the body is.
 #[derive(Serialize)]
 enum Written<'code> {
     Body {
@@ -268,11 +330,7 @@ enum Written<'code> {
     Declared {
         params: &'code [Param],
         erased: &'code [Proof],
-    },
-    Held {
-        params: &'code [Param],
-        erased: &'code [Proof],
-        index: u32,
+        held: Option<u32>,
     },
 }
 
@@ -286,11 +344,7 @@ enum Read {
     Declared {
         params: Vec<Param>,
         erased: Vec<Proof>,
-    },
-    Held {
-        params: Vec<Param>,
-        erased: Vec<Proof>,
-        index: u32,
+        held: Option<u32>,
     },
 }
 
@@ -298,19 +352,26 @@ impl Serialize for Code {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             Code::Body { params, body } => match held(body) {
-                Some(Ok(index)) => Written::Held {
+                Some(Ok(index)) => Written::Declared {
                     params,
                     erased: &body.erased,
-                    index,
+                    held: Some(index),
                 }
                 .serialize(serializer),
                 Some(Err(message)) => Err(S::Error::custom(message)),
                 None => Written::Body { params, body }.serialize(serializer),
             },
             Code::Island(island) => Written::Island(island).serialize(serializer),
-            Code::Declared { params, erased } => {
-                Written::Declared { params, erased }.serialize(serializer)
+            Code::Declared {
+                params,
+                erased,
+                held,
+            } => Written::Declared {
+                params,
+                erased,
+                held: *held,
             }
+            .serialize(serializer),
         }
     }
 }
@@ -329,14 +390,26 @@ impl<'de> Deserialize<'de> for Code {
         Ok(match Read::deserialize(deserializer)? {
             Read::Body { params, body } => Code::Body { params, body },
             Read::Island(island) => Code::Island(island),
-            Read::Declared { params, erased } => Code::Declared { params, erased },
-            Read::Held {
+            Read::Declared {
                 params,
                 erased,
-                index,
+                held: None,
+            } => Code::Declared {
+                params,
+                erased,
+                held: None,
+            },
+            Read::Declared {
+                params,
+                erased,
+                held: Some(index),
             } => match taken(index) {
                 Taken::Body(body) => Code::Body { params, body },
-                Taken::Declared => Code::Declared { params, erased },
+                Taken::Declared => Code::Declared {
+                    params,
+                    erased,
+                    held: Some(index),
+                },
                 Taken::Missing => {
                     return Err(D::Error::custom(format!(
                         "the library holds no body {index} among its bodies"

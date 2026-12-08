@@ -174,11 +174,14 @@ pub enum Code {
         body: Box<Body>,
     },
     Island(Island),
-    /// A function of a crate linked as its declarations, whose body only the generation of its
-    /// own crate holds: its parameters, and the proofs `Body::erased` gives of its body.
+    /// A function whose body is not held: of a crate linked as its declarations, whose body only
+    /// the generation of its own crate holds, or of the crate a session resolves once the session
+    /// has written the body out (`held::HeldItems`). Its parameters, the proofs `Body::erased`
+    /// gives of its body, and where the body is among its crate's bodies, where it was written.
     Declared {
         params: Vec<Param>,
         erased: Vec<Proof>,
+        held: Option<u32>,
     },
 }
 
@@ -381,6 +384,34 @@ impl Item {
                     .filter(|function| function.symbol == symbol)
             }),
             Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Function(_) => None,
+        }
+    }
+
+    /// Hands `visit` each function of the item: itself, an impl's methods, or a trait's defaults.
+    pub fn functions_mut(&mut self, visit: &mut dyn FnMut(&mut Function)) {
+        match self {
+            Item::Function(function) => visit(function),
+            Item::Impl(implementation) => implementation.functions.iter_mut().for_each(visit),
+            Item::Trait(trait_item) => trait_item
+                .methods
+                .iter_mut()
+                .filter_map(|method| method.default.as_mut())
+                .for_each(visit),
+            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => {}
+        }
+    }
+
+    /// Each function of the item: itself, an impl's methods, or a trait's defaults.
+    pub fn functions(&self) -> Vec<&Function> {
+        match self {
+            Item::Function(function) => vec![function],
+            Item::Impl(implementation) => implementation.functions.iter().collect(),
+            Item::Trait(trait_item) => trait_item
+                .methods
+                .iter()
+                .filter_map(|method| method.default.as_ref())
+                .collect(),
+            Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => Vec::new(),
         }
     }
 }

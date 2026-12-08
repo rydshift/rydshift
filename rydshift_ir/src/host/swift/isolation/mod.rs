@@ -16,10 +16,12 @@ use crate::symbol::{SymbolId, SymbolTable};
 use crate::types::Type;
 
 mod digests;
+mod facts;
 mod requirements;
 
 use digests::Known;
 pub use digests::{BodyDigest, bound_types, digests};
+pub use facts::BodyFacts;
 use requirements::{conforms_itself, requirement_nodes};
 
 /// What runs on the main actor, of a crate and the crates it links.
@@ -334,17 +336,17 @@ fn function_node<'ir>(
         return node;
     }
     let bound = &known.bound;
+    if let Some(facts) = BodyFacts::of(function) {
+        return facts.node(function.symbol, NodeKind::Function { conformance }, bound);
+    }
     let mut named = Named::default();
     function_symbols(function, &mut named);
     let held = |ty: &Type| holds(ty, Held::Bound, bound);
     let takes = match &function.code {
-        Code::Body { params, body } => params
-            .iter()
-            .map(|param| &param.ty)
-            .chain(body.locals.iter().map(|local| &local.ty))
-            .any(held),
+        Code::Body { params, .. } | Code::Declared { params, .. } => {
+            params.iter().map(|param| &param.ty).any(held)
+        }
         Code::Island(island) => island.params.iter().any(|param| held(&param.ty)),
-        Code::Declared { params, .. } => params.iter().map(|param| &param.ty).any(held),
     };
     Node {
         symbol: function.symbol,

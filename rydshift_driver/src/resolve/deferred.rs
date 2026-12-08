@@ -9,10 +9,11 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_span::Span;
 use rydshift_ir::Module;
+use rydshift_ir::held::HeldItems;
 use rydshift_ir::island::classification::Owner;
 use rydshift_ir::item::Item;
 use rydshift_ir::link::{Diagnostic, Failure};
-use rydshift_ir::reach::{ReachUnit, reach_units};
+use rydshift_ir::reach::ReachUnit;
 use rydshift_ir::symbol::{Location, ModuleId, SymbolId};
 
 use super::Resolver;
@@ -155,14 +156,14 @@ impl Resolver<'_> {
 
     /// Takes out of `modules` every unit that cannot be translated, and every unit that uses
     /// one, and returns them with what each was kept with.
-    pub(super) fn settle_failures(&self, modules: &mut [Module]) -> Vec<Failure> {
+    pub(super) fn settle_failures(&self, modules: &mut [Module], held: &HeldItems) -> Vec<Failure> {
         let free = self.units_by_symbol();
         let deferred = std::mem::take(&mut *self.deferred.borrow_mut());
         let mut failed = deferred.items;
         let units: Vec<ReachUnit> = modules
             .iter()
             .flat_map(|module| &module.items)
-            .flat_map(reach_units)
+            .flat_map(|item| held.units_of(item))
             .collect();
         for unit in &units {
             let published_without = self
@@ -269,9 +270,9 @@ impl Resolver<'_> {
 
     /// Reports every unit of `modules` that uses an item of a linked crate that cannot be
     /// translated. Its module is left out of the crate.
-    pub(super) fn reject_linked_failures(&self, modules: &[Module]) {
+    pub(super) fn reject_linked_failures(&self, modules: &[Module], held: &HeldItems) {
         for module in modules {
-            for unit in module.items.iter().flat_map(reach_units) {
+            for unit in module.items.iter().flat_map(|item| held.units_of(item)) {
                 let Some(failure) = unit.uses.iter().find_map(|used| self.linked_failure(*used))
                 else {
                     continue;
@@ -299,7 +300,7 @@ impl Resolver<'_> {
 
     /// Leaves out every module that names an item of a module left out, until none does: the
     /// build has failed with the cause, and what names a missing item cannot be generated.
-    pub(super) fn leave_out_dependents(&self, modules: &[Module]) {
+    pub(super) fn leave_out_dependents(&self, modules: &[Module], held: &HeldItems) {
         let symbols = self.symbols.borrow();
         let mut failed = self.failed_modules.borrow_mut();
         loop {
@@ -307,13 +308,17 @@ impl Resolver<'_> {
                 .iter()
                 .filter(|module| !failed.contains(&module.id))
                 .filter(|module| {
-                    module.items.iter().flat_map(reach_units).any(|unit| {
-                        unit.uses.iter().any(|used| {
-                            symbols
-                                .get(*used)
-                                .is_some_and(|symbol| failed.contains(&symbol.module))
+                    module
+                        .items
+                        .iter()
+                        .flat_map(|item| held.units_of(item))
+                        .any(|unit| {
+                            unit.uses.iter().any(|used| {
+                                symbols
+                                    .get(*used)
+                                    .is_some_and(|symbol| failed.contains(&symbol.module))
+                            })
                         })
-                    })
                 })
                 .map(|module| module.id)
                 .collect();

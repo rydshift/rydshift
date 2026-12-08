@@ -120,6 +120,7 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
     let mut items = Vec::new();
     for def_id in free_items(resolver, module) {
         let _owner = resolver.enter(def_id.to_def_id());
+        let resolved = items.len();
         match resolver.tcx.def_kind(def_id) {
             DefKind::Fn => items.extend(resolve_function(resolver, def_id).map(Item::Function)),
             DefKind::Struct | DefKind::Enum | DefKind::Union
@@ -145,6 +146,9 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
             DefKind::Trait => items.extend(resolve_trait(resolver, def_id).map(Item::Trait)),
             DefKind::Impl { .. } => items.extend(resolve_impl(resolver, def_id).map(Item::Impl)),
             _ => {}
+        }
+        for item in items.iter_mut().skip(resolved) {
+            resolver.hold(item);
         }
     }
     items

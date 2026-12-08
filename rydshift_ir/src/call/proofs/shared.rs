@@ -17,8 +17,7 @@ impl Serialize for Proof {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         write_shared(
             serializer,
-            Kind::Proof,
-            self.place(),
+            Value::Proof(self.clone()),
             &Entry::Proof(self),
             |serializer| Whole::Proof(self).serialize(serializer),
             |serializer, number| Whole::Seen(number).serialize(serializer),

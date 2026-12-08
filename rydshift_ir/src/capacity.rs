@@ -8,6 +8,7 @@ use crate::Module;
 use crate::call::std_methods::StdTraitMethodName;
 use crate::call::{CallItem, Proof, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
+use crate::item::Item;
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
 use crate::std_item::item::StdItem;
@@ -17,7 +18,7 @@ use crate::std_item::string::StringFunction;
 use crate::std_item::vec::VecFunction;
 use crate::std_item::{StdTrait, StdType};
 use crate::types::{IntType, Type};
-use crate::walk::module_expressions;
+use crate::walk::{item_expressions, module_expressions};
 
 /// What the build sets for the sessions of the package's crates when it analyses them again
 /// because one of them reads a string's capacity that another could not see, and what a test
@@ -60,6 +61,13 @@ impl CapacityReads {
         for module in modules {
             module_expressions(module, &mut |expression| reads.note(expression));
         }
+        reads
+    }
+
+    /// What the code of `item` reads.
+    pub fn of_item(item: &mut Item) -> Self {
+        let mut reads = Self::default();
+        item_expressions(item, &mut |expression| reads.note(expression));
         reads
     }
 

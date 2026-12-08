@@ -3,27 +3,30 @@
 use std::collections::BTreeSet;
 
 use rydshift_ir::reach::{
-    instance_uses, item_uses, reach_units, reached_dependency_units, registration_uses,
+    ReachUnit, instance_uses, item_uses, reached_dependency_units, registration_uses,
 };
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, Origin};
 
-/// What the crate's items use of the dependencies it links.
+/// What the crate's items use of the dependencies it links. An item whose bodies were written out
+/// uses what its declaration does and what its units do, which are what its bodies did.
 pub(super) fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
+    let units: Vec<ReachUnit> = krate
+        .modules
+        .iter()
+        .flat_map(|module| &module.items)
+        .flat_map(|item| krate.held.units_of(item))
+        .collect();
     let mut used: BTreeSet<SymbolId> = krate
         .modules
         .iter()
         .flat_map(|module| &module.items)
         .flat_map(item_uses)
+        .chain(units.iter().flat_map(|unit| unit.uses.iter().copied()))
         .chain(registration_uses(krate))
         .collect();
     // What the crate registers of the instances it makes of its own generic functions.
-    for unit in krate
-        .modules
-        .iter()
-        .flat_map(|module| &module.items)
-        .flat_map(reach_units)
-    {
+    for unit in &units {
         used.extend(instance_uses(
             &krate.closure_instances,
             &krate.value_instances,

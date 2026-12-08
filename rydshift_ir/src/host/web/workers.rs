@@ -51,7 +51,7 @@ pub struct ClosureInstances {
     pub instances: Vec<EnclosingInstance>,
     /// The generic function it is written in.
     pub enclosing: SymbolId,
-    /// The types of what it captures, in the enclosing function's generics, as `captured_types`
+    /// The types of what it captures, in the enclosing function's generics, as `closure_captures`
     /// gives them: what a crate that links this one, which does not hold the function's body,
     /// registers it with. None where that function did not resolve, whose failure is reported
     /// or kept with it.
@@ -60,51 +60,68 @@ pub struct ClosureInstances {
 
 impl ClosureInstances {
     /// Each of `closures` with the types of what it captures, read from the function in `modules`
-    /// it is written in.
-    pub fn with_captured(mut closures: Vec<Self>, modules: &[Module]) -> Vec<Self> {
+    /// it is written in, or as `held` kept them of a body written out.
+    pub fn with_captured(
+        mut closures: Vec<Self>,
+        modules: &[Module],
+        held: &crate::held::HeldItems,
+    ) -> Vec<Self> {
         for closure in &mut closures {
             closure.captured = modules
                 .iter()
                 .flat_map(|module| &module.items)
                 .find_map(|item| item.function(closure.enclosing))
-                .and_then(|function| captured_types(function, closure.span));
+                .and_then(|function| match &function.code {
+                    Code::Declared { held: Some(_), .. } => {
+                        held.captured(closure.enclosing, closure.span)
+                    }
+                    Code::Body { .. } | Code::Island(_) | Code::Declared { held: None, .. } => {
+                        // The last closure written at the span, as `HeldItems` keeps it.
+                        closure_captures(function)
+                            .into_iter()
+                            .rev()
+                            .find(|(span, _)| *span == closure.span)
+                            .map(|(_, captured)| captured)
+                    }
+                });
         }
         closures
     }
 }
 
-/// The types of what the closure written at `span` in `function` captures, as its module's
-/// function takes them: what it takes by value, what it reads of parts of locals, then the whole
-/// locals it borrows.
-pub fn captured_types(function: &Function, span: SpanId) -> Option<Vec<Type>> {
+/// The types of what each closure written in `function` captures, at the span it is written at,
+/// as its module's function takes them: what it takes by value, what it reads of parts of locals,
+/// then the whole locals it borrows.
+pub fn closure_captures(function: &Function) -> Vec<(SpanId, Vec<Type>)> {
     let Code::Body { body, .. } = &function.code else {
-        return None;
+        return Vec::new();
     };
-    let mut finder = ClosureAt { span, found: None };
+    let mut finder = Closures { found: Vec::new() };
     function_symbols(function, &mut finder);
-    let (mut captured, borrowed) = finder.found?;
-    captured.extend(
-        borrowed
-            .iter()
-            .filter_map(|local| body.local(*local).map(|declared| declared.ty.clone())),
-    );
-    Some(captured)
+    finder
+        .found
+        .into_iter()
+        .map(|(span, mut captured, borrowed)| {
+            captured.extend(
+                borrowed
+                    .iter()
+                    .filter_map(|local| body.local(*local).map(|declared| declared.ty.clone())),
+            );
+            (span, captured)
+        })
+        .collect()
 }
 
-/// What finds the closure written at `span`, with the types of what it takes and reads and the
-/// locals it borrows.
-struct ClosureAt {
-    span: SpanId,
-    found: Option<(Vec<Type>, Vec<LocalId>)>,
+/// What finds each closure written in a function, with the types of what it takes and reads and
+/// the locals it borrows.
+struct Closures {
+    found: Vec<(SpanId, Vec<Type>, Vec<LocalId>)>,
 }
 
-impl References for ClosureAt {
+impl References for Closures {
     fn symbol(&mut self, _symbol: SymbolId) {}
 
     fn closure(&mut self, closure: &Expression) {
-        if closure.span != self.span {
-            return;
-        }
         if let ExpressionKind::Closure {
             captures,
             lent,
@@ -112,7 +129,8 @@ impl References for ClosureAt {
             ..
         } = &closure.kind
         {
-            self.found = Some((
+            self.found.push((
+                closure.span,
                 captures
                     .iter()
                     .chain(lent)

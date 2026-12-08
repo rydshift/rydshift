@@ -197,8 +197,12 @@ writes: its island functions, its opaque types, its types bound to the main thre
 units of its modules, what its code reads of capacities and what each body says of the main
 actor. A back end reads every item of a crate it links, since it names them by all of them. A
 linked crate's functions are `Code::Declared`, their parameters without their bodies; only the
-generation of a dependency after the build reads its bodies (`link::read_crate`), so a session
-holds the IR of its own crate whole and of the crates it links as it names it.
+generation of a dependency after the build reads its bodies (`link::read_crate`). A session writes
+out the bodies of each of its own items once the item is resolved (`held::HeldItems`), keeping what
+the passes after resolution read of them: the item's reach units, what its code reads of
+capacities, what each body says of the main actor and what each closure in it captures. The
+generation of a crate of the package reads them back (`link::restore_bodies`). So a session holds
+the bodies of one item of its own at a time, and of the crates it links what it names.
 A binary links its package's library this way. Whatever decides between translated code and
 the standard library's asks `Resolver::is_user`, never `is_local`.
 

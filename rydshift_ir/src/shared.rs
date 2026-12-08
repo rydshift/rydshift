@@ -22,12 +22,15 @@ pub(crate) use pool::{Pool, PoolReader};
 use crate::call::{Proof, ProofNode};
 use crate::types::{Ty, Type, Tys};
 
-/// The number each value written so far was written as, by its place, of each kind.
+/// The number each value written so far was written as, by its place, of each kind. It holds each
+/// value it numbers, so that no other value takes its place while it is written: what it is
+/// written within may drop a value once that is written.
 #[derive(Default)]
 pub(crate) struct Written {
     proofs: HashMap<usize, u32>,
     types: HashMap<usize, u32>,
     lists: HashMap<usize, u32>,
+    held: Vec<Value>,
 }
 
 impl Written {
@@ -70,6 +73,15 @@ impl Value {
             Self::Proof(_) => Kind::Proof,
             Self::Type(_) => Kind::Type,
             Self::List(_) => Kind::List,
+        }
+    }
+
+    /// Where the value is, which the values of its kind are numbered by.
+    fn place(&self) -> usize {
+        match self {
+            Self::Proof(proof) => proof.place(),
+            Self::Type(ty) => ty.place(),
+            Self::List(list) => list.place(),
         }
     }
 }
@@ -183,16 +195,17 @@ pub(crate) fn sharing_of(kind: Kind, place: usize) -> Sharing {
     })
 }
 
-/// Records that the value of `kind` at `place` was written whole, as the next number of its kind.
-pub(crate) fn wrote(kind: Kind, place: usize) -> Result<(), String> {
+/// Records that `value` was written whole, as the next number of its kind.
+pub(crate) fn wrote(value: Value) -> Result<(), String> {
     WRITING.with_borrow_mut(|writing| {
         let Some(Writing::Inline(written)) = writing else {
             return Err("values stopped being shared while one was written".to_string());
         };
-        let table = written.table(kind);
+        let table = written.table(value.kind());
         let number = u32::try_from(table.len())
             .map_err(|_| "more values than can be numbered".to_string())?;
-        table.insert(place, number);
+        table.insert(value.place(), number);
+        written.held.push(value);
         Ok(())
     })
 }
@@ -270,21 +283,21 @@ pub(crate) fn read_seen(kind: Kind, number: u32) -> Result<Value, String> {
     }
 }
 
-/// Writes the value of `kind` at `place`, which holds `entry`, as `sharing_of` says: `whole`
-/// writes it whole and `seen` as a number.
+/// Writes `value`, which holds `entry`, as `sharing_of` says: `whole` writes it whole and `seen`
+/// as a number.
 pub(crate) fn write_shared<S: Serializer>(
     serializer: S,
-    kind: Kind,
-    place: usize,
+    value: Value,
     entry: &Entry<'_>,
     whole: impl FnOnce(S) -> Result<S::Ok, S::Error>,
     seen: impl FnOnce(S, u32) -> Result<S::Ok, S::Error>,
 ) -> Result<S::Ok, S::Error> {
+    let (kind, place) = (value.kind(), value.place());
     match sharing_of(kind, place) {
         Sharing::Seen(number) => seen(serializer, number),
         Sharing::First => {
             let done = whole(serializer)?;
-            wrote(kind, place).map_err(S::Error::custom)?;
+            wrote(value).map_err(S::Error::custom)?;
             Ok(done)
         }
         Sharing::Unshared => whole(serializer),

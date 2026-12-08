@@ -19,7 +19,8 @@ pub fn module_expressions(module: &mut Module, visit: &mut dyn FnMut(&mut Expres
     }
 }
 
-fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
+/// Hands `visit` every expression of `item`'s code, each after the expressions in it.
+pub fn item_expressions(item: &mut Item, visit: &mut dyn FnMut(&mut Expression)) {
     match item {
         Item::Constant(constant) => expression(&mut constant.body.value, visit),
         Item::Function(function) => function_expressions(function, visit),

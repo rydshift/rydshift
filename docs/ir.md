@@ -131,6 +131,8 @@ the text of `rydshift_island`'s sources.
     `rydshift_kotlin/` and `rydshift_csharp/` are the smallest plugins there are: each answers
     its capabilities (no need expressed, no islands hosted, no platform called) and refuses
     every crate, island and package it is asked for, until its back end is written.
+  - `src/held.rs`: what a session keeps of its own items once it has written their bodies out
+    as each resolved, which the passes after resolution read in place of the bodies.
   - `src/link/`: what a crate hands the crates that link it: its modules and items, where
     its spans are, the key of each item (rustc's hash of its path), what cannot be
     translated in it, where its generated code is and how its island is built. `held.rs` writes
@@ -138,7 +140,9 @@ the text of `rydshift_island`'s sources.
     proofs pooled (`shared::pooled`, `shared/pool.rs`), and its functions' bodies in a file of
     their own, which shares its values within itself; `store.rs` reads a linked crate's items
     where they are named (`LinkedItems::item`, `LinkedItems::extras`), or all of them for a back
-    end (`LinkedItems::load`). A crate that links it reads each function as `Code::Declared`,
+    end (`LinkedItems::load`); `BodyWriter` writes the bodies as a session resolves its items,
+    and `restore_bodies` gives them back for the crate's generation. A crate that links it reads
+    each function as `Code::Declared`,
     and reads the summaries the library carries (`reach::units`, `CapacityReads`,
     `isolation::digests`, `island::home::island_symbols`, its opaque and bound types) in place
     of the bodies and of a walk over every item; only the generation of the crate itself reads
