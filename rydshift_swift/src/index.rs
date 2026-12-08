@@ -100,9 +100,9 @@ fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap
 
 /// The members of const-specialized inherent impls. Swift erases a type's const arguments, so
 /// these take private unique names and each resolved Rust call names its selected impl's member.
-fn renamed_const_specialized_members(krate: &Crate) -> BTreeMap<SymbolId, String> {
+fn renamed_const_specialized_members(krate: &Crate) -> Result<BTreeMap<SymbolId, String>, String> {
     let adts: BTreeMap<SymbolId, &Adt> = krate
-        .all_modules()
+        .all_modules()?
         .flat_map(|module| &module.items)
         .filter_map(|item| match item {
             Item::Adt(adt) => Some((adt.symbol, adt)),
@@ -114,7 +114,7 @@ fn renamed_const_specialized_members(krate: &Crate) -> BTreeMap<SymbolId, String
         })
         .collect();
     let impls: Vec<&Impl> = krate
-        .all_modules()
+        .all_modules()?
         .flat_map(|module| &module.items)
         .filter_map(|item| match item {
             Item::Impl(implementation) if implementation.trait_ref.is_none() => {
@@ -183,7 +183,7 @@ fn renamed_const_specialized_members(krate: &Crate) -> BTreeMap<SymbolId, String
             renamed.insert(member, candidate);
         }
     }
-    renamed
+    Ok(renamed)
 }
 
 impl<'ir> CrateIndex<'ir> {
@@ -194,7 +194,7 @@ impl<'ir> CrateIndex<'ir> {
         let mut impls = BTreeMap::new();
         let mut trait_methods = BTreeMap::new();
         let mut traits = BTreeMap::new();
-        for item in krate.all_modules().flat_map(|module| &module.items) {
+        for item in krate.all_modules()?.flat_map(|module| &module.items) {
             match item {
                 Item::Adt(adt) => {
                     adts.insert(adt.symbol, adt);
@@ -237,7 +237,7 @@ impl<'ir> CrateIndex<'ir> {
         Ok(CrateIndex {
             own: krate.key,
             modules: krate
-                .all_modules()
+                .all_modules()?
                 .map(|module| (module.id, module))
                 .collect(),
             crates: krate
@@ -251,14 +251,16 @@ impl<'ir> CrateIndex<'ir> {
                 })
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
-            renamed: std::iter::once(krate.modules.as_slice())
-                .chain(krate.linked.iter().map(|linked| linked.modules.as_slice()))
+            renamed: std::iter::once(Ok(krate.modules.as_slice()))
+                .chain(krate.linked.iter().map(|linked| linked.items.load()))
+                .collect::<Result<Vec<_>, String>>()?
+                .into_iter()
                 .flat_map(|modules| {
                     modules
                         .iter()
                         .flat_map(move |module| renamed_items(krate, modules, module))
                 })
-                .chain(renamed_const_specialized_members(krate))
+                .chain(renamed_const_specialized_members(krate)?)
                 .collect(),
             contents: contents::contents(krate, &traits),
             adts,

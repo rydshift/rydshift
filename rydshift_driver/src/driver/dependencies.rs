@@ -11,7 +11,7 @@ use rydshift_ir::backend::{Codegen, Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
-use rydshift_ir::link::{Holding, Library, read_library};
+use rydshift_ir::link::{Library, read_crate, read_library};
 use rydshift_ir::reach::{UnitIndex, instance_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
@@ -164,8 +164,7 @@ struct Indexed {
 impl Crates<'_> {
     fn library(&mut self, key: CrateKey) -> Result<&Indexed, String> {
         if !self.libraries.contains_key(&key) {
-            let mut library = read_library(self.links, key, Holding::Declarations)?
-                .ok_or_else(|| not_kept(key))?;
+            let mut library = read_library(self.links, key)?.ok_or_else(|| not_kept(key))?;
             let units = UnitIndex::of(Cow::Owned(std::mem::take(&mut library.units)));
             self.libraries.insert(key, Indexed { library, units });
         }
@@ -212,13 +211,14 @@ impl Crates<'_> {
     /// The dependency `key` as a crate of its own, with the crates it links, where its spans
     /// are, and how its island is built when it has one.
     fn assemble(&self, key: CrateKey) -> Result<Assembled, String> {
-        let own = read_library(self.links, key, Holding::Bodies)?.ok_or_else(|| not_kept(key))?;
+        let (own, modules) = read_crate(self.links, key)?.ok_or_else(|| not_kept(key))?;
         let mut symbols = SymbolTable::new(key);
         let mut linked = Vec::with_capacity(own.links.len());
         for link in &own.links {
-            let library = read_library(self.links, *link, Holding::Declarations)?
-                .ok_or_else(|| not_kept(*link))?;
-            let parts = library.into_linked();
+            let library = read_library(self.links, *link)?.ok_or_else(|| not_kept(*link))?;
+            let parts = library.into_linked()?;
+            // A back end names the items of a crate it links by all of them.
+            parts.linked.items.load()?;
             symbols.link(parts.linked.key, parts.symbols);
             linked.push(parts.linked);
         }
@@ -232,7 +232,7 @@ impl Crates<'_> {
         let target_family = own.target_family;
         let table_group = own.table_group;
         let built = own.island.clone();
-        let parts = own.into_linked();
+        let parts = own.into_linked()?;
         symbols.link(key, parts.symbols);
         let krate = Crate {
             name,
@@ -250,7 +250,7 @@ impl Crates<'_> {
             integer_sites,
             target_family,
             table_group,
-            modules: parts.linked.modules,
+            modules,
             capacity: parts.linked.capacity,
             linked,
             symbols,

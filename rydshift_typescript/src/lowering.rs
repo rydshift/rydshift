@@ -22,14 +22,16 @@ use crate::decisions::IntegerHolding;
 
 /// Lowers every module of `krate`, its own and those it links, for a program that holds its
 /// integers as `holding`.
-pub(crate) fn lower(krate: &mut Crate, holding: IntegerHolding) {
-    let linked = krate
-        .linked
-        .iter_mut()
-        .flat_map(|linked| &mut linked.modules);
-    for module in krate.modules.iter_mut().chain(linked) {
+pub(crate) fn lower(krate: &mut Crate, holding: IntegerHolding) -> Result<(), String> {
+    for linked in &mut krate.linked {
+        for module in linked.items.load_mut()? {
+            lower_module(module, holding);
+        }
+    }
+    for module in &mut krate.modules {
         lower_module(module, holding);
     }
+    Ok(())
 }
 
 fn lower_module(module: &mut Module, holding: IntegerHolding) {

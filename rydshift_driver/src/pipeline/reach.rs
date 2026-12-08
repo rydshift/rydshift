@@ -2,7 +2,6 @@
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::island::home::reaches_island_functions;
 use rydshift_ir::reach::{
     instance_uses, item_uses, reach_units, reached_dependency_units, registration_uses,
 };
@@ -48,9 +47,9 @@ pub(super) fn reaches_dependency_islands(krate: &Crate) -> bool {
         .iter()
         .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
         .any(|linked| {
-            reaches_island_functions(
-                linked.modules.iter().flat_map(|module| &module.items),
-                &reached,
-            )
+            linked
+                .island_symbols
+                .iter()
+                .any(|symbol| reached.contains(symbol))
         })
 }

@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::{Held, Node, NodeKind, field_types, function_node, holds, items};
+use super::{Held, Node, NodeKind, field_types, function_node, holds};
 use crate::Crate;
 use crate::adt::Adt;
 use crate::item::{Code, Function, Item};
@@ -111,9 +111,13 @@ pub fn digests(krate: &Crate) -> Vec<(SymbolId, BodyDigest)> {
         .collect()
 }
 
-/// The structs and enums whose values are bound to the main thread by what their fields hold.
-fn bound_types(krate: &Crate) -> BTreeSet<SymbolId> {
-    let adts: Vec<&Adt> = items(krate)
+/// The structs and enums whose values are bound to the main thread by what their fields hold: of
+/// the crates `krate` links, as each recorded its own, and of its own modules.
+pub fn bound_types(krate: &Crate) -> BTreeSet<SymbolId> {
+    let adts: Vec<&Adt> = krate
+        .modules
+        .iter()
+        .flat_map(|module| &module.items)
         .filter_map(|item| {
             if let Item::Adt(adt) = item {
                 Some(adt)
@@ -122,7 +126,11 @@ fn bound_types(krate: &Crate) -> BTreeSet<SymbolId> {
             }
         })
         .collect();
-    let mut bound = BTreeSet::new();
+    let mut bound: BTreeSet<SymbolId> = krate
+        .linked
+        .iter()
+        .flat_map(|linked| linked.bound.iter().copied())
+        .collect();
     loop {
         let mut grew = false;
         for adt in &adts {

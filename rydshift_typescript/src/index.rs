@@ -2,13 +2,13 @@
 
 use std::collections::HashMap;
 
+use rydshift_ir::Module;
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Function, Impl, Item, Trait};
 use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
-use rydshift_ir::{Crate, Module};
 
 pub(super) struct FunctionDeclaration<'ir> {
     pub function: &'ir Function,
@@ -22,13 +22,14 @@ pub(super) struct CrateIndex<'ir> {
 }
 
 impl<'ir> CrateIndex<'ir> {
-    pub fn of(krate: &'ir Crate) -> Self {
+    /// The index of `modules`, the crate's and those of the crates it links.
+    pub fn of(modules: &[&'ir Module]) -> Self {
         let mut index = Self {
             items: HashMap::new(),
             modules: HashMap::new(),
             implementations: HashMap::new(),
         };
-        for module in krate.all_modules() {
+        for module in modules.iter().copied() {
             index.modules.insert(module.id, module);
             for item in &module.items {
                 index.insert_item(item);

@@ -26,7 +26,8 @@ use rydshift_ir::island::select::select;
 use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
-    Failure, ItemKey, ItemPath, Library, LibraryRef, PortableNeed, PortableTemplate, PortableType,
+    Failure, ItemKey, ItemPath, LibraryRef, LinkedParts, PortableNeed, PortableTemplate,
+    PortableType,
 };
 use rydshift_ir::symbol::{Location, SpanId, SymbolId};
 use rydshift_ir::translation::Translation;
@@ -47,7 +48,7 @@ use reach::{dependency_roots, reaches_dependency_islands};
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
     tcx: TyCtxt<'tcx>,
-    linked: Vec<Library>,
+    linked: Vec<LinkedParts>,
     origin: Origin,
     errors: Errors,
     /// The items a published translation of the crate does not have.
@@ -103,7 +104,7 @@ impl<'tcx> Analyzed<'tcx> {
 
     /// The crate reaches into `linked`, the crates it depends on that were analysed in the
     /// build.
-    pub fn linking(self, linked: Vec<Library>) -> Self {
+    pub fn linking(self, linked: Vec<LinkedParts>) -> Self {
         Analyzed { linked, ..self }
     }
 
@@ -343,6 +344,10 @@ impl Resolved<'_> {
             units: rydshift_ir::reach::units(&self.krate.modules),
             capacity: self.krate.capacity,
             digests: rydshift_ir::host::swift::isolation::digests(&self.krate),
+            bound: rydshift_ir::host::swift::isolation::bound_types(&self.krate)
+                .into_iter()
+                .filter(|symbol| symbol.krate == self.krate.key)
+                .collect(),
         }
     }
 

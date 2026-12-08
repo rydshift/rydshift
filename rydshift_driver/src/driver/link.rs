@@ -8,17 +8,19 @@ use std::path::{Path, PathBuf};
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::Unit;
-use rydshift_ir::link::{Holding, Library, read_library};
+use rydshift_ir::link::{LinkedParts, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use serde::{Deserialize, Serialize};
 
 /// The crates among those this one depends on, directly or not, that were analysed in this
 /// build.
-pub(super) fn linked_crates(directory: &Path, tcx: TyCtxt<'_>) -> Result<Vec<Library>, String> {
+pub(super) fn linked_crates(directory: &Path, tcx: TyCtxt<'_>) -> Result<Vec<LinkedParts>, String> {
     let mut linked = Vec::new();
     for dependency in tcx.crates(()) {
         let key = CrateKey(tcx.stable_crate_id(*dependency).as_u64());
-        linked.extend(read_library(directory, key, Holding::Declarations)?);
+        if let Some(library) = read_library(directory, key)? {
+            linked.push(library.into_linked()?);
+        }
     }
     Ok(linked)
 }

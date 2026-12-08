@@ -19,7 +19,7 @@ mod digests;
 mod requirements;
 
 use digests::Known;
-pub use digests::{BodyDigest, digests};
+pub use digests::{BodyDigest, bound_types, digests};
 use requirements::{conforms_itself, requirement_nodes};
 
 /// What runs on the main actor, of a crate and the crates it links.
@@ -40,10 +40,11 @@ pub struct MainActorItems {
 }
 
 impl MainActorItems {
-    pub fn of(krate: &Crate) -> MainActorItems {
+    pub fn of(krate: &Crate) -> Result<MainActorItems, String> {
         let known = Known::of(krate);
-        let nodes = nodes(krate, &known);
-        settle(&nodes, known.bound)
+        let items = items(krate)?;
+        let nodes = nodes(krate, &items, &known);
+        Ok(settle(&nodes, known.bound))
     }
 
     /// Whether the function, method, default or constant made at each read `symbol` runs on the
@@ -253,8 +254,12 @@ fn bound_host(host: &HostType) -> bool {
     }
 }
 
-fn items(krate: &Crate) -> impl Iterator<Item = &Item> {
-    krate.all_modules().flat_map(|module| &module.items)
+/// Every item of `krate` and of the crates it links, each linked crate read whole.
+fn items(krate: &Crate) -> Result<Vec<&Item>, String> {
+    Ok(krate
+        .all_modules()?
+        .flat_map(|module| &module.items)
+        .collect())
 }
 
 fn field_types(adt: &Adt) -> impl Iterator<Item = &Type> {
@@ -266,9 +271,10 @@ fn field_types(adt: &Adt) -> impl Iterator<Item = &Type> {
 }
 
 /// Every node of `krate`'s items and its links'.
-fn nodes<'ir>(krate: &'ir Crate, known: &Known<'ir>) -> Vec<Node<'ir>> {
+fn nodes<'ir>(krate: &'ir Crate, items: &[&'ir Item], known: &Known<'ir>) -> Vec<Node<'ir>> {
     let bound = &known.bound;
-    let traits: Vec<&Trait> = items(krate)
+    let traits: Vec<&Trait> = items
+        .iter()
         .filter_map(|item| {
             if let Item::Trait(trait_item) = item {
                 Some(trait_item)
@@ -278,11 +284,11 @@ fn nodes<'ir>(krate: &'ir Crate, known: &Known<'ir>) -> Vec<Node<'ir>> {
         })
         .collect();
     let mut nodes = Vec::new();
-    for item in items(krate) {
+    for item in items.iter().copied() {
         match item {
             Item::Function(function) => nodes.push(function_node(function, None, known)),
             Item::Trait(trait_item) => {
-                nodes.extend(requirement_nodes(krate, trait_item, bound));
+                nodes.extend(requirement_nodes(krate, items, trait_item, bound));
                 nodes.extend(
                     trait_item
                         .methods

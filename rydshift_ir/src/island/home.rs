@@ -32,21 +32,39 @@ pub fn reaches_island_functions<'item>(
     items: impl IntoIterator<Item = &'item Item>,
     reached: &BTreeSet<SymbolId>,
 ) -> bool {
-    items.into_iter().any(|item| match item {
-        Item::Impl(implementation) if implementation.trait_ref.is_none() => {
-            implementation.functions.iter().any(|function| {
-                reached.contains(&function.symbol) && matches!(function.code, Code::Island(_))
-            })
+    island_symbols(items)
+        .iter()
+        .any(|symbol| reached.contains(symbol))
+}
+
+/// The symbols of `items` by which a crate reaches an island function: an inherent impl's island
+/// functions, and every other item that is one or holds one.
+pub fn island_symbols<'item>(items: impl IntoIterator<Item = &'item Item>) -> Vec<SymbolId> {
+    let mut symbols = Vec::new();
+    for item in items {
+        match item {
+            Item::Impl(implementation) if implementation.trait_ref.is_none() => {
+                symbols.extend(
+                    implementation
+                        .functions
+                        .iter()
+                        .filter(|function| matches!(function.code, Code::Island(_)))
+                        .map(|function| function.symbol),
+                );
+            }
+            Item::Adt(_)
+            | Item::TypeAlias(_)
+            | Item::Constant(_)
+            | Item::Function(_)
+            | Item::Trait(_)
+            | Item::Impl(_) => {
+                if has_island_functions(std::iter::once(item)) {
+                    symbols.push(item.symbol());
+                }
+            }
         }
-        Item::Adt(_)
-        | Item::TypeAlias(_)
-        | Item::Constant(_)
-        | Item::Function(_)
-        | Item::Trait(_)
-        | Item::Impl(_) => {
-            reached.contains(&item.symbol()) && has_island_functions(std::iter::once(item))
-        }
-    })
+    }
+    symbols
 }
 
 /// Where the island a crate's generated code calls into is.

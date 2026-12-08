@@ -11,7 +11,7 @@ use rydshift_ir::references::{self, References};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
-use rydshift_ir::{Crate, CrateKind};
+use rydshift_ir::{Crate, CrateKind, Module};
 
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
 use super::runtime::RuntimeValue;
@@ -182,7 +182,8 @@ pub(super) struct ItemName {
 }
 
 impl Naming {
-    pub(super) fn of(krate: &Crate) -> Self {
+    /// The names of the items of `krate` and of the crates it links, whose modules are `modules`.
+    pub(super) fn of(krate: &Crate, modules: &[&Module]) -> Self {
         let mut naming = Naming {
             symbols: HashMap::new(),
             fields: HashMap::new(),
@@ -193,7 +194,7 @@ impl Naming {
             records: HashMap::new(),
         };
         let runtime = runtime_names();
-        for module in krate.all_modules() {
+        for module in modules.iter().copied() {
             let scope = naming.scopes.entry(module.id).or_default();
             for item in &module.items {
                 // A type, a trait and a constant, a generic one too, keep the name Rust gives
@@ -337,25 +338,25 @@ impl Naming {
                 }
             }
         }
-        naming.name_members(krate);
-        naming.name_cross_module_exports(krate);
-        naming.name_beside_exports(krate);
+        naming.name_members(krate, modules);
+        naming.name_cross_module_exports(krate, modules);
+        naming.name_beside_exports(modules);
         naming
     }
 
-    fn name_beside_exports(&mut self, krate: &Crate) {
+    fn name_beside_exports(&mut self, modules: &[&Module]) {
         let mut exports = BesideExports(&mut self.exports);
-        for item in krate.all_modules().flat_map(|module| module.items.iter()) {
+        for item in modules.iter().flat_map(|module| module.items.iter()) {
             references::item_symbols(item, &mut exports);
         }
     }
 
-    fn name_cross_module_exports(&mut self, krate: &Crate) {
+    fn name_cross_module_exports(&mut self, krate: &Crate, modules: &[&Module]) {
         // What each module's generated code names. A method of a type's own impl is generated
         // beside the type, so what it names is named from the type's module, wherever the
         // impl is written.
         let mut referenced: BTreeMap<ModuleId, BTreeSet<SymbolId>> = BTreeMap::new();
-        for module in krate.all_modules() {
+        for module in modules.iter().copied() {
             for item in &module.items {
                 references::item_symbols(item, referenced.entry(module.id).or_default());
                 let Item::Impl(implementation) = item else {
@@ -391,9 +392,9 @@ impl Naming {
         }
     }
 
-    fn name_members(&mut self, krate: &Crate) {
+    fn name_members(&mut self, krate: &Crate, modules: &[&Module]) {
         let mut member_scopes: HashMap<SymbolId, NameScope> = HashMap::new();
-        for module in krate.all_modules() {
+        for module in modules.iter().copied() {
             for item in &module.items {
                 match item {
                     Item::Adt(adt) => {

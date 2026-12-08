@@ -13,11 +13,10 @@ use std::ops::Deref;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 
 use serde::de::Error as _;
-use serde::ser::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::Type;
-use crate::shared::{Writing, read_seen, read_whole, writing, wrote};
+use crate::shared::{Entry, Kind, Value, read_shared, write_shared};
 
 /// A type, interned.
 #[derive(Clone)]
@@ -251,73 +250,63 @@ impl fmt::Debug for Tys {
     }
 }
 
-/// A type or a list as written: whole, or as the number of the same one written before
-/// (`crate::shared`). One is numbered once it is written whole, after the types it holds.
+/// A type or a list as written whole, or as the number of the same one written before
+/// (`crate::shared`).
 #[derive(Serialize)]
-enum Written<'held, Held: ?Sized> {
+enum Whole<'held, Held: ?Sized> {
     Type(&'held Held),
-    Seen(u32),
-}
-
-#[derive(Deserialize)]
-enum Read<Held> {
-    Type(Held),
     Seen(u32),
 }
 
 impl Serialize for Ty {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let place = self.place();
-        match writing(|written| &written.types, place) {
-            Writing::Seen(number) => Written::<Type>::Seen(number).serialize(serializer),
-            Writing::First => {
-                let done = Written::Type(&self.0.held).serialize(serializer)?;
-                wrote(|written| &mut written.types, place).map_err(S::Error::custom)?;
-                Ok(done)
-            }
-            Writing::Unshared => Written::Type(&self.0.held).serialize(serializer),
-        }
+        write_shared(
+            serializer,
+            Kind::Type,
+            self.place(),
+            &Entry::Type(&self.0.held),
+            |serializer| Whole::Type(&self.0.held).serialize(serializer),
+            |serializer, number| Whole::<Type>::Seen(number).serialize(serializer),
+        )
     }
 }
 
 impl<'de> Deserialize<'de> for Ty {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        match Read::<Type>::deserialize(deserializer)? {
-            Read::Type(ty) => {
-                let ty = Ty::new(ty);
-                read_whole(|read| &mut read.types, &ty);
-                Ok(ty)
+        match read_shared(deserializer, Kind::Type, |ty: Type| {
+            Value::Type(Ty::new(ty))
+        })? {
+            Value::Type(ty) => Ok(ty),
+            Value::Proof(_) | Value::List(_) => {
+                Err(D::Error::custom("a type read of another kind"))
             }
-            Read::Seen(number) => read_seen(|read| &read.types, number).map_err(D::Error::custom),
         }
     }
 }
 
 impl Serialize for Tys {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let place = self.place();
         let held: &[Type] = &self.0.held;
-        match writing(|written| &written.lists, place) {
-            Writing::Seen(number) => Written::<[Type]>::Seen(number).serialize(serializer),
-            Writing::First => {
-                let done = Written::Type(held).serialize(serializer)?;
-                wrote(|written| &mut written.lists, place).map_err(S::Error::custom)?;
-                Ok(done)
-            }
-            Writing::Unshared => Written::Type(held).serialize(serializer),
-        }
+        write_shared(
+            serializer,
+            Kind::List,
+            self.place(),
+            &Entry::List(held),
+            |serializer| Whole::Type(held).serialize(serializer),
+            |serializer, number| Whole::<[Type]>::Seen(number).serialize(serializer),
+        )
     }
 }
 
 impl<'de> Deserialize<'de> for Tys {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        match Read::<Vec<Type>>::deserialize(deserializer)? {
-            Read::Type(types) => {
-                let types = Tys::new(types);
-                read_whole(|read| &mut read.lists, &types);
-                Ok(types)
+        match read_shared(deserializer, Kind::List, |types: Vec<Type>| {
+            Value::List(Tys::new(types))
+        })? {
+            Value::List(types) => Ok(types),
+            Value::Proof(_) | Value::Type(_) => {
+                Err(D::Error::custom("a list of types read of another kind"))
             }
-            Read::Seen(number) => read_seen(|read| &read.lists, number).map_err(D::Error::custom),
         }
     }
 }

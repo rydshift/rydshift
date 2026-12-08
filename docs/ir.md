@@ -133,11 +133,16 @@ the text of `rydshift_island`'s sources.
     every crate, island and package it is asked for, until its back end is written.
   - `src/link/`: what a crate hands the crates that link it: its modules and items, where
     its spans are, the key of each item (rustc's hash of its path), what cannot be
-    translated in it, where its generated code is and how its island is built. `held.rs` keeps
-    its functions' bodies in a file of their own, each file sharing its proofs and types within itself:
-    a crate that links it reads each function as `Code::Declared`, and reads the summaries the
-    library carries (`reach::units`, `CapacityReads`, `isolation::digests`) in place of the
-    bodies; only the generation of the crate itself reads them (`Holding::Bodies`).
+    translated in it, where its generated code is and how its island is built. `held.rs` writes
+    its items as records beside the file a crate that links it reads first, their types and
+    proofs pooled (`shared::pooled`, `shared/pool.rs`), and its functions' bodies in a file of
+    their own, which shares its values within itself; `store.rs` reads a linked crate's items
+    where they are named (`LinkedItems::item`, `LinkedItems::extras`), or all of them for a back
+    end (`LinkedItems::load`). A crate that links it reads each function as `Code::Declared`,
+    and reads the summaries the library carries (`reach::units`, `CapacityReads`,
+    `isolation::digests`, `island::home::island_symbols`, its opaque and bound types) in place
+    of the bodies and of a walk over every item; only the generation of the crate itself reads
+    its bodies (`link::read_crate`).
   - `src/translation/`: the translation decisions a build configures, read once into typed
     `Settings`.
 

@@ -1,50 +1,38 @@
 //! Proofs serialized shared (`crate::shared`).
 
 use serde::de::Error as _;
-use serde::ser::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use super::super::{Proof, ProofNode};
-use crate::shared::{Writing, read_seen, read_whole, writing, wrote};
+use crate::shared::{Entry, Kind, Value, read_shared, write_shared};
 
-/// A proof as written: whole, or as the number of the same proof written before. A proof is
-/// numbered once it is written whole, after the proofs it holds, which are read first too.
+/// A proof as written whole.
 #[derive(Serialize)]
-enum Written<'proof> {
+enum Whole<'proof> {
     Proof(&'proof ProofNode),
-    Seen(u32),
-}
-
-#[derive(Deserialize)]
-enum Read {
-    Proof(Box<ProofNode>),
     Seen(u32),
 }
 
 impl Serialize for Proof {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let place = self.place();
-        match writing(|written| &written.proofs, place) {
-            Writing::Seen(number) => Written::Seen(number).serialize(serializer),
-            Writing::First => {
-                let done = Written::Proof(self).serialize(serializer)?;
-                wrote(|written| &mut written.proofs, place).map_err(S::Error::custom)?;
-                Ok(done)
-            }
-            Writing::Unshared => Written::Proof(self).serialize(serializer),
-        }
+        write_shared(
+            serializer,
+            Kind::Proof,
+            self.place(),
+            &Entry::Proof(self),
+            |serializer| Whole::Proof(self).serialize(serializer),
+            |serializer, number| Whole::Seen(number).serialize(serializer),
+        )
     }
 }
 
 impl<'de> Deserialize<'de> for Proof {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        match Read::deserialize(deserializer)? {
-            Read::Proof(node) => {
-                let proof = Proof::new(*node);
-                read_whole(|read| &mut read.proofs, &proof);
-                Ok(proof)
-            }
-            Read::Seen(number) => read_seen(|read| &read.proofs, number).map_err(D::Error::custom),
+        match read_shared(deserializer, Kind::Proof, |node: Box<ProofNode>| {
+            Value::Proof(Proof::new(*node))
+        })? {
+            Value::Proof(proof) => Ok(proof),
+            Value::Type(_) | Value::List(_) => Err(D::Error::custom("a type read as a proof")),
         }
     }
 }

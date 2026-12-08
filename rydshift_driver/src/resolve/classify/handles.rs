@@ -78,9 +78,18 @@ fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<Han
     resolver
         .linked_crates
         .iter()
-        .flat_map(|linked| &linked.modules)
-        .flat_map(|module| &module.items)
-        .filter_map(|item| {
+        .flat_map(|linked| linked.opaque.iter().map(move |symbol| (linked, *symbol)))
+        .filter_map(|(linked, symbol)| {
+            let item = match linked.items.item(symbol) {
+                Ok(item) => item?,
+                Err(message) => {
+                    resolver.error_unplaced(format!(
+                        "rydshift: cannot read the IR of `{}`, which the crate links: {message}",
+                        linked.name
+                    ));
+                    return None;
+                }
+            };
             let Item::Adt(adt) = item else {
                 return None;
             };
@@ -283,10 +292,12 @@ pub(super) fn sealed_types(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
 
 /// The linked types whose values stay in a dependency's island.
 pub(super) fn dependency_kept(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
-    dependency_handle_types(resolver)
-        .into_iter()
-        .filter(|(_, handle)| handle.is_ok())
-        .map(|(symbol, _)| symbol)
+    let symbols = resolver.symbol_table();
+    resolver
+        .linked_crates
+        .iter()
+        .flat_map(|linked| linked.opaque.iter().copied())
+        .filter(|symbol| symbols.get(*symbol).is_some())
         .collect()
 }
 

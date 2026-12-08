@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use super::{Held, Node, NodeKind, holds, items};
+use super::{Held, Node, NodeKind, holds};
 use crate::Crate;
 use crate::call::TraitId;
 use crate::host::HostProtocol;
@@ -22,6 +22,7 @@ pub(super) fn conforms_itself(trait_item: &Trait) -> bool {
 /// The node of each requirement of `trait_item`, where a type conforms to its protocol itself.
 pub(super) fn requirement_nodes<'ir>(
     krate: &'ir Crate,
+    items: &[&'ir Item],
     trait_item: &'ir Trait,
     bound: &BTreeSet<SymbolId>,
 ) -> Vec<Node<'ir>> {
@@ -46,7 +47,8 @@ pub(super) fn requirement_nodes<'ir>(
             symbol: method.symbol,
             kind: NodeKind::Requirement,
             itself: method.params.iter().any(held) || held(&method.output),
-            named: items(krate)
+            named: items
+                .iter()
                 .filter_map(|item| {
                     if let Item::Impl(implementation) = item
                         && implementation.trait_ref.as_ref().is_some_and(|trait_ref| {

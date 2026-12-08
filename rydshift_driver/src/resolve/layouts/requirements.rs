@@ -154,23 +154,25 @@ impl<'tcx> Resolver<'tcx> {
         if let Some(rebuilt) = self.rebuilt_requirements.borrow().get(&method) {
             return rebuilt.clone();
         }
-        let rebuilt = self
-            .symbol_of(method)
-            .and_then(|symbol| self.linked_requirements.get(&symbol))
-            .map_or_else(
-                || Ok(Vec::new()),
-                |written| {
-                    written
-                        .iter()
-                        .map(|need| {
-                            portable::rebuilt::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
-                                ty,
-                                kind: need.kind,
-                            })
+        let extras = match self.symbol_of(method) {
+            Some(symbol) => self.linked_extras(symbol)?,
+            None => None,
+        };
+        let rebuilt = extras.map_or_else(
+            || Ok(Vec::new()),
+            |written| {
+                written
+                    .requirements
+                    .iter()
+                    .map(|need| {
+                        portable::rebuilt::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
+                            ty,
+                            kind: need.kind,
                         })
-                        .collect::<Result<Vec<_>, _>>()
-                },
-            );
+                    })
+                    .collect::<Result<Vec<_>, _>>()
+            },
+        );
         self.rebuilt_requirements
             .borrow_mut()
             .insert(method, rebuilt.clone());

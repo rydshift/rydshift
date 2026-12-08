@@ -187,7 +187,9 @@ pub struct Crate {
     /// What the code of its modules reads of capacities, which the crates that link it read in
     /// place of its bodies.
     pub capacity: capacity::CapacityReads,
-    /// The crates whose items the crate's code reaches.
+    /// The crates whose items the crate's code reaches, which cross to a back end by their keys
+    /// alone (`unlink`).
+    #[serde(skip)]
     pub linked: Vec<Linked>,
     /// The items of the crate and of the crates it links.
     pub symbols: SymbolTable,
@@ -213,12 +215,15 @@ pub struct Crate {
 }
 
 impl Crate {
-    /// The modules of the crates the crate links, then its own.
-    pub fn all_modules(&self) -> impl Iterator<Item = &Module> {
-        self.linked
+    /// The modules of the crates the crate links, then its own, each linked crate read whole
+    /// the first time (`link::LinkedItems::load`).
+    pub fn all_modules(&self) -> Result<impl Iterator<Item = &Module>, String> {
+        let linked = self
+            .linked
             .iter()
-            .flat_map(|linked| &linked.modules)
-            .chain(&self.modules)
+            .map(|linked| linked.items.load())
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(linked.into_iter().flatten().chain(&self.modules))
     }
 
     /// The crate `key` links, when it is not the crate itself.
@@ -249,14 +254,15 @@ impl Crate {
     /// session that resolved the crate linked them.
     pub fn relink(&mut self, links: &std::path::Path, keys: &[CrateKey]) -> Result<(), String> {
         for key in keys {
-            let library = link::read_library(links, *key, link::Holding::Declarations)?
-                .ok_or_else(|| {
-                    format!(
-                        "rydshift: the IR of the crate {:016x}, which a crate links, was not kept",
-                        key.0
-                    )
-                })?;
-            let parts = library.into_linked();
+            let library = link::read_library(links, *key)?.ok_or_else(|| {
+                format!(
+                    "rydshift: the IR of the crate {:016x}, which a crate links, was not kept",
+                    key.0
+                )
+            })?;
+            let parts = library.into_linked()?;
+            // A back end names the items of a crate it links by all of them.
+            parts.linked.items.load()?;
             self.symbols.link(parts.linked.key, parts.symbols);
             self.linked.push(parts.linked);
         }
@@ -288,12 +294,20 @@ impl LinkedLocations {
 
 /// A crate another links: its modules, generated with it and named as it names them, and
 /// where its generated code is.
-#[derive(serde::Serialize, serde::Deserialize, Debug)]
+#[derive(Debug)]
 pub struct Linked {
     pub key: CrateKey,
     pub name: String,
     pub origin: Origin,
-    pub modules: Vec<Module>,
+    /// Its items, each read where it is named (`link::LinkedItems`).
+    pub items: link::LinkedItems,
+    /// The symbols by which a crate that reaches them reaches its island functions.
+    pub island_symbols: Vec<SymbolId>,
+    /// Its types whose values stay in its island.
+    pub opaque: Vec<SymbolId>,
+    /// Its types bound to the main thread by what their fields hold
+    /// (`host::swift::isolation::bound_types`).
+    pub bound: Vec<SymbolId>,
     /// Where each of its spans is in its source.
     pub spans: Vec<Location>,
     /// The layouts its items need and hand on.

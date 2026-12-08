@@ -78,7 +78,7 @@ impl Codegen for Swift {
         let program = SwiftProgram::of(&krate.program)?;
         let changes = assigned::changed_locals(&mut krate);
         let index = CrateIndex::of(&krate)?;
-        let main_actor = MainActorItems::of(&krate);
+        let main_actor = MainActorItems::of(&krate)?;
         let context = CrateContext {
             program,
             krate: &krate,

@@ -100,10 +100,11 @@ impl Codegen for TypeScript {
         let program = TsProgram::of(&krate.program)?;
         let decisions = ItemDecisions::of(&krate.decisions)?;
         let island_file = paths::island_file(&krate);
-        lowering::lower(&mut krate, program.integers);
+        lowering::lower(&mut krate, program.integers)?;
         let krate = &krate;
-        let naming = Naming::of(krate);
-        let index = CrateIndex::of(krate);
+        let modules: Vec<&Module> = krate.all_modules()?.collect();
+        let naming = Naming::of(krate, &modules);
+        let index = CrateIndex::of(&modules);
         let context = CrateContext {
             krate,
             program: &program,

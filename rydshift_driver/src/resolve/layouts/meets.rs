@@ -180,13 +180,15 @@ impl<'tcx> Resolver<'tcx> {
         if item.is_local() || needs.contains_key(&item) {
             return Ok(needs.get(&item).cloned().unwrap_or_default());
         }
-        let Some(written) = self
-            .symbol_of(item)
-            .and_then(|symbol| self.linked_codec_needs.get(&symbol))
-        else {
+        let extras = match self.symbol_of(item) {
+            Some(symbol) => self.linked_extras(symbol)?,
+            None => None,
+        };
+        let Some(written) = extras else {
             return Ok(Vec::new());
         };
         written
+            .codec_needs
             .iter()
             .map(|ty| super::portable::rebuilt::rebuild(self.tcx, ty))
             .collect()

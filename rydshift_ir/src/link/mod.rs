@@ -3,10 +3,12 @@
 //! session of each crate that depends on it reads it.
 
 mod held;
+mod store;
 
 use serde::{Deserialize, Serialize};
 
-pub use held::{Holding, bodies_file_name, read_library, write_library};
+pub use held::{bodies_file_name, read_crate, read_library, write_library};
+pub use store::{Extras, ItemEntry, LinkedItems, ModuleEntry};
 
 use crate::Program;
 use crate::call::PayloadIdentities;
@@ -18,6 +20,7 @@ use crate::host::swift::isolation::BodyDigest;
 use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
 use crate::reach::ReachUnit;
+use crate::shared::{PoolReader, RecordPlace};
 use crate::symbol::{CrateKey, Location, SpanId, Symbol, SymbolId};
 use crate::types::{FloatType, IntType};
 use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
@@ -271,7 +274,8 @@ pub struct Library {
     pub table_group: TableGroup,
     /// The crates it links.
     pub links: Vec<CrateKey>,
-    pub modules: Vec<Module>,
+    /// Its modules, with where the record of each item is.
+    pub modules: Vec<ModuleEntry>,
     /// Where each of its spans is in its source.
     pub spans: Vec<Location>,
     /// Its items, by the index of their ids.
@@ -288,14 +292,16 @@ pub struct Library {
     pub island: Option<IslandBuild>,
     /// The layouts its items need and hand on.
     pub layouts: Layouts,
-    /// The types each of its functions and impls needs the layouts of, in its own generics.
-    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
-    /// The types each call of each of its traits' methods hands the layouts of, in the method's
-    /// generics.
-    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
-    /// The types each of its functions is handed the message codecs of, in its own generics.
-    #[serde(default)]
-    pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
+    /// Where what the crates that call each of its items read of it beside the item is: the
+    /// layouts and codecs it needs and hands (`Extras`).
+    pub extras: Vec<(SymbolId, RecordPlace)>,
+    /// The symbols by which a crate that reaches them reaches its island functions
+    /// (`island::home::island_symbols`).
+    pub island_symbols: Vec<SymbolId>,
+    /// Its types whose values stay in its island.
+    pub opaque: Vec<SymbolId>,
+    /// Its types bound to the main thread by what their fields hold.
+    pub bound: Vec<SymbolId>,
     /// The composed types of its items' generics whose identities generic code reads.
     pub identity_templates: Vec<PortableTemplate>,
     /// rustc's identity of each instance of a composed type its own code instantiates.
@@ -318,17 +324,26 @@ pub struct Library {
     pub units: Vec<ReachUnit>,
     pub capacity: CapacityReads,
     pub digests: Vec<(SymbolId, BodyDigest)>,
+    /// The pool its items and values are read from.
+    #[serde(skip)]
+    pub(crate) pool: Option<std::rc::Rc<PoolReader>>,
 }
 
 impl Library {
     /// The crate as the crate that links it holds it, and its items.
-    pub fn into_linked(self) -> LinkedParts {
-        LinkedParts {
+    pub fn into_linked(self) -> Result<LinkedParts, String> {
+        let pool = self
+            .pool
+            .ok_or_else(|| format!("the library of `{}` was read without its pool", self.name))?;
+        Ok(LinkedParts {
             linked: Linked {
                 key: self.key,
                 name: self.name,
                 origin: self.origin,
-                modules: self.modules,
+                items: LinkedItems::new(pool, self.modules, self.extras),
+                island_symbols: self.island_symbols,
+                opaque: self.opaque,
+                bound: self.bound,
                 spans: self.spans,
                 layouts: self.layouts,
                 crossing_closures: self.crossing_closures,
@@ -343,12 +358,9 @@ impl Library {
             keys: self.keys,
             failures: self.failures,
             island_only: self.island_only,
-            needs: self.needs,
-            requirements: self.requirements,
-            codec_needs: self.codec_needs,
             identity_templates: self.identity_templates,
             composed_identities: self.composed_identities,
-        }
+        })
     }
 }
 
@@ -359,9 +371,6 @@ pub struct LinkedParts {
     pub keys: Vec<(ItemKey, SymbolId)>,
     pub failures: Vec<Failure>,
     pub island_only: Vec<SymbolId>,
-    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
-    pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
-    pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
     pub identity_templates: Vec<PortableTemplate>,
     pub composed_identities: Vec<IdentityEntry>,
 }
@@ -380,6 +389,7 @@ pub struct LibraryRef<'ir> {
     pub target_family: TargetFamily,
     pub table_group: TableGroup,
     pub links: Vec<CrateKey>,
+    #[serde(skip)]
     pub modules: &'ir [Module],
     pub spans: &'ir [Location],
     pub symbols: &'ir [Symbol],
@@ -388,8 +398,11 @@ pub struct LibraryRef<'ir> {
     pub island_only: &'ir [SymbolId],
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,
+    #[serde(skip)]
     pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],
+    #[serde(skip)]
     pub requirements: &'ir [(SymbolId, Vec<PortableNeed>)],
+    #[serde(skip)]
     pub codec_needs: &'ir [(SymbolId, Vec<PortableType>)],
     pub identity_templates: &'ir [PortableTemplate],
     pub composed_identities: &'ir [IdentityEntry],
@@ -400,6 +413,8 @@ pub struct LibraryRef<'ir> {
     pub units: Vec<ReachUnit>,
     pub capacity: CapacityReads,
     pub digests: Vec<(SymbolId, BodyDigest)>,
+    /// Its own types bound to the main thread by what their fields hold.
+    pub bound: Vec<SymbolId>,
 }
 
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share

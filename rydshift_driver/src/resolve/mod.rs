@@ -46,15 +46,13 @@ use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
-use rydshift_ir::adt::{Opaque, Representation};
+use rydshift_ir::adt::Opaque;
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
 use rydshift_ir::island::classification::{Audience, Hosting};
-use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::island::shim::values::Families;
-use rydshift_ir::item::Item;
 use rydshift_ir::layout::IdentityEntry;
-use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
+use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableTemplate};
 use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, SymbolTable};
@@ -120,19 +118,10 @@ pub struct Resolver<'tcx> {
     /// How many failures have been reported so far: a proof whose making reported one is made
     /// again where it is next asked for, so that the failure is reported there too.
     reported: Cell<usize>,
-    /// The types each function and impl of a linked crate needs the layouts of, as its crate
-    /// wrote them.
-    linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
-    /// The types each call of a linked crate's trait method hands the layouts of, as its crate
-    /// wrote them.
-    linked_requirements: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_requirements: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
-    /// The types each function of a linked crate is handed the message codecs of, as its
-    /// crate wrote them (`layouts/codecs.rs`).
-    linked_codec_needs: FxHashMap<SymbolId, Vec<PortableType>>,
     /// The composed types of the crate's items' generics whose identities generic code reads
     /// (`layouts/identities.rs`).
     identity_templates: RefCell<Vec<Template<'tcx>>>,
@@ -288,13 +277,19 @@ impl<'tcx> Resolver<'tcx> {
         };
         self.linked_crates
             .iter()
-            .flat_map(|linked| &linked.modules)
-            .flat_map(|module| &module.items)
-            .any(|item| {
-                matches!(item, Item::Adt(adt)
-                    if adt.symbol == symbol
-                        && matches!(adt.representation, Representation::Opaque(_)))
-            })
+            .any(|linked| linked.key == symbol.krate && linked.opaque.contains(&symbol))
+    }
+
+    /// What the crates that call `symbol`, an item of a linked crate, read of it beside the
+    /// item, as its crate wrote it (`link::Extras`).
+    pub(in crate::resolve) fn linked_extras(
+        &self,
+        symbol: SymbolId,
+    ) -> Result<Option<std::rc::Rc<rydshift_ir::link::Extras>>, String> {
+        self.linked_crates
+            .iter()
+            .find(|linked| linked.key == symbol.krate)
+            .map_or(Ok(None), |linked| linked.items.extras(symbol))
     }
 
     /// Whether the values of `def_id`, a type of the crate's or of one it links, stay in an
@@ -341,9 +336,7 @@ impl<'tcx> Resolver<'tcx> {
             .linked_crates
             .iter()
             .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
-            .any(|linked| {
-                has_island_functions(linked.modules.iter().flat_map(|module| &module.items))
-            });
+            .any(|linked| !linked.island_symbols.is_empty());
         if hosts {
             Hosting::Dependencies
         } else {

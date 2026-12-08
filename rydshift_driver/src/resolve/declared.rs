@@ -9,7 +9,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_hir::definitions::DisambiguatedDefPathData;
 use rustc_middle::ty::TyCtxt;
-use rydshift_ir::link::{ItemPath, Library};
+use rydshift_ir::link::{ItemPath, LinkedParts};
 use rydshift_ir::symbol::{ModuleId, SymbolTable};
 use rydshift_ir::translation::Translation;
 
@@ -63,7 +63,7 @@ fn within(key: DisambiguatedDefPathData) -> String {
 /// resolved in. Nothing is resolved yet. The items of `linked` keep the ids they were given.
 pub fn declare_crate(
     tcx: TyCtxt<'_>,
-    linked: Vec<Library>,
+    linked: Vec<LinkedParts>,
     errors: Errors,
     absent: BTreeSet<ItemPath>,
     translation: Translation,
@@ -83,18 +83,11 @@ pub fn declare_crate(
     let mut linked_failures = BTreeMap::new();
     let mut linked_failure_list = Vec::new();
     let mut linked_island_only = BTreeSet::new();
-    let mut linked_needs = FxHashMap::default();
-    let mut linked_requirements = FxHashMap::default();
-    let mut linked_codec_needs = FxHashMap::default();
     let mut linked_templates = Vec::new();
     let mut linked_identities = Vec::new();
-    for library in linked {
-        let parts = library.into_linked();
+    for parts in linked {
         symbols.link(parts.linked.key, parts.symbols);
         keys.extend(parts.keys);
-        linked_needs.extend(parts.needs);
-        linked_requirements.extend(parts.requirements);
-        linked_codec_needs.extend(parts.codec_needs);
         linked_templates.extend(parts.identity_templates);
         linked_identities.extend(parts.composed_identities);
         linked_crates.push(parts.linked);
@@ -146,11 +139,8 @@ pub fn declare_crate(
         proved: RefCell::default(),
         settling: Cell::new(None),
         reported: Cell::new(0),
-        linked_needs,
         rebuilt_needs: RefCell::default(),
-        linked_requirements,
         rebuilt_requirements: RefCell::default(),
-        linked_codec_needs,
         identity_templates: RefCell::default(),
         linked_templates,
         linked_identities,
