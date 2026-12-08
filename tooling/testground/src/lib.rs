@@ -71,6 +71,7 @@ pub mod basics;
 pub mod bound_impls;
 pub mod bound_overrides;
 pub mod bound_witnesses;
+pub mod bounded_adapters;
 pub mod bounded_records;
 pub mod bounded_std_impls;
 pub mod bounded_std_values;

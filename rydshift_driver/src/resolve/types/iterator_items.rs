@@ -8,6 +8,8 @@ use rustc_middle::ty::{
 };
 use rustc_span::sym;
 use rustc_trait_selection::traits::normalize_param_env_or_error;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iterator_type::StdIterator;
 
 use super::super::Resolver;
 use super::super::selection::select_impl;
@@ -72,6 +74,43 @@ impl<'tcx> Resolver<'tcx> {
             .ok()
             .filter(|again| !yields_itself(tcx, *again, item, ty))
             .or(Some(normalized))
+    }
+}
+
+impl<'tcx> Resolver<'tcx> {
+    /// What the standard iterator `ty`, of kind `kind`, yields, named without `ty` itself, which a
+    /// standard type's arguments cannot hold. A bound of the scope's own, as `Copied<I>: Iterator`,
+    /// fixes no item, so rustc names it only as the projection of `ty`; the impls of `Copied` and
+    /// `Cloned` are the only ones that can meet it, and give what the adapted iterator's items
+    /// point to. `None` where nothing else names it.
+    pub(in crate::resolve) fn adapter_item(&self, kind: StdType, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.tcx;
+        let item = self.iterator_item(ty)?;
+        let item_def = tcx.get_diagnostic_item(sym::IteratorItem)?;
+        if !yields_itself(tcx, item, item_def, ty) {
+            return Some(item);
+        }
+        if !matches!(
+            kind,
+            StdType::Iterated(StdIterator::Copied | StdIterator::Cloned)
+        ) {
+            return None;
+        }
+        let TyKind::Adt(_, args) = ty.kind() else {
+            return None;
+        };
+        let adapted = self.iterator_item(args.types().next()?)?;
+        if yields_itself(tcx, adapted, item_def, ty) {
+            return None;
+        }
+        // Left as written: with what the adapted iterator yields rigid, no impl of `Deref` meets
+        // it, and normalizing would ask rustc for one.
+        Some(Ty::new_projection(
+            tcx,
+            IsRigid::No,
+            tcx.lang_items().deref_target()?,
+            [adapted],
+        ))
     }
 }
 

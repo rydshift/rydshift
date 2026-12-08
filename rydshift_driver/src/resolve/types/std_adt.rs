@@ -284,7 +284,7 @@ impl<'tcx> Resolver<'tcx> {
         let tcx = self.tcx;
         let ty = reveal_opaque(tcx, ty);
         let typing_env = self.typing_env();
-        let item = self.iterator_item(ty)?;
+        let item = self.adapter_item(kind, ty)?;
         let item_type = self.resolve_type(item, span);
         let mut arguments = vec![item_type.clone()];
         if let StdType::Iterated(iterator) = kind {

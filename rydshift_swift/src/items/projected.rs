@@ -10,6 +10,7 @@ use rydshift_ir::adt::Adt;
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::item::Impl;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, Type};
 
@@ -153,6 +154,7 @@ pub(crate) fn matched(
         (Type::Std(declared_type, declared), Type::Std(instantiated_type, instantiated))
             if declared_type == instantiated_type =>
         {
+            let (declared, instantiated) = naming(*declared_type, declared, instantiated);
             return each(declared, instantiated, found);
         }
         (
@@ -252,6 +254,18 @@ impl SwiftCodegen<'_> {
     }
 }
 
+/// The arguments of two standard types of kind `std_type` that are compared: of an iterator, what
+/// names it, as what it owns is made of those and a generic one owns what a concrete one may not.
+fn naming<'types>(
+    std_type: StdType,
+    declared: &'types [Type],
+    instantiated: &'types [Type],
+) -> (&'types [Type], &'types [Type]) {
+    Type::named_by_iterator(std_type, declared)
+        .zip(Type::named_by_iterator(std_type, instantiated))
+        .unwrap_or((declared, instantiated))
+}
+
 /// Sets in `found` what each of `wanted`, the parameters of an impl whose self type is
 /// `declared`, is where `instantiated` is that self type. False where `instantiated` is another
 /// type: unlike `matched`, every part that names none of `wanted` must be the same. A
@@ -334,6 +348,7 @@ pub(crate) fn instantiates(
                 && each(declared, instantiated, found)
         }
         (Type::Std(declared_type, declared), Type::Std(instantiated_type, instantiated)) => {
+            let (declared, instantiated) = naming(*declared_type, declared, instantiated);
             declared_type == instantiated_type && each(declared, instantiated, found)
         }
         (

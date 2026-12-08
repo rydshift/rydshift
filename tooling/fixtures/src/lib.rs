@@ -519,6 +519,7 @@ pub mod loop_drops;
 pub mod loop_option_result;
 pub mod loop_sources;
 pub mod map_owned_views;
+pub mod marker_adapter_impls;
 pub mod maybe_uninit;
 pub mod mem_objects;
 pub mod mem_runtime_objects;

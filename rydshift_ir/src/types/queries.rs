@@ -120,196 +120,219 @@ impl Type {
         ) {
             return arguments;
         }
-        let named = match std_type {
-            StdType::Iterated(iterator) => iterator.naming_count(),
-            // A peekable iterator names the iterator it peeks into.
-            StdType::Peekable => 1,
-            StdType::Option
-            | StdType::Result
-            | StdType::String
-            | StdType::Vec
-            | StdType::SliceIter
-            | StdType::SliceIterMut
-            | StdType::OptionIter
-            | StdType::RangeInclusive
-            | StdType::Range
-            | StdType::RangeFrom
-            | StdType::Box
-            | StdType::Rc
-            | StdType::Weak
-            | StdType::Mutex
-            | StdType::MutexGuard
-            | StdType::RwLock
-            | StdType::RwLockReadGuard
-            | StdType::RwLockWriteGuard
-            | StdType::PoisonError
-            | StdType::TryLockError
-            | StdType::Instant
-            | StdType::SystemTime
-            | StdType::SystemTimeError
-            | StdType::DefaultHasher
-            | StdType::RandomState
-            | StdType::BuildHasherDefault
-            | StdType::Cell
-            | StdType::RefCell
-            | StdType::OnceCell
-            | StdType::OnceLock
-            | StdType::LazyCell
-            | StdType::LazyLock
-            | StdType::Once
-            | StdType::OnceState
-            | StdType::Ref
-            | StdType::RefMut
-            | StdType::MaybeUninit
-            | StdType::ManuallyDrop
-            | StdType::UnsafeCell
-            | StdType::Assume
-            | StdType::ExitCode
-            | StdType::FmtArguments
-            | StdType::FmtArgument
-            | StdType::ParseIntError
-            | StdType::Utf8Error
-            | StdType::FromUtf8Error
-            | StdType::TryFromIntError
-            | StdType::TryFromCharError
-            | StdType::CharTryFromError
-            | StdType::TryFromSliceError
-            | StdType::Duration
-            | StdType::ParseFloatError
-            | StdType::ParseBoolError
-            | StdType::ParseCharError
-            | StdType::DecodeUtf16Error
-            | StdType::Utf8Chunk
-            | StdType::FpCategory
-            | StdType::Ordering
-            | StdType::TypeId
-            | StdType::Discriminant
-            | StdType::NonZero
-            | StdType::Wrapping
-            | StdType::Saturating
-            | StdType::Alignment
-            | StdType::AssertKind
-            | StdType::Chars
-            | StdType::CharToLowercase
-            | StdType::CharToUppercase
-            | StdType::RangeFull
-            | StdType::PhantomData
-            | StdType::Future
-            | StdType::Context
-            | StdType::Waker
-            | StdType::RangeView
-            | StdType::Poll
-            | StdType::ControlFlow
-            | StdType::Bound
-            | StdType::Cow
-            | StdType::Pin
-            | StdType::VecSplice
-            | StdType::Windows
-            | StdType::Chunks
-            | StdType::CharIndices
-            | StdType::Bytes
-            | StdType::StrSplit
-            | StdType::SplitWhitespace
-            | StdType::Lines
-            | StdType::FmtError
-            | StdType::Formatter
-            | StdType::Layout
-            | StdType::DebugStruct
-            | StdType::DebugTuple
-            | StdType::DebugList
-            | StdType::DebugSet
-            | StdType::DebugMap
-            | StdType::HashMap
-            | StdType::HashSet
-            | StdType::BTreeMap
-            | StdType::BTreeSet
-            | StdType::VecDeque
-            | StdType::LinkedList
-            | StdType::BinaryHeap
-            | StdType::PeekMut
-            | StdType::Reverse
-            | StdType::AssertUnwindSafe
-            | StdType::HashMapIntoIter
-            | StdType::HashMapIter
-            | StdType::MapValues
-            | StdType::MapKeys
-            | StdType::MapIntoKeys
-            | StdType::MapIntoValues
-            | StdType::BTreeMapRange
-            | StdType::HashEntry(_)
-            | StdType::BTreeEntry(_)
-            | StdType::RangeTo
-            | StdType::RangeToInclusive
-            | StdType::Iterator
-            | StdType::JoinHandle
-            | StdType::ScopedJoinHandle
-            | StdType::ThreadScope
-            | StdType::ThreadBuilder
-            | StdType::Thread
-            | StdType::ThreadId
-            | StdType::LocalKey
-            | StdType::Condvar
-            | StdType::WaitTimeoutResult
-            | StdType::Barrier
-            | StdType::BarrierWaitResult
-            | StdType::Sender
-            | StdType::SyncSender
-            | StdType::Receiver
-            | StdType::SendError
-            | StdType::TrySendError
-            | StdType::RecvError
-            | StdType::TryRecvError
-            | StdType::RecvTimeoutError
-            | StdType::BorrowError
-            | StdType::BorrowMutError
-            | StdType::Atomic
-            | StdType::AtomicOrdering
-            | StdType::Ipv6MulticastScope
-            | StdType::IoError
-            | StdType::IoErrorKind
-            | StdType::Cursor
-            | StdType::SeekFrom
-            | StdType::IoEmpty
-            | StdType::IoRepeat
-            | StdType::IoSink
-            | StdType::IoTake
-            | StdType::IoChain
-            | StdType::AccessError
-            | StdType::PanicHookInfo
-            | StdType::PanicLocation
-            | StdType::IpAddr
-            | StdType::Ipv4Addr
-            | StdType::Ipv6Addr
-            | StdType::SocketAddr
-            | StdType::SocketAddrV4
-            | StdType::SocketAddrV6
-            | StdType::AddrParseError
-            | StdType::TryReserveError
-            | StdType::BufReader
-            | StdType::BufWriter
-            | StdType::LineWriter
-            | StdType::IntoInnerError
-            | StdType::WriterPanicked
-            | StdType::IoSlice
-            | StdType::IoSliceMut
-            | StdType::BorrowedBuf
-            | StdType::BorrowedCursor
-            | StdType::Stdout
-            | StdType::StdoutLock
-            | StdType::Stderr
-            | StdType::StderrLock
-            | StdType::Stdin
-            | StdType::StdinLock
-            | StdType::Path(_)
-            | StdType::CStr(_)
-            | StdType::Env(_)
-            | StdType::Fs(_)
-            | StdType::Process(_)
-            | StdType::ProcMacro(_) => 0,
-        };
-        arguments.get(named.saturating_add(1)..).unwrap_or_default()
+        arguments
+            .get(naming_count(std_type).saturating_add(1)..)
+            .unwrap_or_default()
     }
 
+    /// What names a standard iterator of type `std_type`: what it yields, then the types that
+    /// follow, which the types it owns are made of. `None` where `std_type` is not an iterator
+    /// whose owned types follow what names it.
+    pub fn named_by_iterator(std_type: StdType, arguments: &[Type]) -> Option<&[Type]> {
+        matches!(
+            std_type,
+            StdType::Iterator | StdType::Iterated(_) | StdType::Peekable
+        )
+        .then(|| {
+            arguments
+                .get(..naming_count(std_type).saturating_add(1))
+                .unwrap_or(arguments)
+        })
+    }
+}
+
+/// How many types follow what a standard type yields before what it owns.
+fn naming_count(std_type: StdType) -> usize {
+    match std_type {
+        StdType::Iterated(iterator) => iterator.naming_count(),
+        // A peekable iterator names the iterator it peeks into.
+        StdType::Peekable => 1,
+        StdType::Option
+        | StdType::Result
+        | StdType::String
+        | StdType::Vec
+        | StdType::SliceIter
+        | StdType::SliceIterMut
+        | StdType::OptionIter
+        | StdType::RangeInclusive
+        | StdType::Range
+        | StdType::RangeFrom
+        | StdType::Box
+        | StdType::Rc
+        | StdType::Weak
+        | StdType::Mutex
+        | StdType::MutexGuard
+        | StdType::RwLock
+        | StdType::RwLockReadGuard
+        | StdType::RwLockWriteGuard
+        | StdType::PoisonError
+        | StdType::TryLockError
+        | StdType::Instant
+        | StdType::SystemTime
+        | StdType::SystemTimeError
+        | StdType::DefaultHasher
+        | StdType::RandomState
+        | StdType::BuildHasherDefault
+        | StdType::Cell
+        | StdType::RefCell
+        | StdType::OnceCell
+        | StdType::OnceLock
+        | StdType::LazyCell
+        | StdType::LazyLock
+        | StdType::Once
+        | StdType::OnceState
+        | StdType::Ref
+        | StdType::RefMut
+        | StdType::MaybeUninit
+        | StdType::ManuallyDrop
+        | StdType::UnsafeCell
+        | StdType::Assume
+        | StdType::ExitCode
+        | StdType::FmtArguments
+        | StdType::FmtArgument
+        | StdType::ParseIntError
+        | StdType::Utf8Error
+        | StdType::FromUtf8Error
+        | StdType::TryFromIntError
+        | StdType::TryFromCharError
+        | StdType::CharTryFromError
+        | StdType::TryFromSliceError
+        | StdType::Duration
+        | StdType::ParseFloatError
+        | StdType::ParseBoolError
+        | StdType::ParseCharError
+        | StdType::DecodeUtf16Error
+        | StdType::Utf8Chunk
+        | StdType::FpCategory
+        | StdType::Ordering
+        | StdType::TypeId
+        | StdType::Discriminant
+        | StdType::NonZero
+        | StdType::Wrapping
+        | StdType::Saturating
+        | StdType::Alignment
+        | StdType::AssertKind
+        | StdType::Chars
+        | StdType::CharToLowercase
+        | StdType::CharToUppercase
+        | StdType::RangeFull
+        | StdType::PhantomData
+        | StdType::Future
+        | StdType::Context
+        | StdType::Waker
+        | StdType::RangeView
+        | StdType::Poll
+        | StdType::ControlFlow
+        | StdType::Bound
+        | StdType::Cow
+        | StdType::Pin
+        | StdType::VecSplice
+        | StdType::Windows
+        | StdType::Chunks
+        | StdType::CharIndices
+        | StdType::Bytes
+        | StdType::StrSplit
+        | StdType::SplitWhitespace
+        | StdType::Lines
+        | StdType::FmtError
+        | StdType::Formatter
+        | StdType::Layout
+        | StdType::DebugStruct
+        | StdType::DebugTuple
+        | StdType::DebugList
+        | StdType::DebugSet
+        | StdType::DebugMap
+        | StdType::HashMap
+        | StdType::HashSet
+        | StdType::BTreeMap
+        | StdType::BTreeSet
+        | StdType::VecDeque
+        | StdType::LinkedList
+        | StdType::BinaryHeap
+        | StdType::PeekMut
+        | StdType::Reverse
+        | StdType::AssertUnwindSafe
+        | StdType::HashMapIntoIter
+        | StdType::HashMapIter
+        | StdType::MapValues
+        | StdType::MapKeys
+        | StdType::MapIntoKeys
+        | StdType::MapIntoValues
+        | StdType::BTreeMapRange
+        | StdType::HashEntry(_)
+        | StdType::BTreeEntry(_)
+        | StdType::RangeTo
+        | StdType::RangeToInclusive
+        | StdType::Iterator
+        | StdType::JoinHandle
+        | StdType::ScopedJoinHandle
+        | StdType::ThreadScope
+        | StdType::ThreadBuilder
+        | StdType::Thread
+        | StdType::ThreadId
+        | StdType::LocalKey
+        | StdType::Condvar
+        | StdType::WaitTimeoutResult
+        | StdType::Barrier
+        | StdType::BarrierWaitResult
+        | StdType::Sender
+        | StdType::SyncSender
+        | StdType::Receiver
+        | StdType::SendError
+        | StdType::TrySendError
+        | StdType::RecvError
+        | StdType::TryRecvError
+        | StdType::RecvTimeoutError
+        | StdType::BorrowError
+        | StdType::BorrowMutError
+        | StdType::Atomic
+        | StdType::AtomicOrdering
+        | StdType::Ipv6MulticastScope
+        | StdType::IoError
+        | StdType::IoErrorKind
+        | StdType::Cursor
+        | StdType::SeekFrom
+        | StdType::IoEmpty
+        | StdType::IoRepeat
+        | StdType::IoSink
+        | StdType::IoTake
+        | StdType::IoChain
+        | StdType::AccessError
+        | StdType::PanicHookInfo
+        | StdType::PanicLocation
+        | StdType::IpAddr
+        | StdType::Ipv4Addr
+        | StdType::Ipv6Addr
+        | StdType::SocketAddr
+        | StdType::SocketAddrV4
+        | StdType::SocketAddrV6
+        | StdType::AddrParseError
+        | StdType::TryReserveError
+        | StdType::BufReader
+        | StdType::BufWriter
+        | StdType::LineWriter
+        | StdType::IntoInnerError
+        | StdType::WriterPanicked
+        | StdType::IoSlice
+        | StdType::IoSliceMut
+        | StdType::BorrowedBuf
+        | StdType::BorrowedCursor
+        | StdType::Stdout
+        | StdType::StdoutLock
+        | StdType::Stderr
+        | StdType::StderrLock
+        | StdType::Stdin
+        | StdType::StdinLock
+        | StdType::Path(_)
+        | StdType::CStr(_)
+        | StdType::Env(_)
+        | StdType::Fs(_)
+        | StdType::Process(_)
+        | StdType::ProcMacro(_) => 0,
+    }
+}
+
+impl Type {
     /// The length of the first array this type holds, through its references, the parts of a
     /// tuple and a standard type's arguments: the array a slice's `first_chunk` and its kin give.
     pub fn held_array_length(&self) -> Option<&ArrayLength> {
