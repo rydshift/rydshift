@@ -8,7 +8,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     self, Const, GenericArgKind, GenericArgs, Ty, TyCtxt, TypeFoldable, TypeFolder,
-    TypeSuperFoldable,
+    TypeSuperFoldable, TypeVisitableExt,
 };
 use rydshift_ir::link::NeedKind;
 
@@ -216,6 +216,11 @@ impl<'tcx> Rebasing<'tcx> {
         targets: impl Iterator<Item = ty::GenericArg<'tcx>>,
     ) {
         for (source, target) in sources.zip(targets) {
+            // An argument of no parameter is the same type in the declaration's generics; rewriting
+            // it would also rewrite every equal type in what is moved, as a closure's kind.
+            if !source.has_param() {
+                continue;
+            }
             match (source.kind(), target.kind()) {
                 (GenericArgKind::Type(source), GenericArgKind::Type(target)) => {
                     self.types.push((source, target));

@@ -206,6 +206,7 @@ pub mod ranges;
 pub mod reached_for_each;
 pub mod reached_objects;
 pub mod read_buffers;
+pub mod rebased_requirements;
 pub mod reservations;
 pub mod runs;
 pub mod self_boxed;

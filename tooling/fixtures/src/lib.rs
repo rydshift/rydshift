@@ -448,6 +448,7 @@ pub mod collection_option_values;
 pub mod collection_panics;
 pub mod comparison_order;
 pub mod composed_layouts;
+pub mod concrete_impl_requirements;
 pub mod const_values;
 pub mod counted_object_receivers;
 pub mod cycle_repeats;
