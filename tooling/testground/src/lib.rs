@@ -183,6 +183,7 @@ pub mod patterns_owned;
 pub mod payload_narrowing;
 pub mod payload_panics;
 pub mod peeked_mut;
+pub mod pinned_projections;
 pub mod places;
 pub mod places_written;
 pub mod pointers;

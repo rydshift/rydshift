@@ -2,16 +2,16 @@
 
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::DefId;
-use rustc_infer::infer::TyCtxtInferExt;
-use rustc_infer::traits::{Obligation, ObligationCause};
+use rustc_infer::infer::{InferCtxt, TyCtxtInferExt};
+use rustc_infer::traits::{Obligation, ObligationCause, PredicateObligations};
 use rustc_middle::traits::{BuiltinImplSource, ImplSource};
 use rustc_middle::ty::{
     self, GenericArgsRef, ParamEnv, TraitRef, Ty, TyCtxt, TyKind, TypeFoldable, TypeFolder,
     TypeSuperFoldable, TypeVisitableExt, TypingEnv,
 };
 use rustc_span::{Symbol, kw, sym};
-use rustc_trait_selection::traits::SelectionContext;
 use rustc_trait_selection::traits::query::evaluate_obligation::InferCtxtExt;
+use rustc_trait_selection::traits::{ObligationCtxt, SelectionContext};
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -72,14 +72,37 @@ pub(super) fn select_impl<'tcx>(
                 SelectedImpl::Vtable
             }
             BuiltinImplSource::Trivial | BuiltinImplSource::Misc => SelectedImpl::Builtin {
-                nested: nested
-                    .into_iter()
-                    .filter_map(|obligation| obligation.predicate.as_trait_clause())
-                    .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
-                    .collect(),
+                nested: resolved_nested(tcx, &infcx, nested)?,
             },
         },
     })
+}
+
+/// The trait bounds among `nested`, a builtin impl's obligations, once all of them are solved in
+/// `infcx`: a bound may name a variable of `infcx` that only another obligation decides, as a
+/// normalized projection does. None where they fail, or where a bound names a type none decides.
+fn resolved_nested<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    infcx: &InferCtxt<'tcx>,
+    nested: PredicateObligations<'tcx>,
+) -> Option<Vec<TraitRef<'tcx>>> {
+    let context = ObligationCtxt::new(infcx);
+    context.register_obligations(nested.iter().cloned());
+    if context.try_evaluate_obligations().has_errors() {
+        return None;
+    }
+    nested
+        .into_iter()
+        .filter_map(|obligation| obligation.predicate.as_trait_clause())
+        .map(|clause| {
+            let trait_ref = tcx
+                .instantiate_bound_regions_with_erased(
+                    infcx.deeply_resolve_ignoring_regions(clause),
+                )
+                .trait_ref;
+            (!trait_ref.has_non_region_infer()).then(|| tcx.erase_and_anonymize_regions(trait_ref))
+        })
+        .collect()
 }
 
 /// Whether `param_env` declares `trait_ref` as a bound of its own.

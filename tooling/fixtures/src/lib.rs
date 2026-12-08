@@ -609,6 +609,7 @@ pub mod trait_protocol_names;
 pub mod trait_repeated_supertraits;
 pub mod trait_self_bounds;
 pub mod type_id_traits;
+pub mod unpin_projected_fields;
 pub mod unsafe_cells;
 pub mod usize_limits;
 pub mod where_clause_inference;
