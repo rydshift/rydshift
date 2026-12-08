@@ -196,10 +196,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 supertraits: Vec::new(),
                 members: Vec::new(),
                 objects: Vec::new(),
-                overflow: self
-                    .owner
-                    .as_local()
-                    .map(|owner| self.resolver.decided_for(owner).overflow),
+                overflow: self.overflow(),
                 layouts: None,
                 eq: EqCapability::No,
                 asserted: None,

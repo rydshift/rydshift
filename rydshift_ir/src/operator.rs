@@ -1,7 +1,7 @@
 //! Operators.
 
 /// What integer arithmetic does when a result does not fit.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Overflow {
     /// Panic, as a build with `overflow-checks` does.
     Checked,

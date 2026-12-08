@@ -111,6 +111,15 @@ pub struct Resolver<'tcx> {
     absent: BTreeSet<ItemPath>,
     /// What each site of the crate demands the layouts of (`layouts/`).
     layout_demands: RefCell<LayoutDemands<'tcx>>,
+    /// The proofs made so far in the crate, each by what it is made of: a bound proved at many
+    /// places is one proof, which the IR holds and writes once (`body/proofs/store.rs`).
+    proved: RefCell<body::proofs::store::Proved<'tcx>>,
+    /// The proof a demand being settled was made in, whose failures fail every item that reaches
+    /// that proof (`layouts/`).
+    settling: Cell<Option<usize>>,
+    /// How many failures have been reported so far: a proof whose making reported one is made
+    /// again where it is next asked for, so that the failure is reported there too.
+    reported: Cell<usize>,
     /// The types each function and impl of a linked crate needs the layouts of, as its crate
     /// wrote them.
     linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,

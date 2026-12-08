@@ -412,6 +412,7 @@ impl<'tcx> Resolver<'tcx> {
             let Some((callee, arguments)) = codec_callee(&demand.kind) else {
                 continue;
             };
+            let _settling = self.settling(demand);
             let callee_needs = match self.codec_needs_of(callee, &needs) {
                 Ok(callee_needs) if callee_needs.is_empty() => continue,
                 Ok(callee_needs) => callee_needs,

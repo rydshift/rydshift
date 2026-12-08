@@ -11,14 +11,14 @@ pub(in crate::resolve) mod fixed;
 mod impl_bounds;
 mod members;
 mod objects;
-mod proved;
+pub(in crate::resolve) mod proved;
 mod specialized;
 mod standard;
+pub(in crate::resolve) mod store;
 mod vtables;
 
 use std::cell::{Cell, RefCell};
 
-use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv};
 use rustc_span::Span;
@@ -38,7 +38,6 @@ use super::super::selection::{
 };
 use crate::resolve::calls::addressed::{ADDRESSED, addressed};
 use crate::resolve::layouts::DemandKind;
-use proved::ProvedKey;
 
 struct ProofCx<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
@@ -53,10 +52,6 @@ struct ProofCx<'r, 'tcx> {
     /// supertraits. Each level of them proves bounds again, so carrying them everywhere makes the
     /// proofs, and the work, grow with the power of the levels.
     inside: Cell<bool>,
-    /// The proofs made so far, each by what it is made of. The proofs of a bound's members and
-    /// objects prove bounds again a level deeper, and each of those its own, so a bound met again
-    /// at the same depth is the proof already made, or the levels multiply the work.
-    proved: RefCell<FxHashMap<ProvedKey<'tcx>, Proof>>,
     /// Whether the proof of a program's `Eq` that writes `assert_receiver_is_total_eq` is being
     /// made: the proof of its supertrait `PartialEq` does not carry it again.
     asserting: Cell<bool>,
@@ -76,7 +71,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             following: Vec::new(),
             members: Cell::new(0),
             inside: Cell::new(false),
-            proved: RefCell::default(),
             asserting: Cell::new(false),
             making: RefCell::default(),
             recurred: Cell::new(usize::MAX),
@@ -91,11 +85,17 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             following: Vec::new(),
             members: Cell::new(0),
             inside: Cell::new(false),
-            proved: RefCell::default(),
             asserting: Cell::new(false),
             making: RefCell::default(),
             recurred: Cell::new(usize::MAX),
         }
+    }
+
+    /// What the arithmetic of the item the proof is made for does on overflow.
+    fn overflow(&self) -> Option<rydshift_ir::operator::Overflow> {
+        self.owner
+            .as_local()
+            .map(|owner| self.resolver.decided_for(owner).overflow)
     }
 
     fn ty(&self, ty: Ty<'tcx>, span: Span) -> Type {
@@ -136,10 +136,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut nested = Vec::new();
         let mut supertraits = Vec::new();
         let mut layouts = None;
-        let overflow = self
-            .owner
-            .as_local()
-            .map(|owner| self.resolver.decided_for(owner).overflow);
+        let overflow = self.overflow();
         let source = match select_impl(tcx, self.typing_env, selected) {
             Some(SelectedImpl::Impl { impl_id, .. }) if self.resolver.is_pending_impl(impl_id) => {
                 ProofSource::Builtin

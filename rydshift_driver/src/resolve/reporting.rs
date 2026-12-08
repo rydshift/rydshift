@@ -16,6 +16,7 @@ impl Resolver<'_> {
         if self.quiet.get() {
             return;
         }
+        self.reported.set(self.reported.get().saturating_add(1));
         if self.errors == Errors::Deferred {
             self.defer(span, self.charged.get(), message.into(), None, None);
             return;
@@ -33,6 +34,7 @@ impl Resolver<'_> {
         if self.quiet.get() {
             return;
         }
+        self.reported.set(self.reported.get().saturating_add(1));
         self.failure
             .set(Some(self.tcx.dcx().span_err(span, message.into())));
     }
@@ -42,6 +44,7 @@ impl Resolver<'_> {
         if self.quiet.get() {
             return;
         }
+        self.reported.set(self.reported.get().saturating_add(1));
         if self.errors == Errors::Deferred {
             self.defer(span, self.charged.get(), message, Some(help), None);
             return;
@@ -59,6 +62,7 @@ impl Resolver<'_> {
         if self.quiet.get() {
             return;
         }
+        self.reported.set(self.reported.get().saturating_add(1));
         if self.errors == Errors::Deferred {
             let root = self.tcx.def_span(CRATE_DEF_ID);
             self.defer(root, None, message.into(), None, None);

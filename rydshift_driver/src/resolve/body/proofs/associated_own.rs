@@ -88,7 +88,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             following,
             members: Cell::new(0),
             inside: Cell::new(false),
-            proved: std::cell::RefCell::default(),
             asserting: Cell::new(false),
             making: std::cell::RefCell::default(),
             recurred: Cell::new(usize::MAX),

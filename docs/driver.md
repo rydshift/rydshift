@@ -129,7 +129,12 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     gathered, as `collect` is proved for its iterator (`calls/std_methods.rs`). A borrowed set operator likewise records the construction
     proofs and layout of the owned set it returns (`body/proofs/collections.rs`). Each proof
     records the selecting item's overflow decision, so a standard operator record does not
-    infer one decision for a whole module. Library calls include the checked and
+    infer one decision for a whole module. A proof is made once in the crate for what it is
+    made of, wherever it is asked for (`body/proofs/proved.rs`): a bound of concrete types that
+    no item's own bounds prove is one proof for every item of the same overflow decision, and
+    what fails where a layout site made in it is settled fails each item that reaches it
+    (`body/proofs/store.rs`). A proof whose making reported a failure is not kept, so each place
+    that asks for it reports the failure too. Library calls include the checked and
     unchecked UTF-8 constructors and exact mutable chunks, whose target operation preserves a
     vector's buffer or a slice's in-place windows. A processor spin hint resolves to an empty
     target operation because Rust assigns it no semantic effect. Layout queries record a hard layout

@@ -74,6 +74,7 @@ impl<'tcx> Resolver<'tcx> {
             kind,
             need,
             associated,
+            made_in: self.proof_being_made(),
         });
         LayoutSite {
             krate: local_crate_key(self.tcx),

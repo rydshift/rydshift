@@ -83,6 +83,8 @@ struct Demand<'tcx> {
     /// in its impl, the owner: what the site demands of the type's own parameters each use of
     /// the bound hands (`associated.rs`).
     associated: Option<ProvedAssociated>,
+    /// The proof the site is of, which other items than the owner may reach.
+    made_in: Option<usize>,
 }
 
 /// A type an item needs the layout of, and how it must be handed it.
@@ -226,6 +228,7 @@ impl<'tcx> Resolver<'tcx> {
         }
         let mut layouts = Layouts::default();
         for demand in &demands {
+            let _settling = self.settling(demand);
             // What an item whose needs grew without end hands on is not settled.
             if overgrown.contains(&demand.owner) {
                 layouts.sites.push(Vec::new());
@@ -319,18 +322,47 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
-impl Resolver<'_> {
+/// The demand being settled, until it is dropped, when the one before it is again.
+struct Settling<'r, 'tcx> {
+    resolver: &'r Resolver<'tcx>,
+    outer: Option<usize>,
+}
+
+impl Drop for Settling<'_, '_> {
+    fn drop(&mut self) {
+        self.resolver.settling.set(self.outer);
+    }
+}
+
+impl<'tcx> Resolver<'tcx> {
     /// Reports an error of `owner`'s, charged to it and to its module as one met while
-    /// resolving it would be.
+    /// resolving it would be, and to each other item that reaches the demand being settled.
     fn error_in(&self, owner: DefId, span: Span, message: impl Into<String>) {
-        let _owner = self.enter(owner);
-        let previous = self.current.get();
-        if let Some(local) = owner.as_local() {
-            self.current
-                .set(self.module_of(self.tcx.parent_module_from_def_id(local).to_local_def_id()));
+        let message = message.into();
+        let reaching = self.settling.get().map(|made| self.items_reaching(made));
+        let others = reaching
+            .into_iter()
+            .flatten()
+            .filter(|other| *other != owner);
+        for charged in std::iter::once(owner).chain(others) {
+            let _owner = self.enter(charged);
+            let previous = self.current.get();
+            if let Some(local) = charged.as_local() {
+                self.current.set(
+                    self.module_of(self.tcx.parent_module_from_def_id(local).to_local_def_id()),
+                );
+            }
+            self.error(span, message.clone());
+            self.current.set(previous);
         }
-        self.error(span, message);
-        self.current.set(previous);
+    }
+
+    /// While what it gives is held, `demand` is the one being settled.
+    fn settling(&self, demand: &Demand<'_>) -> Settling<'_, 'tcx> {
+        Settling {
+            resolver: self,
+            outer: self.settling.replace(demand.made_in),
+        }
     }
 
     /// Whether `ty`, demanded by a site of `owner`, is built of a parameter past `owner`'s: one of
