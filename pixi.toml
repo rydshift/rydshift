@@ -30,6 +30,9 @@ replay = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-drive
 # The same under gdb, which stops where it crashes and prints the frames there.
 # The driver is run directly, with its toolchain's libraries, so the one fork gdb follows is the
 # replayed run's.
+# Stopped at each number of seconds instead, with its memory and stacks printed:
+# `replay:sample <file> <seconds>...`.
+"replay:sample" = { cmd = "bash tooling/replay-sample.sh", depends-on = ["build:compiler"] }
 "replay:gdb" = { cmd = "LD_LIBRARY_PATH=$(rustc --print sysroot)/lib gdb -batch -nx -ex 'set pagination off' -ex 'set follow-fork-mode child' -ex run -ex 'bt 60' -ex 'bt -25' --args $PIXI_PROJECT_ROOT/target/debug/rydshift-driver replay", depends-on = ["build:compiler"] }
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
 "release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
