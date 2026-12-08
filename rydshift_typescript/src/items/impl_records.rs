@@ -57,22 +57,21 @@ impl<'a> TsCodegen<'_, 'a> {
     /// them at, and no name a scope before it bound.
     fn bind_impl_projections(&self, implementation: &Impl, trait_ref: &TraitRef) {
         self.projection_names.borrow_mut().clear();
-        self.projections.borrow_mut().clear();
-        self.projections.borrow_mut().extend(
+        self.projections.clear();
+        self.projections.extend(
             implementation
                 .generics
                 .projections
                 .iter()
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
         );
-        self.projections.borrow_mut().extend(
+        self.projections.extend(
             implementation
                 .fixed
                 .iter()
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
         );
         self.projections
-            .borrow_mut()
             .extend(implementation.associated_types.iter().map(|associated| {
                 (
                     Type::Projection {
@@ -88,7 +87,6 @@ impl<'a> TsCodegen<'_, 'a> {
         });
         if let Some(declaration) = self.index.user_trait(trait_ref.trait_id) {
             self.projections
-                .borrow_mut()
                 .extend(declaration.generics.projections.iter().map(|equality| {
                     (
                         substitute_trait_type(&equality.projection, declaration, trait_ref),
@@ -99,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // What the impls of the trait's own bounds, its supertraits among them, and of the bounds
         // of its associated types fix their associated types at, so the records of those bounds
         // name the types they hold.
-        self.projections.borrow_mut().extend(
+        self.projections.extend(
             implementation
                 .trait_bounds
                 .iter()

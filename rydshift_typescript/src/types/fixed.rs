@@ -9,7 +9,7 @@ use super::super::items::substitutions::substitute_trait_type;
 impl TsCodegen<'_, '_> {
     /// The type `ty`, a projection, is fixed as, where the scope or a declaration fixes it.
     pub(crate) fn fixed_projection(&self, ty: &Type) -> Option<Type> {
-        if let Some(fixed) = self.projections.borrow().get(ty).cloned() {
+        if let Some(fixed) = self.projections.get(ty) {
             return Some(fixed);
         }
         self.declared_projection(ty)

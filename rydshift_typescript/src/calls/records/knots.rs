@@ -3,7 +3,7 @@
 
 use std::collections::HashSet;
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Proof, Recurrence};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::symbol::SpanId;
@@ -39,18 +39,31 @@ impl<'a> TsCodegen<'_, 'a> {
             let record = self.handed_record(bound, span)?;
             return Some(self.share_record(bound, record));
         }
-        if !recurs(bound, &bound.trait_ref, &mut HashSet::new()) {
+        if !refers_back(bound) {
             return self.handed_record(bound, span);
         }
+        self.knotted(&bound.trait_ref, self.record_type(&bound.trait_ref), || {
+            self.handed_record(bound, span)
+        })
+    }
+
+    /// The record of `trait_ref`, of type `ty`, that `make` makes, which what it makes refers
+    /// back to as itself.
+    pub(crate) fn knotted(
+        &self,
+        trait_ref: &TraitRef,
+        ty: TSType<'a>,
+        make: impl FnOnce() -> Option<JsExpression<'a>>,
+    ) -> Option<JsExpression<'a>> {
         let name = self.temp("knot");
         self.knots
             .borrow_mut()
-            .push((bound.trait_ref.clone(), name.clone()));
-        let record = self.handed_record(bound, span);
+            .push((trait_ref.clone(), name.clone()));
+        let record = make();
         self.knots.borrow_mut().pop();
         let itself = JsParam {
             name,
-            ty: Some(self.record_type(&bound.trait_ref)),
+            ty: Some(ty),
             optional: false,
         };
         Some(self.js.call(
@@ -58,6 +71,11 @@ impl<'a> TsCodegen<'_, 'a> {
             [self.js.arrow_expr(vec![itself], record?)],
         ))
     }
+}
+
+/// Whether a proof `bound` holds, its supertraits' among them, refers back to `bound` itself.
+pub(crate) fn refers_back(bound: &Proof) -> bool {
+    recurs(bound, &bound.trait_ref, &mut HashSet::new())
 }
 
 /// Whether a proof `proof` holds refers back to the one of `trait_ref` it is made inside of: one

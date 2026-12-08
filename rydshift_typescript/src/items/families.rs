@@ -293,7 +293,7 @@ impl<'a> TsCodegen<'_, 'a> {
         collect_projections(&value.ty, &mut projections);
         let mut keys: Vec<Type> = projections
             .iter()
-            .filter(|projection| !self.projections.borrow().contains_key(*projection))
+            .filter(|projection| !self.projections.contains(projection))
             .map(|projection| self.projection_key(projection))
             .collect();
         keys.sort_by_key(|projection| format!("{projection:?}"));

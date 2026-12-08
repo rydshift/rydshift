@@ -25,8 +25,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .chain(&function.generics.bounds)
             .cloned()
             .collect();
-        self.projections.borrow_mut().clear();
-        self.projections.borrow_mut().extend(
+        self.projections.clear();
+        self.projections.extend(
             parent
                 .into_iter()
                 .flat_map(|generics| &generics.projections)
@@ -39,7 +39,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .flat_map(|generics| &generics.bounds)
                 .chain(&function.generics.bounds),
         );
-        self.projections.borrow_mut().extend(fixed);
+        self.projections.extend(fixed);
         self.projection_names.borrow_mut().clear();
         let unresolved = self.unresolved_projections(parent, &function.generics, signature);
         self.projection_names.borrow_mut().extend(

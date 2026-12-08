@@ -6,6 +6,7 @@ pub mod dynamic;
 mod fixed;
 mod iterated;
 mod iterators;
+pub(crate) mod known;
 mod projections;
 mod standard;
 
@@ -20,6 +21,7 @@ use super::TsCodegen;
 use super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
 use boxed::boxed_mutable_reference;
+use known::Computed;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
 pub(crate) fn size_hint_type() -> Type {
@@ -416,9 +418,14 @@ impl<'a> TsCodegen<'_, 'a> {
 impl TsCodegen<'_, '_> {
     /// `ty` with each projection in it the scope knows the value of written as that value.
     pub(crate) fn known_projections(&self, ty: &Type) -> Type {
-        ty.replaced(&|part| {
+        if let Some(known) = self.projections.computed(Computed::Known, ty) {
+            return known;
+        }
+        let known = ty.replaced(&|part| {
             let value = self.fixed_projection(part)?;
             Some(self.known_projections(&value))
-        })
+        });
+        self.projections.remember(Computed::Known, ty, &known);
+        known
     }
 }

@@ -246,7 +246,7 @@ pub struct TsCodegen<'ir, 'a> {
     matched_alternatives: RefCell<HashMap<AlternativesId, String>>,
     /// The dictionary parameter of each bound of the item being generated, by the bound's index.
     proof_dictionaries: RefCell<HashMap<usize, BoundDictionary>>,
-    projections: RefCell<HashMap<Type, Type>>,
+    projections: types::known::KnownProjections,
     projection_names: RefCell<HashMap<Type, String>>,
     /// The keys of the projections named that a method's own bound introduces, which the records
     /// of the method's trait are generic over whatever the type it is written at gives them.
@@ -404,7 +404,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             part_flags: RefCell::default(),
             matched_alternatives: RefCell::default(),
             proof_dictionaries: RefCell::default(),
-            projections: RefCell::default(),
+            projections: types::known::KnownProjections::default(),
             projection_names: RefCell::default(),
             bound_names: RefCell::default(),
             lambda_arguments: RefCell::default(),

@@ -273,7 +273,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })),
             inherited.to_vec(),
         );
-        let before = self.projections.borrow().clone();
+        let before = self.projections.snapshot();
         for projection in self.dictionary_projections(&bound) {
             let Type::Projection {
                 associated: ref id, ..
@@ -282,9 +282,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             };
             if let Some((_, value)) = associated.iter().find(|(named, _)| named == id) {
-                self.projections
-                    .borrow_mut()
-                    .insert(projection, value.clone());
+                self.projections.insert(projection, value.clone());
             }
         }
         // The object itself, which its vtable's records take, is erased; every other type,
@@ -292,7 +290,7 @@ impl<'a> TsCodegen<'_, 'a> {
         self.erased_objects.borrow_mut().push(bound.self_ty.clone());
         let record = self.std_dictionary_type(&bound);
         let _erased = self.erased_objects.borrow_mut().pop();
-        *self.projections.borrow_mut() = before;
+        self.projections.replace(before);
         record
     }
 }

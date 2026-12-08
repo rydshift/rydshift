@@ -12,7 +12,7 @@ mod implied;
 mod io_reads;
 mod io_writes;
 mod iterator_defaults;
-mod knots;
+pub(crate) mod knots;
 pub(crate) mod members;
 mod net;
 pub(crate) mod operators;

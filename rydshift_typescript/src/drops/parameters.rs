@@ -310,7 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// bound by `Hasher`, or the hasher a `BuildHasher` makes where no equality fixes it.
     fn held_hasher(&self, ty: &Type) -> bool {
         if held_as_runtime_hasher(ty) {
-            return !self.projections.borrow().contains_key(ty);
+            return !self.projections.contains(ty);
         }
         matches!(ty, Type::Parameter(_))
             && self.bounds.borrow().iter().any(|bound| {

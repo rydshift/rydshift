@@ -256,7 +256,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether `projection`, a bound's projection, is a type the scope names by a parameter: no
     /// type the scope knows it to be, and no generic one it cannot name.
     fn named_in_scope(&self, projection: &Type) -> bool {
-        if self.projections.borrow().contains_key(projection) {
+        if self.projections.contains(projection) {
             return false;
         }
         let key = self.projection_key(projection);
@@ -267,9 +267,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record type `form` of `trait_item` written out at `bound`, as what the trait fixes
     /// gives its projections there.
     fn written_record(&self, trait_item: &Trait, bound: &TraitRef, form: RecordForm) -> TSType<'a> {
-        let before = self.projections.borrow().clone();
+        let before = self.projections.snapshot();
         let fixed = self.fixed_by_traits([bound]);
-        self.projections.borrow_mut().extend(fixed);
+        self.projections.extend(fixed);
         self.written_out_records
             .borrow_mut()
             .push(trait_item.symbol);

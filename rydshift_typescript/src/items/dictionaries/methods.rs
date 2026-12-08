@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         for argument in bound.types() {
             argument.collect_parameters(&mut outer);
         }
-        for (key, value) in self.projections.borrow().iter() {
+        for (key, value) in &self.projections.entries() {
             if matches!(key, Type::Projection { trait_ref, .. } if **trait_ref == *bound) {
                 value.collect_parameters(&mut outer);
             }

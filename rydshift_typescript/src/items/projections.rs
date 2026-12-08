@@ -14,6 +14,7 @@ use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::names::Positional;
 use super::super::types::held_as_runtime_hasher;
+use super::super::types::known::Computed;
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 
 /// How far a dictionary's type is followed through the bounds a trait declares on its
@@ -84,11 +85,11 @@ impl TsCodegen<'_, '_> {
         signature: impl IntoIterator<Item = &'t Type>,
     ) -> (BoundProjections, Vec<String>) {
         let before = BoundProjections {
-            values: self.projections.borrow().clone(),
+            values: self.projections.snapshot(),
             names: self.projection_names.borrow().clone(),
             bound_names: self.bound_names.borrow().clone(),
         };
-        self.projections.borrow_mut().extend(
+        self.projections.extend(
             own.projections
                 .iter()
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
@@ -125,7 +126,7 @@ impl TsCodegen<'_, '_> {
             let fixed = if introduced.contains(&key) {
                 own_fixed.contains(&projection)
             } else {
-                self.projections.borrow().contains_key(projection)
+                self.projections.contains(projection)
             };
             !fixed
                 && !held_as_runtime_hasher(projection)
@@ -250,6 +251,15 @@ impl TsCodegen<'_, '_> {
     /// a constant parameter takes, and a type generic over types of its own is a `TypeLambda` of
     /// its arguments (`families.rs`), so every value of one is the one type it is named by.
     pub(crate) fn projection_key(&self, ty: &Type) -> Type {
+        if let Some(key) = self.projections.computed(Computed::Key, ty) {
+            return key;
+        }
+        let key = self.unkept_projection_key(ty);
+        self.projections.remember(Computed::Key, ty, &key);
+        key
+    }
+
+    fn unkept_projection_key(&self, ty: &Type) -> Type {
         ty.replaced(&|part| {
             let Type::Projection {
                 trait_ref,
@@ -340,7 +350,7 @@ impl TsCodegen<'_, '_> {
 
     /// Restores what was bound before `bind_own_projections`.
     pub(super) fn restore_projections(&self, before: BoundProjections) {
-        *self.projections.borrow_mut() = before.values;
+        self.projections.replace(before.values);
         *self.projection_names.borrow_mut() = before.names;
         *self.bound_names.borrow_mut() = before.bound_names;
     }

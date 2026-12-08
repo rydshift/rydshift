@@ -11,6 +11,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
+use crate::calls::records::knots::refers_back;
 use crate::calls::records::members::runtime_bound;
 use crate::calls::records::supertraits::is_own_record;
 use crate::drops::carries_associated_glue;
@@ -142,7 +143,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     })
                     .collect();
                 if !supertraits.is_empty() {
-                    let mut members = Vec::new();
+                    let mut named = Vec::new();
                     let mut types = Vec::new();
                     for (index, nested) in supertraits {
                         let name = self.proved_supertrait_member(
@@ -152,10 +153,27 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                             span,
                         )?;
                         types.push((name.clone(), self.record_type(&nested.trait_ref), true));
-                        members.push((name, self.trait_record(nested, span)?));
+                        named.push((name, nested));
                     }
                     ty = self.js.ty_intersection(vec![ty, self.js.ty_object(types)]);
-                    record = self.js.object_with_spread(record, members);
+                    let spread = |record| {
+                        let members = named
+                            .iter()
+                            .map(|(name, nested)| {
+                                Some((name.clone(), self.trait_record(nested, span)?))
+                            })
+                            .collect::<Option<Vec<_>>>()?;
+                        Some(self.js.object_with_spread(record, members))
+                    };
+                    // A supertrait's proof that refers back to the bound's is of this record, with
+                    // the members spread into it.
+                    record = if refers_back(proof) {
+                        self.knotted(&proof.trait_ref, ty.clone_in(self.js.allocator()), || {
+                            spread(record)
+                        })?
+                    } else {
+                        spread(record)?
+                    };
                 }
                 let mut params: Vec<_> = self
                     .associated_own_parameters(trait_ref, &associated.id, first, span)?
