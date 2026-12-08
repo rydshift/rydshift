@@ -611,5 +611,6 @@ pub mod trait_self_bounds;
 pub mod type_id_traits;
 pub mod unsafe_cells;
 pub mod usize_limits;
+pub mod where_clause_inference;
 pub mod wrapping_saturating;
 pub mod writer_limits;

@@ -3,6 +3,13 @@
 [target.x86_64-unknown-linux-gnu]
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
+# Traits are proved as stable Rust proves them, with the next solver for coherence alone: the
+# nightly's default proves with it everywhere, which infers otherwise than the compiler a crate
+# is built with, and a fixture's native run is held to what stable does. Cargo joins these flags
+# with the target's own.
+[target.'cfg(all())']
+rustflags = ["-Znext-solver=coherence"]
+
 # The code generator is chosen here and not in Cargo.toml: the key is nightly's, and a crate
 # outside the repository that depends on one of its crates by path or git reads the manifest
 # with whatever cargo it has.
@@ -155,11 +162,8 @@ codegen-backend = "llvm"
 [profile.dev.package.testground_wrapping]
 codegen-backend = "llvm"
 
-# `generic_const_exprs` runs only on the trait solver that is not the next one, which rustc
-# otherwise falls back to with a warning.
 [profile.dev.package.testground_computed_consts]
 codegen-backend = "llvm"
-rustflags = ["-Znext-solver=coherence"]
 
 # The fixture probe catches the panic that ends an entry, to report its message.
 [profile.dev.package.cli]

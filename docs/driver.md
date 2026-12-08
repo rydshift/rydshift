@@ -24,7 +24,10 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `replay`) in `mod.rs`; the build
     of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
     from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
-    analysis in `callbacks.rs`. With `RYDSHIFT_KEEP_RUNS` naming a directory, the wrapper keeps
+    analysis in `callbacks.rs`. Every session, the island's included, proves traits as stable
+    Rust does, with the next solver for coherence alone (`stable_solver`): the nightly's default
+    proves with it everywhere, which infers otherwise and rejects crates stable compiles
+    (`fixtures::where_clause_inference`). With `RYDSHIFT_KEEP_RUNS` naming a directory, the wrapper keeps
     each run, its arguments, environment and directory, as `<crate>-<hash>.json` there, and
     `replay` runs one again alone (`kept.rs`): `pixi run replay <file>`, or `replay:gdb`, which
     stops where it crashes and prints the frames. `dependencies.rs` generates what the package reaches of its

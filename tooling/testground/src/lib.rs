@@ -138,6 +138,7 @@ pub mod homed_items;
 pub mod impl_choice;
 pub mod index_bounds;
 pub mod index_objects;
+pub mod inferred_arguments;
 pub mod integers;
 pub mod interlinked_records;
 pub mod io_time;

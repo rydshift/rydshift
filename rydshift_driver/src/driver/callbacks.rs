@@ -8,6 +8,7 @@ use rustc_driver::Compilation;
 use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
+use rustc_session::config::NextSolverConfig;
 use rydshift_ir::Origin;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
@@ -116,8 +117,16 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
     code
 }
 
+/// Has `config` prove traits as stable Rust does, with the next solver for coherence alone: a
+/// nightly's default proves with it everywhere, which infers otherwise than the compiler a
+/// crate is built with, and rejects crates that compiler accepts.
+pub(super) fn stable_solver(config: &mut Config) {
+    config.opts.unstable_opts.next_solver = NextSolverConfig::Coherence;
+}
+
 impl rustc_driver::Callbacks for Callbacks {
     fn config(&mut self, config: &mut Config) {
+        stable_solver(config);
         if self.island_values.code.is_empty() {
             return;
         }

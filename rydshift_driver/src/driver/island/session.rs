@@ -138,6 +138,7 @@ struct Callbacks {
 
 impl rustc_driver::Callbacks for Callbacks {
     fn config(&mut self, config: &mut Config) {
+        super::super::callbacks::stable_solver(config);
         if let Some(loader) = self.loader.take() {
             config.file_loader = Some(Box::new(loader));
         }
