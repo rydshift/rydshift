@@ -20,10 +20,14 @@ another `rydshift_ir`, and lists it in `$RYDSHIFT_HOME/plugins.toml` by the back
 
 The compiler, a rustc driver and a pipeline of stages. Its binary is
 `rydshift-driver`, which the launcher runs.
-  - `src/driver/`: the command line (`build`, `compile`, `package`, `island-toolchain`) in `mod.rs`; the build
+  - `src/driver/`: the command line (`build`, `compile`, `package`, `island-toolchain`,
+    `replay`) in `mod.rs`; the build
     of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package
     from a dependency, in `wrapper.rs`, and the rustc callbacks that run the compiler after
-    analysis in `callbacks.rs`. `dependencies.rs` generates what the package reaches of its
+    analysis in `callbacks.rs`. With `RYDSHIFT_KEEP_RUNS` naming a directory, the wrapper keeps
+    each run, its arguments, environment and directory, as `<crate>-<hash>.json` there, and
+    `replay` runs one again alone (`kept.rs`): `pixi run replay <file>`, or `replay:gdb`, which
+    stops where it crashes and prints the frames. `dependencies.rs` generates what the package reaches of its
     dependencies once it is analysed; `registry.rs` reads the registry of published
     translations (`registry.toml`, beside the crate's manifest) and `packaging.rs` finishes a
     `package` build; `freshness.rs` clears the

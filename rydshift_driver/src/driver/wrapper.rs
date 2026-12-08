@@ -36,6 +36,10 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         eprintln!("error: the rustc wrapper was run without a compiler");
         return ExitCode::FAILURE;
     };
+    if let Err(message) = super::kept::keep(rustc_and_args) {
+        eprintln!("error: {message}");
+        return ExitCode::FAILURE;
+    }
     let out = std::env::var_os(OUT_ENV).map(PathBuf::from);
     let options = Options {
         islands: if std::env::var_os(OPT_IN_ENV).is_some() {

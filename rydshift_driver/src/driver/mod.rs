@@ -8,6 +8,7 @@ mod dependencies;
 mod freshness;
 mod injected;
 mod island;
+mod kept;
 mod link;
 mod packaging;
 mod registry;
@@ -36,6 +37,9 @@ pub const USAGE: &str = "usage:
       <dir>, by default <target dir>/rydshift/package/<backend>, to publish to the output language's registry as <name>, with what describes it there and the
       entry to add to rydshift's registry. Code imports it by <specifier>, or by what the back
       end says. Every dependency it uses must be published first.
+  rydshift-driver replay <file>
+      Run the analysis of one crate again as a build ran it, from the file the build kept of it
+      in the directory RYDSHIFT_KEEP_RUNS named.
 
   --islands opts in to islands, compiled by rustc, for code the output language cannot express,
   like `islands = true` in rydshift.toml. Without it such code is an error.";
@@ -107,6 +111,8 @@ pub enum Command {
     },
     /// What a back end's islands are compiled with, written as JSON to `out`.
     IslandToolchain { back_end: String, out: PathBuf },
+    /// The run of the wrapper kept in `file`, run again.
+    Replay { file: PathBuf },
 }
 
 impl Command {
@@ -188,6 +194,9 @@ impl Command {
                 back_end: back_end.ok_or("--backend is required")?,
                 out: required(out)?,
             }),
+            "replay" => Ok(Command::Replay {
+                file: file.ok_or("missing kept run")?,
+            }),
             other => Err(format!("unknown command `{other}`")),
         }
     }
@@ -246,6 +255,7 @@ impl Command {
             Command::IslandToolchain { back_end, out } => {
                 reported(island::toolchain::provided::provide(&back_end, &out))
             }
+            Command::Replay { file } => reported(kept::replay(&file)),
         }
     }
 }

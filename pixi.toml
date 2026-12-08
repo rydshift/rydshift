@@ -22,6 +22,15 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 # Every check, as named steps whose progress `.verify/<id>.json` keeps: `--resume [id]` goes on
 # with a stopped or failed run, `--pipeline a,b` runs the steps named, `--check` changes nothing.
 verify = "cargo run --quiet -p cli --bin verify --"
+# The analysis of one crate run again from the file a build kept of it, with RYDSHIFT_KEEP_RUNS
+# set to a directory: `pixi run replay <file>`.
+replay = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift replay", depends-on = ["build:compiler"] }
+
+[target.linux-64.tasks]
+# The same under gdb, which stops where it crashes and prints the frames there.
+# The driver is run directly, with its toolchain's libraries, so the one fork gdb follows is the
+# replayed run's.
+"replay:gdb" = { cmd = "LD_LIBRARY_PATH=$(rustc --print sysroot)/lib gdb -batch -nx -ex 'set pagination off' -ex 'set follow-fork-mode child' -ex run -ex 'bt 60' -ex 'bt -25' --args $PIXI_PROJECT_ROOT/target/debug/rydshift-driver replay", depends-on = ["build:compiler"] }
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
 "release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
 # Everything published, the crates last: their registry limits how many new ones a time takes.
@@ -143,6 +152,8 @@ CARGO_HOME = "$HOME/.cargo"
 # macOS links with the ld64 that `c-compiler` brings.
 [target.linux-64.dependencies]
 mold = ">=2.40"
+# Runs a crate's kept analysis to where it crashes: `pixi run replay:gdb <file>`.
+gdb = "*"
 
 # The libraries headless WebKit needs and a Linux host may lack, from the global pixi environment
 # `webkit` (gtk4, libgraphene, libevent, gstreamer, gst-plugins-base, gst-plugins-bad, libavif,
