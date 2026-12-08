@@ -4,8 +4,8 @@
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use oxc_span::SPAN;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, TraitRef};
+use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -470,18 +470,22 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 }
 
-/// Whether `proof`, of an impl, is at that impl's own type parameters.
+/// Whether `proof`, of an impl, is at that impl's own parameters, its types and its constants:
+/// the impl itself as rustc selects it at its own generics.
 fn own_arguments(implementation: &Impl, proof: &Proof) -> bool {
-    let own: Vec<&GenericParamId> = implementation
-        .generics
-        .params
+    let params = &implementation.generics.params;
+    let types = params
         .iter()
-        .filter(|param| matches!(param.kind, GenericParamKind::Type))
-        .map(|param| &param.id)
-        .collect();
-    own.len() == proof.type_arguments.len()
-        && own
-            .iter()
-            .zip(&proof.type_arguments)
-            .all(|(param, argument)| matches!(argument, Type::Parameter(held) if held == *param))
+        .filter(|param| matches!(param.kind, GenericParamKind::Type));
+    let constants = params
+        .iter()
+        .filter(|param| matches!(param.kind, GenericParamKind::Const(_)));
+    types.clone().count() == proof.type_arguments.len()
+        && constants.clone().count() == proof.const_arguments.len()
+        && types.zip(&proof.type_arguments).all(
+            |(param, argument)| matches!(argument, Type::Parameter(held) if *held == param.id),
+        )
+        && constants.zip(&proof.const_arguments).all(|(param, argument)| {
+            matches!(argument, ConstArgument::Parameter(held) if *held == param.id)
+        })
 }
