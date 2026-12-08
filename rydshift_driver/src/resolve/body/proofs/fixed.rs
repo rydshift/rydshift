@@ -1,8 +1,9 @@
 //! What the impls that an impl's bounds select fix their associated types at.
 
+use rustc_data_structures::fx::FxHashSet;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{IsRigid, TraitRef as RustTraitRef, Ty, Unnormalized};
+use rustc_middle::ty::{IsRigid, TraitRef as RustTraitRef, Ty, TyKind, Unnormalized};
 use rydshift_ir::generics::ProjectionEquality;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -35,8 +36,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let span = tcx.def_span(self.owner);
         let mut equalities = Vec::new();
+        let mut known = FxHashSet::default();
         let mut pending = vec![(implemented, NESTED_BOUNDS)];
-        let mut seen = vec![type_key(tcx, implemented)];
+        let mut seen = FxHashSet::from_iter([type_key(tcx, implemented)]);
         while let Some((current, depth)) = pending.pop() {
             let mut reached: Vec<_> = self
                 .record_supertraits(current)
@@ -61,21 +63,19 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     );
                     continue;
                 };
-                if let Some(deeper) = depth.checked_sub(1) {
+                // A projection nothing fixes is named as it is, and selects no impl; nor does a
+                // type fixed as another projection, whose bounds are its declaration's.
+                if type_key(tcx, value) == type_key(tcx, projection) {
+                    continue;
+                }
+                if let Some(deeper) = depth.checked_sub(1)
+                    && !matches!(value.kind(), TyKind::Alias(..))
+                {
                     reached.extend(
                         self.associated_runtime_clauses(associated.def_id, current.args)
                             .into_iter()
-                            .flat_map(|(_, bound, _)| {
-                                [
-                                    (bound, deeper),
-                                    (bound.with_replaced_self_ty(tcx, value), deeper),
-                                ]
-                            }),
+                            .map(|(_, bound, _)| (bound.with_replaced_self_ty(tcx, value), deeper)),
                     );
-                }
-                // A projection nothing fixes is named as it is.
-                if type_key(tcx, value) == type_key(tcx, projection) {
-                    continue;
                 }
                 let named = if self.resolver.is_user(associated.def_id) {
                     match self.resolver.symbol_of(associated.def_id) {
@@ -97,10 +97,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                         trait_ref: Box::new(trait_ref),
                         associated: named.clone(),
                     };
-                    if !equalities
-                        .iter()
-                        .any(|known: &ProjectionEquality| known.projection == projection)
-                    {
+                    if known.insert(projection.clone()) {
                         equalities.push(ProjectionEquality {
                             projection,
                             value: value.clone(),
@@ -109,9 +106,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 }
             }
             for (next, depth) in reached {
-                let key = type_key(tcx, next);
-                if !seen.contains(&key) {
-                    seen.push(key);
+                if seen.insert(type_key(tcx, next)) {
                     pending.push((next, depth));
                 }
             }
