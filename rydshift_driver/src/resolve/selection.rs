@@ -3,7 +3,7 @@
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::DefId;
 use rustc_infer::infer::{InferCtxt, TyCtxtInferExt};
-use rustc_infer::traits::{Obligation, ObligationCause, PredicateObligations};
+use rustc_infer::traits::{Obligation, ObligationCause, PredicateObligation, PredicateObligations};
 use rustc_middle::traits::{BuiltinImplSource, ImplSource};
 use rustc_middle::ty::{
     self, GenericArgsRef, ParamEnv, TraitRef, Ty, TyCtxt, TyKind, TypeFoldable, TypeFolder,
@@ -55,7 +55,12 @@ pub(super) fn select_impl<'tcx>(
     };
     Some(match source {
         ImplSource::UserDefined(data) => {
-            // The old solver leaves the impl's regions as variables, which are erased below.
+            // An argument of the impl only a where clause decides, as `Map`'s `B` that its `F:
+            // FnMut(I::Item) -> B` does, is known once those are solved; the old solver leaves the
+            // impl's regions as variables, which are erased below.
+            if !solved(&infcx, &data.nested) {
+                return None;
+            }
             let arguments = infcx.deeply_resolve_ignoring_regions(data.args);
             if arguments.has_non_region_infer() {
                 return None;
@@ -86,9 +91,7 @@ fn resolved_nested<'tcx>(
     infcx: &InferCtxt<'tcx>,
     nested: PredicateObligations<'tcx>,
 ) -> Option<Vec<TraitRef<'tcx>>> {
-    let context = ObligationCtxt::new(infcx);
-    context.register_obligations(nested.iter().cloned());
-    if context.try_evaluate_obligations().has_errors() {
+    if !solved(infcx, &nested) {
         return None;
     }
     nested
@@ -103,6 +106,14 @@ fn resolved_nested<'tcx>(
             (!trait_ref.has_non_region_infer()).then(|| tcx.erase_and_anonymize_regions(trait_ref))
         })
         .collect()
+}
+
+/// Whether `obligations` hold together in `infcx`, which then knows each variable they decide. One
+/// left ambiguous holds, as selection would leave it.
+fn solved<'tcx>(infcx: &InferCtxt<'tcx>, obligations: &[PredicateObligation<'tcx>]) -> bool {
+    let context = ObligationCtxt::new(infcx);
+    context.register_obligations(obligations.iter().cloned());
+    !context.try_evaluate_obligations().has_errors()
 }
 
 /// Whether `param_env` declares `trait_ref` as a bound of its own.
