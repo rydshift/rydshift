@@ -3,7 +3,7 @@
 //! the arguments the projection gives, and so the witness of each of its bounds
 //! (`items/traits/erased_associated/`).
 
-use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericArgument, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::layout::LayoutSite;
@@ -12,9 +12,12 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::defaults::member_glue_name;
+use crate::generics::callables::{ErasedAs, ErasedOf, erased};
 use crate::items::traits::erased_associated::{
-    erased_bound_enum, item_trait, member_item_glue_name,
+    erased_bound_enum, item_trait, member_item_glue_name, own_placeholder,
 };
+use crate::runtime::Runtime;
+use crate::runtime::thrown::panic_type;
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
@@ -154,26 +157,74 @@ impl SwiftCodegen<'_> {
         Some(path)
     }
 
-    /// The own arguments of a projection, as the enums beside its protocol are generic at them:
-    /// each type, then the glue of each, then the kind of each constant.
-    fn erased_arguments(&self, own: &[GenericArgument], span: SpanId) -> Option<Vec<SwiftType>> {
-        let types: Vec<&Type> = own.iter().filter_map(GenericArgument::as_type).collect();
-        let constants: Vec<ConstArgument> = own
-            .iter()
-            .filter_map(|argument| match argument {
-                GenericArgument::Const(constant) => Some(constant.clone()),
-                GenericArgument::Type(_) => None,
-            })
-            .collect();
-        let mut arguments = Vec::new();
-        for argument in &types {
-            arguments.push(self.swift_type(argument, Some(span))?);
+    /// The own arguments of a projection of `declaration`, as the enums beside its protocol are
+    /// generic at them: each type, then the glue of each, then the kind of each constant.
+    fn erased_arguments(
+        &self,
+        declaration: &AssociatedTypeDeclaration,
+        own: &[GenericArgument],
+        span: SpanId,
+    ) -> Option<Vec<SwiftType>> {
+        let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
+        let taken = erased(&generics, ErasedOf::Parent);
+        let mut types = Vec::new();
+        let mut glues = Vec::new();
+        let mut constants = Vec::new();
+        for (position, argument) in own.iter().enumerate() {
+            let ty = match argument {
+                GenericArgument::Type(ty) => ty,
+                GenericArgument::Const(constant) => {
+                    constants.push(constant.clone());
+                    continue;
+                }
+            };
+            let held = taken
+                .iter()
+                .find(|erased| erased.param == own_placeholder(position))
+                .map(|erased| erased.held);
+            let (swift, glue) = match (ty, held) {
+                (Type::Function { params, output, .. }, Some(held)) => {
+                    self.taken_function(params, output, held, span)?
+                }
+                _ => (
+                    self.swift_type(ty, Some(span))?,
+                    self.drop_glue_type(ty, span)?,
+                ),
+            };
+            types.push(swift);
+            glues.push(glue);
         }
-        for argument in &types {
-            arguments.push(self.drop_glue_type(argument, span)?);
-        }
-        arguments.extend(self.const_argument_kinds(&constants, span)?);
-        Some(arguments)
+        types.extend(glues);
+        types.extend(self.const_argument_kinds(&constants, span)?);
+        Some(types)
+    }
+
+    /// A function value of `params` and `output` handed for a parameter generic code takes as a
+    /// function, as the impl's methods hold one, and its glue: as `Owning` or a Swift function
+    /// of the two locations a call through the bound hands.
+    fn taken_function(
+        &self,
+        params: &[Type],
+        output: &Type,
+        held: ErasedAs,
+        span: SpanId,
+    ) -> Option<(SwiftType, SwiftType)> {
+        let mut parts = self.located_parts(params, output, span)?;
+        Some(match held {
+            ErasedAs::Owning => (
+                Runtime::Owning.ty(parts.clone()),
+                Runtime::OwningGlue.ty(parts),
+            ),
+            ErasedAs::Function => {
+                let output = parts.pop()?;
+                let function = SwiftType::Function {
+                    params: parts,
+                    throws: Some(Box::new(panic_type())),
+                    output: Box::new(output),
+                };
+                (function.clone(), Runtime::NoGlue.ty(vec![function]))
+            }
+        })
     }
 
     /// The glue of a value of `associated` of `trait_ref`, of the impl the witness in scope that
@@ -245,8 +296,15 @@ impl SwiftCodegen<'_> {
             |protocol| member_item_glue_name(protocol, &name, position),
             span,
         )?;
+        let Some(declaration) = self.associated_declaration(trait_only.trait_id, &member) else {
+            self.error(
+                span,
+                "rydshift: an associated type of a trait of the crate's the trait does not declare",
+            );
+            return None;
+        };
         let mut arguments = vec![witness];
-        arguments.extend(self.erased_arguments(&own, span)?);
+        arguments.extend(self.erased_arguments(declaration, &own, span)?);
         Some(Some(SwiftType::Named { path, arguments }))
     }
 
@@ -269,8 +327,15 @@ impl SwiftCodegen<'_> {
         };
         let path =
             self.beside_protocol(trait_id, |protocol| member_glue_name(protocol, &name), span)?;
+        let Some(declaration) = self.associated_declaration(trait_id, associated) else {
+            self.error(
+                span,
+                "rydshift: an associated type of a trait of the crate's the trait does not declare",
+            );
+            return None;
+        };
         let mut arguments = vec![witness];
-        arguments.extend(self.erased_arguments(own, span)?);
+        arguments.extend(self.erased_arguments(declaration, own, span)?);
         Some(SwiftType::Named { path, arguments })
     }
 
@@ -307,7 +372,7 @@ impl SwiftCodegen<'_> {
         )?;
         let generics = self.erased_generics(&declaration.own_params, &declaration.own_bounds);
         let mut arguments = vec![self.witness_type(source, span)?];
-        arguments.extend(self.erased_arguments(&own_arguments, span)?);
+        arguments.extend(self.erased_arguments(declaration, &own_arguments, span)?);
         for (place, bound) in generics.bounds.iter().enumerate() {
             if !self.witnessed(bound) {
                 continue;

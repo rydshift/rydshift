@@ -65,7 +65,7 @@ impl SwiftCodegen<'_> {
 
     /// What the runtime's `Owning` of such a function, and its glue, are generic at: `params`,
     /// the two locations, then `output`.
-    pub(in crate::generics) fn located_parts(
+    pub(crate) fn located_parts(
         &self,
         params: &[Type],
         output: &Type,
