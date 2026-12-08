@@ -1,6 +1,10 @@
 //! An expression six hundred operands deep, as a macro writes a long chain of operators: each
 //! operand folded into those before it, so the chain nests as deep as it is long.
 
+#[expect(
+    clippy::let_and_return,
+    reason = "the chain is a binding's initializer, which the driver resolves as it nests"
+)]
 fn spread(seed: u64) -> u64 {
     let folded = seed
         ^ seed.rotate_left(1)
