@@ -76,6 +76,8 @@ pub(super) fn replay(file: &Path) -> Result<ExitCode, String> {
         .env_remove("CARGO_MAKEFLAGS")
         .env_remove("MAKEFLAGS")
         .env_remove("MFLAGS")
+        // What the replay is asked to show of a panic, which the kept run may not have asked.
+        .envs(std::env::var_os("RUST_BACKTRACE").map(|value| ("RUST_BACKTRACE", value)))
         .current_dir(&run.directory)
         .status()
         .map_err(|error| format!("cannot run the driver: {error}"))?;
