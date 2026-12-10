@@ -375,7 +375,9 @@ fn standard_only(ty: &Type) -> bool {
         | Type::Str
         | Type::Int(_)
         | Type::Float(_) => true,
-        Type::Reference { pointee, .. } => standard_only(pointee),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            standard_only(pointee)
+        }
         Type::Tuple(fields) => fields.iter().all(standard_only),
         Type::Array { element, .. } | Type::Slice(element) => standard_only(element),
         Type::Std(_, arguments) => arguments.iter().all(standard_only),

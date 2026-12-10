@@ -32,6 +32,7 @@ impl SwiftCodegen<'_> {
                 | Type::Parameter(_)
                 | Type::Projection { .. }
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Function { .. }
@@ -90,7 +91,8 @@ impl SwiftCodegen<'_> {
                 }
                 | Type::Parameter(_)
                 | Type::Projection { .. }
-                | Type::Reference { .. } => Some(()),
+                | Type::Reference { .. }
+                | Type::RawPointer { .. } => Some(()),
                 Type::Unit
                 | Type::Never
                 | Type::Bool

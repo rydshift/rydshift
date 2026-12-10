@@ -2,11 +2,57 @@
 
 use super::call::{Proof, TraitId};
 use super::layout::LayoutSite;
+use super::symbol::CallerLocation;
 use super::types::Type;
+
+/// Where a program built with Rust's checks of undefined behavior aborts on a raw pointer read
+/// as a reference while it is null, as `panic_nounwind` aborts.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct NullCheck {
+    pub made: NullMade,
+    pub location: CallerLocation,
+}
+
+/// Whether the place a raw pointer is made of, in a variable's own storage, is given a new value
+/// whole by an assignment of the function's or of a closure in it: where it is, the pointer reads
+/// that value, as the storage is the same.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Replaced {
+    /// Nothing assigns it, or it is reached through a reference, whose pointers a write to the
+    /// place it borrows leaves dangling.
+    Kept,
+    /// The place itself is assigned.
+    Itself,
+    /// A place that holds it is assigned, a field's struct or an element's array.
+    Holder,
+}
+
+/// What a null pointer is refused as.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum NullMade {
+    /// A reference, `&*pointer`, whatever it points at: "null reference produced".
+    Reference,
+    /// A place read, written or moved, of a pointee not zero-sized: "null pointer dereference
+    /// occurred".
+    Place,
+    /// A place, as `Place`, of a pointee whose size generic code learns from the layout `site`
+    /// hands it, which is refused only where that size is not zero.
+    SizedPlace(LayoutSite),
+}
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CoercionKind {
     Unsize,
+    /// A reference made a raw pointer, as `&x as *const T` and `&raw const x` make one, and
+    /// whether the place it borrows is given a new value whole while the pointer may live.
+    ReferencePointer {
+        replaced: Replaced,
+    },
+    /// A raw pointer read as a reference, as `*pointer` and `&*pointer` read one, which Rust's
+    /// checks of undefined behavior refuse null where `check` is.
+    PointerReference {
+        check: Option<NullCheck>,
+    },
     /// A function item made a function pointer. Where the pointer is the type a worker is
     /// spawned with, `worker` is what the worker module written for it decodes and encodes.
     ReifyFunctionPointer {

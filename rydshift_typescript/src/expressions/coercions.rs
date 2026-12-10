@@ -94,6 +94,9 @@ impl<'a> TsCodegen<'_, 'a> {
         expression: &Expression,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        if let CoercionKind::ReferencePointer { replaced } = kind {
+            return self.reference_pointer(operand, *replaced, expression.span);
+        }
         let value = self.compile_expr(operand);
         if let CoercionKind::TraitObject {
             trait_id,
@@ -120,6 +123,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     copy: copy.as_deref(),
                     lent,
                 },
+                expression.span,
+            );
+        }
+        if let CoercionKind::PointerReference { check } = kind {
+            return self.pointer_referenced(
+                value,
+                check.as_ref(),
+                (&operand.ty, &expression.ty),
                 expression.span,
             );
         }
@@ -394,7 +405,9 @@ fn iterator_behind_cell(ty: &Type) -> bool {
     fn iterator_object(ty: &Type) -> bool {
         match ty {
             Type::TraitObject(object) => object.iterator_item().is_some(),
-            Type::Reference { pointee, .. } => iterator_object(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                iterator_object(pointee)
+            }
             Type::Std(_, held) => held.first().is_some_and(iterator_object),
             Type::Unit
             | Type::Never
@@ -416,7 +429,9 @@ fn iterator_behind_cell(ty: &Type) -> bool {
 
     match ty {
         Type::Std(StdType::RefCell, held) => held.first().is_some_and(iterator_object),
-        Type::Reference { pointee, .. } => iterator_behind_cell(pointee),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            iterator_behind_cell(pointee)
+        }
         Type::Std(StdType::Box | StdType::Pin | StdType::Rc | StdType::Weak, held) => {
             held.first().is_some_and(iterator_behind_cell)
         }

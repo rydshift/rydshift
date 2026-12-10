@@ -343,6 +343,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -379,6 +380,7 @@ fn indexed_element(ty: &Type) -> Option<Type> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Function { .. }
         | Type::TraitObject(_)

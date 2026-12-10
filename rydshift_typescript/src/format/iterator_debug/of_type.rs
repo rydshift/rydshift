@@ -186,6 +186,7 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

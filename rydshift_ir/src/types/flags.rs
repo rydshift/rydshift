@@ -65,7 +65,9 @@ impl TypeFlags {
             Type::Projection { trait_ref, .. } => {
                 Self::HAS_PROJECTION.union(Self::of_trait_ref(trait_ref))
             }
-            Type::Reference { pointee, .. } | Type::Slice(pointee) => pointee.flags(),
+            Type::Reference { pointee, .. }
+            | Type::RawPointer { pointee, .. }
+            | Type::Slice(pointee) => pointee.flags(),
             Type::Tuple(parts) | Type::Std(_, parts) => parts.flags(),
             Type::Array { element, length } => element.flags().union(Self::of_array_length(length)),
             Type::Function {

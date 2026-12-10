@@ -72,6 +72,7 @@ impl SwiftCodegen<'_> {
                 Type::Host(_)
                 | Type::Projection { .. }
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Array { .. }
                 | Type::Slice(_)
                 | Type::Function { .. }

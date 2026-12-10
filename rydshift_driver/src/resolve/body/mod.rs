@@ -28,6 +28,8 @@ use rydshift_ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
 use rydshift_ir::types::Type;
 
 use super::Resolver;
+use super::expr::pointers::{PointerUse, pointer_uses};
+use super::expr::replaced::StoredPlace;
 use super::for_loops::ForIterable;
 
 pub struct BodyResolver<'r, 'tcx> {
@@ -37,6 +39,11 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(super) owner: DefId,
     /// Whether sites in this body inherit the function's caller location.
     pub(super) tracked: bool,
+    /// How the place each dereference of a raw pointer reaches is used.
+    pub(in crate::resolve) pointer_uses: FxHashMap<ExprId, PointerUse>,
+    /// The places in variables' storage the function or its closures assign, once a raw
+    /// pointer asks.
+    pub(in crate::resolve) assigned_places: std::cell::OnceCell<Vec<StoredPlace>>,
     pub(super) locals: Vec<Local>,
     pub(super) local_ids: FxHashMap<LocalVarId, LocalId>,
     targets: FxHashMap<region::Scope, TargetId>,
@@ -97,6 +104,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             typing_env: TypingEnv::post_analysis(resolver.tcx, owner),
             owner,
             tracked,
+            pointer_uses: pointer_uses(thir),
+            assigned_places: std::cell::OnceCell::new(),
             locals: Vec::new(),
             local_ids: FxHashMap::default(),
             targets: FxHashMap::default(),

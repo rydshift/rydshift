@@ -45,6 +45,7 @@ fn holds_boxed_self(declared: &Type) -> bool {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Array { .. }
         | Type::Slice(_)
         | Type::Function { .. }
@@ -183,6 +184,7 @@ impl Lowering<'_, '_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
@@ -230,6 +232,7 @@ impl Lowering<'_, '_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }

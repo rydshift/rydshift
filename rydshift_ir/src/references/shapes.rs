@@ -68,7 +68,9 @@ fn binding_read_symbols(read: &BindingRead, symbols: &mut dyn References) {
 
 pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
     match ty {
-        Type::Reference { pointee, .. } | Type::Slice(pointee) => type_symbols(pointee, symbols),
+        Type::Reference { pointee, .. }
+        | Type::RawPointer { pointee, .. }
+        | Type::Slice(pointee) => type_symbols(pointee, symbols),
         Type::Tuple(fields) => {
             for field in fields {
                 type_symbols(field, symbols);

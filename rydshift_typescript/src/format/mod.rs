@@ -385,6 +385,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.compile_type(output),
                 &self.js,
             ),
+            StdItem::Mem(
+                function @ (MemFunction::PointerNull
+                | MemFunction::PointerEq
+                | MemFunction::PointerAddressEq
+                | MemFunction::PointerIsNull
+                | MemFunction::PointerAsRef
+                | MemFunction::PointerCast
+                | MemFunction::PointerAddress
+                | MemFunction::CounterIntoRaw),
+            ) => self.pointer_call(function, arguments, output, span, values),
             StdItem::Mem(function) => {
                 self.memory_call(function, impls, layouts, arguments, span, values)
             }

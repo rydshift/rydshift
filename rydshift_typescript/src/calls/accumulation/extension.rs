@@ -238,6 +238,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
@@ -441,6 +442,7 @@ pub(super) fn tuple_fields(element: &Type) -> &[Type] {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Array { .. }
         | Type::Slice(_)
         | Type::Function { .. }

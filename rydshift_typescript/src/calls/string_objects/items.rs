@@ -243,6 +243,7 @@ fn text_item(item: &Type) -> Option<TextItems> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -322,6 +323,7 @@ fn element_held(ty: &Type) -> Option<&Type> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Function { .. }
         | Type::TraitObject(_)

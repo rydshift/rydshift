@@ -39,8 +39,8 @@ pub struct Slot<T> {
 
 pub fn empty_slot() -> Slot<u8> {
     let slot: Slot<u8> = Slot {
-        value: std::ptr::null_mut(),
-        //~^ ERROR rydshift: raw pointers need an island, and `empty_slot` cannot be one: it returns a `Slot<u8>`, which is generic
+        value: std::ptr::null_mut::<u8>().wrapping_add(0),
+        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `empty_slot` cannot be one: it returns a `Slot<u8>`, which is generic
     };
     assert!(slot.value.is_null());
     slot

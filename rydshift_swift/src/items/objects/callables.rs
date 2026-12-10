@@ -204,6 +204,7 @@ impl SwiftCodegen<'_> {
                     ),
                 ),
                 Type::Unit
+                | Type::RawPointer { .. }
                 | Type::Never
                 | Type::Bool
                 | Type::Char
@@ -229,7 +230,7 @@ impl SwiftCodegen<'_> {
 /// The trait object `ty` holds behind references and a box, where it holds one.
 fn object_held(ty: &Type) -> Option<&Type> {
     match ty {
-        Type::Reference { pointee, .. } => object_held(pointee),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => object_held(pointee),
         Type::Std(rydshift_ir::std_item::StdType::Box, held) => object_held(held.first()?),
         Type::TraitObject(_) => Some(ty),
         Type::Unit

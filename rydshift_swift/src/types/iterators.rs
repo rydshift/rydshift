@@ -96,6 +96,7 @@ fn precise_iterator_class(kind: StdIterator, arguments: &[Type]) -> Option<Itera
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -130,6 +131,7 @@ fn precise_iterator_class(kind: StdIterator, arguments: &[Type]) -> Option<Itera
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

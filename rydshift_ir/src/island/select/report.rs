@@ -104,9 +104,12 @@ pub(super) fn reported(
                 }
             }
         };
+        // Reaching memory through a raw pointer needs the pointer: an item that does is reported
+        // for that alone.
+        let reaches_memory = sites.iter().any(|site| site.need == Need::PointerMemory);
         let mut reported: Vec<Need> = Vec::new();
         for site in sites {
-            if reported.contains(&site.need) {
+            if reported.contains(&site.need) || (reaches_memory && site.need == Need::RawPointer) {
                 continue;
             }
             reported.push(site.need);

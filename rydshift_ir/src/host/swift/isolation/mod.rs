@@ -214,7 +214,7 @@ fn holds(ty: &Type, held: Held, adts: &BTreeSet<SymbolId>) -> bool {
         Type::Std(_, arguments) => arguments.iter().any(inner),
         Type::Tuple(fields) => fields.iter().any(inner),
         Type::Array { element, .. } | Type::Slice(element) => inner(element),
-        Type::Reference { pointee, .. } => match held {
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => match held {
             Held::Bound => inner(pointee),
             Held::Glue => false,
         },

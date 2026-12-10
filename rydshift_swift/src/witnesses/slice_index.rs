@@ -35,6 +35,7 @@ fn position_range(index: &Type) -> bool {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -102,6 +103,7 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Function { .. }
@@ -157,6 +159,7 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Function { .. }

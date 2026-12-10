@@ -243,6 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Char
             | Type::Str
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

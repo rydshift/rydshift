@@ -57,6 +57,7 @@ impl Lowering<'_, '_> {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Projection { .. }
             | Type::Tuple(_)
             | Type::Array { .. }

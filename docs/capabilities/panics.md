@@ -12,8 +12,10 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `fixtures::bin::binary_exit_status` | held | held | not held | not held |
 | `fixtures::bin::binary_exit_wraps` | held | held | not held | not held |
 | `fixtures::bin::binary_infallible_main` | held | held | not held | not held |
-| `fixtures::bin::binary_panic` | held | held | not held | not held |
+| `fixtures::bin::binary_null_dereference` | held | not held | not held | not held |
+| `fixtures::bin::binary_null_reference` | held | not held | not held | not held |
 | `fixtures::bin::binary_panic_unwinds` | held | held | not held | not held |
+| `fixtures::bin::binary_panic` | held | held | not held | not held |
 | `fixtures::bin::binary_partial_line` | held | held | not held | not held |
 | `fixtures::bin::binary_process_abort` | held | held | not held | not held |
 | `fixtures::bin::binary_result_err` | held | held | not held | not held |
@@ -47,9 +49,11 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `fixtures_abort::bin::abort_thread` | held | held | not held | not held |
 | `testground::bin::cleanup_abort` | held | held | not held | not held |
 | `testground::bin::drop_panic` | held | held | not held | not held |
-| `testground::bin::exit` | held | held | not held | not held |
 | `testground::bin::exit_code` | held | held | not held | not held |
+| `testground::bin::exit` | held | held | not held | not held |
 | `testground::bin::infallible` | held | held | not held | not held |
+| `testground::bin::null_dereference` | held | not held | not held | not held |
+| `testground::bin::null_reference` | held | not held | not held | not held |
 | `testground::bin::partial_line` | held | held | not held | not held |
 | `testground::bin::process_abort` | held | held | not held | not held |
 | `testground::bin::question_mark` | held | held | not held | not held |

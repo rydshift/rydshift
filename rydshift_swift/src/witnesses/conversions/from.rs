@@ -49,6 +49,7 @@ fn elements_read(source: &Type, element: &Type) -> Option<(Conversion, Elements)
     let (lent, held) = match source {
         Type::Reference { mutable, pointee } => (Some(*mutable), pointee.as_ref()),
         Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Bool
         | Type::Char
@@ -225,6 +226,7 @@ impl SwiftCodegen<'_> {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)
@@ -308,6 +310,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

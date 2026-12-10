@@ -67,6 +67,7 @@ pub(in crate::generics) fn stepped_range(
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

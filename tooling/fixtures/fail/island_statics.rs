@@ -22,7 +22,7 @@ static TICKETS: AtomicU32 = AtomicU32::new(0);
 //~^ ERROR rydshift: the static `TICKETS` holds state that island code reaches, so `counted`, which names it, runs in the island, and it cannot be an island function: it is generic, and its type parameter `Count` is bound by `Copy`, and a value of the program's is dropped by the program
 
 pub fn log_in_the_island(entry: &str) {
-    let _ = std::ptr::null::<u8>();
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
     if let Ok(mut log) = LOG.lock()
         && log.len() < LIMIT
     {
@@ -35,7 +35,7 @@ pub fn read_in_the_program<Count: Copy + From<u8>>() -> (usize, Count) {
 }
 
 pub fn ticket() -> u32 {
-    let _ = std::ptr::null::<u8>();
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
     TICKETS.fetch_add(1, Ordering::Relaxed)
 }
 

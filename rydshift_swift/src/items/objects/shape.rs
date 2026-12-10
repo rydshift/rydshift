@@ -239,6 +239,7 @@ fn receiver_of(receiver: &Type) -> Option<Receiver> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Tuple(_)

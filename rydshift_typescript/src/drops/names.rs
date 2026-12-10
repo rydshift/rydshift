@@ -43,6 +43,11 @@ impl TsCodegen<'_, '_> {
                 if *mutable { "mut " } else { "" },
                 self.drop_type_name(pointee)
             ),
+            Type::RawPointer { mutable, pointee } => format!(
+                "*{} {}",
+                if *mutable { "mut" } else { "const" },
+                self.drop_type_name(pointee)
+            ),
             Type::Parameter(parameter) => parameter.name.clone(),
             Type::Unit => "()".to_string(),
             Type::Never => "!".to_string(),

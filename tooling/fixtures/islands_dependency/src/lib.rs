@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 /// Makes a raw pointer, which is what sets the function around it aside.
 macro_rules! set_aside {
     () => {
-        let _ = std::ptr::null::<u8>();
+        let _ = std::ptr::null::<u8>().wrapping_add(0);
     };
 }
 

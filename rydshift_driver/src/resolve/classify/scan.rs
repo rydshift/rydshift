@@ -17,6 +17,7 @@ use rydshift_ir::need::Need;
 use super::implied::implied;
 pub(super) use super::type_needs::type_needs;
 pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
+use super::type_needs::{pointer_cast_need, pointer_function_need};
 use crate::resolve::Resolver;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
@@ -276,7 +277,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
 
     /// The need of naming the function that `ty` is the type of, called or not.
     fn function_need(&self, ty: Ty<'tcx>) -> Option<Need> {
-        let TyKind::FnDef(function, _) = ty.kind() else {
+        let TyKind::FnDef(function, arguments) = ty.kind() else {
             return None;
         };
         if self.tcx.is_foreign_item(*function) {
@@ -284,7 +285,19 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         } else if function.is_local() {
             None
         } else {
-            Need::of_std_function(&std_key(self.tcx, *function))
+            let path = std_key(self.tcx, *function);
+            // `{:p}` of a reference or a raw pointer writes the address it holds.
+            if path == "core::fmt::rt::Argument::new_pointer"
+                && arguments
+                    .skip_binder()
+                    .types()
+                    .next()
+                    .is_some_and(|shown| shown.is_ref() || shown.is_raw_ptr())
+            {
+                return Some(Need::RawPointer);
+            }
+            Need::of_std_function(&path)
+                .or_else(|| pointer_function_need(self.tcx, *function, &path))
         }
     }
 }
@@ -379,6 +392,15 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             ExprKind::Adt(adt) if self.need_island_details => {
                 self.touch(adt.adt_def.did(), expr.span);
             }
+            ExprKind::Cast { source } => {
+                if let Some(need) = pointer_cast_need(self.tcx, self.thir[*source].ty, expr.ty) {
+                    self.site(need, expr.span);
+                }
+            }
+            ExprKind::PointerCoercion {
+                cast: PointerCoercion::ArrayToPointer,
+                ..
+            } => self.site(Need::PointerMemory, expr.span),
             ExprKind::InlineAsm(_) => self.site(Need::InlineAssembly, expr.span),
             ExprKind::StaticRef { def_id, .. } if self.tcx.is_foreign_item(*def_id) => {
                 self.site(Need::ForeignItem, expr.span);

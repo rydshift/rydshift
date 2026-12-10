@@ -13,6 +13,7 @@ use std::error::Error;
 use std::fmt;
 use std::io::{self, ErrorKind, Write};
 use std::mem::{align_of_val, size_of_val};
+use std::ptr::NonNull;
 use std::string::FromUtf8Error;
 
 /// Reads through a raw pointer, which sets the function around it aside.
@@ -223,17 +224,17 @@ fn mapped() -> BTreeMap<u8, io::Error> {
     ])
 }
 
-/// Errors the island keeps, as a raw pointer keeps the type there.
+/// Errors the island keeps, as a `NonNull` keeps the type there.
 struct Journal {
     errors: Vec<io::Error>,
-    start: *const u8,
+    start: NonNull<u8>,
 }
 
 impl Journal {
     fn new() -> Journal {
         Journal {
             errors: Vec::new(),
-            start: std::ptr::null(),
+            start: NonNull::dangling(),
         }
     }
 
@@ -242,7 +243,7 @@ impl Journal {
     }
 
     fn last(&self) -> Option<&io::Error> {
-        let _ = self.start.is_null();
+        let _ = self.start == NonNull::dangling();
         self.errors.last()
     }
 }

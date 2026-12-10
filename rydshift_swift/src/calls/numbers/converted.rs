@@ -251,6 +251,7 @@ fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftE
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -261,6 +262,7 @@ fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftE
             | Type::Host(_) => None,
         },
         Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Bool
         | Type::Char

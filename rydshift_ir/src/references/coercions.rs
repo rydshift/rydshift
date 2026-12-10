@@ -46,6 +46,8 @@ pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References
             }
         }
         CoercionKind::Unsize
+        | CoercionKind::ReferencePointer { .. }
+        | CoercionKind::PointerReference { .. }
         | CoercionKind::UnsafeFunctionPointer
         | CoercionKind::PointerFunction
         | CoercionKind::FunctionTraitObject { .. } => {}

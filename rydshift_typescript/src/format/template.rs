@@ -75,6 +75,7 @@ fn written_as_it_is(ty: &Type) -> bool {
         Type::Std(StdType::String, _) => true,
         Type::Reference { mutable: true, .. }
         | Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Float(_)
         | Type::Tuple(_)

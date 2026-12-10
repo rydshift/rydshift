@@ -16,6 +16,7 @@ pub(crate) fn pattern_form(ty: &Type) -> Option<&'static str> {
             Type::Function { .. } => Some("predicate"),
             Type::Str | Type::Std(StdType::String, _) | Type::Reference { .. } => Some("str"),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -32,6 +33,7 @@ pub(crate) fn pattern_form(ty: &Type) -> Option<&'static str> {
             | Type::Projection { .. } => None,
         },
         Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Bool
         | Type::Str

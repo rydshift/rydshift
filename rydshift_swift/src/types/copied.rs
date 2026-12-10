@@ -34,6 +34,7 @@ impl SwiftCodegen<'_> {
                 .implements(*symbol, TraitId::Std(StdTrait::Copy)),
             Type::Str
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -62,6 +63,7 @@ pub(crate) fn holds_remade(ty: &Type) -> bool {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Slice(_)
         | Type::TraitObject(_)
         | Type::Parameter(_)

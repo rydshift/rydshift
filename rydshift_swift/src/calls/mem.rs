@@ -142,6 +142,17 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![value.member(DISCRIMINANT)]),
                 )
             }
+            MemFunction::PointerNull
+            | MemFunction::PointerEq
+            | MemFunction::PointerAddressEq
+            | MemFunction::PointerIsNull
+            | MemFunction::PointerAsRef
+            | MemFunction::PointerCast
+            | MemFunction::PointerAddress
+            | MemFunction::CounterIntoRaw => {
+                self.module.raw_pointer(Some(span));
+                None
+            }
             MemFunction::FunctionAddressEq => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let (Some(left), Some(right)) = (values.next(), values.next()) else {

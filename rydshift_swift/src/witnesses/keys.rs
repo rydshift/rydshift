@@ -63,6 +63,7 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Slice(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Function { .. }

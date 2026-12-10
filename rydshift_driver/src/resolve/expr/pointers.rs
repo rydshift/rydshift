@@ -1,0 +1,182 @@
+//! Raw pointers, each the reference it was made of or no value: a pointer made of a borrow, and
+//! one read as the reference it is.
+
+use rustc_data_structures::fx::FxHashMap;
+use rustc_middle::thir::{ExprId, ExprKind, Thir};
+use rustc_middle::ty::layout::LayoutError;
+use rustc_middle::ty::{Ty, TyKind};
+use rustc_span::Span;
+use rydshift_ir::coercion::{CoercionKind, NullCheck, NullMade};
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::types::{Ty as IrTy, Type};
+
+use super::super::body::BodyResolver;
+use super::super::for_loops::strip_scopes;
+use super::helpers::dynamic_behind_references;
+use crate::resolve::layouts::DemandKind;
+
+/// How the place a dereference of a raw pointer reaches is used, which decides what Rust's
+/// checks of undefined behavior refuse of a null pointer: borrowed, borrowed raw, or read,
+/// written or moved, each at the span the check reports.
+#[derive(Clone, Copy)]
+pub(in crate::resolve) enum PointerUse {
+    Borrowed(Span),
+    RawBorrowed,
+    Placed(Span),
+}
+
+/// The use of each dereference of a raw pointer in `thir`: that of the place the projections
+/// of it end in.
+pub(in crate::resolve) fn pointer_uses(thir: &Thir<'_>) -> FxHashMap<ExprId, PointerUse> {
+    let mut projected = FxHashMap::default();
+    let mut borrowed = FxHashMap::default();
+    for (id, expr) in thir.exprs.iter_enumerated() {
+        match &expr.kind {
+            ExprKind::Field { lhs: inner, .. }
+            | ExprKind::Index { lhs: inner, .. }
+            | ExprKind::Scope { value: inner, .. }
+            | ExprKind::PlaceTypeAscription { source: inner, .. }
+            | ExprKind::PlaceUnwrapUnsafeBinder { source: inner } => {
+                projected.insert(*inner, id);
+            }
+            ExprKind::Borrow { arg, .. } => {
+                borrowed.insert(*arg, PointerUse::Borrowed(expr.span));
+            }
+            ExprKind::RawBorrow { arg, .. } => {
+                borrowed.insert(*arg, PointerUse::RawBorrowed);
+            }
+            _ => {}
+        }
+    }
+    thir.exprs
+        .iter_enumerated()
+        .filter(
+            |(_, expr)| matches!(&expr.kind, ExprKind::Deref { arg } if thir[*arg].ty.is_raw_ptr()),
+        )
+        .map(|(id, _)| {
+            let mut place = id;
+            while let Some(projection) = projected.get(&place) {
+                place = *projection;
+            }
+            let used = borrowed
+                .get(&place)
+                .copied()
+                .unwrap_or(PointerUse::Placed(thir[place].span));
+            (id, used)
+        })
+        .collect()
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The pointer `pointer` read as the reference it is, as `deref`, `*pointer`, reads it.
+    pub(super) fn pointer_reference(&mut self, deref: ExprId, pointer: ExprId) -> Expression {
+        let operand = self.place_operand(pointer);
+        let (Type::RawPointer { mutable, pointee }, TyKind::RawPtr(rustc_pointee, _)) =
+            (&operand.ty, self.thir[pointer].ty.kind())
+        else {
+            return self.unresolved(pointer, "a raw pointer of no pointer type");
+        };
+        let check = self.null_check(deref, *rustc_pointee);
+        let ty = Type::Reference {
+            mutable: *mutable,
+            pointee: pointee.clone(),
+        };
+        let span = operand.span;
+        Expression {
+            kind: ExpressionKind::Coerce {
+                kind: CoercionKind::PointerReference { check },
+                operand: Box::new(operand),
+            },
+            ty,
+            span,
+        }
+    }
+
+    /// What Rust's checks of undefined behavior, where the program is built with them, refuse of
+    /// the pointer `deref` reads while it is null: nothing borrowed raw or unsized, and nothing
+    /// read of a zero-sized pointee, as `CheckNull` inserts them.
+    fn null_check(&self, deref: ExprId, pointee: Ty<'tcx>) -> Option<NullCheck> {
+        let tcx = self.resolver.tcx;
+        if !tcx.sess.ub_checks() {
+            return None;
+        }
+        let used = self
+            .pointer_uses
+            .get(&deref)
+            .copied()
+            .unwrap_or(PointerUse::Placed(self.thir[deref].span));
+        let erased = tcx.erase_and_anonymize_regions(pointee);
+        if !erased.is_sized(tcx, self.typing_env) {
+            return None;
+        }
+        let (made, span) = match used {
+            PointerUse::RawBorrowed => return None,
+            PointerUse::Borrowed(span) => (NullMade::Reference, span),
+            PointerUse::Placed(span) => {
+                match tcx.layout_of(self.typing_env.as_query_input(erased)) {
+                    Ok(layout) if layout.is_zst() => return None,
+                    Ok(_) => (NullMade::Place, span),
+                    Err(LayoutError::TooGeneric(_)) => (
+                        NullMade::SizedPlace(self.resolver.layout_site(
+                            self.owner,
+                            span,
+                            DemandKind::Standard(vec![pointee]),
+                        )),
+                        span,
+                    ),
+                    Err(_) => {
+                        self.resolver.error(
+                            span,
+                            "rydshift: no layout of what a raw pointer read here points at",
+                        );
+                        return None;
+                    }
+                }
+            }
+        };
+        Some(NullCheck {
+            made,
+            location: self.caller(span),
+        })
+    }
+
+    /// The place a raw borrow of `place` borrows: through a reference made of a place for it,
+    /// as rustc writes `&place as *const T`, that place.
+    pub(super) fn raw_place(&self, place: ExprId) -> ExprId {
+        let thir = self.thir;
+        if let ExprKind::Deref { arg } = &thir[strip_scopes(thir, place)].kind
+            && let ExprKind::Borrow { arg: borrowed, .. } = &thir[strip_scopes(thir, *arg)].kind
+            && !dynamic_behind_references(thir[place].ty)
+        {
+            return *borrowed;
+        }
+        place
+    }
+
+    /// The reference a raw borrow of `place` makes its pointer of, as `ExprKind::Borrow` borrows:
+    /// a trait object borrowed is the trait object.
+    pub(super) fn raw_borrowed(&mut self, place: ExprId, mutable: bool, span: Span) -> Expression {
+        let thir = self.thir;
+        if dynamic_behind_references(thir[place].ty) {
+            if let ExprKind::Deref { arg: reference } = &thir[strip_scopes(thir, place)].kind
+                && let TyKind::Ref(_, _, mutability) = thir[*reference].ty.kind()
+                && mutability.is_mut() == mutable
+            {
+                return self.expr(*reference);
+            }
+            return self.expr(place);
+        }
+        let pointee = self.ty(thir[place].ty, span);
+        Expression {
+            kind: ExpressionKind::Borrow {
+                mutable,
+                place: Box::new(self.place_operand(place)),
+            },
+            ty: Type::Reference {
+                mutable,
+                pointee: IrTy::new(pointee),
+            },
+            span: self.resolver.span(span),
+        }
+    }
+}

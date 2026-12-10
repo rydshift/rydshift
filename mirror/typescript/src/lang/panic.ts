@@ -76,6 +76,17 @@ export function panic(message: string, payload: PanicPayload = FORMATTED, hook: 
 	}
 }
 
+/**
+ * A panic that cannot unwind, as `panic_nounwind` begins one: the hook is handed `message`, a
+ * `&'static str`, begun at `location`, and the process aborts.
+ */
+export function panicNounwind(message: string, location?: Location): never {
+	if (strategy === "immediate-abort") return abort();
+	runHook(new PanicHookInfo(message, LITERAL, location), reporting);
+	writeStderr("thread caused non-unwinding panic. aborting.\n");
+	return abort();
+}
+
 /** A panic of `message`, a `&'static str` that is its payload, begun at `location`. */
 export function panicLiteral(message: string, location?: Location): never {
 	return panic(message, LITERAL, "report", location);

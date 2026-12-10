@@ -33,7 +33,9 @@ impl Primitive {
             Type::Bool => Some(Primitive::Bool),
             Type::Char => Some(Primitive::Char),
             Type::Unit => Some(Primitive::Unit),
-            Type::Reference { pointee, .. } => Primitive::of(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                Primitive::of(pointee)
+            }
             Type::Never
             | Type::Str
             | Type::Parameter(_)

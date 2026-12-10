@@ -107,7 +107,6 @@ pub fn run_shared(scope: WorkerScope<std::rc::Rc<u8>, u8>) {
 
 pub struct Pointing {
     pub at: *const u8,
-    //~^ ERROR rydshift: Rust code too complex to compile without wasm (raw pointers): opt in to wasm, or simplify the code or its dependencies
 }
 
 pub fn run_pointing(scope: WorkerScope<Pointing, u8>) {

@@ -98,6 +98,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -167,6 +168,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Slice(_)
             | Type::Function { .. }
@@ -244,6 +246,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -301,6 +304,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Function { .. }
             | Type::TraitObject(_)

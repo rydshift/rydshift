@@ -16,6 +16,7 @@ use crate::calls::records::viewed_bytes;
 use super::super::TsCodegen;
 use super::super::calls::records::fixed::{fixed_namespace, held_by_name};
 use super::super::calls::string_objects::{Specialization, specializes_to_string};
+use super::super::expressions::pointers::pointed_at;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynRecord;
@@ -296,6 +297,22 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let member = match formatting {
+            FmtTrait::Debug => Some(TraitRecordMember::Debug),
+            FmtTrait::Pointer => Some(TraitRecordMember::Pointer),
+            FmtTrait::Display
+            | FmtTrait::Octal
+            | FmtTrait::LowerHex
+            | FmtTrait::UpperHex
+            | FmtTrait::Binary
+            | FmtTrait::LowerExp
+            | FmtTrait::UpperExp => None,
+        };
+        if let Some(member) = member
+            && let Some(pointer) = pointed_at(ty, member)
+        {
+            return self.pointer_record(member, pointer, span);
+        }
         // An `ExitCode` is written as the target it is compiled for holds it.
         if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _))
             && formatting == FmtTrait::Debug
@@ -327,6 +344,15 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.fixed_trait_record(TraitRecordMember::Debug, ty);
         }
         // An atomic's `Debug` is its value's.
+        if let Type::Std(StdType::Atomic, held) = ty.peel_references()
+            && formatting == FmtTrait::Debug
+            && let Some(pointer @ Type::RawPointer { .. }) = held.first()
+        {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Atomic, TraitRecordMember::Debug.as_str()),
+                [self.pointer_record(TraitRecordMember::Debug, pointer, span)?],
+            ));
+        }
         if let Type::Std(StdType::Atomic, held) = ty.peel_references()
             && formatting == FmtTrait::Debug
         {

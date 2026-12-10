@@ -228,6 +228,7 @@ impl<'ir> SwiftCodegen<'ir> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
@@ -245,6 +246,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     | Type::Parameter(_)
                     | Type::Projection { .. }
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Array { .. }
                     | Type::Slice(_)
                     | Type::Function { .. }
@@ -299,6 +301,7 @@ impl<'ir> SwiftCodegen<'ir> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }

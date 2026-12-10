@@ -130,7 +130,9 @@ impl SwiftCodegen<'_> {
                 .declared_trait_ref
                 .as_ref()
                 .and_then(|declared| match &declared.self_ty {
-                    Type::Reference { pointee, .. } => Some(&**pointee),
+                    Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                        Some(&**pointee)
+                    }
                     Type::Unit
                     | Type::Never
                     | Type::Bool

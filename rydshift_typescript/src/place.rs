@@ -103,6 +103,7 @@ impl PatternPlace {
                         codegen.index,
                     ),
                     Type::Unit
+                    | Type::RawPointer { .. }
                     | Type::Never
                     | Type::Bool
                     | Type::Char
@@ -395,9 +396,12 @@ impl PatternIndex {
 
 pub(crate) fn may_be_nullish(ty: &Type) -> bool {
     match ty {
-        Type::Unit | Type::Never | Type::Parameter(_) | Type::Projection { .. } | Type::Host(_) => {
-            true
-        }
+        Type::Unit
+        | Type::Never
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_)
+        | Type::RawPointer { .. } => true,
         Type::Reference { pointee, .. } => may_be_nullish(pointee),
         Type::Tuple(fields) => fields.is_empty(),
         Type::Std(

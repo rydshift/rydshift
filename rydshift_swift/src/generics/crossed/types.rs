@@ -294,6 +294,7 @@ impl SwiftCodegen<'_> {
                     self.callee_type(member, instantiation, span)
                 }),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -328,6 +329,7 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Function { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

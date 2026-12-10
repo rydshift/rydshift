@@ -82,6 +82,7 @@ impl RuntimeReader {
                 pointee,
             } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Std(..)
             | Type::Unit
             | Type::Never

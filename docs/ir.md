@@ -93,7 +93,18 @@ the text of `rydshift_island`'s sources.
     `Captures::Pointer`, apart from a function item's and a closure's, as a back end may hold a
     pointer beside the address Rust compares and casts it by; a pointer handed where the standard
     library takes a callable, a parameter of a type parameter bounded by a function trait, is
-    marked `CoercionKind::PointerFunction`, the function it holds.
+    marked `CoercionKind::PointerFunction`, the function it holds. A raw pointer is
+    `Type::RawPointer`: `&raw` and a reference made a pointer are a `ReferencePointer` coercion
+    of the borrow, and a dereference reads through a `PointerReference` coercion of the pointer,
+    so a back end that expresses `Need::RawPointer` holds a pointer as the reference it was
+    made of. Where the crate is built with Rust's checks of undefined behavior (`ub_checks`, on
+    with debug assertions), the coercion's `NullCheck` is what rustc's `CheckNull` refuses of a
+    null pointer, as a panic that cannot unwind, at its location: a reference made of it, or a
+    place read, written or moved of a pointee not zero-sized, with the layout generic code learns
+    that size from. A raw borrow and an unsized pointee are never checked. A
+    `ReferencePointer` says whether the place borrowed, in a variable's own storage, is given a
+    new value whole by an assignment of the function's or of a closure in it (`Replaced`): itself,
+    or a place that holds it, which a back end that holds a place as the value in it cannot follow.
     A web
     feature-token conversion carries the token's Rust shape so an inbound proof can be rebuilt
     while outbound conversion erases the proof from the platform value. A web union records

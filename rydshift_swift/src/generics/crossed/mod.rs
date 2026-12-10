@@ -129,6 +129,7 @@ pub(super) fn owns_owning(ty: &Type, owning: &[GenericParamId]) -> bool {
         Type::Std(StdType::PhantomData, _)
         | Type::Function { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Slice(_) => false,
         Type::Array { element, .. } => owns_owning(element, owning),
         Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
@@ -485,6 +486,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Projection { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => self.module.unsupported(Some(span), CROSSING),

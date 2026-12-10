@@ -1,5 +1,6 @@
 //! Canonical paths for external definitions.
 
+use rustc_hir::Mutability;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 use rydshift_ir::std_item::StdType;
@@ -123,6 +124,8 @@ fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
         TyKind::Slice(_) => "core::slice::slice".to_string(),
         TyKind::Array(..) => "core::array::array".to_string(),
         TyKind::Char => "core::char::char".to_string(),
+        TyKind::RawPtr(_, Mutability::Not) => "core::ptr::const_ptr".to_string(),
+        TyKind::RawPtr(_, Mutability::Mut) => "core::ptr::mut_ptr".to_string(),
         TyKind::Bool => "core::bool::bool".to_string(),
         TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => format!("core::num::{self_ty}"),
         // A trait object by its trait, whatever auto traits it adds: an impl for each is one.

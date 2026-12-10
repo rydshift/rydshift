@@ -68,6 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
                 pointee,
             } => (Borrow::Shared, pointee.as_ref()),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -220,6 +221,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Slice(_)
                 | Type::Function { .. }

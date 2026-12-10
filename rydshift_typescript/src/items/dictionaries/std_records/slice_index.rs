@@ -42,6 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

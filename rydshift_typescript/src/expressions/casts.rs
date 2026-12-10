@@ -3,7 +3,6 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
-use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
@@ -28,7 +27,7 @@ use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 
 impl<'a> TsCodegen<'_, 'a> {
-    fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
+    pub(super) fn cast_source(&self, from: &Type, span: SpanId) -> Option<CastSource> {
         let source = match from.peel_references() {
             Type::Bool => CastSource::Bool,
             Type::Char => CastSource::Char,
@@ -52,6 +51,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Never
             | Type::Str
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -67,83 +67,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         Some(source)
-    }
-
-    pub(crate) fn try_cast(
-        &self,
-        value: JsExpression<'a>,
-        from: &Type,
-        to: &Type,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let value = match self.non_zero_try_cast(value, from, to, span) {
-            Ok(made) => return made,
-            Err(value) => value,
-        };
-        let value = match self.array_try_cast(value, from, to, span) {
-            Ok(made) => return made,
-            Err(value) => value,
-        };
-        let value = match self.c_str_try_cast(value, from, to) {
-            Ok(made) => return made,
-            Err(value) => value,
-        };
-        // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8.
-        if matches!(
-            from.peel_references(),
-            Type::Std(StdType::Path(PathType::OsStr), _)
-        ) && *to.peel_references() == Type::Str
-        {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::OsStr, "tryIntoStr"),
-                [value],
-            );
-        }
-        let Some(source) = self.cast_source(from, span) else {
-            return self.js.undefined();
-        };
-        if source == CastSource::Char
-            && let Type::Int(int) = to
-        {
-            let converted = self.js.call(
-                self.int_method(*int, IntMethod::TryCast),
-                [value, self.js.string(source.as_str())],
-            );
-            return self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::TryIntoInteger.as_str()),
-                [converted],
-            );
-        }
-        match to {
-            Type::Int(int) => self.js.call(
-                self.int_method(*int, IntMethod::TryCast),
-                [value, self.js.string(source.as_str())],
-            ),
-            Type::Char if source == CastSource::U32 => self.js.call(
-                self.runtime_member(RuntimeValue::Char, CharMethod::TryFromU32.as_str()),
-                [value],
-            ),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Std(_, _) => self.rejected(
-                span,
-                "rydshift: fallible cast to this type is not generated",
-            ),
-        }
     }
 
     /// `From::from` between standard types, by the impl `impls` select: `value` of type `from`
@@ -322,6 +245,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Type::Int(_)
                     | Type::Float(_)
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Tuple(_)
                     | Type::Array { .. }
                     | Type::Slice(_)
@@ -367,6 +291,9 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if from == to {
             return value;
+        }
+        if matches!(from, Type::RawPointer { .. }) {
+            return self.pointer_cast(value, from, to, span);
         }
         // JavaScript exposes no code address, so the runtime assigns each function object a
         // stable nonzero pointer-sized identity before ordinary integer truncation.
@@ -439,6 +366,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | Type::Char
                     | Type::Str
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Tuple(_)
                     | Type::Array { .. }
                     | Type::Slice(_)
@@ -469,6 +397,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 [value],
             ),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char

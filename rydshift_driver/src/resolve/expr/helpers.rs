@@ -170,11 +170,12 @@ pub(super) fn adt_base<'tcx>(
     }
 }
 
-/// Whether `ty` is a trait object or holds one: behind a reference, or in a type argument.
+/// Whether `ty` is a trait object or holds one: behind a reference or a raw pointer, or in a type
+/// argument.
 pub(super) fn contains_dynamic(ty: rustc_middle::ty::Ty<'_>) -> bool {
     match ty.kind() {
         TyKind::Dynamic(..) => true,
-        TyKind::Ref(_, pointee, _) => contains_dynamic(*pointee),
+        TyKind::Ref(_, pointee, _) | TyKind::RawPtr(pointee, _) => contains_dynamic(*pointee),
         TyKind::Adt(_, arguments) => arguments.types().any(contains_dynamic),
         _ => false,
     }

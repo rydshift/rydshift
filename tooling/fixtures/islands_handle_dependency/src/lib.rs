@@ -1,4 +1,4 @@
-//! A dependency that owns a type whose raw pointer makes every value stay in an island. A
+//! A dependency that owns a type whose `NonNull` makes every value stay in an island. A
 //! generic method of a trait's impl for such a type, which no export can take, and what holds
 //! such a value in a public field, and an impl of a trait for text that gives such a value
 //! borrowing the text, are reached from the island of the crate that names them. So is a list
@@ -10,9 +10,10 @@
 //! through generic code that calls the style's own function with a reference to it.
 
 use std::marker::PhantomData;
+use std::ptr::NonNull;
 
 pub struct IslandValue {
-    pointer: *const u8,
+    pointer: NonNull<u8>,
     label: String,
 }
 
@@ -20,13 +21,13 @@ impl IslandValue {
     pub fn new(label: &str) -> Self {
         println!("creating {label}");
         Self {
-            pointer: std::ptr::null(),
+            pointer: NonNull::dangling(),
             label: label.to_owned(),
         }
     }
 
     pub fn label(&self) -> &str {
-        debug_assert!(self.pointer.is_null());
+        debug_assert!(self.pointer == NonNull::dangling());
         &self.label
     }
 
@@ -36,10 +37,10 @@ impl IslandValue {
     }
 }
 
-/// A value whose fields are public, and whose raw pointer keeps it in the island: the crates
+/// A value whose fields are public, and whose `NonNull` keeps it in the island: the crates
 /// that link it read, build and match its fields in their own code set aside for the island.
 pub struct Marked {
-    pub pointer: *const u8,
+    pub pointer: NonNull<u8>,
     pub label: String,
     pub count: u32,
 }
@@ -248,10 +249,10 @@ impl Described {
     }
 }
 
-/// What a failure holds, kept in the island by its raw pointer, with the error that caused it as
+/// What a failure holds, kept in the island by its `NonNull`, with the error that caused it as
 /// a trait object, which may borrow.
 struct FailureInner {
-    pointer: *const u8,
+    pointer: NonNull<u8>,
     message: String,
     source: Option<Box<dyn std::error::Error + Send + Sync>>,
 }
@@ -273,7 +274,7 @@ pub struct Plain;
 
 impl Style for Plain {
     fn show(failure: &Failure<Self>) -> String {
-        debug_assert!(failure.inner.pointer.is_null());
+        debug_assert!(failure.inner.pointer == NonNull::dangling());
         match &failure.inner.source {
             Some(source) => format!("failed: {}: {source}", failure.inner.message),
             None => format!("failed: {}", failure.inner.message),
@@ -285,7 +286,7 @@ impl<S: Style> Failure<S> {
     pub fn new(message: &str) -> Self {
         Failure {
             inner: Box::new(FailureInner {
-                pointer: std::ptr::null(),
+                pointer: NonNull::dangling(),
                 message: message.to_owned(),
                 source: message.parse::<u8>().err().map(|error| error.into()),
             }),

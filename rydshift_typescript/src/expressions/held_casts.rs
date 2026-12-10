@@ -32,7 +32,7 @@ pub(super) fn made_by_new(std_type: StdType) -> bool {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, a `source`, made the `std_type` that holds it by `new`, which `made_by_new` says
-    /// it is: an atomic of an integer or of a `bool`.
+    /// it is: an atomic of an integer, of a `bool` or of a raw pointer.
     pub(super) fn held_made(
         &self,
         std_type: StdType,
@@ -55,6 +55,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     value,
                     self.runtime(RuntimeValue::of_int(*integer, self.program.integers)),
                 ],
+            )
+        } else if matches!(source, Type::RawPointer { .. }) {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Atomic, AtomicMember::NewPtr.as_str()),
+                [value],
             )
         } else {
             self.js.call(

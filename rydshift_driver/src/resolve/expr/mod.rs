@@ -4,6 +4,8 @@ pub(in crate::resolve) mod aggregate;
 mod coercions;
 mod control;
 pub(in crate::resolve) mod helpers;
+pub(in crate::resolve) mod pointers;
+pub(in crate::resolve) mod replaced;
 mod std_aggregate;
 mod tries;
 
@@ -260,7 +262,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     kind: CoercionKind::UnsafeFunctionPointer,
                     operand: Box::new(self.expr(*source)),
                 },
-                PointerCoercion::MutToConstPointer | PointerCoercion::ArrayToPointer => {
+                // A `*mut T` is the `*const T` it is read as.
+                PointerCoercion::MutToConstPointer => {
+                    ExpressionKind::Cast(Box::new(self.expr(*source)))
+                }
+                PointerCoercion::ArrayToPointer => {
                     return self.unresolved(id, "a raw pointer coercion");
                 }
             },
@@ -365,7 +371,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             {
                 ExpressionKind::Local(local)
             }
+            ExprKind::Deref { arg } if thir[*arg].ty.is_raw_ptr() => {
+                ExpressionKind::Deref(Box::new(self.pointer_reference(id, *arg)))
+            }
             ExprKind::Deref { arg } => ExpressionKind::Deref(Box::new(self.place_operand(*arg))),
+            ExprKind::RawBorrow { mutability, arg } => {
+                let place = self.raw_place(*arg);
+                ExpressionKind::Coerce {
+                    kind: CoercionKind::ReferencePointer {
+                        replaced: self.replaced(place),
+                    },
+                    operand: Box::new(self.raw_borrowed(place, mutability.is_mut(), span)),
+                }
+            }
             ExprKind::Tuple { .. }
             | ExprKind::Array { .. }
             | ExprKind::Repeat { .. }

@@ -40,6 +40,7 @@ fn side(ty: &Type) -> Option<(bool, Runtime)> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -79,6 +80,7 @@ fn namespace(ty: &Type) -> Option<Runtime> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -310,6 +312,7 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

@@ -34,8 +34,8 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_host_import` | held | n/a | n/a | n/a |
 | `fail::island_native_asm` | held | n/a | n/a | n/a |
 | `fail::island_native_simd` | held | n/a | n/a | n/a |
-| `fail::island_platform` | held | n/a | n/a | n/a |
 | `fail::island_platform_apple` | n/a | held | n/a | n/a |
+| `fail::island_platform` | held | n/a | n/a | n/a |
 | `fail::island_promoted_callers` | held | n/a | n/a | n/a |
 | `fail::island_shared` | held | held | not held | not held |
 | `fail::island_signatures` | held | held | not held | not held |
@@ -46,6 +46,8 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::package_island` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
 | `fail::pointer_addresses` | held | held | not held | not held |
+| `fail::pointer_replaced_place` | held | n/a | n/a | n/a |
+| `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
 | `fail::raw_pointer` | held | n/a | n/a | n/a |
 | `fail::simd_intrinsic` | held | n/a | n/a | n/a |

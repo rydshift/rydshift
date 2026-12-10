@@ -217,13 +217,14 @@ fn without_islands_nothing_is_kept_and_the_need_is_the_error() {
 fn a_value_of_a_translated_type_does_not_stay_in_the_island() {
     let mut crate_facts = buffers();
     // The type's own need is one the back end expresses, so it is translated; the function
-    // that would take it by handle is set aside for another.
+    // that would take it by handle is set aside for another. A raw pointer would not do: a type
+    // that holds one stays in the island once set-aside code reaches it.
     crate_facts.needs = vec![
-        item(2, 1, vec![site(Need::RawPointer, 3)]),
+        item(2, 1, vec![site(Need::Threads, 3)]),
         item(4, 1, vec![site(Need::Transmute, 6)]),
     ];
     let mut capabilities = enabled();
-    capabilities.expresses.insert(Need::RawPointer);
+    capabilities.expresses.insert(Need::Threads);
     let selection = select(&crate_facts, &capabilities, &symbols());
     assert_eq!(selection.opaque, BTreeMap::new());
     assert_eq!(

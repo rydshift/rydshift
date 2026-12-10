@@ -166,6 +166,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -259,6 +260,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return self.mutably_dereferenced_by_impl(option, held, output, proofs, span);
             }
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char

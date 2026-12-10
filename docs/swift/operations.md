@@ -27,9 +27,9 @@ or an owned box, whose ownership is tracked; rustc rejects that move from a borr
 place, so any other such place in the IR is an internal diagnostic (`body/patterns/matching.rs`).
 
 A built-in dereference reaches the back end only for a reference, box, or trait object; overloaded
-`Deref` and `DerefMut` have already become calls returning a reference, and raw pointers are
-rejected before IR is built, so other read and write dereference forms are internal diagnostics
-(`body/references.rs`).
+`Deref` and `DerefMut` have already become calls returning a reference, and an item with a raw
+pointer is set aside before Swift sees it, as Swift expresses no `Need::RawPointer`, so other read
+and write dereference forms are internal diagnostics (`body/references.rs`).
 
 ## Operands
 

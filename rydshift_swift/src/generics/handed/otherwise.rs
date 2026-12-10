@@ -87,7 +87,9 @@ impl SwiftCodegen<'_> {
                 };
                 changed || params.iter().any(otherwise) || otherwise(output)
             }
-            Type::Reference { pointee, .. } | Type::Slice(pointee) => otherwise(pointee),
+            Type::Reference { pointee, .. }
+            | Type::RawPointer { pointee, .. }
+            | Type::Slice(pointee) => otherwise(pointee),
             Type::Array { element, .. } => otherwise(element),
             // A parameter a struct's own declaration takes as a function it holds in that form on
             // both sides, as it was built.

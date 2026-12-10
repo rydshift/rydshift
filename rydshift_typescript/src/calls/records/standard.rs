@@ -8,6 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::expressions::pointers::pointed_at;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::trait_records::TraitRecordMember;
 use super::super::super::runtime::types::RuntimeType;
@@ -29,6 +30,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if let Some(record) = self.proc_macro_record(member, &bound.trait_ref) {
             return Some(record);
+        }
+        if let Some(pointer) = pointed_at(&bound.trait_ref.self_ty, member) {
+            return self.pointer_record(member, pointer, span);
         }
         // A clone of a shared pointer shares its value, so the record takes none for it. One that
         // holds a trait object is its pair with the vtable, whose clone shares the value beside
@@ -130,6 +134,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)

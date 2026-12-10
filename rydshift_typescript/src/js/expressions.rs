@@ -423,6 +423,11 @@ impl<'a> Js<'a> {
         Expression::new_sequence_expression(SPAN, self.vec(expressions), self)
     }
 
+    /// `expression!`: what the type checker is told is not null, unchanged.
+    pub fn non_null(&self, expression: Expression<'a>) -> Expression<'a> {
+        Expression::new_ts_non_null_expression(SPAN, expression, self)
+    }
+
     pub fn as_type(&self, expression: Expression<'a>, ty: TSType<'a>) -> Expression<'a> {
         Expression::new_ts_as_expression(SPAN, expression, ty, self)
     }

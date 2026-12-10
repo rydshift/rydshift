@@ -116,6 +116,11 @@ pub enum Type {
         mutable: bool,
         pointee: Ty,
     },
+    /// `*const T` or `*mut T`: what a reference to the pointee is, or no value at all.
+    RawPointer {
+        mutable: bool,
+        pointee: Ty,
+    },
     Tuple(Tys),
     Array {
         element: Ty,

@@ -100,6 +100,15 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::Replace
             | MemFunction::Take
             | MemFunction::MaybeUninitUninit => {}
+            // The operations on raw pointers are `pointer_call`'s, which knows the call's type.
+            MemFunction::PointerNull
+            | MemFunction::PointerEq
+            | MemFunction::PointerAddressEq
+            | MemFunction::PointerIsNull
+            | MemFunction::PointerAsRef
+            | MemFunction::PointerCast
+            | MemFunction::PointerAddress
+            | MemFunction::CounterIntoRaw => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
             let Type::Reference { pointee, .. } = &argument.ty else {
@@ -139,7 +148,15 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::MaybeUninitNew
             | MemFunction::MaybeUninitUninit
             | MemFunction::Discriminant
-            | MemFunction::FunctionAddressEq => {
+            | MemFunction::FunctionAddressEq
+            | MemFunction::PointerNull
+            | MemFunction::PointerEq
+            | MemFunction::PointerAddressEq
+            | MemFunction::PointerIsNull
+            | MemFunction::PointerAsRef
+            | MemFunction::PointerCast
+            | MemFunction::PointerAddress
+            | MemFunction::CounterIntoRaw => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");
             }
         };

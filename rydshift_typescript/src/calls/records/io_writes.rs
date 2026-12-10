@@ -76,6 +76,7 @@ impl RuntimeWriter {
                 Self::of(pointee)
             }
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Std(..)
             | Type::Unit
             | Type::Never
@@ -118,6 +119,7 @@ impl RuntimeWriter {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)
@@ -134,6 +136,7 @@ impl RuntimeWriter {
                 Some(Self::CursorSlice)
             }
             Type::Reference { mutable: false, .. }
+            | Type::RawPointer { .. }
             | Type::Unit
             | Type::Never
             | Type::Bool

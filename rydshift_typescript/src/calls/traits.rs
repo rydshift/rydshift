@@ -325,6 +325,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     records
                         .push(self.runtime(RuntimeValue::of_int(*integer, self.program.integers)));
                 }
+                // An `AtomicPtr`'s `Debug` writes its pointer's address.
+                if member == TraitRecordMember::Debug
+                    && *std_type == StdType::Atomic
+                    && let Some(pointer @ Type::RawPointer { .. }) = arguments.first()
+                {
+                    records.extend(self.pointer_record(member, pointer, span));
+                }
                 if member == TraitRecordMember::Default
                     && matches!(std_type, StdType::HashMap | StdType::HashSet)
                 {
@@ -351,6 +358,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         .is_some_and(|argument| argument == &Type::Bool)
                 {
                     "DefaultBool"
+                } else if member == TraitRecordMember::Default
+                    && *std_type == StdType::Atomic
+                    && matches!(arguments.first(), Some(Type::RawPointer { .. }))
+                {
+                    "DefaultPtr"
                 } else if member == TraitRecordMember::Debug && *std_type == StdType::ControlFlow {
                     "DebugControlFlow"
                 } else if member == TraitRecordMember::Display
@@ -379,6 +391,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)

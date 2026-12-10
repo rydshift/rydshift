@@ -202,6 +202,7 @@ pub(crate) fn runtime_future_output(ty: &Type) -> Option<&Type> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Slice(_)
         | Type::Array { .. }
         | Type::Tuple(_)

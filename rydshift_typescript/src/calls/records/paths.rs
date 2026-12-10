@@ -43,6 +43,7 @@ fn side(ty: &Type) -> Option<Side> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -88,6 +89,7 @@ pub(crate) fn path_namespace(ty: &Type) -> Option<RuntimeValue> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

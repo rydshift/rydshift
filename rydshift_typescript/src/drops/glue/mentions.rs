@@ -48,6 +48,7 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Function { .. }
         | Type::TraitObject(_)
         | Type::Host(_) => false,
@@ -69,7 +70,9 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
                 found.push(ty.clone());
             }
         }
-        Type::Reference { pointee, .. } => collect_opaque(pointee, found),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            collect_opaque(pointee, found)
+        }
         Type::Slice(element) | Type::Array { element, .. } => collect_opaque(element, found),
         Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
             for part in parts {

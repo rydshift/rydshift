@@ -23,7 +23,9 @@ impl Type {
                     found.push(parameter.clone());
                 }
             }
-            Type::Reference { pointee, .. } => pointee.collect_parameters(found),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                pointee.collect_parameters(found)
+            }
             Type::Slice(element) | Type::Array { element, .. } => element.collect_parameters(found),
             Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
                 for part in parts {
@@ -330,7 +332,9 @@ impl Type {
     pub fn held_array_length(&self) -> Option<&ArrayLength> {
         match self {
             Type::Array { length, .. } => Some(length),
-            Type::Reference { pointee, .. } => pointee.held_array_length(),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                pointee.held_array_length()
+            }
             Type::Std(_, parts) | Type::Tuple(parts) => {
                 parts.iter().find_map(Type::held_array_length)
             }
@@ -394,6 +398,7 @@ impl Type {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

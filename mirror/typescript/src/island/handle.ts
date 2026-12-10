@@ -1,3 +1,4 @@
+import { Placed } from "../lang/address.ts";
 import { call, collected, type Island } from "./island.ts";
 import { readU64, type Wire, writeU64 } from "./wire.ts";
 
@@ -6,8 +7,14 @@ import { readU64, type Wire, writeU64 } from "./wire.ts";
  * as the island's pointers. The program holds the value as it holds any other; the island drops
  * it when the program lets go.
  */
-export class Handle {
-	constructor(public address: bigint) {}
+export class Handle extends Placed {
+	constructor(public address: bigint) {
+		super();
+	}
+
+	get extent(): undefined {
+		return undefined;
+	}
 }
 
 /** A value that stays in the island, which crosses as the address it is held by. */
@@ -23,11 +30,13 @@ export const handle: Wire<Handle> = {
  * that pointer's metadata, each as wide as the island's pointers: the length of the slice or text
  * the value ends in, or the vtable of the trait object it ends in.
  */
-export class WideHandle {
+export class WideHandle extends Placed {
 	constructor(
 		public address: bigint,
 		public extent: bigint,
-	) {}
+	) {
+		super();
+	}
 }
 
 /** A value that stays in the island whose size only a pointer knows, which crosses as its address and metadata. */

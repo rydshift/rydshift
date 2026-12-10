@@ -230,6 +230,7 @@ impl<'ir> Lowering<'ir, '_> {
                     | Type::Parameter(_)
                     | Type::Projection { .. }
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Array { .. }
                     | Type::Slice(_)
                     | Type::Function { .. }

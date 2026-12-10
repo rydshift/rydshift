@@ -251,6 +251,7 @@ fn held_future(ty: &Type, value: SwiftExpression) -> Option<SwiftExpression> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -289,6 +290,7 @@ fn future_place(ty: &Type, value: SwiftExpression) -> SwiftExpression {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -312,6 +314,7 @@ fn pointer_holds(pointer: &Type) -> bool {
         } => !mutable_reference_is_object(pointee),
         Type::Std(StdType::Box | StdType::Rc, _) => true,
         Type::Reference { mutable: false, .. }
+        | Type::RawPointer { .. }
         | Type::Unit
         | Type::Never
         | Type::Bool

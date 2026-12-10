@@ -204,6 +204,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }

@@ -221,6 +221,7 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             Some(
                 Type::Unit
+                | Type::RawPointer { .. }
                 | Type::Never
                 | Type::Bool
                 | Type::Char

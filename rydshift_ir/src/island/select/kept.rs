@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use super::super::classification::refusals::CannotCross;
 use super::super::classification::{Classification, Owner};
 use super::{Rejection, follow};
+use crate::need::Need;
 use crate::symbol::{SymbolId, SymbolTable};
 
 /// The impls of traits for the types of `opaque` that translated code does not see, and what
@@ -116,4 +117,36 @@ pub(super) fn representation_rejections(
         }
     }
     rejections
+}
+
+/// Sets aside each type that holds a raw pointer once a set-aside item reaches its
+/// representation: a pointer into the island's memory points at nothing translated code has, so
+/// the values of such a type stay in the island, and translated code holds them by handles.
+pub(super) fn keep_pointing(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
+    let reached = |adt: &SymbolId| {
+        classification
+            .representations
+            .get(adt)
+            .is_some_and(|owners| {
+                owners.keys().any(|owner| match owner {
+                    Owner::Item(item) => set_aside.contains(item),
+                    Owner::Module(_) => false,
+                })
+            })
+    };
+    let kept: Vec<SymbolId> = classification
+        .needs
+        .iter()
+        .filter_map(|item| match item.owner {
+            Owner::Item(adt) => item
+                .sites
+                .iter()
+                .any(|site| site.need == Need::RawPointer)
+                .then_some(adt),
+            Owner::Module(_) => None,
+        })
+        .filter(|adt| matches!(classification.handles.get(adt), Some(Ok(_))))
+        .filter(|adt| !set_aside.contains(adt) && reached(adt))
+        .collect();
+    set_aside.extend(kept);
 }

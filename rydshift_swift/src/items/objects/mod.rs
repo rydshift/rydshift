@@ -353,7 +353,9 @@ fn object_protocol(name: &str) -> String {
 pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
     match ty {
         Type::TraitObject(object) => Some(object),
-        Type::Reference { pointee, .. } => object_behind(pointee),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            object_behind(pointee)
+        }
         Type::Std(
             StdType::Box
             | StdType::Pin

@@ -6,7 +6,6 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::tried::standard_projection;
@@ -117,10 +116,10 @@ impl<'tcx> Resolver<'tcx> {
                 mutable: mutability.is_mut(),
                 pointee: IrTy::new(self.resolve_type(*pointee, span)),
             },
-            TyKind::RawPtr(..) => {
-                self.need(span, Need::RawPointer);
-                Type::Never
-            }
+            TyKind::RawPtr(pointee, mutability) => Type::RawPointer {
+                mutable: mutability.is_mut(),
+                pointee: IrTy::new(self.resolve_type(*pointee, span)),
+            },
             TyKind::Tuple(fields) if fields.is_empty() => Type::Unit,
             TyKind::Tuple(fields) => Type::Tuple(
                 fields

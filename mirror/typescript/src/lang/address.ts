@@ -14,3 +14,13 @@ export function address(object: object): bigint {
 	addresses.set(object, given);
 	return given;
 }
+
+/**
+ * A value with an address of its own outside the program's objects: one an island keeps, at the
+ * island's address of it, with the metadata a pointer to it carries where only that knows its
+ * size, which a sized value's has none of.
+ */
+export abstract class Placed {
+	abstract readonly address: bigint;
+	abstract readonly extent: bigint | undefined;
+}

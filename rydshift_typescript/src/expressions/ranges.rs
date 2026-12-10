@@ -33,6 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_)

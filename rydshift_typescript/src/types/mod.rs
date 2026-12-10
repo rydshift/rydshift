@@ -79,6 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Function { .. }
@@ -173,6 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -346,6 +348,20 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A shared reference, or a mutable reference to an object, is represented by its value.
             Type::Reference { pointee, .. } => self.compile_type(pointee),
+            // A raw pointer is the reference it was made of, or null.
+            // Erased to `*const ()`, a pointer holds whatever object it was made of.
+            Type::RawPointer { pointee, .. } if matches!(pointee.as_ref(), Type::Unit) => {
+                js.ty_unknown()
+            }
+            // Either pointer is what a `&mut` is: a value held by value is the place it is in,
+            // which later writes reach.
+            Type::RawPointer { pointee, .. } => js.ty_union(vec![
+                self.compile_type(&Type::Reference {
+                    mutable: true,
+                    pointee: pointee.clone(),
+                }),
+                js.ty_null(),
+            ]),
             Type::Tuple(fields) => js.ty_tuple(
                 fields
                     .iter()

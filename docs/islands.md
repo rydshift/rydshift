@@ -244,6 +244,8 @@ such a value without running in the island. Within the declaring crate, whatever
 its variants apart is set aside with it (`representations`), and so is such code of a crate that
 links it, which reaches only the fields Rust lets it: the program's one island compiles each
 crate's set-aside code beside the crates it links, and a handle is an address any of them reads.
+A type that holds a raw pointer stays in the island once set-aside code reaches its
+representation, since what the pointer points at is in the island's memory (`keep_pointing`).
 What reaches them and cannot be set aside or be an island function, such as a generic function
 taken as a value, is refused there, and code of a module that reaches them where it is resolved
 (`reject_linked_fields`). A value the island keeps that is found inside a value lent behind a shared reference, as syn's

@@ -91,6 +91,7 @@ runtime_names! {
         ToUppercase => "ToUppercase",
         Vec => "Vec",
         Mem => "Mem",
+        Ptr => "Ptr",
         Cmp => "Cmp",
         Some => "some",
         Ok => "ok",

@@ -92,7 +92,9 @@ impl SwiftCodegen<'_> {
             return Some(pointer);
         }
         Some(match ty {
-            Type::Reference { .. } => return self.reference_witness(witnessed, ty, proof, span),
+            Type::Reference { .. } | Type::RawPointer { .. } => {
+                return self.reference_witness(witnessed, ty, proof, span);
+            }
             Type::Int(_) if witnessed == Witnessed::Hasher => return absent(),
             Type::Int(int) => SwiftType::Named {
                 path: vec![MODULE.to_owned(), Runtime::Integer.as_str().to_owned()],

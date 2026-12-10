@@ -33,6 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .is_some(),
             Type::Str
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)

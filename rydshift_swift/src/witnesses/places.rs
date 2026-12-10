@@ -411,6 +411,7 @@ impl SwiftCodegen<'_> {
                 }
             }
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char

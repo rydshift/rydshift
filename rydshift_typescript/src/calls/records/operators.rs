@@ -250,6 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Never
             | Type::Char
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

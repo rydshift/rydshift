@@ -9,7 +9,12 @@ use super::symbol::SpanId;
     serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
 )]
 pub enum Need {
+    /// Raw pointers that point at a whole value, made from references, compared, hashed, cast
+    /// and read back as references.
     RawPointer,
+    /// Memory reached through a raw pointer otherwise: arithmetic, a pointer made from an
+    /// integer, and the reads, writes and copies of `core::ptr` and of a pointer's methods.
+    PointerMemory,
     Union,
     ForeignItem,
     LayoutQuery,
@@ -127,6 +132,7 @@ impl Need {
     pub fn plural(self) -> &'static str {
         match self {
             Need::RawPointer => "raw pointers",
+            Need::PointerMemory => "memory accesses through raw pointers",
             Need::Union => "unions",
             Need::ForeignItem => "foreign items",
             Need::LayoutQuery => "memory layout queries",
@@ -154,9 +160,9 @@ impl Need {
 
     /// The need of having a value of the standard type at `path`, when it has one.
     pub fn of_std_type(path: &str) -> Option<Need> {
-        // A `NonNull` is a raw pointer that is never null.
+        // A `NonNull` is a raw pointer no back end holds as one: what it does reaches memory.
         if path == "core::ptr::non_null::NonNull" {
-            return Some(Need::RawPointer);
+            return Some(Need::PointerMemory);
         }
         is_thread_type(path).then_some(Need::Threads)
     }
@@ -198,7 +204,7 @@ mod tests {
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
         assert_eq!(
             Need::of_std_type("core::ptr::non_null::NonNull"),
-            Some(Need::RawPointer)
+            Some(Need::PointerMemory)
         );
         // A function of another crate is not the standard one its name starts like.
         assert_eq!(Need::of_std_function("codec::transmute_bytes"), None);

@@ -212,6 +212,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { mutable: true, .. }
+            | Type::RawPointer { .. }
             | Type::Function { .. }
             | Type::TraitObject(_)
             | Type::Host(_) => self.uncrossed(

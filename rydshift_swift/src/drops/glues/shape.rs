@@ -26,6 +26,7 @@ pub(crate) fn glue_shape(ty: &Type) -> (Type, Vec<Type>, Vec<GenericParamId>) {
             Type::Host(_)
             | Type::Parameter(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

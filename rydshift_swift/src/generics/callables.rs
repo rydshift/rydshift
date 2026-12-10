@@ -295,7 +295,9 @@ impl SwiftCodegen<'_> {
                 .and_then(|held| self.callable_signature(held)),
             // Rust represents a borrow of a callable as another callable. Swift likewise passes
             // the closure value, so library adapters need the pointee's signature.
-            Type::Reference { pointee, .. } => self.callable_signature(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                self.callable_signature(pointee)
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -321,7 +323,9 @@ impl SwiftCodegen<'_> {
         match ty {
             Type::Function { caller, .. } => caller.tracks(),
             Type::Parameter(param) => self.located_erased(param),
-            Type::Reference { pointee, .. } => self.takes_locations(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                self.takes_locations(pointee)
+            }
             Type::Std(StdType::Box, held) => {
                 held.first().is_some_and(|held| self.takes_locations(held))
             }
@@ -366,6 +370,7 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

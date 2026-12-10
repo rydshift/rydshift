@@ -1097,6 +1097,22 @@ internal: rydshift: an option or result accumulation without its payload's accum
 internal: rydshift: an unwitnessed bound `{trait_id:?}` reached witness generation
 internal: rydshift: memory wrapper without a value
 internal: rydshift: `ptr::fn_addr_eq` without two function pointers
+internal: rydshift: a pointer cast of no pointer
+internal: rydshift: a raw pointer cast as no pointer or integer
+internal: rydshift: a cast between raw pointers to different types was not classified as reaching memory; this is a bug in rydshift
+internal: rydshift: `into_raw` without its pointer
+internal: rydshift: `as_ref` without its pointer
+internal: rydshift: `is_null` without its pointer
+internal: rydshift: a pointer cast without its pointer
+internal: rydshift: `addr` without its pointer
+internal: rydshift: `ptr::eq` without two pointers
+internal: rydshift: `ptr::addr_eq` without two pointers
+internal: rydshift: this is not an operation on a raw pointer
+internal: rydshift: the record of a pointer of no pointer type
+internal: rydshift: a raw pointer made of no reference
+internal: rydshift: no layout of what a raw pointer read here points at
+internal: rydshift: a raw pointer read without the layout of what it points at
+internal: rydshift: a raw pointer came to the Swift back end, which sets aside what has one; this is a bug in rydshift
 internal: rydshift: a method every impl tracks, as a value without where it is called
 internal: rydshift: a trait object of a trait with a generic associated type, which rustc rejects
 internal: rydshift: the closure `{ty}` is not a closure where it is made

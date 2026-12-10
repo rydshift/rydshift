@@ -20,12 +20,14 @@ pub(super) mod numeric;
 mod operands;
 mod path_conversions;
 mod places;
+pub(crate) mod pointers;
 pub(crate) mod program_callables;
 pub(crate) mod properties;
 mod provided;
 mod ranges;
 mod trait_calls;
 mod tries;
+mod try_casts;
 mod values;
 
 use oxc_ast::ast::Expression as JsExpression;

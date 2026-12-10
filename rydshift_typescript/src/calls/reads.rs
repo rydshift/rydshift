@@ -199,6 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // A box is the value it holds.
             Type::Std(StdType::Box, arguments) => self.reader_hint(arguments.first()?),
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Std(..)
             | Type::Unit
             | Type::Never

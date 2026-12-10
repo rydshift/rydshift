@@ -305,7 +305,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::MaybeUninitNew
                 | MemFunction::MaybeUninitUninit
                 | MemFunction::Discriminant
-                | MemFunction::FunctionAddressEq,
+                | MemFunction::FunctionAddressEq
+                | MemFunction::PointerNull
+                | MemFunction::PointerEq
+                | MemFunction::PointerAddressEq
+                | MemFunction::PointerIsNull
+                | MemFunction::PointerAsRef
+                | MemFunction::PointerCast
+                | MemFunction::PointerAddress
+                | MemFunction::CounterIntoRaw,
             ) => Vec::new(),
             StdItem::Range(
                 RangeFunction::Inclusive

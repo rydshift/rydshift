@@ -231,6 +231,11 @@ impl<'ir> Lowering<'ir, '_> {
             // Swift's function representation does not distinguish whether calling it requires
             // an unsafe block in Rust.
             CoercionKind::UnsafeFunctionPointer => self.value(operand, out),
+            // Swift expresses no raw pointer: an item that has one is set aside for the island.
+            CoercionKind::ReferencePointer { .. } | CoercionKind::PointerReference { .. } => {
+                self.module.raw_pointer(Some(span));
+                None
+            }
             // A function pointer is handed as the function it holds.
             CoercionKind::PointerFunction => Some(self.value(operand, out)?.member("function")),
             // Stable Rust unsizes an array to a slice and a value to a trait object, each above,

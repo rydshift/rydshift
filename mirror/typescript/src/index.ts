@@ -80,6 +80,7 @@ export {
 } from "./io/index.ts";
 export type { BorrowedBufType, BorrowedCursorType, BufReaderType, BufWriterType, CursorType, IntoInnerErrorType, IoChainType, IoEmptyType, IoRepeatType, IoSinkType, IoTakeType, LineWriterType, SeekFromType, WriterPanickedType } from "./io/index.ts";
 export { Mem } from "./mem/index.ts";
+export { Ptr } from "./ptr/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { UnsafeCell } from "./cell/unsafe-cell/index.ts";
 export { Discriminant } from "./mem/discriminant/index.ts";

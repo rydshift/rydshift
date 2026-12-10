@@ -197,6 +197,7 @@ impl<'a> TsCodegen<'_, 'a> {
             BindingRead::Mutable => match &declared.ty {
                 Type::Reference { pointee, .. } => place.borrow_mut(self, pointee),
                 Type::Unit
+                | Type::RawPointer { .. }
                 | Type::Never
                 | Type::Bool
                 | Type::Char

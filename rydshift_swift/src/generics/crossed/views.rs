@@ -35,7 +35,7 @@ pub(crate) enum Remade {
 /// elements an `AsRef<[T]>` of the iterator gives are.
 fn element_of(item: &Type) -> &Type {
     match item {
-        Type::Reference { pointee, .. } => pointee.as_ref(),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => pointee.as_ref(),
         Type::Parameter(_)
         | Type::Unit
         | Type::Never

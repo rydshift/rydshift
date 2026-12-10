@@ -159,6 +159,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -220,7 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),
-            Type::Reference { .. } | Type::Function { .. } => true,
+            Type::Reference { .. } | Type::RawPointer { .. } | Type::Function { .. } => true,
             Type::Std(StdType::Option | StdType::Result, arguments) => arguments
                 .iter()
                 .all(|argument| self.identity_clone(argument)),
@@ -266,6 +267,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Function { .. }
             | Type::Std(
                 StdType::Ordering

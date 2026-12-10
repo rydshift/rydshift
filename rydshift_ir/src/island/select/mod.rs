@@ -20,7 +20,7 @@ use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
 use choose::choose;
-use kept::{internal_methods, visible_types};
+use kept::{internal_methods, keep_pointing, visible_types};
 use promote::{instantiated, island_callers_refused, promote_callers, row_callers};
 use report::{Refused, reported};
 use shared::{share_state, shared_state};
@@ -266,12 +266,14 @@ pub fn select(
     // A type that is set aside keeps its values in the island when there is one, and
     // translated code holds them by handles: whatever reaches the representation of one is
     // set aside with it. A static that holds state, once island code names it, takes what
-    // names it to the island, and that may reach the representation of another such type.
+    // names it to the island, and that may reach the representation of another such type. So
+    // may a type that holds a raw pointer, once island code reaches its representation.
     let mut opaque: BTreeSet<SymbolId> = BTreeSet::new();
     if matches!(capabilities.islands, IslandSupport::Enabled(_)) {
         loop {
             let before = selection.set_aside.len();
             share_state(classification, &mut selection.set_aside);
+            keep_pointing(classification, &mut selection.set_aside);
             opaque = classification
                 .handles
                 .iter()

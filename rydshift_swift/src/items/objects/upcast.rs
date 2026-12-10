@@ -81,6 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Type::Reference { mutable: false, .. } => Some(Pointer::Shared),
                 Type::Reference { mutable: true, .. } => Some(Pointer::Mutable),
                 Type::Unit
+                | Type::RawPointer { .. }
                 | Type::Never
                 | Type::Bool
                 | Type::Char
@@ -211,7 +212,9 @@ impl<'ir> Lowering<'ir, '_> {
 /// Whether `ty` is a function's object behind a reference, a box or a pin.
 fn function_behind(ty: &Type) -> bool {
     match unpinned(ty) {
-        Type::Reference { pointee, .. } => matches!(**pointee, Type::Function { .. }),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            matches!(**pointee, Type::Function { .. })
+        }
         Type::Std(StdType::Box, held) => matches!(held.first(), Some(Type::Function { .. })),
         Type::Function { .. } => true,
         Type::Unit

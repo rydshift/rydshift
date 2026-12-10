@@ -71,6 +71,7 @@ impl Lowering<'_, '_> {
                 | Type::Parameter(_)
                 | Type::Projection { .. }
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)
@@ -90,6 +91,7 @@ impl Lowering<'_, '_> {
             // A tree's copy drops what it drops crossed back, as the tree would.
             Type::Std(StdType::BTreeEntry(_), parts) => (parts.get(1), LentBy::BothWays),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char

@@ -290,10 +290,15 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             }
             source => source,
         };
-        // The standard library's `fmt::Pointer` writes where a value is in memory, which no
-        // value of the translated program has.
+        // The standard library's `fmt::Pointer` writes where a value is in memory: a reference's
+        // and a raw pointer's is the address the program gives what it points at, and no other
+        // value of the translated program has one.
         if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
             && matches!(source, ProofSource::Standard | ProofSource::Builtin)
+            && !matches!(
+                trait_ref.self_ty,
+                Type::Reference { .. } | Type::RawPointer { .. }
+            )
         {
             self.resolver.error(
                 span,

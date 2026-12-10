@@ -558,6 +558,7 @@ pub mod poll_values;
 pub mod projected_fields;
 pub mod proven_patterns;
 pub mod radix_formatting;
+pub mod raw_pointers;
 pub mod reference_rebinding;
 pub mod size_hints;
 pub mod slice_chunks_exact_mut;

@@ -448,6 +448,7 @@ impl Lowering<'_, '_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Array { .. }
             | Type::Std(..)

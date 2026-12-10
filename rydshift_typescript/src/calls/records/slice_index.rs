@@ -155,6 +155,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Function { .. }

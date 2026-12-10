@@ -12,6 +12,7 @@
 //! method that calls it.
 
 use std::fmt::Display;
+use std::ptr::NonNull;
 
 use fixtures_islands_handle_dependency::{
     Bag, Failure, IslandValue, Lettered, Listed, Marked, Plain, Sack, Style, fill, first_letter,
@@ -39,7 +40,7 @@ fn listing(listed: &Listed<IslandValue, Bag>) -> String {
 /// Builds a value the dependency's island keeps, from this crate's own island code.
 fn marked(label: &str, count: u32) -> Marked {
     Marked {
-        pointer: std::ptr::null(),
+        pointer: NonNull::dangling(),
         label: label.to_owned(),
         count,
     }
@@ -54,7 +55,7 @@ fn marked_label(marked: &mut Marked) -> String {
 /// Matches it, in this crate's island.
 fn counted(marked: &Marked) -> bool {
     let Marked { pointer, count, .. } = marked;
-    pointer.is_null() && *count > 2
+    *pointer == NonNull::dangling() && *count > 2
 }
 
 /// Generic, and taken as a value: an island function, its type parameter standing for the

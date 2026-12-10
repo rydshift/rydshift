@@ -6,17 +6,17 @@
 use testground_islands::island_crates::{next_ticket, tickets_handed_out};
 
 fn take_ticket() -> u32 {
-    let _ = std::ptr::null::<u8>();
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
     next_ticket()
 }
 
 fn two_tickets() -> (u32, u32) {
-    let _ = std::ptr::null::<u8>();
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
     (next_ticket(), next_ticket())
 }
 
 fn handed_out() -> u32 {
-    let _ = std::ptr::null::<u8>();
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
     tickets_handed_out()
 }
 

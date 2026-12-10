@@ -94,6 +94,7 @@ impl SwiftCodegen<'_> {
                     | Type::Int(_)
                     | Type::Float(_)
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Slice(_)
                     | Type::Array { .. }
                     | Type::Tuple(_)
@@ -195,6 +196,7 @@ fn object_item(ty: &Type) -> Option<Type> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

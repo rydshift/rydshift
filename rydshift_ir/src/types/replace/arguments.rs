@@ -45,6 +45,17 @@ impl Type {
                         pointee: Ty::new(new_pointee),
                     })
             }
+            Type::RawPointer { mutable, pointee } => {
+                if !pointee.flags().has_any_param() {
+                    return None;
+                }
+                pointee
+                    .try_with_arguments(replace)
+                    .map(|new_pointee| Type::RawPointer {
+                        mutable: *mutable,
+                        pointee: Ty::new(new_pointee),
+                    })
+            }
             Type::Tuple(parts) => {
                 if !parts.flags().has_any_param() {
                     return None;

@@ -76,6 +76,7 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Function { .. }
@@ -100,6 +101,7 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
     let (borrowed, mutable, held) = match ty {
         Type::Reference { mutable, pointee } => (true, *mutable, pointee.as_ref()),
         Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Bool
         | Type::Char
@@ -174,6 +176,7 @@ pub(super) fn from_iterator_item(ty: &Type, element: &Type) -> Option<StdItem> {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Function { .. }
@@ -191,6 +194,7 @@ pub(super) fn from_iterator_item(ty: &Type, element: &Type) -> Option<StdItem> {
         }
         Type::Unit => IterFunction::CollectUnit,
         Type::Never
+        | Type::RawPointer { .. }
         | Type::Bool
         | Type::Char
         | Type::Str
@@ -245,6 +249,7 @@ pub(super) fn fallible_collect_item(option: bool, gathered: &Type) -> Option<Std
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

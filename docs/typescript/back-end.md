@@ -115,6 +115,34 @@ operations, including an object such as `PeekMut` that also acts as a reference 
 An associated type fixed to a slice is resolved before that representation choice, so its mutable
 reference is an array-or-slice view instead of a reference to an owned array.
 
+## Raw pointers
+
+A raw pointer of either mutability is what a `&mut` of what it points at is, or `null`: for a
+value TypeScript holds by value, the `Ref<T>` of its place, and for an object, the object.
+`&raw` and the coercion of a reference become a `ReferencePointer` coercion of the borrow, which
+makes the `Ref` of the place borrowed, so a write to it later is read through the pointer, as in
+Rust; one made of a shared reference that borrows no place here, or of a local Rust never writes,
+is `Ptr.fixed` of the value, as a write to that place would leave the pointer dangling. A
+dereference is a `PointerReference` coercion, which reads the `Ref` where a `&` is the value
+(`expressions/pointers.rs`). Where the driver marks the borrowed place as given a new value whole
+while the pointer may live (`Replaced`), a pointer to an object, or to a part of a place replaced
+whole, would keep the old value, and is refused at its span. An address is the runtime's
+`Ptr.address`: an object's, given once from a counter and kept in a `WeakMap`, or 0 for null. A
+value an island keeps is its handle, a `Placed`, whose address is the island's, so two handles of
+the same value are the same pointer; a wide one is compared, ordered and hashed by the metadata it
+carries after the address, as Rust's wide pointers are. A pointer to a trait object has its data's
+address, and is compared and hashed by its vtable too.
+Reading the address of a pointer to a value held by value has no form and is refused at its span;
+an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
+aside.
+
+A dereference the IR checks is `Ptr.referenced`, `Ptr.dereferenced` or, handed the pointee's
+layout, `Ptr.dereferencedSized`, each aborting on null through `panicNounwind` with Rust's
+message; one it does not check is the pointer asserted non-null, which costs nothing. A pointer
+erased to `*const ()` is typed `unknown`, the object it was made of, and a cast back asserts the
+pointer type. The pointer records are functions of the pointer type, `Ptr.ThinHash<T>()`, so what
+they are handed is typed by it.
+
 ## Patterns and callables
 
 Web bindings represent a Rust `char` as a JavaScript string and validate that a platform result

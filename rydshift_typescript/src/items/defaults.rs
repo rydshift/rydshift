@@ -263,6 +263,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Function { .. }
             | Type::Std(
                 StdType::String
@@ -482,6 +483,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Never
             | Type::Int(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

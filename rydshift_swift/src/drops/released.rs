@@ -74,6 +74,7 @@ impl SwiftCodegen<'_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_) => false,

@@ -2,10 +2,11 @@
 // through another item, are reported, and the rest of the crate is translated.
 
 pub fn pointed() -> u32 {
-    let value = 1_u32;
-    let pointer: *const u32 = &value;
-    // SAFETY: `pointer` points at `value`, which lives until the end of the function.
-    unsafe { *pointer }
+    let values = [1_u32, 2];
+    let pointer: *const u32 = &values[0];
+    // SAFETY: `pointer` points at the first of two values, which live until the end of the
+    // function, and one past it is the second.
+    unsafe { *pointer.add(1) }
 }
 
 pub fn calls_pointed() -> u32 {
@@ -20,10 +21,11 @@ pub fn nests_pointed() -> u32 {
 }
 
 pub fn unreached() -> u32 {
-    let value = 2_u32;
-    let pointer: *const u32 = &value;
-    // SAFETY: `pointer` points at `value`, which lives until the end of the function.
-    unsafe { *pointer }
+    let values = [2_u32, 3];
+    let pointer: *const u32 = &values[0];
+    // SAFETY: `pointer` points at the first of two values, which live until the end of the
+    // function, and one past it is the second.
+    unsafe { *pointer.add(1) }
 }
 
 pub fn fine() -> u32 {

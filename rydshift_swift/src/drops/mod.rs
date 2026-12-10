@@ -132,6 +132,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_) => Glue::Nothing,
             // What conforms for a value names an argument of a structure of the platform's, which
             // holds none of Rust's.
@@ -398,6 +399,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::TraitObject(_)
             | Type::Host(_) => return self.no_glue(span),

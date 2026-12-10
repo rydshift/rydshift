@@ -31,7 +31,9 @@ pub(crate) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
                 collect_projections(argument, output);
             }
         }
-        Type::Reference { pointee, .. } | Type::Slice(pointee) => {
+        Type::Reference { pointee, .. }
+        | Type::RawPointer { pointee, .. }
+        | Type::Slice(pointee) => {
             collect_projections(pointee, output);
         }
         Type::Tuple(fields) | Type::Adt(_, fields, _) | Type::Std(_, fields) => {

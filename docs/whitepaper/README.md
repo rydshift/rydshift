@@ -126,9 +126,12 @@ oxc AST ── oxc_codegen ──► TypeScript, one module per Rust module
 
 ## 6. Non-goals
 
-- Translating `unsafe` code, raw pointers and FFI to JavaScript. They have no
-  exact JavaScript form; they are candidates for WebAssembly modules called from
-  the generated code.
+- Translating memory reached through a raw pointer, and FFI, to JavaScript:
+  pointer arithmetic, reading and writing raw memory, an integer made a pointer
+  and a cast that reads memory as another type. They have no exact JavaScript
+  form; they are candidates for WebAssembly modules called from the generated
+  code. A raw pointer at a whole value has one, and is translated as the
+  reference it was made of.
 - Lifetimes in the output. They are checked by `rustc` and erased.
 - Complete coverage of `std`. Coverage grows from what real code uses, and
   anything uncovered is rejected.

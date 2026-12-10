@@ -4,13 +4,14 @@
 //! translated around it.
 
 use std::fmt::Display;
+use std::ptr::NonNull;
 
-/// A failure, one variant of which holds a raw pointer: its values stay in the island.
+/// A failure, one variant of which holds a `NonNull`: its values stay in the island.
 pub enum Failure {
     Message(String),
     Coded { code: u32, detail: String },
     Missing,
-    At(*const u8),
+    At(NonNull<u8>),
 }
 
 impl Failure {
@@ -46,7 +47,7 @@ impl Failure {
             Failure::Message(text) => format!("message: {text}"),
             Failure::Coded { code, detail } => format!("code {code}: {detail}"),
             Failure::Missing => String::from("missing"),
-            Failure::At(place) => format!("at null {}", place.is_null()),
+            Failure::At(place) => format!("at dangling {}", *place == NonNull::dangling()),
         }
     }
 }
@@ -66,5 +67,5 @@ pub fn main() {
     println!("{}", Failure::missing([1, 2]).describe());
     println!("{}", first_failure(&["first", "second"]).describe());
     println!("{}", first_failure::<String>(&[]).describe());
-    println!("{}", Failure::At(std::ptr::null()).describe());
+    println!("{}", Failure::At(NonNull::dangling()).describe());
 }

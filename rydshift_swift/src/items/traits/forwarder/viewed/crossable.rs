@@ -155,6 +155,7 @@ fn fixed_by(ty: &Type, trait_item: &Trait, bound: &TraitRef) -> Type {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

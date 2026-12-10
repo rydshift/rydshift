@@ -201,6 +201,7 @@ impl Lowering<'_, '_> {
                 | Type::Never
                 | Type::Str
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)

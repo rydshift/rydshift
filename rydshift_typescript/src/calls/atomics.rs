@@ -28,12 +28,25 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             values.push(self.runtime(Value::of_int(*integer, self.program.integers)));
         }
-        let member = if matches!(function, AtomicFunction::Method(AtomicMethod::New))
+        let new = matches!(function, AtomicFunction::Method(AtomicMethod::New));
+        let member = if new
             && arguments
                 .first()
                 .is_some_and(|argument| argument.ty == Type::Bool)
         {
             AtomicMember::NewBool
+        } else if new
+            && let Some(Expression {
+                ty: Type::RawPointer { pointee, .. },
+                span,
+                ..
+            }) = arguments.first()
+        {
+            // Its compare-exchange compares the objects pointers are, which is their addresses.
+            if self.addressed(pointee, *span).is_none() {
+                return self.js.undefined();
+            }
+            AtomicMember::NewPtr
         } else {
             member
         };

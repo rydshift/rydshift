@@ -133,6 +133,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Array { .. }
             | Type::Slice(_)
             | Type::Function { .. }
@@ -455,6 +456,7 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::Once, _) => RuntimeValue::Once,
         Type::Std(StdType::OnceState, _) => RuntimeValue::OnceState,
         Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

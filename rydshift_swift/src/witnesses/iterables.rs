@@ -143,6 +143,7 @@ impl SwiftCodegen<'_> {
                     | Type::Int(_)
                     | Type::Float(_)
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Tuple(_)
                     | Type::Array { .. }
                     | Type::Slice(_)
@@ -229,6 +230,7 @@ impl SwiftCodegen<'_> {
                 );
             }
             Type::Never
+            | Type::RawPointer { .. }
             | Type::Bool
             | Type::Char
             | Type::Str
@@ -435,6 +437,7 @@ impl SwiftCodegen<'_> {
                 | Type::Char
                 | Type::Str
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)
@@ -476,6 +479,7 @@ fn held_iterator(ty: &Type) -> &Type {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

@@ -257,6 +257,7 @@ fn owned_type(self_ty: &Type) -> Type {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Function { .. }

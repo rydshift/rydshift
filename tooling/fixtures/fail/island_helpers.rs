@@ -5,9 +5,9 @@
 
 /// Reachable from outside the crate, by whoever has a pointer to hand it.
 pub fn exported(pointer: *const u8) -> u8 {
-    //~^ ERROR rydshift: raw pointers need an island, and `exported` cannot be one: its parameter `pointer` is a `*const u8`
     // SAFETY: the caller says the byte is there.
     unsafe { pointer.read() }
+    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `exported` cannot be one: its parameter `pointer` is a `*const u8`
 }
 
 fn only_from_an_island(pointer: *const u8) -> u8 {

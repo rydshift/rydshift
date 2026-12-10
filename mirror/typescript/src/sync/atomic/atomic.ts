@@ -41,23 +41,56 @@ export function newAtomic<T extends Integer>(value: T, operations: IntegerNamesp
 	return new AtomicCell(value, operations);
 }
 
+/**
+ * What a value an atomic holds may be: an integer, a `bool`, or the raw pointer of an `AtomicPtr`,
+ * the object it points at or null.
+ */
+export type AtomicValue = Integer | boolean | object | null;
+
 /** What no `AtomicBool` has, which generated code never calls. */
-function absent(operation: string): never {
-	throw new Error(`rydshift: \`${operation}\` of an \`AtomicBool\`, which Rust has none of`);
+function absent(operation: string, atomic: string): never {
+	throw new Error(`rydshift: \`${operation}\` of an \`${atomic}\`, which Rust has none of`);
+}
+
+/** What an `AtomicPtr` does to the address it holds, which the compiler sets aside for an island. */
+function setAside(operation: string): never {
+	throw new Error(`rydshift: \`${operation}\` of an \`AtomicPtr\` was not set aside for an island; this is a bug in rydshift`);
 }
 
 const booleanOperations: AtomicOperations<boolean> = {
-	wrappingAdd: () => absent("fetch_add"),
-	wrappingSub: () => absent("fetch_sub"),
+	wrappingAdd: () => absent("fetch_add", "AtomicBool"),
+	wrappingSub: () => absent("fetch_sub", "AtomicBool"),
 	bitAnd: (left, right) => left && right,
 	bitOr: (left, right) => left || right,
 	bitXor: (left, right) => left !== right,
 	not: (value) => !value,
-	max: () => absent("fetch_max"),
-	min: () => absent("fetch_min"),
+	max: () => absent("fetch_max", "AtomicBool"),
+	min: () => absent("fetch_min", "AtomicBool"),
 };
 
 export function newAtomicBool(value: boolean): AtomicCell<boolean> { return new AtomicCell(value, booleanOperations); }
+
+/**
+ * An `AtomicPtr`'s operations: it swaps and compares its pointer. Its `fetch_*` change the address,
+ * which reaches memory, so translated code never calls them; Rust has no `fetch_max` or `fetch_min`.
+ */
+function pointerOperations<T>(): AtomicOperations<T> {
+	return {
+		wrappingAdd: () => setAside("fetch_ptr_add"),
+		wrappingSub: () => setAside("fetch_ptr_sub"),
+		bitAnd: () => setAside("fetch_and"),
+		bitOr: () => setAside("fetch_or"),
+		bitXor: () => setAside("fetch_xor"),
+		not: () => setAside("fetch_not"),
+		max: () => absent("fetch_max", "AtomicPtr"),
+		min: () => absent("fetch_min", "AtomicPtr"),
+	};
+}
+
+/** An `AtomicPtr` of the pointer `value`, compared by the object it points at. */
+export function newAtomicPtr<T extends object | null>(value: T): AtomicCell<T> {
+	return new AtomicCell(value, pointerOperations<T>());
+}
 
 // Rust's atomics track no caller: an ordering an operation cannot have panics in the library,
 // each at the arm of its own.
@@ -76,30 +109,30 @@ function checkFailure(ordering: AtomicOrdering, acqRel: Location, release: Locat
 	if (ordering === "Release") panic("there is no such thing as a release failure ordering", LITERAL, "report", release);
 }
 
-export function load<T extends Integer | boolean>(cell: AtomicCell<T>, ordering: AtomicOrdering): T {
+export function load<T extends AtomicValue>(cell: AtomicCell<T>, ordering: AtomicOrdering): T {
 	checkLoad(ordering);
 	return cell.value;
 }
 
-export function store<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, ordering: AtomicOrdering): undefined {
+export function store<T extends AtomicValue>(cell: AtomicCell<T>, value: T, ordering: AtomicOrdering): undefined {
 	checkStore(ordering);
 	cell.value = value;
 }
 
-export function swap<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
+export function swap<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
 	const previous = cell.value;
 	cell.value = value;
 	return previous;
 }
 
-function exchanged<T extends Integer | boolean>(cell: AtomicCell<T>, current: T, replacement: T): Result<T, T> {
+function exchanged<T extends AtomicValue>(cell: AtomicCell<T>, current: T, replacement: T): Result<T, T> {
 	if (cell.value !== current) return err(cell.value);
 	const previous = cell.value;
 	cell.value = replacement;
 	return ok(previous);
 }
 
-export function compareExchange<T extends Integer | boolean>(
+export function compareExchange<T extends AtomicValue>(
 	cell: AtomicCell<T>, current: T, replacement: T, _success: AtomicOrdering, failure: AtomicOrdering,
 ): Result<T, T> {
 	checkFailure(failure, stdAt(ATOMIC_ACQ_REL_FAILURE), stdAt(ATOMIC_RELEASE_FAILURE));
@@ -107,14 +140,14 @@ export function compareExchange<T extends Integer | boolean>(
 }
 
 /** `compare_exchange_weak`, which never fails spuriously here: one thread holds the atomic. */
-export function compareExchangeWeak<T extends Integer | boolean>(
+export function compareExchangeWeak<T extends AtomicValue>(
 	cell: AtomicCell<T>, current: T, replacement: T, _success: AtomicOrdering, failure: AtomicOrdering,
 ): Result<T, T> {
 	checkFailure(failure, stdAt(ATOMIC_ACQ_REL_WEAK_FAILURE), stdAt(ATOMIC_RELEASE_WEAK_FAILURE));
 	return exchanged(cell, current, replacement);
 }
 
-function modify<T extends Integer | boolean>(cell: AtomicCell<T>, change: (value: T) => T): T {
+function modify<T extends AtomicValue>(cell: AtomicCell<T>, change: (value: T) => T): T {
 	const previous = cell.value;
 	cell.value = change(previous);
 	return previous;
@@ -128,19 +161,19 @@ export function fetchSub<T extends Integer>(cell: AtomicCell<T>, value: T, _orde
 	return modify(cell, (held) => cell.operations.wrappingSub(held, value));
 }
 
-export function fetchAnd<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
+export function fetchAnd<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
 	return modify(cell, (held) => cell.operations.bitAnd(held, value));
 }
 
-export function fetchNand<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
+export function fetchNand<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
 	return modify(cell, (held) => cell.operations.not(cell.operations.bitAnd(held, value)));
 }
 
-export function fetchOr<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
+export function fetchOr<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
 	return modify(cell, (held) => cell.operations.bitOr(held, value));
 }
 
-export function fetchXor<T extends Integer | boolean>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
+export function fetchXor<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
 	return modify(cell, (held) => cell.operations.bitXor(held, value));
 }
 
@@ -156,7 +189,7 @@ export function fetchNot(cell: AtomicCell<boolean>, _ordering: AtomicOrdering): 
 	return modify(cell, (held) => cell.operations.not(held));
 }
 
-export function tryUpdate<T extends Integer | boolean>(
+export function tryUpdate<T extends AtomicValue>(
 	cell: AtomicCell<T>, _setOrder: AtomicOrdering, fetchOrder: AtomicOrdering,
 	change: (value: T) => T | null,
 ): Result<T, T> {
@@ -171,7 +204,7 @@ export function tryUpdate<T extends Integer | boolean>(
 
 export const fetchUpdate = tryUpdate;
 
-export function update<T extends Integer | boolean>(
+export function update<T extends AtomicValue>(
 	cell: AtomicCell<T>, _setOrder: AtomicOrdering, fetchOrder: AtomicOrdering,
 	change: (value: T) => T,
 ): T {
@@ -179,13 +212,13 @@ export function update<T extends Integer | boolean>(
 	return modify(cell, change);
 }
 
-export function getMut<T extends Integer | boolean>(cell: AtomicCell<T>): Ref<T> {
+export function getMut<T extends AtomicValue>(cell: AtomicCell<T>): Ref<T> {
 	return ref(() => cell.value, (value) => { cell.value = value; });
 }
 
-export function intoInner<T extends Integer | boolean>(cell: AtomicCell<T>): T { return cell.value; }
+export function intoInner<T extends AtomicValue>(cell: AtomicCell<T>): T { return cell.value; }
 
-export function DebugAtomic<T extends Integer | boolean>(inner: Debug<T>): Debug<AtomicCell<T>> {
+export function DebugAtomic<T extends AtomicValue>(inner: Debug<T>): Debug<AtomicCell<T>> {
 	return { fmt: (cell, formatter: Formatter) => inner.fmt(cell.value, formatter) };
 }
 
@@ -196,6 +229,11 @@ export function DefaultAtomic<T extends Integer>(operations: IntegerNamespace<T>
 
 export function DefaultAtomicBool(): Default<AtomicCell<boolean>> {
 	return { default: () => newAtomicBool(false) };
+}
+
+/** An `AtomicPtr`'s `Default`: a null pointer. */
+export function DefaultAtomicPtr<T extends object>(): Default<AtomicCell<T | null>> {
+	return { default: () => newAtomicPtr<T | null>(null) };
 }
 
 export function fence(ordering: AtomicOrdering): undefined {

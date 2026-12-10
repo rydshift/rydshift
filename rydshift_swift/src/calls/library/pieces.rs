@@ -60,6 +60,7 @@ pub(super) fn element(ty: &Type) -> Option<&Type> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Function { .. }
         | Type::TraitObject(_)

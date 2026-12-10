@@ -39,6 +39,7 @@ pub(super) fn placed_element(ty: &Type) -> Option<&Type> {
         | Type::Float(_)
         | Type::Parameter(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Projection { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
@@ -329,6 +330,7 @@ impl Lowering<'_, '_> {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Projection { .. }
             | Type::Slice(_)
             | Type::Function { .. }

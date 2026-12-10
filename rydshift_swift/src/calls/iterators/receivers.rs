@@ -74,6 +74,7 @@ impl<'ir> Lowering<'ir, '_> {
                 pointee,
             } => (false, pointee.as_ref()),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char

@@ -73,6 +73,7 @@ impl Type {
                     | Type::Parameter(_)
                     | Type::Projection { .. }
                     | Type::Reference { .. }
+                    | Type::RawPointer { .. }
                     | Type::Tuple(_)
                     | Type::Function { .. }
                     | Type::TraitObject(_)
@@ -102,6 +103,7 @@ impl Type {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Slice(_)
             | Type::Function { .. }

@@ -6,6 +6,7 @@ use rustc_middle::thir::{Expr, ExprKind, Thir};
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 use rustc_span::{DUMMY_SP, Span};
 use rydshift_ir::need::Need;
+use rydshift_ir::std_item::item::StdItem;
 
 use crate::resolve::paths::std_key;
 
@@ -61,4 +62,56 @@ pub(in crate::resolve) fn static_mut_place(
     };
     (tcx.static_mutability(*def_id) == Some(Mutability::Mut) && !tcx.is_foreign_item(*def_id))
         .then_some(*def_id)
+}
+
+/// The need of calling the standard function `function`, at `path`, for what it does through a
+/// raw pointer: one whose signature has a raw pointer reaches memory through it, unless it is an
+/// item the back ends know, as the operations on a pointer at a whole value are.
+pub(super) fn pointer_function_need(tcx: TyCtxt<'_>, function: DefId, path: &str) -> Option<Need> {
+    // An `AtomicPtr`'s `fetch_*` other than `fetch_update` changes the address it holds, under
+    // the name an integer atomic's has.
+    let arithmetic = path
+        .strip_prefix("core::sync::atomic::Atomic::")
+        .is_some_and(|method| method.starts_with("fetch_") && method != "fetch_update");
+    if !matches!(
+        tcx.crate_name(function.krate).as_str(),
+        "core" | "alloc" | "std"
+    ) || (StdItem::parse(path).is_some() && !arithmetic)
+    {
+        return None;
+    }
+    let signature = tcx.fn_sig(function).instantiate_identity().skip_binder();
+    signature
+        .inputs_and_output
+        .iter()
+        .any(|part| {
+            part.walk()
+                .filter_map(|inner| inner.as_type())
+                .any(|inner| inner.is_raw_ptr())
+        })
+        .then_some(Need::PointerMemory)
+}
+
+/// The need of a cast from `source` to `target` for what it does through a raw pointer: a pointer
+/// made of an integer or a function points at no value the program has, and one cast to point at
+/// another type reads its memory as that type. A pointer may be erased to `*const ()` and back,
+/// and one to a trait object made thin, where the object is of the type it is cast to.
+pub(super) fn pointer_cast_need<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    source: Ty<'tcx>,
+    target: Ty<'tcx>,
+) -> Option<Need> {
+    let (TyKind::RawPtr(target_pointee, _), source_kind) = (target.kind(), source.kind()) else {
+        return None;
+    };
+    let TyKind::RawPtr(source_pointee, _) = source_kind else {
+        return (!source.is_ref()).then_some(Need::PointerMemory);
+    };
+    let source_pointee = tcx.erase_and_anonymize_regions(*source_pointee);
+    let target_pointee = tcx.erase_and_anonymize_regions(*target_pointee);
+    let kept = source_pointee == target_pointee
+        || source_pointee.is_unit()
+        || target_pointee.is_unit()
+        || matches!(source_pointee.kind(), TyKind::Dynamic(..));
+    (!kept).then_some(Need::PointerMemory)
 }

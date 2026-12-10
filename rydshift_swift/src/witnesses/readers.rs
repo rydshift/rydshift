@@ -197,6 +197,7 @@ impl SwiftCodegen<'_> {
             }
             (
                 Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Std(..)
                 | Type::Unit
                 | Type::Never
@@ -276,6 +277,7 @@ impl SwiftCodegen<'_> {
                 runtime(Reading::BoxHint, vec![held(held_types, 0)?])
             }
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Std(..)
             | Type::Unit
             | Type::Never

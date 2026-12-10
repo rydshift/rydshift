@@ -23,6 +23,23 @@ pub enum MemFunction {
     Discriminant,
     /// `ptr::fn_addr_eq`: equality of the code addresses of two function pointers.
     FunctionAddressEq,
+    /// `ptr::null` and `ptr::null_mut`: a pointer at no value.
+    PointerNull,
+    /// `ptr::eq`: equality of two pointers, their addresses and what a wide one carries.
+    PointerEq,
+    /// `ptr::addr_eq`: equality of the addresses of two pointers alone.
+    PointerAddressEq,
+    /// A pointer's `is_null`.
+    PointerIsNull,
+    /// A pointer's `as_ref` and `as_mut`: a reference to the value, or none at a null pointer.
+    PointerAsRef,
+    /// A pointer's `cast`, `cast_mut` and `cast_const`: the same pointer as another type.
+    PointerCast,
+    /// A pointer's `addr` and `expose_provenance`: its address.
+    PointerAddress,
+    /// `Arc::into_raw` and `Rc::into_raw`: a pointer at the value, whose count is never
+    /// decremented.
+    CounterIntoRaw,
 }
 
 impl MemFunction {
@@ -35,6 +52,24 @@ impl MemFunction {
             "core::mem::forget" => Self::Forget,
             "core::mem::discriminant" => Self::Discriminant,
             "core::ptr::fn_addr_eq" => Self::FunctionAddressEq,
+            "core::ptr::null" | "core::ptr::null_mut" => Self::PointerNull,
+            "core::ptr::eq" => Self::PointerEq,
+            "core::ptr::addr_eq" => Self::PointerAddressEq,
+            "core::ptr::const_ptr::is_null" | "core::ptr::mut_ptr::is_null" => Self::PointerIsNull,
+            "core::ptr::const_ptr::as_ref"
+            | "core::ptr::mut_ptr::as_ref"
+            | "core::ptr::mut_ptr::as_mut" => Self::PointerAsRef,
+            "core::ptr::const_ptr::cast"
+            | "core::ptr::const_ptr::cast_mut"
+            | "core::ptr::mut_ptr::cast"
+            | "core::ptr::mut_ptr::cast_const" => Self::PointerCast,
+            "core::ptr::const_ptr::addr"
+            | "core::ptr::mut_ptr::addr"
+            | "core::ptr::const_ptr::expose_provenance"
+            | "core::ptr::mut_ptr::expose_provenance" => Self::PointerAddress,
+            "alloc::rcs::arc::Arc::into_raw" | "alloc::rcs::rc::Rc::into_raw" => {
+                Self::CounterIntoRaw
+            }
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
             "core::mem::maybe_uninit::MaybeUninit::new" => Self::MaybeUninitNew,

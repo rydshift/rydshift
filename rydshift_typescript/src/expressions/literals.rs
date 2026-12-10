@@ -91,6 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Int(_) => js.number(signed_number(*magnitude, *negative)),
                 Type::Float(_) => js.number(signed_number(*magnitude, *negative)),
                 Type::Unit
+                | Type::RawPointer { .. }
                 | Type::Never
                 | Type::Bool
                 | Type::Char

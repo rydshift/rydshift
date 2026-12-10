@@ -281,6 +281,7 @@ fn bind_projections(pattern: &Type, given: &Type, shown: &mut HashMap<Type, Type
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)

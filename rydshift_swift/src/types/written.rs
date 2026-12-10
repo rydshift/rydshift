@@ -419,6 +419,10 @@ impl SwiftCodegen<'_> {
                 function
             }
             Type::TraitObject(object) => self.trait_object_type(object, span)?,
+            Type::RawPointer { .. } => {
+                self.raw_pointer(span);
+                return None;
+            }
             // Every other standard type is an iterator or a type of the threads' above, which
             // each is once the driver resolves its type arguments.
             Type::Std(_, _) => {

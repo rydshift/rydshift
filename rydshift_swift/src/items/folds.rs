@@ -121,6 +121,7 @@ pub(super) fn fitted_fold(
                 | Type::Float(_)
                 | Type::Projection { .. }
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)

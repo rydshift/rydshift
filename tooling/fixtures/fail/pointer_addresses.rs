@@ -1,7 +1,7 @@
-// What the standard library's `fmt::Pointer` writes is the address of a value: JavaScript has no
-// address of any value, and a Swift value is copied wherever it goes, so no translated value has one.
+// What the standard library's `fmt::Pointer` writes of a box is the address of the allocation it
+// owns, and a translated box owns no allocation that has one.
 
-pub fn shown(value: &u8) -> String {
-    format!("{value:p}")
+pub fn shown(value: &Box<u8>) -> String {
+    format!("{:p}", *value)
     //~^ ERROR rydshift: the standard library's `fmt::Pointer` writes the address of a value
 }

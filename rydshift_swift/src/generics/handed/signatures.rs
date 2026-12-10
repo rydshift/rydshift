@@ -16,7 +16,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Box, held) => {
                 held.first().and_then(|inner| self.called_signature(inner))
             }
-            Type::Reference { pointee, .. } => self.called_signature(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                self.called_signature(pointee)
+            }
             Type::Unit
             | Type::Never
             | Type::Bool

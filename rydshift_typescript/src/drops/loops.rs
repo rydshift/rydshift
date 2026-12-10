@@ -204,6 +204,7 @@ fn hasher_state(ty: &Type) -> Option<(RuntimeValue, &Type)> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -250,6 +251,7 @@ fn payload_namespace(ty: &Type) -> Option<RuntimeValue> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -283,6 +285,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -307,6 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             ),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -366,6 +370,7 @@ fn lent_items(ty: &Type) -> Option<(RuntimeValue, &Type)> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Function { .. }
         | Type::TraitObject(_)
@@ -401,6 +406,7 @@ fn owned_items(ty: &Type) -> Option<OwnedItems> {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Slice(_)
         | Type::Function { .. }

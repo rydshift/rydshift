@@ -18,9 +18,10 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Web])
 }
 
-/// The needs TypeScript expresses: layout queries.
+/// The needs TypeScript expresses: layout queries, and raw pointers, each the reference it was
+/// made of or null.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::from([Need::LayoutQuery])
+    BTreeSet::from([Need::LayoutQuery, Need::RawPointer])
 }
 
 /// TypeScript has values, references, calls and rustc-composed layouts. Every other need is set

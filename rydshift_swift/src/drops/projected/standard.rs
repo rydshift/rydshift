@@ -86,7 +86,9 @@ fn deref_target(ty: &Type) -> Option<Type> {
     match ty {
         // A `CString` dereferences to the `CStr` it owns.
         Type::Std(StdType::CStr(CStrType::CString), _) => Some(c_str(CStrType::CStr)),
-        Type::Reference { pointee, .. } => Some((**pointee).clone()),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            Some((**pointee).clone())
+        }
         Type::Std(StdType::Vec, arguments) => arguments
             .first()
             .map(|element| Type::Slice(Ty::new(element.clone()))),
@@ -154,6 +156,7 @@ fn owned_type(proof: &Proof) -> Option<Type> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Function { .. }
@@ -199,6 +202,7 @@ fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Function { .. }
         | Type::TraitObject(_)
@@ -235,6 +239,7 @@ fn range_index(index: &Type) -> bool {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Array { .. }
         | Type::Slice(_)
         | Type::Function { .. }
@@ -262,6 +267,7 @@ fn hasher_type(ty: &Type) -> Option<Type> {
         | Type::Parameter(_)
         | Type::Projection { .. }
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

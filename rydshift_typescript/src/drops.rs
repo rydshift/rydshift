@@ -142,6 +142,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Host(_)
             | Type::TraitObject(_) => DropSupport::None,
         }

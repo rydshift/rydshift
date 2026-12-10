@@ -10,7 +10,9 @@ pub(super) fn generic_position(declared: &Type, erased: &[&GenericParamId]) -> b
     match declared {
         Type::Parameter(param) => !erased.contains(&param),
         Type::Projection { .. } => true,
-        Type::Reference { pointee, .. } => generic_position(pointee, erased),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            generic_position(pointee, erased)
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -34,7 +36,9 @@ pub(super) fn generic_position(declared: &Type, erased: &[&GenericParamId]) -> b
 pub(super) fn function_position(declared: &Type, erased: &[&GenericParamId]) -> bool {
     match declared {
         Type::Parameter(param) => erased.contains(&param),
-        Type::Reference { pointee, .. } => function_position(pointee, erased),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            function_position(pointee, erased)
+        }
         Type::Unit
         | Type::Never
         | Type::Bool

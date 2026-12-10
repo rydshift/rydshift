@@ -59,7 +59,9 @@ impl BodyFacts {
             Type::Std(_, arguments) => arguments.iter().for_each(|argument| self.note(argument)),
             Type::Tuple(fields) => fields.iter().for_each(|field| self.note(field)),
             Type::Array { element, .. } | Type::Slice(element) => self.note(element),
-            Type::Reference { pointee, .. } => self.note(pointee),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                self.note(pointee)
+            }
             Type::Host(host) => {
                 self.bound_host |= bound_host(host);
                 host.arguments()

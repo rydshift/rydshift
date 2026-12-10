@@ -99,6 +99,7 @@ impl SwiftCodegen<'_> {
                 Some(Runtime::BoxIoWrite.ty(vec![self.witness_type(held, span)?]))
             }
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Std(..)
             | Type::Unit
             | Type::Never
@@ -156,6 +157,7 @@ impl SwiftCodegen<'_> {
                 | Type::Int(_)
                 | Type::Float(_)
                 | Type::Reference { .. }
+                | Type::RawPointer { .. }
                 | Type::Tuple(_)
                 | Type::Array { .. }
                 | Type::Slice(_)
@@ -172,6 +174,7 @@ impl SwiftCodegen<'_> {
                 placed(Reading::BoxSlicePlace)
             }
             Type::Reference { mutable: false, .. }
+            | Type::RawPointer { .. }
             | Type::Unit
             | Type::Never
             | Type::Bool

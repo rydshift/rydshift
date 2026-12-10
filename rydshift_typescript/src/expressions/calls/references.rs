@@ -94,6 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Unit
             | Type::Never
             | Type::Bool

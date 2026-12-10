@@ -197,6 +197,7 @@ fn shared_string(ty: &Type) -> bool {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)
@@ -231,6 +232,7 @@ pub(crate) fn specializes_to_string(self_ty: &Type) -> Specialization {
             Type::Str => Specialization::Possible,
             Type::Reference { .. } => specializes_to_string(pointee),
             Type::Unit
+            | Type::RawPointer { .. }
             | Type::Never
             | Type::Bool
             | Type::Char
@@ -248,6 +250,7 @@ pub(crate) fn specializes_to_string(self_ty: &Type) -> Specialization {
             | Type::Projection { .. } => Specialization::None,
         },
         Type::Unit
+        | Type::RawPointer { .. }
         | Type::Never
         | Type::Bool
         | Type::Char

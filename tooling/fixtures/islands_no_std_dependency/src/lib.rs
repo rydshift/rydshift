@@ -6,10 +6,10 @@
 
 extern crate proc_macro;
 
-/// Makes a raw pointer, which is what sets the function around it aside.
+/// Moves a raw pointer, which reaches memory through it and sets the function around it aside.
 macro_rules! set_aside {
     () => {
-        let _ = core::ptr::null::<u8>();
+        let _ = core::ptr::null::<u8>().wrapping_add(0);
     };
 }
 

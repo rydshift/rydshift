@@ -177,6 +177,7 @@ impl SwiftCodegen<'_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Projection { .. }
             | Type::Tuple(_)
             | Type::Array { .. }

@@ -36,6 +36,7 @@ impl AtomicOrderingMember {
 pub enum AtomicMember {
     New,
     NewBool,
+    NewPtr,
     Load,
     Store,
     Swap,
@@ -89,6 +90,7 @@ impl AtomicMember {
         match self {
             Self::New => "new",
             Self::NewBool => "newBool",
+            Self::NewPtr => "newPtr",
             Self::Load => "load",
             Self::Store => "store",
             Self::Swap => "swap",

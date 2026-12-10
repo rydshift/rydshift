@@ -91,6 +91,7 @@ fn rooted_at_self(ty: &Type) -> bool {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Slice(_)
         | Type::Array { .. }
         | Type::Tuple(_)

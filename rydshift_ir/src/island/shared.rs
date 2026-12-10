@@ -27,7 +27,9 @@ fn holds_within<'fields>(
         Type::Std(_, arguments) | Type::Tuple(arguments) => arguments
             .iter()
             .any(|argument| holds_within(argument, fields_of, walked)),
-        Type::Reference { pointee, .. } => holds_within(pointee, fields_of, walked),
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            holds_within(pointee, fields_of, walked)
+        }
         Type::Slice(element) | Type::Array { element, .. } => {
             holds_within(element, fields_of, walked)
         }

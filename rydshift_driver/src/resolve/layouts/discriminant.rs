@@ -30,6 +30,7 @@ pub(super) fn layout<'tcx>(
         | Type::Str
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Tuple(_)
         | Type::Array { .. }
         | Type::Slice(_)

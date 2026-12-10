@@ -97,6 +97,14 @@ impl Type {
                         pointee: Ty::new(new_pointee),
                     })
             }
+            Type::RawPointer { mutable, pointee } => {
+                pointee
+                    .try_replaced(replace)
+                    .map(|new_pointee| Type::RawPointer {
+                        mutable: *mutable,
+                        pointee: Ty::new(new_pointee),
+                    })
+            }
             Type::Tuple(parts) => try_map_tys(parts, &step).map(Type::Tuple),
             Type::Array { element, length } => {
                 element.try_replaced(replace).map(|new_el| Type::Array {
@@ -214,6 +222,17 @@ impl Type {
                 pointee
                     .try_with_parameters(replace)
                     .map(|new_pointee| Type::Reference {
+                        mutable: *mutable,
+                        pointee: Ty::new(new_pointee),
+                    })
+            }
+            Type::RawPointer { mutable, pointee } => {
+                if !pointee.flags().has_type_param() {
+                    return None;
+                }
+                pointee
+                    .try_with_parameters(replace)
+                    .map(|new_pointee| Type::RawPointer {
                         mutable: *mutable,
                         pointee: Ty::new(new_pointee),
                     })

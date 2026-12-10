@@ -102,6 +102,7 @@ impl SwiftCodegen<'_> {
         };
         match ty {
             Type::Unit => Some(codecs(Codec::Unit)),
+            Type::RawPointer { .. } => self.uncrossed(span, "a raw pointer"),
             Type::Std(StdType::PhantomData, _) => Some(codecs(Codec::PhantomData)),
             Type::Str => Some(codecs(Codec::Text)),
             Type::Std(StdType::String, _) => Some(codecs(Codec::String)),
@@ -326,7 +327,9 @@ impl SwiftCodegen<'_> {
                     }
                 }
             }
-            Type::Reference { pointee, .. } => self.crossing_types(pointee, found),
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                self.crossing_types(pointee, found)
+            }
             Type::Array { element, .. } | Type::Slice(element) => {
                 self.crossing_types(element, found);
             }

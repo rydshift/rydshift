@@ -43,6 +43,7 @@ impl SwiftCodegen<'_> {
             | Type::Str
             | Type::Never
             | Type::Unit
+            | Type::RawPointer { .. }
             | Type::Reference { mutable: false, .. }
             | Type::Tuple(_)
             | Type::Array { .. }

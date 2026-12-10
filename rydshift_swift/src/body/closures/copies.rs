@@ -129,6 +129,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Std(..)
             | Type::Parameter(_)
@@ -175,6 +176,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Int(_)
             | Type::Float(_)
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
@@ -344,6 +346,7 @@ fn holds(ty: &Type, part: &Type) -> bool {
         | Type::Int(_)
         | Type::Float(_)
         | Type::Reference { .. }
+        | Type::RawPointer { .. }
         | Type::Slice(_)
         | Type::Function { .. }
         | Type::TraitObject(_)

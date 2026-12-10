@@ -326,6 +326,7 @@ impl SwiftCodegen<'_> {
             Type::Never
             | Type::Str
             | Type::Reference { .. }
+            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Slice(_)
             | Type::Function { .. }

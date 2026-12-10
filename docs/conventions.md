@@ -23,6 +23,12 @@ TypeScript, by whether the build opted in to islands). A need the back end expre
 resolved as any construct is; any other met during resolution is a defect of the
 classifier and is reported as one.
 
+A raw pointer is two needs. `Need::RawPointer` is a pointer at a whole value, made of a
+reference, compared, hashed and written by `{:p}`, which has a form wherever references do.
+`Need::PointerMemory` is memory reached through one: arithmetic, reading or writing it, an
+integer or a function made a pointer, a cast to another pointee, and the standard library's
+functions that do these. An item with both is reported for the second alone.
+
 ## Comparisons are Rust's, call for call
 
 A standard function calls a type's comparison
