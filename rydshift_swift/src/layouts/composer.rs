@@ -102,7 +102,7 @@ pub(super) fn rust_layout(memory: &MemoryLayout) -> Expression {
 fn repr(repr: &AggregateRepr) -> Expression {
     let mut arguments = Vec::new();
     if repr.repr_c {
-        arguments.push(labelled("c", flag(true)));
+        arguments.push(labelled("cRepr", flag(true)));
     }
     if let Some(int) = repr.int {
         let width = match int.width {
@@ -418,5 +418,59 @@ impl Composer<'_, '_> {
         } else {
             laid
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use rydshift_ir::layout::recipe::{AggregateRepr, IntegerWidth, ReprInteger};
+
+    use super::repr;
+    use crate::swift::Expression;
+
+    /// The source of the runtime's `LayoutRepr` initializer, whose labels `repr` writes.
+    fn layout_repr_initializer() -> String {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../mirror/swift/Sources/RydshiftMirror/slice/sort/layout/RustLayout.swift");
+        let source = std::fs::read_to_string(&path).unwrap_or_default();
+        let declared = source
+            .split_once("public struct LayoutRepr")
+            .map_or("", |(_, rest)| rest);
+        declared
+            .split_once("public init(")
+            .and_then(|(_, rest)| rest.split_once(") {"))
+            .map_or_else(String::new, |(parameters, _)| parameters.to_owned())
+    }
+
+    #[test]
+    fn each_label_a_repr_is_written_with_is_the_runtimes() {
+        let written = repr(&AggregateRepr {
+            repr_c: true,
+            int: Some(ReprInteger {
+                width: IntegerWidth::I8,
+                signed: false,
+            }),
+            pack: Some(1),
+            align: Some(8),
+        });
+        let Expression::Call { arguments, .. } = written else {
+            panic!("a repr of every part is written as a call of the initializer");
+        };
+        let initializer = layout_repr_initializer();
+        assert!(
+            !initializer.is_empty(),
+            "the runtime declares `LayoutRepr.init`"
+        );
+        let labels: Vec<String> = arguments
+            .into_iter()
+            .filter_map(|argument| argument.label)
+            .collect();
+        assert_eq!(labels.len(), 4);
+        for label in labels {
+            assert!(
+                initializer.contains(&format!("{label}:")),
+                "`LayoutRepr.init` takes no `{label}:`"
+            );
+        }
     }
 }
