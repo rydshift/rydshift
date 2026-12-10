@@ -16,6 +16,7 @@ use crate::symbol::{SymbolId, SymbolTable};
 /// values in one list, so once the island holds one that has a destructor it holds them all.
 pub(super) fn share_state(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
     loop {
+        let before = set_aside.len();
         if classification
             .thread_local_drops
             .iter()
@@ -23,7 +24,9 @@ pub(super) fn share_state(classification: &Classification, set_aside: &mut BTree
         {
             set_aside.extend(classification.thread_local_drops.iter().copied());
         }
-        let sharing: Vec<SymbolId> = classification
+        // Every item that names a static the island holds, those set aside before as well as
+        // those this pass takes: an impl's type goes with its method however the method came.
+        let sharing: BTreeSet<SymbolId> = classification
             .stateful
             .iter()
             .filter(|(static_item, named)| {
@@ -38,19 +41,18 @@ pub(super) fn share_state(classification: &Classification, set_aside: &mut BTree
                     Owner::Module(_) => None,
                 }))
             })
-            .filter(|item| !set_aside.contains(item))
             .collect();
-        if sharing.is_empty() {
-            return;
-        }
         let implemented: Vec<SymbolId> = classification
             .trait_impls
             .iter()
-            .filter(|(_, items)| sharing.iter().any(|item| items.contains(item)))
+            .filter(|(_, items)| !items.is_disjoint(&sharing))
             .map(|(adt, _)| *adt)
             .collect();
         set_aside.extend(sharing);
         set_aside.extend(implemented);
+        if set_aside.len() == before {
+            return;
+        }
     }
 }
 
