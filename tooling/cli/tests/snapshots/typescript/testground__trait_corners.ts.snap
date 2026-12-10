@@ -253,67 +253,41 @@ export function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
 }, drop0?: (value: Value) => void): boolean {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: OptionType<Value> = error;
-			let s!: {
-				"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): boolean;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (error2: Value): boolean => {
-						{
-							let unwound = false;
-							try {
-								return Option.isNone(dictionary1.source(error2));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(error2);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(error2);
-									}
-								}
+			return Option.isNoneOr(error, (error2: Value): boolean => {
+				{
+					let unwound = false;
+					try {
+						return Option.isNone(dictionary1.source(error2));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(error2);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue0(held, drop0);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue0(held, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(error2);
+							}
 						}
 					}
 				}
-			}
-			return Option.isNoneOr(held, s);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue0(error, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue0(error, drop0);
 				}
@@ -326,6 +300,9 @@ export type ConcreteRecord<Self> = {
 };
 export function value<Self>(dictionary2: ConcreteRecord<Self>, drop0?: (value: Self) => void): number {
 	return U8.Default.default();
+}
+export interface MakeTypes {
+	readonly A0: unknown;
 }
 export type MakeRecord<
 	Self,
@@ -352,6 +329,9 @@ export type MakeObjectRecord<
 export type Made = {};
 export function identity(value3: RustStringType): RustStringType {
 	return RustString.Clone.clone(value3);
+}
+export interface HasItemTypes {
+	readonly A0: unknown;
 }
 export type HasItemRecord<
 	Self,
@@ -418,6 +398,9 @@ export function readItem<
 			}
 		}
 	}
+}
+export interface VisibleTypes {
+	readonly A0: unknown;
 }
 export type VisibleRecord<
 	Self,

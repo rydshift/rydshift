@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Island, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, RefRecord, deref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Reverse, Iter, Layouts, Location, Future, Waker, Context, Poll, Cow, Browser } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Island, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, fieldRef, RefRecord, deref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Reverse, Iter, Layouts, Location, Future, Waker, Context, Poll, Cow, Browser } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, Ref, RcType, WeakType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, SliceMut, ReverseType, FutureType, ContextType, PollType, CowType, SortLayout, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/callables.rs", 34, 23);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -32,18 +32,18 @@ const panicSite22 = Location.at("tooling/testground/src/callables.rs", 100, 34);
 const panicSite23 = Location.at("tooling/testground/src/callables.rs", 110, 10);
 const panicSite24 = Location.at("tooling/testground/src/callables.rs", 116, 10);
 const panicSite25 = Location.at("tooling/testground/src/callables.rs", 133, 9);
-const panicSite26 = Location.at("tooling/testground/src/callables.rs", 202, 5);
-const panicSite27 = Location.at("tooling/testground/src/callables.rs", 202, 12);
-const panicSite28 = Location.at("tooling/testground/src/callables.rs", 203, 5);
-const panicSite29 = Location.at("tooling/testground/src/callables.rs", 203, 11);
+const panicSite26 = Location.at("tooling/testground/src/callables.rs", 202, 12);
+const panicSite27 = Location.at("tooling/testground/src/callables.rs", 202, 5);
+const panicSite28 = Location.at("tooling/testground/src/callables.rs", 203, 11);
+const panicSite29 = Location.at("tooling/testground/src/callables.rs", 203, 5);
 const panicSite30 = Location.at("tooling/testground/src/callables.rs", 210, 15);
 const panicSite31 = Location.at("tooling/testground/src/callables.rs", 211, 16);
 const panicSite32 = Location.at("tooling/testground/src/callables.rs", 212, 40);
 const panicSite33 = Location.at("tooling/testground/src/callables.rs", 212, 35);
-const panicSite34 = Location.at("tooling/testground/src/callables.rs", 216, 5);
-const panicSite35 = Location.at("tooling/testground/src/callables.rs", 216, 10);
-const panicSite36 = Location.at("tooling/testground/src/callables.rs", 218, 5);
-const panicSite37 = Location.at("tooling/testground/src/callables.rs", 218, 11);
+const panicSite34 = Location.at("tooling/testground/src/callables.rs", 216, 10);
+const panicSite35 = Location.at("tooling/testground/src/callables.rs", 216, 5);
+const panicSite36 = Location.at("tooling/testground/src/callables.rs", 218, 11);
+const panicSite37 = Location.at("tooling/testground/src/callables.rs", 218, 5);
 const panicSite38 = Location.at("tooling/testground/src/callables.rs", 224, 14);
 const panicSite39 = Location.at("tooling/testground/src/callables.rs", 225, 15);
 const panicSite40 = Location.at("tooling/testground/src/callables.rs", 230, 19);
@@ -72,49 +72,44 @@ function dropGlue0<F>(value: [OptionType<F>, number], drop0?: (value: F) => void
 function dropGlue2(value: RcType<RefCellType<number[]>>): void {
 	Rc.drop(value);
 }
-function dropGlue3(value: OptionType<RcType<RefCellType<number[]>>>): void {
-	if (value !== null) {
-		dropGlue2(value);
-	}
-}
-function dropGlue4(value: RcType<{
+function dropGlue3(value: RcType<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	if (Rc.drop(value)) {
 		Closure.drop(value.value);
 	}
 }
+function dropGlue4(value: RcType<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>): void {
+	Rc.drop(value);
+}
 function dropGlue5(value: OptionType<RcType<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	if (value !== null) {
-		dropGlue4(value);
+		dropGlue3(value);
 	}
 }
-function dropGlue6(value: RcType<{
-	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>): void {
-	Rc.drop(value);
-}
-function dropGlue8(value: RefCellType<{
+function dropGlue7(value: RefCellType<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	Closure.drop(RefCell.intoInner(value));
 }
-function dropGlue7(value: RcType<RefCellType<{
+function dropGlue6(value: RcType<RefCellType<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	if (Rc.drop(value)) {
-		dropGlue8(value.value);
+		dropGlue7(value.value);
 	}
 }
-function dropGlue9(value: RcType<RefCellType<number[]>>): void {
+function dropGlue8(value: RcType<RefCellType<number[]>>): void {
 	Rc.drop(value);
 }
-function dropGlue10(value: RcType<number[]>): void {
+function dropGlue9(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function dropGlue12(value: DynType<{
+function dropGlue11(value: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<string>;
 } & {
 	readonly Future: {
@@ -133,7 +128,7 @@ function dropGlue12(value: DynType<{
 		});
 	}
 }
-function dropGlue11(value: OptionType<DynType<{
+function dropGlue10(value: OptionType<DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<string>;
 } & {
 	readonly Future: {
@@ -145,28 +140,11 @@ function dropGlue11(value: OptionType<DynType<{
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<unknown>>>): void {
 	if (value !== null) {
-		dropGlue12(value);
+		dropGlue11(value);
 	}
 }
-function dropGlue13(value: Loud): void {
+function dropGlue12(value: Loud): void {
 	drop(value);
-}
-function dropGlue15(value: DynType<{
-	"poll"(value: unknown, right: ContextType): PollType<number>;
-} & {
-	readonly Future: {
-		"poll"(value: unknown, right: ContextType): PollType<number>;
-	};
-} & {
-	[Dyn.DROP_GLUE]?(value: never): void;
-	readonly [Dyn.COPY_KEY]?: string;
-	readonly [Dyn.PLACED]?: boolean;
-}, RefCellType<unknown>>): void {
-	Dyn.drop({
-		data: RefCell.intoInner(value.data),
-		layout: value.layout,
-		vtable: value.vtable
-	});
 }
 function dropGlue14(value: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<number>;
@@ -178,16 +156,33 @@ function dropGlue14(value: DynType<{
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
+}, RefCellType<unknown>>): void {
+	Dyn.drop({
+		data: RefCell.intoInner(value.data),
+		layout: value.layout,
+		vtable: value.vtable
+	});
+}
+function dropGlue13(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
+} & {
+	readonly Future: {
+		"poll"(value: unknown, right: ContextType): PollType<number>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>): void {
 	if (Rc.drop(value.data)) {
-		dropGlue15({
+		dropGlue14({
 			data: value.data.value,
 			layout: value.layout,
 			vtable: value.vtable
 		});
 	}
 }
-function dropGlue17(value: DynType<{
+function dropGlue16(value: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<string>;
 } & {
 	readonly Future: {
@@ -204,7 +199,7 @@ function dropGlue17(value: DynType<{
 		vtable: value.vtable
 	});
 }
-function dropGlue16(value: DynType<{
+function dropGlue15(value: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<string>;
 } & {
 	readonly Future: {
@@ -216,26 +211,26 @@ function dropGlue16(value: DynType<{
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>): void {
 	if (Rc.drop(value.data)) {
-		dropGlue17({
+		dropGlue16({
 			data: value.data.value,
 			layout: value.layout,
 			vtable: value.vtable
 		});
 	}
 }
-function dropGlue18(value: RcType<Countdown>): void {
+function dropGlue17(value: RcType<Countdown>): void {
 	Rc.drop(value);
 }
-function dropGlue19<F>(value: F[], drop0?: (value: F) => void): void {
+function dropGlue18<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue20<F>(value: CowType<F[] | SliceMut<F>, F[]>, drop0?: (value: F) => void): void {
+function dropGlue19<F>(value: CowType<F[] | SliceMut<F>, F[]>, drop0?: (value: F) => void): void {
 	if (value.tag === "Owned") {
-		dropGlue19(value[0], drop0);
+		dropGlue18(value[0], drop0);
 	}
 }
 export type Loud = {
@@ -348,7 +343,7 @@ export function twice<F extends {
 			}["call"] => {
 				const step3: F = step2;
 				let owned = true;
-				return Island.closureMade("[crate]:49382:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
+				return Island.closureMade("[crate]:50274:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 					return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 				}, (): void => {
 					if (owned) {
@@ -407,7 +402,7 @@ export function compose<
 						const first3: F = first2;
 						let owned = true;
 						let owned2 = true;
-						return Island.closureMade("[crate]:49397:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+						return Island.closureMade("[crate]:50289:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 							return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 						}, (): void => {
 							if (owned) {
@@ -1009,21 +1004,17 @@ export function crossings(): undefined {
 		return I32.add(value8, base2, panicSite19);
 	};
 	let v4!: Arguments;
-	const s: number = sumAll<{
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>([pointed$[crate]_49661, pointed$[crate]_49668] satisfies {
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"][], 10);
-	const repeat: {
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = add;
 	const args7: [number, number, number] = [
-		s,
 		sumAll<{
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>(Array.from({ length: 2 }, () => {
-			return repeat;
-		}), 1),
+		}["call"]>([pointed$[crate]_50552, pointed$[crate]_50559] satisfies {
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"][], 10),
+		sumAll<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>(Array<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>(2).fill(add), 1),
 		maybeCall<{
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>([some((value11: number): number => {
@@ -1270,16 +1261,11 @@ export function copies(): undefined {
 	let right!: Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
-	const repeat: Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]> = step;
 	let patternValue: Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>[] = Array.from({ length: 2 }, () => {
-		return Closure.cloneRemade<{
-			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>().clone(repeat);
-	});
+	}["call"]>[] = Array<Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>(2).fill(step);
 	true && patternValue.length === 2 && (left = Closure.cloneRemade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>().clone(Vec.index(patternValue, 0)), true) && (right = Closure.cloneRemade<{
@@ -1606,58 +1592,12 @@ export function copies(): undefined {
 		}["call"]>>;
 	}(), true);
 	let v3!: Arguments;
-	const s: string = counted.label;
-	const place: Counted<Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>> = again;
-	const s2: string = s;
-	const s3: number = ref(() => {
-		return place.step;
-	}, (value11: Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>) => {
-		place.step = value11;
-	}).v();
-	const place2: Counted<Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>> = again;
-	const s4: string = s2;
-	const s5: number = s3;
-	const s6: number = ref(() => {
-		return place2.step;
-	}, (value12: Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>) => {
-		place2.step = value12;
-	}).v();
-	const place3: Counted<Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>> = countedOne;
-	const s7: string = s4;
-	const s8: number = s5;
-	const s9: number = s6;
-	const s10: number = ref(() => {
-		return place3.step;
-	}, (value13: Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>) => {
-		place3.step = value13;
-	}).v();
-	const place4: Counted<Remade<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>> = countedTwo;
 	const args5: [string, number, number, number, number] = [
-		s7,
-		s8,
-		s9,
-		s10,
-		ref(() => {
-			return place4.step;
-		}, (value14: Remade<{
-			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>) => {
-			place4.step = value14;
-		}).v()
+		counted.label,
+		fieldRef(again, "step").v(),
+		fieldRef(again, "step").v(),
+		fieldRef(countedOne, "step").v(),
+		fieldRef(countedTwo, "step").v()
 	] satisfies [string, number, number, number, number];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Str.Display.fmt),
@@ -1779,45 +1719,45 @@ export function copies(): undefined {
 	const args7: [number, number, number, number, number, number] = [
 		ref(() => {
 			return reversedOne;
-		}, (value15: Remade<{
+		}, (value11: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			reversedOne = value15;
+			reversedOne = value11;
 		}).v(),
 		ref(() => {
 			return reversedOne;
-		}, (value16: Remade<{
+		}, (value12: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			reversedOne = value16;
+			reversedOne = value12;
 		}).v(),
 		ref(() => {
 			return reversedTwo;
-		}, (value17: Remade<{
+		}, (value13: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			reversedTwo = value17;
+			reversedTwo = value13;
 		}).v(),
 		ref(() => {
 			return one2;
-		}, (value18: Remade<{
+		}, (value14: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			one2 = value18;
+			one2 = value14;
 		}).v(),
 		ref(() => {
 			return one2;
-		}, (value19: Remade<{
+		}, (value15: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			one2 = value19;
+			one2 = value15;
 		}).v(),
 		ref(() => {
 			return two;
-		}, (value20: Remade<{
+		}, (value16: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
-			two = value20;
+			two = value16;
 		}).v()
 	] satisfies [number, number, number, number, number, number];
 	const args8: Argument[] = [
@@ -1933,24 +1873,24 @@ export function copies(): undefined {
 		const args9: [number, number, number] = [
 			ref(() => {
 				return firstStep;
-			}, (value21: Remade<{
+			}, (value17: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
-				firstStep = value21;
+				firstStep = value17;
 			}).v(),
 			ref(() => {
 				return firstStep;
-			}, (value22: Remade<{
+			}, (value18: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
-				firstStep = value22;
+				firstStep = value18;
 			}).v(),
 			ref(() => {
 				return secondStep;
-			}, (value23: Remade<{
+			}, (value19: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
-				secondStep = value23;
+				secondStep = value19;
 			}).v()
 		] satisfies [number, number, number];
 		const args10: Argument[] = [
@@ -2032,7 +1972,7 @@ export function copies(): undefined {
 	const copyEnum2: Either<Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = either;
-	const s11: Either<Remade<{
+	const s: Either<Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = copyEnum2.tag === "Step" ? {
 		tag: "Step",
@@ -2051,8 +1991,10 @@ export function copies(): undefined {
 	const copyEnum3: Either<Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = kept;
-	loop: for (const item of [
-		s11,
+	const items: Either<Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>[] = [
+		s,
 		copyEnum3.tag === "Step" ? {
 			tag: "Step",
 			0: Closure.cloneRemade<{
@@ -2074,25 +2016,29 @@ export function copies(): undefined {
 		}["call"]>>
 	] satisfies Either<Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>>[]) {
-		const value24: Either<Remade<{
+	}["call"]>>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value20: Either<Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>> = item;
+		}["call"]>> = items[i] as Either<Remade<{
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>>;
 		let matched: boolean = false;
 		let call!: Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>;
-		if (!matched && true && value24.tag === "Step" && (call = Closure.cloneRemade<{
+		if (!matched && true && value20.tag === "Step" && (call = Closure.cloneRemade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>().clone(value24[0]), true)) {
+		}["call"]>().clone(value20[0]), true)) {
 			matched = true;
 			let v6!: Arguments;
 			const args11: [number] = [ref(() => {
 				return call;
-			}, (value25: Remade<{
+			}, (value21: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
-				call = value25;
+				call = value21;
 			}).v()] satisfies [number];
 			const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
 			v6 = Fmt.compose(["either ", " "], args12, [{
@@ -2108,7 +2054,7 @@ export function copies(): undefined {
 			}]);
 			print(v6);
 		}
-		if (!matched && true && value24.tag === "Nothing") {
+		if (!matched && true && value20.tag === "Nothing") {
 			matched = true;
 			print(Fmt.compose(["either nothing\n"], [], []));
 		}
@@ -2125,27 +2071,27 @@ export function cells(): undefined {
 		3
 	] satisfies number[]);
 	{
-		let unwound25 = false;
+		let unwound23 = false;
 		try {
 			const other: RcType<number[]> = Rc.Clone<number[]>().clone(slice);
 			{
-				let unwound24 = false;
+				let unwound22 = false;
 				try {
 					const sized: RcType<RefCellType<number[]>> = Rc.new(RefCell.new([6, 7] satisfies number[]));
 					{
-						let unwound23 = false;
+						let unwound21 = false;
 						try {
 							const sliced: RcType<RefCellType<number[]>> = Rc.Clone<RefCellType<number[]>>().clone(sized);
 							{
-								let unwound22 = false;
+								let unwound20 = false;
 								try {
 									let tmp!: BorrowRefMutType<number[]> | undefined;
 									{
 										let unwound = false;
 										try {
-											const t: BorrowRefMutType<number[]> = RefCell.borrowMut(sliced.value, panicSite27);
+											const t: BorrowRefMutType<number[]> = RefCell.borrowMut(sliced.value, panicSite26);
 											tmp = t;
-											Vec.indexMut(t.v, IntegerCrossing.narrowHybrid(0), panicSite26).v = 60;
+											Vec.setIndex(t.v, IntegerCrossing.narrowHybrid(0), 60, panicSite27);
 										} catch (thrown) {
 											unwound = true;
 											unwinding(thrown, () => {
@@ -2166,9 +2112,9 @@ export function cells(): undefined {
 									{
 										let unwound2 = false;
 										try {
-											const t2: BorrowRefMutType<number[]> = RefCell.borrowMut(sized.value, panicSite29);
+											const t2: BorrowRefMutType<number[]> = RefCell.borrowMut(sized.value, panicSite28);
 											tmp2 = t2;
-											Vec.indexMut(t2.v, IntegerCrossing.narrowHybrid(1), panicSite28).v = 70;
+											Vec.setIndex(t2.v, IntegerCrossing.narrowHybrid(1), 70, panicSite29);
 										} catch (thrown2) {
 											unwound2 = true;
 											unwinding(thrown2, () => {
@@ -2188,17 +2134,17 @@ export function cells(): undefined {
 									const weakSized: WeakType<RefCellType<number[]>> = Rc.downgrade(sized);
 									let live = true;
 									{
-										let unwound21 = false;
+										let unwound19 = false;
 										try {
 											live = false;
 											const weak: WeakType<RefCellType<number[]>> = weakSized;
 											{
-												let unwound20 = false;
+												let unwound18 = false;
 												try {
 													let tmp3!: BorrowRefType<number[]> | undefined;
 													let tmp4!: BorrowRefType<number[]> | undefined;
 													{
-														let unwound6 = false;
+														let unwound5 = false;
 														try {
 															let v!: Arguments;
 															const s: number | bigint = IntegerCrossing.wideHybrid(Vec.len(other.value));
@@ -2210,81 +2156,51 @@ export function cells(): undefined {
 															const s5: BorrowRefType<number[]> = t3;
 															const t4: BorrowRefType<number[]> = RefCell.borrow(sliced.value, panicSite31);
 															tmp4 = t4;
-															const s7: number | bigint = s3;
-															const s8: number | bigint = s4;
-															const s9: BorrowRefType<number[]> = s5;
-															const s10: BorrowRefType<number[]> = t4;
-															const held: OptionType<RcType<RefCellType<number[]>>> = Weak.upgrade(weak);
-															let s6!: {
-																"call"(arg0: RcType<RefCellType<number[]>>, caller0?: LocationType, traitCaller?: LocationType): number;
-															}["call"];
-															let live2 = true;
-															{
-																let unwound5 = false;
-																try {
-																	s6 = (cell2: RcType<RefCellType<number[]>>): number => {
-																		{
-																			let unwound4 = false;
-																			try {
-																				let tmp5!: BorrowRefType<number[]> | undefined;
-																				{
-																					let unwound3 = false;
-																					try {
-																						const t5: BorrowRefType<number[]> = RefCell.borrow(cell2.value, panicSite32);
-																						tmp5 = t5;
-																						return Vec.index(t5.v, IntegerCrossing.narrowHybrid(1), panicSite33);
-																					} catch (thrown3) {
-																						unwound3 = true;
-																						unwinding(thrown3, () => {
-																							if (tmp5 !== void 0) {
-																								BorrowRef.drop(tmp5);
-																							}
-																						});
-																						throw thrown3;
-																					} finally {
-																						if (!unwound3) {
-																							if (tmp5 !== void 0) {
-																								BorrowRef.drop(tmp5);
-																							}
+															const args: [number | bigint, number | bigint, BorrowRefType<number[]>, BorrowRefType<number[]>, OptionType<number>, RcType<number[]>] = [
+																s3,
+																s4,
+																s5,
+																t4,
+																Option.map(Weak.upgrade(weak), (cell2: RcType<RefCellType<number[]>>): number => {
+																	{
+																		let unwound4 = false;
+																		try {
+																			let tmp5!: BorrowRefType<number[]> | undefined;
+																			{
+																				let unwound3 = false;
+																				try {
+																					const t5: BorrowRefType<number[]> = RefCell.borrow(cell2.value, panicSite32);
+																					tmp5 = t5;
+																					return Vec.index(t5.v, IntegerCrossing.narrowHybrid(1), panicSite33);
+																				} catch (thrown3) {
+																					unwound3 = true;
+																					unwinding(thrown3, () => {
+																						if (tmp5 !== void 0) {
+																							BorrowRef.drop(tmp5);
+																						}
+																					});
+																					throw thrown3;
+																				} finally {
+																					if (!unwound3) {
+																						if (tmp5 !== void 0) {
+																							BorrowRef.drop(tmp5);
 																						}
 																					}
 																				}
-																			} catch (thrown4) {
-																				unwound4 = true;
-																				unwinding(thrown4, () => {
-																					dropGlue2(cell2);
-																				});
-																				throw thrown4;
-																			} finally {
-																				if (!unwound4) {
-																					dropGlue2(cell2);
-																				}
+																			}
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
+																				dropGlue2(cell2);
+																			});
+																			throw thrown4;
+																		} finally {
+																			if (!unwound4) {
+																				dropGlue2(cell2);
 																			}
 																		}
-																	};
-																	live2 = false;
-																} catch (thrown5) {
-																	unwound5 = true;
-																	unwinding(thrown5, () => {
-																		if (live2) {
-																			dropGlue3(held);
-																		}
-																	});
-																	throw thrown5;
-																} finally {
-																	if (!unwound5) {
-																		if (live2) {
-																			dropGlue3(held);
-																		}
 																	}
-																}
-															}
-															const args: [number | bigint, number | bigint, BorrowRefType<number[]>, BorrowRefType<number[]>, OptionType<number>, RcType<number[]>] = [
-																s7,
-																s8,
-																s9,
-																s10,
-																Option.map(held, s6),
+																}),
 																slice
 															] satisfies [number | bigint, number | bigint, BorrowRefType<number[]>, BorrowRefType<number[]>, OptionType<number>, RcType<number[]>];
 															const args2: Argument[] = [
@@ -2372,9 +2288,9 @@ export function cells(): undefined {
 																}
 															]);
 															print(v);
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
 																let failure!: unknown;
 																try {
 																	if (tmp4 !== void 0) {
@@ -2394,9 +2310,9 @@ export function cells(): undefined {
 																	throw continueUnwinding(failure);
 																}
 															});
-															throw thrown6;
+															throw thrown5;
 														} finally {
-															if (!unwound6) {
+															if (!unwound5) {
 																let failure!: unknown;
 																try {
 																	if (tmp4 !== void 0) {
@@ -2418,25 +2334,25 @@ export function cells(): undefined {
 															}
 														}
 													}
-													let held2: RefCellType<number[]> = RefCell.new([8, 9] satisfies number[]);
-													const lent: RefCellType<number[]> = held2;
+													let held: RefCellType<number[]> = RefCell.new([8, 9] satisfies number[]);
+													const lent: RefCellType<number[]> = held;
 													let tmp6!: BorrowRefMutType<number[]> | undefined;
 													{
-														let unwound7 = false;
+														let unwound6 = false;
 														try {
-															const t6: BorrowRefMutType<number[]> = RefCell.borrowMut(lent, panicSite35);
+															const t6: BorrowRefMutType<number[]> = RefCell.borrowMut(lent, panicSite34);
 															tmp6 = t6;
-															Vec.indexMut(t6.v, IntegerCrossing.narrowHybrid(1), panicSite34).v = 90;
-														} catch (thrown7) {
-															unwound7 = true;
-															unwinding(thrown7, () => {
+															Vec.setIndex(t6.v, IntegerCrossing.narrowHybrid(1), 90, panicSite35);
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
 																if (tmp6 !== void 0) {
 																	BorrowRefMut.drop(tmp6);
 																}
 															});
-															throw thrown7;
+															throw thrown6;
 														} finally {
-															if (!unwound7) {
+															if (!unwound6) {
 																if (tmp6 !== void 0) {
 																	BorrowRefMut.drop(tmp6);
 																}
@@ -2446,21 +2362,21 @@ export function cells(): undefined {
 													const boxed: RefCellType<number[]> = RefCell.new([10, 11] satisfies number[]);
 													let tmp7!: BorrowRefMutType<number[]> | undefined;
 													{
-														let unwound8 = false;
+														let unwound7 = false;
 														try {
-															const t7: BorrowRefMutType<number[]> = RefCell.borrowMut(boxed, panicSite37);
+															const t7: BorrowRefMutType<number[]> = RefCell.borrowMut(boxed, panicSite36);
 															tmp7 = t7;
-															Vec.indexMut(t7.v, IntegerCrossing.narrowHybrid(0), panicSite36).v = 100;
-														} catch (thrown8) {
-															unwound8 = true;
-															unwinding(thrown8, () => {
+															Vec.setIndex(t7.v, IntegerCrossing.narrowHybrid(0), 100, panicSite37);
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
 																if (tmp7 !== void 0) {
 																	BorrowRefMut.drop(tmp7);
 																}
 															});
-															throw thrown8;
+															throw thrown7;
 														} finally {
-															if (!unwound8) {
+															if (!unwound7) {
 																if (tmp7 !== void 0) {
 																	BorrowRefMut.drop(tmp7);
 																}
@@ -2472,16 +2388,16 @@ export function cells(): undefined {
 													let tmp8!: BorrowRefType<number[]> | undefined;
 													let tmp9!: BorrowRefType<number[]> | undefined;
 													{
-														let unwound9 = false;
+														let unwound8 = false;
 														try {
 															let v2!: Arguments;
-															const t8: BorrowRefType<number[]> = RefCell.borrow(held2, panicSite38);
+															const t8: BorrowRefType<number[]> = RefCell.borrow(held, panicSite38);
 															tmp8 = t8;
-															const s11: BorrowRefType<number[]> = t8;
+															const s6: BorrowRefType<number[]> = t8;
 															const t9: BorrowRefType<number[]> = RefCell.borrow(boxed, panicSite39);
 															tmp9 = t9;
 															const args3: [BorrowRefType<number[]>, BorrowRefType<number[]>, number[]] = [
-																s11,
+																s6,
 																t9,
 																Cell.intoInner(plain)
 															] satisfies [BorrowRefType<number[]>, BorrowRefType<number[]>, number[]];
@@ -2531,9 +2447,9 @@ export function cells(): undefined {
 																}
 															]);
 															print(v2);
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
 																let failure2!: unknown;
 																try {
 																	if (tmp9 !== void 0) {
@@ -2553,9 +2469,9 @@ export function cells(): undefined {
 																	throw continueUnwinding(failure2);
 																}
 															});
-															throw thrown9;
+															throw thrown8;
 														} finally {
-															if (!unwound9) {
+															if (!unwound8) {
 																let failure2!: unknown;
 																try {
 																	if (tmp9 !== void 0) {
@@ -2585,7 +2501,7 @@ export function cells(): undefined {
 														return Cell.get(count);
 													}));
 													{
-														let unwound19 = false;
+														let unwound17 = false;
 														try {
 															const again: RcType<RefCellType<{
 																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2593,30 +2509,30 @@ export function cells(): undefined {
 																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>>().clone(callback);
 															{
-																let unwound18 = false;
+																let unwound16 = false;
 																try {
 																	let v3!: number;
 																	let tmp10!: BorrowRefMutType<{
 																		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]> | undefined;
 																	{
-																		let unwound10 = false;
+																		let unwound9 = false;
 																		try {
 																			const t10: BorrowRefMutType<{
 																				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																			}["call"]> = RefCell.borrowMut(callback.value, panicSite41);
 																			tmp10 = t10;
 																			v3 = t10.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
-																		} catch (thrown10) {
-																			unwound10 = true;
-																			unwinding(thrown10, () => {
+																		} catch (thrown9) {
+																			unwound9 = true;
+																			unwinding(thrown9, () => {
 																				if (tmp10 !== void 0) {
 																					BorrowRefMut.drop(tmp10);
 																				}
 																			});
-																			throw thrown10;
+																			throw thrown9;
 																		} finally {
-																			if (!unwound10) {
+																			if (!unwound9) {
 																				if (tmp10 !== void 0) {
 																					BorrowRefMut.drop(tmp10);
 																				}
@@ -2629,23 +2545,23 @@ export function cells(): undefined {
 																		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]> | undefined;
 																	{
-																		let unwound11 = false;
+																		let unwound10 = false;
 																		try {
 																			const t11: BorrowRefMutType<{
 																				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																			}["call"]> = RefCell.borrowMut(again.value, panicSite42);
 																			tmp11 = t11;
 																			v4 = t11.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
-																		} catch (thrown11) {
-																			unwound11 = true;
-																			unwinding(thrown11, () => {
+																		} catch (thrown10) {
+																			unwound10 = true;
+																			unwinding(thrown10, () => {
 																				if (tmp11 !== void 0) {
 																					BorrowRefMut.drop(tmp11);
 																				}
 																			});
-																			throw thrown11;
+																			throw thrown10;
 																		} finally {
-																			if (!unwound11) {
+																			if (!unwound10) {
 																				if (tmp11 !== void 0) {
 																					BorrowRefMut.drop(tmp11);
 																				}
@@ -2710,75 +2626,45 @@ export function cells(): undefined {
 																	}["call"]> = Rc.new((value: number): number => {
 																		return I32.add(value, 1, panicSite43);
 																	});
-																	let live3 = true;
+																	let live2 = true;
 																	{
-																		let unwound17 = false;
+																		let unwound15 = false;
 																		try {
 																			const concrete: WeakType<{
 																				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																			}["call"]> = Rc.downgrade(called);
-																			let live4 = true;
+																			let live3 = true;
 																			{
-																				let unwound16 = false;
+																				let unwound14 = false;
 																				try {
-																					live4 = false;
+																					live3 = false;
 																					const function_: WeakType<{
 																						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																					}["call"]> = concrete;
 																					{
-																						let unwound15 = false;
+																						let unwound13 = false;
 																						try {
 																							let v6!: Arguments;
-																							const held3: OptionType<RcType<{
+																							const args7: [OptionType<number>] = [Option.map(Weak.upgrade(function_), (call: RcType<{
 																								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-																							}["call"]>> = Weak.upgrade(function_);
-																							let s12!: {
-																								"call"(arg0: RcType<{
-																									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-																								}["call"]>, caller0?: LocationType, traitCaller?: LocationType): number;
-																							}["call"];
-																							let live5 = true;
-																							{
-																								let unwound13 = false;
-																								try {
-																									s12 = (call: RcType<{
-																										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-																									}["call"]>): number => {
-																										{
-																											let unwound12 = false;
-																											try {
-																												return call.value(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
-																											} catch (thrown12) {
-																												unwound12 = true;
-																												unwinding(thrown12, () => {
-																													dropGlue4(call);
-																												});
-																												throw thrown12;
-																											} finally {
-																												if (!unwound12) {
-																													dropGlue4(call);
-																												}
-																											}
-																										}
-																									};
-																									live5 = false;
-																								} catch (thrown13) {
-																									unwound13 = true;
-																									unwinding(thrown13, () => {
-																										if (live5) {
-																											dropGlue5(held3);
-																										}
-																									});
-																									throw thrown13;
-																								} finally {
-																									if (!unwound13) {
-																										if (live5) {
-																											dropGlue5(held3);
+																							}["call"]>): number => {
+																								{
+																									let unwound11 = false;
+																									try {
+																										return call.value(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+																									} catch (thrown11) {
+																										unwound11 = true;
+																										unwinding(thrown11, () => {
+																											dropGlue3(call);
+																										});
+																										throw thrown11;
+																									} finally {
+																										if (!unwound11) {
+																											dropGlue3(call);
 																										}
 																									}
 																								}
-																							}
-																							const args7: [OptionType<number>] = [Option.map(held3, s12)] satisfies [OptionType<number>];
+																							})] satisfies [OptionType<number>];
 																							const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 																							v6 = Fmt.compose(["weak function ", "\n"], args8, [{
 																								arg: 0,
@@ -2792,13 +2678,13 @@ export function cells(): undefined {
 																								debugHex: null
 																							}]);
 																							print(v6);
-																							live3 = false;
-																							dropGlue6(called);
+																							live2 = false;
+																							dropGlue4(called);
 																							let tmp12!: OptionType<RcType<{
 																								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																							}["call"]>> | undefined;
 																							{
-																								let unwound14 = false;
+																								let unwound12 = false;
 																								try {
 																									let v7!: Arguments;
 																									const t12: OptionType<RcType<{
@@ -2819,16 +2705,16 @@ export function cells(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v7);
-																								} catch (thrown14) {
-																									unwound14 = true;
-																									unwinding(thrown14, () => {
+																								} catch (thrown12) {
+																									unwound12 = true;
+																									unwinding(thrown12, () => {
 																										if (tmp12 !== void 0) {
 																											dropGlue5(tmp12);
 																										}
 																									});
-																									throw thrown14;
+																									throw thrown12;
 																								} finally {
-																									if (!unwound14) {
+																									if (!unwound12) {
 																										if (tmp12 !== void 0) {
 																											dropGlue5(tmp12);
 																										}
@@ -2836,147 +2722,147 @@ export function cells(): undefined {
 																								}
 																							}
 																							return;
-																						} catch (thrown15) {
-																							unwound15 = true;
-																							unwinding(thrown15, () => {
+																						} catch (thrown13) {
+																							unwound13 = true;
+																							unwinding(thrown13, () => {
 																								Weak.drop(function_);
 																							});
-																							throw thrown15;
+																							throw thrown13;
 																						} finally {
-																							if (!unwound15) {
+																							if (!unwound13) {
 																								Weak.drop(function_);
 																							}
 																						}
 																					}
-																				} catch (thrown16) {
-																					unwound16 = true;
-																					unwinding(thrown16, () => {
-																						if (live4) {
+																				} catch (thrown14) {
+																					unwound14 = true;
+																					unwinding(thrown14, () => {
+																						if (live3) {
 																							Weak.drop(concrete);
 																						}
 																					});
-																					throw thrown16;
+																					throw thrown14;
 																				} finally {
-																					if (!unwound16) {
-																						if (live4) {
+																					if (!unwound14) {
+																						if (live3) {
 																							Weak.drop(concrete);
 																						}
 																					}
 																				}
 																			}
-																		} catch (thrown17) {
-																			unwound17 = true;
-																			unwinding(thrown17, () => {
-																				if (live3) {
-																					dropGlue6(called);
+																		} catch (thrown15) {
+																			unwound15 = true;
+																			unwinding(thrown15, () => {
+																				if (live2) {
+																					dropGlue4(called);
 																				}
 																			});
-																			throw thrown17;
+																			throw thrown15;
 																		} finally {
-																			if (!unwound17) {
-																				if (live3) {
-																					dropGlue6(called);
+																			if (!unwound15) {
+																				if (live2) {
+																					dropGlue4(called);
 																				}
 																			}
 																		}
 																	}
-																} catch (thrown18) {
-																	unwound18 = true;
-																	unwinding(thrown18, () => {
-																		dropGlue7(again);
+																} catch (thrown16) {
+																	unwound16 = true;
+																	unwinding(thrown16, () => {
+																		dropGlue6(again);
 																	});
-																	throw thrown18;
+																	throw thrown16;
 																} finally {
-																	if (!unwound18) {
-																		dropGlue7(again);
+																	if (!unwound16) {
+																		dropGlue6(again);
 																	}
 																}
 															}
-														} catch (thrown19) {
-															unwound19 = true;
-															unwinding(thrown19, () => {
-																dropGlue7(callback);
+														} catch (thrown17) {
+															unwound17 = true;
+															unwinding(thrown17, () => {
+																dropGlue6(callback);
 															});
-															throw thrown19;
+															throw thrown17;
 														} finally {
-															if (!unwound19) {
-																dropGlue7(callback);
+															if (!unwound17) {
+																dropGlue6(callback);
 															}
 														}
 													}
-												} catch (thrown20) {
-													unwound20 = true;
-													unwinding(thrown20, () => {
+												} catch (thrown18) {
+													unwound18 = true;
+													unwinding(thrown18, () => {
 														Weak.drop(weak);
 													});
-													throw thrown20;
+													throw thrown18;
 												} finally {
-													if (!unwound20) {
+													if (!unwound18) {
 														Weak.drop(weak);
 													}
 												}
 											}
-										} catch (thrown21) {
-											unwound21 = true;
-											unwinding(thrown21, () => {
+										} catch (thrown19) {
+											unwound19 = true;
+											unwinding(thrown19, () => {
 												if (live) {
 													Weak.drop(weakSized);
 												}
 											});
-											throw thrown21;
+											throw thrown19;
 										} finally {
-											if (!unwound21) {
+											if (!unwound19) {
 												if (live) {
 													Weak.drop(weakSized);
 												}
 											}
 										}
 									}
-								} catch (thrown22) {
-									unwound22 = true;
-									unwinding(thrown22, () => {
+								} catch (thrown20) {
+									unwound20 = true;
+									unwinding(thrown20, () => {
 										dropGlue2(sliced);
 									});
-									throw thrown22;
+									throw thrown20;
 								} finally {
-									if (!unwound22) {
+									if (!unwound20) {
 										dropGlue2(sliced);
 									}
 								}
 							}
-						} catch (thrown23) {
-							unwound23 = true;
-							unwinding(thrown23, () => {
-								dropGlue9(sized);
+						} catch (thrown21) {
+							unwound21 = true;
+							unwinding(thrown21, () => {
+								dropGlue8(sized);
 							});
-							throw thrown23;
+							throw thrown21;
 						} finally {
-							if (!unwound23) {
-								dropGlue9(sized);
+							if (!unwound21) {
+								dropGlue8(sized);
 							}
 						}
 					}
-				} catch (thrown24) {
-					unwound24 = true;
-					unwinding(thrown24, () => {
-						dropGlue10(other);
+				} catch (thrown22) {
+					unwound22 = true;
+					unwinding(thrown22, () => {
+						dropGlue9(other);
 					});
-					throw thrown24;
+					throw thrown22;
 				} finally {
-					if (!unwound24) {
-						dropGlue10(other);
+					if (!unwound22) {
+						dropGlue9(other);
 					}
 				}
 			}
-		} catch (thrown25) {
-			unwound25 = true;
-			unwinding(thrown25, () => {
-				dropGlue10(slice);
+		} catch (thrown23) {
+			unwound23 = true;
+			unwinding(thrown23, () => {
+				dropGlue9(slice);
 			});
-			throw thrown25;
+			throw thrown23;
 		} finally {
-			if (!unwound25) {
-				dropGlue10(slice);
+			if (!unwound23) {
+				dropGlue9(slice);
 			}
 		}
 	}
@@ -3283,14 +3169,14 @@ export function futures(): undefined {
 													unwound = true;
 													unwinding(thrown, () => {
 														if (tmp !== void 0) {
-															dropGlue11(tmp);
+															dropGlue10(tmp);
 														}
 													});
 													throw thrown;
 												} finally {
 													if (!unwound) {
 														if (tmp !== void 0) {
-															dropGlue11(tmp);
+															dropGlue10(tmp);
 														}
 													}
 												}
@@ -3540,12 +3426,12 @@ export function futures(): undefined {
 																						} catch (thrown3) {
 																							unwound3 = true;
 																							unwinding(thrown3, () => {
-																								dropGlue13(held);
+																								dropGlue12(held);
 																							});
 																							throw thrown3;
 																						} finally {
 																							if (!unwound3) {
-																								dropGlue13(held);
+																								dropGlue12(held);
 																							}
 																						}
 																					}
@@ -3553,21 +3439,21 @@ export function futures(): undefined {
 																					unwound4 = true;
 																					unwinding(thrown4, () => {
 																						if (owned) {
-																							dropGlue13(loud2);
+																							dropGlue12(loud2);
 																						}
 																					});
 																					throw thrown4;
 																				} finally {
 																					if (!unwound4) {
 																						if (owned) {
-																							dropGlue13(loud2);
+																							dropGlue12(loud2);
 																						}
 																					}
 																				}
 																			}
 																		}, (): void => {
 																			if (owned) {
-																				dropGlue13(loud2);
+																				dropGlue12(loud2);
 																			}
 																		})),
 																		layout: {
@@ -3650,24 +3536,24 @@ export function futures(): undefined {
 																					}]);
 																					print(v6);
 																					live3 = false;
-																					dropGlue12(block2);
+																					dropGlue11(block2);
 																					print(Fmt.compose(["block dropped once\n"], [], []));
 																					live4 = false;
-																					dropGlue12(shared);
+																					dropGlue11(shared);
 																					print(Fmt.compose(["futures end\n"], [], []));
 																					return;
 																				} catch (thrown5) {
 																					unwound5 = true;
 																					unwinding(thrown5, () => {
 																						if (live4) {
-																							dropGlue12(shared);
+																							dropGlue11(shared);
 																						}
 																					});
 																					throw thrown5;
 																				} finally {
 																					if (!unwound5) {
 																						if (live4) {
-																							dropGlue12(shared);
+																							dropGlue11(shared);
 																						}
 																					}
 																				}
@@ -3676,14 +3562,14 @@ export function futures(): undefined {
 																			unwound6 = true;
 																			unwinding(thrown6, () => {
 																				if (live3) {
-																					dropGlue12(block2);
+																					dropGlue11(block2);
 																				}
 																			});
 																			throw thrown6;
 																		} finally {
 																			if (!unwound6) {
 																				if (live3) {
-																					dropGlue12(block2);
+																					dropGlue11(block2);
 																				}
 																			}
 																		}
@@ -3692,14 +3578,14 @@ export function futures(): undefined {
 																	unwound7 = true;
 																	unwinding(thrown7, () => {
 																		if (live2) {
-																			dropGlue13(loud);
+																			dropGlue12(loud);
 																		}
 																	});
 																	throw thrown7;
 																} finally {
 																	if (!unwound7) {
 																		if (live2) {
-																			dropGlue13(loud);
+																			dropGlue12(loud);
 																		}
 																	}
 																}
@@ -3707,24 +3593,24 @@ export function futures(): undefined {
 														} catch (thrown8) {
 															unwound8 = true;
 															unwinding(thrown8, () => {
-																dropGlue14(block);
+																dropGlue13(block);
 															});
 															throw thrown8;
 														} finally {
 															if (!unwound8) {
-																dropGlue14(block);
+																dropGlue13(block);
 															}
 														}
 													}
 												} catch (thrown9) {
 													unwound9 = true;
 													unwinding(thrown9, () => {
-														dropGlue16(cell2);
+														dropGlue15(cell2);
 													});
 													throw thrown9;
 												} finally {
 													if (!unwound9) {
-														dropGlue16(cell2);
+														dropGlue15(cell2);
 													}
 												}
 											}
@@ -3759,36 +3645,36 @@ export function futures(): undefined {
 						} catch (thrown12) {
 							unwound12 = true;
 							unwinding(thrown12, () => {
-								dropGlue18(concrete);
+								dropGlue17(concrete);
 							});
 							throw thrown12;
 						} finally {
 							if (!unwound12) {
-								dropGlue18(concrete);
+								dropGlue17(concrete);
 							}
 						}
 					}
 				} catch (thrown13) {
 					unwound13 = true;
 					unwinding(thrown13, () => {
-						dropGlue12(other);
+						dropGlue11(other);
 					});
 					throw thrown13;
 				} finally {
 					if (!unwound13) {
-						dropGlue12(other);
+						dropGlue11(other);
 					}
 				}
 			}
 		} catch (thrown14) {
 			unwound14 = true;
 			unwinding(thrown14, () => {
-				dropGlue12(counted);
+				dropGlue11(counted);
 			});
 			throw thrown14;
 		} finally {
 			if (!unwound14) {
-				dropGlue12(counted);
+				dropGlue11(counted);
 			}
 		}
 	}
@@ -3822,7 +3708,7 @@ export function cowSteps<F extends {
 					return Vec.toVec(value, dictionary2, drop0);
 				},
 				Owned_drop: (value: F[]): void => {
-					dropGlue19(value, drop0);
+					dropGlue18(value, drop0);
 				},
 				owned_0: { borrow: (value: F[]) => {
 					return value;
@@ -3838,12 +3724,12 @@ export function cowSteps<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue20(steps, drop0);
+				dropGlue19(steps, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue20(steps, drop0);
+				dropGlue19(steps, drop0);
 			}
 		}
 	}
@@ -4049,7 +3935,7 @@ export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: ContextTyp
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4059,7 +3945,95 @@ export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: ContextTyp
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]]>({
+		encode: (writer, value2) => {
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>().encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return [Island.functionValue<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>().decode(reader)];
+		}
+	}) as never, closureOf);
+})<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, {
+	size: 0,
+	align: 1,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "testground::callables::crossings::{{closure}}",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	const closureOf = (step2: F): {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] => {
+		const step3: F = step2;
+		let owned = true;
+		return Island.closureMade("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
+		}, (): void => {
+			if (owned) {
+				if (drop0 !== void 0) {
+					drop0(step3);
+				}
+			}
+		}));
+	};
+	return Island.registerClosure("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]]>({
+		encode: (writer, value2) => {
+			Island.functionValue<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>().encode(writer, value2[0]);
+		},
+		decode: (reader) => {
+			return [Island.functionValue<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>().decode(reader)];
+		}
+	}) as never, closureOf);
+})<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, {
+	size: 0,
+	align: 1,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "testground::callables::crossings::{{closure}}",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	const closureOf = (step2: F): {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] => {
+		const step3: F = step2;
+		let owned = true;
+		return Island.closureMade("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
+		}, (): void => {
+			if (owned) {
+				if (drop0 !== void 0) {
+					drop0(step3);
+				}
+			}
+		}));
+	};
+	return Island.registerClosure("[crate]:50274:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]>({
 		encode: (writer, value2) => {
@@ -4085,7 +4059,7 @@ export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: ContextTyp
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-(function<F extends {
+Island.registerMaker("[crate]:50274", function<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	const closureOf = (step2: F): {
@@ -4093,7 +4067,7 @@ export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: ContextTyp
 	}["call"] => {
 		const step3: F = step2;
 		let owned = true;
-		return Island.closureMade("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:50274:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
 			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4103,95 +4077,7 @@ export const impl5 = { poll: (arg0: Countdown | Ref<Countdown>, arg1: ContextTyp
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]]>({
-		encode: (writer, value2) => {
-			Island.functionValue<{
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"]>().encode(writer, value2[0]);
-		},
-		decode: (reader) => {
-			return [Island.functionValue<{
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"]>().decode(reader)];
-		}
-	}) as never, closureOf);
-})<{
-	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(void 0 as never, {
-	size: 0,
-	align: 1,
-	copy: true,
-	freeze: true,
-	dropFree: true,
-	name: "testground::callables::crossings::{{closure}}",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<F extends {
-	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	const closureOf = (step2: F): {
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] => {
-		const step3: F = step2;
-		let owned = true;
-		return Island.closureMade("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
-		}, (): void => {
-			if (owned) {
-				if (drop0 !== void 0) {
-					drop0(step3);
-				}
-			}
-		}));
-	};
-	return Island.registerClosure("[crate]:49382:" + Browser.instanceKey(["[identity]"], []), Island.of<[{
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]]>({
-		encode: (writer, value2) => {
-			Island.functionValue<{
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"]>().encode(writer, value2[0]);
-		},
-		decode: (reader) => {
-			return [Island.functionValue<{
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"]>().decode(reader)];
-		}
-	}) as never, closureOf);
-})<{
-	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(void 0 as never, {
-	size: 0,
-	align: 1,
-	copy: true,
-	freeze: true,
-	dropFree: true,
-	name: "testground::callables::crossings::{{closure}}",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-Island.registerMaker("[crate]:49382", function<F extends {
-	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-}["call"]>(step: F, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	const closureOf = (step2: F): {
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] => {
-		const step3: F = step2;
-		let owned = true;
-		return Island.closureMade("[crate]:49382:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [step2], Closure.owning((value: number): number => {
-			return step3(step3(value, panicSite0, Location.stdAt(stdSite0)), panicSite1, Location.stdAt(stdSite0));
-		}, (): void => {
-			if (owned) {
-				if (drop0 !== void 0) {
-					drop0(step3);
-				}
-			}
-		}));
-	};
-	return ["[crate]:49382:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:50274:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
 (function<
 	F extends {
@@ -4208,7 +4094,7 @@ Island.registerMaker("[crate]:49382", function<F extends {
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:49397:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:50289:" + Browser.instanceKey(["[identity]", "[identity]"], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4223,7 +4109,7 @@ Island.registerMaker("[crate]:49382", function<F extends {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:49397:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
+	return Island.registerClosure("[crate]:50289:" + Browser.instanceKey(["[identity]", "[identity]"], []), Island.of<[{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -4267,7 +4153,7 @@ Island.registerMaker("[crate]:49382", function<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("[crate]:49397", function<
+Island.registerMaker("[crate]:50289", function<
 	F extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -4282,7 +4168,7 @@ Island.registerMaker("[crate]:49397", function<
 		const first3: F = first2;
 		let owned = true;
 		let owned2 = true;
-		return Island.closureMade("[crate]:49397:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
+		return Island.closureMade("[crate]:50289:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), [second2, first2], Closure.owning((value: number): number => {
 			return second3(first3(value, panicSite2, Location.stdAt(stdSite0)), panicSite3, Location.stdAt(stdSite0));
 		}, (): void => {
 			if (owned) {
@@ -4297,17 +4183,17 @@ Island.registerMaker("[crate]:49397", function<
 			}
 		}));
 	};
-	return ["[crate]:49397:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
+	return ["[crate]:50289:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), closureOf];
 } as never);
-const pointed$[crate]_49661: {
+const pointed$[crate]_50552: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value9: number): number => {
 	return I32.add(value9, 1, panicSite20);
 };
-Island.registerValue("[crate]:49661", pointed$[crate]_49661);
-const pointed$[crate]_49668: {
+Island.registerValue("[crate]:50552", pointed$[crate]_50552);
+const pointed$[crate]_50559: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value10: number): number => {
 	return I32.add(value10, 2, panicSite21);
 };
-Island.registerValue("[crate]:49668", pointed$[crate]_49668);
+Island.registerValue("[crate]:50559", pointed$[crate]_50559);

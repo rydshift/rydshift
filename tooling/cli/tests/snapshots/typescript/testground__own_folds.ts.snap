@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, fieldRef, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, ControlFlow, Ref, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/own_folds.rs", 68, 11);
 const panicSite1 = Location.at("tooling/testground/src/own_folds.rs", 72, 11);
@@ -14,12 +14,7 @@ export type Folds = {
 	0: OptionType<number>;
 };
 export function next(self: Folds): OptionType<number> {
-	const place: Folds = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function sizeHint(self: Folds): [number | bigint, OptionType<number | bigint>] {
 	const held: number | bigint = Usize.cast(Option.isSome(self[0]), "bool");
@@ -121,12 +116,7 @@ export function tryFold<
 	return Never.unreachable();
 }
 export function nextBack(self: Folds): OptionType<number> {
-	const place: Folds = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function tryRfold<
 	B,
@@ -304,70 +294,40 @@ export function visited<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): undefined {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (value: number): undefined => {
-						let v!: Arguments;
-						const args: [number] = [value] satisfies [number];
-						const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
-						v = Fmt.compose(["visited ", "\n"], args2, [{
-							arg: 0,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						}]);
-						print(v);
-						return;
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			Iter.forEach(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+			Iter.forEach(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): undefined => {
+				let v!: Arguments;
+				const args: [number] = [value] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["visited ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+				return;
+			});
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -401,46 +361,16 @@ export function parted<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): [number[], number[]] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: [number[], number[]];
 			const own = Reflect.get(impl, "partition");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (value2: number): boolean => {
-							return value2 > 1;
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, Vec.Default<number>({
+				provided = own(items, (value2: number): boolean => {
+					return value2 > 1;
+				}, Vec.Default<number>({
 					size: 4,
 					align: 4,
 					copy: true,
@@ -487,39 +417,9 @@ export function parted<I>(items: I, dictionary1: {
 				}, panicSite2);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (value: number): boolean => {
-							return value > 1;
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.partition(Iter.fromRecordHybrid(held, dictionary1, drop0), s, dictionary1.Item_drop, {
+				provided = Iter.partition(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): boolean => {
+					return value > 1;
+				}, dictionary1.Item_drop, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -531,18 +431,18 @@ export function parted<I>(items: I, dictionary1: {
 				});
 			}
 			return provided;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -576,54 +476,24 @@ export function reduced<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (argument0_: number, argument1_: number): number => {
-						return U32.wrappingAdd(argument0_, argument1_);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.reduce(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.reduce(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number, argument1_: number): number => {
+				return U32.wrappingAdd(argument0_, argument1_);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);

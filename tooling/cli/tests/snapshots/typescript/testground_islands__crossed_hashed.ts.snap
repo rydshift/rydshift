@@ -790,7 +790,7 @@ export function main(): undefined {
 		}, Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(members(HashSet.Clone(Tuple.Clone<[number, boolean]>([U8.Clone, Bool.Clone]), RandomState.Clone).clone(pairs)), Iter.collectVec(Iter.copied(HashSet.iter(pairs), (value2: [number, boolean]): [number, boolean] => {
-		return Tuple.copy(value2);
+		return [value2[0], value2[1]] as [number, boolean];
 	}), void 0, {
 		size: 2,
 		align: 1,

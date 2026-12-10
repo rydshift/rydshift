@@ -216,6 +216,9 @@ export function drop_2<P>(self: Signal<P>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export interface SoundingTypes {
+	readonly A0: unknown;
+}
 export type SoundingRecord<
 	Self,
 	Associated0
@@ -1158,16 +1161,7 @@ export const impl4 = {
 			"cloneFrom"?(target: V[] | Ref<V[]>, source: V[], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: V[]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Bell<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0),
-			Debug: impl2<V>(dictionary1)
-		};
+		return impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0);
 	}
 };

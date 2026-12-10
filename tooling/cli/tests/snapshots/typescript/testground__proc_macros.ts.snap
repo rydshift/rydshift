@@ -512,8 +512,10 @@ export function enums(): undefined {
 		"Bracket",
 		"None"
 	] satisfies string[];
-	loop: for (const item of delimiters.slice()) {
-		const delimiter: string = item;
+	const items: string[] = delimiters.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const delimiter: string = items[i] as string;
 		let v!: Arguments;
 		const args: [boolean, string] = [{
 			...Str.PartialEq,

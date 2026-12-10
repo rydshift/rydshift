@@ -9,10 +9,9 @@ extension crate {
         public static func totals(_ scores: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32), RydshiftMirror.RustString.Ord.self).encode(scores, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1250()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32> = try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.u32, RydshiftMirror.RustString.Ord.self).decode(&reader)
             try reader.finish()
             return value
@@ -21,10 +20,9 @@ extension crate {
         public static func distinct(_ values: Swift.ArraySlice<Swift.UInt16>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeSet<Swift.UInt16> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.u16).encode(values, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1251()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: RydshiftMirror.BTreeSet<Swift.UInt16> = try RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.u16, RydshiftMirror.Integer<Swift.UInt16>.Ord.self).decode(&reader)
             try reader.finish()
             return value
@@ -37,20 +35,18 @@ extension crate {
             func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
                 _ = counts.replace(with: try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.char, RydshiftMirror.IslandCodecs.u8), RydshiftMirror.IslandCodecs.u32, RydshiftMirror.TupleOrd<RydshiftMirror.Char.Ord, RydshiftMirror.Integer<Swift.UInt8>.Ord>.self).decode(&changed))
             }
-            let called_closure_0: () -> () = { () -> () in
+            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1252()
-            }
-            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            }, receive)
             try reader.finish()
         }
 
         public static func smallest(_ set: RydshiftMirror.BTreeSet<Swift.Optional<Swift.Int64>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Optional<Swift.Int64>> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.i64), RydshiftMirror.Option<Swift.Int64>.Ord<RydshiftMirror.Integer<Swift.Int64>.Ord>.self).encode(set, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1253()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: Swift.Optional<Swift.Optional<Swift.Int64>> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.i64)).decode(&reader)
             try reader.finish()
             return value
@@ -59,10 +55,9 @@ extension crate {
         public static func grouped(_ words: Swift.ArraySlice<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.BTreeSet<RydshiftMirror.RustString>> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.string).encode(words, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1254()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.BTreeSet<RydshiftMirror.RustString>> = try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.usize, RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.string, RydshiftMirror.RustString.Ord.self), RydshiftMirror.Integer<Swift.UInt>.Ord.self).decode(&reader)
             try reader.finish()
             return value
@@ -216,11 +211,11 @@ extension crate {
                 value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_23)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<RydshiftMirror.Str>> = .`some`(RydshiftMirror.Elements([RydshiftMirror.Str("pear"), RydshiftMirror.Str("fig"), RydshiftMirror.Str("plum"), RydshiftMirror.Str("kiwi"), RydshiftMirror.Str("apple"), RydshiftMirror.Str("fig")], .positional))
+            let operand: RydshiftMirror.Elements<RydshiftMirror.Str> = RydshiftMirror.Elements([RydshiftMirror.Str("pear"), RydshiftMirror.Str("fig"), RydshiftMirror.Str("plum"), RydshiftMirror.Str("kiwi"), RydshiftMirror.Str("apple"), RydshiftMirror.Str("fig")], .positional)
             let called_closure_15: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (argument0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                 return RydshiftMirror.RustString(argument0)
             }
-            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand!.map(called_closure_15).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            let words: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand.map(called_closure_15).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_36: RydshiftMirror.Arguments
                 let temporary_4: RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.BTreeSet<RydshiftMirror.RustString>> = try crate.crossed_ordered.grouped(words.elements[...])

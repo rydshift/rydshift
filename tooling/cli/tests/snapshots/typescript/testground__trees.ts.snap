@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, FormatterType, OrderingType, FmtErrorType, BTreeMapType, BTreeSetType, RustStringType, BTreeEntryType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, FormatterType, OrderingType, FmtErrorType, BTreeMapType, BTreeSetType, RustStringType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, drop as drop_3, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/trees.rs", 27, 20);
@@ -56,28 +56,23 @@ function dropGlue3(value: OptionType<Value>): void {
 		dropGlue1(value);
 	}
 }
-function dropGlue4(value: BTreeEntryType<Key, Value>): void {
-	BTreeMap.dropVacant(value, (key: Key): void => {
-		dropGlue0(key);
-	});
-}
-function dropGlue5(value: BTreeSetType<Key>): void {
+function dropGlue4(value: BTreeSetType<Key>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue6(value: Loud): void {
+function dropGlue5(value: Loud): void {
 	drop_3(value);
 }
 function dropGlue7(value: [Loud, Loud]): void {
 	let failure!: unknown;
 	try {
-		dropGlue6(value[0]);
+		dropGlue5(value[0]);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue6(value[1]);
+		dropGlue5(value[1]);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -85,33 +80,33 @@ function dropGlue7(value: [Loud, Loud]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: OptionType<[Loud, Loud]>): void {
+function dropGlue6(value: OptionType<[Loud, Loud]>): void {
 	if (value !== null) {
 		dropGlue7(value);
 	}
 }
-function dropGlue9(value: OptionType<Loud>): void {
+function dropGlue8(value: OptionType<Loud>): void {
 	if (value !== null) {
-		dropGlue6(value);
+		dropGlue5(value);
 	}
 }
-function dropGlue10(value: Loud[]): void {
+function dropGlue9(value: Loud[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue6(element);
+		dropGlue5(element);
 	});
 }
-function dropGlue12(value: Brittle): void {
+function dropGlue11(value: Brittle): void {
 	drop_2_2(value);
 }
-function dropGlue11(value: [Loud, Brittle]): void {
+function dropGlue10(value: [Loud, Brittle]): void {
 	let failure!: unknown;
 	try {
-		dropGlue6(value[0]);
+		dropGlue5(value[0]);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue12(value[1]);
+		dropGlue11(value[1]);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -119,16 +114,16 @@ function dropGlue11(value: [Loud, Brittle]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue13(value: BTreeMapType<Loud, Brittle>): void {
+function dropGlue12(value: BTreeMapType<Loud, Brittle>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure2!: unknown;
 		try {
-			dropGlue6(entry[0]);
+			dropGlue5(entry[0]);
 		} catch (error3) {
 			failure2 = continued(failure2, error3);
 		}
 		try {
-			dropGlue12(entry[1]);
+			dropGlue11(entry[1]);
 		} catch (error4) {
 			failure2 = continued(failure2, error4);
 		}
@@ -379,31 +374,7 @@ export function filled(count: number): BTreeMapType<Key, Value> {
 		let id!: number;
 		const patternValue = parameter;
 		true && (value = patternValue[0], true) && (id = patternValue[1], true);
-		const held: Key = key(value, id);
-		let s!: Value;
-		let live = true;
-		{
-			let unwound = false;
-			try {
-				s = { 0: id } satisfies Value;
-				live = false;
-			} catch (thrown) {
-				unwound = true;
-				unwinding(thrown, () => {
-					if (live) {
-						dropGlue0(held);
-					}
-				});
-				throw thrown;
-			} finally {
-				if (!unwound) {
-					if (live) {
-						dropGlue0(held);
-					}
-				}
-			}
-		}
-		return [held, s] satisfies [Key, Value];
+		return [key(value, id), { 0: id } satisfies Value] satisfies [Key, Value];
 	}), impl4, {
 		...impl1,
 		isEq: true
@@ -424,7 +395,7 @@ export function filled(count: number): BTreeMapType<Key, Value> {
 export function compared(): undefined {
 	let map: BTreeMapType<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMapType<Key, Value>;
 	{
-		let unwound27 = false;
+		let unwound18 = false;
 		try {
 			counted<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -505,8 +476,10 @@ export function compared(): undefined {
 			counted<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("removals", (): undefined => {
-				loop: for (const item of scrambled(120)) {
-					const value2: number = item;
+				const items: number[] = scrambled(120);
+				const len = items.length;
+				loop: for (let i = 0; i < len; i = i + 1) {
+					const value2: number = items[i] as number;
 					let tmp2!: Key | undefined;
 					let tmp3!: OptionType<Value> | undefined;
 					{
@@ -774,31 +747,7 @@ export function compared(): undefined {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("collected", (): undefined => {
 				const built: BTreeMapType<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(scrambled(90), void 0, "positional"), (value3: number): [Key, Value] => {
-					const held2: Key = key(U32.rem(value3, 40, panicSite8), value3);
-					let s8!: Value;
-					let live2 = true;
-					{
-						let unwound7 = false;
-						try {
-							s8 = { 0: value3 } satisfies Value;
-							live2 = false;
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							});
-							throw thrown7;
-						} finally {
-							if (!unwound7) {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							}
-						}
-					}
-					return [held2, s8] satisfies [Key, Value];
+					return [key(U32.rem(value3, 40, panicSite8), value3), { 0: value3 } satisfies Value] satisfies [Key, Value];
 				}), impl4, {
 					...impl1,
 					isEq: true
@@ -816,7 +765,7 @@ export function compared(): undefined {
 					value: dropGlue1
 				});
 				{
-					let unwound8 = false;
+					let unwound7 = false;
 					try {
 						let v5!: Arguments;
 						const args7: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(built))] satisfies [number | bigint];
@@ -834,14 +783,14 @@ export function compared(): undefined {
 						}]);
 						print(v5);
 						return;
-					} catch (thrown8) {
-						unwound8 = true;
-						unwinding(thrown8, () => {
+					} catch (thrown7) {
+						unwound7 = true;
+						unwinding(thrown7, () => {
 							dropGlue2(built);
 						});
-						throw thrown8;
+						throw thrown7;
 					} finally {
-						if (!unwound8) {
+						if (!unwound7) {
 							dropGlue2(built);
 						}
 					}
@@ -849,52 +798,27 @@ export function compared(): undefined {
 			});
 			let small: BTreeMapType<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMapType<Key, Value>;
 			{
-				let unwound26 = false;
+				let unwound17 = false;
 				try {
 					let tmp6!: OptionType<Value> | undefined;
 					{
-						let unwound10 = false;
+						let unwound8 = false;
 						try {
-							const s9: BTreeMapType<Key, Value> = small;
-							const held3: Key = key(1, 1001);
-							let s10!: Value;
-							let live3 = true;
-							{
-								let unwound9 = false;
-								try {
-									s10 = { 0: 1001 } satisfies Value;
-									live3 = false;
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
-										if (live3) {
-											dropGlue0(held3);
-										}
-									});
-									throw thrown9;
-								} finally {
-									if (!unwound9) {
-										if (live3) {
-											dropGlue0(held3);
-										}
-									}
-								}
-							}
-							const t6: OptionType<Value> = BTreeMap.insert(s9, held3, s10, {
+							const t6: OptionType<Value> = BTreeMap.insert(small, key(1, 1001), { 0: 1001 } satisfies Value, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
 							tmp6 = t6;
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
 								if (tmp6 !== void 0) {
 									dropGlue3(tmp6);
 								}
 							});
-							throw thrown10;
+							throw thrown8;
 						} finally {
-							if (!unwound10) {
+							if (!unwound8) {
 								if (tmp6 !== void 0) {
 									dropGlue3(tmp6);
 								}
@@ -903,48 +827,23 @@ export function compared(): undefined {
 					}
 					let tmp7!: OptionType<Value> | undefined;
 					{
-						let unwound12 = false;
+						let unwound9 = false;
 						try {
-							const s11: BTreeMapType<Key, Value> = small;
-							const held4: Key = key(2, 1002);
-							let s12!: Value;
-							let live4 = true;
-							{
-								let unwound11 = false;
-								try {
-									s12 = { 0: 1002 } satisfies Value;
-									live4 = false;
-								} catch (thrown11) {
-									unwound11 = true;
-									unwinding(thrown11, () => {
-										if (live4) {
-											dropGlue0(held4);
-										}
-									});
-									throw thrown11;
-								} finally {
-									if (!unwound11) {
-										if (live4) {
-											dropGlue0(held4);
-										}
-									}
-								}
-							}
-							const t7: OptionType<Value> = BTreeMap.insert(s11, held4, s12, {
+							const t7: OptionType<Value> = BTreeMap.insert(small, key(2, 1002), { 0: 1002 } satisfies Value, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
 							tmp7 = t7;
-						} catch (thrown12) {
-							unwound12 = true;
-							unwinding(thrown12, () => {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
 								if (tmp7 !== void 0) {
 									dropGlue3(tmp7);
 								}
 							});
-							throw thrown12;
+							throw thrown9;
 						} finally {
-							if (!unwound12) {
+							if (!unwound9) {
 								if (tmp7 !== void 0) {
 									dropGlue3(tmp7);
 								}
@@ -952,31 +851,7 @@ export function compared(): undefined {
 						}
 					}
 					let v6!: Arguments;
-					const held5: BTreeEntryType<Key, Value> = BTreeMap.entry(small, key(1, 1003), dropGlue0);
-					let s13!: Value;
-					let live5 = true;
-					{
-						let unwound13 = false;
-						try {
-							s13 = { 0: 1004 } satisfies Value;
-							live5 = false;
-						} catch (thrown13) {
-							unwound13 = true;
-							unwinding(thrown13, () => {
-								if (live5) {
-									dropGlue4(held5);
-								}
-							});
-							throw thrown13;
-						} finally {
-							if (!unwound13) {
-								if (live5) {
-									dropGlue4(held5);
-								}
-							}
-						}
-					}
-					const args9: [number] = [BTreeMap.orInsertValue(held5, s13, dropGlue1)[0]] satisfies [number];
+					const args9: [number] = [BTreeMap.orInsertValue(BTreeMap.entry(small, key(1, 1003), dropGlue0), { 0: 1004 } satisfies Value, dropGlue1)[0]] satisfies [number];
 					const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
 					v6 = Fmt.compose(["entry ", "\n"], args10, [{
 						arg: 0,
@@ -991,78 +866,27 @@ export function compared(): undefined {
 					}]);
 					print(v6);
 					let v7!: Arguments;
-					const s14: BTreeMapType<Key, Value> = small;
-					const held6: Key = key(2, 1005);
-					let s15!: Value;
-					let live6 = true;
-					{
-						let unwound14 = false;
-						try {
-							s15 = { 0: 1006 } satisfies Value;
-							live6 = false;
-						} catch (thrown14) {
-							unwound14 = true;
-							unwinding(thrown14, () => {
-								if (live6) {
-									dropGlue0(held6);
-								}
-							});
-							throw thrown14;
-						} finally {
-							if (!unwound14) {
-								if (live6) {
-									dropGlue0(held6);
-								}
-							}
-						}
-					}
-					const held7: OptionType<Value> = BTreeMap.insert(s14, held6, s15, {
+					const args11: [OptionType<number>] = [Option.map(BTreeMap.insert(small, key(2, 1005), { 0: 1006 } satisfies Value, {
 						key: dropGlue0,
 						value: dropGlue1
-					});
-					let s16!: {
-						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live7 = true;
-					{
-						let unwound16 = false;
-						try {
-							s16 = (old2: Value): number => {
-								{
-									let unwound15 = false;
-									try {
-										return old2[0];
-									} catch (thrown15) {
-										unwound15 = true;
-										unwinding(thrown15, () => {
-											dropGlue1(old2);
-										});
-										throw thrown15;
-									} finally {
-										if (!unwound15) {
-											dropGlue1(old2);
-										}
-									}
-								}
-							};
-							live7 = false;
-						} catch (thrown16) {
-							unwound16 = true;
-							unwinding(thrown16, () => {
-								if (live7) {
-									dropGlue3(held7);
-								}
-							});
-							throw thrown16;
-						} finally {
-							if (!unwound16) {
-								if (live7) {
-									dropGlue3(held7);
+					}), (old2: Value): number => {
+						{
+							let unwound10 = false;
+							try {
+								return old2[0];
+							} catch (thrown10) {
+								unwound10 = true;
+								unwinding(thrown10, () => {
+									dropGlue1(old2);
+								});
+								throw thrown10;
+							} finally {
+								if (!unwound10) {
+									dropGlue1(old2);
 								}
 							}
 						}
-					}
-					const args11: [OptionType<number>] = [Option.map(held7, s16)] satisfies [OptionType<number>];
+					})] satisfies [OptionType<number>];
 					const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["insert ", "\n"], args12, [{
 						arg: 0,
@@ -1078,61 +902,35 @@ export function compared(): undefined {
 					print(v7);
 					let tmp8!: Key | undefined;
 					{
-						let unwound19 = false;
+						let unwound12 = false;
 						try {
 							let v8!: Arguments;
-							const s17: BTreeMapType<Key, Value> = small;
+							const s8: BTreeMapType<Key, Value> = small;
 							const t8: Key = key(1, 0);
 							tmp8 = t8;
-							const held8: OptionType<Value> = BTreeMap.removeBorrowed(s17, t8, { borrow: (value: Key) => {
+							const args13: [OptionType<number>] = [Option.map(BTreeMap.removeBorrowed(s8, t8, { borrow: (value: Key) => {
 								return value;
 							} }, impl4, {
 								key: dropGlue0,
 								value: dropGlue1
-							});
-							let s18!: {
-								"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live8 = true;
-							{
-								let unwound18 = false;
-								try {
-									s18 = (value4: Value): number => {
-										{
-											let unwound17 = false;
-											try {
-												return value4[0];
-											} catch (thrown17) {
-												unwound17 = true;
-												unwinding(thrown17, () => {
-													dropGlue1(value4);
-												});
-												throw thrown17;
-											} finally {
-												if (!unwound17) {
-													dropGlue1(value4);
-												}
-											}
-										}
-									};
-									live8 = false;
-								} catch (thrown18) {
-									unwound18 = true;
-									unwinding(thrown18, () => {
-										if (live8) {
-											dropGlue3(held8);
-										}
-									});
-									throw thrown18;
-								} finally {
-									if (!unwound18) {
-										if (live8) {
-											dropGlue3(held8);
+							}), (value4: Value): number => {
+								{
+									let unwound11 = false;
+									try {
+										return value4[0];
+									} catch (thrown11) {
+										unwound11 = true;
+										unwinding(thrown11, () => {
+											dropGlue1(value4);
+										});
+										throw thrown11;
+									} finally {
+										if (!unwound11) {
+											dropGlue1(value4);
 										}
 									}
 								}
-							}
-							const args13: [OptionType<number>] = [Option.map(held8, s18)] satisfies [OptionType<number>];
+							})] satisfies [OptionType<number>];
 							const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["removed ", "\n"], args14, [{
 								arg: 0,
@@ -1146,16 +944,16 @@ export function compared(): undefined {
 								debugHex: null
 							}]);
 							print(v8);
-						} catch (thrown19) {
-							unwound19 = true;
-							unwinding(thrown19, () => {
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
 								if (tmp8 !== void 0) {
 									dropGlue0(tmp8);
 								}
 							});
-							throw thrown19;
+							throw thrown12;
 						} finally {
-							if (!unwound19) {
+							if (!unwound12) {
 								if (tmp8 !== void 0) {
 									dropGlue0(tmp8);
 								}
@@ -1163,78 +961,27 @@ export function compared(): undefined {
 						}
 					}
 					let v9!: Arguments;
-					const s19: BTreeMapType<Key, Value> = small;
-					const held9: Key = key(3, 1007);
-					let s20!: Value;
-					let live9 = true;
-					{
-						let unwound20 = false;
-						try {
-							s20 = { 0: 1008 } satisfies Value;
-							live9 = false;
-						} catch (thrown20) {
-							unwound20 = true;
-							unwinding(thrown20, () => {
-								if (live9) {
-									dropGlue0(held9);
-								}
-							});
-							throw thrown20;
-						} finally {
-							if (!unwound20) {
-								if (live9) {
-									dropGlue0(held9);
-								}
-							}
-						}
-					}
-					const held10: OptionType<Value> = BTreeMap.insert(s19, held9, s20, {
+					const args15: [OptionType<number>] = [Option.map(BTreeMap.insert(small, key(3, 1007), { 0: 1008 } satisfies Value, {
 						key: dropGlue0,
 						value: dropGlue1
-					});
-					let s21!: {
-						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live10 = true;
-					{
-						let unwound22 = false;
-						try {
-							s21 = (old3: Value): number => {
-								{
-									let unwound21 = false;
-									try {
-										return old3[0];
-									} catch (thrown21) {
-										unwound21 = true;
-										unwinding(thrown21, () => {
-											dropGlue1(old3);
-										});
-										throw thrown21;
-									} finally {
-										if (!unwound21) {
-											dropGlue1(old3);
-										}
-									}
-								}
-							};
-							live10 = false;
-						} catch (thrown22) {
-							unwound22 = true;
-							unwinding(thrown22, () => {
-								if (live10) {
-									dropGlue3(held10);
-								}
-							});
-							throw thrown22;
-						} finally {
-							if (!unwound22) {
-								if (live10) {
-									dropGlue3(held10);
+					}), (old3: Value): number => {
+						{
+							let unwound13 = false;
+							try {
+								return old3[0];
+							} catch (thrown13) {
+								unwound13 = true;
+								unwinding(thrown13, () => {
+									dropGlue1(old3);
+								});
+								throw thrown13;
+							} finally {
+								if (!unwound13) {
+									dropGlue1(old3);
 								}
 							}
 						}
-					}
-					const args15: [OptionType<number>] = [Option.map(held10, s21)] satisfies [OptionType<number>];
+					})] satisfies [OptionType<number>];
 					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v9 = Fmt.compose(["inserted ", "\n"], args16, [{
 						arg: 0,
@@ -1264,7 +1011,7 @@ export function compared(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, dropGlue0);
 					{
-						let unwound25 = false;
+						let unwound16 = false;
 						try {
 							const other: BTreeSetType<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (value6: number): Key => {
 								return key(U32.add(value6, 5, panicSite9), value6);
@@ -1282,7 +1029,7 @@ export function compared(): undefined {
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
 							{
-								let unwound24 = false;
+								let unwound15 = false;
 								try {
 									const make4 = (): Remade<{
 										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -1409,24 +1156,24 @@ export function compared(): undefined {
 										BTreeSet.insert(set, key(7, 7), dropGlue0);
 										let tmp9!: Key | undefined;
 										{
-											let unwound23 = false;
+											let unwound14 = false;
 											try {
-												const s22: BTreeSetType<Key> = set;
+												const s9: BTreeSetType<Key> = set;
 												const t9: Key = key(0, 0);
 												tmp9 = t9;
-												BTreeSet.removeBorrowed(s22, t9, { borrow: (value: Key) => {
+												BTreeSet.removeBorrowed(s9, t9, { borrow: (value: Key) => {
 													return value;
 												} }, impl4, dropGlue0);
-											} catch (thrown23) {
-												unwound23 = true;
-												unwinding(thrown23, () => {
+											} catch (thrown14) {
+												unwound14 = true;
+												unwinding(thrown14, () => {
 													if (tmp9 !== void 0) {
 														dropGlue0(tmp9);
 													}
 												});
-												throw thrown23;
+												throw thrown14;
 											} finally {
-												if (!unwound23) {
+												if (!unwound14) {
 													if (tmp9 !== void 0) {
 														dropGlue0(tmp9);
 													}
@@ -1467,182 +1214,60 @@ export function compared(): undefined {
 										return;
 									});
 									return;
-								} catch (thrown24) {
-									unwound24 = true;
-									unwinding(thrown24, () => {
-										dropGlue5(other);
+								} catch (thrown15) {
+									unwound15 = true;
+									unwinding(thrown15, () => {
+										dropGlue4(other);
 									});
-									throw thrown24;
+									throw thrown15;
 								} finally {
-									if (!unwound24) {
-										dropGlue5(other);
+									if (!unwound15) {
+										dropGlue4(other);
 									}
 								}
 							}
-						} catch (thrown25) {
-							unwound25 = true;
-							unwinding(thrown25, () => {
-								dropGlue5(set);
+						} catch (thrown16) {
+							unwound16 = true;
+							unwinding(thrown16, () => {
+								dropGlue4(set);
 							});
-							throw thrown25;
+							throw thrown16;
 						} finally {
-							if (!unwound25) {
-								dropGlue5(set);
+							if (!unwound16) {
+								dropGlue4(set);
 							}
 						}
 					}
-				} catch (thrown26) {
-					unwound26 = true;
-					unwinding(thrown26, () => {
+				} catch (thrown17) {
+					unwound17 = true;
+					unwinding(thrown17, () => {
 						dropGlue2(small);
 					});
-					throw thrown26;
+					throw thrown17;
 				} finally {
-					if (!unwound26) {
+					if (!unwound17) {
 						dropGlue2(small);
 					}
 				}
 			}
-		} catch (thrown27) {
-			unwound27 = true;
-			unwinding(thrown27, () => {
+		} catch (thrown18) {
+			unwound18 = true;
+			unwinding(thrown18, () => {
 				dropGlue2(map);
 			});
-			throw thrown27;
+			throw thrown18;
 		} finally {
-			if (!unwound27) {
+			if (!unwound18) {
 				dropGlue2(map);
 			}
 		}
 	}
 }
 export function tree(): BTreeMapType<Loud, Loud> {
-	const held: Loud = { 0: "key a" } satisfies Loud;
-	let s!: Loud;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "value a" } satisfies Loud;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue6(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue6(held);
-				}
-			}
-		}
-	}
-	const held5: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
-	let s5!: [Loud, Loud];
-	let s6!: [Loud, Loud];
-	let live5 = true;
-	{
-		let unwound5 = false;
-		try {
-			const held2: Loud = { 0: "key b" } satisfies Loud;
-			let s2!: Loud;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s2 = { 0: "value b" } satisfies Loud;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue6(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue6(held2);
-						}
-					}
-				}
-			}
-			const held4: [Loud, Loud] = [held2, s2] satisfies [Loud, Loud];
-			let s4!: [Loud, Loud];
-			let live4 = true;
-			{
-				let unwound4 = false;
-				try {
-					const held3: Loud = { 0: "key c" } satisfies Loud;
-					let s3!: Loud;
-					let live3 = true;
-					{
-						let unwound3 = false;
-						try {
-							s3 = { 0: "value c" } satisfies Loud;
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue6(held3);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue6(held3);
-								}
-							}
-						}
-					}
-					s4 = [held3, s3] satisfies [Loud, Loud];
-					live4 = false;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live4) {
-							dropGlue7(held4);
-						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
-						if (live4) {
-							dropGlue7(held4);
-						}
-					}
-				}
-			}
-			s5 = held4;
-			s6 = s4;
-			live5 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live5) {
-					dropGlue7(held5);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live5) {
-					dropGlue7(held5);
-				}
-			}
-		}
-	}
 	return BTreeMap.from([
-		held5,
-		s5,
-		s6
+		[{ 0: "key a" } satisfies Loud, { 0: "value a" } satisfies Loud] satisfies [Loud, Loud],
+		[{ 0: "key b" } satisfies Loud, { 0: "value b" } satisfies Loud] satisfies [Loud, Loud],
+		[{ 0: "key c" } satisfies Loud, { 0: "value c" } satisfies Loud] satisfies [Loud, Loud]
 	] satisfies [Loud, Loud][], impl4_2, {
 		...impl6_2,
 		isEq: true
@@ -1662,8 +1287,8 @@ export function tree(): BTreeMapType<Loud, Loud> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
-		key: dropGlue6,
-		value: dropGlue6
+		key: dropGlue5,
+		value: dropGlue5
 	});
 }
 export function firstOf<
@@ -1714,12 +1339,12 @@ export function firstOf<
 }
 export function views(): undefined {
 	let pairs: ArrayIter<[Loud, Loud]> = BTreeMap.intoIter(tree(), {
-		key: dropGlue6,
-		value: dropGlue6
+		key: dropGlue5,
+		value: dropGlue5
 	});
 	let live = true;
 	{
-		let unwound13 = false;
+		let unwound10 = false;
 		try {
 			let tmp!: OptionType<[Loud, Loud]> | undefined;
 			{
@@ -1746,45 +1371,21 @@ export function views(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (tmp !== void 0) {
-							dropGlue8(tmp);
+							dropGlue6(tmp);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (tmp !== void 0) {
-							dropGlue8(tmp);
+							dropGlue6(tmp);
 						}
 					}
 				}
 			}
 			live = false;
 			Iter.drop(pairs);
-			const held: Loud = { 0: "hash pair key" } satisfies Loud;
-			let s!: Loud;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = { 0: "hash pair value" } satisfies Loud;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue6(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue6(held);
-						}
-					}
-				}
-			}
-			const hashed: ArrayIter<[Loud, Loud]> = HashMap.intoIter(HashMap.from([[held, s] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
+			const hashed: ArrayIter<[Loud, Loud]> = HashMap.intoIter(HashMap.from([[{ 0: "hash pair key" } satisfies Loud, { 0: "hash pair value" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
 				...impl6_2,
 				isEq: true
 			}, {
@@ -1803,15 +1404,15 @@ export function views(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, {
-				key: dropGlue6,
-				value: dropGlue6
+				key: dropGlue5,
+				value: dropGlue5
 			}), void 0, {
-				key: dropGlue6,
-				value: dropGlue6
+				key: dropGlue5,
+				value: dropGlue5
 			});
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound12 = false;
+				let unwound9 = false;
 				try {
 					let v2!: Arguments;
 					const args3: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
@@ -1834,19 +1435,19 @@ export function views(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					live3 = false;
+					live2 = false;
 					Iter.drop(hashed);
 					let keys: IterType<Loud> = BTreeMap.intoKeys(tree(), {
-						key: dropGlue6,
-						value: dropGlue6
+						key: dropGlue5,
+						value: dropGlue5
 					});
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound11 = false;
+						let unwound8 = false;
 						try {
 							let tmp2!: OptionType<Loud> | undefined;
 							{
-								let unwound3 = false;
+								let unwound2 = false;
 								try {
 									let v3!: Arguments;
 									const t2: OptionType<Loud> = Iter.next(keys);
@@ -1885,35 +1486,35 @@ export function views(): undefined {
 										debugHex: null
 									}]);
 									print(v3);
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
 										if (tmp2 !== void 0) {
-											dropGlue9(tmp2);
+											dropGlue8(tmp2);
 										}
 									});
-									throw thrown3;
+									throw thrown2;
 								} finally {
-									if (!unwound3) {
+									if (!unwound2) {
 										if (tmp2 !== void 0) {
-											dropGlue9(tmp2);
+											dropGlue8(tmp2);
 										}
 									}
 								}
 							}
-							live4 = false;
+							live3 = false;
 							Iter.drop(keys);
 							let values: IterType<Loud> = BTreeMap.intoValues(tree(), {
-								key: dropGlue6,
-								value: dropGlue6
+								key: dropGlue5,
+								value: dropGlue5
 							});
-							let live5 = true;
+							let live4 = true;
 							{
-								let unwound10 = false;
+								let unwound7 = false;
 								try {
 									let tmp3!: OptionType<Loud> | undefined;
 									{
-										let unwound4 = false;
+										let unwound3 = false;
 										try {
 											let v4!: Arguments;
 											const t3: OptionType<Loud> = Iter.nextBack(values);
@@ -1946,32 +1547,32 @@ export function views(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-										} catch (thrown4) {
-											unwound4 = true;
-											unwinding(thrown4, () => {
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
 												if (tmp3 !== void 0) {
-													dropGlue9(tmp3);
+													dropGlue8(tmp3);
 												}
 											});
-											throw thrown4;
+											throw thrown3;
 										} finally {
-											if (!unwound4) {
+											if (!unwound3) {
 												if (tmp3 !== void 0) {
-													dropGlue9(tmp3);
+													dropGlue8(tmp3);
 												}
 											}
 										}
 									}
-									live5 = false;
+									live4 = false;
 									Iter.drop(values);
 									let tmp4!: OptionType<Loud> | undefined;
 									{
-										let unwound5 = false;
+										let unwound4 = false;
 										try {
 											let v5!: Arguments;
 											const t4: OptionType<Loud> = firstOf<IterType<Loud>, Loud>(BTreeMap.intoKeys(tree(), {
-												key: dropGlue6,
-												value: dropGlue6
+												key: dropGlue5,
+												value: dropGlue5
 											}), {
 												next: (iterator: IterType<Loud>) => {
 													return Iter.next(iterator);
@@ -1985,14 +1586,14 @@ export function views(): undefined {
 														});
 													});
 												},
-												Item_drop: dropGlue6
+												Item_drop: dropGlue5
 											}, (value: IterType<Loud>): void => {
 												Iter.drop(value);
 											});
 											tmp4 = t4;
 											const args9: [OptionType<Loud>, number | bigint] = [t4, IntegerCrossing.wideHybrid(Iter.count(BTreeMap.intoValues(tree(), {
-												key: dropGlue6,
-												value: dropGlue6
+												key: dropGlue5,
+												value: dropGlue5
 											}), void 0, panicSite14))] satisfies [OptionType<Loud>, number | bigint];
 											const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(impl1_2).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
 											v5 = Fmt.compose([
@@ -2021,25 +1622,25 @@ export function views(): undefined {
 												debugHex: null
 											}]);
 											print(v5);
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												if (tmp4 !== void 0) {
-													dropGlue9(tmp4);
+													dropGlue8(tmp4);
 												}
 											});
-											throw thrown5;
+											throw thrown4;
 										} finally {
-											if (!unwound5) {
+											if (!unwound4) {
 												if (tmp4 !== void 0) {
-													dropGlue9(tmp4);
+													dropGlue8(tmp4);
 												}
 											}
 										}
 									}
 									const collected: Loud[] = Iter.collectVec(BTreeMap.intoValues(tree(), {
-										key: dropGlue6,
-										value: dropGlue6
+										key: dropGlue5,
+										value: dropGlue5
 									}), void 0, {
 										size: 16,
 										align: 8,
@@ -2056,9 +1657,9 @@ export function views(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									let live6 = true;
+									let live5 = true;
 									{
-										let unwound9 = false;
+										let unwound6 = false;
 										try {
 											let v6!: Arguments;
 											const args11: [Loud[]] = [collected] satisfies [Loud[]];
@@ -2075,33 +1676,9 @@ export function views(): undefined {
 												debugHex: null
 											}]);
 											print(v6);
-											live6 = false;
-											dropGlue10(collected);
-											const held2: Loud = { 0: "hash key" } satisfies Loud;
-											let s2!: Loud;
-											let live7 = true;
-											{
-												let unwound6 = false;
-												try {
-													s2 = { 0: "hash value" } satisfies Loud;
-													live7 = false;
-												} catch (thrown6) {
-													unwound6 = true;
-													unwinding(thrown6, () => {
-														if (live7) {
-															dropGlue6(held2);
-														}
-													});
-													throw thrown6;
-												} finally {
-													if (!unwound6) {
-														if (live7) {
-															dropGlue6(held2);
-														}
-													}
-												}
-											}
-											const keys2: Loud[] = Iter.collectVec(HashMap.intoKeys(HashMap.from([[held2, s2] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
+											live5 = false;
+											dropGlue9(collected);
+											const keys2: Loud[] = Iter.collectVec(HashMap.intoKeys(HashMap.from([[{ 0: "hash key" } satisfies Loud, { 0: "hash value" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
 												...impl6_2,
 												isEq: true
 											}, {
@@ -2120,11 +1697,11 @@ export function views(): undefined {
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, HashMap.WIDE, {
-												key: dropGlue6,
-												value: dropGlue6
+												key: dropGlue5,
+												value: dropGlue5
 											}), void 0, {
-												key: dropGlue6,
-												value: dropGlue6
+												key: dropGlue5,
+												value: dropGlue5
 											}), void 0, {
 												size: 16,
 												align: 8,
@@ -2141,9 +1718,9 @@ export function views(): undefined {
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
-											let live8 = true;
+											let live6 = true;
 											{
-												let unwound8 = false;
+												let unwound5 = false;
 												try {
 													let v7!: Arguments;
 													const args13: [Loud[]] = [keys2] satisfies [Loud[]];
@@ -2160,34 +1737,10 @@ export function views(): undefined {
 														debugHex: null
 													}]);
 													print(v7);
-													live8 = false;
-													dropGlue10(keys2);
+													live6 = false;
+													dropGlue9(keys2);
 													let v8!: Arguments;
-													const held3: Loud = { 0: "hash key 2" } satisfies Loud;
-													let s3!: Loud;
-													let live9 = true;
-													{
-														let unwound7 = false;
-														try {
-															s3 = { 0: "hash value 2" } satisfies Loud;
-															live9 = false;
-														} catch (thrown7) {
-															unwound7 = true;
-															unwinding(thrown7, () => {
-																if (live9) {
-																	dropGlue6(held3);
-																}
-															});
-															throw thrown7;
-														} finally {
-															if (!unwound7) {
-																if (live9) {
-																	dropGlue6(held3);
-																}
-															}
-														}
-													}
-													const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(HashMap.intoValues(HashMap.from([[held3, s3] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
+													const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(HashMap.intoValues(HashMap.from([[{ 0: "hash key 2" } satisfies Loud, { 0: "hash value 2" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl3_2, {
 														...impl6_2,
 														isEq: true
 													}, {
@@ -2206,11 +1759,11 @@ export function views(): undefined {
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, HashMap.WIDE, {
-														key: dropGlue6,
-														value: dropGlue6
+														key: dropGlue5,
+														value: dropGlue5
 													}), void 0, {
-														key: dropGlue6,
-														value: dropGlue6
+														key: dropGlue5,
+														value: dropGlue5
 													}), void 0, panicSite15))] satisfies [number | bigint];
 													const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
 													v8 = Fmt.compose(["hash values ", "\n"], args16, [{
@@ -2304,96 +1857,96 @@ export function views(): undefined {
 													}]);
 													print(v9);
 													return;
-												} catch (thrown8) {
-													unwound8 = true;
-													unwinding(thrown8, () => {
-														if (live8) {
-															dropGlue10(keys2);
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live6) {
+															dropGlue9(keys2);
 														}
 													});
-													throw thrown8;
+													throw thrown5;
 												} finally {
-													if (!unwound8) {
-														if (live8) {
-															dropGlue10(keys2);
+													if (!unwound5) {
+														if (live6) {
+															dropGlue9(keys2);
 														}
 													}
 												}
 											}
-										} catch (thrown9) {
-											unwound9 = true;
-											unwinding(thrown9, () => {
-												if (live6) {
-													dropGlue10(collected);
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												if (live5) {
+													dropGlue9(collected);
 												}
 											});
-											throw thrown9;
+											throw thrown6;
 										} finally {
-											if (!unwound9) {
-												if (live6) {
-													dropGlue10(collected);
+											if (!unwound6) {
+												if (live5) {
+													dropGlue9(collected);
 												}
 											}
 										}
 									}
-								} catch (thrown10) {
-									unwound10 = true;
-									unwinding(thrown10, () => {
-										if (live5) {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live4) {
 											Iter.drop(values);
 										}
 									});
-									throw thrown10;
+									throw thrown7;
 								} finally {
-									if (!unwound10) {
-										if (live5) {
+									if (!unwound7) {
+										if (live4) {
 											Iter.drop(values);
 										}
 									}
 								}
 							}
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
-								if (live4) {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (live3) {
 									Iter.drop(keys);
 								}
 							});
-							throw thrown11;
+							throw thrown8;
 						} finally {
-							if (!unwound11) {
-								if (live4) {
+							if (!unwound8) {
+								if (live3) {
 									Iter.drop(keys);
 								}
 							}
 						}
 					}
-				} catch (thrown12) {
-					unwound12 = true;
-					unwinding(thrown12, () => {
-						if (live3) {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live2) {
 							Iter.drop(hashed);
 						}
 					});
-					throw thrown12;
+					throw thrown9;
 				} finally {
-					if (!unwound12) {
-						if (live3) {
+					if (!unwound9) {
+						if (live2) {
 							Iter.drop(hashed);
 						}
 					}
 				}
 			}
-		} catch (thrown13) {
-			unwound13 = true;
-			unwinding(thrown13, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				if (live) {
 					Iter.drop(pairs);
 				}
 			});
-			throw thrown13;
+			throw thrown10;
 		} finally {
-			if (!unwound13) {
+			if (!unwound10) {
 				if (live) {
 					Iter.drop(pairs);
 				}
@@ -2409,52 +1962,27 @@ export function main(): undefined {
 export function panicCaseInsertComparison(): undefined {
 	let map: BTreeMapType<Key, Value> = filled(40);
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			let tmp!: OptionType<Value> | undefined;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
-					const s: BTreeMapType<Key, Value> = map;
-					const held: Key = key(5e3, 1999);
-					let s2!: Value;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s2 = { 0: 1999 } satisfies Value;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					const t: OptionType<Value> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Value> = BTreeMap.insert(map, key(5e3, 1999), { 0: 1999 } satisfies Value, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					tmp = t;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							dropGlue3(tmp);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							dropGlue3(tmp);
 						}
@@ -2464,48 +1992,23 @@ export function panicCaseInsertComparison(): undefined {
 			panicAfter(3);
 			let tmp2!: OptionType<Value> | undefined;
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
-					const s3: BTreeMapType<Key, Value> = map;
-					const held2: Key = key(7, 1500);
-					let s4!: Value;
-					let live2 = true;
-					{
-						let unwound3 = false;
-						try {
-							s4 = { 0: 1500 } satisfies Value;
-							live2 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							}
-						}
-					}
-					const t2: OptionType<Value> = BTreeMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = BTreeMap.insert(map, key(7, 1500), { 0: 1500 } satisfies Value, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					tmp2 = t2;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (tmp2 !== void 0) {
 							dropGlue3(tmp2);
 						}
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						if (tmp2 !== void 0) {
 							dropGlue3(tmp2);
 						}
@@ -2513,14 +2016,14 @@ export function panicCaseInsertComparison(): undefined {
 				}
 			}
 			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue2(map);
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				dropGlue2(map);
 			}
 		}
@@ -2673,14 +2176,14 @@ export function panicCaseOtherHalf(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue6(held);
+					dropGlue5(held);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue6(held);
+					dropGlue5(held);
 				}
 			}
 		}
@@ -2703,14 +2206,14 @@ export function panicCaseOtherHalf(): undefined {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live2) {
-							dropGlue6(held2);
+							dropGlue5(held2);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live2) {
-							dropGlue6(held2);
+							dropGlue5(held2);
 						}
 					}
 				}
@@ -2721,14 +2224,14 @@ export function panicCaseOtherHalf(): undefined {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live3) {
-					dropGlue11(held3);
+					dropGlue10(held3);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live3) {
-					dropGlue11(held3);
+					dropGlue10(held3);
 				}
 			}
 		}
@@ -2752,8 +2255,8 @@ export function panicCaseOtherHalf(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, {
-		key: dropGlue6,
-		value: dropGlue12
+		key: dropGlue5,
+		value: dropGlue11
 	});
 	let live4 = true;
 	{
@@ -2761,8 +2264,8 @@ export function panicCaseOtherHalf(): undefined {
 		try {
 			live4 = false;
 			let keys: IterType<Loud> = BTreeMap.intoKeys(map, {
-				key: dropGlue6,
-				value: dropGlue12
+				key: dropGlue5,
+				value: dropGlue11
 			});
 			{
 				let unwound5 = false;
@@ -2792,14 +2295,14 @@ export function panicCaseOtherHalf(): undefined {
 							unwound4 = true;
 							unwinding(thrown4, () => {
 								if (tmp !== void 0) {
-									dropGlue9(tmp);
+									dropGlue8(tmp);
 								}
 							});
 							throw thrown4;
 						} finally {
 							if (!unwound4) {
 								if (tmp !== void 0) {
-									dropGlue9(tmp);
+									dropGlue8(tmp);
 								}
 							}
 						}
@@ -2821,14 +2324,14 @@ export function panicCaseOtherHalf(): undefined {
 			unwound6 = true;
 			unwinding(thrown6, () => {
 				if (live4) {
-					dropGlue13(map);
+					dropGlue12(map);
 				}
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
 				if (live4) {
-					dropGlue13(map);
+					dropGlue12(map);
 				}
 			}
 		}

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U16, U32, U64, IntegerCrossing, F64, Bool, Ascii, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, print, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, ParseFloatError, Discriminant, BTreeSet, RangeTo, Iter, Layouts, Location, Hasher, DefaultHasher, Browser } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, U64, IntegerCrossing, F64, Bool, Ascii, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, unfilled, fill, print, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, ParseFloatError, Discriminant, BTreeSet, RangeTo, Iter, Layouts, Location, Hasher, DefaultHasher, Browser } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, HasherType, DefaultHasherType, SortLayout, Remade, Glue, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl1 as impl1_2 } from "./bounded_records/private.ts";
 import type { SealedRecord, SealedObjectRecord } from "./bounded_records/private.ts";
@@ -100,6 +100,9 @@ export function fmt(self: Config, f: FormatterType): ResultType<undefined, FmtEr
 }
 export function default_(): Config {
 	return { depth: U8.Default.default() } satisfies Config;
+}
+export interface VisitTypes {
+	readonly A0: unknown;
 }
 export type VisitRecord<
 	Self,
@@ -341,6 +344,9 @@ export function report<E>(error: E, dictionary1: ReportedRecord<E>, dictionary2:
 	]);
 	v = RustString.format(v2);
 	return v;
+}
+export interface AccessTypes {
+	readonly A0: unknown;
 }
 export type AccessRecord<
 	Self,
@@ -642,6 +648,9 @@ export function converted<C>(value: C, dictionary1: {
 }, drop0?: (value: C) => void): bigint {
 	return dictionary1.convert(value);
 }
+export interface NumTypes {
+	readonly A0: unknown;
+}
 export type NumRecord<
 	Self,
 	Associated0
@@ -654,6 +663,9 @@ export type NumRecord<
 	};
 	readonly FromTextErr_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface FloatCoreTypes {
+	readonly A0: unknown;
+}
 export type FloatCoreRecord<
 	Self,
 	Associated0
@@ -670,6 +682,9 @@ export type FloatCoreRecord<
 		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
 	};
 };
+export interface PrimitiveTypes {
+	readonly A0: unknown;
+}
 export type PrimitiveRecord<
 	Self,
 	Associated0
@@ -699,7 +714,7 @@ export function parsedDoubled<
 	{
 		let unwound = false;
 		try {
-			s = (Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			s = (Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 				return (argument0: P): P => {
 					return dictionary1.doubled(argument0);
 				};
@@ -876,6 +891,9 @@ export function mapped<
 			}
 		}
 	}
+}
+export interface StepTypes {
+	readonly A0: unknown;
 }
 export type StepRecord<
 	Self,
@@ -1286,34 +1304,12 @@ export function main(): undefined {
 	] satisfies [number, number[]][];
 	let v!: Arguments;
 	const args: [RustStringType, OptionType<Certificate>, OptionType<number[]>] = [
-		filtered<Certificate>(sections, knot((knot2: {
-			readonly KIND: () => number;
-			readonly section: {
-				"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
-				"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
-			};
-			readonly From: {
-				readonly from: (value: number[], at?: LocationType) => Certificate;
-			};
-		}) => {
-			return impl30(impl28<Certificate>(knot2, impl31), impl31);
-		}), impl29),
-		first<Certificate>(Vec.indexRange(sections, IntegerCrossing.narrowRangeHybrid(RangeTo.new(1)), panicSite6), knot((knot3: {
+		filtered<Certificate>(sections, impl30, impl29),
+		first<Certificate>(Vec.indexRange(sections, IntegerCrossing.narrowRangeHybrid(RangeTo.new(1)), panicSite6), knot((knot2: {
 			"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
 			"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
 		}) => {
-			return impl28<Certificate>(knot((knot4: {
-				readonly KIND: () => number;
-				readonly section: {
-					"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
-					"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
-				};
-				readonly From: {
-					readonly from: (value: number[], at?: LocationType) => Certificate;
-				};
-			}) => {
-				return impl30(knot3, impl31);
-			}), impl31);
+			return impl28<Certificate>(impl30, impl31);
 		})),
 		Option.map(fromSection<Certificate>(2, Vec.made([7] satisfies number[], {
 			size: 1,
@@ -1324,18 +1320,7 @@ export function main(): undefined {
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}), knot((knot5: {
-			readonly KIND: () => number;
-			readonly section: {
-				"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
-				"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
-			};
-			readonly From: {
-				readonly from: (value: number[], at?: LocationType) => Certificate;
-			};
-		}) => {
-			return impl30(impl28<Certificate>(knot5, impl31), impl31);
-		}), impl31), (found: Certificate): number[] => {
+		}), impl30, impl31), (found: Certificate): number[] => {
 			return found[0];
 		})
 	] satisfies [RustStringType, OptionType<Certificate>, OptionType<number[]>];
@@ -1514,7 +1499,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustStringType, RustStringType] = [shown<number>(5, impl3(impl0_2, U8.Display)), shown<string>("text", impl4(impl1_2, Str.Display))] satisfies [RustStringType, RustStringType];
+	const args11: [RustStringType, RustStringType] = [shown<number>(5, impl3), shown<string>("text", impl4)] satisfies [RustStringType, RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1543,7 +1528,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [RustStringType] = [report<Failure>({ 0: "disk" } satisfies Failure, impl8(impl7), impl6, impl5)] satisfies [RustStringType];
+	const args13: [RustStringType] = [report<Failure>({ 0: "disk" } satisfies Failure, impl8, impl6, impl5)] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -1636,7 +1621,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>] = [parsedDoubled<number, ParseFloatErrorType>("1.5", impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+	const args21: [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>] = [parsedDoubled<number, ParseFloatErrorType>("1.5", impl22, F64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1645,7 +1630,7 @@ export function main(): undefined {
 		name: "f64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), parsedDoubled<number, ParseFloatErrorType>("one", impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+	}), parsedDoubled<number, ParseFloatErrorType>("one", impl22, F64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1837,13 +1822,13 @@ export function main(): undefined {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>, number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(skip, 3, pointed$[crate]_36672, impl18<{
+	}["call"]>(skip, 3, pointed$[crate]_37041, impl18<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>()), mapParsed<Skip<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>, number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(skip, 1, pointed$[crate]_36681, impl18<{
+	}["call"]>(skip, 1, pointed$[crate]_37050, impl18<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>())] satisfies [OptionType<number>, OptionType<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args29[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1875,6 +1860,16 @@ export function main(): undefined {
 	print(v16);
 	return;
 }
+export const impl30: {
+	readonly KIND: () => number;
+	readonly section: {
+		"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
+		"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
+	};
+	readonly From: {
+		readonly from: (value: number[], at?: LocationType) => Certificate;
+	};
+} = unfilled();
 export const impl0 = { fmt: (arg0: Config, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
@@ -1884,34 +1879,46 @@ export const impl1 = { default: (): Config => {
 export const impl2 = { visit: (arg0: ConfigVisitor): Config => {
 	return visit(arg0);
 } };
-export function impl3(supertrait0: {}, supertrait1: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}): {
+export const impl3 = ({
+	Display: U8.Display,
+	get sealed(): {} {
+		return impl0_2;
+	}
+} satisfies {
 	readonly sealed: {};
 	readonly Display: {
 		"fmt"(value: number, formatter: FormatterType): unknown;
 	};
-} {
-	const record = {
-		sealed: supertrait0,
-		Display: supertrait1
+} & {
+	readonly sealed: {};
+}) as {
+	readonly sealed: {};
+	readonly Display: {
+		"fmt"(value: number, formatter: FormatterType): unknown;
 	};
-	return record;
-}
-export function impl4(supertrait0: {}, supertrait1: {
-	"fmt"(value: string, formatter: FormatterType): unknown;
-}): {
+} & {
+	readonly sealed: {};
+};
+export const impl4 = ({
+	Display: Str.Display,
+	get sealed(): {} {
+		return impl1_2;
+	}
+} satisfies {
 	readonly sealed: {};
 	readonly Display: {
 		"fmt"(value: string, formatter: FormatterType): unknown;
 	};
-} {
-	const record2 = {
-		sealed: supertrait0,
-		Display: supertrait1
+} & {
+	readonly sealed: {};
+}) as {
+	readonly sealed: {};
+	readonly Display: {
+		"fmt"(value: string, formatter: FormatterType): unknown;
 	};
-	return record2;
-}
+} & {
+	readonly sealed: {};
+};
 export const impl5 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
@@ -1929,72 +1936,17 @@ export const impl7 = {
 		return impl7.source(value);
 	}
 };
-export function impl8(supertrait0: {
-	readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-} & {
-	readonly description: (value: Failure) => string;
-} & {
-	readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-}): {
-	"code"(arg0: Failure): number;
-	readonly Error: {
-		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Failure) => string;
-	} & {
-		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	};
-} {
-	const record3 = {
-		code: (arg0: Failure): number => {
-			return code(arg0);
-		},
-		Error: supertrait0
-	};
-	return record3;
-}
+export const impl8 = {
+	code: (arg0: Failure): number => {
+		return code(arg0);
+	},
+	Error: impl7
+};
 export const impl9 = {
 	failed: (arg0: Source): Failure => {
 		return failed(arg0);
 	},
-	error_0: ({
-		...impl8(impl7),
-		Error: impl7
-	} satisfies {
-		"code"(arg0: Failure): number;
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	} & {
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	}) as {
-		"code"(arg0: Failure): number;
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	} & {
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	},
+	error_0: impl8,
 	error_1: impl6,
 	error_2: impl5
 };
@@ -2009,20 +1961,20 @@ export function impl11<T>(dictionary1: {
 	readonly isEq?: boolean | undefined;
 	"assertReceiverIsTotalEq"?(value: Tagged<T>): undefined;
 } {
-	const record4 = { eq: (arg0: Tagged<T>, arg1: Tagged<T>, _at?: LocationType): boolean => {
+	const record = { eq: (arg0: Tagged<T>, arg1: Tagged<T>, _at?: LocationType): boolean => {
 		return eq<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record4;
+	return record;
 }
 export function impl13<T>(dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): {
 	"hash"(value: Tagged<T>, right: HasherType): undefined;
 } {
-	const record5 = { hash: <H>(arg0: Tagged<T>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
+	const record2 = { hash: <H>(arg0: Tagged<T>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
 		return hash(arg0, arg1, dictionary1, drop0, drop1);
 	} };
-	return record5;
+	return record2;
 }
 export const impl15 = { eq: (arg0: Stamp, arg1: Stamp, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
@@ -2040,7 +1992,7 @@ export function impl18<G extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): G_;
 	}["call"]>): OptionType<G_>;
 } {
-	const record6 = {
+	const record3 = {
 		parse: (arg0: Skip<G>, arg1: number): OptionType<number> => {
 			return parse<G>(arg0, arg1, drop0);
 		},
@@ -2050,12 +2002,12 @@ export function impl18<G extends {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Parameter0;
 			}["call"]
 		>(arg0: Skip<G>, arg1: number, arg2: F, drop1?: (value: Parameter0) => void, drop2?: (value: F) => void): OptionType<Parameter0> => {
-			return mapParsed<Skip<G>, number, Parameter0, F>(arg0, arg1, arg2, record6, (value: Skip<G>): void => {
+			return mapParsed<Skip<G>, number, Parameter0, F>(arg0, arg1, arg2, record3, (value: Skip<G>): void => {
 				dropGlue4(value, drop0);
 			}, void 0, drop1, drop2);
 		}
 	};
-	return record6;
+	return record3;
 }
 export function impl19<
 	Parameter0,
@@ -2073,10 +2025,10 @@ export function impl19<
 }, drop0?: (value: Target) => void): {
 	"convert"(arg0: Wrapper<Parameter0>): Target;
 } {
-	const record7 = { convert: (arg0: Wrapper<Parameter0>): Target => {
+	const record4 = { convert: (arg0: Wrapper<Parameter0>): Target => {
 		return convert<Parameter0, Target>(arg0, dictionary2, dictionary3, dictionary4, drop0);
 	} };
-	return record7;
+	return record4;
 }
 export const impl20 = {
 	fromText: (arg0: string): ResultType<number, ParseFloatErrorType> => {
@@ -2084,102 +2036,17 @@ export const impl20 = {
 	},
 	fromTextErr_0: ParseFloatError.Debug
 };
-export function impl21(supertrait0: {
-	"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
-	readonly fromTextErr_0: {
-		"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
-}, supertrait1: {
-	readonly clone: (value: number, at?: LocationType) => number;
-} & {
-	"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-}, supertrait2: {
-	readonly clone: (value: number, at?: LocationType) => number;
-} & {
-	"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-}): {
-	readonly num: {
-		"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
-		readonly fromTextErr_0: {
-			"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
-	};
-	readonly Copy: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-	};
-} {
-	const record8 = {
-		num: supertrait0,
-		Copy: supertrait1,
-		Clone: supertrait2
-	};
-	return record8;
-}
-export function impl22(supertrait0: {
-	readonly num: {
-		"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
-		readonly fromTextErr_0: {
-			"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
-	};
-	readonly Copy: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-	};
-}): {
-	"doubled"(arg0: number): number;
-	readonly floatCore: {
-		readonly num: {
-			"fromText"(arg0: string): ResultType<number, ParseFloatErrorType>;
-			readonly fromTextErr_0: {
-				"fmt"(value: ParseFloatErrorType, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-			readonly FromTextErr_drop?: ((value: ParseFloatErrorType) => void) | undefined;
-		};
-		readonly Copy: {
-			readonly clone: (value: number, at?: LocationType) => number;
-		} & {
-			"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-		};
-		readonly Clone: {
-			readonly clone: (value: number, at?: LocationType) => number;
-		} & {
-			"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
-		};
-	};
-} {
-	const record9 = {
-		doubled: (arg0: number): number => {
-			return doubled(arg0);
-		},
-		floatCore: supertrait0
-	};
-	return record9;
-}
+export const impl21 = {
+	num: impl20,
+	Copy: F64.Clone,
+	Clone: F64.Clone
+};
+export const impl22 = {
+	doubled: (arg0: number): number => {
+		return doubled(arg0);
+	},
+	floatCore: impl21
+};
 export const impl23 = {
 	parseByte: (arg0: Digit, arg1: number): OptionType<number> => {
 		return parseByte(arg0, arg1);
@@ -2229,15 +2096,15 @@ export const impl27 = {
 export function impl28<T>(dictionary1: SectionFilterRecord<T>, dictionary2: {
 	readonly from: (value: number[], at?: LocationType) => T;
 }, drop0?: (value: T) => void): SectionRecord<T> {
-	const record10 = {
+	const record5 = {
 		fromSection: (arg0: number, arg1: number[]): OptionType<T> => {
 			return fromSection<T>(arg0, arg1, dictionary1, dictionary2, drop0);
 		},
 		first: (arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<T> => {
-			return first<T>(arg0, record10, drop0);
+			return first<T>(arg0, record5, drop0);
 		}
 	};
-	return record10;
+	return record5;
 }
 export const impl29 = { fmt: (arg0: Certificate, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
@@ -2245,28 +2112,16 @@ export const impl29 = { fmt: (arg0: Certificate, arg1: FormatterType): ResultTyp
 export const impl31 = { from: (arg0: number[], _at?: LocationType): Certificate => {
 	return from(arg0);
 } };
-export function impl30(supertrait0: {
-	"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
-	"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
-}, supertrait1: {
-	readonly from: (value: number[], at?: LocationType) => Certificate;
-}): {
-	readonly KIND: () => number;
-	readonly section: {
+fill(impl30, {
+	KIND,
+	section: knot((knot4: {
 		"fromSection"(arg0: number, arg1: number[]): OptionType<Certificate>;
 		"first"(arg0: [number, number[]][] | SliceMut<[number, number[]]>): OptionType<Certificate>;
-	};
-	readonly From: {
-		readonly from: (value: number[], at?: LocationType) => Certificate;
-	};
-} {
-	const record11 = {
-		KIND,
-		section: supertrait0,
-		From: supertrait1
-	};
-	return record11;
-}
+	}) => {
+		return impl28<Certificate>(impl30, impl31);
+	}),
+	From: impl31
+});
 (function<
 	P,
 	Associated0 = unknown
@@ -2275,14 +2130,14 @@ export function impl30(supertrait0: {
 } & {
 	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
 }, layout0: SortLayout): unknown {
-	return [(Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: P): P => {
 			return dictionary1.doubled(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
 	}["call"]];
-})<number, ParseFloatErrorType>(void 0 as never, impl22(impl21(impl20, F64.Clone, F64.Clone)), F64.Clone, {
+})<number, ParseFloatErrorType>(void 0 as never, impl22, F64.Clone, {
 	size: 8,
 	align: 8,
 	copy: true,
@@ -2292,7 +2147,7 @@ export function impl30(supertrait0: {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:1368", function<
+Island.registerMaker("values:[crate]:1374", function<
 	P,
 	Associated0 = unknown
 >(text: string, dictionary1: PrimitiveRecord<P, Associated0>, dictionary2: {
@@ -2300,7 +2155,7 @@ Island.registerMaker("values:[crate]:1368", function<
 } & {
 	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
 }, layout0: SortLayout): unknown {
-	return [(Island.instanceValue("[crate]:35840:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: P): P => {
 			return dictionary1.doubled(argument0);
 		};
@@ -2308,15 +2163,15 @@ Island.registerMaker("values:[crate]:1368", function<
 		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
 	}["call"]];
 } as never);
-const pointed$[crate]_36672: {
+const pointed$[crate]_37041: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:36672", pointed$[crate]_36672);
-const pointed$[crate]_36681: {
+Island.registerValue("[crate]:37041", pointed$[crate]_37041);
+const pointed$[crate]_37050: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_2: number): number => {
 	return U32.cast(argument0_2, "u8");
 };
-Island.registerValue("[crate]:36681", pointed$[crate]_36681);
+Island.registerValue("[crate]:37050", pointed$[crate]_37050);

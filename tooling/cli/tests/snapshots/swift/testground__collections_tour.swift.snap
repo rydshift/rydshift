@@ -634,8 +634,8 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let value_4: RydshiftMirror.BTreeMap<crate.kit.Tick, crate.kit.Tick> = map
-                        let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((1 as Swift.UInt8)))
-                        let discarded: Swift.Optional<crate.kit.Tick> = try value_4.insert(operand!, crate.kit.Tick((10 as Swift.UInt8)))
+                        let operand: crate.kit.Tick = crate.kit.Tick((1 as Swift.UInt8))
+                        let discarded: Swift.Optional<crate.kit.Tick> = try value_4.insert(operand, crate.kit.Tick((10 as Swift.UInt8)))
                         if case .`some`(let payload) = discarded {
                             try crate.kit.Tick._drop(payload)
                         }
@@ -1222,11 +1222,11 @@ extension crate {
         }
 
         public static func panic_case_btree_index() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.collections_tour.sized((2 as Swift.UInt))).intoIter(.positional))
+            let operand: RydshiftMirror.Elements<Swift.UInt32> = (try crate.collections_tour.sized((2 as Swift.UInt))).intoIter(.positional)
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) = { (key: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
                 return (key, key)
             }
-            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered(operand!.map(called_closure_0), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
+            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered(operand.map(called_closure_0), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try map.index((7 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/collections_tour.rs", line: (345 as Swift.UInt32), column: (23 as Swift.UInt32))))

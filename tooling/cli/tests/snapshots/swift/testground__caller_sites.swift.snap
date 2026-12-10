@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -28,8 +28,8 @@ extension crate {
         public static func through_fn(_ function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                let result: Swift.UInt8 = try operand!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function
+                let result: Swift.UInt8 = try operand.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (20 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -49,8 +49,8 @@ extension crate {
         public static func through_fn_mut(_ function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                let result: Swift.UInt8 = try operand!.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function
+                let result: Swift.UInt8 = try operand.call((2 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (24 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -71,8 +71,8 @@ extension crate {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_function = false
-                let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                let value = operand!
+                let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function
+                let value = operand
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     return try value.call((3 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (28 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                 }
@@ -283,9 +283,9 @@ extension crate {
         public static func tallied(_ function: RydshiftMirror.Owning<crate.caller_sites.Counter, Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.Owning<crate.caller_sites.Counter, Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
+                let operand: RydshiftMirror.Owning<crate.caller_sites.Counter, Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function
                 let value: crate.caller_sites.Counter = crate.caller_sites.Counter()
-                let result: Swift.UInt8 = try operand!.call(value, (9 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let result: Swift.UInt8 = try operand.call(value, (9 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (65 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -388,8 +388,8 @@ extension crate {
             var live_boxed: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
-                    let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(boxed)
-                    _ = try operand!.call((4 as Swift.UInt8))
+                    let operand: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = boxed
+                    _ = try operand.call((4 as Swift.UInt8))
                 }
                 let called_closure_7: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_6: Swift.UInt8, call_site_5: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     return try crate.caller_sites.tracked(argument_6, caller)
@@ -406,8 +406,8 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         live_once = false
-                        let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(once)
-                        let value_2 = operand_1!
+                        let operand_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = once
+                        let value_2 = operand_1
                         let called_closure_10: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                             return try value_2.call((5 as Swift.UInt8))
                         }
@@ -447,18 +447,15 @@ extension crate {
                     let changed: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = RydshiftMirror.MutRef.unsized(RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15), called_closure_16)
                     _ = try changed.value.call((7 as Swift.UInt8))
                     do {
-                        let temporary: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.answered()
-                        let value_5 = temporary
+                        let value_5 = try crate.caller_sites.answered()
                         _ = try value_5((8 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (91 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     do {
-                        let temporary_1: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.returned(true)
-                        let value_6 = temporary_1
+                        let value_6 = try crate.caller_sites.returned(true)
                         _ = try value_6((10 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (92 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     }
                     do {
-                        let temporary_2: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.returned(false)
-                        let value_7 = temporary_2
+                        let value_7 = try crate.caller_sites.returned(false)
                         _ = try value_7((11 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (93 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
                     }
                     let closure: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_13: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
@@ -511,12 +508,11 @@ extension crate {
                     var live_boxed_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
-                            let operand_2: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>> = .`some`(boxed_1)
-                            _ = try operand_2!.call((15 as Swift.UInt8))
+                            let operand_2: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = boxed_1
+                            _ = try operand_2.call((15 as Swift.UInt8))
                         }
                         do {
-                            let temporary_3: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = try crate.caller_sites.answered_closure()
-                            let value_15 = temporary_3
+                            let value_15 = try crate.caller_sites.answered_closure()
                             _ = try value_15((16 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (109 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                         }
                         let holder: crate.caller_sites.Holder<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8> = crate.caller_sites.Holder<(Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8>(held: closure_1)
@@ -532,66 +528,64 @@ extension crate {
                         }
                         let cells: Swift.Array<RydshiftMirror.RefCell<Swift.Int32>> = [RydshiftMirror.RefCell<Swift.Int32>((1 as Swift.Int32)), RydshiftMirror.RefCell<Swift.Int32>((2 as Swift.Int32))]
                         do {
-                            var temporary_4: Swift.Optional<RydshiftMirror.RefMut<Swift.Int32>> = nil
+                            var temporary: Swift.Optional<RydshiftMirror.RefMut<Swift.Int32>> = nil
                             do throws(RydshiftMirror.Panic) {
                                 let value_19 = cells
                                 let value_20 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_19.count, at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (115 as Swift.UInt32), column: (6 as Swift.UInt32)))
-                                temporary_4 = .`some`(try value_19[value_20].borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (115 as Swift.UInt32), column: (15 as Swift.UInt32))))
-                                let called_closure_21: () -> RydshiftMirror.RefMut<Swift.Int32> = { () -> RydshiftMirror.RefMut<Swift.Int32> in
-                                    return temporary_4!
-                                }
-                                let called_closure_22: (RydshiftMirror.RefMut<Swift.Int32>) -> () = { (written_1: RydshiftMirror.RefMut<Swift.Int32>) -> () in
-                                    temporary_4! = written_1
-                                }
-                                let value_21 = RydshiftMirror.MutRef(get: called_closure_21, set: called_closure_22).value.place
+                                temporary = .`some`(try value_19[value_20].borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (115 as Swift.UInt32), column: (15 as Swift.UInt32))))
+                                let value_21 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<Swift.Int32> in
+                                    return temporary!
+                                }, set: { (written_1: RydshiftMirror.RefMut<Swift.Int32>) -> () in
+                                    temporary! = written_1
+                                }).value.place
                                 value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (115 as Swift.UInt32), column: (5 as Swift.UInt32)))
                             } catch let panic {
-                                let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                    if case .`some`(let dropped) = temporary_4 {
-                                        temporary_4 = nil
+                                let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped) = temporary {
+                                        temporary = nil
                                         dropped.drop()
                                     }
                                 }
-                                RydshiftMirror.Panics.unwinding(panic, called_closure_23)
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_21)
                                 throw panic
                             }
-                            if case .`some`(let dropped) = temporary_4 {
-                                temporary_4 = nil
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
                                 dropped.drop()
                             }
                         }
                         do {
-                            var temporary_5: Swift.Optional<RydshiftMirror.Ref<Swift.Int32>> = nil
+                            var temporary_1: Swift.Optional<RydshiftMirror.Ref<Swift.Int32>> = nil
                             do throws(RydshiftMirror.Panic) {
                                 var value_22: RydshiftMirror.Arguments
                                 let value_23 = cells
                                 let value_24 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_23.count, at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (116 as Swift.UInt32), column: (23 as Swift.UInt32)))
-                                temporary_5 = .`some`(try value_23[value_24].borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (116 as Swift.UInt32), column: (32 as Swift.UInt32))))
-                                let args_2: (RydshiftMirror.Ref<Swift.Int32>, RydshiftMirror.Location) = (temporary_5!, RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (116 as Swift.UInt32), column: (42 as Swift.UInt32)))
+                                temporary_1 = .`some`(try value_23[value_24].borrow(at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (116 as Swift.UInt32), column: (32 as Swift.UInt32))))
+                                let args_2: (RydshiftMirror.Ref<Swift.Int32>, RydshiftMirror.Location) = (temporary_1!, RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (116 as Swift.UInt32), column: (42 as Swift.UInt32)))
                                 let value_25: RydshiftMirror.Ref<Swift.Int32> = args_2.0
-                                let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Ref<Swift.Int32>.Display<RydshiftMirror.Integer<Swift.Int32>.Display>.fmt(value_25, formatter_2)
                                 }
-                                let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_24)
+                                let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_22)
                                 let value_26: RydshiftMirror.Location = args_2.1
-                                let called_closure_25: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Unspecialized<RydshiftMirror.Location.Display>.fmt(value_26, formatter_3)
                                 }
-                                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_27, RydshiftMirror.Argument(called_closure_25)]
+                                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_27, RydshiftMirror.Argument(called_closure_23)]
                                 value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                                 try RydshiftMirror.Io.print(value_22)
                             } catch let panic_1 {
-                                let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                    if case .`some`(let dropped_1) = temporary_5 {
-                                        temporary_5 = nil
+                                let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    if case .`some`(let dropped_1) = temporary_1 {
+                                        temporary_1 = nil
                                         dropped_1.drop()
                                     }
                                 }
-                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_26)
+                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_24)
                                 throw panic_1
                             }
-                            if case .`some`(let dropped_1) = temporary_5 {
-                                temporary_5 = nil
+                            if case .`some`(let dropped_1) = temporary_1 {
+                                temporary_1 = nil
                                 dropped_1.drop()
                             }
                         }
@@ -609,30 +603,30 @@ extension crate {
                         }
                         return
                     } catch let panic_2 {
-                        let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_boxed_1) {
                                 try boxed_1.drop()
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_27)
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_25)
                         throw panic_2
                     }
                 } catch let panic_3 {
-                    let called_closure_28: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_once) {
                             try once.drop()
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_28)
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_26)
                     throw panic_3
                 }
             } catch let panic_4 {
-                let called_closure_29: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_boxed) {
                         try boxed.drop()
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_4, called_closure_29)
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_27)
                 throw panic_4
             }
         }
@@ -871,10 +865,9 @@ extension crate {
                                     let cloned: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                     return make(cloned)
                                 }
-                                let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, crate.caller_sites.Tracked> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, crate.caller_sites.Tracked> in
+                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, crate.caller_sites.Tracked> in
                                     return make(capture_1)
-                                }
-                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                })
                             }
                             value_1 = make(capture)
                             let _mapped: RydshiftMirror.MapIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked> = try RydshiftMirror.MapIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_3).map(value_1), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (212 as Swift.UInt32), column: (63 as Swift.UInt32)))
@@ -893,10 +886,9 @@ extension crate {
                                         let cloned_1: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                         return make_1(cloned_1)
                                     }
-                                    let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
+                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
                                         return make_1(capture_3)
-                                    }
-                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                    })
                                 }
                                 value_4 = make_1(capture_2)
                                 let _filtered: RydshiftMirror.FilterIter<crate.caller_sites.Tracked> = try RydshiftMirror.FilterIter<crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_5).filter(value_4), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (213 as Swift.UInt32), column: (66 as Swift.UInt32)))
@@ -915,10 +907,9 @@ extension crate {
                                             let cloned_2: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_5, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                             return make_2(cloned_2)
                                         }
-                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
+                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
                                             return make_2(capture_5)
-                                        }
-                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                        })
                                     }
                                     value_6 = make_2(capture_4)
                                     let _filtered_map: RydshiftMirror.FilterMapIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked> = try RydshiftMirror.FilterMapIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_8).filterMap(value_6), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (216 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -937,10 +928,9 @@ extension crate {
                                                 let cloned_3: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_7, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                 return make_3(cloned_3)
                                             }
-                                            let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
+                                            return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
                                                 return make_3(capture_7)
-                                            }
-                                            return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                            })
                                         }
                                         value_9 = make_3(capture_6)
                                         let _taken: RydshiftMirror.TakeWhileIter<crate.caller_sites.Tracked> = try RydshiftMirror.TakeWhileIter<crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_10).takeWhile(value_9), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (217 as Swift.UInt32), column: (71 as Swift.UInt32)))
@@ -959,10 +949,9 @@ extension crate {
                                                     let cloned_4: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_9, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                     return make_4(cloned_4)
                                                 }
-                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
+                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Bool> in
                                                     return make_4(capture_9)
-                                                }
-                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                })
                                             }
                                             value_11 = make_4(capture_8)
                                             let _skipped: RydshiftMirror.SkipWhileIter<crate.caller_sites.Tracked> = try RydshiftMirror.SkipWhileIter<crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_12).skipWhile(value_11), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (218 as Swift.UInt32), column: (73 as Swift.UInt32)))
@@ -981,10 +970,9 @@ extension crate {
                                                         let cloned_5: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_11, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                         return make_5(cloned_5)
                                                     }
-                                                    let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
+                                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
                                                         return make_5(capture_11)
-                                                    }
-                                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                    })
                                                 }
                                                 value_13 = make_5(capture_10)
                                                 let _mapped_while: RydshiftMirror.Iter<crate.caller_sites.Tracked> = try RydshiftMirror.IterClone<crate.caller_sites.Tracked, RydshiftMirror.MapWhileIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_15).mapWhile(value_13), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (221 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -1004,10 +992,9 @@ extension crate {
                                                             let cloned_6: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_13, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                             return make_6(cloned_6)
                                                         }
-                                                        let called_closure_2: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.caller_sites.Tracked>, crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.caller_sites.Tracked>, crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
+                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.caller_sites.Tracked>, crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
                                                             return make_6(capture_13)
-                                                        }
-                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                        })
                                                     }
                                                     value_16 = make_6(capture_12)
                                                     let _scanned: RydshiftMirror.Iter<crate.caller_sites.Tracked> = try RydshiftMirror.IterClone<crate.caller_sites.Tracked, RydshiftMirror.ScanIter<crate.caller_sites.Tracked, crate.caller_sites.Tracked, crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>, crate.caller_sites.impl1>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_18).scan(value_19, value_16), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (227 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -1026,10 +1013,9 @@ extension crate {
                                                                 let cloned_7: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_15, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                 return make_7(cloned_7)
                                                             }
-                                                            let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, ()> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, ()> in
+                                                            return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, ()> in
                                                                 return make_7(capture_15)
-                                                            }
-                                                            return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                            })
                                                         }
                                                         value_20 = make_7(capture_14)
                                                         let _inspected: RydshiftMirror.InspectIter<crate.caller_sites.Tracked> = try RydshiftMirror.InspectIter<crate.caller_sites.Tracked>.Clone<RydshiftMirror.SteppedClone<crate.caller_sites.Tracked, crate.caller_sites.impl6>>.clone(RydshiftMirror.Stepped<crate.caller_sites.impl7>(value_21).inspect(value_20), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (228 as Swift.UInt32), column: (67 as Swift.UInt32)))
@@ -1048,10 +1034,9 @@ extension crate {
                                                                     let cloned_8: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_17, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                     return make_8(cloned_8)
                                                                 }
-                                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> = { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
+                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.caller_sites.Tracked, Swift.Optional<crate.caller_sites.Tracked>> in
                                                                     return make_8(capture_17)
-                                                                }
-                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                })
                                                             }
                                                             value_22 = make_8(capture_16)
                                                             let _successors: RydshiftMirror.Iter<crate.caller_sites.Tracked> = try RydshiftMirror.IterClone<crate.caller_sites.Tracked, RydshiftMirror.Successors<crate.caller_sites.Tracked>.Clone<crate.caller_sites.impl1>>.clone(RydshiftMirror.Successors<crate.caller_sites.Tracked>(value_23, value_22), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (233 as Swift.UInt32), column: (6 as Swift.UInt32)))
@@ -1069,10 +1054,9 @@ extension crate {
                                                                         let cloned_9: crate.caller_sites.Tracked = try crate.caller_sites.impl1.clone(capture_19, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                         return make_9(cloned_9)
                                                                     }
-                                                                    let called_closure_2: () -> RydshiftMirror.Owning<Swift.Optional<crate.caller_sites.Tracked>> = { () -> RydshiftMirror.Owning<Swift.Optional<crate.caller_sites.Tracked>> in
+                                                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.Optional<crate.caller_sites.Tracked>> in
                                                                         return make_9(capture_19)
-                                                                    }
-                                                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                    })
                                                                 }
                                                                 value_24 = make_9(capture_18)
                                                                 let _from_fn: RydshiftMirror.Iter<crate.caller_sites.Tracked> = try RydshiftMirror.IterClone<crate.caller_sites.Tracked, RydshiftMirror.FromFn<crate.caller_sites.Tracked>.Clone>.clone(RydshiftMirror.FromFn<crate.caller_sites.Tracked>(value_24), at: RydshiftMirror.Location(file: "tooling/testground/src/caller_sites.rs", line: (234 as Swift.UInt32), column: (81 as Swift.UInt32)))
@@ -1307,11 +1291,11 @@ extension crate {
                 }
                 return value
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>>
+            let operand: RydshiftMirror.Elements<Swift.UInt8>
             var temporary: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt8>> = nil
             do throws(RydshiftMirror.Panic) {
-                operand = .`some`(RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional))
-                let value_1 = operand!
+                operand = RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional)
+                let value_1 = operand
                 let value_2 = tracked
                 let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     return try value_2(argument, RydshiftMirror.StdLocations.current.iterators.mapClosureCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)

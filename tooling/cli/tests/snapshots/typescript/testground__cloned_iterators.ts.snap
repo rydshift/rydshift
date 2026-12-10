@@ -42,11 +42,6 @@ function dropGlue1(value: Countdown): void {
 function dropGlue2(value: Cloned): void {
 	drop_3(value);
 }
-function dropGlue3(value: OptionType<Cloned>): void {
-	if (value !== null) {
-		dropGlue2(value);
-	}
-}
 export type Point = {
 	x: number;
 };
@@ -396,32 +391,7 @@ export function cycles(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s3 = { 0: 2 } satisfies Cloned;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			}
-		}
-	}
-	const held3: CycleIter<Cloned> = Iter.cycle(Vec.intoIter<Cloned>(Vec.made([held2, s3] satisfies Cloned[], {
+	const held2: CycleIter<Cloned> = Iter.cycle(Vec.intoIter<Cloned>(Vec.made([{ 0: 1 } satisfies Cloned, { 0: 2 } satisfies Cloned] satisfies Cloned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -431,73 +401,47 @@ export function cycles(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue2), Iter.cloneVecArray<Cloned>(impl28));
-	let s5!: number;
-	let live3 = true;
+	let s3!: number;
+	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			s5 = IntegerCrossing.narrowHybrid(3);
-			live3 = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live3) {
-					Iter.drop(held3);
+			s3 = IntegerCrossing.narrowHybrid(3);
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Iter.drop(held2);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live3) {
-					Iter.drop(held3);
+			if (!unwound2) {
+				if (live2) {
+					Iter.drop(held2);
 				}
 			}
 		}
 	}
-	const held4: TakeIter<Cloned> = Iter.take(held3, s5);
-	let s6!: {
-		"call"(arg0: Cloned, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live4 = true;
-	{
-		let unwound5 = false;
-		try {
-			s6 = (item: Cloned): number => {
-				{
-					let unwound4 = false;
-					try {
-						return item[0];
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							dropGlue2(item);
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							dropGlue2(item);
-						}
-					}
-				}
-			};
-			live4 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live4) {
-					Iter.drop(held4);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live4) {
-					Iter.drop(held4);
+	const owned: number[] = Iter.collectVec(Iter.map(Iter.take(held2, s3), (item: Cloned): number => {
+		{
+			let unwound3 = false;
+			try {
+				return item[0];
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					dropGlue2(item);
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					dropGlue2(item);
 				}
 			}
 		}
-	}
-	const owned: number[] = Iter.collectVec(Iter.map(held4, s6), void 0, {
+	}), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -588,7 +532,7 @@ export function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustStringType[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustStringType[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_58707), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_59597), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1891,7 +1835,7 @@ export function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite15);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_59817, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_60707, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -2364,7 +2308,7 @@ export function ends(): undefined {
 	} }, dropGlue1));
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [OptionType<number>, OptionType<number>] = [Iter.next(fused), Iter.next(fused)] satisfies [OptionType<number>, OptionType<number>];
@@ -2456,7 +2400,7 @@ export function ends(): undefined {
 			} }, dropGlue1), s);
 			let live3 = true;
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					let v4!: Arguments;
 					const args7: [OptionType<number>, OptionType<number>] = [Iter.next(chained), Iter.next(chained)] satisfies [OptionType<number>, OptionType<number>];
@@ -2578,84 +2522,32 @@ export function ends(): undefined {
 						debugHex: null
 					}]);
 					print(v7);
-					const held2: OptionType<Cloned> = some({ 0: 1 } satisfies Cloned);
-					let s2!: {
-						"call"(arg0: Cloned, caller0?: LocationType, traitCaller?: LocationType): OptionType<Cloned>;
-					}["call"];
+					let pending: SuccessorsIter<Cloned> = Iter.successors(some({ 0: 1 } satisfies Cloned), (item: Cloned): OptionType<Cloned> => {
+						return some({ 0: U32.add(item[0], 1, panicSite17) } satisfies Cloned);
+					}, dropGlue2);
 					let live4 = true;
 					{
-						let unwound2 = false;
-						try {
-							s2 = (item: Cloned): OptionType<Cloned> => {
-								return some({ 0: U32.add(item[0], 1, panicSite17) } satisfies Cloned);
-							};
-							live4 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live4) {
-									dropGlue3(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live4) {
-									dropGlue3(held2);
-								}
-							}
-						}
-					}
-					let pending: SuccessorsIter<Cloned> = Iter.successors(held2, s2, dropGlue2);
-					let live5 = true;
-					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							let v8!: Arguments;
-							const held3: OptionType<Cloned> = Iter.next(pending);
-							let s3!: {
-								"call"(arg0: Cloned, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live6 = true;
-							{
-								let unwound4 = false;
-								try {
-									s3 = (item2: Cloned): number => {
-										{
-											let unwound3 = false;
-											try {
-												return item2[0];
-											} catch (thrown3) {
-												unwound3 = true;
-												unwinding(thrown3, () => {
-													dropGlue2(item2);
-												});
-												throw thrown3;
-											} finally {
-												if (!unwound3) {
-													dropGlue2(item2);
-												}
-											}
-										}
-									};
-									live6 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live6) {
-											dropGlue3(held3);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live6) {
-											dropGlue3(held3);
+							const args15: [OptionType<number>] = [Option.map(Iter.next(pending), (item2: Cloned): number => {
+								{
+									let unwound2 = false;
+									try {
+										return item2[0];
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											dropGlue2(item2);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											dropGlue2(item2);
 										}
 									}
 								}
-							}
-							const args15: [OptionType<number>] = [Option.map(held3, s3)] satisfies [OptionType<number>];
+							})] satisfies [OptionType<number>];
 							const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["", "\n"], args16, [{
 								arg: 0,
@@ -2669,51 +2561,51 @@ export function ends(): undefined {
 								debugHex: null
 							}]);
 							print(v8);
-							live5 = false;
+							live4 = false;
 							Iter.drop(pending);
 							return;
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
-								if (live5) {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
 									Iter.drop(pending);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
-								if (live5) {
+							if (!unwound3) {
+								if (live4) {
 									Iter.drop(pending);
 								}
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live3) {
 							Iter.drop(chained);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (live3) {
 							Iter.drop(chained);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					Iter.drop(fused);
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					Iter.drop(fused);
 				}
@@ -2744,15 +2636,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_58707: {
+const pointed$[crate]_59597: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: RustStringType): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:58707", pointed$[crate]_58707);
-const pointed$[crate]_59817: {
+Island.registerValue("[crate]:59597", pointed$[crate]_59597);
+const pointed$[crate]_60707: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:59817", pointed$[crate]_59817);
+Island.registerValue("[crate]:60707", pointed$[crate]_60707);

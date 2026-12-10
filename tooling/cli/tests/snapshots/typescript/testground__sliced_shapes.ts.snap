@@ -230,32 +230,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 1 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const tokens: Tokens<Noisy> = { 0: Vec.made([held, s] satisfies Noisy[], {
+	const tokens: Tokens<Noisy> = { 0: Vec.made([{ 0: 1 } satisfies Noisy, { 0: 2 } satisfies Noisy] satisfies Noisy[], {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -265,9 +240,9 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Tokens<Noisy>;
-	let live2 = true;
+	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			let v3!: Arguments;
 			const args5: [OptionType<number>] = [firstOf<Tokens<Noisy>>(tokens, impl1<Noisy>(dropGlue0), dropGlue1)] satisfies [OptionType<number>];
@@ -284,7 +259,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			live2 = false;
+			live = false;
 			dropGlue1(tokens);
 			let values: number[] = [
 				1,
@@ -387,17 +362,17 @@ export function main(): undefined {
 			]);
 			print(v6);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
 					dropGlue1(tokens);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
-				if (live2) {
+			if (!unwound) {
+				if (live) {
 					dropGlue1(tokens);
 				}
 			}

@@ -229,10 +229,10 @@ export function reached(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [string, string, string, string, string, string] = [
-		"linux",
+		"macos",
 		"unix",
 		"x86_64",
-		"so",
+		"dylib",
 		"",
 		"lib"
 	] satisfies [string, string, string, string, string, string];
@@ -703,7 +703,7 @@ export function dereferenced(): undefined {
 		null
 	] satisfies OptionType<CowType<string, RustStringType>>[];
 	let v!: Arguments;
-	const args: [OptionType<string>[]] = [Iter.collectVec(Iter.map(Vec.iter(texts), pointed$[crate]_274271), void 0, {
+	const args: [OptionType<string>[]] = [Iter.collectVec(Iter.map(Vec.iter(texts), pointed$[crate]_278557), void 0, {
 		size: 16,
 		align: 8,
 		copy: true,
@@ -741,7 +741,7 @@ export function dereferenced(): undefined {
 		}),
 		Option.mapOr(Option.map(name, (held3: Name) => {
 			return impl0.deref(held3);
-		}), 0, pointed$[crate]_274314),
+		}), 0, pointed$[crate]_278600),
 		Option.map(missing, (held4: Name) => {
 			return impl0.deref(held4);
 		})
@@ -844,12 +844,12 @@ export function dereferenced(): undefined {
 					let v4!: Arguments;
 					const s2: OptionType<string> = Option.map(Option.map(shared, (shared2: RcType<RustStringType>) => {
 						return shared2.value;
-					}), pointed$[crate]_274418);
+					}), pointed$[crate]_278704);
 					const t: OptionType<BorrowRefType<RustStringType>> = some(RefCell.borrow(cell2, panicSite4));
 					tmp = t;
 					const args7: [OptionType<string>, OptionType<string>] = [s2, Option.map(Option.map(t, (guard: BorrowRefType<RustStringType>) => {
 						return guard.v;
-					}), pointed$[crate]_274431)] satisfies [OptionType<string>, OptionType<string>];
+					}), pointed$[crate]_278717)] satisfies [OptionType<string>, OptionType<string>];
 					const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args7[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose([
 						"",
@@ -902,7 +902,7 @@ export function dereferenced(): undefined {
 					tmp2 = t2;
 					const args9: [OptionType<string>] = [Option.map(Option.map(t2, (guard2: BorrowRefMutType<RustStringType>) => {
 						return guard2.v;
-					}), pointed$[crate]_274469)] satisfies [OptionType<string>];
+					}), pointed$[crate]_278755)] satisfies [OptionType<string>];
 					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,
@@ -942,7 +942,7 @@ export function dereferenced(): undefined {
 						let unwound9 = false;
 						try {
 							let v6!: Arguments;
-							const args11: [OptionType<number | bigint>, OptionType<number | bigint>] = [Option.map(Option.asDeref(some(counted)), pointed$[crate]_274508), Option.map(Option.asDeref(some(guard3)), (held5: BorrowRefType<RustStringType>): number | bigint => {
+							const args11: [OptionType<number | bigint>, OptionType<number | bigint>] = [Option.map(Option.asDeref(some(counted)), pointed$[crate]_278794), Option.map(Option.asDeref(some(guard3)), (held5: BorrowRefType<RustStringType>): number | bigint => {
 								return IntegerCrossing.wideHybrid(RustString.len(held5.v));
 							})] satisfies [OptionType<number | bigint>, OptionType<number | bigint>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args11[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -1008,7 +1008,7 @@ export function dereferenced(): undefined {
 									tmp3 = t3;
 									const s3: OptionType<string> = Option.map(Option.map(t3, (guard4: MutexGuardType<RustStringType>) => {
 										return guard4.v;
-									}), pointed$[crate]_274573);
+									}), pointed$[crate]_278859);
 									const operand2: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(lock);
 									let v9!: OptionType<RwLockReadGuardType<RustStringType>>;
 									{
@@ -1035,7 +1035,7 @@ export function dereferenced(): undefined {
 									tmp4 = t4;
 									const args13: [OptionType<string>, OptionType<string>] = [s3, Option.map(Option.map(t4, (guard5: RwLockReadGuardType<RustStringType>) => {
 										return guard5.v;
-									}), pointed$[crate]_274586)] satisfies [OptionType<string>, OptionType<string>];
+									}), pointed$[crate]_278872)] satisfies [OptionType<string>, OptionType<string>];
 									const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 									v7 = Fmt.compose([
 										"",
@@ -1140,7 +1140,7 @@ export function dereferenced(): undefined {
 									tmp5 = t5;
 									const args15: [OptionType<string>] = [Option.map(Option.map(t5, (guard6: RwLockWriteGuardType<RustStringType>) => {
 										return guard6.v;
-									}), pointed$[crate]_274624)] satisfies [OptionType<string>];
+									}), pointed$[crate]_278910)] satisfies [OptionType<string>];
 									const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 									v10 = Fmt.compose(["", "\n"], args16, [{
 										arg: 0,
@@ -1682,7 +1682,7 @@ export function panicCaseOptionSumOverflows(): undefined {
 export const impl0 = { deref: (arg0: Name): string => {
 	return deref(arg0);
 } };
-const pointed$[crate]_274271: {
+const pointed$[crate]_278557: {
 	"call"(arg0: OptionType<CowType<string, RustStringType>>, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
 }["call"] = (argument0_: OptionType<CowType<string, RustStringType>>): OptionType<string> => {
 	return Option.map(argument0_, (held: CowType<string, RustStringType>) => {
@@ -1696,52 +1696,52 @@ const pointed$[crate]_274271: {
 		});
 	});
 };
-Island.registerValue("[crate]:274271", pointed$[crate]_274271);
-const pointed$[crate]_274314: {
+Island.registerValue("[crate]:278557", pointed$[crate]_278557);
+const pointed$[crate]_278600: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_2: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_2));
 };
-Island.registerValue("[crate]:274314", pointed$[crate]_274314);
-const pointed$[crate]_274418: {
+Island.registerValue("[crate]:278600", pointed$[crate]_278600);
+const pointed$[crate]_278704: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_3: RustStringType): string => {
 	return argument0_3.text;
 };
-Island.registerValue("[crate]:274418", pointed$[crate]_274418);
-const pointed$[crate]_274431: {
+Island.registerValue("[crate]:278704", pointed$[crate]_278704);
+const pointed$[crate]_278717: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_4: RustStringType): string => {
 	return argument0_4.text;
 };
-Island.registerValue("[crate]:274431", pointed$[crate]_274431);
-const pointed$[crate]_274469: {
+Island.registerValue("[crate]:278717", pointed$[crate]_278717);
+const pointed$[crate]_278755: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_5: RustStringType): string => {
 	return argument0_5.text;
 };
-Island.registerValue("[crate]:274469", pointed$[crate]_274469);
-const pointed$[crate]_274508: {
+Island.registerValue("[crate]:278755", pointed$[crate]_278755);
+const pointed$[crate]_278794: {
 	"call"(arg0: RcType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_6: RcType<RustStringType>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Rc.strongCount(argument0_6));
 };
-Island.registerValue("[crate]:274508", pointed$[crate]_274508);
-const pointed$[crate]_274573: {
+Island.registerValue("[crate]:278794", pointed$[crate]_278794);
+const pointed$[crate]_278859: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_7: RustStringType): string => {
 	return argument0_7.text;
 };
-Island.registerValue("[crate]:274573", pointed$[crate]_274573);
-const pointed$[crate]_274586: {
+Island.registerValue("[crate]:278859", pointed$[crate]_278859);
+const pointed$[crate]_278872: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_8: RustStringType): string => {
 	return argument0_8.text;
 };
-Island.registerValue("[crate]:274586", pointed$[crate]_274586);
-const pointed$[crate]_274624: {
+Island.registerValue("[crate]:278872", pointed$[crate]_278872);
+const pointed$[crate]_278910: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_9: RustStringType): string => {
 	return argument0_9.text;
 };
-Island.registerValue("[crate]:274624", pointed$[crate]_274624);
+Island.registerValue("[crate]:278910", pointed$[crate]_278910);

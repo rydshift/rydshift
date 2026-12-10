@@ -357,26 +357,22 @@ extension crate.associated_records {
             public static func listed(_ param0: Value) throws(RydshiftMirror.Panic) -> crate.associated_records.bagged.Listed<Self._Associated190_Bag, Self._Associated190_BagBound2.Item> {
                 func opened<Opened: crate.associated_records.bagged.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_records.bagged.Listed<Self._Associated190_Bag, Self._Associated190_BagBound2.Item> {
                     let given: crate.associated_records.bagged.Listed<Opened._Associated190_Bag, Opened._Associated190_BagBound2.Item> = try Opened.listed((param0 as? Opened.Value)!)
-                    let called_closure_0: (Opened._Associated190_Bag) -> Any = { (part: Opened._Associated190_Bag) -> Any in
+                    return Bagger__Associated194_Bagging_Bound0_recast_crate_associated_records_bagged_Listed(given, { (part: Opened._Associated190_Bag) -> Any in
                         return part
-                    }
-                    let called_closure_1: (Opened._Associated190_BagBound2.Item) -> Any = { (part: Opened._Associated190_BagBound2.Item) -> Any in
+                    }, { (part: Opened._Associated190_BagBound2.Item) -> Any in
                         return part
-                    }
-                    return Bagger__Associated194_Bagging_Bound0_recast_crate_associated_records_bagged_Listed(given, called_closure_0, called_closure_1)
+                    })
                 }
                 return try opened(Self._erasedImpl)
             }
 
             public static func unlisted(_ param0: Value, _ param1: crate.associated_records.bagged.Listed<Self._Associated190_Bag, Self._Associated190_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_records.bagged.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    let called_closure_0: (Any) -> Opened._Associated190_Bag = { (part: Any) -> Opened._Associated190_Bag in
+                    return try Opened.unlisted((param0 as? Opened.Value)!, Bagger__Associated194_Bagging_Bound0_recast_crate_associated_records_bagged_Listed(param1, { (part: Any) -> Opened._Associated190_Bag in
                         return (part as? Opened._Associated190_Bag)!
-                    }
-                    let called_closure_1: (Any) -> Opened._Associated190_BagBound2.Item = { (part: Any) -> Opened._Associated190_BagBound2.Item in
+                    }, { (part: Any) -> Opened._Associated190_BagBound2.Item in
                         return (part as? Opened._Associated190_BagBound2.Item)!
-                    }
-                    return try Opened.unlisted((param0 as? Opened.Value)!, Bagger__Associated194_Bagging_Bound0_recast_crate_associated_records_bagged_Listed(param1, called_closure_0, called_closure_1))
+                    }))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -437,10 +433,9 @@ extension crate.associated_records {
         }
 
         public static func Bagger__Associated194_Bagging_Bound0_recast_crate_associated_records_bagged_Listed<From0, To0, From1, To1>(_ held: crate.associated_records.bagged.Listed<From0, From1>, _ part0: @escaping (From0) -> To0, _ part1: @escaping (From1) -> To1) -> crate.associated_records.bagged.Listed<To0, To1> {
-            let called_closure_0: (From1) -> To1 = { (part: From1) -> To1 in
+            return crate.associated_records.bagged.Listed<To0, To1>(items: part0(held.items), first: held.first.map({ (part: From1) -> To1 in
                 return part1(part)
-            }
-            return crate.associated_records.bagged.Listed<To0, To1>(items: part0(held.items), first: held.first.map(called_closure_0), tag: held.tag)
+            }), tag: held.tag)
         }
 
         public struct Sack<V> {
@@ -503,12 +498,12 @@ extension crate.associated_records {
 
             public static func listed(_ this: crate.associated_records.bagged.Sack<V>) throws(RydshiftMirror.Panic) -> crate.associated_records.bagged.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)> {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<(V, Swift.UInt8)>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<(V, Swift.UInt8)>>>(nil)
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (39 as Swift.UInt32), column: (34 as Swift.UInt32))))
-                var operand_1: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand!, this._1))
+                let operand: V = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (39 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                var operand_1: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand, this._1))
                 var value: (V, Swift.UInt8)
                 do throws(RydshiftMirror.Panic) {
-                    let operand_2: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (39 as Swift.UInt32), column: (60 as Swift.UInt32))))
-                    value = (operand_2!, (9 as Swift.UInt8))
+                    let operand_2: V = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (39 as Swift.UInt32), column: (60 as Swift.UInt32)))
+                    value = (operand_2, (9 as Swift.UInt8))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand_1 {
@@ -522,11 +517,11 @@ extension crate.associated_records {
                 let items: RydshiftMirror.Vec<(V, Swift.UInt8)> = RydshiftMirror.Vec<(V, Swift.UInt8)>(elements: [operand_1!, value], growth: RydshiftMirror.VecGrowth(crate.associated_records.bagged._Composed0<Layout0, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout0>>.self))
                 var live_items: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand_5: Swift.Optional<Swift.Optional<(V, Swift.UInt8)>> = .`some`(try items.elements[...].last.cloned(RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>.self))
+                    let operand_5: Swift.Optional<(V, Swift.UInt8)> = try items.elements[...].last.cloned(RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>.self)
                     live_items = false
-                    let operand_6: Swift.Optional<RydshiftMirror.Vec<(V, Swift.UInt8)>> = .`some`(items)
-                    let value_2 = operand_5!
-                    let value_3 = operand_6!
+                    let operand_6: RydshiftMirror.Vec<(V, Swift.UInt8)> = items
+                    let value_2 = operand_5
+                    let value_3 = operand_6
                     let value_4 = this._1
                     let result: crate.associated_records.bagged.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)> = crate.associated_records.bagged.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)>(items: value_3, first: value_2, tag: value_4)
                     if RydshiftMirror.Live.holds(live_items) {
@@ -613,8 +608,8 @@ extension crate.associated_records {
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<V> = .`some`(value)
-                    let result: crate.associated_records.bagged.Sack<V> = crate.associated_records.bagged.Sack<V>(operand!, this._0)
+                    let operand: V = value
+                    let result: crate.associated_records.bagged.Sack<V> = crate.associated_records.bagged.Sack<V>(operand, this._0)
                     if RydshiftMirror.Live.holds(live_value) {
                         live_value = false
                         try DropV.drop(value)
@@ -655,15 +650,15 @@ extension crate.associated_records {
                     value_1 = try RydshiftMirror.RustString.format(value_2)
                     let shown: RydshiftMirror.RustString = value_1
                     let value_4: Any = sack
-                    let operand: Swift.Optional<Any> = .`some`(try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound1.clone(items, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (70 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                    let operand: Any = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound1.clone(items, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/bagged.rs", line: (70 as Swift.UInt32), column: (22 as Swift.UInt32)))
                     live_first = false
-                    let operand_1: Swift.Optional<Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>> = .`some`(first)
-                    let again: RydshiftMirror.RustString = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>.unlisted(value_4, crate.associated_records.bagged.Listed<Any, crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>(items: operand!, first: operand_1!, tag: RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(tag, (1 as Swift.UInt8))))
+                    let operand_1: Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item> = first
+                    let again: RydshiftMirror.RustString = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>.unlisted(value_4, crate.associated_records.bagged.Listed<Any, crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>(items: operand, first: operand_1, tag: RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(tag, (1 as Swift.UInt8))))
                     let value_5: Any = sack
                     live_items = false
-                    let operand_3: Swift.Optional<Any> = .`some`(items)
-                    let operand_4: Swift.Optional<Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>> = .`some`(Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>.none)
-                    let emptied: RydshiftMirror.RustString = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>.unlisted(value_5, crate.associated_records.bagged.Listed<Any, crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>(items: operand_3!, first: operand_4!, tag: tag))
+                    let operand_3: Any = items
+                    let operand_4: Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item> = Swift.Optional<crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>.none
+                    let emptied: RydshiftMirror.RustString = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>.unlisted(value_5, crate.associated_records.bagged.Listed<Any, crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item>(items: operand_3, first: operand_4, tag: tag))
                     let given: crate.associated_records.bagged.Listed<Any, crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>._Associated190_BagBound2.Item> = try crate.associated_records.bagged.Bagger__Associated194_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_records.bagged._Layout1>>.listed(sack)
                     var live_given: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {

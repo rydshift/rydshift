@@ -332,11 +332,12 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					loop: for (const item of cells) {
-						const item2: [number, Cell] = item;
+					const len = cells.length;
+					loop: for (let i = 0; i < len; i = i + 1) {
+						const item: [number, Cell] = cells[i] as [number, Cell];
 						let index!: number;
 						let cell2!: Cell;
-						const patternValue2 = item2;
+						const patternValue2 = item;
 						true && (index = patternValue2[0], true) && (cell2 = patternValue2[1], true);
 						let v4!: Arguments;
 						const args7: [string, number] = [described(cell2), index] satisfies [string, number];
@@ -531,9 +532,9 @@ export function main(): undefined {
 											{
 												let unwound6 = false;
 												try {
-													loop2: for (const item3 of items) {
+													loop2: for (const item2 of items) {
 														taken = taken + 1;
-														const result: ResultType<[string, Cell], Cell> = item3;
+														const result: ResultType<[string, Cell], Cell> = item2;
 														let moved3 = false;
 														let moved4 = false;
 														{

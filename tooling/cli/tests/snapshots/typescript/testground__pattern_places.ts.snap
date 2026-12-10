@@ -960,7 +960,7 @@ export function places(): undefined {
 		return Vec.setIndex(owned, 0, value3);
 	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
 	head.v = I32.add(head.v, 1, panicSite35);
-	Vec.indexMut(tail, IntegerCrossing.narrowHybrid(1), panicSite36).v = 99;
+	Vec.setIndex(tail, IntegerCrossing.narrowHybrid(1), 99, panicSite36);
 	let pair: [number, number] = [1, 2] satisfies [number, number];
 	let first!: Ref<number>;
 	let second!: number;
@@ -1076,7 +1076,7 @@ export function places(): undefined {
 				return Vec.setIndex(Vec.index(patternValue, 0), 0, value5);
 			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row2 = rest2, true) && true;
 			corner.v = 0;
-			Vec.indexMut(row2, IntegerCrossing.narrowHybrid(1), panicSite38).v = 7;
+			Vec.setIndex(row2, IntegerCrossing.narrowHybrid(1), 7, panicSite38);
 			let v9!: Arguments;
 			const args17: [number[][]] = [grid] satisfies [number[][]];
 			const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1129,12 +1129,14 @@ export function hashEntries(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMapType<string, number | bigint, RandomStateType>;
-	loop: for (const item of [
+	const items: string[] = [
 		"a",
 		"b",
 		"a"
-	] satisfies string[]) {
-		const word: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const word: string = items[i] as string;
 		let patternValue: EntryType<string, number | bigint> = HashMap.entry(counts, word);
 		let matched: boolean = false;
 		let occupied!: EntryType<string, number | bigint>;
@@ -1712,13 +1714,15 @@ export function treeEntries(): undefined {
 	{
 		let unwound7 = false;
 		try {
-			loop: for (const item of [
+			const items: string[] = [
 				"b",
 				"a",
 				"b",
 				"c"
-			] satisfies string[]) {
-				const name: string = item;
+			] satisfies string[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const name: string = items[i] as string;
 				let patternValue: BTreeEntryType<Loud, number> = BTreeMap.entry(map, { 0: name } satisfies Loud, dropGlue1);
 				let matched: boolean = false;
 				let occupied!: BTreeEntryType<Loud, number>;

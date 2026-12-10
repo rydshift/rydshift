@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -18,8 +18,8 @@ extension crate {
             var live_handle: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_handle = false
-                let operand_1: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Box<RydshiftMirror.DynAny>>> = .`some`(handle.join())
-                let value = operand_1!
+                let operand_1: RydshiftMirror.RustResult<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Box<RydshiftMirror.DynAny>> = handle.join()
+                let value = operand_1
                 let value_1 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     var live_function: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -179,7 +179,7 @@ extension crate {
             let called_closure_0: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> () in
                 try dropped.drop()
             }
-            let operand: Swift.Optional<RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>> = .`some`(receiver.iter().dropping(called_closure_0))
+            let operand: RydshiftMirror.Iter<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = receiver.iter().dropping(called_closure_0)
             let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (function: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 var live_function: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -199,7 +199,7 @@ extension crate {
                     throw panic
                 }
             }
-            return try operand!.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            return try operand.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func channel_of() throws(RydshiftMirror.Panic) -> (RydshiftMirror.Sender<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.Receiver<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) {
@@ -331,8 +331,8 @@ extension crate {
                     }
                     return crossed_1
                 }
-                let operand_2: Swift.Optional<RydshiftMirror.RustResult<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Box<RydshiftMirror.DynAny>>> = .`some`((try crate.crossed_threads.spawned(value_5.adapted(called_closure_2))).crossed(called_closure_3).join())
-                let value_8 = operand_2!
+                let operand_2: RydshiftMirror.RustResult<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Box<RydshiftMirror.DynAny>> = (try crate.crossed_threads.spawned(value_5.adapted(called_closure_2))).crossed(called_closure_3).join()
+                let value_8 = operand_2
                 let value_9 = { (function: @escaping () throws(RydshiftMirror.Panic) -> Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     let value_7 = function
                     return try value_7()

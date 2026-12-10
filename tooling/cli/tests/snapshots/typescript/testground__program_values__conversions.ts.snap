@@ -37,15 +37,12 @@ const panicSite19 = Location.at("tooling/testground/src/program_values/conversio
 const panicSite20 = Location.at("tooling/testground/src/program_values/conversions.rs", 272, 19);
 const panicSite21 = Location.at("tooling/testground/src/program_values/conversions.rs", 130, 5);
 const panicSite22 = Location.at("tooling/testground/src/program_values/conversions.rs", 180, 5);
-function dropGlue0<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		{
-			const dropped2 = unwrapSome(value) as F;
-			if (drop0 !== void 0) {
-				drop0(dropped2);
-			}
+function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
 		}
-	}
+	});
 }
 function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -54,14 +51,7 @@ function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
-	Vec.dropEach(value, (element) => {
-		if (drop0 !== void 0) {
-			drop0(element);
-		}
-	});
-}
-function dropGlue3<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
+function dropGlue2<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as F;
@@ -139,54 +129,28 @@ export function parsed<
 			}
 		}
 	}
-	const held: OptionType<F> = v;
-	let s!: {
-		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
-	{
-		let unwound3 = false;
-		try {
-			s = (function_: F): number => {
-				{
-					let unwound2 = false;
-					try {
-						return function_(1, panicSite0, Location.stdAt(stdSite0));
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						}
+	return Option.map(v, (function_: F): number => {
+		{
+			let unwound2 = false;
+			try {
+				return function_(1, panicSite0, Location.stdAt(stdSite0));
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (drop0 !== void 0) {
+						drop0(function_);
 					}
-				}
-			};
-			live = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live) {
-					dropGlue0(held, drop0);
-				}
-			});
-			throw thrown3;
-		} finally {
-			if (!unwound3) {
-				if (live) {
-					dropGlue0(held, drop0);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
 				}
 			}
 		}
-	}
-	return Option.map(held, s);
+	});
 }
 export function madeScaled<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -485,62 +449,30 @@ export function sum<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): Adder {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: Adder;
-			let s2!: {
-				"call"(arg0: Adder, arg1: Adder, caller0?: LocationType, traitCaller?: LocationType): Adder;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = {
-						step: 0,
-						calls: 0
-					} satisfies Adder;
-					s2 = (total: Adder, item: Adder): Adder => {
-						return {
-							step: U32.saturatingAdd(total.step, item.step),
-							calls: 0
-						} satisfies Adder;
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.fold(Iter.fromRecordHybrid(held, dictionary1, drop0), s, s2);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.fold(Iter.fromRecordHybrid(items, dictionary1, drop0), {
+				step: 0,
+				calls: 0
+			} satisfies Adder, (total: Adder, item: Adder): Adder => {
+				return {
+					step: U32.saturatingAdd(total.step, item.step),
+					calls: 0
+				} satisfies Adder;
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -694,14 +626,14 @@ export function summed<F extends {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue1(items, drop0);
+					dropGlue0(items, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue1(items, drop0);
+					dropGlue0(items, drop0);
 				}
 			}
 		}
@@ -801,14 +733,14 @@ export function gathered<F extends {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue2(items, drop0);
+					dropGlue1(items, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue2(items, drop0);
+					dropGlue1(items, drop0);
 				}
 			}
 		}
@@ -955,84 +887,58 @@ export function maybeApplied<F extends {
 }["call"]>(function_: F, dictionary2: MaybeRecord<F>, drop0?: (value: F) => void): [OptionType<number>, number] {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
-			const held: OptionType<F> = dictionary2.maybe(function_, true);
-			let s!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (made: F): number => {
-						{
-							let unwound = false;
-							try {
-								return made(1, panicSite17, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(made);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(made);
-									}
-								}
+			const kept: OptionType<number> = Option.map(dictionary2.maybe(function_, true), (made: F): number => {
+				{
+					let unwound = false;
+					try {
+						return made(1, panicSite17, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(made);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue3(held, drop0);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue3(held, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(made);
+							}
 						}
 					}
 				}
-			}
-			const kept: OptionType<number> = Option.map(held, s);
+			});
 			const other: OptionType<F> = dictionary2.maybe(function_, false);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound4 = false;
+				let unwound3 = false;
 				try {
 					let tmp!: F | undefined;
 					{
-						let unwound3 = false;
+						let unwound2 = false;
 						try {
-							const s3: OptionType<number> = kept;
+							const s2: OptionType<number> = kept;
 							live = false;
-							const s2: F = function_;
-							live3 = false;
-							const t: F = dictionary2.or(s2, other);
+							const s: F = function_;
+							live2 = false;
+							const t: F = dictionary2.or(s, other);
 							tmp = t;
-							return [s3, t(2, panicSite18, Location.stdAt(stdSite0))] satisfies [OptionType<number>, number];
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+							return [s2, t(2, panicSite18, Location.stdAt(stdSite0))] satisfies [OptionType<number>, number];
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								if (tmp !== void 0) {
 									if (drop0 !== void 0) {
 										drop0(tmp);
 									}
 								}
 							});
-							throw thrown3;
+							throw thrown2;
 						} finally {
-							if (!unwound3) {
+							if (!unwound2) {
 								if (tmp !== void 0) {
 									if (drop0 !== void 0) {
 										drop0(tmp);
@@ -1041,34 +947,34 @@ export function maybeApplied<F extends {
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live3) {
-							dropGlue3(other, drop0);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live2) {
+							dropGlue2(other, drop0);
 						}
 					});
-					throw thrown4;
+					throw thrown3;
 				} finally {
-					if (!unwound4) {
-						if (live3) {
-							dropGlue3(other, drop0);
+					if (!unwound3) {
+						if (live2) {
+							dropGlue2(other, drop0);
 						}
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(function_);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(function_);

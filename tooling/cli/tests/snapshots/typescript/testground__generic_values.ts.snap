@@ -308,49 +308,24 @@ export function orComputed<T>(value: OptionType<T>, fallback: T, dictionary1: {
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: OptionType<T> = value;
-			let s!: {
-				"call"(caller0?: LocationType, traitCaller?: LocationType): T;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					const fallback2: T = fallback;
-					s = (): T => {
-						return dictionary1.clone(fallback2, panicSite2);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							dropGlue3(held, drop0);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							dropGlue3(held, drop0);
-						}
-					}
-				}
-			}
-			return Option.unwrapOrElse(held, s, panicSite3);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			const s: OptionType<T> = value;
+			const fallback2: T = fallback;
+			return Option.unwrapOrElse(s, (): T => {
+				return dictionary1.clone(fallback2, panicSite2);
+			}, panicSite3);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					dropGlue3(value, drop0);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					dropGlue3(value, drop0);
 				}
@@ -582,63 +557,37 @@ export function byMatch<T>(value: OptionType<T>, fallback: T, drop0?: (value: T)
 export function innerIsNone<T>(value: OptionType<OptionType<T>>, drop0?: (value: T) => void): boolean {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: OptionType<OptionType<T>> = value;
-			let s!: {
-				"call"(arg0: OptionType<T>, caller0?: LocationType, traitCaller?: LocationType): boolean;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (inner: OptionType<T>): boolean => {
-						{
-							let unwound = false;
-							try {
-								return Option.isNone(inner);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									dropGlue6(inner, drop0);
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									dropGlue6(inner, drop0);
-								}
-							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue7(held, drop0);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue7(held, drop0);
+			return Option.isSomeAnd(value, (inner: OptionType<T>): boolean => {
+				{
+					let unwound = false;
+					try {
+						return Option.isNone(inner);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue6(inner, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue6(inner, drop0);
 						}
 					}
 				}
-			}
-			return Option.isSomeAnd(held, s);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue7(value, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue7(value, drop0);
 				}
@@ -817,65 +766,37 @@ export function orError<T>(value: OptionType<T>, message: string, drop0?: (value
 export function lengthOr<T>(value: OptionType<T[]>, fallback: number | bigint, drop0?: (value: T) => void): number | bigint {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: OptionType<T[]> = value;
-			let s!: number | bigint;
-			let s2!: {
-				"call"(arg0: T[], caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = fallback;
-					s2 = (items2: T[]): number | bigint => {
-						{
-							let unwound = false;
-							try {
-								return IntegerCrossing.wideHybrid(Vec.len(items2));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									dropGlue14(items2, drop0);
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									dropGlue14(items2, drop0);
-								}
-							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue15(held, drop0);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue15(held, drop0);
+			return Option.mapOr(value, fallback, (items2: T[]): number | bigint => {
+				{
+					let unwound = false;
+					try {
+						return IntegerCrossing.wideHybrid(Vec.len(items2));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue14(items2, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue14(items2, drop0);
 						}
 					}
 				}
-			}
-			return Option.mapOr(held, s, s2);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue15(value, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue15(value, drop0);
 				}
@@ -2195,95 +2116,35 @@ export function total<Parameter0>(bytes: Parameter0, dictionary2: {
 }, drop0?: (value: Parameter0) => void): number {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: Parameter0 = bytes;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite14);
+				provided = own(bytes, (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite14);
 			} else {
 				live = false;
-				const held: Parameter0 = bytes;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary2, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(bytes, dictionary2, drop0), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return Iter.sum(provided, U32);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(bytes);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(bytes);
@@ -2427,10 +2288,7 @@ export function EMPTY<T>(layout0: SortLayout | undefined, drop0?: (value: T) => 
 	return Vec.made(Vec.new(), layout0) satisfies T[];
 }
 export function FILLED(N: number | bigint): number[] {
-	const repeat: number = 7;
-	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
-		return repeat;
-	});
+	return Array<number>(IntegerCrossing.narrowHybrid(N)).fill(7);
 }
 export function PAIRED<T>(N: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -3263,9 +3121,9 @@ export function items(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const s2: number = scale<Small>({} satisfies Small, 5, 3, impl9, impl14(impl9));
+	const s2: number = scale<Small>({} satisfies Small, 5, 3, impl9, impl14);
 	const s3: RustStringType = scaledBy<Large>(large, 2, 7, impl15(7, impl10));
-	const s4: RustStringType = scaledBy<Small>({} satisfies Small, 1, 3, impl14(impl9));
+	const s4: RustStringType = scaledBy<Small>({} satisfies Small, 1, 3, impl14);
 	const vt3 = impl12;
 	const args19: [number, RustStringType, RustStringType, number | bigint] = [
 		s2,
@@ -3441,26 +3299,12 @@ export const impl13 = {
 		return doubled<Large>(arg0, 1, impl13);
 	}
 };
-export function impl14(supertrait0: {
-	"fmt"(value: Small, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"scale"(arg0: Small, arg1: number, caller0?: LocationType): number;
-	readonly Debug: {
-		"fmt"(value: Small, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record = {
-		scale: (arg0: Small, arg1: number, caller0?: LocationType): number => {
-			return scale<Small>(arg0, arg1, 3, supertrait0, record);
-		},
-		Debug: supertrait0
-	};
-	return record;
-}
+export const impl14 = {
+	scale: (arg0: Small, arg1: number, caller0?: LocationType): number => {
+		return scale<Small>(arg0, arg1, 3, impl9, impl14);
+	},
+	Debug: impl9
+};
 export function impl15(F: number, supertrait0: {
 	"fmt"(value: Large, formatter: FormatterType): unknown;
 } & {
@@ -3473,11 +3317,11 @@ export function impl15(F: number, supertrait0: {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
-	const record2 = {
+	const record = {
 		scale: (arg0: Large, arg1: number, caller0?: LocationType): number => {
-			return scale<Large>(arg0, arg1, F, supertrait0, record2);
+			return scale<Large>(arg0, arg1, F, supertrait0, record);
 		},
 		Debug: supertrait0
 	};
-	return record2;
+	return record;
 }

@@ -374,7 +374,7 @@ export function conversions(): undefined {
 		return Vec.arrayMutOfSlice(value, 2);
 	} });
 	if (true && patternValue !== null && (lent = patternValue, true)) {
-		Vec.indexMut(lent, IntegerCrossing.narrowHybrid(0), panicSite3).v = 7;
+		Vec.setIndex(lent, IntegerCrossing.narrowHybrid(0), 7, panicSite3);
 	}
 	let v13!: Arguments;
 	const args25: [number[]] = [numbers] satisfies [number[]];
@@ -1312,84 +1312,24 @@ export function measured<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): number[] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (item2: number): number => {
-							return U8.saturatingMul(item2, 2);
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite9);
+				provided = own(items, (item2: number): number => {
+					return U8.saturatingMul(item2, 2);
+				}, panicSite9);
 			} else {
 				live = false;
-				const held2: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (item: number): number => {
-							return U8.saturatingMul(item, 2);
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, {
+				provided = Iter.map(Iter.fromRecordHybrid(items, {
 					...dictionary2,
 					...dictionary1
-				}, drop0), s);
+				}, drop0), (item: number): number => {
+					return U8.saturatingMul(item, 2);
+				});
 			}
 			return Iter.collectVec(provided, void 0, {
 				size: 1,
@@ -1401,18 +1341,18 @@ export function measured<I>(items: I, dictionary1: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1477,10 +1417,7 @@ export function readThrough<R>(reader: R, dictionary1: BufReadRecord<R | Ref<R>,
 	{
 		let unwound2 = false;
 		try {
-			const repeat: number = 0;
-			let bytes2: number[] = Array.from({ length: 2 }, () => {
-				return repeat;
-			});
+			let bytes2: number[] = Array<number>(2).fill(0);
 			const s: R | Ref<R> = ref(() => {
 				return reader;
 			}, (value: R) => {

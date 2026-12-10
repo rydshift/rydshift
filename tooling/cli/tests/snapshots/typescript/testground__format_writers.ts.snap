@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, some, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, DebugStructType, DebugTupleType, DebugListType, SliceMut, FmtErrorType, RustStringType, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, DebugStructType, DebugTupleType, SliceMut, FmtErrorType, RustStringType, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/format_writers.rs", 80, 39);
 const panicSite1 = Location.at("tooling/testground/src/format_writers.rs", 80, 32);
 const panicSite2 = Location.at("tooling/testground/src/format_writers.rs", 81, 39);
@@ -32,32 +32,7 @@ export function drop(self: Entry): undefined {
 }
 export type OwnedEntries = {};
 export function fmt2(self: OwnedEntries, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
-	const s2: DebugListType = Formatter.debugList(formatter);
-	const held: Entry = { 0: "first" } satisfies Entry;
-	let s!: Entry;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "second" } satisfies Entry;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	return DebugList.finish(DebugList.entries(s2, Iter.from([held, s] satisfies Entry[], dropGlue0), impl0, dropGlue0));
+	return DebugList.finish(DebugList.entries(Formatter.debugList(formatter), Iter.from([{ 0: "first" } satisfies Entry, { 0: "second" } satisfies Entry] satisfies Entry[], dropGlue0), impl0, dropGlue0));
 }
 export type Pieces = {
 	written: RustStringType[];

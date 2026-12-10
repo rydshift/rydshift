@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RcType, WeakType, CellType, RefCellType, OnceCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, SliceMut, HashMapType, BTreeMapType, LinkedListType, RustStringType, ReverseType, AssertUnwindSafeType, RangeToType, RandomStateType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_standards.rs", 25, 13);
 const panicSite1 = Location.at("tooling/testground/src/held_standards.rs", 34, 6);
@@ -77,28 +77,23 @@ function dropGlue2<F>(value: RcType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue3<F>(value: OptionType<RcType<F>>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		dropGlue2(value, drop0);
-	}
-}
-function dropGlue4(value: RcType<{
+function dropGlue3(value: RcType<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: RcType<RefCellType<{
+function dropGlue4(value: RcType<RefCellType<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	Rc.drop(value);
 }
-function dropGlue6<F>(value: PoisonErrorType<MutexGuardType<F>>, drop0?: (value: F) => void): void {
+function dropGlue5<F>(value: PoisonErrorType<MutexGuardType<F>>, drop0?: (value: F) => void): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue7<F>(value: PoisonErrorType<RwLockReadGuardType<F>>, drop0?: (value: F) => void): void {
+function dropGlue6<F>(value: PoisonErrorType<RwLockReadGuardType<F>>, drop0?: (value: F) => void): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue8<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
+function dropGlue7<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = PoisonError.intoInner(value);
 		if (drop0 !== void 0) {
@@ -106,7 +101,7 @@ function dropGlue8<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): vo
 		}
 	}
 }
-function dropGlue9<F>(value: RwLockType<F>, drop0?: (value: F) => void): void {
+function dropGlue8<F>(value: RwLockType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped2 = RwLock.readValue(value);
 		if (drop0 !== void 0) {
@@ -114,7 +109,7 @@ function dropGlue9<F>(value: RwLockType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue10<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
+function dropGlue9<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = PoisonError.intoInner(value);
 		if (drop0 !== void 0) {
@@ -122,19 +117,19 @@ function dropGlue10<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): v
 		}
 	}
 }
-function dropGlue11(value: PoisonErrorType<MutexGuardType<{
+function dropGlue10(value: PoisonErrorType<MutexGuardType<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue12<F>(value: F[] | SliceMut<F>, drop0?: (value: F) => void): void {
+function dropGlue11<F>(value: F[] | SliceMut<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue13<F>(value: ResultType<F, RustStringType>, drop0?: (value: F) => void): void {
+function dropGlue12<F>(value: ResultType<F, RustStringType>, drop0?: (value: F) => void): void {
 	if (value.ok) {
 		{
 			const dropped = value.value;
@@ -144,7 +139,7 @@ function dropGlue13<F>(value: ResultType<F, RustStringType>, drop0?: (value: F) 
 		}
 	} else {}
 }
-function dropGlue14<F>(value: RangeType<F>, drop0?: (value: F) => void): void {
+function dropGlue13<F>(value: RangeType<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
 		{
@@ -170,7 +165,7 @@ function dropGlue14<F>(value: RangeType<F>, drop0?: (value: F) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue15<F>(value: RangeToType<F>, drop0?: (value: F) => void): void {
+function dropGlue14<F>(value: RangeToType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value.end;
 		if (drop0 !== void 0) {
@@ -178,30 +173,12 @@ function dropGlue15<F>(value: RangeToType<F>, drop0?: (value: F) => void): void 
 		}
 	}
 }
-function dropGlue16<F>(value: LinkedListType<F>, drop0?: (value: F) => void): void {
+function dropGlue15<F>(value: LinkedListType<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
-}
-function dropGlue17<F>(value: [number, F], drop0?: (value: F) => void): void {
-	{
-		const dropped = value[1];
-		if (drop0 !== void 0) {
-			drop0(dropped);
-		}
-	}
-}
-function dropGlue18<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as F;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
 }
 export type Noisy = {
 	0: number;
@@ -227,7 +204,7 @@ export function drop(self: Noisy): undefined {
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_136531(base, by);
+	return closureOf$[crate]_137595(base, by);
 }
 export function noisy(label: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -236,7 +213,7 @@ export function noisy(label: number): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_136541(held[0]);
+			return closureOf$[crate]_137605(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -409,50 +386,24 @@ export function replacedInCell<F extends {
 export function upgraded<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(weak: WeakType<F>, drop0?: (value: F) => void): OptionType<number> {
-	const held: OptionType<RcType<F>> = Weak.upgrade(weak);
-	let s!: {
-		"call"(arg0: RcType<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (function_: RcType<F>): number => {
-				{
-					let unwound = false;
-					try {
-						return function_.value(panicSite6, Location.stdAt(stdSite0));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue2(function_, drop0);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue2(function_, drop0);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue3(held, drop0);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue3(held, drop0);
+	return Option.map(Weak.upgrade(weak), (function_: RcType<F>): number => {
+		{
+			let unwound = false;
+			try {
+				return function_.value(panicSite6, Location.stdAt(stdSite0));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue2(function_, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue2(function_, drop0);
 				}
 			}
 		}
-	}
-	return Option.map(held, s);
+	});
 }
 export function swapped<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -583,7 +534,7 @@ export function pointers(): undefined {
 					}]);
 					print(v2);
 					live2 = false;
-					dropGlue4(other);
+					dropGlue3(other);
 					const back: RcType<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = sharedBack<{
@@ -724,7 +675,7 @@ export function pointers(): undefined {
 															}]);
 															print(v6);
 															live3 = false;
-															dropGlue4(strong);
+															dropGlue3(strong);
 															let v7!: Arguments;
 															const args13: [OptionType<number>] = [upgraded<{
 																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -836,14 +787,14 @@ export function pointers(): undefined {
 													unwound3 = true;
 													unwinding(thrown3, () => {
 														if (live3) {
-															dropGlue4(strong);
+															dropGlue3(strong);
 														}
 													});
 													throw thrown3;
 												} finally {
 													if (!unwound3) {
 														if (live3) {
-															dropGlue4(strong);
+															dropGlue3(strong);
 														}
 													}
 												}
@@ -851,36 +802,36 @@ export function pointers(): undefined {
 										} catch (thrown4) {
 											unwound4 = true;
 											unwinding(thrown4, () => {
-												dropGlue5(cell2);
+												dropGlue4(cell2);
 											});
 											throw thrown4;
 										} finally {
 											if (!unwound4) {
-												dropGlue5(cell2);
+												dropGlue4(cell2);
 											}
 										}
 									}
 								} catch (thrown5) {
 									unwound5 = true;
 									unwinding(thrown5, () => {
-										dropGlue4(again);
+										dropGlue3(again);
 									});
 									throw thrown5;
 								} finally {
 									if (!unwound5) {
-										dropGlue4(again);
+										dropGlue3(again);
 									}
 								}
 							}
 						} catch (thrown6) {
 							unwound6 = true;
 							unwinding(thrown6, () => {
-								dropGlue4(back);
+								dropGlue3(back);
 							});
 							throw thrown6;
 						} finally {
 							if (!unwound6) {
-								dropGlue4(back);
+								dropGlue3(back);
 							}
 						}
 					}
@@ -888,14 +839,14 @@ export function pointers(): undefined {
 					unwound7 = true;
 					unwinding(thrown7, () => {
 						if (live2) {
-							dropGlue4(other);
+							dropGlue3(other);
 						}
 					});
 					throw thrown7;
 				} finally {
 					if (!unwound7) {
 						if (live2) {
-							dropGlue4(other);
+							dropGlue3(other);
 						}
 					}
 				}
@@ -904,14 +855,14 @@ export function pointers(): undefined {
 			unwound8 = true;
 			unwinding(thrown8, () => {
 				if (live) {
-					dropGlue4(shared);
+					dropGlue3(shared);
 				}
 			});
 			throw thrown8;
 		} finally {
 			if (!unwound8) {
 				if (live) {
-					dropGlue4(shared);
+					dropGlue3(shared);
 				}
 			}
 		}
@@ -934,14 +885,14 @@ export function locked<F extends {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (!operand.ok) {
-							dropGlue6(operand.error, drop0);
+							dropGlue5(operand.error, drop0);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (!operand.ok) {
-							dropGlue6(operand.error, drop0);
+							dropGlue5(operand.error, drop0);
 						}
 					}
 				}
@@ -1012,14 +963,14 @@ export function readBoth<F extends {
 							unwound = true;
 							unwinding(thrown, () => {
 								if (!operand.ok) {
-									dropGlue7(operand.error, drop0);
+									dropGlue6(operand.error, drop0);
 								}
 							});
 							throw thrown;
 						} finally {
 							if (!unwound) {
 								if (!operand.ok) {
-									dropGlue7(operand.error, drop0);
+									dropGlue6(operand.error, drop0);
 								}
 							}
 						}
@@ -1060,14 +1011,14 @@ export function readBoth<F extends {
 							unwound3 = true;
 							unwinding(thrown3, () => {
 								if (!operand2.ok) {
-									dropGlue8(operand2.error, drop0);
+									dropGlue7(operand2.error, drop0);
 								}
 							});
 							throw thrown3;
 						} finally {
 							if (!unwound3) {
 								if (!operand2.ok) {
-									dropGlue8(operand2.error, drop0);
+									dropGlue7(operand2.error, drop0);
 								}
 							}
 						}
@@ -1099,14 +1050,14 @@ export function readBoth<F extends {
 			unwound5 = true;
 			unwinding(thrown5, () => {
 				if (live) {
-					dropGlue9(lock, drop0);
+					dropGlue8(lock, drop0);
 				}
 			});
 			throw thrown5;
 		} finally {
 			if (!unwound5) {
 				if (live) {
-					dropGlue9(lock, drop0);
+					dropGlue8(lock, drop0);
 				}
 			}
 		}
@@ -1151,14 +1102,14 @@ export function poisoned<F extends {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue10(error, drop0);
+					dropGlue9(error, drop0);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue10(error, drop0);
+					dropGlue9(error, drop0);
 				}
 			}
 		}
@@ -1274,14 +1225,14 @@ export function locks(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (!operand.ok) {
-							dropGlue11(operand.error);
+							dropGlue10(operand.error);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (!operand.ok) {
-							dropGlue11(operand.error);
+							dropGlue10(operand.error);
 						}
 					}
 				}
@@ -1419,12 +1370,12 @@ export function boxedSlice<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue12(functions, drop0);
+				dropGlue11(functions, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue12(functions, drop0);
+				dropGlue11(functions, drop0);
 			}
 		}
 	}
@@ -1541,7 +1492,7 @@ export function resultCall<F extends {
 						}
 					}
 				} else {
-					dropGlue13(result, drop0);
+					dropGlue12(result, drop0);
 				}
 			});
 			throw thrown2;
@@ -1557,7 +1508,7 @@ export function resultCall<F extends {
 						}
 					}
 				} else {
-					dropGlue13(result, drop0);
+					dropGlue12(result, drop0);
 				}
 			}
 		}
@@ -1608,12 +1559,12 @@ export function rangeBoth<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue14(range, drop0);
+				dropGlue13(range, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue14(range, drop0);
+				dropGlue13(range, drop0);
 			}
 		}
 	}
@@ -1628,12 +1579,12 @@ export function rangeEnd<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue15(range, drop0);
+				dropGlue14(range, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue15(range, drop0);
+				dropGlue14(range, drop0);
 			}
 		}
 	}
@@ -1659,12 +1610,12 @@ export function listed<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue16(functions, drop0);
+				dropGlue15(functions, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue16(functions, drop0);
+				dropGlue15(functions, drop0);
 			}
 		}
 	}
@@ -1678,34 +1629,11 @@ export function mappedBack<F extends {
 }, layout0: SortLayout, drop0?: (value: F) => void): BTreeMapType<number, F> {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
-			const held: [number, F] = [2, dictionary2.clone(function_, panicSite35)] satisfies [number, F];
-			let s!: [number, F];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					live = false;
-					s = [1, function_] satisfies [number, F];
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							dropGlue17(held, drop0);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							dropGlue17(held, drop0);
-						}
-					}
-				}
-			}
-			return BTreeMap.from([held, s] satisfies [number, F][], U8.Ord, {
+			const s: [number, F] = [2, dictionary2.clone(function_, panicSite35)] satisfies [number, F];
+			live = false;
+			return BTreeMap.from([s, [1, function_] satisfies [number, F]] satisfies [number, F][], U8.Ord, {
 				...U8.PartialEq,
 				isEq: true
 			}, Layouts.tuple([{
@@ -1718,18 +1646,18 @@ export function mappedBack<F extends {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, layout0]), { value: drop0 });
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(function_);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(function_);
@@ -2079,80 +2007,48 @@ export function boxedIterator<F extends {
 }>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: DynType<ErasedIteratorRecord<F, number | bigint> & {
-				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = functions;
-			let s!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (function_: F): number => {
-						{
-							let unwound = false;
-							try {
-								return function_(panicSite41, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								}
-							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							Dyn.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							Dyn.drop(held);
-						}
-					}
-				}
-			}
 			const dyn: DynType<ErasedIteratorRecord<F, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 			} & {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(held);
-			return Iter.sum(Iter.map(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)), s), I32);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			}> = deref(functions);
+			return Iter.sum(Iter.map(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)), (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite41, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
+						}
+					}
+				}
+			}), I32);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					Dyn.drop(functions);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					Dyn.drop(functions);
 				}
@@ -2176,56 +2072,28 @@ export function steppedObject<F extends {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(functions);
-	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)));
-	let s!: number;
-	let s2!: {
-		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = -1;
-			s2 = (function_: F): number => {
-				{
-					let unwound = false;
-					try {
-						return function_(panicSite42, Location.stdAt(stdSite0));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						}
+	return Option.mapOr(Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), -1, (function_: F): number => {
+		{
+			let unwound = false;
+			try {
+				return function_(panicSite42, Location.stdAt(stdSite0));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(function_);
 					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue18(held, drop0);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue18(held, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
 				}
 			}
 		}
-	}
-	return Option.mapOr(held, s, s2);
+	});
 }
 export function fed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2598,16 +2466,16 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-const closureOf$[crate]_136531 = (base2: number, by2: number): {
+const closureOf$[crate]_137595 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:136531", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:137595", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:136531", Island.of<[number, number]>({
+Island.registerClosure("[crate]:137595", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2615,20 +2483,20 @@ Island.registerClosure("[crate]:136531", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_136531);
-const closureOf$[crate]_136541 = (held2: number): {
+}), closureOf$[crate]_137595);
+const closureOf$[crate]_137605 = (held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:136541", [held2], (): number => {
+	return Island.closureMade("[crate]:137605", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:136541", Island.of<[number]>({
+Island.registerClosure("[crate]:137605", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_136541);
+}), closureOf$[crate]_137605);

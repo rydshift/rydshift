@@ -193,61 +193,10 @@ export function none(): OptionType<Loud> {
 	return null;
 }
 export function removed(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held3: Loud = { 0: "a" } satisfies Loud;
-	let s2!: Loud;
-	let s3!: Loud;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held2: Loud = { 0: "b" } satisfies Loud;
-			let s!: Loud;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: "c" } satisfies Loud;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue1(held2);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue1(held2);
-						}
-					}
-				}
-			}
-			s2 = held2;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held3);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held3);
-				}
-			}
-		}
-	}
 	let items: Loud[] = Vec.made([
-		held3,
-		s2,
-		s3
+		{ 0: "a" } satisfies Loud,
+		{ 0: "b" } satisfies Loud,
+		{ 0: "c" } satisfies Loud
 	] satisfies Loud[], {
 		size: 16,
 		align: 8,
@@ -265,24 +214,24 @@ export function removed(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound22 = false;
+		let unwound20 = false;
 		try {
 			let tmp!: Loud | undefined;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					const t: Loud = Vec.remove(items, IntegerCrossing.narrowHybrid(0), panicSite0);
 					tmp = t;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
@@ -292,20 +241,20 @@ export function removed(): undefined {
 			print(Fmt.compose(["after remove\n"], [], []));
 			let tmp2!: OptionType<Loud> | undefined;
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					const t2: OptionType<Loud> = Vec.pop(items);
 					tmp2 = t2;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (tmp2 !== void 0) {
 							dropGlue2(tmp2);
 						}
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						if (tmp2 !== void 0) {
 							dropGlue2(tmp2);
 						}
@@ -315,20 +264,20 @@ export function removed(): undefined {
 			print(Fmt.compose(["after pop\n"], [], []));
 			let tmp3!: Loud | undefined;
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					const t3: Loud = made("discarded");
 					tmp3 = t3;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						if (tmp3 !== void 0) {
 							dropGlue1(tmp3);
 						}
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						if (tmp3 !== void 0) {
 							dropGlue1(tmp3);
 						}
@@ -337,24 +286,24 @@ export function removed(): undefined {
 			}
 			const _kept: Loud = made("kept");
 			{
-				let unwound21 = false;
+				let unwound19 = false;
 				try {
 					let tmp4!: Loud | undefined;
 					{
-						let unwound6 = false;
+						let unwound4 = false;
 						try {
 							const t4: Loud = Vec.swapRemove(items, IntegerCrossing.narrowHybrid(0));
 							tmp4 = t4;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
 								if (tmp4 !== void 0) {
 									dropGlue1(tmp4);
 								}
 							});
-							throw thrown6;
+							throw thrown4;
 						} finally {
-							if (!unwound6) {
+							if (!unwound4) {
 								if (tmp4 !== void 0) {
 									dropGlue1(tmp4);
 								}
@@ -378,72 +327,72 @@ export function removed(): undefined {
 					print(v);
 					const root: RcType<Node> = node();
 					{
-						let unwound20 = false;
+						let unwound18 = false;
 						try {
 							const child: RcType<Node> = node();
-							let live3 = true;
+							let live = true;
 							{
-								let unwound19 = false;
+								let unwound17 = false;
 								try {
 									const leaf: RcType<Node> = node();
 									{
-										let unwound18 = false;
+										let unwound16 = false;
 										try {
 											let tmp5!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
-												let unwound9 = false;
+												let unwound7 = false;
 												try {
 													const value: WeakType<Node> = Rc.downgrade(root);
-													let live4 = true;
+													let live2 = true;
 													{
-														let unwound8 = false;
+														let unwound6 = false;
 														try {
 															const t5: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
 															tmp5 = t5;
 															const place: WeakType<Node> = t5.v;
-															live4 = false;
+															live2 = false;
 															{
-																let unwound7 = false;
+																let unwound5 = false;
 																try {
 																	Weak.drop(place);
-																} catch (thrown7) {
-																	unwound7 = true;
-																	unwinding(thrown7, () => {
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
 																		Mem.replaceObject(place, value);
 																	});
-																	throw thrown7;
+																	throw thrown5;
 																} finally {
-																	if (!unwound7) {
+																	if (!unwound5) {
 																		Mem.replaceObject(place, value);
 																	}
 																}
 															}
-														} catch (thrown8) {
-															unwound8 = true;
-															unwinding(thrown8, () => {
-																if (live4) {
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
+																if (live2) {
 																	Weak.drop(value);
 																}
 															});
-															throw thrown8;
+															throw thrown6;
 														} finally {
-															if (!unwound8) {
-																if (live4) {
+															if (!unwound6) {
+																if (live2) {
 																	Weak.drop(value);
 																}
 															}
 														}
 													}
-												} catch (thrown9) {
-													unwound9 = true;
-													unwinding(thrown9, () => {
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
 														if (tmp5 !== void 0) {
 															BorrowRefMut.drop(tmp5);
 														}
 													});
-													throw thrown9;
+													throw thrown7;
 												} finally {
-													if (!unwound9) {
+													if (!unwound7) {
 														if (tmp5 !== void 0) {
 															BorrowRefMut.drop(tmp5);
 														}
@@ -452,59 +401,59 @@ export function removed(): undefined {
 											}
 											let tmp6!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
-												let unwound12 = false;
+												let unwound10 = false;
 												try {
 													const value2: WeakType<Node> = Rc.downgrade(child);
-													let live5 = true;
+													let live3 = true;
 													{
-														let unwound11 = false;
+														let unwound9 = false;
 														try {
 															const t6: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 															tmp6 = t6;
 															const place2: WeakType<Node> = t6.v;
-															live5 = false;
+															live3 = false;
 															{
-																let unwound10 = false;
+																let unwound8 = false;
 																try {
 																	Weak.drop(place2);
-																} catch (thrown10) {
-																	unwound10 = true;
-																	unwinding(thrown10, () => {
+																} catch (thrown8) {
+																	unwound8 = true;
+																	unwinding(thrown8, () => {
 																		Mem.replaceObject(place2, value2);
 																	});
-																	throw thrown10;
+																	throw thrown8;
 																} finally {
-																	if (!unwound10) {
+																	if (!unwound8) {
 																		Mem.replaceObject(place2, value2);
 																	}
 																}
 															}
-														} catch (thrown11) {
-															unwound11 = true;
-															unwinding(thrown11, () => {
-																if (live5) {
+														} catch (thrown9) {
+															unwound9 = true;
+															unwinding(thrown9, () => {
+																if (live3) {
 																	Weak.drop(value2);
 																}
 															});
-															throw thrown11;
+															throw thrown9;
 														} finally {
-															if (!unwound11) {
-																if (live5) {
+															if (!unwound9) {
+																if (live3) {
 																	Weak.drop(value2);
 																}
 															}
 														}
 													}
-												} catch (thrown12) {
-													unwound12 = true;
-													unwinding(thrown12, () => {
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
 														if (tmp6 !== void 0) {
 															BorrowRefMut.drop(tmp6);
 														}
 													});
-													throw thrown12;
+													throw thrown10;
 												} finally {
-													if (!unwound12) {
+													if (!unwound10) {
 														if (tmp6 !== void 0) {
 															BorrowRefMut.drop(tmp6);
 														}
@@ -513,21 +462,21 @@ export function removed(): undefined {
 											}
 											let tmp7!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
-												let unwound13 = false;
+												let unwound11 = false;
 												try {
 													const t7: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
 													tmp7 = t7;
 													Vec.push(t7.v, Rc.Clone<Node>().clone(child));
-												} catch (thrown13) {
-													unwound13 = true;
-													unwinding(thrown13, () => {
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														if (tmp7 !== void 0) {
 															BorrowRefMut.drop(tmp7);
 														}
 													});
-													throw thrown13;
+													throw thrown11;
 												} finally {
-													if (!unwound13) {
+													if (!unwound11) {
 														if (tmp7 !== void 0) {
 															BorrowRefMut.drop(tmp7);
 														}
@@ -536,21 +485,21 @@ export function removed(): undefined {
 											}
 											let tmp8!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
-												let unwound14 = false;
+												let unwound12 = false;
 												try {
 													const t8: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
 													tmp8 = t8;
 													Vec.push(t8.v, Rc.Clone<Node>().clone(leaf));
-												} catch (thrown14) {
-													unwound14 = true;
-													unwinding(thrown14, () => {
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
 														if (tmp8 !== void 0) {
 															BorrowRefMut.drop(tmp8);
 														}
 													});
-													throw thrown14;
+													throw thrown12;
 												} finally {
-													if (!unwound14) {
+													if (!unwound12) {
 														if (tmp8 !== void 0) {
 															BorrowRefMut.drop(tmp8);
 														}
@@ -589,15 +538,15 @@ export function removed(): undefined {
 											let tmp9!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											let tmp10!: RcType<Node> | undefined;
 											{
-												let unwound15 = false;
+												let unwound13 = false;
 												try {
 													const t9: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp9 = t9;
 													const t10: RcType<Node> = Vec.remove(t9.v, IntegerCrossing.narrowHybrid(0), panicSite6);
 													tmp10 = t10;
-												} catch (thrown15) {
-													unwound15 = true;
-													unwinding(thrown15, () => {
+												} catch (thrown13) {
+													unwound13 = true;
+													unwinding(thrown13, () => {
 														let failure2!: unknown;
 														try {
 															if (tmp10 !== void 0) {
@@ -617,9 +566,9 @@ export function removed(): undefined {
 															throw continueUnwinding(failure2);
 														}
 													});
-													throw thrown15;
+													throw thrown13;
 												} finally {
-													if (!unwound15) {
+													if (!unwound13) {
 														let failure2!: unknown;
 														try {
 															if (tmp10 !== void 0) {
@@ -670,12 +619,12 @@ export function removed(): undefined {
 												debugHex: null
 											}]);
 											print(v3);
-											live3 = false;
+											live = false;
 											dropGlue3(child);
 											let tmp11!: BorrowRefType<WeakType<Node>> | undefined;
 											let tmp12!: OptionType<RcType<Node>> | undefined;
 											{
-												let unwound16 = false;
+												let unwound14 = false;
 												try {
 													let v4!: Arguments;
 													const t11: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
@@ -696,9 +645,9 @@ export function removed(): undefined {
 														debugHex: null
 													}]);
 													print(v4);
-												} catch (thrown16) {
-													unwound16 = true;
-													unwinding(thrown16, () => {
+												} catch (thrown14) {
+													unwound14 = true;
+													unwinding(thrown14, () => {
 														let failure3!: unknown;
 														try {
 															if (tmp12 !== void 0) {
@@ -718,9 +667,9 @@ export function removed(): undefined {
 															throw continueUnwinding(failure3);
 														}
 													});
-													throw thrown16;
+													throw thrown14;
 												} finally {
-													if (!unwound16) {
+													if (!unwound14) {
 														let failure3!: unknown;
 														try {
 															if (tmp12 !== void 0) {
@@ -744,7 +693,7 @@ export function removed(): undefined {
 											}
 											let tmp13!: Loud[] | undefined;
 											{
-												let unwound17 = false;
+												let unwound15 = false;
 												try {
 													const t13: Loud[] = Mem.replaceArray(items, Vec.made([{ 0: "fresh" } satisfies Loud] satisfies Loud[], {
 														size: 16,
@@ -763,16 +712,16 @@ export function removed(): undefined {
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}));
 													tmp13 = t13;
-												} catch (thrown17) {
-													unwound17 = true;
-													unwinding(thrown17, () => {
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
 														if (tmp13 !== void 0) {
 															dropGlue8(tmp13);
 														}
 													});
-													throw thrown17;
+													throw thrown15;
 												} finally {
-													if (!unwound17) {
+													if (!unwound15) {
 														if (tmp13 !== void 0) {
 															dropGlue8(tmp13);
 														}
@@ -781,66 +730,66 @@ export function removed(): undefined {
 											}
 											print(Fmt.compose(["replaced\n"], [], []));
 											return;
-										} catch (thrown18) {
-											unwound18 = true;
-											unwinding(thrown18, () => {
+										} catch (thrown16) {
+											unwound16 = true;
+											unwinding(thrown16, () => {
 												dropGlue3(leaf);
 											});
-											throw thrown18;
+											throw thrown16;
 										} finally {
-											if (!unwound18) {
+											if (!unwound16) {
 												dropGlue3(leaf);
 											}
 										}
 									}
-								} catch (thrown19) {
-									unwound19 = true;
-									unwinding(thrown19, () => {
-										if (live3) {
+								} catch (thrown17) {
+									unwound17 = true;
+									unwinding(thrown17, () => {
+										if (live) {
 											dropGlue3(child);
 										}
 									});
-									throw thrown19;
+									throw thrown17;
 								} finally {
-									if (!unwound19) {
-										if (live3) {
+									if (!unwound17) {
+										if (live) {
 											dropGlue3(child);
 										}
 									}
 								}
 							}
-						} catch (thrown20) {
-							unwound20 = true;
-							unwinding(thrown20, () => {
+						} catch (thrown18) {
+							unwound18 = true;
+							unwinding(thrown18, () => {
 								dropGlue3(root);
 							});
-							throw thrown20;
+							throw thrown18;
 						} finally {
-							if (!unwound20) {
+							if (!unwound18) {
 								dropGlue3(root);
 							}
 						}
 					}
-				} catch (thrown21) {
-					unwound21 = true;
-					unwinding(thrown21, () => {
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
 						dropGlue1(_kept);
 					});
-					throw thrown21;
+					throw thrown19;
 				} finally {
-					if (!unwound21) {
+					if (!unwound19) {
 						dropGlue1(_kept);
 					}
 				}
 			}
-		} catch (thrown22) {
-			unwound22 = true;
-			unwinding(thrown22, () => {
+		} catch (thrown20) {
+			unwound20 = true;
+			unwinding(thrown20, () => {
 				dropGlue8(items);
 			});
-			throw thrown22;
+			throw thrown20;
 		} finally {
-			if (!unwound22) {
+			if (!unwound20) {
 				dropGlue8(items);
 			}
 		}
@@ -1301,52 +1250,28 @@ export function combinators(): undefined {
 	}
 	let tmp8!: Loud | undefined;
 	{
-		let unwound13 = false;
+		let unwound12 = false;
 		try {
 			let v11!: Arguments;
-			const held2: ResultType<Loud, Loud> = ok("h");
-			let s6!: Loud;
-			let live = true;
+			const operand9: ResultType<Loud, Loud> = ok("h");
+			const operand10: Loud = { 0: "h fallback" } satisfies Loud;
+			let v12!: Loud;
 			{
 				let unwound11 = false;
 				try {
-					s6 = { 0: "h fallback" } satisfies Loud;
-					live = false;
+					v12 = Result.unwrapOr(operand9, operand10);
 				} catch (thrown11) {
 					unwound11 = true;
 					unwinding(thrown11, () => {
-						if (live) {
-							dropGlue9(held2);
-						}
-					});
-					throw thrown11;
-				} finally {
-					if (!unwound11) {
-						if (live) {
-							dropGlue9(held2);
-						}
-					}
-				}
-			}
-			const operand9: ResultType<Loud, Loud> = held2;
-			const operand10: Loud = s6;
-			let v12!: Loud;
-			{
-				let unwound12 = false;
-				try {
-					v12 = Result.unwrapOr(operand9, operand10);
-				} catch (thrown12) {
-					unwound12 = true;
-					unwinding(thrown12, () => {
 						if (operand9.ok) {
 							dropGlue1(operand10);
 						} else {
 							dropGlue1(operand9.error);
 						}
 					});
-					throw thrown12;
+					throw thrown11;
 				} finally {
-					if (!unwound12) {
+					if (!unwound11) {
 						if (operand9.ok) {
 							dropGlue1(operand10);
 						} else {
@@ -1371,16 +1296,16 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v11);
-		} catch (thrown13) {
-			unwound13 = true;
-			unwinding(thrown13, () => {
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
 				if (tmp8 !== void 0) {
 					dropGlue1(tmp8);
 				}
 			});
-			throw thrown13;
+			throw thrown12;
 		} finally {
-			if (!unwound13) {
+			if (!unwound12) {
 				if (tmp8 !== void 0) {
 					dropGlue1(tmp8);
 				}
@@ -1389,52 +1314,28 @@ export function combinators(): undefined {
 	}
 	let tmp9!: Loud | undefined;
 	{
-		let unwound16 = false;
+		let unwound14 = false;
 		try {
 			let v13!: Arguments;
-			const held3: ResultType<Loud, Loud> = err("i");
-			let s7!: Loud;
-			let live2 = true;
-			{
-				let unwound14 = false;
-				try {
-					s7 = { 0: "i fallback" } satisfies Loud;
-					live2 = false;
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
-						if (live2) {
-							dropGlue9(held3);
-						}
-					});
-					throw thrown14;
-				} finally {
-					if (!unwound14) {
-						if (live2) {
-							dropGlue9(held3);
-						}
-					}
-				}
-			}
-			const operand11: ResultType<Loud, Loud> = held3;
-			const operand12: Loud = s7;
+			const operand11: ResultType<Loud, Loud> = err("i");
+			const operand12: Loud = { 0: "i fallback" } satisfies Loud;
 			let v14!: Loud;
 			{
-				let unwound15 = false;
+				let unwound13 = false;
 				try {
 					v14 = Result.unwrapOr(operand11, operand12);
-				} catch (thrown15) {
-					unwound15 = true;
-					unwinding(thrown15, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						if (operand11.ok) {
 							dropGlue1(operand12);
 						} else {
 							dropGlue1(operand11.error);
 						}
 					});
-					throw thrown15;
+					throw thrown13;
 				} finally {
-					if (!unwound15) {
+					if (!unwound13) {
 						if (operand11.ok) {
 							dropGlue1(operand12);
 						} else {
@@ -1459,16 +1360,16 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v13);
-		} catch (thrown16) {
-			unwound16 = true;
-			unwinding(thrown16, () => {
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
 				if (tmp9 !== void 0) {
 					dropGlue1(tmp9);
 				}
 			});
-			throw thrown16;
+			throw thrown14;
 		} finally {
-			if (!unwound16) {
+			if (!unwound14) {
 				if (tmp9 !== void 0) {
 					dropGlue1(tmp9);
 				}
@@ -1476,98 +1377,72 @@ export function combinators(): undefined {
 		}
 	}
 	let v15!: Arguments;
-	const held4: OptionType<Loud> = some("j");
-	let s8!: OptionType<Loud>;
-	let live3 = true;
+	const held2: OptionType<Loud> = some("j");
+	let s6!: OptionType<Loud>;
+	let live = true;
 	{
-		let unwound17 = false;
+		let unwound15 = false;
 		try {
-			s8 = some("j other");
-			live3 = false;
-		} catch (thrown17) {
-			unwound17 = true;
-			unwinding(thrown17, () => {
-				if (live3) {
-					dropGlue2(held4);
+			s6 = some("j other");
+			live = false;
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
+				if (live) {
+					dropGlue2(held2);
 				}
 			});
-			throw thrown17;
+			throw thrown15;
 		} finally {
-			if (!unwound17) {
-				if (live3) {
-					dropGlue2(held4);
+			if (!unwound15) {
+				if (live) {
+					dropGlue2(held2);
 				}
 			}
 		}
 	}
-	const operand13: OptionType<Loud> = held4;
-	const operand14: OptionType<Loud> = s8;
+	const operand13: OptionType<Loud> = held2;
+	const operand14: OptionType<Loud> = s6;
 	const unused: boolean = operand13 !== null;
 	let v16!: OptionType<Loud>;
 	{
-		let unwound18 = false;
+		let unwound16 = false;
 		try {
 			v16 = Option.or(operand13, operand14);
-		} catch (thrown18) {
-			unwound18 = true;
-			unwinding(thrown18, () => {
+		} catch (thrown16) {
+			unwound16 = true;
+			unwinding(thrown16, () => {
 				if (unused) {
 					dropGlue2(operand14);
 				}
 			});
-			throw thrown18;
+			throw thrown16;
 		} finally {
-			if (!unwound18) {
+			if (!unwound16) {
 				if (unused) {
 					dropGlue2(operand14);
 				}
 			}
 		}
 	}
-	const held5: OptionType<Loud> = v16;
-	let s9!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
-	}["call"];
-	let live4 = true;
-	{
-		let unwound20 = false;
-		try {
-			s9 = (kept: Loud): string => {
-				{
-					let unwound19 = false;
-					try {
-						return kept[0];
-					} catch (thrown19) {
-						unwound19 = true;
-						unwinding(thrown19, () => {
-							dropGlue1(kept);
-						});
-						throw thrown19;
-					} finally {
-						if (!unwound19) {
-							dropGlue1(kept);
-						}
-					}
-				}
-			};
-			live4 = false;
-		} catch (thrown20) {
-			unwound20 = true;
-			unwinding(thrown20, () => {
-				if (live4) {
-					dropGlue2(held5);
-				}
-			});
-			throw thrown20;
-		} finally {
-			if (!unwound20) {
-				if (live4) {
-					dropGlue2(held5);
+	const args11: [OptionType<string>] = [Option.map(v16, (kept: Loud): string => {
+		{
+			let unwound17 = false;
+			try {
+				return kept[0];
+			} catch (thrown17) {
+				unwound17 = true;
+				unwinding(thrown17, () => {
+					dropGlue1(kept);
+				});
+				throw thrown17;
+			} finally {
+				if (!unwound17) {
+					dropGlue1(kept);
 				}
 			}
 		}
-	}
-	const args11: [OptionType<string>] = [Option.map(held5, s9)] satisfies [OptionType<string>];
+	})] satisfies [OptionType<string>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["or ", "\n"], args12, [{
 		arg: 0,
@@ -1582,98 +1457,72 @@ export function combinators(): undefined {
 	}]);
 	print(v15);
 	let v17!: Arguments;
-	const held6: OptionType<Loud> = none();
-	let s10!: OptionType<Loud>;
-	let live5 = true;
+	const held3: OptionType<Loud> = none();
+	let s7!: OptionType<Loud>;
+	let live2 = true;
 	{
-		let unwound21 = false;
+		let unwound18 = false;
 		try {
-			s10 = some("k other");
-			live5 = false;
-		} catch (thrown21) {
-			unwound21 = true;
-			unwinding(thrown21, () => {
-				if (live5) {
-					dropGlue2(held6);
+			s7 = some("k other");
+			live2 = false;
+		} catch (thrown18) {
+			unwound18 = true;
+			unwinding(thrown18, () => {
+				if (live2) {
+					dropGlue2(held3);
 				}
 			});
-			throw thrown21;
+			throw thrown18;
 		} finally {
-			if (!unwound21) {
-				if (live5) {
-					dropGlue2(held6);
+			if (!unwound18) {
+				if (live2) {
+					dropGlue2(held3);
 				}
 			}
 		}
 	}
-	const operand15: OptionType<Loud> = held6;
-	const operand16: OptionType<Loud> = s10;
+	const operand15: OptionType<Loud> = held3;
+	const operand16: OptionType<Loud> = s7;
 	const unused2: boolean = operand15 !== null;
 	let v18!: OptionType<Loud>;
 	{
-		let unwound22 = false;
+		let unwound19 = false;
 		try {
 			v18 = Option.or(operand15, operand16);
-		} catch (thrown22) {
-			unwound22 = true;
-			unwinding(thrown22, () => {
+		} catch (thrown19) {
+			unwound19 = true;
+			unwinding(thrown19, () => {
 				if (unused2) {
 					dropGlue2(operand16);
 				}
 			});
-			throw thrown22;
+			throw thrown19;
 		} finally {
-			if (!unwound22) {
+			if (!unwound19) {
 				if (unused2) {
 					dropGlue2(operand16);
 				}
 			}
 		}
 	}
-	const held7: OptionType<Loud> = v18;
-	let s11!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
-	}["call"];
-	let live6 = true;
-	{
-		let unwound24 = false;
-		try {
-			s11 = (kept2: Loud): string => {
-				{
-					let unwound23 = false;
-					try {
-						return kept2[0];
-					} catch (thrown23) {
-						unwound23 = true;
-						unwinding(thrown23, () => {
-							dropGlue1(kept2);
-						});
-						throw thrown23;
-					} finally {
-						if (!unwound23) {
-							dropGlue1(kept2);
-						}
-					}
-				}
-			};
-			live6 = false;
-		} catch (thrown24) {
-			unwound24 = true;
-			unwinding(thrown24, () => {
-				if (live6) {
-					dropGlue2(held7);
-				}
-			});
-			throw thrown24;
-		} finally {
-			if (!unwound24) {
-				if (live6) {
-					dropGlue2(held7);
+	const args13: [OptionType<string>] = [Option.map(v18, (kept2: Loud): string => {
+		{
+			let unwound20 = false;
+			try {
+				return kept2[0];
+			} catch (thrown20) {
+				unwound20 = true;
+				unwinding(thrown20, () => {
+					dropGlue1(kept2);
+				});
+				throw thrown20;
+			} finally {
+				if (!unwound20) {
+					dropGlue1(kept2);
 				}
 			}
 		}
-	}
-	const args13: [OptionType<string>] = [Option.map(held7, s11)] satisfies [OptionType<string>];
+	})] satisfies [OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["or ", "\n"], args14, [{
 		arg: 0,
@@ -1689,51 +1538,27 @@ export function combinators(): undefined {
 	print(v17);
 	let tmp10!: Loud | undefined;
 	{
-		let unwound27 = false;
+		let unwound22 = false;
 		try {
 			let v19!: Arguments;
-			const held8: OptionType<Loud> = some("l");
-			let s12!: Loud;
-			let live7 = true;
-			{
-				let unwound25 = false;
-				try {
-					s12 = { 0: "l fallback" } satisfies Loud;
-					live7 = false;
-				} catch (thrown25) {
-					unwound25 = true;
-					unwinding(thrown25, () => {
-						if (live7) {
-							dropGlue2(held8);
-						}
-					});
-					throw thrown25;
-				} finally {
-					if (!unwound25) {
-						if (live7) {
-							dropGlue2(held8);
-						}
-					}
-				}
-			}
-			const operand17: OptionType<Loud> = held8;
-			const operand18: Loud = s12;
+			const operand17: OptionType<Loud> = some("l");
+			const operand18: Loud = { 0: "l fallback" } satisfies Loud;
 			const unused3: boolean = operand17 !== null;
 			let v20!: Loud;
 			{
-				let unwound26 = false;
+				let unwound21 = false;
 				try {
 					v20 = Option.unwrapOr(operand17, operand18);
-				} catch (thrown26) {
-					unwound26 = true;
-					unwinding(thrown26, () => {
+				} catch (thrown21) {
+					unwound21 = true;
+					unwinding(thrown21, () => {
 						if (unused3) {
 							dropGlue1(operand18);
 						}
 					});
-					throw thrown26;
+					throw thrown21;
 				} finally {
-					if (!unwound26) {
+					if (!unwound21) {
 						if (unused3) {
 							dropGlue1(operand18);
 						}
@@ -1756,16 +1581,16 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v19);
-		} catch (thrown27) {
-			unwound27 = true;
-			unwinding(thrown27, () => {
+		} catch (thrown22) {
+			unwound22 = true;
+			unwinding(thrown22, () => {
 				if (tmp10 !== void 0) {
 					dropGlue1(tmp10);
 				}
 			});
-			throw thrown27;
+			throw thrown22;
 		} finally {
-			if (!unwound27) {
+			if (!unwound22) {
 				if (tmp10 !== void 0) {
 					dropGlue1(tmp10);
 				}
@@ -1774,51 +1599,27 @@ export function combinators(): undefined {
 	}
 	let tmp11!: Loud | undefined;
 	{
-		let unwound30 = false;
+		let unwound24 = false;
 		try {
 			let v21!: Arguments;
-			const held9: OptionType<Loud> = none();
-			let s13!: Loud;
-			let live8 = true;
-			{
-				let unwound28 = false;
-				try {
-					s13 = { 0: "m fallback" } satisfies Loud;
-					live8 = false;
-				} catch (thrown28) {
-					unwound28 = true;
-					unwinding(thrown28, () => {
-						if (live8) {
-							dropGlue2(held9);
-						}
-					});
-					throw thrown28;
-				} finally {
-					if (!unwound28) {
-						if (live8) {
-							dropGlue2(held9);
-						}
-					}
-				}
-			}
-			const operand19: OptionType<Loud> = held9;
-			const operand20: Loud = s13;
+			const operand19: OptionType<Loud> = none();
+			const operand20: Loud = { 0: "m fallback" } satisfies Loud;
 			const unused4: boolean = operand19 !== null;
 			let v22!: Loud;
 			{
-				let unwound29 = false;
+				let unwound23 = false;
 				try {
 					v22 = Option.unwrapOr(operand19, operand20);
-				} catch (thrown29) {
-					unwound29 = true;
-					unwinding(thrown29, () => {
+				} catch (thrown23) {
+					unwound23 = true;
+					unwinding(thrown23, () => {
 						if (unused4) {
 							dropGlue1(operand20);
 						}
 					});
-					throw thrown29;
+					throw thrown23;
 				} finally {
-					if (!unwound29) {
+					if (!unwound23) {
 						if (unused4) {
 							dropGlue1(operand20);
 						}
@@ -1841,16 +1642,16 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v21);
-		} catch (thrown30) {
-			unwound30 = true;
-			unwinding(thrown30, () => {
+		} catch (thrown24) {
+			unwound24 = true;
+			unwinding(thrown24, () => {
 				if (tmp11 !== void 0) {
 					dropGlue1(tmp11);
 				}
 			});
-			throw thrown30;
+			throw thrown24;
 		} finally {
-			if (!unwound30) {
+			if (!unwound24) {
 				if (tmp11 !== void 0) {
 					dropGlue1(tmp11);
 				}
@@ -1860,51 +1661,27 @@ export function combinators(): undefined {
 	let tmp12!: ResultType<Loud, Loud> | undefined;
 	let tmp13!: ResultType<Loud, Loud> | undefined;
 	{
-		let unwound35 = false;
+		let unwound27 = false;
 		try {
 			let v23!: Arguments;
-			const held10: OptionType<Loud> = some("n");
-			let s14!: Loud;
-			let live9 = true;
-			{
-				let unwound31 = false;
-				try {
-					s14 = { 0: "n error" } satisfies Loud;
-					live9 = false;
-				} catch (thrown31) {
-					unwound31 = true;
-					unwinding(thrown31, () => {
-						if (live9) {
-							dropGlue2(held10);
-						}
-					});
-					throw thrown31;
-				} finally {
-					if (!unwound31) {
-						if (live9) {
-							dropGlue2(held10);
-						}
-					}
-				}
-			}
-			const operand21: OptionType<Loud> = held10;
-			const operand22: Loud = s14;
+			const operand21: OptionType<Loud> = some("n");
+			const operand22: Loud = { 0: "n error" } satisfies Loud;
 			const unused5: boolean = operand21 !== null;
 			let v24!: ResultType<Loud, Loud>;
 			{
-				let unwound32 = false;
+				let unwound25 = false;
 				try {
 					v24 = Option.okOr(operand21, operand22);
-				} catch (thrown32) {
-					unwound32 = true;
-					unwinding(thrown32, () => {
+				} catch (thrown25) {
+					unwound25 = true;
+					unwinding(thrown25, () => {
 						if (unused5) {
 							dropGlue1(operand22);
 						}
 					});
-					throw thrown32;
+					throw thrown25;
 				} finally {
-					if (!unwound32) {
+					if (!unwound25) {
 						if (unused5) {
 							dropGlue1(operand22);
 						}
@@ -1913,49 +1690,25 @@ export function combinators(): undefined {
 			}
 			const t12: ResultType<Loud, Loud> = v24;
 			tmp12 = t12;
-			const s16: boolean = Result.isOk(t12);
-			const held11: OptionType<Loud> = none();
-			let s15!: Loud;
-			let live10 = true;
-			{
-				let unwound33 = false;
-				try {
-					s15 = { 0: "o" } satisfies Loud;
-					live10 = false;
-				} catch (thrown33) {
-					unwound33 = true;
-					unwinding(thrown33, () => {
-						if (live10) {
-							dropGlue2(held11);
-						}
-					});
-					throw thrown33;
-				} finally {
-					if (!unwound33) {
-						if (live10) {
-							dropGlue2(held11);
-						}
-					}
-				}
-			}
-			const operand23: OptionType<Loud> = held11;
-			const operand24: Loud = s15;
+			const s8: boolean = Result.isOk(t12);
+			const operand23: OptionType<Loud> = none();
+			const operand24: Loud = { 0: "o" } satisfies Loud;
 			const unused6: boolean = operand23 !== null;
 			let v25!: ResultType<Loud, Loud>;
 			{
-				let unwound34 = false;
+				let unwound26 = false;
 				try {
 					v25 = Option.okOr(operand23, operand24);
-				} catch (thrown34) {
-					unwound34 = true;
-					unwinding(thrown34, () => {
+				} catch (thrown26) {
+					unwound26 = true;
+					unwinding(thrown26, () => {
 						if (unused6) {
 							dropGlue1(operand24);
 						}
 					});
-					throw thrown34;
+					throw thrown26;
 				} finally {
-					if (!unwound34) {
+					if (!unwound26) {
 						if (unused6) {
 							dropGlue1(operand24);
 						}
@@ -1964,7 +1717,7 @@ export function combinators(): undefined {
 			}
 			const t13: ResultType<Loud, Loud> = v25;
 			tmp13 = t13;
-			const args19: [boolean, boolean] = [s16, Result.isOk(t13)] satisfies [boolean, boolean];
+			const args19: [boolean, boolean] = [s8, Result.isOk(t13)] satisfies [boolean, boolean];
 			const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Bool.Display.fmt)] satisfies Argument[];
 			v23 = Fmt.compose([
 				"ok_or ",
@@ -1992,9 +1745,9 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v23);
-		} catch (thrown35) {
-			unwound35 = true;
-			unwinding(thrown35, () => {
+		} catch (thrown27) {
+			unwound27 = true;
+			unwinding(thrown27, () => {
 				let failure4!: unknown;
 				try {
 					if (tmp13 !== void 0) {
@@ -2014,9 +1767,9 @@ export function combinators(): undefined {
 					throw continueUnwinding(failure4);
 				}
 			});
-			throw thrown35;
+			throw thrown27;
 		} finally {
-			if (!unwound35) {
+			if (!unwound27) {
 				let failure4!: unknown;
 				try {
 					if (tmp13 !== void 0) {
@@ -2038,119 +1791,65 @@ export function combinators(): undefined {
 			}
 		}
 	}
-	const held13: OptionType<Loud> = some("p");
-	let s18!: Loud;
-	let s19!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
-	}["call"];
-	let live13 = true;
-	{
-		let unwound38 = false;
-		try {
-			const held12: Loud = { 0: "p fallback" } satisfies Loud;
-			let s17!: {
-				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
-			}["call"];
-			let live12 = true;
-			{
-				let unwound37 = false;
-				try {
-					s17 = (inner: Loud): Loud => {
-						let live11 = true;
-						{
-							let unwound36 = false;
-							try {
-								let v26!: Arguments;
-								const args21: [string] = [inner[0]] satisfies [string];
-								const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
-								v26 = Fmt.compose(["mapping ", "\n"], args22, [{
-									arg: 0,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: null,
-									debugHex: null
-								}]);
-								print(v26);
-								live11 = false;
-								return inner;
-							} catch (thrown36) {
-								unwound36 = true;
-								unwinding(thrown36, () => {
-									if (live11) {
-										dropGlue1(inner);
-									}
-								});
-								throw thrown36;
-							} finally {
-								if (!unwound36) {
-									if (live11) {
-										dropGlue1(inner);
-									}
-								}
-							}
-						}
-					};
-					live12 = false;
-				} catch (thrown37) {
-					unwound37 = true;
-					unwinding(thrown37, () => {
-						if (live12) {
-							dropGlue1(held12);
-						}
-					});
-					throw thrown37;
-				} finally {
-					if (!unwound37) {
-						if (live12) {
-							dropGlue1(held12);
-						}
-					}
-				}
-			}
-			s18 = held12;
-			s19 = s17;
-			live13 = false;
-		} catch (thrown38) {
-			unwound38 = true;
-			unwinding(thrown38, () => {
-				if (live13) {
-					dropGlue2(held13);
-				}
-			});
-			throw thrown38;
-		} finally {
-			if (!unwound38) {
-				if (live13) {
-					dropGlue2(held13);
-				}
-			}
-		}
-	}
-	const operand25: OptionType<Loud> = held13;
-	const operand26: Loud = s18;
+	const operand25: OptionType<Loud> = some("p");
+	const operand26: Loud = { 0: "p fallback" } satisfies Loud;
 	const operand27: {
 		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
-	}["call"] = s19;
+	}["call"] = (inner: Loud): Loud => {
+		let live3 = true;
+		{
+			let unwound28 = false;
+			try {
+				let v26!: Arguments;
+				const args21: [string] = [inner[0]] satisfies [string];
+				const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+				v26 = Fmt.compose(["mapping ", "\n"], args22, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v26);
+				live3 = false;
+				return inner;
+			} catch (thrown28) {
+				unwound28 = true;
+				unwinding(thrown28, () => {
+					if (live3) {
+						dropGlue1(inner);
+					}
+				});
+				throw thrown28;
+			} finally {
+				if (!unwound28) {
+					if (live3) {
+						dropGlue1(inner);
+					}
+				}
+			}
+		}
+	};
 	const unused7: boolean = operand25 !== null;
 	let v27!: Loud;
 	{
-		let unwound39 = false;
+		let unwound29 = false;
 		try {
 			v27 = Option.mapOr(operand25, operand26, operand27);
-		} catch (thrown39) {
-			unwound39 = true;
-			unwinding(thrown39, () => {
+		} catch (thrown29) {
+			unwound29 = true;
+			unwinding(thrown29, () => {
 				if (unused7) {
 					dropGlue1(operand26);
 				}
 			});
-			throw thrown39;
+			throw thrown29;
 		} finally {
-			if (!unwound39) {
+			if (!unwound29) {
 				if (unused7) {
 					dropGlue1(operand26);
 				}
@@ -2158,9 +1857,9 @@ export function combinators(): undefined {
 		}
 	}
 	const mapped: Loud = v27;
-	let live14 = true;
+	let live4 = true;
 	{
-		let unwound60 = false;
+		let unwound48 = false;
 		try {
 			let v28!: Arguments;
 			const args23: [string] = [mapped[0]] satisfies [string];
@@ -2177,68 +1876,42 @@ export function combinators(): undefined {
 				debugHex: null
 			}]);
 			print(v28);
-			live14 = false;
+			live4 = false;
 			dropGlue1(mapped);
 			let tmp14!: OptionType<Loud> | undefined;
 			{
-				let unwound42 = false;
+				let unwound31 = false;
 				try {
 					let v29!: Arguments;
-					const held14: OptionType<Loud> = some("q");
-					let s20!: {
-						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"];
-					let live15 = true;
-					{
-						let unwound40 = false;
-						try {
-							s20 = (inner2: Loud): boolean => {
-								return {
-									...RefRecord.sharedPartialEq({
-										...Str.PartialEq,
-										isEq: true
-									}),
-									isEq: true
-								}.eq(inner2[0], "q");
-							};
-							live15 = false;
-						} catch (thrown40) {
-							unwound40 = true;
-							unwinding(thrown40, () => {
-								if (live15) {
-									dropGlue2(held14);
-								}
-							});
-							throw thrown40;
-						} finally {
-							if (!unwound40) {
-								if (live15) {
-									dropGlue2(held14);
-								}
-							}
-						}
-					}
-					const operand28: OptionType<Loud> = held14;
+					const operand28: OptionType<Loud> = some("q");
 					const operand29: {
 						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"] = s20;
+					}["call"] = (inner2: Loud): boolean => {
+						return {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}.eq(inner2[0], "q");
+					};
 					let v30!: OptionType<Loud>;
 					let kept3 = false;
 					{
-						let unwound41 = false;
+						let unwound30 = false;
 						try {
 							v30 = Option.filter(operand28, operand29);
 							kept3 = v30 !== null;
-						} catch (thrown41) {
-							unwound41 = true;
-							unwinding(thrown41, () => {
+						} catch (thrown30) {
+							unwound30 = true;
+							unwinding(thrown30, () => {
 								if (!kept3 && operand28 !== null) {
 									dropGlue1(operand28);
 								}
 							});
-							throw thrown41;
+							throw thrown30;
 						} finally {
-							if (!unwound41) {
+							if (!unwound30) {
 								if (!kept3 && operand28 !== null) {
 									dropGlue1(operand28);
 								}
@@ -2261,16 +1934,16 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v29);
-				} catch (thrown42) {
-					unwound42 = true;
-					unwinding(thrown42, () => {
+				} catch (thrown31) {
+					unwound31 = true;
+					unwinding(thrown31, () => {
 						if (tmp14 !== void 0) {
 							dropGlue2(tmp14);
 						}
 					});
-					throw thrown42;
+					throw thrown31;
 				} finally {
-					if (!unwound42) {
+					if (!unwound31) {
 						if (tmp14 !== void 0) {
 							dropGlue2(tmp14);
 						}
@@ -2279,64 +1952,38 @@ export function combinators(): undefined {
 			}
 			let tmp15!: OptionType<Loud> | undefined;
 			{
-				let unwound45 = false;
+				let unwound33 = false;
 				try {
 					let v31!: Arguments;
-					const held15: OptionType<Loud> = some("r");
-					let s21!: {
-						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"];
-					let live16 = true;
-					{
-						let unwound43 = false;
-						try {
-							s21 = (inner3: Loud): boolean => {
-								return {
-									...RefRecord.sharedPartialEq({
-										...Str.PartialEq,
-										isEq: true
-									}),
-									isEq: true
-								}.eq(inner3[0], "x");
-							};
-							live16 = false;
-						} catch (thrown43) {
-							unwound43 = true;
-							unwinding(thrown43, () => {
-								if (live16) {
-									dropGlue2(held15);
-								}
-							});
-							throw thrown43;
-						} finally {
-							if (!unwound43) {
-								if (live16) {
-									dropGlue2(held15);
-								}
-							}
-						}
-					}
-					const operand30: OptionType<Loud> = held15;
+					const operand30: OptionType<Loud> = some("r");
 					const operand31: {
 						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"] = s21;
+					}["call"] = (inner3: Loud): boolean => {
+						return {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}.eq(inner3[0], "x");
+					};
 					let v32!: OptionType<Loud>;
 					let kept4 = false;
 					{
-						let unwound44 = false;
+						let unwound32 = false;
 						try {
 							v32 = Option.filter(operand30, operand31);
 							kept4 = v32 !== null;
-						} catch (thrown44) {
-							unwound44 = true;
-							unwinding(thrown44, () => {
+						} catch (thrown32) {
+							unwound32 = true;
+							unwinding(thrown32, () => {
 								if (!kept4 && operand30 !== null) {
 									dropGlue1(operand30);
 								}
 							});
-							throw thrown44;
+							throw thrown32;
 						} finally {
-							if (!unwound44) {
+							if (!unwound32) {
 								if (!kept4 && operand30 !== null) {
 									dropGlue1(operand30);
 								}
@@ -2359,16 +2006,16 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v31);
-				} catch (thrown45) {
-					unwound45 = true;
-					unwinding(thrown45, () => {
+				} catch (thrown33) {
+					unwound33 = true;
+					unwinding(thrown33, () => {
 						if (tmp15 !== void 0) {
 							dropGlue2(tmp15);
 						}
 					});
-					throw thrown45;
+					throw thrown33;
 				} finally {
-					if (!unwound45) {
+					if (!unwound33) {
 						if (tmp15 !== void 0) {
 							dropGlue2(tmp15);
 						}
@@ -2378,50 +2025,50 @@ export function combinators(): undefined {
 			let tmp16!: OptionType<[Loud, Loud]> | undefined;
 			let tmp17!: OptionType<[Loud, Loud]> | undefined;
 			{
-				let unwound50 = false;
+				let unwound38 = false;
 				try {
 					let v33!: Arguments;
-					const held16: OptionType<Loud> = some("s");
-					let s22!: OptionType<Loud>;
-					let live17 = true;
+					const held4: OptionType<Loud> = some("s");
+					let s9!: OptionType<Loud>;
+					let live5 = true;
 					{
-						let unwound46 = false;
+						let unwound34 = false;
 						try {
-							s22 = some("s other");
-							live17 = false;
-						} catch (thrown46) {
-							unwound46 = true;
-							unwinding(thrown46, () => {
-								if (live17) {
-									dropGlue2(held16);
+							s9 = some("s other");
+							live5 = false;
+						} catch (thrown34) {
+							unwound34 = true;
+							unwinding(thrown34, () => {
+								if (live5) {
+									dropGlue2(held4);
 								}
 							});
-							throw thrown46;
+							throw thrown34;
 						} finally {
-							if (!unwound46) {
-								if (live17) {
-									dropGlue2(held16);
+							if (!unwound34) {
+								if (live5) {
+									dropGlue2(held4);
 								}
 							}
 						}
 					}
-					const operand32: OptionType<Loud> = held16;
-					const operand33: OptionType<Loud> = s22;
+					const operand32: OptionType<Loud> = held4;
+					const operand33: OptionType<Loud> = s9;
 					let v34!: OptionType<[Loud, Loud]>;
 					v34 = Option.zip(operand32, operand33);
 					if (v34 === null) {
 						{
-							let unwound47 = false;
+							let unwound35 = false;
 							try {
 								dropGlue2(operand32);
-							} catch (thrown47) {
-								unwound47 = true;
-								unwinding(thrown47, () => {
+							} catch (thrown35) {
+								unwound35 = true;
+								unwinding(thrown35, () => {
 									dropGlue2(operand33);
 								});
-								throw thrown47;
+								throw thrown35;
 							} finally {
-								if (!unwound47) {
+								if (!unwound35) {
 									dropGlue2(operand33);
 								}
 							}
@@ -2429,48 +2076,48 @@ export function combinators(): undefined {
 					}
 					const t16: OptionType<[Loud, Loud]> = v34;
 					tmp16 = t16;
-					const s24: boolean = Option.isSome(t16);
-					const held17: OptionType<Loud> = some("t");
-					let s23!: OptionType<Loud>;
-					let live18 = true;
+					const s11: boolean = Option.isSome(t16);
+					const held5: OptionType<Loud> = some("t");
+					let s10!: OptionType<Loud>;
+					let live6 = true;
 					{
-						let unwound48 = false;
+						let unwound36 = false;
 						try {
-							s23 = none();
-							live18 = false;
-						} catch (thrown48) {
-							unwound48 = true;
-							unwinding(thrown48, () => {
-								if (live18) {
-									dropGlue2(held17);
+							s10 = none();
+							live6 = false;
+						} catch (thrown36) {
+							unwound36 = true;
+							unwinding(thrown36, () => {
+								if (live6) {
+									dropGlue2(held5);
 								}
 							});
-							throw thrown48;
+							throw thrown36;
 						} finally {
-							if (!unwound48) {
-								if (live18) {
-									dropGlue2(held17);
+							if (!unwound36) {
+								if (live6) {
+									dropGlue2(held5);
 								}
 							}
 						}
 					}
-					const operand34: OptionType<Loud> = held17;
-					const operand35: OptionType<Loud> = s23;
+					const operand34: OptionType<Loud> = held5;
+					const operand35: OptionType<Loud> = s10;
 					let v35!: OptionType<[Loud, Loud]>;
 					v35 = Option.zip(operand34, operand35);
 					if (v35 === null) {
 						{
-							let unwound49 = false;
+							let unwound37 = false;
 							try {
 								dropGlue2(operand34);
-							} catch (thrown49) {
-								unwound49 = true;
-								unwinding(thrown49, () => {
+							} catch (thrown37) {
+								unwound37 = true;
+								unwinding(thrown37, () => {
 									dropGlue2(operand35);
 								});
-								throw thrown49;
+								throw thrown37;
 							} finally {
-								if (!unwound49) {
+								if (!unwound37) {
 									dropGlue2(operand35);
 								}
 							}
@@ -2478,7 +2125,7 @@ export function combinators(): undefined {
 					}
 					const t17: OptionType<[Loud, Loud]> = v35;
 					tmp17 = t17;
-					const args29: [boolean, boolean] = [s24, Option.isSome(t17)] satisfies [boolean, boolean];
+					const args29: [boolean, boolean] = [s11, Option.isSome(t17)] satisfies [boolean, boolean];
 					const args30: Argument[] = [Fmt.arg(args29[0], Bool.Display.fmt), Fmt.arg(args29[1], Bool.Display.fmt)] satisfies Argument[];
 					v33 = Fmt.compose([
 						"zip ",
@@ -2506,9 +2153,9 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v33);
-				} catch (thrown50) {
-					unwound50 = true;
-					unwinding(thrown50, () => {
+				} catch (thrown38) {
+					unwound38 = true;
+					unwinding(thrown38, () => {
 						let failure6!: unknown;
 						try {
 							if (tmp17 !== void 0) {
@@ -2528,9 +2175,9 @@ export function combinators(): undefined {
 							throw continueUnwinding(failure6);
 						}
 					});
-					throw thrown50;
+					throw thrown38;
 				} finally {
-					if (!unwound50) {
+					if (!unwound38) {
 						let failure6!: unknown;
 						try {
 							if (tmp17 !== void 0) {
@@ -2555,50 +2202,50 @@ export function combinators(): undefined {
 			let tmp18!: OptionType<Loud> | undefined;
 			let tmp19!: OptionType<Loud> | undefined;
 			{
-				let unwound55 = false;
+				let unwound43 = false;
 				try {
 					let v36!: Arguments;
-					const held18: OptionType<Loud> = some("u");
-					let s25!: OptionType<Loud>;
-					let live19 = true;
+					const held6: OptionType<Loud> = some("u");
+					let s12!: OptionType<Loud>;
+					let live7 = true;
 					{
-						let unwound51 = false;
+						let unwound39 = false;
 						try {
-							s25 = some("u other");
-							live19 = false;
-						} catch (thrown51) {
-							unwound51 = true;
-							unwinding(thrown51, () => {
-								if (live19) {
-									dropGlue2(held18);
+							s12 = some("u other");
+							live7 = false;
+						} catch (thrown39) {
+							unwound39 = true;
+							unwinding(thrown39, () => {
+								if (live7) {
+									dropGlue2(held6);
 								}
 							});
-							throw thrown51;
+							throw thrown39;
 						} finally {
-							if (!unwound51) {
-								if (live19) {
-									dropGlue2(held18);
+							if (!unwound39) {
+								if (live7) {
+									dropGlue2(held6);
 								}
 							}
 						}
 					}
-					const operand36: OptionType<Loud> = held18;
-					const operand37: OptionType<Loud> = s25;
+					const operand36: OptionType<Loud> = held6;
+					const operand37: OptionType<Loud> = s12;
 					let v37!: OptionType<Loud>;
 					v37 = Option.xor(operand36, operand37);
 					if (v37 === null) {
 						{
-							let unwound52 = false;
+							let unwound40 = false;
 							try {
 								dropGlue2(operand36);
-							} catch (thrown52) {
-								unwound52 = true;
-								unwinding(thrown52, () => {
+							} catch (thrown40) {
+								unwound40 = true;
+								unwinding(thrown40, () => {
 									dropGlue2(operand37);
 								});
-								throw thrown52;
+								throw thrown40;
 							} finally {
-								if (!unwound52) {
+								if (!unwound40) {
 									dropGlue2(operand37);
 								}
 							}
@@ -2606,48 +2253,48 @@ export function combinators(): undefined {
 					}
 					const t18: OptionType<Loud> = v37;
 					tmp18 = t18;
-					const s27: boolean = Option.isSome(t18);
-					const held19: OptionType<Loud> = none();
-					let s26!: OptionType<Loud>;
-					let live20 = true;
+					const s14: boolean = Option.isSome(t18);
+					const held7: OptionType<Loud> = none();
+					let s13!: OptionType<Loud>;
+					let live8 = true;
 					{
-						let unwound53 = false;
+						let unwound41 = false;
 						try {
-							s26 = some("v");
-							live20 = false;
-						} catch (thrown53) {
-							unwound53 = true;
-							unwinding(thrown53, () => {
-								if (live20) {
-									dropGlue2(held19);
+							s13 = some("v");
+							live8 = false;
+						} catch (thrown41) {
+							unwound41 = true;
+							unwinding(thrown41, () => {
+								if (live8) {
+									dropGlue2(held7);
 								}
 							});
-							throw thrown53;
+							throw thrown41;
 						} finally {
-							if (!unwound53) {
-								if (live20) {
-									dropGlue2(held19);
+							if (!unwound41) {
+								if (live8) {
+									dropGlue2(held7);
 								}
 							}
 						}
 					}
-					const operand38: OptionType<Loud> = held19;
-					const operand39: OptionType<Loud> = s26;
+					const operand38: OptionType<Loud> = held7;
+					const operand39: OptionType<Loud> = s13;
 					let v38!: OptionType<Loud>;
 					v38 = Option.xor(operand38, operand39);
 					if (v38 === null) {
 						{
-							let unwound54 = false;
+							let unwound42 = false;
 							try {
 								dropGlue2(operand38);
-							} catch (thrown54) {
-								unwound54 = true;
-								unwinding(thrown54, () => {
+							} catch (thrown42) {
+								unwound42 = true;
+								unwinding(thrown42, () => {
 									dropGlue2(operand39);
 								});
-								throw thrown54;
+								throw thrown42;
 							} finally {
-								if (!unwound54) {
+								if (!unwound42) {
 									dropGlue2(operand39);
 								}
 							}
@@ -2655,7 +2302,7 @@ export function combinators(): undefined {
 					}
 					const t19: OptionType<Loud> = v38;
 					tmp19 = t19;
-					const args31: [boolean, boolean] = [s27, Option.isSome(t19)] satisfies [boolean, boolean];
+					const args31: [boolean, boolean] = [s14, Option.isSome(t19)] satisfies [boolean, boolean];
 					const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt), Fmt.arg(args31[1], Bool.Display.fmt)] satisfies Argument[];
 					v36 = Fmt.compose([
 						"xor ",
@@ -2683,9 +2330,9 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v36);
-				} catch (thrown55) {
-					unwound55 = true;
-					unwinding(thrown55, () => {
+				} catch (thrown43) {
+					unwound43 = true;
+					unwinding(thrown43, () => {
 						let failure7!: unknown;
 						try {
 							if (tmp19 !== void 0) {
@@ -2705,9 +2352,9 @@ export function combinators(): undefined {
 							throw continueUnwinding(failure7);
 						}
 					});
-					throw thrown55;
+					throw thrown43;
 				} finally {
-					if (!unwound55) {
+					if (!unwound43) {
 						let failure7!: unknown;
 						try {
 							if (tmp19 !== void 0) {
@@ -2732,7 +2379,7 @@ export function combinators(): undefined {
 			const chosen: boolean = true;
 			let tmp20!: OptionType<Loud> | undefined;
 			{
-				let unwound57 = false;
+				let unwound45 = false;
 				try {
 					let v39!: Arguments;
 					const operand40: boolean = chosen;
@@ -2740,19 +2387,19 @@ export function combinators(): undefined {
 					const unused8: boolean = !operand40;
 					let v40!: OptionType<Loud>;
 					{
-						let unwound56 = false;
+						let unwound44 = false;
 						try {
 							v40 = operand40 ? mirrorSome(operand41) : null;
-						} catch (thrown56) {
-							unwound56 = true;
-							unwinding(thrown56, () => {
+						} catch (thrown44) {
+							unwound44 = true;
+							unwinding(thrown44, () => {
 								if (unused8) {
 									dropGlue1(operand41);
 								}
 							});
-							throw thrown56;
+							throw thrown44;
 						} finally {
-							if (!unwound56) {
+							if (!unwound44) {
 								if (unused8) {
 									dropGlue1(operand41);
 								}
@@ -2775,16 +2422,16 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v39);
-				} catch (thrown57) {
-					unwound57 = true;
-					unwinding(thrown57, () => {
+				} catch (thrown45) {
+					unwound45 = true;
+					unwinding(thrown45, () => {
 						if (tmp20 !== void 0) {
 							dropGlue2(tmp20);
 						}
 					});
-					throw thrown57;
+					throw thrown45;
 				} finally {
-					if (!unwound57) {
+					if (!unwound45) {
 						if (tmp20 !== void 0) {
 							dropGlue2(tmp20);
 						}
@@ -2793,7 +2440,7 @@ export function combinators(): undefined {
 			}
 			let tmp21!: OptionType<Loud> | undefined;
 			{
-				let unwound59 = false;
+				let unwound47 = false;
 				try {
 					let v41!: Arguments;
 					const operand42: boolean = !chosen;
@@ -2801,19 +2448,19 @@ export function combinators(): undefined {
 					const unused9: boolean = !operand42;
 					let v42!: OptionType<Loud>;
 					{
-						let unwound58 = false;
+						let unwound46 = false;
 						try {
 							v42 = operand42 ? mirrorSome(operand43) : null;
-						} catch (thrown58) {
-							unwound58 = true;
-							unwinding(thrown58, () => {
+						} catch (thrown46) {
+							unwound46 = true;
+							unwinding(thrown46, () => {
 								if (unused9) {
 									dropGlue1(operand43);
 								}
 							});
-							throw thrown58;
+							throw thrown46;
 						} finally {
-							if (!unwound58) {
+							if (!unwound46) {
 								if (unused9) {
 									dropGlue1(operand43);
 								}
@@ -2836,16 +2483,16 @@ export function combinators(): undefined {
 						debugHex: null
 					}]);
 					print(v41);
-				} catch (thrown59) {
-					unwound59 = true;
-					unwinding(thrown59, () => {
+				} catch (thrown47) {
+					unwound47 = true;
+					unwinding(thrown47, () => {
 						if (tmp21 !== void 0) {
 							dropGlue2(tmp21);
 						}
 					});
-					throw thrown59;
+					throw thrown47;
 				} finally {
-					if (!unwound59) {
+					if (!unwound47) {
 						if (tmp21 !== void 0) {
 							dropGlue2(tmp21);
 						}
@@ -2853,17 +2500,17 @@ export function combinators(): undefined {
 				}
 			}
 			return;
-		} catch (thrown60) {
-			unwound60 = true;
-			unwinding(thrown60, () => {
-				if (live14) {
+		} catch (thrown48) {
+			unwound48 = true;
+			unwinding(thrown48, () => {
+				if (live4) {
 					dropGlue1(mapped);
 				}
 			});
-			throw thrown60;
+			throw thrown48;
 		} finally {
-			if (!unwound60) {
-				if (live14) {
+			if (!unwound48) {
+				if (live4) {
 					dropGlue1(mapped);
 				}
 			}
@@ -3052,57 +2699,31 @@ export function panicCaseThenSome(): undefined {
 export function panicCaseFilter(): undefined {
 	let tmp!: OptionType<Brittle> | undefined;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held2: OptionType<Brittle> = held(Brittle.panicking("filtered payload"));
-			let s!: {
+			const operand: OptionType<Brittle> = held(Brittle.panicking("filtered payload"));
+			const operand2: {
 				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
-			}["call"];
-			let live = true;
+			}["call"] = (_: Brittle): boolean => {
+				return false;
+			};
+			let v!: OptionType<Brittle>;
+			let kept = false;
 			{
 				let unwound = false;
 				try {
-					s = (_: Brittle): boolean => {
-						return false;
-					};
-					live = false;
+					v = Option.filter(operand, operand2);
+					kept = v !== null;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						if (live) {
-							dropGlue13(held2);
+						if (!kept && operand !== null) {
+							dropGlue12(operand);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						if (live) {
-							dropGlue13(held2);
-						}
-					}
-				}
-			}
-			const operand: OptionType<Brittle> = held2;
-			const operand2: {
-				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
-			}["call"] = s;
-			let v!: OptionType<Brittle>;
-			let kept = false;
-			{
-				let unwound2 = false;
-				try {
-					v = Option.filter(operand, operand2);
-					kept = v !== null;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (!kept && operand !== null) {
-							dropGlue12(operand);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
 						if (!kept && operand !== null) {
 							dropGlue12(operand);
 						}
@@ -3111,16 +2732,16 @@ export function panicCaseFilter(): undefined {
 			}
 			const t: OptionType<Brittle> = v;
 			tmp = t;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (tmp !== void 0) {
 					dropGlue13(tmp);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (tmp !== void 0) {
 					dropGlue13(tmp);
 				}
@@ -3274,122 +2895,96 @@ export function panicCaseXor(): undefined {
 export function panicCaseMapOrFallback(): undefined {
 	let tmp!: Brittle | undefined;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
-			const held3: OptionType<Brittle> = mirrorSome(Brittle.quiet("mapped input"));
-			let s2!: Brittle;
-			let s3!: {
+			const held2: OptionType<Brittle> = mirrorSome(Brittle.quiet("mapped input"));
+			let s!: Brittle;
+			let s2!: {
 				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"];
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
-					const held2: Brittle = Brittle.panicking("map fallback");
-					let s!: {
-						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-					}["call"];
-					let live2 = true;
-					{
-						let unwound2 = false;
-						try {
-							s = (input: Brittle): Brittle => {
-								let live = true;
-								{
-									let unwound = false;
-									try {
-										let v!: Arguments;
-										const args: [string] = [input.name] satisfies [string];
-										const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
-										v = Fmt.compose(["mapping ", "\n"], args2, [{
-											arg: 0,
-											fill: " ",
-											align: null,
-											sign: null,
-											alternate: false,
-											zeroPad: false,
-											width: null,
-											precision: null,
-											debugHex: null
-										}]);
-										print(v);
-										live = false;
+					s = Brittle.panicking("map fallback");
+					s2 = (input: Brittle): Brittle => {
+						let live = true;
+						{
+							let unwound = false;
+							try {
+								let v!: Arguments;
+								const args: [string] = [input.name] satisfies [string];
+								const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+								v = Fmt.compose(["mapping ", "\n"], args2, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								print(v);
+								live = false;
+								dropGlue12(input);
+								return Brittle.quiet("mapped output while fallback unwinds");
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live) {
 										dropGlue12(input);
-										return Brittle.quiet("mapped output while fallback unwinds");
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (live) {
-												dropGlue12(input);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (live) {
-												dropGlue12(input);
-											}
-										}
 									}
-								}
-							};
-							live2 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live2) {
-									dropGlue12(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live2) {
-									dropGlue12(held2);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live) {
+										dropGlue12(input);
+									}
 								}
 							}
 						}
+					};
+					live2 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							dropGlue13(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							dropGlue13(held2);
+						}
 					}
-					s2 = held2;
-					s3 = s;
-					live3 = false;
+				}
+			}
+			const operand: OptionType<Brittle> = held2;
+			const operand2: Brittle = s;
+			const operand3: {
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
+			}["call"] = s2;
+			const unused: boolean = operand !== null;
+			let v2!: Brittle;
+			{
+				let unwound3 = false;
+				try {
+					v2 = Option.mapOr(operand, operand2, operand3);
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
-						if (live3) {
-							dropGlue13(held3);
+						if (unused) {
+							dropGlue12(operand2);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
-						if (live3) {
-							dropGlue13(held3);
-						}
-					}
-				}
-			}
-			const operand: OptionType<Brittle> = held3;
-			const operand2: Brittle = s2;
-			const operand3: {
-				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-			}["call"] = s3;
-			const unused: boolean = operand !== null;
-			let v2!: Brittle;
-			{
-				let unwound4 = false;
-				try {
-					v2 = Option.mapOr(operand, operand2, operand3);
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (unused) {
-							dropGlue12(operand2);
-						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
 						if (unused) {
 							dropGlue12(operand2);
 						}
@@ -3398,16 +2993,16 @@ export function panicCaseMapOrFallback(): undefined {
 			}
 			const t: Brittle = v2;
 			tmp = t;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (tmp !== void 0) {
 					dropGlue12(tmp);
 				}
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				if (tmp !== void 0) {
 					dropGlue12(tmp);
 				}

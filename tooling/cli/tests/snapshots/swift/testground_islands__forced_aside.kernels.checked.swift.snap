@@ -7,13 +7,11 @@ import RydshiftIsland_testground_islands
 extension crate.forced_aside.kernels {
     public enum checked {
         public static func at(_ values: Swift.ArraySlice<Swift.UInt32>, _ index: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, length: Swift.UInt) -> Swift.UInt32 in
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return RydshiftMirror.Island.lendSlice(values, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt32>>, length: Swift.UInt) -> Swift.UInt32 in
                     return rydshift_lib_testground_islands_island_1719(start, length, index)
-                }
-                return RydshiftMirror.Island.lendSlice(values, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+                })
+            })
         }
     }
 }

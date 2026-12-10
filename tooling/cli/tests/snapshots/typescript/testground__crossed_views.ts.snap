@@ -16,7 +16,7 @@ const panicSite7 = Location.at("tooling/testground/src/crossed_views.rs", 80, 9)
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_87674(base, by);
+	return closureOf$[crate]_88596(base, by);
 }
 export type ViewingRecord<
 	Self,
@@ -486,7 +486,7 @@ export function main(): undefined {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	let v!: Arguments;
-	const vt = impl3<{
+	const record = impl3<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -498,6 +498,7 @@ export function main(): undefined {
 	}, impl2<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
+	const vt = record;
 	const args: [RustStringType] = [viewed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
@@ -543,7 +544,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const vt2 = impl3<{
+	const record2 = impl3<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -555,6 +556,7 @@ export function main(): undefined {
 	}, impl2<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
+	const vt2 = record2;
 	const args3: [RustStringType] = [viewed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
@@ -600,7 +602,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const vt3 = impl3<{
+	const record3 = impl3<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -612,6 +614,7 @@ export function main(): undefined {
 	}, impl2<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
+	const vt3 = record3;
 	const held: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
@@ -786,7 +789,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const vt6 = impl3<{
+	const record4 = impl3<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -798,6 +801,7 @@ export function main(): undefined {
 	}, impl2<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
+	const vt6 = record4;
 	const object_: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
@@ -1105,10 +1109,10 @@ export function main(): undefined {
 export function impl0<F>(drop0?: (value: F) => void): {
 	"asRef"(value: Holder<F>): F;
 } {
-	const record = { asRef: (arg0: Holder<F>): F => {
+	const record5 = { asRef: (arg0: Holder<F>): F => {
 		return asRef<F>(arg0, drop0);
 	} };
-	return record;
+	return record5;
 }
 export function impl1<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1118,18 +1122,18 @@ export function impl1<F extends {
 	readonly isEq?: boolean | undefined;
 	"assertReceiverIsTotalEq"?(value: Holder<F>): undefined;
 } {
-	const record2 = { eq: (arg0: Holder<F>, arg1: F, _at?: LocationType): boolean => {
+	const record6 = { eq: (arg0: Holder<F>, arg1: F, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
 	} };
-	return record2;
+	return record6;
 }
 export function impl2<F>(drop0?: (value: F) => void): {
 	"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 } {
-	const record3 = { fmt: (arg0: Holder<F>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record7 = { fmt: (arg0: Holder<F>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<F>(arg0, arg1, drop0);
 	} };
-	return record3;
+	return record7;
 }
 export function impl3<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1157,7 +1161,7 @@ export function impl3<F extends {
 		"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 	};
 } {
-	const record4 = {
+	const record8 = {
 		label: (arg0: Holder<F>): number => {
 			return label<F>(arg0, drop0);
 		},
@@ -1165,18 +1169,18 @@ export function impl3<F extends {
 		PartialEq: supertrait1,
 		Display: supertrait2
 	};
-	return record4;
+	return record8;
 }
-const closureOf$[crate]_87674 = (base2: number, by2: number): {
+const closureOf$[crate]_88596 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:87674", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:88596", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:87674", Island.of<[number, number]>({
+Island.registerClosure("[crate]:88596", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1184,4 +1188,4 @@ Island.registerClosure("[crate]:87674", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_87674);
+}), closureOf$[crate]_88596);

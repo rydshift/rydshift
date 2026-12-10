@@ -221,11 +221,7 @@ export type BothObjectRecord<Self> = {
 	readonly measured: DynBound<Self, MeasuredObjectRecord<Self>, MeasuredRecord<Self>>;
 };
 export function both(): undefined {
-	const vt = impl4(impl2({ nextBack: (iterator: ArrayIter<number>) => {
-		return Iter.nextBack(iterator);
-	} }), impl3({ len: (iterator: ArrayIter<number>) => {
-		return IntegerCrossing.wideHybrid(Iter.len(iterator));
-	} }));
+	const vt = impl4;
 	let items: DynType<{} & {
 		readonly Both: {};
 		readonly Backward: {};
@@ -307,9 +303,7 @@ export function both(): undefined {
 		vtable: {
 			...vt,
 			Both: vt,
-			Backward: impl2({ nextBack: (iterator: ArrayIter<number>) => {
-				return Iter.nextBack(iterator);
-			} }),
+			Backward: impl2,
 			DoubleEndedIterator: { nextBack: (iterator: ArrayIter<number>) => {
 				return Iter.nextBack(iterator);
 			} },
@@ -327,9 +321,7 @@ export function both(): undefined {
 					});
 				}
 			},
-			Measured: impl3({ len: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.wideHybrid(Iter.len(iterator));
-			} }),
+			Measured: impl3,
 			ExactSizeIterator: { len: (iterator: ArrayIter<number>) => {
 				return IntegerCrossing.wideHybrid(Iter.len(iterator));
 			} }
@@ -1114,57 +1106,25 @@ export function impl1<F extends {
 	const record = {};
 	return record;
 }
-export function impl2(supertrait0: {
+export const impl2 = { DoubleEndedIterator: ({ nextBack: (iterator: ArrayIter<number>) => {
+	return Iter.nextBack(iterator);
+} } satisfies {
 	"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-}): {
-	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-	};
-} {
-	const record2 = { DoubleEndedIterator: supertrait0 };
-	return record2;
-}
-export function impl3(supertrait0: {
+}) as {
+	"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
+} };
+export const impl3 = { ExactSizeIterator: ({ len: (iterator: ArrayIter<number>) => {
+	return IntegerCrossing.wideHybrid(Iter.len(iterator));
+} } satisfies {
 	readonly len?: {
 		"len"(iterator: ArrayIter<number>): number | bigint;
 	}["len"] | undefined;
-}): {
-	readonly ExactSizeIterator: {
-		readonly len?: {
-			"len"(iterator: ArrayIter<number>): number | bigint;
-		}["len"] | undefined;
-	};
-} {
-	const record3 = { ExactSizeIterator: supertrait0 };
-	return record3;
-}
-export function impl4(supertrait0: {
-	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-	};
-}, supertrait1: {
-	readonly ExactSizeIterator: {
-		readonly len?: {
-			"len"(iterator: ArrayIter<number>): number | bigint;
-		}["len"] | undefined;
-	};
-}): {
-	readonly backward: {
-		readonly DoubleEndedIterator: {
-			"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-		};
-	};
-	readonly measured: {
-		readonly ExactSizeIterator: {
-			readonly len?: {
-				"len"(iterator: ArrayIter<number>): number | bigint;
-			}["len"] | undefined;
-		};
-	};
-} {
-	const record4 = {
-		backward: supertrait0,
-		measured: supertrait1
-	};
-	return record4;
-}
+}) as {
+	readonly len?: {
+		"len"(iterator: ArrayIter<number>): number | bigint;
+	}["len"] | undefined;
+} };
+export const impl4 = {
+	backward: impl2,
+	measured: impl3
+};

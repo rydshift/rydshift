@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -269,11 +269,11 @@ extension crate {
         }
 
         public static func ranks(_ heap: RydshiftMirror.BinaryHeap<crate.heaps.Ranked>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
-            let operand: Swift.Optional<RydshiftMirror.Iter<crate.heaps.Ranked>> = .`some`(heap.iter())
+            let operand: RydshiftMirror.Iter<crate.heaps.Ranked> = heap.iter()
             let called_closure_0: (crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (ranked: crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return ranked._0
             }
-            return try operand!.map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            return try operand.map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func k_smallest(_ k: Swift.UInt, _ items: RydshiftMirror.Vec<crate.heaps.Ranked>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.heaps.Ranked> {
@@ -533,11 +533,11 @@ extension crate {
                 let called_closure_12: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.heaps.Tagged> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.heaps.Tagged> in
                     return try popping.pop()
                 }
-                let operand: Swift.Optional<RydshiftMirror.Iter<crate.heaps.Tagged>> = .`some`(RydshiftMirror.FromFn<crate.heaps.Tagged>(called_closure_12))
+                let operand: RydshiftMirror.Iter<crate.heaps.Tagged> = RydshiftMirror.FromFn<crate.heaps.Tagged>(called_closure_12)
                 let called_closure_13: (crate.heaps.Tagged) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar = { (tagged: crate.heaps.Tagged) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
                     return tagged._1
                 }
-                let temporary_3: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try operand!.map(called_closure_13).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let temporary_3: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try operand.map(called_closure_13).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Unicode.Scalar>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_25: RydshiftMirror.Vec<Swift.Unicode.Scalar> = args_12._0
                 let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -598,8 +598,8 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         var value_31: RydshiftMirror.Arguments
                         let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.heaps.Ranked>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.heaps.Ranked>>>(nil)
-                        let operand_2: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b")))
-                        let operand_3: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((9 as Swift.UInt32), RydshiftMirror.Str("i")))
+                        let operand_2: crate.heaps.Ranked = crate.heaps.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))
+                        let operand_3: crate.heaps.Ranked = crate.heaps.Ranked((9 as Swift.UInt32), RydshiftMirror.Str("i"))
                         let called_closure_19: (crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> () in
                             try crate.heaps.Ranked._drop(dropped)
                         }
@@ -609,7 +609,7 @@ extension crate {
                         let called_closure_21: (crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.heaps.Ranked) throws(RydshiftMirror.Panic) -> () in
                             try crate.heaps.Ranked._drop(dropped)
                         }
-                        temporary_5 = .`some`(try (try RydshiftMirror.BinaryHeap<crate.heaps.Ranked>.from(RydshiftMirror.Vec<crate.heaps.Ranked>(elements: [operand_2!, operand_3!, crate.heaps.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping(called_closure_19), crate.heaps.impl4.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)), called_closure_20)).intoSortedVec(called_closure_21))
+                        temporary_5 = .`some`(try (try RydshiftMirror.BinaryHeap<crate.heaps.Ranked>.from(RydshiftMirror.Vec<crate.heaps.Ranked>(elements: [operand_2, operand_3, crate.heaps.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping(called_closure_19), crate.heaps.impl4.self, RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)), called_closure_20)).intoSortedVec(called_closure_21))
                         let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.heaps.Ranked>> = RydshiftMirror.Tuple1(temporary_5!)
                         let value_33: RydshiftMirror.Vec<crate.heaps.Ranked> = args_16._0
                         let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -663,11 +663,11 @@ extension crate {
 
         public static func guards() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.heaps.Ranked>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.heaps.Ranked>>>(nil)
-            let operand: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e")))
-            let operand_1: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c")))
-            let operand_2: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d")))
-            let operand_3: Swift.Optional<crate.heaps.Ranked> = .`some`(crate.heaps.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a")))
-            let smallest: RydshiftMirror.Vec<crate.heaps.Ranked> = try crate.heaps.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.heaps.Ranked>(elements: [operand!, operand_1!, operand_2!, operand_3!, crate.heaps.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
+            let operand: crate.heaps.Ranked = crate.heaps.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e"))
+            let operand_1: crate.heaps.Ranked = crate.heaps.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c"))
+            let operand_2: crate.heaps.Ranked = crate.heaps.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d"))
+            let operand_3: crate.heaps.Ranked = crate.heaps.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a"))
+            let smallest: RydshiftMirror.Vec<crate.heaps.Ranked> = try crate.heaps.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.heaps.Ranked>(elements: [operand, operand_1, operand_2, operand_3, crate.heaps.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
             var live_smallest: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {

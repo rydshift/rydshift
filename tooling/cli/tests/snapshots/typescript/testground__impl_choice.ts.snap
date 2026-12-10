@@ -440,6 +440,9 @@ export function fmt6<T>(self: Holder<T>, f: FormatterType, dictionary1: {
 		Vec.Debug(impl12)
 	]);
 }
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	Associated0
@@ -542,7 +545,7 @@ export function weight(self: Parcel): number {
 	return self[0];
 }
 export function weight2<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.map(Vec.iter(self), (Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.weight(argument0);
 		};
@@ -746,7 +749,7 @@ export function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
-	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	const made: T[] = Iter.collectVec(Iter.map(Range.new<number>(0, dictionary1.LIMIT()), (Island.instanceValue("[crate]:140770:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -844,10 +847,10 @@ export const Selected = {
 };
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustStringType, RustStringType] = [show<Square>({ 0: 2 } satisfies Square, impl2(impl0)), show<Triangle>({
+	const args: [RustStringType, RustStringType] = [show<Square>({ 0: 2 } satisfies Square, impl2), show<Triangle>({
 		0: 3,
 		1: 4
-	} satisfies Triangle, impl3(impl1))] satisfies [RustStringType, RustStringType];
+	} satisfies Triangle, impl3)] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1049,7 +1052,10 @@ export function main(): undefined {
 	} satisfies Holder<Counted>;
 	let v5!: Arguments;
 	const args9: [Holder<Counted>, Holder<Counted>] = [impl14<Counted>(impl13).clone(holder), holder] satisfies [Holder<Counted>, Holder<Counted>];
-	const args10: Argument[] = [Fmt.arg(args9[1], impl15<Counted>(impl12).fmt), Fmt.arg(args9[0], impl15<Counted>(impl12).fmt)] satisfies Argument[];
+	const record = impl15<Counted>(impl12);
+	const s: Argument = Fmt.arg(args9[1], record.fmt);
+	const record2 = impl15<Counted>(impl12);
+	const args10: Argument[] = [s, Fmt.arg(args9[0], record2.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
 		" ",
@@ -1180,9 +1186,11 @@ export function main(): undefined {
 	const parcel: Parcel = { 0: 6 } satisfies Parcel;
 	const twiceBorrowed: Parcel = parcel;
 	let v8!: Arguments;
+	const s2: RustStringType = weigh<Parcel>(parcel, impl21<Parcel>(impl18));
+	const record3 = impl21<Parcel>(impl18);
 	const args15: [RustStringType, RustStringType, RustStringType] = [
-		weigh<Parcel>(parcel, impl21<Parcel>(impl18)),
-		weigh<Parcel>(twiceBorrowed, impl21<Parcel>(impl21<Parcel>(impl18))),
+		s2,
+		weigh<Parcel>(twiceBorrowed, impl21<Parcel>(record3)),
 		weigh<Parcel[]>(Vec.made([{ 0: 1 } satisfies Parcel, { 0: 4 } satisfies Parcel] satisfies Parcel[], {
 			size: 4,
 			align: 4,
@@ -1250,9 +1258,12 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
+	const s3: RustStringType = weigh<OptionType<Parcel>>(some({ 0: 16 } satisfies Parcel), impl20<Parcel>(impl18));
+	const s4: RustStringType = weigh<OptionType<Parcel>>(null, impl20<Parcel>(impl18));
+	const record4 = impl21<Parcel>(impl18);
 	const args17: [RustStringType, RustStringType, RustStringType] = [
-		weigh<OptionType<Parcel>>(some({ 0: 16 } satisfies Parcel), impl20<Parcel>(impl18)),
-		weigh<OptionType<Parcel>>(null, impl20<Parcel>(impl18)),
+		s3,
+		s4,
 		weigh<[OptionType<Parcel>, OptionType<Parcel>[]]>([some(parcel), Vec.made([some({ 0: 5 } satisfies Parcel)] satisfies OptionType<Parcel>[], {
 			size: 8,
 			align: 4,
@@ -1274,7 +1285,7 @@ export function main(): undefined {
 				name: "Some",
 				value: 1
 			}], Isize.Debug, Isize.Hash)
-		})] satisfies [OptionType<Parcel>, OptionType<Parcel>[]], impl22<OptionType<Parcel>, OptionType<Parcel>[]>(impl20<Parcel>(impl21<Parcel>(impl18)), impl19<OptionType<Parcel>>(impl20<Parcel>(impl18), {
+		})] satisfies [OptionType<Parcel>, OptionType<Parcel>[]], impl22<OptionType<Parcel>, OptionType<Parcel>[]>(impl20<Parcel>(record4), impl19<OptionType<Parcel>>(impl20<Parcel>(impl18), {
 			size: 8,
 			align: 4,
 			niche: {
@@ -1392,7 +1403,7 @@ export function main(): undefined {
 	}["call"] = Selected.add;
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"] = pointed$[crate]_140281;
+	}["call"] = pointed$[crate]_141347;
 	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
 	let v11!: Arguments;
 	const args21: [number, number, number | bigint] = [
@@ -1467,67 +1478,43 @@ export const impl0 = { fmt: (arg0: Square, arg1: FormatterType): ResultType<unde
 export const impl1 = { fmt: (arg0: Triangle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export function impl2(supertrait0: {
-	"fmt"(value: Square, formatter: FormatterType): unknown;
-}): {
-	"area"(arg0: Square): number;
-	"describe"(arg0: Square): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Square, formatter: FormatterType): unknown;
-	};
-} {
-	const record = {
-		area: (arg0: Square): number => {
-			return area(arg0);
-		},
-		describe: (arg0: Square): RustStringType => {
-			return describe<Square>(arg0, supertrait0, record);
-		},
-		SIDES,
-		Display: supertrait0
-	};
-	return record;
-}
-export function impl3(supertrait0: {
-	"fmt"(value: Triangle, formatter: FormatterType): unknown;
-}): {
-	"area"(arg0: Triangle): number;
-	"describe"(arg0: Triangle): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Triangle, formatter: FormatterType): unknown;
-	};
-} {
-	const record2 = {
-		area: (arg0: Triangle): number => {
-			return area2(arg0);
-		},
-		describe: (arg0: Triangle): RustStringType => {
-			return describe2(arg0);
-		},
-		SIDES: SIDES2,
-		Display: supertrait0
-	};
-	return record2;
-}
+export const impl2 = {
+	area: (arg0: Square): number => {
+		return area(arg0);
+	},
+	describe: (arg0: Square): RustStringType => {
+		return describe<Square>(arg0, impl0, impl2);
+	},
+	SIDES,
+	Display: impl0
+};
+export const impl3 = {
+	area: (arg0: Triangle): number => {
+		return area2(arg0);
+	},
+	describe: (arg0: Triangle): RustStringType => {
+		return describe2(arg0);
+	},
+	SIDES: SIDES2,
+	Display: impl1
+};
 export function impl4<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
 	"fmt"(value: Wrapper<T>, formatter: FormatterType): unknown;
 } {
-	const record3 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record5 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt3<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record3;
+	return record5;
 }
 export function impl5<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): DescribeRecord<T> {
-	const record4 = { text: (arg0: T): RustStringType => {
+	const record6 = { text: (arg0: T): RustStringType => {
 		return text<T>(arg0, dictionary1, drop0);
 	} };
-	return record4;
+	return record6;
 }
 export const impl6 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
@@ -1559,10 +1546,10 @@ export function impl14<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Holder<T>, source: Holder<T>, at?: LocationType): undefined;
 } {
-	const record5 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
+	const record7 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
 		return clone2<T>(arg0, dictionary1, drop0);
 	} };
-	return record5;
+	return record7;
 }
 export function impl15<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -1573,10 +1560,10 @@ export function impl15<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record6 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record8 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt6<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record6;
+	return record8;
 }
 export const impl16 = { first: (arg0: Pair): number => {
 	return first(arg0);
@@ -1596,23 +1583,23 @@ export function impl19<T>(dictionary1: WeightRecord<T>, layout0: SortLayout, dro
 	"weight"(arg0: T[]): number;
 	"doubled"(arg0: T[]): number;
 } {
-	const record7 = {
+	const record9 = {
 		weight: (arg0: T[]): number => {
 			return weight2<T>(arg0, dictionary1, layout0, drop0);
 		},
 		doubled: (arg0: T[]): number => {
-			return doubled<T[]>(arg0, record7, (value: T[]): void => {
+			return doubled<T[]>(arg0, record9, (value: T[]): void => {
 				dropGlue1(value, drop0);
 			});
 		}
 	};
-	return record7;
+	return record9;
 }
 export function impl20<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: OptionType<T>): number;
 	"doubled"(arg0: OptionType<T>): number;
 } {
-	const record8 = {
+	const record10 = {
 		weight: (arg0: OptionType<T>): number => {
 			return weight3<T>(arg0, dictionary1, drop0);
 		},
@@ -1620,21 +1607,21 @@ export function impl20<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => vo
 			return doubled2<T>(arg0, dictionary1, drop0);
 		}
 	};
-	return record8;
+	return record10;
 }
 export function impl21<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 } {
-	const record9 = {
+	const record11 = {
 		weight: (arg0: T): number => {
 			return weight4<T>(arg0, dictionary1, drop0);
 		},
 		doubled: (arg0: T): number => {
-			return doubled<T>(arg0, record9);
+			return doubled<T>(arg0, record11);
 		}
 	};
-	return record9;
+	return record11;
 }
 export function impl22<
 	First,
@@ -1643,17 +1630,17 @@ export function impl22<
 	"weight"(arg0: [First, Second]): number;
 	"doubled"(arg0: [First, Second]): number;
 } {
-	const record10 = {
+	const record12 = {
 		weight: (arg0: [First, Second]): number => {
 			return weight5<First, Second>(arg0, dictionary2, dictionary3, drop0, drop1);
 		},
 		doubled: (arg0: [First, Second]): number => {
-			return doubled<[First, Second]>(arg0, record10, (value: [First, Second]): void => {
+			return doubled<[First, Second]>(arg0, record12, (value: [First, Second]): void => {
 				dropGlue2(value, drop0, drop1);
 			});
 		}
 	};
-	return record10;
+	return record12;
 }
 export const impl23 = { render: (arg0: Celsius): number => {
 	return render(arg0);
@@ -1681,28 +1668,69 @@ export const impl30 = {
 };
 (function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]
+	];
+})<Parcel>(void 0 as never, impl18, {
+	size: 4,
+	align: 4,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::impl_choice::Parcel",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: T): number => {
+				return dictionary1.weight(argument0);
+			};
+		}) as unknown) as {
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"],
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
@@ -1732,71 +1760,30 @@ export const impl30 = {
 		value: 1
 	}], Isize.Debug, Isize.Hash)
 });
-(function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+Island.registerMaker("values:[crate]:4684", function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.weight(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]
-	];
-})<Parcel>(void 0 as never, impl18, {
-	size: 4,
-	align: 4,
-	copy: false,
-	freeze: true,
-	dropFree: true,
-	name: "testground::impl_choice::Parcel",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-Island.registerMaker("values:[crate]:4436", function<T>(self: T[], dictionary1: WeightRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.weight(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.weight(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.weight(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:139476:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:140542:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): number => {
 				return dictionary1.weight(argument0);
 			};
@@ -1817,13 +1804,13 @@ Island.registerMaker("values:[crate]:4436", function<T>(self: T[], dictionary1: 
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:140770:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
-	}["call"], (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:140770:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1843,7 +1830,7 @@ Island.registerMaker("values:[crate]:4436", function<T>(self: T[], dictionary1: 
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4469", function<T>(dictionary1: MakeRecord<T>, dictionary2: {
+Island.registerMaker("values:[crate]:4717", function<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -1855,13 +1842,13 @@ Island.registerMaker("values:[crate]:4469", function<T>(dictionary1: MakeRecord<
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:140770:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
 	}) as unknown) as {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
-	}["call"], (Island.instanceValue("[crate]:139704:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:140770:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: number): T => {
 			return dictionary1.make(argument0);
 		};
@@ -1869,9 +1856,9 @@ Island.registerMaker("values:[crate]:4469", function<T>(dictionary1: MakeRecord<
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): T;
 	}["call"]];
 } as never);
-const pointed$[crate]_140281: {
+const pointed$[crate]_141347: {
 	"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("[crate]:140281", pointed$[crate]_140281);
+Island.registerValue("[crate]:141347", pointed$[crate]_141347);

@@ -115,16 +115,13 @@ function dropGlue11<F>(value: HashMapType<Keyed<F>, number, BuildHasherDefaultTy
 		dropGlue12(entry[0], drop0);
 	}
 }
-function dropGlue14<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
+function dropGlue13<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value.run;
 		if (drop0 !== void 0) {
 			drop0(dropped);
 		}
 	}
-}
-function dropGlue13<F>(value: [Keyed<F>, number], drop0?: (value: F) => void): void {
-	dropGlue14(value[0], drop0);
 }
 var CALLSCell: {
 	v: AtomicType<number | bigint>;
@@ -142,7 +139,7 @@ export type Fixed = BuildHasherDefaultType;
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_80601(base, by);
+	return closureOf$[crate]_81531(base, by);
 }
 export type Keyed<F> = {
 	id: number;
@@ -558,6 +555,9 @@ export function lent(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
+	const record = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let ordered: BTreeMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number> = BTreeMap.from([[key(5, 5), 50] satisfies [Keyed<{
@@ -566,9 +566,7 @@ export function lent(): undefined {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number]] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, number][], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>, number][], record, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -733,15 +731,17 @@ export function lent(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
+	const record2 = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
+	const record3 = impl4<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let set: BTreeSetType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = BTreeSet.from([key(1, 8), key(2, 9)] satisfies Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>[], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), impl4<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>[], record2, record3, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -1034,15 +1034,16 @@ export function entries(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	const record = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let ordered: BTreeMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number> = BTreeMap.from([[key(4, 4), 4] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number]] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, number][], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>, number][], record, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -1179,38 +1180,15 @@ export function treeMade<F extends {
 	let live = true;
 	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					live = false;
-					const held: [Keyed<F>, number] = [first, 1] satisfies [Keyed<F>, number];
-					let s!: [Keyed<F>, number];
-					let live3 = true;
-					{
-						let unwound = false;
-						try {
-							live2 = false;
-							s = [second, 2] satisfies [Keyed<F>, number];
-							live3 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live3) {
-									dropGlue13(held, drop0);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live3) {
-									dropGlue13(held, drop0);
-								}
-							}
-						}
-					}
-					return BTreeMap.from([held, s] satisfies [Keyed<F>, number][], impl5<F>(drop0), {
+					const s: [Keyed<F>, number] = [first, 1] satisfies [Keyed<F>, number];
+					live2 = false;
+					return BTreeMap.from([s, [second, 2] satisfies [Keyed<F>, number]] satisfies [Keyed<F>, number][], impl5<F>(drop0), {
 						...impl1<F>(drop0),
 						isEq: true
 					}, Layouts.tuple([Layouts.structure([{
@@ -1243,36 +1221,36 @@ export function treeMade<F extends {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}]), { key: (value: Keyed<F>): void => {
-						dropGlue14(value, drop0);
+						dropGlue13(value, drop0);
 					} });
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue14(second, drop0);
+							dropGlue13(second, drop0);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (live2) {
-							dropGlue14(second, drop0);
+							dropGlue13(second, drop0);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue14(first, drop0);
+					dropGlue13(first, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
-					dropGlue14(first, drop0);
+					dropGlue13(first, drop0);
 				}
 			}
 		}
@@ -1512,16 +1490,16 @@ export function impl5<F>(drop0?: (value: F) => void): {
 	} };
 	return record5;
 }
-const closureOf$[crate]_80601 = (base2: number, by2: number): {
+const closureOf$[crate]_81531 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:80601", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:81531", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:80601", Island.of<[number, number]>({
+Island.registerClosure("[crate]:81531", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1529,4 +1507,4 @@ Island.registerClosure("[crate]:80601", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_80601);
+}), closureOf$[crate]_81531);

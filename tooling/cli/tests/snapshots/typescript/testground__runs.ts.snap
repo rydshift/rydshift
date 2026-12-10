@@ -188,7 +188,7 @@ export function chunked(): undefined {
 	const slice2: number[] = changed;
 	loop2: for (const item2 of Vec.rchunksExactMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), panicSite5)) {
 		const chunk2: number[] | SliceMut<number> = item2;
-		Vec.indexMut(chunk2, IntegerCrossing.narrowHybrid(0), panicSite6).v = 0;
+		Vec.setIndex(chunk2, IntegerCrossing.narrowHybrid(0), 0, panicSite6);
 	}
 	let v6!: Arguments;
 	const args11: [number[]] = [changed] satisfies [number[]];

@@ -716,81 +716,21 @@ export function folded<
 	readonly Item_drop?: ((value: undefined) => void) | undefined;
 }, drop0?: (value: Items) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
-		let unwound4 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<undefined, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				const held3: Items = make(panicSite8, Location.stdAt(stdSite1));
-				let s2!: {
-					"call"(arg0: undefined, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (parameter2: undefined): number => {
-							const patternValue2 = parameter2;
-							return 1;
-						};
-						live2 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite9);
+				provided = own(make(panicSite8, Location.stdAt(stdSite1)), (parameter2: undefined): number => {
+					const patternValue2 = parameter2;
+					return 1;
+				}, panicSite9);
 			} else {
-				const held2: Items = make(panicSite8, Location.stdAt(stdSite1));
-				let s!: {
-					"call"(arg0: undefined, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						s = (parameter: undefined): number => {
-							const patternValue = parameter;
-							return 1;
-						};
-						live = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(make(panicSite8, Location.stdAt(stdSite1)), dictionary2, drop0), (parameter: undefined): number => {
+					const patternValue = parameter;
+					return 1;
+				});
 			}
 			const total: number = Iter.sum(provided, U32);
 			const impl10 = dictionary2;
@@ -832,41 +772,11 @@ export function folded<
 				provided2 = Iter.collectUnit(Iter.fromRecordHybrid(make(panicSite10, Location.stdAt(stdSite1)), dictionary2, drop0));
 			}
 			const collected: undefined = provided2;
-			const held4: Items = make(panicSite12, Location.stdAt(stdSite1));
-			let s3!: {
-				"call"(arg0: undefined, caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s3 = (parameter3: undefined): undefined => {
-						const patternValue3 = parameter3;
-						print(Fmt.compose(["visit\n"], [], []));
-						return;
-					};
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							if (drop0 !== void 0) {
-								drop0(held4);
-							}
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							if (drop0 !== void 0) {
-								drop0(held4);
-							}
-						}
-					}
-				}
-			}
-			Iter.forEach(Iter.fromRecordHybrid(held4, dictionary2, drop0), s3);
+			Iter.forEach(Iter.fromRecordHybrid(make(panicSite12, Location.stdAt(stdSite1)), dictionary2, drop0), (parameter3: undefined): undefined => {
+				const patternValue3 = parameter3;
+				print(Fmt.compose(["visit\n"], [], []));
+				return;
+			});
 			let v!: Arguments;
 			const impl11 = dictionary2;
 			let provided3!: OptionType<undefined>;
@@ -931,16 +841,16 @@ export function folded<
 			]);
 			print(v);
 			return;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
 			});
-			throw thrown4;
+			throw thrown;
 		} finally {
-			if (!unwound4) {
+			if (!unwound) {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
@@ -976,109 +886,49 @@ export function ticked<
 	readonly Item_drop?: ((value: Tick) => void) | undefined;
 }, drop0?: (value: Items) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
-		let unwound6 = false;
+		let unwound4 = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<Tick, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				const held3: Items = make(panicSite15, Location.stdAt(stdSite1));
-				let s2!: {
-					"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound4 = false;
-					try {
-						s2 = (item2: Tick): number => {
-							{
-								let unwound3 = false;
-								try {
-									return item2[0];
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										dropGlue3(item2);
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										dropGlue3(item2);
-									}
-								}
-							}
-						};
-						live2 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
+				provided = own(make(panicSite15, Location.stdAt(stdSite1)), (item2: Tick): number => {
+					{
+						let unwound2 = false;
+						try {
+							return item2[0];
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue3(item2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue3(item2);
 							}
 						}
 					}
-				}
-				provided = own(held3, s2, panicSite16);
+				}, panicSite16);
 			} else {
-				const held2: Items = make(panicSite15, Location.stdAt(stdSite1));
-				let s!: {
-					"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live = true;
-				{
-					let unwound2 = false;
-					try {
-						s = (item: Tick): number => {
-							{
-								let unwound = false;
-								try {
-									return item[0];
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										dropGlue3(item);
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										dropGlue3(item);
-									}
-								}
-							}
-						};
-						live = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
+				provided = Iter.map(Iter.fromRecordHybrid(make(panicSite15, Location.stdAt(stdSite1)), dictionary2, drop0), (item: Tick): number => {
+					{
+						let unwound = false;
+						try {
+							return item[0];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue3(item);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue3(item);
 							}
 						}
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+				});
 			}
 			const total: number = Iter.sum(provided, U8);
 			const impl10 = dictionary2;
@@ -1139,7 +989,7 @@ export function ticked<
 			}
 			const collected: Tick[] = provided2;
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint, number] = [IntegerCrossing.wideHybrid(Vec.len(collected)), total] satisfies [number | bigint, number];
@@ -1171,28 +1021,28 @@ export function ticked<
 					}]);
 					print(v);
 					return;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						dropGlue4(collected);
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						dropGlue4(collected);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
 			});
-			throw thrown6;
+			throw thrown4;
 		} finally {
-			if (!unwound6) {
+			if (!unwound4) {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
@@ -1459,7 +1309,7 @@ export function consumed<
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: I) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
-		let unwound9 = false;
+		let unwound6 = false;
 		try {
 			let tmp!: I | undefined;
 			{
@@ -1678,88 +1528,28 @@ export function consumed<
 					}
 				}
 			}
-			const held2: I = make(panicSite28, Location.stdAt(stdSite1));
-			let s!: {
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"];
-			let live = true;
-			{
-				let unwound6 = false;
-				try {
-					s = (item6: number): undefined => {
-						let v6!: Arguments;
-						const args11: [number] = [item6] satisfies [number];
-						const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
-						v6 = Fmt.compose(["visited ", "\n"], args12, [{
-							arg: 0,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						}]);
-						print(v6);
-						return;
-					};
-					live = false;
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						if (live) {
-							if (drop0 !== void 0) {
-								drop0(held2);
-							}
-						}
-					});
-					throw thrown6;
-				} finally {
-					if (!unwound6) {
-						if (live) {
-							if (drop0 !== void 0) {
-								drop0(held2);
-							}
-						}
-					}
-				}
-			}
-			Iter.forEach(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+			Iter.forEach(Iter.fromRecordHybrid(make(panicSite28, Location.stdAt(stdSite1)), dictionary2, drop0), (item6: number): undefined => {
+				let v6!: Arguments;
+				const args11: [number] = [item6] satisfies [number];
+				const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+				v6 = Fmt.compose(["visited ", "\n"], args12, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v6);
+				return;
+			});
 			let v7!: Arguments;
-			const held3: I = make(panicSite29, Location.stdAt(stdSite1));
-			let s2!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound7 = false;
-				try {
-					s2 = (left: number, right: number): number => {
-						return U32.mul(left, right, panicSite30);
-					};
-					live2 = false;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held3);
-							}
-						}
-					});
-					throw thrown7;
-				} finally {
-					if (!unwound7) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held3);
-							}
-						}
-					}
-				}
-			}
-			const args13: [OptionType<number>] = [Iter.reduce(Iter.fromRecordHybrid(held3, dictionary2, drop0), s2)] satisfies [OptionType<number>];
+			const args13: [OptionType<number>] = [Iter.reduce(Iter.fromRecordHybrid(make(panicSite29, Location.stdAt(stdSite1)), dictionary2, drop0), (left: number, right: number): number => {
+				return U32.mul(left, right, panicSite30);
+			})] satisfies [OptionType<number>];
 			const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v7 = Fmt.compose(["reduce ", "\n"], args14, [{
 				arg: 0,
@@ -1774,39 +1564,9 @@ export function consumed<
 			}]);
 			print(v7);
 			let v8!: Arguments;
-			const held4: I = make(panicSite31, Location.stdAt(stdSite1));
-			let s3!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound8 = false;
-				try {
-					s3 = (left2: number, right2: number): OrderingType => {
-						return U32.Ord.cmp(left2, right2);
-					};
-					live3 = false;
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
-						if (live3) {
-							if (drop0 !== void 0) {
-								drop0(held4);
-							}
-						}
-					});
-					throw thrown8;
-				} finally {
-					if (!unwound8) {
-						if (live3) {
-							if (drop0 !== void 0) {
-								drop0(held4);
-							}
-						}
-					}
-				}
-			}
-			const args15: [OptionType<number>] = [Iter.maxBy(Iter.fromRecordHybrid(held4, dictionary2, drop0), s3, dictionary2.Item_drop)] satisfies [OptionType<number>];
+			const args15: [OptionType<number>] = [Iter.maxBy(Iter.fromRecordHybrid(make(panicSite31, Location.stdAt(stdSite1)), dictionary2, drop0), (left2: number, right2: number): OrderingType => {
+				return U32.Ord.cmp(left2, right2);
+			}, dictionary2.Item_drop)] satisfies [OptionType<number>];
 			const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v8 = Fmt.compose(["max_by ", "\n"], args16, [{
 				arg: 0,
@@ -1821,16 +1581,16 @@ export function consumed<
 			}]);
 			print(v8);
 			return;
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
 			});
-			throw thrown9;
+			throw thrown6;
 		} finally {
-			if (!unwound9) {
+			if (!unwound6) {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
@@ -1902,7 +1662,7 @@ export function main(): undefined {
 	const last: OptionType<Tick> = lasted<Numbers, Tick>(numbers(3), impl0, dropGlue5);
 	let live = true;
 	{
-		let unwound14 = false;
+		let unwound10 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [number] = [held(Option.asRef(last))] satisfies [number];
@@ -1924,7 +1684,7 @@ export function main(): undefined {
 			const found: OptionType<Tick> = nthOf<Numbers, Tick>(numbers(4), 2, impl0, dropGlue5);
 			let live2 = true;
 			{
-				let unwound13 = false;
+				let unwound9 = false;
 				try {
 					let v3!: Arguments;
 					const args5: [number] = [held(Option.asRef(found))] satisfies [number];
@@ -2008,7 +1768,7 @@ export function main(): undefined {
 					}, dropGlue5), dropGlue3, panicSite33);
 					let live3 = true;
 					{
-						let unwound12 = false;
+						let unwound8 = false;
 						try {
 							let v6!: Arguments;
 							const args11: [number] = [held(Option.asRef(last2))] satisfies [number];
@@ -2030,7 +1790,7 @@ export function main(): undefined {
 							let direct: Numbers = numbers(5);
 							let live4 = true;
 							{
-								let unwound11 = false;
+								let unwound7 = false;
 								try {
 									const found2: OptionType<Tick> = Iter.nth(Iter.fromRecordHybrid(direct, {
 										next: (iterator: Numbers) => {
@@ -2040,7 +1800,7 @@ export function main(): undefined {
 									}), IntegerCrossing.narrowHybrid(1), dropGlue3);
 									let live5 = true;
 									{
-										let unwound10 = false;
+										let unwound6 = false;
 										try {
 											let v7!: Arguments;
 											const args13: [number] = [held(Option.asRef(found2))] satisfies [number];
@@ -2128,32 +1888,7 @@ export function main(): undefined {
 											}]);
 											print(v9);
 											let v10!: Arguments;
-											const s2: unknown = Vec.new() satisfies unknown;
-											const held2: Tick = { 0: 11 } satisfies Tick;
-											let s!: Tick;
-											let live6 = true;
-											{
-												let unwound3 = false;
-												try {
-													s = { 0: 12 } satisfies Tick;
-													live6 = false;
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
-														if (live6) {
-															dropGlue3(held2);
-														}
-													});
-													throw thrown3;
-												} finally {
-													if (!unwound3) {
-														if (live6) {
-															dropGlue3(held2);
-														}
-													}
-												}
-											}
-											const args19: [number | bigint] = [counted(Vec.intoIter<Tick>(Vec.made([held2, s] satisfies Tick[], {
+											const args19: [number | bigint] = [counted(Vec.intoIter<Tick>(Vec.made([{ 0: 11 } satisfies Tick, { 0: 12 } satisfies Tick] satisfies Tick[], {
 												size: 1,
 												align: 1,
 												copy: false,
@@ -2193,32 +1928,7 @@ export function main(): undefined {
 											}]);
 											print(v10);
 											let v11!: Arguments;
-											const s4: unknown = Vec.new() satisfies unknown;
-											const held3: Tick = { 0: 13 } satisfies Tick;
-											let s3!: Tick;
-											let live7 = true;
-											{
-												let unwound4 = false;
-												try {
-													s3 = { 0: 14 } satisfies Tick;
-													live7 = false;
-												} catch (thrown4) {
-													unwound4 = true;
-													unwinding(thrown4, () => {
-														if (live7) {
-															dropGlue3(held3);
-														}
-													});
-													throw thrown4;
-												} finally {
-													if (!unwound4) {
-														if (live7) {
-															dropGlue3(held3);
-														}
-													}
-												}
-											}
-											const args21: [number | bigint] = [countedAll(Vec.made([held3, s3] satisfies Tick[], {
+											const args21: [number | bigint] = [countedAll(Vec.made([{ 0: 13 } satisfies Tick, { 0: 14 } satisfies Tick] satisfies Tick[], {
 												size: 1,
 												align: 1,
 												copy: false,
@@ -2264,32 +1974,7 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v11);
-											const s6: unknown = Vec.new() satisfies unknown;
-											const held4: Tick = { 0: 15 } satisfies Tick;
-											let s5!: Tick;
-											let live8 = true;
-											{
-												let unwound5 = false;
-												try {
-													s5 = { 0: 16 } satisfies Tick;
-													live8 = false;
-												} catch (thrown5) {
-													unwound5 = true;
-													unwinding(thrown5, () => {
-														if (live8) {
-															dropGlue3(held4);
-														}
-													});
-													throw thrown5;
-												} finally {
-													if (!unwound5) {
-														if (live8) {
-															dropGlue3(held4);
-														}
-													}
-												}
-											}
-											const last3: OptionType<Tick> = lasted<ArrayIter<Tick>, Tick>(Vec.intoIter<Tick>(Vec.made([held4, s5] satisfies Tick[], {
+											const last3: OptionType<Tick> = lasted<ArrayIter<Tick>, Tick>(Vec.intoIter<Tick>(Vec.made([{ 0: 15 } satisfies Tick, { 0: 16 } satisfies Tick] satisfies Tick[], {
 												size: 1,
 												align: 1,
 												copy: false,
@@ -2315,9 +2000,9 @@ export function main(): undefined {
 											}, (value: ArrayIter<Tick>): void => {
 												Iter.drop(value);
 											});
-											let live9 = true;
+											let live6 = true;
 											{
-												let unwound9 = false;
+												let unwound5 = false;
 												try {
 													let v12!: Arguments;
 													const args23: [number] = [held(Option.asRef(last3))] satisfies [number];
@@ -2334,34 +2019,9 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v12);
-													live9 = false;
+													live6 = false;
 													dropGlue6(last3);
-													const s8: unknown = Vec.new() satisfies unknown;
-													const held5: Tick = { 0: 17 } satisfies Tick;
-													let s7!: Tick;
-													let live10 = true;
-													{
-														let unwound6 = false;
-														try {
-															s7 = { 0: 18 } satisfies Tick;
-															live10 = false;
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
-																if (live10) {
-																	dropGlue3(held5);
-																}
-															});
-															throw thrown6;
-														} finally {
-															if (!unwound6) {
-																if (live10) {
-																	dropGlue3(held5);
-																}
-															}
-														}
-													}
-													const last4: OptionType<Tick> = lastedAll(Vec.made([held5, s7] satisfies Tick[], {
+													const last4: OptionType<Tick> = lastedAll(Vec.made([{ 0: 17 } satisfies Tick, { 0: 18 } satisfies Tick] satisfies Tick[], {
 														size: 1,
 														align: 1,
 														copy: false,
@@ -2394,9 +2054,9 @@ export function main(): undefined {
 														},
 														Item_drop: dropGlue3
 													}, dropGlue4);
-													let live11 = true;
+													let live7 = true;
 													{
-														let unwound8 = false;
+														let unwound4 = false;
 														try {
 															let v13!: Arguments;
 															const args25: [number] = [held(Option.asRef(last4))] satisfies [number];
@@ -2413,7 +2073,7 @@ export function main(): undefined {
 																debugHex: null
 															}]);
 															print(v13);
-															live11 = false;
+															live7 = false;
 															dropGlue6(last4);
 															let v14!: Arguments;
 															const args27: [number | bigint] = [counted(Option.intoIter<Tick>(some({ 0: 19 } satisfies Tick), dropGlue3), {
@@ -2448,7 +2108,7 @@ export function main(): undefined {
 															print(v14);
 															let tmp3!: OptionType<Tick> | undefined;
 															{
-																let unwound7 = false;
+																let unwound3 = false;
 																try {
 																	let v15!: Arguments;
 																	const t3: OptionType<Tick> = lasted<ArrayIter<Tick>, Tick>(Option.intoIter<Tick>(some({ 0: 20 } satisfies Tick), dropGlue3), {
@@ -2483,16 +2143,16 @@ export function main(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v15);
-																} catch (thrown7) {
-																	unwound7 = true;
-																	unwinding(thrown7, () => {
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
 																		if (tmp3 !== void 0) {
 																			dropGlue6(tmp3);
 																		}
 																	});
-																	throw thrown7;
+																	throw thrown3;
 																} finally {
-																	if (!unwound7) {
+																	if (!unwound3) {
 																		if (tmp3 !== void 0) {
 																			dropGlue6(tmp3);
 																		}
@@ -2512,112 +2172,112 @@ export function main(): undefined {
 															print(Fmt.compose(["done\n"], [], []));
 															ownConsumers();
 															return;
-														} catch (thrown8) {
-															unwound8 = true;
-															unwinding(thrown8, () => {
-																if (live11) {
+														} catch (thrown4) {
+															unwound4 = true;
+															unwinding(thrown4, () => {
+																if (live7) {
 																	dropGlue6(last4);
 																}
 															});
-															throw thrown8;
+															throw thrown4;
 														} finally {
-															if (!unwound8) {
-																if (live11) {
+															if (!unwound4) {
+																if (live7) {
 																	dropGlue6(last4);
 																}
 															}
 														}
 													}
-												} catch (thrown9) {
-													unwound9 = true;
-													unwinding(thrown9, () => {
-														if (live9) {
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live6) {
 															dropGlue6(last3);
 														}
 													});
-													throw thrown9;
+													throw thrown5;
 												} finally {
-													if (!unwound9) {
-														if (live9) {
+													if (!unwound5) {
+														if (live6) {
 															dropGlue6(last3);
 														}
 													}
 												}
 											}
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
 												if (live5) {
 													dropGlue6(found2);
 												}
 											});
-											throw thrown10;
+											throw thrown6;
 										} finally {
-											if (!unwound10) {
+											if (!unwound6) {
 												if (live5) {
 													dropGlue6(found2);
 												}
 											}
 										}
 									}
-								} catch (thrown11) {
-									unwound11 = true;
-									unwinding(thrown11, () => {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
 										if (live4) {
 											dropGlue5(direct);
 										}
 									});
-									throw thrown11;
+									throw thrown7;
 								} finally {
-									if (!unwound11) {
+									if (!unwound7) {
 										if (live4) {
 											dropGlue5(direct);
 										}
 									}
 								}
 							}
-						} catch (thrown12) {
-							unwound12 = true;
-							unwinding(thrown12, () => {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
 								if (live3) {
 									dropGlue6(last2);
 								}
 							});
-							throw thrown12;
+							throw thrown8;
 						} finally {
-							if (!unwound12) {
+							if (!unwound8) {
 								if (live3) {
 									dropGlue6(last2);
 								}
 							}
 						}
 					}
-				} catch (thrown13) {
-					unwound13 = true;
-					unwinding(thrown13, () => {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
 						if (live2) {
 							dropGlue6(found);
 						}
 					});
-					throw thrown13;
+					throw thrown9;
 				} finally {
-					if (!unwound13) {
+					if (!unwound9) {
 						if (live2) {
 							dropGlue6(found);
 						}
 					}
 				}
 			}
-		} catch (thrown14) {
-			unwound14 = true;
-			unwinding(thrown14, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				if (live) {
 					dropGlue6(last);
 				}
 			});
-			throw thrown14;
+			throw thrown10;
 		} finally {
-			if (!unwound14) {
+			if (!unwound10) {
 				if (live) {
 					dropGlue6(last);
 				}
@@ -2646,7 +2306,7 @@ export function panicCaseItemDropInGenericCount(): undefined {
 export function panicCaseItemDropInNth(): undefined {
 	let fragiles: Fragiles = { given: 0 } satisfies Fragiles;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			const found: OptionType<Fragile> = Iter.nth(Iter.fromRecordHybrid(fragiles, {
 				next: (iterator: Fragiles) => {
@@ -2656,54 +2316,28 @@ export function panicCaseItemDropInNth(): undefined {
 			}), IntegerCrossing.narrowHybrid(3), dropGlue8);
 			let live = true;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					let v!: Arguments;
 					live = false;
-					const held2: OptionType<Fragile> = found;
-					let s!: {
-						"call"(arg0: Fragile, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live2 = true;
-					{
-						let unwound2 = false;
-						try {
-							s = (fragile: Fragile): number => {
-								{
-									let unwound = false;
-									try {
-										return fragile[0];
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											dropGlue8(fragile);
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											dropGlue8(fragile);
-										}
-									}
-								}
-							};
-							live2 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live2) {
-									dropGlue9(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live2) {
-									dropGlue9(held2);
+					const args: [number] = [Option.mapOr(found, 0, (fragile: Fragile): number => {
+						{
+							let unwound = false;
+							try {
+								return fragile[0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									dropGlue8(fragile);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									dropGlue8(fragile);
 								}
 							}
 						}
-					}
-					const args: [number] = [Option.mapOr(held2, 0, s)] satisfies [number];
+					})] satisfies [number];
 					const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["found ", "\n"], args2, [{
 						arg: 0,
@@ -2718,30 +2352,30 @@ export function panicCaseItemDropInNth(): undefined {
 					}]);
 					print(v);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live) {
 							dropGlue9(found);
 						}
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						if (live) {
 							dropGlue9(found);
 						}
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue7(fragiles);
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				dropGlue7(fragiles);
 			}
 		}

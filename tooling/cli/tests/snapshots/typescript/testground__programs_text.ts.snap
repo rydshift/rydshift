@@ -69,7 +69,7 @@ export const TextStats = {
 			const rawWord: string = item2;
 			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
-			})), pointed$[crate]_246133, "keeps"));
+			})), pointed$[crate]_250173, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				stats.words = Usize.add(stats.words, 1, panicSite6);
 				const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
@@ -488,11 +488,12 @@ export function renderReport(stats: TextStats): RustStringType {
 		debugHex: null
 	}]);
 	Result.unwrap(RustString.writeString(s2, v2), FmtError.Debug, panicSite14);
-	loop: for (const item of rows) {
-		const item2: [string, number | bigint] = item;
+	const len = rows.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [string, number | bigint] = rows[i] as [string, number | bigint];
 		let word2!: string;
 		let count!: number | bigint;
-		const patternValue2 = item2;
+		const patternValue2 = item;
 		true && (word2 = patternValue2[0], true) && (count = patternValue2[1], true);
 		const s3: Ref<RustStringType> = ref(() => {
 			return output;
@@ -619,7 +620,7 @@ export function initials(name: string): RustStringType {
 		return !Str.isEmpty(part);
 	}), (part2: string): OptionType<string> => {
 		return Iter.next(Str.chars(part2));
-	}), pointed$[crate]_246513, "keeps"));
+	}), pointed$[crate]_250553, "keeps"));
 }
 export function concordance(text: string): [RustStringType, (number | bigint)[]][] {
 	let positions: HashMapType<RustStringType, (number | bigint)[], RandomStateType> = HashMap.new(RustString.Hash, {
@@ -655,7 +656,7 @@ export function concordance(text: string): [RustStringType, (number | bigint)[]]
 			const rawWord: string = item3;
 			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
 				return !Char.isAlphanumeric(ch);
-			})), pointed$[crate]_246554, "keeps"));
+			})), pointed$[crate]_250594, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				const lineNumbers: (number | bigint)[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number | bigint>({
 					size: 8,
@@ -770,30 +771,36 @@ export function characterSamples(text: string): [string, string][] {
 	return Iter.collectVec(Iter.map(Iter.filter(Str.chars(text), (ch: string): boolean => {
 		return !Char.isWhitespace(ch);
 	}), (ch2: string): [string, string] => {
-		const c4: boolean = Char.isAlphabetic(ch2);
-		let v12!: string;
-		if (c4) {
-			v12 = "letter";
+		const c3: boolean = Char.isAlphabetic(ch2);
+		let v7!: string;
+		if (c3) {
+			let v!: string;
+			v = "letter";
+			v7 = v;
 		} else {
-			const c6: boolean = Char.isNumeric(ch2);
-			let v18!: string;
-			if (c6) {
-				v18 = "number";
+			const c2: boolean = Char.isNumeric(ch2);
+			let v6!: string;
+			if (c2) {
+				let v2!: string;
+				v2 = "number";
+				v6 = v2;
 			} else {
-				const c7: boolean = Char.isAsciiPunctuation(ch2);
-				let v21!: string;
-				if (c7) {
-					v21 = "ascii punctuation";
+				const c: boolean = Char.isAsciiPunctuation(ch2);
+				let v5!: string;
+				if (c) {
+					let v3!: string;
+					v3 = "ascii punctuation";
+					v5 = v3;
 				} else {
-					let v22!: string;
-					v22 = "symbol";
-					v21 = v22;
+					let v4!: string;
+					v4 = "symbol";
+					v5 = v4;
 				}
-				v18 = v21;
+				v6 = v5;
 			}
-			v12 = v18;
+			v7 = v6;
 		}
-		const class_: string = v12;
+		const class_: string = v7;
 		return [ch2, class_] satisfies [string, string];
 	}), void 0, {
 		size: 24,
@@ -933,12 +940,14 @@ export function statistics(): undefined {
 		}
 	]);
 	print(v2);
-	loop: for (const item of lineSummary(text)) {
-		const item2: [number | bigint, RustStringType, number | bigint] = item;
+	const items: [number | bigint, RustStringType, number | bigint][] = lineSummary(text);
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number | bigint, RustStringType, number | bigint] = items[i] as [number | bigint, RustStringType, number | bigint];
 		let number_!: number | bigint;
 		let line!: RustStringType;
 		let words!: number | bigint;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (number_ = patternValue[0], true) && (line = patternValue[1], true) && (words = patternValue[2], true);
 		let v3!: Arguments;
 		const args5: [number | bigint, RustStringType, number | bigint] = [
@@ -1008,13 +1017,15 @@ export function statistics(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	loop2: for (const item3 of [
+	const items2: string[] = [
 		"Ada Lovelace",
 		"jean-luc picard",
 		"  two   spaces ",
 		"東京"
-	] satisfies string[]) {
-		const sample: string = item3;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const sample: string = items2[i2] as string;
 		let v5!: Arguments;
 		const args9: [RustStringType, string] = [initials(sample), sample] satisfies [RustStringType, string];
 		const args10: Argument[] = [Fmt.arg(args9[1], Str.Debug.fmt), Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -1114,7 +1125,7 @@ export function statistics(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_247041), (part: string): boolean => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_251081), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), void 0, {
 		size: 16,
@@ -1223,27 +1234,27 @@ export const impl0 = { fmt: (arg0: TextStats, arg1: FormatterType): ResultType<u
 export const impl1 = { default: (): TextStats => {
 	return default_();
 } };
-const pointed$[crate]_246133: {
+const pointed$[crate]_250173: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:246133", pointed$[crate]_246133);
-const pointed$[crate]_246513: {
+Island.registerValue("[crate]:250173", pointed$[crate]_250173);
+const pointed$[crate]_250553: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToUppercaseType;
 }["call"] = (argument0_: string): ToUppercaseType => {
 	return Char.toUppercase(argument0_);
 };
-Island.registerValue("[crate]:246513", pointed$[crate]_246513);
-const pointed$[crate]_246554: {
+Island.registerValue("[crate]:250553", pointed$[crate]_250553);
+const pointed$[crate]_250594: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:246554", pointed$[crate]_246554);
-const pointed$[crate]_247041: {
+Island.registerValue("[crate]:250594", pointed$[crate]_250594);
+const pointed$[crate]_251081: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return Str.trim(argument0_);
 };
-Island.registerValue("[crate]:247041", pointed$[crate]_247041);
+Island.registerValue("[crate]:251081", pointed$[crate]_251081);

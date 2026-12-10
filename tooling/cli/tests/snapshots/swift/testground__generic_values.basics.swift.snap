@@ -278,9 +278,9 @@ extension crate.generic_values {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values/basics.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.add(operand, right, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values/basics.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -316,9 +316,9 @@ extension crate.generic_values {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.mul(operand!, right, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values/basics.rs", line: (76 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.mul(operand, right, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values/basics.rs", line: (76 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -428,7 +428,7 @@ extension crate.generic_values {
             }
         }
 
-        public static func display_return(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> crate.generic_values.basics.Scalar {
+        public static func display_return(_ value: Swift.Int32) -> crate.generic_values.basics.Scalar {
             return crate.generic_values.basics.Scalar(value)
         }
 
@@ -1183,11 +1183,11 @@ extension crate.generic_values {
             let value_29: RydshiftMirror.Box<crate.generic_values.basics.Scalar> = RydshiftMirror.Box<crate.generic_values.basics.Scalar>(crate.generic_values.basics.Scalar((3 as Swift.Int32)))
             let value_30 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let operand: Swift.Optional<RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>> = .`some`(RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>((crate.generic_values.basics.Dyn_Describe.Boxed<crate.generic_values.basics.impl15>(value_29, crate.generic_values.basics._Layout0.rust, value_30) as any crate.generic_values.basics.Object_Describe)))
+            let operand: RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe> = RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>((crate.generic_values.basics.Dyn_Describe.Boxed<crate.generic_values.basics.impl15>(value_29, crate.generic_values.basics._Layout0.rust, value_30) as any crate.generic_values.basics.Object_Describe))
             let value_31: RydshiftMirror.Box<crate.generic_values.basics.Scalar> = RydshiftMirror.Box<crate.generic_values.basics.Scalar>(crate.generic_values.basics.Scalar((4 as Swift.Int32)))
             let value_32 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>>(elements: [operand!, RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>((crate.generic_values.basics.Dyn_Describe.Boxed<crate.generic_values.basics.impl15>(value_31, crate.generic_values.basics._Layout0.rust, value_32) as any crate.generic_values.basics.Object_Describe))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            let shapes: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>>(elements: [operand, RydshiftMirror.Box<any crate.generic_values.basics.Object_Describe>((crate.generic_values.basics.Dyn_Describe.Boxed<crate.generic_values.basics.impl15>(value_31, crate.generic_values.basics._Layout0.rust, value_32) as any crate.generic_values.basics.Object_Describe))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_shapes: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -1231,11 +1231,9 @@ extension crate.generic_values {
                 }
                 do {
                     var value_37: RydshiftMirror.Arguments
-                    let temporary_5: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = try crate.generic_values.basics.make_adder((-2 as Swift.Int32))
-                    let value_38 = temporary_5
+                    let value_38 = try crate.generic_values.basics.make_adder((-2 as Swift.Int32))
                     let value_40: Swift.Int32 = try value_38((3 as Swift.Int32))
-                    let temporary_6: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = try crate.generic_values.basics.make_adder((10 as Swift.Int32))
-                    let value_39 = temporary_6
+                    let value_39 = try crate.generic_values.basics.make_adder((10 as Swift.Int32))
                     let args_10: (Swift.Int32, Swift.Int32) = (value_40, try value_39((3 as Swift.Int32)))
                     let value_41: Swift.Int32 = args_10.0
                     let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1384,12 +1382,11 @@ extension crate.generic_values {
                     var value_32: RydshiftMirror.Arguments
                     let temporary: RydshiftMirror.RustString = try crate.generic_values.basics.display_argument(crate.generic_values.basics.Scalar((8 as Swift.Int32)), crate.generic_values.basics.impl11.self, RydshiftMirror.NoGlue<crate.generic_values.basics.Scalar>.self)
                     let value_33: RydshiftMirror.RustString = temporary
-                    let temporary_1: crate.generic_values.basics.Scalar = try crate.generic_values.basics.display_return((9 as Swift.Int32))
-                    let value_34: crate.generic_values.basics.Scalar = temporary_1
-                    let temporary_2: RydshiftMirror.RustString = try described.Describe_description()
-                    let value_35: RydshiftMirror.RustString = temporary_2
-                    let temporary_3: RydshiftMirror.RustString = try boxed.value.Describe_description()
-                    let args_8: (RydshiftMirror.RustString, crate.generic_values.basics.Scalar, RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_33, value_34, value_35, temporary_3)
+                    let value_34: crate.generic_values.basics.Scalar = crate.generic_values.basics.display_return((9 as Swift.Int32))
+                    let temporary_1: RydshiftMirror.RustString = try described.Describe_description()
+                    let value_35: RydshiftMirror.RustString = temporary_1
+                    let temporary_2: RydshiftMirror.RustString = try boxed.value.Describe_description()
+                    let args_8: (RydshiftMirror.RustString, crate.generic_values.basics.Scalar, RydshiftMirror.RustString, RydshiftMirror.RustString) = (value_33, value_34, value_35, temporary_2)
                     let value_36: RydshiftMirror.RustString = args_8.0
                     let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.RustString.Display.fmt(value_36, formatter_14)
@@ -1484,7 +1481,7 @@ extension crate.generic_values {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9039671869688852805, high: 15011073074516265451)
+                return RydshiftMirror.TypeId(low: 9494566479253184859, high: 16841305934699861132)
             }
         }
     }

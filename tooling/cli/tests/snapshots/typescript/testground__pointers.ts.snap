@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, ref, cell, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, cell, fieldRef, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Ordering, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, CowType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl1 as impl1_2, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -259,9 +259,13 @@ export function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> 
 		const c: boolean = value < here;
 		let v3!: [OptionType<Tree>, OptionType<Tree>];
 		if (c) {
-			v3 = [insert(left, value), right] satisfies [OptionType<Tree>, OptionType<Tree>];
+			let v!: [OptionType<Tree>, OptionType<Tree>];
+			v = [insert(left, value), right] satisfies [OptionType<Tree>, OptionType<Tree>];
+			v3 = v;
 		} else {
-			v3 = [left, insert(right, value)] satisfies [OptionType<Tree>, OptionType<Tree>];
+			let v2!: [OptionType<Tree>, OptionType<Tree>];
+			v2 = [left, insert(right, value)] satisfies [OptionType<Tree>, OptionType<Tree>];
+			v3 = v2;
 		}
 		let left2!: OptionType<Tree>;
 		let right2!: OptionType<Tree>;
@@ -504,12 +508,14 @@ export function weakLifecycle(): [boolean, boolean] {
 	}
 }
 export function boxes(): undefined {
-	loop: for (const item of [
+	const items: number[] = [
 		0,
 		3,
 		5
-	] satisfies number[]) {
-		const length: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const length: number = items[i] as number;
 		let v!: Arguments;
 		const args: [number, number] = [List.sum(list(Iter.collectVec(RangeInclusive.new<number>(1, length, I32), void 0, {
 			size: 4,
@@ -612,15 +618,17 @@ export function boxes(): undefined {
 	}]);
 	print(v3);
 	let tree: OptionType<Tree> = null;
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		5,
 		2,
 		8,
 		1,
 		9,
 		3
-	] satisfies number[]) {
-		const value: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value: number = items2[i2] as number;
 		tree = insert(tree, value);
 	}
 	let ordered: number[] = Vec.made(Vec.new(), {
@@ -924,51 +932,16 @@ export function boxes(): undefined {
 	print(v8);
 	const first: Loud = { 0: "box first" } satisfies Loud;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const _inner: Loud = { 0: "box inner" } satisfies Loud;
 			{
-				let unwound = false;
-				try {} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						dropGlue1(_inner);
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						dropGlue1(_inner);
-					}
-				}
+				dropGlue1(_inner);
 			}
 			consume({ held: { 0: "box consumed" } satisfies Loud } satisfies Holder);
-			const held: Loud = { 0: "box left" } satisfies Loud;
-			let s!: Loud;
-			let live = true;
+			const pair: [Loud, Loud] = [{ 0: "box left" } satisfies Loud, { 0: "box right" } satisfies Loud] satisfies [Loud, Loud];
 			{
-				let unwound2 = false;
-				try {
-					s = { 0: "box right" } satisfies Loud;
-					live = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live) {
-							dropGlue1(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live) {
-							dropGlue1(held);
-						}
-					}
-				}
-			}
-			const pair: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
-			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					let v9!: Arguments;
 					const args17: [string, string, string] = [
@@ -1023,26 +996,26 @@ export function boxes(): undefined {
 					]);
 					print(v9);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue5(pair);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue5(pair);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue1(first);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue1(first);
 			}
 		}
@@ -1235,8 +1208,8 @@ export function calledTwice(function_: Ref<{
 	return function_.v(Location.stdAt(stdSite3), Location.stdAt(stdSite3));
 }
 export function counted(): undefined {
-	loop: for (const item of Range.new<number>(0, 2)) {
-		const _: number = item;
+	loop: for (let i = 0; i < 2; i = i + 1) {
+		const _: number = i;
 		let v!: Arguments;
 		const args: [[number, number | bigint]] = [sharedMutation()] satisfies [[number, number | bigint]];
 		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
@@ -2630,12 +2603,7 @@ export function cows(): undefined {
 				0: label
 			};
 			let custom: CowType<Label, OwnedLabel> = variant7;
-			const place: Label = Cow.toMut(custom, impl20)[0];
-			const string_: Ref<RustStringType> = ref(() => {
-				return place[0];
-			}, (value: RustStringType) => {
-				place[0] = value;
-			});
+			const string_: Ref<RustStringType> = fieldRef(Cow.toMut(custom, impl20)[0], 0);
 			string_.v = RustString.push(string_.v, "!");
 			let v7!: Arguments;
 			const s4: RustStringType = Cow.deref(custom, impl20)[0];

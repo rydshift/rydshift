@@ -1066,91 +1066,65 @@ export function countedBytes<F extends {
 }["call"]>(bytes: IterType<ResultType<number, IoError>>, dictionary2: IoReadRecord<F | Ref<F>, number | bigint>, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: IterType<ResultType<number, IoError>> = bytes;
-			let s!: {
-				"call"(arg0: ResultType<number, IoError>, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (argument0_: ResultType<number, IoError>): OptionType<number> => {
-						let live2 = true;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(bytes, (argument0_: ResultType<number, IoError>): OptionType<number> => {
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						live2 = false;
+						const operand: ResultType<number, IoError> = argument0_;
+						let v!: OptionType<number>;
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								live2 = false;
-								const operand: ResultType<number, IoError> = argument0_;
-								let v!: OptionType<number>;
-								{
-									let unwound = false;
-									try {
-										v = Result.ok(operand);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										}
-									}
-								}
-								return v;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live2) {
-										dropGlue8(argument0_);
+								v = Result.ok(operand);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (live2) {
-										dropGlue8(argument0_);
+								if (!unwound) {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							Iter.drop(held);
+						return v;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								dropGlue8(argument0_);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								dropGlue8(argument0_);
+							}
 						}
 					}
 				}
-			}
-			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite14));
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+			}), void 0, panicSite14));
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Iter.drop(bytes);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Iter.drop(bytes);
 				}
@@ -1165,91 +1139,65 @@ export function countedLines<F extends {
 }, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: IterType<ResultType<RustStringType, IoError>> = lines;
-			let s!: {
-				"call"(arg0: ResultType<RustStringType, IoError>, caller0?: LocationType, traitCaller?: LocationType): OptionType<RustStringType>;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (argument0_: ResultType<RustStringType, IoError>): OptionType<RustStringType> => {
-						let live2 = true;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(lines, (argument0_: ResultType<RustStringType, IoError>): OptionType<RustStringType> => {
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						live2 = false;
+						const operand: ResultType<RustStringType, IoError> = argument0_;
+						let v!: OptionType<RustStringType>;
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								live2 = false;
-								const operand: ResultType<RustStringType, IoError> = argument0_;
-								let v!: OptionType<RustStringType>;
-								{
-									let unwound = false;
-									try {
-										v = Result.ok(operand);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										}
-									}
-								}
-								return v;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live2) {
-										dropGlue9(argument0_);
+								v = Result.ok(operand);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (live2) {
-										dropGlue9(argument0_);
+								if (!unwound) {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							Iter.drop(held);
+						return v;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								dropGlue9(argument0_);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								dropGlue9(argument0_);
+							}
 						}
 					}
 				}
-			}
-			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite15));
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+			}), void 0, panicSite15));
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Iter.drop(lines);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Iter.drop(lines);
 				}
@@ -1264,91 +1212,65 @@ export function countedPieces<F extends {
 }, drop0?: (value: F) => void): number | bigint {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: IterType<ResultType<number[], IoError>> = pieces;
-			let s!: {
-				"call"(arg0: ResultType<number[], IoError>, caller0?: LocationType, traitCaller?: LocationType): OptionType<number[]>;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (argument0_: ResultType<number[], IoError>): OptionType<number[]> => {
-						let live2 = true;
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(pieces, (argument0_: ResultType<number[], IoError>): OptionType<number[]> => {
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						live2 = false;
+						const operand: ResultType<number[], IoError> = argument0_;
+						let v!: OptionType<number[]>;
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								live2 = false;
-								const operand: ResultType<number[], IoError> = argument0_;
-								let v!: OptionType<number[]>;
-								{
-									let unwound = false;
-									try {
-										v = Result.ok(operand);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (!operand.ok) {
-												Io.dropError(operand.error);
-											}
-										}
-									}
-								}
-								return v;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live2) {
-										dropGlue10(argument0_);
+								v = Result.ok(operand);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (live2) {
-										dropGlue10(argument0_);
+								if (!unwound) {
+									if (!operand.ok) {
+										Io.dropError(operand.error);
 									}
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							Iter.drop(held);
+						return v;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live2) {
+								dropGlue10(argument0_);
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live2) {
+								dropGlue10(argument0_);
+							}
 						}
 					}
 				}
-			}
-			return IntegerCrossing.wideHybrid(Iter.count(Iter.filterMap(held, s), void 0, panicSite16));
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+			}), void 0, panicSite16));
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Iter.drop(pieces);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Iter.drop(pieces);
 				}

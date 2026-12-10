@@ -5,7 +5,7 @@ import RydshiftMirror
 
 extension crate {
     public enum panic_sites {
-        public static func one() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+        public static func one() -> Swift.UInt8 {
             return (1 as Swift.UInt8)
         }
 
@@ -80,7 +80,7 @@ extension crate {
         public static func panic_case_assign_add_overflow() throws(RydshiftMirror.Panic) -> () {
             var value: Swift.UInt8 = (255 as Swift.UInt8)
             do {
-                let value_1 = try crate.panic_sites.one()
+                let value_1 = crate.panic_sites.one()
                 value = try RydshiftMirror.Integer<Swift.UInt8>.add(value, value_1, at: RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (61 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
@@ -102,7 +102,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1 = values
-                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(try crate.panic_sites.one()), value_1.count, at: RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (67 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(crate.panic_sites.one()), value_1.count, at: RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (67 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_1[value_2])
                 let value_3: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -126,7 +126,7 @@ extension crate {
         }
 
         public static func panic_case_sum_overflow() throws(RydshiftMirror.Panic) -> () {
-            let value = RydshiftMirror.Elements([(255 as Swift.UInt8), try crate.panic_sites.one()], .positional)
+            let value = RydshiftMirror.Elements([(255 as Swift.UInt8), crate.panic_sites.one()], .positional)
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                 return try value.accumulate((0 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.sumAdd)
             }
@@ -146,7 +146,7 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 return try crate.panic_sites.tracked_leaf(RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (19 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
-            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(1743228593190514389), index: 5845 })", []), closure)
+            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(2883143925700350654), index: 6093 })", []), closure)
             do {
                 let value = called.function
                 try value()
@@ -331,13 +331,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 }
                 do {
-                    let called_closure_0: () -> RydshiftMirror.MutRef<crate.panic_sites.YieldOnce> = { () -> RydshiftMirror.MutRef<crate.panic_sites.YieldOnce> in
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.panic_sites.YieldOnce> in
                         return this_1
-                    }
-                    let called_closure_1: (RydshiftMirror.MutRef<crate.panic_sites.YieldOnce>) -> () = { (written: RydshiftMirror.MutRef<crate.panic_sites.YieldOnce>) -> () in
+                    }, set: { (written: RydshiftMirror.MutRef<crate.panic_sites.YieldOnce>) -> () in
                         this_1 = written
-                    }
-                    let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                    }).value
                     value.value._0 = true
                 }
                 return RydshiftMirror.Poll<()>.pending
@@ -846,8 +844,8 @@ extension crate {
         }
 
         public static func panic_case_repeat_last_through_skip() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Repeat<Swift.UInt8>> = .`some`(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
-            let value = operand!.skip((2 as Swift.UInt))
+            let operand: RydshiftMirror.Repeat<Swift.UInt8> = RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
+            let value = operand.skip((2 as Swift.UInt))
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                 return try value.last()
             }
@@ -889,8 +887,8 @@ extension crate {
         }
 
         public static func panic_case_repeat_last_second_of_chain() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>> = .`some`(RydshiftMirror.Iter<Swift.UInt8>.once((1 as Swift.UInt8)))
-            let value = operand!.chain(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((2 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
+            let operand: RydshiftMirror.Elements<Swift.UInt8> = RydshiftMirror.Iter<Swift.UInt8>.once((1 as Swift.UInt8))
+            let value = operand.chain(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((2 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                 return try value.last()
             }
@@ -1062,7 +1060,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 597438939853069416, high: 15476528573519732600)
+                return RydshiftMirror.TypeId(low: 16706115824491945826, high: 17775996763214827442)
             }
         }
 

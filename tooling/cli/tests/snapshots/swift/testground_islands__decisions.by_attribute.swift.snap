@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -81,9 +81,9 @@ extension crate.decisions {
         }
 
         public static func total(_ parts: Swift.ArraySlice<crate.decisions.by_attribute.Meters>) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters {
-            let operand: Swift.Optional<RydshiftMirror.CopiedIter<crate.decisions.by_attribute.Meters>> = .`some`(RydshiftMirror.Elements(parts, .coercible).copied())
+            let operand: RydshiftMirror.CopiedIter<crate.decisions.by_attribute.Meters> = RydshiftMirror.Elements(parts, .coercible).copied()
             let value: crate.decisions.by_attribute.Meters = crate.decisions.by_attribute.Meters((0 as Swift.UInt16))
-            let value_1 = operand!
+            let value_1 = operand
             let called_closure_0: () throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters = { () throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters in
                 let called_closure_0: (crate.decisions.by_attribute.Meters, crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters = { (argument0: crate.decisions.by_attribute.Meters, argument1: crate.decisions.by_attribute.Meters) throws(RydshiftMirror.Panic) -> crate.decisions.by_attribute.Meters in
                     return try crate.decisions.by_attribute.impl4.add(argument0, argument1)

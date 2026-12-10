@@ -1193,7 +1193,7 @@ export function bytes(): undefined {
 	return;
 }
 export function text(): undefined {
-	loop: for (const item of [
+	const items: string[] = [
 		"",
 		"two words",
 		"café",
@@ -1203,8 +1203,10 @@ export function text(): undefined {
 		"line\nbreak	tab",
 		"􏿿퟿",
 		"é combining"
-	] satisfies string[]) {
-		const text2: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text2: string = items[i] as string;
 		let v!: Arguments;
 		const args: [number, [number, number, number], string, string, string, string] = [
 			length(text2),
@@ -1612,8 +1614,8 @@ export function text(): undefined {
 	said("hello");
 	said("");
 	let built: string = "";
-	loop2: for (const item2 of Range.new<number>(0, 5)) {
-		const index: number = item2;
+	loop2: for (let i2 = 0; i2 < 5; i2 = i2 + 1) {
+		const index: number = i2;
 		built = joined(built, "-", Fmt.display(index, I32.Display.fmt));
 	}
 	let v6!: Arguments;

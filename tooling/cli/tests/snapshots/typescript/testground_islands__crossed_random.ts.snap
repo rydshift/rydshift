@@ -54,12 +54,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of [
+	const items: (number | bigint)[] = [
 		0,
 		64,
 		1e5
-	] satisfies (number | bigint)[]) {
-		const length: number | bigint = item;
+	] satisfies (number | bigint)[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const length: number | bigint = items[i] as number | bigint;
 		let v2!: Arguments;
 		const args3: [ResultType<boolean, string>[], number | bigint] = [fillEach(length), length] satisfies [ResultType<boolean, string>[], number | bigint];
 		const args4: Argument[] = [Fmt.arg(args3[1], Usize.Display.fmt), Fmt.arg(args3[0], Vec.Debug(Result.Debug(Bool.Debug, Str.Debug)).fmt)] satisfies Argument[];

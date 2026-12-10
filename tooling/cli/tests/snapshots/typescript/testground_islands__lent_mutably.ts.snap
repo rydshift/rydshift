@@ -802,8 +802,8 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let shape: Shape = ({ tag: "Empty" } satisfies Shape) as Shape;
-	loop: for (const item of Range.new<number>(0, 3)) {
-		const _2: number = item;
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const _2: number = i;
 		grow(shape);
 		let v6!: Arguments;
 		const args11: [Shape] = [shape] satisfies [Shape];

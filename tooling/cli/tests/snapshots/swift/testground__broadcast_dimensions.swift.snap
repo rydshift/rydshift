@@ -1,0 +1,1395 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum broadcast_dimensions {
+        public protocol DimAdd {
+            associatedtype Value
+
+            associatedtype Other
+
+            associatedtype _Associated1355_Output
+
+            associatedtype _Associated1355_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1355_OutputBound0.Value == Self._Associated1355_Output
+
+            associatedtype Bound2: crate.broadcast_dimensions.Dimension where Bound2.Value == Other
+
+            static func _drop_Associated1355_Output(_ param0: _Associated1355_Output) throws(RydshiftMirror.Panic) -> ()
+        }
+
+        public enum DimAdd__Associated1355_Output_Glue<Witness: DimAdd>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1355_Output
+
+            public static func drop(_ value: Witness._Associated1355_Output) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1355_Output(value)
+            }
+        }
+
+        public protocol Object_DimAdd<Other, _Associated1355_Output>: RydshiftMirror.DynamicLayout {
+            associatedtype Other
+
+            associatedtype _Associated1355_Output
+
+            associatedtype _Associated1355_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1355_OutputBound0.Value == _Associated1355_Output
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_DimAdd {
+            public struct Boxed<ObjectImplWitness: crate.broadcast_dimensions.DimAdd>: Object_DimAdd {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+
+                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.broadcast_dimensions.DimAdd>: Object_DimAdd {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+
+                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.broadcast_dimensions.DimAdd>: Object_DimAdd {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+
+                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+        }
+
+        public protocol DimMax {
+            associatedtype Value
+
+            associatedtype Other
+
+            associatedtype _Associated1357_Output
+
+            associatedtype _Associated1357_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1357_OutputBound0.Value == Self._Associated1357_Output
+
+            associatedtype Bound2: crate.broadcast_dimensions.Dimension where Bound2.Value == Other
+
+            static func _drop_Associated1357_Output(_ param0: _Associated1357_Output) throws(RydshiftMirror.Panic) -> ()
+        }
+
+        public enum DimMax__Associated1357_Output_Glue<Witness: DimMax>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1357_Output
+
+            public static func drop(_ value: Witness._Associated1357_Output) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1357_Output(value)
+            }
+        }
+
+        public protocol Object_DimMax<Other, _Associated1357_Output>: RydshiftMirror.DynamicLayout {
+            associatedtype Other
+
+            associatedtype _Associated1357_Output
+
+            associatedtype _Associated1357_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1357_OutputBound0.Value == _Associated1357_Output
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_DimMax {
+            public struct Boxed<ObjectImplWitness: crate.broadcast_dimensions.DimMax>: Object_DimMax {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+
+                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.broadcast_dimensions.DimMax>: Object_DimMax {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+
+                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.broadcast_dimensions.DimMax>: Object_DimMax {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Other = ObjectImplWitness.Other
+
+                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+
+                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+        }
+
+        public protocol Dimension {
+            associatedtype Value
+
+            associatedtype _Associated1359_Smaller
+
+            associatedtype _Associated1359_SmallerBound0: crate.broadcast_dimensions.Dimension where _Associated1359_SmallerBound0.Value == Self._Associated1359_Smaller
+
+            associatedtype _Associated1360_Larger
+
+            associatedtype _Associated1360_LargerBound0: crate.broadcast_dimensions.Dimension where _Associated1360_LargerBound0.Value == Self._Associated1360_Larger
+
+            associatedtype Bound1: RydshiftMirror.CloneWitness where Bound1.Value == Value
+
+            associatedtype Bound2: RydshiftMirror.DebugWitness where Bound2.Value == Value
+
+            associatedtype Bound3: RydshiftMirror.DefaultWitness where Bound3.Value == Value
+
+            associatedtype Bound4: crate.broadcast_dimensions.DimMax where Bound4.Value == Value, Bound4.Other == Value, Bound4._Associated1357_Output == Value
+
+            associatedtype Bound5: crate.broadcast_dimensions.DimMax where Bound5.Value == Value, Bound5.Other == Self._Associated1359_Smaller, Bound5._Associated1357_Output == Value
+
+            associatedtype Bound6: crate.broadcast_dimensions.DimMax where Bound6.Value == Value, Bound6.Other == Self._Associated1360_Larger, Bound6._Associated1357_Output == Self._Associated1360_Larger
+
+            associatedtype Bound7: crate.broadcast_dimensions.DimAdd where Bound7.Value == Value, Bound7.Other == Value
+
+            associatedtype Bound8: crate.broadcast_dimensions.DimAdd where Bound8.Value == Value, Bound8.Other == Self._Associated1359_Smaller
+
+            associatedtype Bound9: crate.broadcast_dimensions.DimAdd where Bound9.Value == Value, Bound9.Other == Self._Associated1360_Larger
+
+            associatedtype Bound10: crate.broadcast_dimensions.DimAdd where Bound10.Value == Value, Bound10.Other == crate.broadcast_dimensions.Ix0, Bound10._Associated1355_Output == Value
+
+            associatedtype Bound11: crate.broadcast_dimensions.DimAdd where Bound11.Value == Value, Bound11.Other == crate.broadcast_dimensions.Ix1, Bound11._Associated1355_Output == Self._Associated1360_Larger
+
+            associatedtype Bound12: crate.broadcast_dimensions.DimAdd where Bound12.Value == Value, Bound12.Other == crate.broadcast_dimensions.IxDyn, Bound12._Associated1355_Output == crate.broadcast_dimensions.IxDyn
+
+            static func _drop_Associated1359_Smaller(_ param0: _Associated1359_Smaller) throws(RydshiftMirror.Panic) -> ()
+
+            static func _drop_Associated1360_Larger(_ param0: _Associated1360_Larger) throws(RydshiftMirror.Panic) -> ()
+
+            static func _shim_ndim(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt
+
+            static func ndim(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt
+
+            static func _shim_zeros(_ param0: Swift.UInt) throws(RydshiftMirror.Panic) -> Value
+
+            static func zeros(_ param0: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Value
+        }
+
+        public enum Dimension__Associated1359_Smaller_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1359_Smaller
+
+            public static func drop(_ value: Witness._Associated1359_Smaller) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1359_Smaller(value)
+            }
+        }
+
+        public enum Dimension__Associated1360_Larger_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1360_Larger
+
+            public static func drop(_ value: Witness._Associated1360_Larger) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1360_Larger(value)
+            }
+        }
+
+        public struct Ix0 {
+            public var _0: Swift.Array<Swift.UInt>
+
+            public init(_ _0: Swift.Array<Swift.UInt>) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix0, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix0, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return crate.broadcast_dimensions.Ix0(try RydshiftMirror.Arrays<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (38 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl1: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public static func fmt(_ this: crate.broadcast_dimensions.Ix0, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Array<Swift.UInt> = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Ix0"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl2: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return crate.broadcast_dimensions.Ix0(try RydshiftMirror.Arrays<Swift.UInt>.DefaultEmpty.`default`())
+            }
+        }
+
+        public struct Ix1 {
+            public var _0: Swift.Array<Swift.UInt>
+
+            public init(_ _0: Swift.Array<Swift.UInt>) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl3: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix1, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix1, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return crate.broadcast_dimensions.Ix1(try RydshiftMirror.Arrays<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (40 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl4: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public static func fmt(_ this: crate.broadcast_dimensions.Ix1, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Array<Swift.UInt> = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Ix1"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl5: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return crate.broadcast_dimensions.Ix1(try RydshiftMirror.Arrays<Swift.UInt>.Default<RydshiftMirror.Integer<Swift.UInt>.Default, RydshiftMirror.NoGlue<Swift.UInt>, crate.broadcast_dimensions.const_value_0>.`default`())
+            }
+        }
+
+        public struct Ix2 {
+            public var _0: Swift.Array<Swift.UInt>
+
+            public init(_ _0: Swift.Array<Swift.UInt>) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl6: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix2, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix2, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return crate.broadcast_dimensions.Ix2(try RydshiftMirror.Arrays<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (42 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl7: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public static func fmt(_ this: crate.broadcast_dimensions.Ix2, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Array<Swift.UInt> = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Ix2"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl8: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return crate.broadcast_dimensions.Ix2(try RydshiftMirror.Arrays<Swift.UInt>.Default<RydshiftMirror.Integer<Swift.UInt>.Default, RydshiftMirror.NoGlue<Swift.UInt>, crate.broadcast_dimensions.const_value_1>.`default`())
+            }
+        }
+
+        public struct IxDyn {
+            public var _0: RydshiftMirror.Vec<Swift.UInt>
+
+            public init(_ _0: RydshiftMirror.Vec<Swift.UInt>) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl9: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public static func clone(_ this: crate.broadcast_dimensions.IxDyn, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.IxDyn, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return crate.broadcast_dimensions.IxDyn(try RydshiftMirror.Vec<Swift.UInt>.Clone<RydshiftMirror.Integer<Swift.UInt>.Clone>.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (44 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl10: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public static func fmt(_ this: crate.broadcast_dimensions.IxDyn, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.Vec<Swift.UInt> = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("IxDyn"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl11: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return crate.broadcast_dimensions.IxDyn(try RydshiftMirror.Vec<Swift.UInt>.Default<RydshiftMirror.TableItems.Of<crate.broadcast_dimensions._Layout0>>.`default`())
+            }
+        }
+
+        public enum impl12: crate.broadcast_dimensions.Dimension {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl12
+
+            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated1360_Larger = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound1 = crate.broadcast_dimensions.impl0
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl1
+
+            public typealias Bound3 = crate.broadcast_dimensions.impl2
+
+            public typealias Bound4 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.Ix0, crate.broadcast_dimensions.impl12, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix0>>
+
+            public typealias Bound5 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.Ix0, crate.broadcast_dimensions.impl12, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix0>>
+
+            public typealias Bound6 = crate.broadcast_dimensions.impl33
+
+            public typealias Bound7 = crate.broadcast_dimensions.impl16
+
+            public typealias Bound8 = crate.broadcast_dimensions.impl16
+
+            public typealias Bound9 = crate.broadcast_dimensions.impl17
+
+            public typealias Bound10 = crate.broadcast_dimensions.impl16
+
+            public typealias Bound11 = crate.broadcast_dimensions.impl17
+
+            public typealias Bound12 = crate.broadcast_dimensions.impl19
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix0, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func _shim_ndim(_ this: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return Swift.UInt(this._0[...].count)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func _shim_zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix0 {
+                return try crate.broadcast_dimensions.impl2.`default`()
+            }
+        }
+
+        public enum impl13: crate.broadcast_dimensions.Dimension {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl12
+
+            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated1360_Larger = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound1 = crate.broadcast_dimensions.impl3
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl4
+
+            public typealias Bound3 = crate.broadcast_dimensions.impl5
+
+            public typealias Bound4 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.Ix1, crate.broadcast_dimensions.impl13, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>>
+
+            public typealias Bound5 = crate.broadcast_dimensions.impl34
+
+            public typealias Bound6 = crate.broadcast_dimensions.impl37
+
+            public typealias Bound7 = crate.broadcast_dimensions.impl21
+
+            public typealias Bound8 = crate.broadcast_dimensions.impl20
+
+            public typealias Bound9 = crate.broadcast_dimensions.impl22
+
+            public typealias Bound10 = crate.broadcast_dimensions.impl20
+
+            public typealias Bound11 = crate.broadcast_dimensions.impl21
+
+            public typealias Bound12 = crate.broadcast_dimensions.impl23
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix1, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func _shim_ndim(_ this: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return Swift.UInt(this._0[...].count)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func _shim_zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix1 {
+                return try crate.broadcast_dimensions.impl5.`default`()
+            }
+        }
+
+        public enum impl14: crate.broadcast_dimensions.Dimension {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated1360_Larger = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound1 = crate.broadcast_dimensions.impl6
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl7
+
+            public typealias Bound3 = crate.broadcast_dimensions.impl8
+
+            public typealias Bound4 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.Ix2, crate.broadcast_dimensions.impl14, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>>
+
+            public typealias Bound5 = crate.broadcast_dimensions.impl38
+
+            public typealias Bound6 = crate.broadcast_dimensions.impl43
+
+            public typealias Bound7 = crate.broadcast_dimensions.impl26
+
+            public typealias Bound8 = crate.broadcast_dimensions.impl25
+
+            public typealias Bound9 = crate.broadcast_dimensions.impl27
+
+            public typealias Bound10 = crate.broadcast_dimensions.impl24
+
+            public typealias Bound11 = crate.broadcast_dimensions.impl25
+
+            public typealias Bound12 = crate.broadcast_dimensions.impl27
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix2, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func _shim_ndim(_ this: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func ndim(_ this: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return Swift.UInt(this._0[...].count)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func _shim_zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try Self.zeros(_ndim)
+            }
+
+            public static func zeros(_ _ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.Ix2 {
+                return try crate.broadcast_dimensions.impl8.`default`()
+            }
+        }
+
+        public enum impl15: crate.broadcast_dimensions.Dimension {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated1360_Larger = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound1 = crate.broadcast_dimensions.impl9
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl10
+
+            public typealias Bound3 = crate.broadcast_dimensions.impl11
+
+            public typealias Bound4 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.IxDyn, crate.broadcast_dimensions.impl15, RydshiftMirror.NoGlue<crate.broadcast_dimensions.IxDyn>>
+
+            public typealias Bound5 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.IxDyn, crate.broadcast_dimensions.impl15, RydshiftMirror.NoGlue<crate.broadcast_dimensions.IxDyn>>
+
+            public typealias Bound6 = crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.IxDyn, crate.broadcast_dimensions.impl15, RydshiftMirror.NoGlue<crate.broadcast_dimensions.IxDyn>>
+
+            public typealias Bound7 = crate.broadcast_dimensions.impl31
+
+            public typealias Bound8 = crate.broadcast_dimensions.impl31
+
+            public typealias Bound9 = crate.broadcast_dimensions.impl31
+
+            public typealias Bound10 = crate.broadcast_dimensions.impl28
+
+            public typealias Bound11 = crate.broadcast_dimensions.impl29
+
+            public typealias Bound12 = crate.broadcast_dimensions.impl31
+
+            public static func ndim(_ this: crate.broadcast_dimensions.IxDyn, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func _shim_ndim(_ this: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return try Self.ndim(this)
+            }
+
+            public static func ndim(_ this: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> Swift.UInt {
+                return this._0.len
+            }
+
+            public static func zeros(_ ndim: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return try Self.zeros(ndim)
+            }
+
+            public static func _shim_zeros(_ ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return try Self.zeros(ndim)
+            }
+
+            public static func zeros(_ ndim: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.broadcast_dimensions.IxDyn {
+                return crate.broadcast_dimensions.IxDyn(try RydshiftMirror.Vec<Swift.UInt>.fromElem((0 as Swift.UInt), ndim, RydshiftMirror.Integer<Swift.UInt>.Clone.self, RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+            }
+        }
+
+        public enum impl16: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl12
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl17: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl18: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl19: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl20: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl21: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl22: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl23: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl24: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl25: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl26: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl27: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl28: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl29: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl30: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl31: crate.broadcast_dimensions.DimAdd {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl32<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>: crate.broadcast_dimensions.DimMax where Witness1.Value == D, DropD.Value == D {
+            public typealias Value = D
+
+            public typealias Other = D
+
+            public typealias _Associated1357_Output = D
+
+            public typealias _Associated1357_OutputBound0 = Witness1
+
+            public static func _drop_Associated1357_Output(_ dropped: D) throws(RydshiftMirror.Panic) -> () {
+                try DropD.drop(dropped)
+            }
+
+            public typealias Bound2 = Witness1
+        }
+
+        public enum impl33: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl34: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl13
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl35: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl36: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl37: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public enum impl38: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl39: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix0
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl40: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix0
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl12
+        }
+
+        public enum impl41: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix1
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl42: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix1
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl13
+        }
+
+        public enum impl43: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.Ix2
+
+            public typealias Other = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl15
+        }
+
+        public enum impl44: crate.broadcast_dimensions.DimMax {
+            public typealias Value = crate.broadcast_dimensions.IxDyn
+
+            public typealias Other = crate.broadcast_dimensions.Ix2
+
+            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+
+            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+
+            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias Bound2 = crate.broadcast_dimensions.impl14
+        }
+
+        public static func added<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimAdd, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1355_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, DropA.Value == A, DropB.Value == B {
+            return try Witness3._Associated1355_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.add(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (57 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (37 as Swift.UInt32))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func broadcast<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimMax, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1357_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, DropA.Value == A, DropB.Value == B {
+            return try Witness3._Associated1357_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.Ord.max(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (59 as Swift.UInt32)))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func grown<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>(_ dimension: D, _ witness1: Witness1.Type, _ dropD: DropD.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated1360_Larger where Witness1.Value == D, DropD.Value == D {
+            return try crate.broadcast_dimensions.added(dimension, try crate.broadcast_dimensions.impl5.`default`(), Witness1.self, Witness1.Bound11.self, crate.broadcast_dimensions.impl13.self, DropD.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self)
+        }
+
+        public static func shrunk_back<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>(_ dimension: D, _ witness1: Witness1.Type, _ dropD: DropD.Type) throws(RydshiftMirror.Panic) -> D where Witness1.Value == D, DropD.Value == D {
+            var temporary: Swift.Optional<Witness1._Associated1359_Smaller> = nil
+            do throws(RydshiftMirror.Panic) {
+                let value: D = dimension
+                temporary = .`some`(try Witness1._Associated1359_SmallerBound0.Bound3.`default`())
+                let result: D = try crate.broadcast_dimensions.broadcast(value, temporary!, Witness1.self, Witness1.Bound5.self, Witness1._Associated1359_SmallerBound0.self, DropD.self, crate.broadcast_dimensions.Dimension__Associated1359_Smaller_Glue<Witness1>.self)
+                if case .`some`(let dropped) = temporary {
+                    temporary = nil
+                    try Witness1._drop_Associated1359_Smaller(dropped)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped_1) = temporary {
+                        temporary = nil
+                        try Witness1._drop_Associated1359_Smaller(dropped_1)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<crate.broadcast_dimensions.Ix2> = RydshiftMirror.Tuple1(try crate.broadcast_dimensions.added(try crate.broadcast_dimensions.impl5.`default`(), try crate.broadcast_dimensions.impl5.`default`(), crate.broadcast_dimensions.impl13.self, crate.broadcast_dimensions.impl21.self, crate.broadcast_dimensions.impl13.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self))
+                let value_1: crate.broadcast_dimensions.Ix2 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl7.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let temporary: crate.broadcast_dimensions.IxDyn = try crate.broadcast_dimensions.added(try crate.broadcast_dimensions.impl8.`default`(), try crate.broadcast_dimensions.impl5.`default`(), crate.broadcast_dimensions.impl14.self, crate.broadcast_dimensions.impl25.self, crate.broadcast_dimensions.impl13.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self)
+                let args_2: RydshiftMirror.Tuple1<crate.broadcast_dimensions.IxDyn> = RydshiftMirror.Tuple1(temporary)
+                let value_3: crate.broadcast_dimensions.IxDyn = args_2._0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl10.fmt(value_3, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            do {
+                var value_4: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<crate.broadcast_dimensions.Ix2> = RydshiftMirror.Tuple1(try crate.broadcast_dimensions.broadcast(try crate.broadcast_dimensions.impl2.`default`(), try crate.broadcast_dimensions.impl8.`default`(), crate.broadcast_dimensions.impl12.self, crate.broadcast_dimensions.impl35.self, crate.broadcast_dimensions.impl14.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix0>.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>.self))
+                let value_5: crate.broadcast_dimensions.Ix2 = args_4._0
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl7.fmt(value_5, formatter_2)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_4)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let temporary_1: crate.broadcast_dimensions.IxDyn = crate.broadcast_dimensions.IxDyn(RydshiftMirror.Vec<Swift.UInt>(elements: [(1 as Swift.UInt), (2 as Swift.UInt), (3 as Swift.UInt)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+                let temporary_2: crate.broadcast_dimensions.IxDyn = try crate.broadcast_dimensions.broadcast(temporary_1, try crate.broadcast_dimensions.impl5.`default`(), crate.broadcast_dimensions.impl15.self, crate.broadcast_dimensions.impl42.self, crate.broadcast_dimensions.impl13.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.IxDyn>.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self)
+                let args_6: RydshiftMirror.Tuple1<crate.broadcast_dimensions.IxDyn> = RydshiftMirror.Tuple1(temporary_2)
+                let value_7: crate.broadcast_dimensions.IxDyn = args_6._0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl10.fmt(value_7, formatter_3)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<crate.broadcast_dimensions.Ix2> = RydshiftMirror.Tuple1(try crate.broadcast_dimensions.broadcast(try crate.broadcast_dimensions.impl8.`default`(), try crate.broadcast_dimensions.impl8.`default`(), crate.broadcast_dimensions.impl14.self, crate.broadcast_dimensions.impl32<crate.broadcast_dimensions.Ix2, crate.broadcast_dimensions.impl14, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>>.self, crate.broadcast_dimensions.impl14.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>.self))
+                let value_9: crate.broadcast_dimensions.Ix2 = args_8._0
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl7.fmt(value_9, formatter_4)
+                }
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_10: RydshiftMirror.Tuple1<crate.broadcast_dimensions.Ix1> = RydshiftMirror.Tuple1(try crate.broadcast_dimensions.grown(try crate.broadcast_dimensions.impl2.`default`(), crate.broadcast_dimensions.impl12.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix0>.self))
+                let value_11: crate.broadcast_dimensions.Ix1 = args_10._0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl4.fmt(value_11, formatter_5)
+                }
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_12: RydshiftMirror.Arguments
+                let temporary_3: crate.broadcast_dimensions.IxDyn = try crate.broadcast_dimensions.grown(try crate.broadcast_dimensions.impl8.`default`(), crate.broadcast_dimensions.impl14.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix2>.self)
+                let args_12: RydshiftMirror.Tuple1<crate.broadcast_dimensions.IxDyn> = RydshiftMirror.Tuple1(temporary_3)
+                let value_13: crate.broadcast_dimensions.IxDyn = args_12._0
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl10.fmt(value_13, formatter_6)
+                }
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_12)
+            }
+            do {
+                var value_14: RydshiftMirror.Arguments
+                let args_14: RydshiftMirror.Tuple1<crate.broadcast_dimensions.Ix1> = RydshiftMirror.Tuple1(try crate.broadcast_dimensions.shrunk_back(try crate.broadcast_dimensions.impl5.`default`(), crate.broadcast_dimensions.impl13.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self))
+                let value_15: crate.broadcast_dimensions.Ix1 = args_14._0
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl4.fmt(value_15, formatter_7)
+                }
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_7)]
+                value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_14)
+            }
+            let temporary_4: crate.broadcast_dimensions.IxDyn = crate.broadcast_dimensions.IxDyn(RydshiftMirror.Vec<Swift.UInt>(elements: [(4 as Swift.UInt), (5 as Swift.UInt)], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+            let larger: crate.broadcast_dimensions.IxDyn = try crate.broadcast_dimensions.grown(temporary_4, crate.broadcast_dimensions.impl15.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.IxDyn>.self)
+            do {
+                var value_16: RydshiftMirror.Arguments
+                let args_16: (Swift.UInt, crate.broadcast_dimensions.IxDyn) = (try crate.broadcast_dimensions.impl15.ndim(larger), larger)
+                let value_17: crate.broadcast_dimensions.IxDyn = args_16.1
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.broadcast_dimensions.impl10.fmt(value_17, formatter_8)
+                }
+                let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
+                let value_18: Swift.UInt = args_16.0
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_18, formatter_9)
+                }
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument(called_closure_9)]
+                value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_16)
+            }
+            return
+        }
+
+        public enum const_value_0: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (1 as Swift.UInt)
+            }
+        }
+
+        public enum const_value_1: RydshiftMirror.ConstValue {
+            public typealias Value = Swift.UInt
+
+            public static func value() -> Swift.UInt {
+                return (2 as Swift.UInt)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("usize")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 14775989900299372737, high: 15070984462789439723)
+            }
+        }
+    }
+}

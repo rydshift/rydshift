@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -258,19 +258,19 @@ extension crate {
         }
 
         public static func filled(_ count: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> {
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.trees.scrambled(count)).intoIter(.positional))
-            let operand_1: Swift.Optional<RydshiftMirror.ZipIter<Swift.UInt32, Swift.UInt32>> = .`some`(try operand!.zip(RydshiftMirror.RustRangeFrom<Swift.UInt32>((0 as Swift.UInt32), RydshiftMirror.OverflowChecks.checked)))
+            let operand: RydshiftMirror.Elements<Swift.UInt32> = (try crate.trees.scrambled(count)).intoIter(.positional)
+            let operand_1: RydshiftMirror.ZipIter<Swift.UInt32, Swift.UInt32> = try operand.zip(RydshiftMirror.RustRangeFrom<Swift.UInt32>((0 as Swift.UInt32), RydshiftMirror.OverflowChecks.checked))
             let called_closure_0: (crate.trees.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Key) throws(RydshiftMirror.Panic) -> () in
                 try crate.trees.Key._drop(dropped)
             }
             let called_closure_1: (crate.trees.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Value) throws(RydshiftMirror.Panic) -> () in
                 try crate.trees.Value._drop(dropped)
             }
-            return try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand_1!.map({ (parameter: (Swift.UInt32, Swift.UInt32)) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) in
+            return try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand_1.map({ (parameter: (Swift.UInt32, Swift.UInt32)) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) in
                 let value: Swift.UInt32 = parameter.0
                 let id: Swift.UInt32 = parameter.1
-                let operand_2: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key(value, id))
-                return (operand_2!, crate.trees.Value(id))
+                let operand_2: crate.trees.Key = try crate.trees.key(value, id)
+                return (operand_2, crate.trees.Value(id))
             }).dropping({ (dropped: (crate.trees.Key, crate.trees.Value)) throws(RydshiftMirror.Panic) -> () in
                 do throws(RydshiftMirror.Panic) {
                     try crate.trees.Key._drop(dropped.0)
@@ -348,10 +348,9 @@ extension crate {
                                     let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
                                         return make_1()
                                     }
-                                    let called_closure_2: () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> = { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
+                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
                                         return make_1()
-                                    }
-                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                    })
                                 }
                                 let value_6 = value_5.filter(make_1())
                                 let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
@@ -374,10 +373,9 @@ extension crate {
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
                             return make()
                         }
-                        let called_closure_2: () -> RydshiftMirror.Owning<()> = { () -> RydshiftMirror.Owning<()> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<()> in
                             return make()
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                        })
                     }
                     let value_9 = make()
                     let called_closure_4: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_1: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -485,10 +483,9 @@ extension crate {
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
                             return make_2()
                         }
-                        let called_closure_2: () -> RydshiftMirror.Owning<()> = { () -> RydshiftMirror.Owning<()> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<()> in
                             return make_2()
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                        })
                     }
                     let value_21 = make_2()
                     let called_closure_7: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_3: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -601,10 +598,10 @@ extension crate {
                 }
                 do {
                     let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                        let operand_4: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.trees.scrambled((90 as Swift.UInt32))).intoIter(.positional))
+                        let operand_4: RydshiftMirror.Elements<Swift.UInt32> = (try crate.trees.scrambled((90 as Swift.UInt32))).intoIter(.positional)
                         let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) = { (value_30: Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) in
-                            let operand_5: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_30, (40 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/trees.rs", line: (138 as Swift.UInt32), column: (31 as Swift.UInt32))), value_30))
-                            return (operand_5!, crate.trees.Value(value_30))
+                            let operand_5: crate.trees.Key = try crate.trees.key(try RydshiftMirror.Integer<Swift.UInt32>.rem(value_30, (40 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/trees.rs", line: (138 as Swift.UInt32), column: (31 as Swift.UInt32))), value_30)
+                            return (operand_5, crate.trees.Value(value_30))
                         }
                         let called_closure_1: (crate.trees.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.trees.Key._drop(dropped)
@@ -612,7 +609,7 @@ extension crate {
                         let called_closure_2: (crate.trees.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.trees.Value._drop(dropped)
                         }
-                        let built: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand_4!.map(called_closure_0).dropping({ (dropped: (crate.trees.Key, crate.trees.Value)) throws(RydshiftMirror.Panic) -> () in
+                        let built: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand_4.map(called_closure_0).dropping({ (dropped: (crate.trees.Key, crate.trees.Value)) throws(RydshiftMirror.Panic) -> () in
                             do throws(RydshiftMirror.Panic) {
                                 try crate.trees.Key._drop(dropped.0)
                             } catch let dropping {
@@ -671,24 +668,24 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let value_34: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = small
-                        let operand_7: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((1 as Swift.UInt32), (1001 as Swift.UInt32)))
-                        let discarded_1: Swift.Optional<crate.trees.Value> = try value_34.insert(operand_7!, crate.trees.Value((1001 as Swift.UInt32)))
+                        let operand_7: crate.trees.Key = try crate.trees.key((1 as Swift.UInt32), (1001 as Swift.UInt32))
+                        let discarded_1: Swift.Optional<crate.trees.Value> = try value_34.insert(operand_7, crate.trees.Value((1001 as Swift.UInt32)))
                         if case .`some`(let payload) = discarded_1 {
                             try crate.trees.Value._drop(payload)
                         }
                     }
                     do {
                         let value_35: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = small
-                        let operand_9: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((2 as Swift.UInt32), (1002 as Swift.UInt32)))
-                        let discarded_2: Swift.Optional<crate.trees.Value> = try value_35.insert(operand_9!, crate.trees.Value((1002 as Swift.UInt32)))
+                        let operand_9: crate.trees.Key = try crate.trees.key((2 as Swift.UInt32), (1002 as Swift.UInt32))
+                        let discarded_2: Swift.Optional<crate.trees.Value> = try value_35.insert(operand_9, crate.trees.Value((1002 as Swift.UInt32)))
                         if case .`some`(let payload) = discarded_2 {
                             try crate.trees.Value._drop(payload)
                         }
                     }
                     do {
                         var value_36: RydshiftMirror.Arguments
-                        let operand_12: Swift.Optional<RydshiftMirror.BTreeEntry<crate.trees.Key, crate.trees.Value>> = .`some`(try small.entry(try crate.trees.key((1 as Swift.UInt32), (1003 as Swift.UInt32))))
-                        let args_8: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1((try operand_12!.orInsert(crate.trees.Value((1004 as Swift.UInt32)))).value._0)
+                        let operand_12: RydshiftMirror.BTreeEntry<crate.trees.Key, crate.trees.Value> = try small.entry(try crate.trees.key((1 as Swift.UInt32), (1003 as Swift.UInt32)))
+                        let args_8: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1((try operand_12.orInsert(crate.trees.Value((1004 as Swift.UInt32)))).value._0)
                         let value_37: Swift.UInt32 = args_8._0
                         let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_37, formatter_6)
@@ -700,8 +697,8 @@ extension crate {
                     do {
                         var value_38: RydshiftMirror.Arguments
                         let value_39: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = small
-                        let operand_14: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((2 as Swift.UInt32), (1005 as Swift.UInt32)))
-                        let operand_16: Swift.Optional<Swift.Optional<crate.trees.Value>> = .`some`(try value_39.insert(operand_14!, crate.trees.Value((1006 as Swift.UInt32))))
+                        let operand_14: crate.trees.Key = try crate.trees.key((2 as Swift.UInt32), (1005 as Swift.UInt32))
+                        let operand_16: Swift.Optional<crate.trees.Value> = try value_39.insert(operand_14, crate.trees.Value((1006 as Swift.UInt32)))
                         let called_closure_17: (crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (old: crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             var live_old: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
@@ -721,7 +718,7 @@ extension crate {
                                 throw panic_8
                             }
                         }
-                        let args_10: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_16!.map(called_closure_17))
+                        let args_10: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_16.map(called_closure_17))
                         let value_40: Swift.Optional<Swift.UInt32> = args_10._0
                         let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_40, formatter_7)
@@ -736,7 +733,7 @@ extension crate {
                             var value_41: RydshiftMirror.Arguments
                             let value_42: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = small
                             temporary_4 = .`some`(try crate.trees.key((1 as Swift.UInt32), (0 as Swift.UInt32)))
-                            let operand_17: Swift.Optional<Swift.Optional<crate.trees.Value>> = .`some`(try value_42.removeBorrowed(temporary_4!, RydshiftMirror.Itself<crate.trees.Key>.self, crate.trees.impl4.self))
+                            let operand_17: Swift.Optional<crate.trees.Value> = try value_42.removeBorrowed(temporary_4!, RydshiftMirror.Itself<crate.trees.Key>.self, crate.trees.impl4.self)
                             let called_closure_19: (crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_43: crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 var live_value_43: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
@@ -756,7 +753,7 @@ extension crate {
                                     throw panic_9
                                 }
                             }
-                            let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_17!.map(called_closure_19))
+                            let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_17.map(called_closure_19))
                             let value_44: Swift.Optional<Swift.UInt32> = args_12._0
                             let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_44, formatter_8)
@@ -782,8 +779,8 @@ extension crate {
                     do {
                         var value_45: RydshiftMirror.Arguments
                         let value_46: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = small
-                        let operand_18: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((3 as Swift.UInt32), (1007 as Swift.UInt32)))
-                        let operand_20: Swift.Optional<Swift.Optional<crate.trees.Value>> = .`some`(try value_46.insert(operand_18!, crate.trees.Value((1008 as Swift.UInt32))))
+                        let operand_18: crate.trees.Key = try crate.trees.key((3 as Swift.UInt32), (1007 as Swift.UInt32))
+                        let operand_20: Swift.Optional<crate.trees.Value> = try value_46.insert(operand_18, crate.trees.Value((1008 as Swift.UInt32)))
                         let called_closure_22: (crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (old_1: crate.trees.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             var live_old_1: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
@@ -803,7 +800,7 @@ extension crate {
                                 throw panic_11
                             }
                         }
-                        let args_14: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_20!.map(called_closure_22))
+                        let args_14: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_20.map(called_closure_22))
                         let value_47: Swift.Optional<Swift.UInt32> = args_14._0
                         let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_47, formatter_9)
@@ -812,7 +809,7 @@ extension crate {
                         value_45 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("inserted "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                         try RydshiftMirror.Io.print(value_45)
                     }
-                    let operand_21: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.trees.scrambled((200 as Swift.UInt32))).intoIter(.positional))
+                    let operand_21: RydshiftMirror.Elements<Swift.UInt32> = (try crate.trees.scrambled((200 as Swift.UInt32))).intoIter(.positional)
                     let called_closure_24: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trees.Key = { (value_48: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trees.Key in
                         return try crate.trees.key(value_48, value_48)
                     }
@@ -822,10 +819,10 @@ extension crate {
                     let called_closure_26: (crate.trees.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Key) throws(RydshiftMirror.Panic) -> () in
                         try crate.trees.Key._drop(dropped)
                     }
-                    let set: RydshiftMirror.BTreeSet<crate.trees.Key> = try RydshiftMirror.BTreeSet<crate.trees.Key>.gathered(operand_21!.map(called_closure_24).dropping(called_closure_25), crate.trees.impl4.self, RydshiftMirror.EqPartialEq<crate.trees.impl1>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.trees.Key, ()>(key: called_closure_26, value: nil))
+                    let set: RydshiftMirror.BTreeSet<crate.trees.Key> = try RydshiftMirror.BTreeSet<crate.trees.Key>.gathered(operand_21.map(called_closure_24).dropping(called_closure_25), crate.trees.impl4.self, RydshiftMirror.EqPartialEq<crate.trees.impl1>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.trees.Key, ()>(key: called_closure_26, value: nil))
                     var live_set: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let operand_22: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.trees.scrambled((60 as Swift.UInt32))).intoIter(.positional))
+                        let operand_22: RydshiftMirror.Elements<Swift.UInt32> = (try crate.trees.scrambled((60 as Swift.UInt32))).intoIter(.positional)
                         let called_closure_27: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trees.Key = { (value_49: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trees.Key in
                             return try crate.trees.key(try RydshiftMirror.Integer<Swift.UInt32>.add(value_49, (5 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/trees.rs", line: (167 as Swift.UInt32), column: (26 as Swift.UInt32))), value_49)
                         }
@@ -835,7 +832,7 @@ extension crate {
                         let called_closure_29: (crate.trees.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.trees.Key._drop(dropped)
                         }
-                        let other: RydshiftMirror.BTreeSet<crate.trees.Key> = try RydshiftMirror.BTreeSet<crate.trees.Key>.gathered(operand_22!.map(called_closure_27).dropping(called_closure_28), crate.trees.impl4.self, RydshiftMirror.EqPartialEq<crate.trees.impl1>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.trees.Key, ()>(key: called_closure_29, value: nil))
+                        let other: RydshiftMirror.BTreeSet<crate.trees.Key> = try RydshiftMirror.BTreeSet<crate.trees.Key>.gathered(operand_22.map(called_closure_27).dropping(called_closure_28), crate.trees.impl4.self, RydshiftMirror.EqPartialEq<crate.trees.impl1>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.trees.Key, ()>(key: called_closure_29, value: nil))
                         var live_other: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -919,10 +916,9 @@ extension crate {
                                     let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
                                         return make_3()
                                     }
-                                    let called_closure_2: () -> RydshiftMirror.Owning<()> = { () -> RydshiftMirror.Owning<()> in
+                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<()> in
                                         return make_3()
-                                    }
-                                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                    })
                                 }
                                 let value_69 = make_3()
                                 let called_closure_30: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_7: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -1041,18 +1037,18 @@ extension crate {
         }
 
         public static func tree() throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<crate.kit.Loud, crate.kit.Loud> {
-            let operand: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("key a")))
-            let operand_2: Swift.Optional<(crate.kit.Loud, crate.kit.Loud)> = .`some`((operand!, crate.kit.Loud(RydshiftMirror.Str("value a"))))
-            let operand_3: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("key b")))
-            let operand_5: Swift.Optional<(crate.kit.Loud, crate.kit.Loud)> = .`some`((operand_3!, crate.kit.Loud(RydshiftMirror.Str("value b"))))
-            let operand_6: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("key c")))
+            let operand: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("key a"))
+            let operand_2: (crate.kit.Loud, crate.kit.Loud) = (operand, crate.kit.Loud(RydshiftMirror.Str("value a")))
+            let operand_3: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("key b"))
+            let operand_5: (crate.kit.Loud, crate.kit.Loud) = (operand_3, crate.kit.Loud(RydshiftMirror.Str("value b")))
+            let operand_6: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("key c"))
             let called_closure_0: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Loud._drop(dropped)
             }
             let called_closure_1: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Loud._drop(dropped)
             }
-            return try RydshiftMirror.BTreeMap<crate.kit.Loud, crate.kit.Loud>.gathered(RydshiftMirror.Elements([operand_2!, operand_5!, (operand_6!, crate.kit.Loud(RydshiftMirror.Str("value c")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
+            return try RydshiftMirror.BTreeMap<crate.kit.Loud, crate.kit.Loud>.gathered(RydshiftMirror.Elements([operand_2, operand_5, (operand_6, crate.kit.Loud(RydshiftMirror.Str("value c")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
                 do throws(RydshiftMirror.Panic) {
                     try crate.kit.Loud._drop(dropped.0)
                 } catch let dropping {
@@ -1070,25 +1066,23 @@ extension crate {
             var items_1: Items = items
             var live_items_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let called_closure_0: () -> Items = { () -> Items in
+                let result: Swift.Optional<Witness1.Item> = try Witness1.next(RydshiftMirror.MutRef(get: { () -> Items in
                     return items_1
-                }
-                let called_closure_1: (Items) -> () = { (written: Items) -> () in
+                }, set: { (written: Items) -> () in
                     items_1 = written
-                }
-                let result: Swift.Optional<Witness1.Item> = try Witness1.next(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
+                }))
                 if RydshiftMirror.Live.holds(live_items_1) {
                     live_items_1 = false
                     try DropItems.drop(items_1)
                 }
                 return result
             } catch let panic {
-                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_items_1) {
                         try DropItems.drop(items_1)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
         }
@@ -1152,7 +1146,7 @@ extension crate {
                     let value_2: RydshiftMirror.Iter<(crate.kit.Loud, crate.kit.Loud)> = pairs
                     try value_2.drop()
                 }
-                let operand: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("hash pair key")))
+                let operand: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("hash pair key"))
                 let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                     return try RydshiftMirror.RandomState.Default.`default`()
                 }
@@ -1162,7 +1156,7 @@ extension crate {
                 let called_closure_5: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Loud._drop(dropped)
                 }
-                let hashed: RydshiftMirror.Iter<(crate.kit.Loud, crate.kit.Loud)> = (try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand!, crate.kit.Loud(RydshiftMirror.Str("hash pair value")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
+                let hashed: RydshiftMirror.Iter<(crate.kit.Loud, crate.kit.Loud)> = (try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand, crate.kit.Loud(RydshiftMirror.Str("hash pair value")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.kit.Loud._drop(dropped.0)
                     } catch let dropping {
@@ -1390,7 +1384,7 @@ extension crate {
                                     }
                                     try RydshiftMirror.Panics.dropAll(value_24.elements, called_closure_29)
                                 }
-                                let operand_10: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("hash key")))
+                                let operand_10: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("hash key"))
                                 let called_closure_30: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                                     return try RydshiftMirror.RandomState.Default.`default`()
                                 }
@@ -1406,7 +1400,7 @@ extension crate {
                                 let called_closure_34: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                     try crate.kit.Loud._drop(dropped)
                                 }
-                                let keys_1: RydshiftMirror.Vec<crate.kit.Loud> = try RydshiftMirror.MapHalves.keys((try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand_10!, crate.kit.Loud(RydshiftMirror.Str("hash value")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
+                                let keys_1: RydshiftMirror.Vec<crate.kit.Loud> = try RydshiftMirror.MapHalves.keys((try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand_10, crate.kit.Loud(RydshiftMirror.Str("hash value")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.kit.Loud._drop(dropped.0)
                                     } catch let dropping {
@@ -1452,7 +1446,7 @@ extension crate {
                                     }
                                     do {
                                         var value_28: RydshiftMirror.Arguments
-                                        let operand_14: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("hash key 2")))
+                                        let operand_14: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("hash key 2"))
                                         let called_closure_37: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                                             return try RydshiftMirror.RandomState.Default.`default`()
                                         }
@@ -1468,7 +1462,7 @@ extension crate {
                                         let called_closure_41: (crate.kit.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Loud) throws(RydshiftMirror.Panic) -> () in
                                             try crate.kit.Loud._drop(dropped)
                                         }
-                                        let value_29 = RydshiftMirror.MapHalves.values((try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand_14!, crate.kit.Loud(RydshiftMirror.Str("hash value 2")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
+                                        let value_29 = RydshiftMirror.MapHalves.values((try RydshiftMirror.HashMap<crate.kit.Loud, crate.kit.Loud, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(operand_14, crate.kit.Loud(RydshiftMirror.Str("hash value 2")))], .sequential).dropping({ (dropped: (crate.kit.Loud, crate.kit.Loud)) throws(RydshiftMirror.Panic) -> () in
                                             do throws(RydshiftMirror.Panic) {
                                                 try crate.kit.Loud._drop(dropped.0)
                                             } catch let dropping {
@@ -1506,11 +1500,11 @@ extension crate {
                                         value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("hash values "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                                         try RydshiftMirror.Io.print(value_28)
                                     }
-                                    let operand_19: Swift.Optional<RydshiftMirror.Iter<RydshiftMirror.RustString>> = .`some`(RydshiftMirror.MapHalves.values((try RydshiftMirror.BTreeMap<Swift.Int32, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("one"))), ((2 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("three")))], .sequential), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))).intoIter(), droppingKey: nil))
+                                    let operand_19: RydshiftMirror.Iter<RydshiftMirror.RustString> = RydshiftMirror.MapHalves.values((try RydshiftMirror.BTreeMap<Swift.Int32, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([((1 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("one"))), ((2 as Swift.Int32), RydshiftMirror.RustString(RydshiftMirror.Str("three")))], .sequential), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (32 as Swift.Int), copy: false, freeze: true))).intoIter(), droppingKey: nil)
                                     let called_closure_45: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.UInt = { (text: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> Swift.UInt in
                                         return text.len
                                     }
-                                    let lengths: RydshiftMirror.Vec<Swift.UInt> = try operand_19!.map(called_closure_45).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                                    let lengths: RydshiftMirror.Vec<Swift.UInt> = try operand_19.map(called_closure_45).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
                                     let value_31 = RydshiftMirror.MapHalves.keys((try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.Unicode.Scalar>.gathered(RydshiftMirror.Elements([((3 as Swift.UInt32), ("c" as Swift.Unicode.Scalar)), ((1 as Swift.UInt32), ("a" as Swift.Unicode.Scalar))], .positional), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))).intoIter(), droppingValue: nil)
                                     let called_closure_46: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                         return try value_31.accumulate((0 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.sumAdd)
@@ -1640,8 +1634,8 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     let value: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = map
-                    let operand: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((5000 as Swift.UInt32), (1999 as Swift.UInt32)))
-                    let discarded: Swift.Optional<crate.trees.Value> = try value.insert(operand!, crate.trees.Value((1999 as Swift.UInt32)))
+                    let operand: crate.trees.Key = try crate.trees.key((5000 as Swift.UInt32), (1999 as Swift.UInt32))
+                    let discarded: Swift.Optional<crate.trees.Value> = try value.insert(operand, crate.trees.Value((1999 as Swift.UInt32)))
                     if case .`some`(let payload) = discarded {
                         try crate.trees.Value._drop(payload)
                     }
@@ -1649,8 +1643,8 @@ extension crate {
                 try crate.trees.panic_after((3 as Swift.UInt32))
                 do {
                     let value_1: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = map
-                    let operand_2: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key((7 as Swift.UInt32), (1500 as Swift.UInt32)))
-                    let discarded_1: Swift.Optional<crate.trees.Value> = try value_1.insert(operand_2!, crate.trees.Value((1500 as Swift.UInt32)))
+                    let operand_2: crate.trees.Key = try crate.trees.key((7 as Swift.UInt32), (1500 as Swift.UInt32))
+                    let discarded_1: Swift.Optional<crate.trees.Value> = try value_1.insert(operand_2, crate.trees.Value((1500 as Swift.UInt32)))
                     if case .`some`(let payload) = discarded_1 {
                         try crate.trees.Value._drop(payload)
                     }
@@ -1675,7 +1669,7 @@ extension crate {
             let map: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = try crate.trees.filled((30 as Swift.UInt32))
             var live_map: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`(RydshiftMirror.Elements([(3 as Swift.UInt32), (900 as Swift.UInt32), (950 as Swift.UInt32), (999 as Swift.UInt32)], .positional))
+                let operand: RydshiftMirror.Elements<Swift.UInt32> = RydshiftMirror.Elements([(3 as Swift.UInt32), (900 as Swift.UInt32), (950 as Swift.UInt32), (999 as Swift.UInt32)], .positional)
                 let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.trees.Key, crate.trees.Value) in
                     var operand_1: Swift.Optional<crate.trees.Key> = .`some`(try crate.trees.key(value, try RydshiftMirror.Integer<Swift.UInt32>.add((1000 as Swift.UInt32), value, at: RydshiftMirror.Location(file: "tooling/testground/src/trees.rs", line: (263 as Swift.UInt32), column: (34 as Swift.UInt32)))))
                     var value_1: crate.trees.Value
@@ -1699,7 +1693,7 @@ extension crate {
                 let called_closure_2: (crate.trees.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.trees.Value) throws(RydshiftMirror.Panic) -> () in
                     try crate.trees.Value._drop(dropped)
                 }
-                let other: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand!.map(called_closure_0).dropping({ (dropped: (crate.trees.Key, crate.trees.Value)) throws(RydshiftMirror.Panic) -> () in
+                let other: RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value> = try RydshiftMirror.BTreeMap<crate.trees.Key, crate.trees.Value>.gathered(operand.map(called_closure_0).dropping({ (dropped: (crate.trees.Key, crate.trees.Value)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.trees.Key._drop(dropped.0)
                     } catch let dropping {

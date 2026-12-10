@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, Process, Vec, unwinding, Option, Result, Discriminant, BTreeMap, Iter, Location, Cow, OsStr, Path, ProcessCommand, ProcessStdio, ProcessExitStatus, ProcessOutput } from "@rydshift/mirror";
-import type { ErrorKind, IoError, ProcessCommandType, ProcessStdioType, ProcessExitStatusType, ProcessOutputType, OptionType, ResultType, Arguments, Argument, BTreeMapType, RustStringType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ProcessCommandType, ProcessStdioType, ProcessExitStatusType, ProcessOutputType, OptionType, ResultType, Arguments, Argument, BTreeMapType, RustStringType, CowType, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/children.rs", 18, 67);
 const panicSite1 = Location.at("tooling/testground/src/children.rs", 34, 52);
 const panicSite2 = Location.at("tooling/testground/src/children.rs", 39, 10);
@@ -25,11 +25,6 @@ const panicSite17 = Location.at("tooling/testground/src/children.rs", 176, 51);
 const panicSite18 = Location.at("tooling/testground/src/children.rs", 180, 62);
 const panicSite19 = Location.at("tooling/testground/src/children.rs", 185, 10);
 const panicSite20 = Location.at("tooling/testground/src/children.rs", 187, 56);
-function dropGlue0(value: ResultType<ProcessExitStatusType, IoError>): void {
-	if (value.ok) {} else {
-		Io.dropError(value.error);
-	}
-}
 export function shell(script: string): ProcessCommandType {
 	let command: ProcessCommandType = Process.commandNew(OsStr.ofText("sh"));
 	Process.commandArg(Process.commandArg(command, OsStr.ofText("-c")), OsStr.ofText(script));
@@ -793,7 +788,7 @@ export function statuses(): undefined {
 		}
 	]);
 	print(v6);
-	loop: for (const item of [
+	const items: number[] = [
 		0,
 		256,
 		139,
@@ -801,8 +796,10 @@ export function statuses(): undefined {
 		65535,
 		127,
 		-1
-	] satisfies number[]) {
-		const raw: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const raw: number = items[i] as number;
 		const status2: ProcessExitStatusType = Process.exitStatusFromRaw(raw);
 		let v7!: Arguments;
 		const args7: [OptionType<number>, OptionType<number>, OptionType<number>, boolean, boolean, ProcessExitStatusType] = [
@@ -1270,50 +1267,24 @@ export function environments(): undefined {
 		}
 	]);
 	print(v11);
-	const held: ResultType<ProcessExitStatusType, IoError> = Process.commandStatus(Process.commandArg(Process.commandArg(Process.commandEnv(Process.commandNew(OsStr.ofText("sh")), OsStr.ofText("PATH"), OsStr.ofText("/nonexistent")), OsStr.ofText("-c")), OsStr.ofText("true")));
-	let s!: {
-		"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
-	}["call"];
-	let live = true;
-	{
-		let unwound7 = false;
-		try {
-			s = (error: IoError): ErrorKind => {
-				{
-					let unwound6 = false;
-					try {
-						return Io.kind(error);
-					} catch (thrown6) {
-						unwound6 = true;
-						unwinding(thrown6, () => {
-							Io.dropError(error);
-						});
-						throw thrown6;
-					} finally {
-						if (!unwound6) {
-							Io.dropError(error);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown7;
-		} finally {
-			if (!unwound7) {
-				if (live) {
-					dropGlue0(held);
+	const searched: ResultType<ProcessExitStatusType, ErrorKind> = Result.mapErr(Process.commandStatus(Process.commandArg(Process.commandArg(Process.commandEnv(Process.commandNew(OsStr.ofText("sh")), OsStr.ofText("PATH"), OsStr.ofText("/nonexistent")), OsStr.ofText("-c")), OsStr.ofText("true"))), (error: IoError): ErrorKind => {
+		{
+			let unwound6 = false;
+			try {
+				return Io.kind(error);
+			} catch (thrown6) {
+				unwound6 = true;
+				unwinding(thrown6, () => {
+					Io.dropError(error);
+				});
+				throw thrown6;
+			} finally {
+				if (!unwound6) {
+					Io.dropError(error);
 				}
 			}
 		}
-	}
-	const searched: ResultType<ProcessExitStatusType, ErrorKind> = Result.mapErr(held, s);
+	});
 	let v12!: Arguments;
 	const args13: [ResultType<ProcessExitStatusType, ErrorKind>] = [searched] satisfies [ResultType<ProcessExitStatusType, ErrorKind>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(ProcessExitStatus.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
@@ -1353,19 +1324,19 @@ export function environments(): undefined {
 	}));
 	let v13!: ProcessOutputType;
 	{
-		let unwound8 = false;
+		let unwound7 = false;
 		try {
 			v13 = Result.unwrap(operand6, Io.Debug, panicSite13);
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				if (!operand6.ok) {
 					Io.dropError(operand6.error);
 				}
 			});
-			throw thrown8;
+			throw thrown7;
 		} finally {
-			if (!unwound8) {
+			if (!unwound7) {
 				if (!operand6.ok) {
 					Io.dropError(operand6.error);
 				}

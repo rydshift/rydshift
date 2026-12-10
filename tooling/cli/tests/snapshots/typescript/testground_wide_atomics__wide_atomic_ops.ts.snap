@@ -13,6 +13,9 @@ export type AtomicPair<T> = {
 	first: AtomicType<T>;
 	second: AtomicType<T>;
 };
+export interface HoldsAtomicTypes {
+	readonly A0: unknown;
+}
 export type HoldsAtomicRecord<
 	Self,
 	Associated0
@@ -58,7 +61,7 @@ export type HoldsAtomicObjectRecord<
 export type Unsigned = {};
 export type Signed = {};
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_wide_atomics:island:12");
+	Island.call(island, "rydshift:lib:testground_wide_atomics:island:16");
 }
 export const impl0 = {
 	held_0: U32.Clone,

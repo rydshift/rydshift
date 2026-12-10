@@ -714,12 +714,14 @@ export function collected<T>(value: T, dictionary1: {
 										}
 									}
 									let caps: (number | bigint)[] = v;
-									loop: for (const item of [
+									const items: number[] = [
 										0,
 										2,
 										5
-									] satisfies number[]) {
-										const advanced: number = item;
+									] satisfies number[];
+									const len = items.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const advanced: number = items[i] as number;
 										let source: T[] = Vec.withCapacity(12, layout0);
 										let live3 = true;
 										{
@@ -734,8 +736,9 @@ export function collected<T>(value: T, dictionary1: {
 												{
 													let unwound6 = false;
 													try {
-														loop2: for (const item2 of Range.new<number>(0, advanced)) {
-															const _5: number = item2;
+														const end: number = advanced;
+														loop2: for (let i2 = 0; i2 < end; i2 = i2 + 1) {
+															const _5: number = i2;
 															let tmp3!: OptionType<T> | undefined;
 															{
 																let unwound4 = false;
@@ -1385,39 +1388,34 @@ export function converted(): (number | bigint)[] {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const s: (number | bigint)[][] = pushed<number>(1, 18, U8.Ord, U8.PartialOrd, {
-		...U8.PartialEq,
-		isEq: true
-	}, U8.Clone, {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u8",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	const s2: (number | bigint)[][] = pushed<bigint>(1n, 10, U64.Ord, U64.PartialOrd, {
-		...U64.PartialEq,
-		isEq: true
-	}, U64.Clone, {
-		size: 8,
-		align: 8,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u64",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	const repeat: number = 0;
 	const args: [(number | bigint)[][], (number | bigint)[][], (number | bigint)[][]] = [
-		s,
-		s2,
-		pushed<number[]>(Array.from({ length: 2e3 }, () => {
-			return repeat;
-		}), 5, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), {
+		pushed<number>(1, 18, U8.Ord, U8.PartialOrd, {
+			...U8.PartialEq,
+			isEq: true
+		}, U8.Clone, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		pushed<bigint>(1n, 10, U64.Ord, U64.PartialOrd, {
+			...U64.PartialEq,
+			isEq: true
+		}, U64.Clone, {
+			size: 8,
+			align: 8,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u64",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		pushed<number[]>(Array<number>(2e3).fill(0), 5, Vec.Ord(U8.Ord), Vec.PartialOrd(U8.PartialOrd), {
 			...Vec.PartialEq({
 				...U8.PartialEq,
 				isEq: true
@@ -1534,22 +1532,18 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const s3: (number | bigint)[] = reserved<number>(1, U8.Clone, {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u8",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	});
-	const repeat2: number = 0;
 	const args5: [(number | bigint)[], (number | bigint)[], (number | bigint)[], (number | bigint)[]] = [
-		s3,
-		reserved<number[]>(Array.from({ length: 600 }, () => {
-			return repeat2;
-		}), Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite2)), {
+		reserved<number>(1, U8.Clone, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		reserved<number[]>(Array<number>(600).fill(0), Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite2)), {
 			size: 1200,
 			align: 2,
 			copy: true,

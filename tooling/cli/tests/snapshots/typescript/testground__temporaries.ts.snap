@@ -675,70 +675,72 @@ export function tail(): number | bigint {
 export function early(flag: boolean): number | bigint {
 	const guard: Loud = { 0: "guard" } satisfies Loud;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			const c: boolean = flag;
 			let v2!: number | bigint;
 			if (c) {
-				let tmp3!: Loud | undefined;
+				let tmp!: Loud | undefined;
 				{
-					let unwound3 = false;
+					let unwound = false;
 					try {
-						const t3: Loud = made("returned");
-						tmp3 = t3;
-						return Usize.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t3))), IntegerCrossing.wideHybrid(Str.len(guard[0])), panicSite16);
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (tmp3 !== void 0) {
-								dropGlue0(tmp3);
+						const t: Loud = made("returned");
+						tmp = t;
+						return Usize.add(IntegerCrossing.wideHybrid(Str.len(Loud.name(t))), IntegerCrossing.wideHybrid(Str.len(guard[0])), panicSite16);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (tmp !== void 0) {
+								dropGlue0(tmp);
 							}
 						});
-						throw thrown3;
+						throw thrown;
 					} finally {
-						if (!unwound3) {
-							if (tmp3 !== void 0) {
-								dropGlue0(tmp3);
+						if (!unwound) {
+							if (tmp !== void 0) {
+								dropGlue0(tmp);
 							}
 						}
 					}
 				}
 			} else {
-				let tmp4!: Loud | undefined;
+				let v!: number | bigint;
+				let tmp2!: Loud | undefined;
 				{
-					let unwound4 = false;
+					let unwound2 = false;
 					try {
-						const t4: Loud = made("else");
-						tmp4 = t4;
-						v2 = IntegerCrossing.wideHybrid(Str.len(Loud.name(t4)));
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (tmp4 !== void 0) {
-								dropGlue0(tmp4);
+						const t2: Loud = made("else");
+						tmp2 = t2;
+						v = IntegerCrossing.wideHybrid(Str.len(Loud.name(t2)));
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (tmp2 !== void 0) {
+								dropGlue0(tmp2);
 							}
 						});
-						throw thrown4;
+						throw thrown2;
 					} finally {
-						if (!unwound4) {
-							if (tmp4 !== void 0) {
-								dropGlue0(tmp4);
+						if (!unwound2) {
+							if (tmp2 !== void 0) {
+								dropGlue0(tmp2);
 							}
 						}
 					}
 				}
+				v2 = v;
 			}
 			const length: number | bigint = v2;
 			print(Fmt.compose(["early continues\n"], [], []));
 			return length;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue0(guard);
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				dropGlue0(guard);
 			}
 		}
@@ -1094,7 +1096,7 @@ export function fallible(input: string): ResultType<number, ParseIntErrorType> {
 export function statements(): undefined {
 	let tmp!: Loud | undefined;
 	{
-		let unwound13 = false;
+		let unwound10 = false;
 		try {
 			const t: Loud = made("extended");
 			tmp = t;
@@ -1356,59 +1358,18 @@ export function statements(): undefined {
 			}
 			let v5!: [Loud, Loud];
 			let temporary!: [Loud, Loud];
-			let live2 = false;
+			let live = false;
 			let moved = false;
 			{
-				let unwound7 = false;
-				try {
-					const held: Loud = { 0: "tuple first" } satisfies Loud;
-					let s3!: Loud;
-					let live = true;
-					{
-						let unwound6 = false;
-						try {
-							s3 = { 0: "tuple second" } satisfies Loud;
-							live = false;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown6;
-						} finally {
-							if (!unwound6) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
+				temporary = [{ 0: "tuple first" } satisfies Loud, { 0: "tuple second" } satisfies Loud] satisfies [Loud, Loud];
+				live = true;
+				moved = true;
+				v5 = temporary;
+				if (live) {
+					if (!moved) {
+						dropGlue0(temporary[0]);
 					}
-					temporary = [held, s3] satisfies [Loud, Loud];
-					live2 = true;
-					moved = true;
-					v5 = temporary;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (live2) {
-							if (!moved) {
-								dropGlue0(temporary[0]);
-							}
-							dropGlue0(temporary[1]);
-						}
-					});
-					throw thrown7;
-				} finally {
-					if (!unwound7) {
-						if (live2) {
-							if (!moved) {
-								dropGlue0(temporary[0]);
-							}
-							dropGlue0(temporary[1]);
-						}
-					}
+					dropGlue0(temporary[1]);
 				}
 			}
 			moved = true;
@@ -1416,11 +1377,11 @@ export function statements(): undefined {
 			const patternValue = v5;
 			true && (first = patternValue[0], true) && true;
 			{
-				let unwound12 = false;
+				let unwound9 = false;
 				try {
 					const value: Loud = { 0: "first binding" } satisfies Loud;
 					{
-						let unwound11 = false;
+						let unwound8 = false;
 						try {
 							let v6!: Arguments;
 							const args5: [string] = [value[0]] satisfies [string];
@@ -1439,7 +1400,7 @@ export function statements(): undefined {
 							print(v6);
 							const value2: Loud = { 0: "second binding" } satisfies Loud;
 							{
-								let unwound10 = false;
+								let unwound7 = false;
 								try {
 									let v7!: Arguments;
 									const args7: [string, string] = [first[0], value2[0]] satisfies [string, string];
@@ -1470,37 +1431,13 @@ export function statements(): undefined {
 										debugHex: null
 									}]);
 									print(v7);
-									const held2: Loud = { 0: "first field" } satisfies Loud;
-									let s4!: Loud;
-									let live3 = true;
-									{
-										let unwound8 = false;
-										try {
-											s4 = { 0: "second field" } satisfies Loud;
-											live3 = false;
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
-												if (live3) {
-													dropGlue0(held2);
-												}
-											});
-											throw thrown8;
-										} finally {
-											if (!unwound8) {
-												if (live3) {
-													dropGlue0(held2);
-												}
-											}
-										}
-									}
 									const tagged: Tagged = {
 										label: "tag",
-										first: held2,
-										second: s4
+										first: { 0: "first field" } satisfies Loud,
+										second: { 0: "second field" } satisfies Loud
 									} satisfies Tagged;
 									{
-										let unwound9 = false;
+										let unwound6 = false;
 										try {
 											let v8!: Arguments;
 											const args9: [string, string] = [tagged.first[0], tagged.second[0]] satisfies [string, string];
@@ -1532,64 +1469,64 @@ export function statements(): undefined {
 											}]);
 											print(v8);
 											return;
-										} catch (thrown9) {
-											unwound9 = true;
-											unwinding(thrown9, () => {
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
 												dropGlue2(tagged);
 											});
-											throw thrown9;
+											throw thrown6;
 										} finally {
-											if (!unwound9) {
+											if (!unwound6) {
 												dropGlue2(tagged);
 											}
 										}
 									}
-								} catch (thrown10) {
-									unwound10 = true;
-									unwinding(thrown10, () => {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
 										dropGlue0(value2);
 									});
-									throw thrown10;
+									throw thrown7;
 								} finally {
-									if (!unwound10) {
+									if (!unwound7) {
 										dropGlue0(value2);
 									}
 								}
 							}
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
 								dropGlue0(value);
 							});
-							throw thrown11;
+							throw thrown8;
 						} finally {
-							if (!unwound11) {
+							if (!unwound8) {
 								dropGlue0(value);
 							}
 						}
 					}
-				} catch (thrown12) {
-					unwound12 = true;
-					unwinding(thrown12, () => {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
 						dropGlue0(first);
 					});
-					throw thrown12;
+					throw thrown9;
 				} finally {
-					if (!unwound12) {
+					if (!unwound9) {
 						dropGlue0(first);
 					}
 				}
 			}
-		} catch (thrown13) {
-			unwound13 = true;
-			unwinding(thrown13, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				if (tmp !== void 0) {
 					dropGlue0(tmp);
 				}
 			});
-			throw thrown13;
+			throw thrown10;
 		} finally {
-			if (!unwound13) {
+			if (!unwound10) {
 				if (tmp !== void 0) {
 					dropGlue0(tmp);
 				}
@@ -1598,33 +1535,9 @@ export function statements(): undefined {
 	}
 }
 export function parts(): undefined {
-	const held: Loud = { 0: "boxed first" } satisfies Loud;
-	let s!: Loud;
-	let live = true;
+	const boxed: Loud[] = [{ 0: "boxed first" } satisfies Loud, { 0: "boxed second" } satisfies Loud] satisfies Loud[];
 	{
-		let unwound = false;
-		try {
-			s = { 0: "boxed second" } satisfies Loud;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const boxed: Loud[] = [held, s] satisfies Loud[];
-	{
-		let unwound12 = false;
+		let unwound8 = false;
 		try {
 			let v!: Arguments;
 			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(boxed))] satisfies [number | bigint];
@@ -1642,45 +1555,21 @@ export function parts(): undefined {
 			}]);
 			print(v);
 			let temporary!: [Loud, Loud];
-			let live3 = false;
+			let live = false;
 			let moved = false;
 			{
-				let unwound11 = false;
+				let unwound7 = false;
 				try {
-					const held2: Loud = { 0: "tuple moved" } satisfies Loud;
-					let s2!: Loud;
-					let live2 = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = { 0: "tuple borrowed" } satisfies Loud;
-							live2 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live2) {
-									dropGlue0(held2);
-								}
-							}
-						}
-					}
-					temporary = [held2, s2] satisfies [Loud, Loud];
-					live3 = true;
+					temporary = [{ 0: "tuple moved" } satisfies Loud, { 0: "tuple borrowed" } satisfies Loud] satisfies [Loud, Loud];
+					live = true;
 					moved = true;
 					let moved2!: Loud;
-					let live4 = false;
+					let live2 = false;
 					let borrowed!: Loud;
 					const patternValue = temporary;
-					true && (moved2 = patternValue[0], live4 = true, true) && (borrowed = patternValue[1], true);
+					true && (moved2 = patternValue[0], live2 = true, true) && (borrowed = patternValue[1], true);
 					{
-						let unwound10 = false;
+						let unwound6 = false;
 						try {
 							let v2!: Arguments;
 							const args3: [string] = [borrowed[0]] satisfies [string];
@@ -1697,51 +1586,27 @@ export function parts(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							live4 = false;
+							live2 = false;
 							dropGlue0(moved2);
 							let temporary2!: Pair;
-							let live6 = false;
+							let live3 = false;
 							let moved3 = false;
 							{
-								let unwound9 = false;
+								let unwound5 = false;
 								try {
-									const held3: Loud = { 0: "struct moved" } satisfies Loud;
-									let s3!: Loud;
-									let live5 = true;
-									{
-										let unwound3 = false;
-										try {
-											s3 = { 0: "struct borrowed" } satisfies Loud;
-											live5 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live5) {
-													dropGlue0(held3);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live5) {
-													dropGlue0(held3);
-												}
-											}
-										}
-									}
 									temporary2 = {
-										0: held3,
-										1: s3
+										0: { 0: "struct moved" } satisfies Loud,
+										1: { 0: "struct borrowed" } satisfies Loud
 									} satisfies Pair;
-									live6 = true;
+									live3 = true;
 									moved3 = true;
 									let moved4!: Loud;
-									let live7 = false;
+									let live4 = false;
 									let borrowed2!: Loud;
 									const patternValue2 = temporary2;
-									true && (moved4 = patternValue2[0], live7 = true, true) && (borrowed2 = patternValue2[1], true);
+									true && (moved4 = patternValue2[0], live4 = true, true) && (borrowed2 = patternValue2[1], true);
 									{
-										let unwound8 = false;
+										let unwound4 = false;
 										try {
 											let v3!: Arguments;
 											const args5: [string] = [borrowed2[0]] satisfies [string];
@@ -1758,48 +1623,24 @@ export function parts(): undefined {
 												debugHex: null
 											}]);
 											print(v3);
-											live7 = false;
+											live4 = false;
 											dropGlue0(moved4);
 											let temporary3!: Loud[];
-											let live9 = false;
+											let live5 = false;
 											let moved5 = false;
 											{
-												let unwound7 = false;
+												let unwound3 = false;
 												try {
-													const held4: Loud = { 0: "array moved" } satisfies Loud;
-													let s4!: Loud;
-													let live8 = true;
-													{
-														let unwound4 = false;
-														try {
-															s4 = { 0: "array borrowed" } satisfies Loud;
-															live8 = false;
-														} catch (thrown4) {
-															unwound4 = true;
-															unwinding(thrown4, () => {
-																if (live8) {
-																	dropGlue0(held4);
-																}
-															});
-															throw thrown4;
-														} finally {
-															if (!unwound4) {
-																if (live8) {
-																	dropGlue0(held4);
-																}
-															}
-														}
-													}
-													temporary3 = [held4, s4] satisfies Loud[];
-													live9 = true;
+													temporary3 = [{ 0: "array moved" } satisfies Loud, { 0: "array borrowed" } satisfies Loud] satisfies Loud[];
+													live5 = true;
 													moved5 = true;
 													let moved6!: Loud;
-													let live10 = false;
+													let live6 = false;
 													let borrowed3!: Loud;
 													const patternValue3 = temporary3;
-													true && patternValue3.length === 2 && (moved6 = Vec.index(patternValue3, 0), live10 = true, true) && (borrowed3 = Vec.index(patternValue3, 1), true);
+													true && patternValue3.length === 2 && (moved6 = Vec.index(patternValue3, 0), live6 = true, true) && (borrowed3 = Vec.index(patternValue3, 1), true);
 													{
-														let unwound6 = false;
+														let unwound2 = false;
 														try {
 															let v4!: Arguments;
 															const args7: [string] = [borrowed3[0]] satisfies [string];
@@ -1816,29 +1657,29 @@ export function parts(): undefined {
 																debugHex: null
 															}]);
 															print(v4);
-															live10 = false;
+															live6 = false;
 															dropGlue0(moved6);
 															let pinned!: Loud;
-															let live11 = false;
+															let live7 = false;
 															{
-																let unwound5 = false;
+																let unwound = false;
 																try {
 																	let v5!: Loud;
 																	pinned = { 0: "super let" } satisfies Loud;
-																	live11 = true;
+																	live7 = true;
 																	v5 = pinned;
 																	readPinned(v5);
-																} catch (thrown5) {
-																	unwound5 = true;
-																	unwinding(thrown5, () => {
-																		if (live11) {
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		if (live7) {
 																			dropGlue0(pinned);
 																		}
 																	});
-																	throw thrown5;
+																	throw thrown;
 																} finally {
-																	if (!unwound5) {
-																		if (live11) {
+																	if (!unwound) {
+																		if (live7) {
 																			dropGlue0(pinned);
 																		}
 																	}
@@ -1846,26 +1687,26 @@ export function parts(): undefined {
 															}
 															print(Fmt.compose(["after super let\n"], [], []));
 															return;
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
-																if (live10) {
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live6) {
 																	dropGlue0(moved6);
 																}
 															});
-															throw thrown6;
+															throw thrown2;
 														} finally {
-															if (!unwound6) {
-																if (live10) {
+															if (!unwound2) {
+																if (live6) {
 																	dropGlue0(moved6);
 																}
 															}
 														}
 													}
-												} catch (thrown7) {
-													unwound7 = true;
-													unwinding(thrown7, () => {
-														if (live9) {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live5) {
 															let failure!: unknown;
 															try {
 																Vec.dropEach(temporary3.slice(1, 2), (element) => {
@@ -1886,10 +1727,10 @@ export function parts(): undefined {
 															}
 														}
 													});
-													throw thrown7;
+													throw thrown3;
 												} finally {
-													if (!unwound7) {
-														if (live9) {
+													if (!unwound3) {
+														if (live5) {
 															let failure!: unknown;
 															try {
 																Vec.dropEach(temporary3.slice(1, 2), (element) => {
@@ -1912,36 +1753,36 @@ export function parts(): undefined {
 													}
 												}
 											}
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
-												if (live7) {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live4) {
 													dropGlue0(moved4);
 												}
 											});
-											throw thrown8;
+											throw thrown4;
 										} finally {
-											if (!unwound8) {
-												if (live7) {
+											if (!unwound4) {
+												if (live4) {
 													dropGlue0(moved4);
 												}
 											}
 										}
 									}
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
-										if (live6) {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live3) {
 											if (!moved3) {
 												dropGlue0(temporary2[0]);
 											}
 											dropGlue0(temporary2[1]);
 										}
 									});
-									throw thrown9;
+									throw thrown5;
 								} finally {
-									if (!unwound9) {
-										if (live6) {
+									if (!unwound5) {
+										if (live3) {
 											if (!moved3) {
 												dropGlue0(temporary2[0]);
 											}
@@ -1950,36 +1791,36 @@ export function parts(): undefined {
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
-								if (live4) {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live2) {
 									dropGlue0(moved2);
 								}
 							});
-							throw thrown10;
+							throw thrown6;
 						} finally {
-							if (!unwound10) {
-								if (live4) {
+							if (!unwound6) {
+								if (live2) {
 									dropGlue0(moved2);
 								}
 							}
 						}
 					}
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
-						if (live3) {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live) {
 							if (!moved) {
 								dropGlue0(temporary[0]);
 							}
 							dropGlue0(temporary[1]);
 						}
 					});
-					throw thrown11;
+					throw thrown7;
 				} finally {
-					if (!unwound11) {
-						if (live3) {
+					if (!unwound7) {
+						if (live) {
 							if (!moved) {
 								dropGlue0(temporary[0]);
 							}
@@ -1988,14 +1829,14 @@ export function parts(): undefined {
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				dropGlue4(boxed);
 			});
-			throw thrown12;
+			throw thrown8;
 		} finally {
-			if (!unwound12) {
+			if (!unwound8) {
 				dropGlue4(boxed);
 			}
 		}

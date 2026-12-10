@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, AssertUnwindSafe, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, fieldRef, deref, Rc, Weak, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Discriminant, AssertUnwindSafe, Unwind, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, Ref, RcType, WeakType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, BorrowErrorType, BorrowMutErrorType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, TryLockErrorType, FormatterType, RustStringType, Wire, FutureType, ContextType, PollType, ArrayIter, TextIter, FilterIter, LocationType } from "@rydshift/mirror";
 import { drop as drop_3 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -531,29 +531,12 @@ function dropGlue29(value: DynType<{
 		});
 	}
 }
-function dropGlue30(value: OptionType<DynType<{
-	"speak"(arg0: unknown): RustStringType;
-	"rename"(arg0: unknown, arg1: string): undefined;
-} & {
-	readonly Speak: {
-		"speak"(arg0: unknown): RustStringType;
-		"rename"(arg0: unknown, arg1: string): undefined;
-	};
-} & {
-	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-	readonly [Dyn.COPY_KEY]?: string;
-	readonly [Dyn.PLACED]?: boolean;
-}, RcType<unknown>>>): void {
-	if (value !== null) {
-		dropGlue29(value);
-	}
-}
-function dropGlue31(value: RcType<Dog>): void {
+function dropGlue30(value: RcType<Dog>): void {
 	if (Rc.drop(value)) {
 		dropGlue10(value.value);
 	}
 }
-function dropGlue32(value: DynType<{
+function dropGlue31(value: DynType<{
 	"speak"(arg0: unknown): RustStringType;
 	"rename"(arg0: unknown, arg1: string): undefined;
 } & {
@@ -572,7 +555,7 @@ function dropGlue32(value: DynType<{
 		vtable: value.vtable
 	});
 }
-function dropGlue33(value: RefCellType<Dog>): void {
+function dropGlue32(value: RefCellType<Dog>): void {
 	dropGlue10(RefCell.intoInner(value));
 }
 export type ShowRecord<Self> = {
@@ -1288,12 +1271,7 @@ export function held(): undefined {
 										try {
 											const place: Labelled<unknown> = labelled.data;
 											place.count = U32.add(place.count, 1, panicSite1);
-											const place2: Labelled<unknown> = labelled.data;
-											const string_: Ref<RustStringType> = ref(() => {
-												return place2.label;
-											}, (value: RustStringType) => {
-												place2.label = value;
-											});
+											const string_: Ref<RustStringType> = fieldRef(labelled.data, "label");
 											string_.v = RustString.push(string_.v, "!");
 											let v4!: Arguments;
 											const args7: [RustStringType] = [described(labelled)] satisfies [RustStringType];
@@ -1588,7 +1566,8 @@ export function held(): undefined {
 															{
 																let unwound5 = false;
 																try {
-																	loop: for (const item of shows) {
+																	const len = shows.length;
+																	loop: for (let i = 0; i < len; i = i + 1) {
 																		const each: DynType<{
 																			"show"(arg0: unknown): RustStringType;
 																		} & {
@@ -1599,7 +1578,17 @@ export function held(): undefined {
 																			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																			readonly [Dyn.COPY_KEY]?: string;
 																			readonly [Dyn.PLACED]?: boolean;
-																		}, Wrap<unknown>> = item;
+																		}, Wrap<unknown>> = shows[i] as DynType<{
+																			"show"(arg0: unknown): RustStringType;
+																		} & {
+																			readonly Show: {
+																				"show"(arg0: unknown): RustStringType;
+																			};
+																		} & {
+																			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
+																		}, Wrap<unknown>>;
 																		let v6!: Arguments;
 																		const held9: DynType<{
 																			"show"(arg0: unknown): RustStringType;
@@ -1680,8 +1669,8 @@ export function held(): undefined {
 																	{
 																		let unwound4 = false;
 																		try {
-																			const place3: Outer<unknown> = outer.data;
-																			place3.tag = U8.add(place3.tag, 1, panicSite2);
+																			const place2: Outer<unknown> = outer.data;
+																			place2.tag = U8.add(place2.tag, 1, panicSite2);
 																			let v7!: Arguments;
 																			const s8: number = outer.data.tag;
 																			const held10: DynType<{
@@ -2227,6 +2216,9 @@ export function pair<
 	}
 	return [held2, s] satisfies [T, T];
 }
+export interface KeyedTypes {
+	readonly A0: unknown;
+}
 export type KeyedRecord<
 	Self,
 	K,
@@ -2596,8 +2588,9 @@ export function genericObjects(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			loop: for (const item of objects) {
-				const item2: DynType<{
+			const len = objects.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const item: DynType<{
 					"convert"(arg0: unknown): bigint;
 					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
@@ -2611,7 +2604,21 @@ export function genericObjects(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item;
+				}> = objects[i] as DynType<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustStringType;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v2!: Arguments;
 				const dyn: DynType<{
 					"convert"(arg0: unknown): bigint;
@@ -2627,7 +2634,7 @@ export function genericObjects(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const s4: RustStringType = dyn.vtable.name(dyn.data);
 				const dyn2: DynType<{
 					"convert"(arg0: unknown): bigint;
@@ -2643,7 +2650,7 @@ export function genericObjects(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const s5: RustStringType = s4;
 				const s6: bigint = dyn2.vtable.convert(dyn2.data);
 				const dyn3: DynType<{
@@ -2660,7 +2667,7 @@ export function genericObjects(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const args3: [RustStringType, bigint, [bigint, bigint]] = [
 					s5,
 					s6,
@@ -3089,7 +3096,8 @@ export function genericObjects(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					loop2: for (const item3 of labels) {
+					const len2 = labels.length;
+					loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
 						const label: DynType<{
 							"convert"(arg0: unknown): RustStringType;
 							"name"(arg0: unknown): RustStringType;
@@ -3104,7 +3112,21 @@ export function genericObjects(): undefined {
 							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}> = item3;
+						}> = labels[i2] as DynType<{
+							"convert"(arg0: unknown): RustStringType;
+							"name"(arg0: unknown): RustStringType;
+							"pair"(arg0: unknown): [RustStringType, RustStringType];
+						} & {
+							readonly Convert: {
+								"convert"(arg0: unknown): RustStringType;
+								"name"(arg0: unknown): RustStringType;
+								"pair"(arg0: unknown): [RustStringType, RustStringType];
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>;
 						const dyn7: DynType<{
 							"convert"(arg0: unknown): RustStringType;
 							"name"(arg0: unknown): RustStringType;
@@ -4310,7 +4332,7 @@ export function locked(): undefined {
 					...vt3,
 					Speak: vt3,
 					[Dyn.DROP_GLUE]: dropGlue10,
-					[Dyn.COPY_KEY]: "[crate]:135267"
+					[Dyn.COPY_KEY]: "[crate]:136331"
 				}
 			};
 			{
@@ -5176,7 +5198,7 @@ export function poisoned(): undefined {
 			...vt2,
 			Speak: vt2,
 			[Dyn.DROP_GLUE]: dropGlue10,
-			[Dyn.COPY_KEY]: "[crate]:135391"
+			[Dyn.COPY_KEY]: "[crate]:136455"
 		}
 	};
 	{
@@ -6335,7 +6357,7 @@ export function poisoned(): undefined {
 									...vt4,
 									Speak: vt4,
 									[Dyn.DROP_GLUE]: dropGlue10,
-									[Dyn.COPY_KEY]: "[crate]:135623"
+									[Dyn.COPY_KEY]: "[crate]:136687"
 								}
 							};
 							{
@@ -7435,7 +7457,7 @@ export function iterators(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}, RcType<MutexType<unknown>>> = {
-				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_135838()))),
+				data: Rc.new(Mutex.new(Iter.filter(Range.new<number>(5, 9), closureOf$[crate]_136902()))),
 				layout: {
 					size: 2,
 					align: 1,
@@ -7449,7 +7471,7 @@ export function iterators(): undefined {
 				vtable: {
 					...vt3,
 					Iterator: vt3,
-					[Dyn.COPY_KEY]: "[crate]:135849"
+					[Dyn.COPY_KEY]: "[crate]:136913"
 				}
 			};
 			{
@@ -8634,7 +8656,7 @@ export function undropped(): undefined {
 		vtable: {
 			...vt3,
 			Speak: vt3,
-			[Dyn.COPY_KEY]: "[crate]:136067"
+			[Dyn.COPY_KEY]: "[crate]:137131"
 		}
 	};
 	let live = true;
@@ -8872,7 +8894,7 @@ export function borrowed(): undefined {
 		barks: 7
 	} satisfies Dog);
 	{
-		let unwound16 = false;
+		let unwound14 = false;
 		try {
 			const vt = impl8;
 			const shared: DynType<{
@@ -9304,12 +9326,12 @@ export function borrowed(): undefined {
 			} satisfies Dog);
 			let live = true;
 			{
-				let unwound15 = false;
+				let unwound13 = false;
 				try {
 					const downgraded: WeakType<Dog> = Rc.downgrade(counted);
 					let live2 = true;
 					{
-						let unwound14 = false;
+						let unwound12 = false;
 						try {
 							live2 = false;
 							const vt3 = impl8;
@@ -9349,7 +9371,7 @@ export function borrowed(): undefined {
 								}
 							};
 							{
-								let unwound13 = false;
+								let unwound11 = false;
 								try {
 									let v5!: Arguments;
 									const fat6: DynType<{
@@ -9365,7 +9387,13 @@ export function borrowed(): undefined {
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}, WeakType<unknown>> = weak;
-									const held2: OptionType<DynType<{
+									const args9: [OptionType<RustStringType>] = [Option.map(Option.map(Weak.upgrade(fat6.data), (data) => {
+										return {
+											data,
+											layout: fat6.layout,
+											vtable: fat6.vtable
+										};
+									}), (dog: DynType<{
 										"speak"(arg0: unknown): RustStringType;
 										"rename"(arg0: unknown, arg1: string): undefined;
 									} & {
@@ -9377,110 +9405,54 @@ export function borrowed(): undefined {
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, RcType<unknown>>> = Option.map(Weak.upgrade(fat6.data), (data) => {
-										return {
-											data,
-											layout: fat6.layout,
-											vtable: fat6.vtable
-										};
-									});
-									let s3!: {
-										"call"(arg0: DynType<{
-											"speak"(arg0: unknown): RustStringType;
-											"rename"(arg0: unknown, arg1: string): undefined;
-										} & {
-											readonly Speak: {
-												"speak"(arg0: unknown): RustStringType;
-												"rename"(arg0: unknown, arg1: string): undefined;
-											};
-										} & {
-											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-											readonly [Dyn.COPY_KEY]?: string;
-											readonly [Dyn.PLACED]?: boolean;
-										}, RcType<unknown>>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-									}["call"];
-									let live3 = true;
-									{
-										let unwound8 = false;
-										try {
-											s3 = (dog: DynType<{
-												"speak"(arg0: unknown): RustStringType;
-												"rename"(arg0: unknown, arg1: string): undefined;
-											} & {
-												readonly Speak: {
+									}, RcType<unknown>>): RustStringType => {
+										{
+											let unwound7 = false;
+											try {
+												const fat7: DynType<{
 													"speak"(arg0: unknown): RustStringType;
 													"rename"(arg0: unknown, arg1: string): undefined;
-												};
-											} & {
-												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-												readonly [Dyn.COPY_KEY]?: string;
-												readonly [Dyn.PLACED]?: boolean;
-											}, RcType<unknown>>): RustStringType => {
-												{
-													let unwound7 = false;
-													try {
-														const fat7: DynType<{
-															"speak"(arg0: unknown): RustStringType;
-															"rename"(arg0: unknown, arg1: string): undefined;
-														} & {
-															readonly Speak: {
-																"speak"(arg0: unknown): RustStringType;
-																"rename"(arg0: unknown, arg1: string): undefined;
-															};
-														} & {
-															readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-															readonly [Dyn.COPY_KEY]?: string;
-															readonly [Dyn.PLACED]?: boolean;
-														}, RcType<unknown>> = dog;
-														const dyn5: DynType<{
-															"speak"(arg0: unknown): RustStringType;
-															"rename"(arg0: unknown, arg1: string): undefined;
-														} & {
-															readonly Speak: {
-																"speak"(arg0: unknown): RustStringType;
-																"rename"(arg0: unknown, arg1: string): undefined;
-															};
-														} & {
-															readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-															readonly [Dyn.COPY_KEY]?: string;
-															readonly [Dyn.PLACED]?: boolean;
-														}> = deref({
-															data: fat7.data.value,
-															layout: fat7.layout,
-															vtable: fat7.vtable
-														});
-														return dyn5.vtable.speak(dyn5.data);
-													} catch (thrown7) {
-														unwound7 = true;
-														unwinding(thrown7, () => {
-															dropGlue29(dog);
-														});
-														throw thrown7;
-													} finally {
-														if (!unwound7) {
-															dropGlue29(dog);
-														}
-													}
-												}
-											};
-											live3 = false;
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
-												if (live3) {
-													dropGlue30(held2);
-												}
-											});
-											throw thrown8;
-										} finally {
-											if (!unwound8) {
-												if (live3) {
-													dropGlue30(held2);
+												} & {
+													readonly Speak: {
+														"speak"(arg0: unknown): RustStringType;
+														"rename"(arg0: unknown, arg1: string): undefined;
+													};
+												} & {
+													readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
+												}, RcType<unknown>> = dog;
+												const dyn5: DynType<{
+													"speak"(arg0: unknown): RustStringType;
+													"rename"(arg0: unknown, arg1: string): undefined;
+												} & {
+													readonly Speak: {
+														"speak"(arg0: unknown): RustStringType;
+														"rename"(arg0: unknown, arg1: string): undefined;
+													};
+												} & {
+													readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
+												}> = deref({
+													data: fat7.data.value,
+													layout: fat7.layout,
+													vtable: fat7.vtable
+												});
+												return dyn5.vtable.speak(dyn5.data);
+											} catch (thrown7) {
+												unwound7 = true;
+												unwinding(thrown7, () => {
+													dropGlue29(dog);
+												});
+												throw thrown7;
+											} finally {
+												if (!unwound7) {
+													dropGlue29(dog);
 												}
 											}
 										}
-									}
-									const args9: [OptionType<RustStringType>] = [Option.map(held2, s3)] satisfies [OptionType<RustStringType>];
+									})] satisfies [OptionType<RustStringType>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["", "\n"], args10, [{
 										arg: 0,
@@ -9495,7 +9467,7 @@ export function borrowed(): undefined {
 									}]);
 									print(v5);
 									live = false;
-									dropGlue31(counted);
+									dropGlue30(counted);
 									let v6!: Arguments;
 									const fat8: DynType<{
 										"speak"(arg0: unknown): RustStringType;
@@ -9510,7 +9482,13 @@ export function borrowed(): undefined {
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}, WeakType<unknown>> = weak;
-									const held3: OptionType<DynType<{
+									const args11: [OptionType<RustStringType>] = [Option.map(Option.map(Weak.upgrade(fat8.data), (data2) => {
+										return {
+											data: data2,
+											layout: fat8.layout,
+											vtable: fat8.vtable
+										};
+									}), (dog2: DynType<{
 										"speak"(arg0: unknown): RustStringType;
 										"rename"(arg0: unknown, arg1: string): undefined;
 									} & {
@@ -9522,110 +9500,54 @@ export function borrowed(): undefined {
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, RcType<unknown>>> = Option.map(Weak.upgrade(fat8.data), (data2) => {
-										return {
-											data: data2,
-											layout: fat8.layout,
-											vtable: fat8.vtable
-										};
-									});
-									let s4!: {
-										"call"(arg0: DynType<{
-											"speak"(arg0: unknown): RustStringType;
-											"rename"(arg0: unknown, arg1: string): undefined;
-										} & {
-											readonly Speak: {
-												"speak"(arg0: unknown): RustStringType;
-												"rename"(arg0: unknown, arg1: string): undefined;
-											};
-										} & {
-											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-											readonly [Dyn.COPY_KEY]?: string;
-											readonly [Dyn.PLACED]?: boolean;
-										}, RcType<unknown>>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-									}["call"];
-									let live4 = true;
-									{
-										let unwound10 = false;
-										try {
-											s4 = (dog2: DynType<{
-												"speak"(arg0: unknown): RustStringType;
-												"rename"(arg0: unknown, arg1: string): undefined;
-											} & {
-												readonly Speak: {
+									}, RcType<unknown>>): RustStringType => {
+										{
+											let unwound8 = false;
+											try {
+												const fat9: DynType<{
 													"speak"(arg0: unknown): RustStringType;
 													"rename"(arg0: unknown, arg1: string): undefined;
-												};
-											} & {
-												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-												readonly [Dyn.COPY_KEY]?: string;
-												readonly [Dyn.PLACED]?: boolean;
-											}, RcType<unknown>>): RustStringType => {
-												{
-													let unwound9 = false;
-													try {
-														const fat9: DynType<{
-															"speak"(arg0: unknown): RustStringType;
-															"rename"(arg0: unknown, arg1: string): undefined;
-														} & {
-															readonly Speak: {
-																"speak"(arg0: unknown): RustStringType;
-																"rename"(arg0: unknown, arg1: string): undefined;
-															};
-														} & {
-															readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-															readonly [Dyn.COPY_KEY]?: string;
-															readonly [Dyn.PLACED]?: boolean;
-														}, RcType<unknown>> = dog2;
-														const dyn6: DynType<{
-															"speak"(arg0: unknown): RustStringType;
-															"rename"(arg0: unknown, arg1: string): undefined;
-														} & {
-															readonly Speak: {
-																"speak"(arg0: unknown): RustStringType;
-																"rename"(arg0: unknown, arg1: string): undefined;
-															};
-														} & {
-															readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-															readonly [Dyn.COPY_KEY]?: string;
-															readonly [Dyn.PLACED]?: boolean;
-														}> = deref({
-															data: fat9.data.value,
-															layout: fat9.layout,
-															vtable: fat9.vtable
-														});
-														return dyn6.vtable.speak(dyn6.data);
-													} catch (thrown9) {
-														unwound9 = true;
-														unwinding(thrown9, () => {
-															dropGlue29(dog2);
-														});
-														throw thrown9;
-													} finally {
-														if (!unwound9) {
-															dropGlue29(dog2);
-														}
-													}
-												}
-											};
-											live4 = false;
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
-												if (live4) {
-													dropGlue30(held3);
-												}
-											});
-											throw thrown10;
-										} finally {
-											if (!unwound10) {
-												if (live4) {
-													dropGlue30(held3);
+												} & {
+													readonly Speak: {
+														"speak"(arg0: unknown): RustStringType;
+														"rename"(arg0: unknown, arg1: string): undefined;
+													};
+												} & {
+													readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
+												}, RcType<unknown>> = dog2;
+												const dyn6: DynType<{
+													"speak"(arg0: unknown): RustStringType;
+													"rename"(arg0: unknown, arg1: string): undefined;
+												} & {
+													readonly Speak: {
+														"speak"(arg0: unknown): RustStringType;
+														"rename"(arg0: unknown, arg1: string): undefined;
+													};
+												} & {
+													readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
+												}> = deref({
+													data: fat9.data.value,
+													layout: fat9.layout,
+													vtable: fat9.vtable
+												});
+												return dyn6.vtable.speak(dyn6.data);
+											} catch (thrown8) {
+												unwound8 = true;
+												unwinding(thrown8, () => {
+													dropGlue29(dog2);
+												});
+												throw thrown8;
+											} finally {
+												if (!unwound8) {
+													dropGlue29(dog2);
 												}
 											}
 										}
-									}
-									const args11: [OptionType<RustStringType>] = [Option.map(held3, s4)] satisfies [OptionType<RustStringType>];
+									})] satisfies [OptionType<RustStringType>];
 									const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 									v6 = Fmt.compose(["", "\n"], args12, [{
 										arg: 0,
@@ -9680,7 +9602,7 @@ export function borrowed(): undefined {
 										}
 									};
 									{
-										let unwound12 = false;
+										let unwound10 = false;
 										try {
 											const fat10: DynType<{
 												"speak"(arg0: unknown): RustStringType;
@@ -9833,7 +9755,7 @@ export function borrowed(): undefined {
 												}
 											};
 											{
-												let unwound11 = false;
+												let unwound9 = false;
 												try {
 													let v8!: Arguments;
 													const fat12: DynType<ErasedIteratorRecord<number, number | bigint> & {
@@ -9854,7 +9776,7 @@ export function borrowed(): undefined {
 														layout: fat12.layout,
 														vtable: fat12.vtable
 													});
-													const s5: OptionType<number> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn9), Iter.objectMembers(dyn9.vtable.Iterator)));
+													const s3: OptionType<number> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn9), Iter.objectMembers(dyn9.vtable.Iterator)));
 													const fat13: DynType<ErasedIteratorRecord<number, number | bigint> & {
 														readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 													} & {
@@ -9873,7 +9795,7 @@ export function borrowed(): undefined {
 														layout: fat13.layout,
 														vtable: fat13.vtable
 													});
-													const args15: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [s5, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn10), Iter.objectMembers(dyn10.vtable.Iterator))), (crossed4) => {
+													const args15: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [s3, IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(Dyn.place(dyn10), Iter.objectMembers(dyn10.vtable.Iterator))), (crossed4) => {
 														return IntegerCrossing.wideHybrid(crossed4);
 													}, (crossed5) => {
 														return Option.map(crossed5, (crossed6) => {
@@ -9908,83 +9830,83 @@ export function borrowed(): undefined {
 													}]);
 													print(v8);
 													return;
-												} catch (thrown11) {
-													unwound11 = true;
-													unwinding(thrown11, () => {
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
 														BorrowRefMut.drop(stepping.data);
 													});
-													throw thrown11;
+													throw thrown9;
 												} finally {
-													if (!unwound11) {
+													if (!unwound9) {
 														BorrowRefMut.drop(stepping.data);
 													}
 												}
 											}
-										} catch (thrown12) {
-											unwound12 = true;
-											unwinding(thrown12, () => {
-												dropGlue32(celled);
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
+												dropGlue31(celled);
 											});
-											throw thrown12;
+											throw thrown10;
 										} finally {
-											if (!unwound12) {
-												dropGlue32(celled);
+											if (!unwound10) {
+												dropGlue31(celled);
 											}
 										}
 									}
-								} catch (thrown13) {
-									unwound13 = true;
-									unwinding(thrown13, () => {
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
 										Weak.drop(weak.data);
 									});
-									throw thrown13;
+									throw thrown11;
 								} finally {
-									if (!unwound13) {
+									if (!unwound11) {
 										Weak.drop(weak.data);
 									}
 								}
 							}
-						} catch (thrown14) {
-							unwound14 = true;
-							unwinding(thrown14, () => {
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
 								if (live2) {
 									Weak.drop(downgraded);
 								}
 							});
-							throw thrown14;
+							throw thrown12;
 						} finally {
-							if (!unwound14) {
+							if (!unwound12) {
 								if (live2) {
 									Weak.drop(downgraded);
 								}
 							}
 						}
 					}
-				} catch (thrown15) {
-					unwound15 = true;
-					unwinding(thrown15, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						if (live) {
-							dropGlue31(counted);
+							dropGlue30(counted);
 						}
 					});
-					throw thrown15;
+					throw thrown13;
 				} finally {
-					if (!unwound15) {
+					if (!unwound13) {
 						if (live) {
-							dropGlue31(counted);
+							dropGlue30(counted);
 						}
 					}
 				}
 			}
-		} catch (thrown16) {
-			unwound16 = true;
-			unwinding(thrown16, () => {
-				dropGlue33(cell2);
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
+				dropGlue32(cell2);
 			});
-			throw thrown16;
+			throw thrown14;
 		} finally {
-			if (!unwound16) {
-				dropGlue33(cell2);
+			if (!unwound14) {
+				dropGlue32(cell2);
 			}
 		}
 	}
@@ -10069,7 +9991,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:135267", Island.of<Dog>({
+Island.registerObject("[crate]:136331", Island.of<Dog>({
 	encode: (writer, value2) => {
 		Island.text.encode(writer, value2.name);
 		Island.u8.encode(writer, value2.barks);
@@ -10086,7 +10008,7 @@ Island.registerObject("[crate]:135267", Island.of<Dog>({
 		...vt2,
 		Speak: vt2,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:135267"
+		[Dyn.COPY_KEY]: "[crate]:136331"
 	};
 }, {
 	size: 24,
@@ -10104,7 +10026,7 @@ Island.registerObject("[crate]:135267", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:135391", Island.of<Dog>({
+Island.registerObject("[crate]:136455", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -10121,7 +10043,7 @@ Island.registerObject("[crate]:135391", Island.of<Dog>({
 		...vt,
 		Speak: vt,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:135391"
+		[Dyn.COPY_KEY]: "[crate]:136455"
 	};
 }, {
 	size: 24,
@@ -10139,7 +10061,7 @@ Island.registerObject("[crate]:135391", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:135623", Island.of<Dog>({
+Island.registerObject("[crate]:136687", Island.of<Dog>({
 	encode: (writer2, value2) => {
 		Island.text.encode(writer2, value2.name);
 		Island.u8.encode(writer2, value2.barks);
@@ -10156,7 +10078,7 @@ Island.registerObject("[crate]:135623", Island.of<Dog>({
 		...vt3,
 		Speak: vt3,
 		[Dyn.DROP_GLUE]: dropGlue10,
-		[Dyn.COPY_KEY]: "[crate]:135623"
+		[Dyn.COPY_KEY]: "[crate]:136687"
 	};
 }, {
 	size: 24,
@@ -10174,20 +10096,20 @@ Island.registerObject("[crate]:135623", Island.of<Dog>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const closureOf$[crate]_135838 = (): {
+const closureOf$[crate]_136902 = (): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:135838", [], (value2: number): boolean => {
+	return Island.closureMade("[crate]:136902", [], (value2: number): boolean => {
 		return U8.rem(value2, 2, panicSite23) === 1;
 	});
 };
-Island.registerClosure("[crate]:135838", Island.of<[]>({
+Island.registerClosure("[crate]:136902", Island.of<[]>({
 	encode: (writer, value3) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_135838);
-Island.registerObject("[crate]:135849", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
+}), closureOf$[crate]_136902);
+Island.registerObject("[crate]:136913", Island.steppedIter(Island.items(Island.u8, void 0, void 0, [Island.filtered(Island.items(Island.u8, void 0, void 0, []), Island.functionValue<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"]>(), void 0)])) as Wire<FilterIter<number>>, () => {
 	const vt2 = {
@@ -10207,7 +10129,7 @@ Island.registerObject("[crate]:135849", Island.steppedIter(Island.items(Island.u
 	return {
 		...vt2,
 		Iterator: vt2,
-		[Dyn.COPY_KEY]: "[crate]:135849"
+		[Dyn.COPY_KEY]: "[crate]:136913"
 	};
 }, {
 	size: 2,
@@ -10219,7 +10141,7 @@ Island.registerObject("[crate]:135849", Island.steppedIter(Island.items(Island.u
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:136067", Island.of<Dog>({
+Island.registerObject("[crate]:137131", Island.of<Dog>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value.name);
 		Island.u8.encode(writer, value.barks);
@@ -10235,7 +10157,7 @@ Island.registerObject("[crate]:136067", Island.of<Dog>({
 	return {
 		...vt2,
 		Speak: vt2,
-		[Dyn.COPY_KEY]: "[crate]:136067"
+		[Dyn.COPY_KEY]: "[crate]:137131"
 	};
 }, {
 	size: 24,

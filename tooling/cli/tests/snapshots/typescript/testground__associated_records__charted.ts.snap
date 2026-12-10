@@ -530,6 +530,9 @@ export function charted<P>(charts: HashMapType<number, P, RandomStateType>[] | S
 	v = RustString.format(v2);
 	return v;
 }
+export interface FiledTypes {
+	readonly A0: unknown;
+}
 export type FiledRecord<
 	Self,
 	Associated0
@@ -2864,19 +2867,10 @@ export const impl3 = {
 			"assertReceiverIsTotalEq"?(value: [V, number]): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2, dictionary3, dictionary4, {
-				...dictionary5,
-				isEq: true
-			}, impl1<V>(dictionary1), required0),
-			Debug: impl1<V>(dictionary1)
-		};
+		return impl2<V>(dictionary1, dictionary2, dictionary3, dictionary4, {
+			...dictionary5,
+			isEq: true
+		}, impl1<V>(dictionary1), required0);
 	}
 };

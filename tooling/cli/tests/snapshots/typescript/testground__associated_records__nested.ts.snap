@@ -342,6 +342,9 @@ export function spill<P>(self: Plain, rows: P[][], part2: P, dictionary1: {
 		}
 	}
 }
+export interface SortedTypes {
+	readonly A0: unknown;
+}
 export type SortedRecord<
 	Self,
 	Associated0
@@ -2244,16 +2247,7 @@ export const impl4 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0),
-			Debug: impl2<V>(dictionary1)
-		};
+		return impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0);
 	}
 };

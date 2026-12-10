@@ -1258,13 +1258,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v19);
-	loop: for (const item of [
+	const items: number[] = [
 		-2147483648,
 		-3,
 		1,
 		9
-	] satisfies number[]) {
-		const value2: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value2: number = items[i] as number;
 		let v20!: Arguments;
 		const args39: [OptionType<OptionType<number>>, number] = [Option.map(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;

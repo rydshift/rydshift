@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -228,10 +228,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> = { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value_4 = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {
@@ -289,10 +288,9 @@ extension crate {
                         let cloned_1: crate.kit.Loud = try crate.kit.impl0.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make_1(cloned_1)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, ()> = { () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, ()> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, ()> in
                         return make_1(capture_3)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value_7 = make_1(capture_2)
                 if RydshiftMirror.Live.holds(live_capture_2) {
@@ -342,10 +340,9 @@ extension crate {
                         let cloned_2: crate.kit.Loud = try crate.kit.impl0.clone(capture_5, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make_2(cloned_2)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, ()> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, ()> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, ()> in
                         return make_2(capture_5)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value_12 = make_2(capture_4)
                 if RydshiftMirror.Live.holds(live_capture_4) {
@@ -475,10 +472,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> = { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {
@@ -529,10 +525,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, Swift.Never> = { () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, Swift.Never> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.thread_exit.Watcher, Swift.Never> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {
@@ -582,10 +577,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, Swift.Never> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, Swift.Never> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.thread_exit.Watcher>, Swift.Never> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {

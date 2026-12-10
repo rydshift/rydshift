@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Str, Fmt, Closure, print, Vec, Mem, Cmp, some, panicArguments, unwinding, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Str, Fmt, Closure, print, Vec, Mem, Cmp, some, panicArguments, unwinding, Tuple, fieldRef, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, FmtErrorType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, Brittle, impl10, clone2, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -704,7 +704,7 @@ export function choices(): undefined {
 		s18
 	] satisfies Ranked[];
 	{
-		let unwound44 = false;
+		let unwound43 = false;
 		try {
 			let v7!: Arguments;
 			const args13: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(clamped), (value: Ranked): string => {
@@ -857,7 +857,7 @@ export function choices(): undefined {
 			}
 			const by: Ranked = v9;
 			{
-				let unwound43 = false;
+				let unwound42 = false;
 				try {
 					let v10!: Arguments;
 					const args15: [string] = [by.held.name] satisfies [string];
@@ -993,7 +993,7 @@ export function choices(): undefined {
 					}
 					const by2: Ranked = v12;
 					{
-						let unwound42 = false;
+						let unwound41 = false;
 						try {
 							let v13!: Arguments;
 							const args17: [string] = [by2.held.name] satisfies [string];
@@ -1129,7 +1129,7 @@ export function choices(): undefined {
 							}
 							const keyed: Ranked = v15;
 							{
-								let unwound41 = false;
+								let unwound40 = false;
 								try {
 									let v16!: Arguments;
 									const args19: [string] = [keyed.held.name] satisfies [string];
@@ -1265,7 +1265,7 @@ export function choices(): undefined {
 									}
 									const keyed2: Ranked = v18;
 									{
-										let unwound40 = false;
+										let unwound39 = false;
 										try {
 											let v19!: Arguments;
 											const args21: [string] = [keyed2.held.name] satisfies [string];
@@ -1282,72 +1282,50 @@ export function choices(): undefined {
 												debugHex: null
 											}]);
 											print(v19);
-											const held24: Ranked = quiet("keyed by value low", 1);
-											let s32!: Ranked;
-											let s33!: {
+											const held23: Ranked = quiet("keyed by value low", 1);
+											let s31!: Ranked;
+											let s32!: {
 												"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): Ranked;
 											}["call"];
-											let live28 = true;
+											let live27 = true;
 											{
-												let unwound38 = false;
+												let unwound37 = false;
 												try {
-													const held23: Ranked = quiet("keyed by value high", 2);
-													let s31!: {
-														"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): Ranked;
-													}["call"];
-													let live27 = true;
-													{
-														let unwound37 = false;
-														try {
-															s31 = (value4: Ranked): Ranked => {
-																const c: boolean = value4.rank === 1;
-																let v22!: string;
-																if (c) {
-																	v22 = "key one";
-																} else {
-																	v22 = "key two";
-																}
-																return quiet(v22, value4.rank);
-															};
-															live27 = false;
-														} catch (thrown37) {
-															unwound37 = true;
-															unwinding(thrown37, () => {
-																if (live27) {
-																	dropGlue0(held23);
-																}
-															});
-															throw thrown37;
-														} finally {
-															if (!unwound37) {
-																if (live27) {
-																	dropGlue0(held23);
-																}
-															}
+													s31 = quiet("keyed by value high", 2);
+													s32 = (value4: Ranked): Ranked => {
+														const c: boolean = value4.rank === 1;
+														let v22!: string;
+														if (c) {
+															let v20!: string;
+															v20 = "key one";
+															v22 = v20;
+														} else {
+															let v21!: string;
+															v21 = "key two";
+															v22 = v21;
 														}
-													}
-													s32 = held23;
-													s33 = s31;
-													live28 = false;
-												} catch (thrown38) {
-													unwound38 = true;
-													unwinding(thrown38, () => {
-														if (live28) {
-															dropGlue0(held24);
+														return quiet(v22, value4.rank);
+													};
+													live27 = false;
+												} catch (thrown37) {
+													unwound37 = true;
+													unwinding(thrown37, () => {
+														if (live27) {
+															dropGlue0(held23);
 														}
 													});
-													throw thrown38;
+													throw thrown37;
 												} finally {
-													if (!unwound38) {
-														if (live28) {
-															dropGlue0(held24);
+													if (!unwound37) {
+														if (live27) {
+															dropGlue0(held23);
 														}
 													}
 												}
 											}
-											const keyed3: Ranked = Cmp.maxByKey(held24, s32, s33, impl3, dropGlue0, dropGlue0);
+											const keyed3: Ranked = Cmp.maxByKey(held23, s31, s32, impl3, dropGlue0, dropGlue0);
 											{
-												let unwound39 = false;
+												let unwound38 = false;
 												try {
 													let v23!: Arguments;
 													const args23: [string] = [keyed3.held.name] satisfies [string];
@@ -1365,74 +1343,74 @@ export function choices(): undefined {
 													}]);
 													print(v23);
 													return;
-												} catch (thrown39) {
-													unwound39 = true;
-													unwinding(thrown39, () => {
+												} catch (thrown38) {
+													unwound38 = true;
+													unwinding(thrown38, () => {
 														dropGlue0(keyed3);
 													});
-													throw thrown39;
+													throw thrown38;
 												} finally {
-													if (!unwound39) {
+													if (!unwound38) {
 														dropGlue0(keyed3);
 													}
 												}
 											}
-										} catch (thrown40) {
-											unwound40 = true;
-											unwinding(thrown40, () => {
+										} catch (thrown39) {
+											unwound39 = true;
+											unwinding(thrown39, () => {
 												dropGlue0(keyed2);
 											});
-											throw thrown40;
+											throw thrown39;
 										} finally {
-											if (!unwound40) {
+											if (!unwound39) {
 												dropGlue0(keyed2);
 											}
 										}
 									}
-								} catch (thrown41) {
-									unwound41 = true;
-									unwinding(thrown41, () => {
+								} catch (thrown40) {
+									unwound40 = true;
+									unwinding(thrown40, () => {
 										dropGlue0(keyed);
 									});
-									throw thrown41;
+									throw thrown40;
 								} finally {
-									if (!unwound41) {
+									if (!unwound40) {
 										dropGlue0(keyed);
 									}
 								}
 							}
-						} catch (thrown42) {
-							unwound42 = true;
-							unwinding(thrown42, () => {
+						} catch (thrown41) {
+							unwound41 = true;
+							unwinding(thrown41, () => {
 								dropGlue0(by2);
 							});
-							throw thrown42;
+							throw thrown41;
 						} finally {
-							if (!unwound42) {
+							if (!unwound41) {
 								dropGlue0(by2);
 							}
 						}
 					}
-				} catch (thrown43) {
-					unwound43 = true;
-					unwinding(thrown43, () => {
+				} catch (thrown42) {
+					unwound42 = true;
+					unwinding(thrown42, () => {
 						dropGlue0(by);
 					});
-					throw thrown43;
+					throw thrown42;
 				} finally {
-					if (!unwound43) {
+					if (!unwound42) {
 						dropGlue0(by);
 					}
 				}
 			}
-		} catch (thrown44) {
-			unwound44 = true;
-			unwinding(thrown44, () => {
+		} catch (thrown43) {
+			unwound43 = true;
+			unwinding(thrown43, () => {
 				dropGlue3(clamped);
 			});
-			throw thrown44;
+			throw thrown43;
 		} finally {
-			if (!unwound44) {
+			if (!unwound43) {
 				dropGlue3(clamped);
 			}
 		}
@@ -1586,12 +1564,7 @@ export function replacements(): undefined {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((held2: Ref<[number, number]>): Ref<number> => {
 									let v5!: Ref<number>;
-									const place: [number, number] = held2.v;
-									v5 = ref(() => {
-										return place[1];
-									}, (value4: number) => {
-										place[1] = value4;
-									});
+									v5 = fieldRef(held2.v, 1);
 									return v5;
 								}, (): void => {
 									if (owned2) {

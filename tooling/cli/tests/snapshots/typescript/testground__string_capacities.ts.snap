@@ -404,10 +404,7 @@ export function gathered(): undefined {
 		"bc",
 		"def"
 	] satisfies string[], void 0, "positional"));
-	const repeat: string = "a";
-	const manyStrs: RustStringType = RustString.collectStrs(Vec.intoIter<string>(Array.from({ length: 10 }, () => {
-		return repeat;
-	}), void 0, "positional"));
+	const manyStrs: RustStringType = RustString.collectStrs(Vec.intoIter<string>(Array<string>(10).fill("a"), void 0, "positional"));
 	const strings: RustStringType = RustString.collectStrings(Vec.intoIter<RustStringType>([RustString.withCapacity(20), RustString.from("abc")] satisfies RustStringType[]));
 	let smallStrings: RustStringType[] = Vec.made([RustString.new()] satisfies RustStringType[], {
 		size: 24,
@@ -452,16 +449,12 @@ export function gathered(): undefined {
 	}]);
 	print(v);
 	let text: RustStringType = RustString.new();
-	const s: Ref<RustStringType> = ref(() => {
+	const extended: Ref<RustStringType> = ref(() => {
 		return text;
 	}, (value: RustStringType) => {
 		text = value;
 	});
-	const repeat2: string = "a";
-	const extended: Ref<RustStringType> = s;
-	RustString.extendChars(extended, Array.from({ length: 20 }, () => {
-		return repeat2;
-	}));
+	RustString.extendChars(extended, Array<string>(20).fill("a"));
 	let filtered: RustStringType = RustString.new();
 	const extended2: Ref<RustStringType> = ref(() => {
 		return filtered;

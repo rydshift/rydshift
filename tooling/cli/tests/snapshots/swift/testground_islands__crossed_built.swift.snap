@@ -31,10 +31,9 @@ extension crate {
         public static func Failure_Message(_ field0: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_built.Failure {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.string.encode(field0, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_2171()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: crate.crossed_built.Failure = try crate.crossed_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -44,10 +43,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.string.encode(field0, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(field1, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_2172()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: crate.crossed_built.Failure = try crate.crossed_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -55,20 +53,18 @@ extension crate {
 
         public static func Failure_Missing() throws(RydshiftMirror.Panic) -> crate.crossed_built.Failure {
             let writer = RydshiftMirror.Island.begin()
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_2173()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: crate.crossed_built.Failure = try crate.crossed_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
                 rydshift_lib_testground_islands_island_1031()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            })
         }
     }
 }
@@ -145,10 +141,9 @@ extension crate.crossed_built.Failure {
     public static func describe(_ this: crate.crossed_built.Failure) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
         var writer = RydshiftMirror.Island.begin()
         try crate.crossed_built.Failure._islandCodec().encode(this, &writer)
-        let called_closure_0: () -> () = { () -> () in
+        var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
             rydshift_lib_testground_islands_island_1029()
-        }
-        var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+        })
         let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
         try reader.finish()
         return value

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, ok, panicLiteral, Result, Unit, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, ParseFloatErrorType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/floats.rs", 211, 46);
 const panicSite1 = Location.at("tooling/testground/src/floats.rs", 211, 58);
@@ -144,7 +144,7 @@ export function bits(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$[crate]_106181, {
+	Vec.sortBy(values, pointed$[crate]_107264, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -466,7 +466,7 @@ export function parsing(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop: for (const item of [
+	const items: string[] = [
 		"3.4028236e38",
 		"3.4028235e38",
 		"1e-46",
@@ -478,8 +478,10 @@ export function parsing(): undefined {
 		" 1",
 		"+.5",
 		"5."
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let v4!: Arguments;
 		const args7: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(text), text] satisfies [ResultType<number, ParseFloatErrorType>, string];
 		const args8: Argument[] = [Fmt.arg(args7[1], Str.Debug.fmt), Fmt.arg(args7[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];
@@ -2068,8 +2070,9 @@ export function ties(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop: for (const item of values) {
-		const value: number = item;
+	const len = values.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = values[i] as number;
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(F64.Display).fmt), Fmt.arg(args[0], F64.LowerExp.fmt)] satisfies Argument[];
@@ -2191,8 +2194,9 @@ export function ties(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop2: for (const item2 of singles) {
-		const value2: number = item2;
+	const len2 = singles.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: number = singles[i2] as number;
 		let v2!: Arguments;
 		const args3: [number] = [value2] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(F32.Display).fmt), Fmt.arg(args3[0], F32.LowerExp.fmt)] satisfies Argument[];
@@ -2634,8 +2638,8 @@ export function single(): undefined {
 	]);
 	print(v2);
 	let total: number = 0;
-	loop: for (const item of Range.new<number>(0, 10)) {
-		const _: number = item;
+	loop: for (let i = 0; i < 10; i = i + 1) {
+		const _: number = i;
 		total = Math.fround(total + tenth);
 	}
 	let v3!: Arguments;
@@ -3340,9 +3344,9 @@ export const impl1 = {
 		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
 	}
 };
-const pointed$[crate]_106181: {
+const pointed$[crate]_107264: {
 	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:106181", pointed$[crate]_106181);
+Island.registerValue("[crate]:107264", pointed$[crate]_107264);

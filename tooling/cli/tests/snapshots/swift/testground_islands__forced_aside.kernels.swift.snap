@@ -7,24 +7,20 @@ import RydshiftIsland_testground_islands
 extension crate.forced_aside {
     public enum kernels {
         public static func dot(_ left: Swift.ArraySlice<Swift.Double>, _ right: Swift.ArraySlice<Swift.Double>) throws(RydshiftMirror.Panic) -> Swift.Double {
-            let called_closure_0: () -> Swift.Double = { () -> Swift.Double in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.Double>>, Swift.UInt) -> Swift.Double = { (start: Swift.Optional<Swift.UnsafePointer<Swift.Double>>, length: Swift.UInt) -> Swift.Double in
-                    let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.Double>>, Swift.UInt) -> Swift.Double = { (start_1: Swift.Optional<Swift.UnsafePointer<Swift.Double>>, length_1: Swift.UInt) -> Swift.Double in
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Double in
+                return RydshiftMirror.Island.lendSlice(left, { (start: Swift.Optional<Swift.UnsafePointer<Swift.Double>>, length: Swift.UInt) -> Swift.Double in
+                    return RydshiftMirror.Island.lendSlice(right, { (start_1: Swift.Optional<Swift.UnsafePointer<Swift.Double>>, length_1: Swift.UInt) -> Swift.Double in
                         return rydshift_lib_testground_islands_island_1717(start, length, start_1, length_1)
-                    }
-                    return RydshiftMirror.Island.lendSlice(right, called_closure_0)
-                }
-                return RydshiftMirror.Island.lendSlice(left, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+                    })
+                })
+            })
         }
 
         public static func scale(_ values: inout RydshiftMirror.MutSlice<Swift.Double>, _ by: Swift.Double) throws(RydshiftMirror.Panic) -> () {
             try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
-                let called_closure_0: (Swift.Optional<Swift.UnsafeMutablePointer<Swift.Double>>, Swift.UInt) -> () = { (start: Swift.Optional<Swift.UnsafeMutablePointer<Swift.Double>>, length: Swift.UInt) -> () in
+                RydshiftMirror.Island.lendMutSlice(values, { (start: Swift.Optional<Swift.UnsafeMutablePointer<Swift.Double>>, length: Swift.UInt) -> () in
                     rydshift_lib_testground_islands_island_1718(start, length, by)
-                }
-                RydshiftMirror.Island.lendMutSlice(values, called_closure_0)
+                })
             })
         }
     }

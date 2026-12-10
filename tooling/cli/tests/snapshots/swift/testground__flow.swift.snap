@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -93,16 +93,16 @@ extension crate {
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = limit
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
-                block_1: while let current_1: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(current_1, value_1)
-                    if current_1 < (2 as Swift.Int32) {
-                        continue block_1
+                if value < value_1 {
+                    block_1: for current_1: Swift.Int32 in value ..< value_1 {
+                        if current_1 < (2 as Swift.Int32) {
+                            continue block_1
+                        }
+                        if current_1 > (5 as Swift.Int32) {
+                            break block_1
+                        }
+                        try fors.push(current_1)
                     }
-                    if current_1 > (5 as Swift.Int32) {
-                        break block_1
-                    }
-                    try fors.push(current_1)
                 }
             }
             let loops: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
@@ -128,24 +128,24 @@ extension crate {
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = (4 as Swift.Int32)
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
-                block: while let row: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(row, value_1)
-                    let value_2 = (0 as Swift.Int32)
-                    let value_3 = (4 as Swift.Int32)
-                    var next_1: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_2, value_3)
-                    block_1: while let column: Swift.Int32 = next_1 {
-                        next_1 = RydshiftMirror.Integer<Swift.Int32>.rangeNext(column, value_3)
-                        if column == (1 as Swift.Int32) {
-                            continue block_1
+                if value < value_1 {
+                    block: for row: Swift.Int32 in value ..< value_1 {
+                        let value_2 = (0 as Swift.Int32)
+                        let value_3 = (4 as Swift.Int32)
+                        if value_2 < value_3 {
+                            block_1: for column: Swift.Int32 in value_2 ..< value_3 {
+                                if column == (1 as Swift.Int32) {
+                                    continue block_1
+                                }
+                                if column == (3 as Swift.Int32) {
+                                    continue block
+                                }
+                                if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "tooling/testground/src/flow.rs", line: (113 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
+                                    break block
+                                }
+                                try fors.push((row, column))
+                            }
                         }
-                        if column == (3 as Swift.Int32) {
-                            continue block
-                        }
-                        if (try RydshiftMirror.Integer<Swift.Int32>.add(row, column, at: RydshiftMirror.Location(file: "tooling/testground/src/flow.rs", line: (113 as Swift.UInt32), column: (16 as Swift.UInt32)))) >= stop {
-                            break block
-                        }
-                        try fors.push((row, column))
                     }
                 }
             }
@@ -190,18 +190,18 @@ extension crate {
             do {
                 let value_4 = (0 as Swift.Int32)
                 let value_5 = stop
-                var next_2: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_4, value_5)
-                block_6: while let row_3: Swift.Int32 = next_2 {
-                    next_2 = RydshiftMirror.Integer<Swift.Int32>.rangeNext(row_3, value_5)
-                    let value_6 = (0 as Swift.Int32)
-                    let value_7 = (3 as Swift.Int32)
-                    var next_3: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_6, value_7)
-                    block_7: while let column_3: Swift.Int32 = next_3 {
-                        next_3 = RydshiftMirror.Integer<Swift.Int32>.rangeNext(column_3, value_7)
-                        if column_3 == (1 as Swift.Int32) {
-                            continue block_6
+                if value_4 < value_5 {
+                    block_6: for row_3: Swift.Int32 in value_4 ..< value_5 {
+                        let value_6 = (0 as Swift.Int32)
+                        let value_7 = (3 as Swift.Int32)
+                        if value_6 < value_7 {
+                            block_7: for column_3: Swift.Int32 in value_6 ..< value_7 {
+                                if column_3 == (1 as Swift.Int32) {
+                                    continue block_6
+                                }
+                                try continued.push((row_3, column_3))
+                            }
                         }
-                        try continued.push((row_3, column_3))
                     }
                 }
             }
@@ -212,11 +212,11 @@ extension crate {
             block: while true {
                 let value = (0 as Swift.Int32)
                 let value_1 = (10 as Swift.Int32)
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
-                block_1: while let value_2: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(value_2, value_1)
-                    if value_2 >= limit {
-                        return try RydshiftMirror.Integer<Swift.Int32>.mul(value_2, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/flow.rs", line: (164 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                if value < value_1 {
+                    block_1: for value_2: Swift.Int32 in value ..< value_1 {
+                        if value_2 >= limit {
+                            return try RydshiftMirror.Integer<Swift.Int32>.mul(value_2, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/flow.rs", line: (164 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                        }
                     }
                 }
             }

@@ -15,10 +15,19 @@ function dropGlue0<
 		}
 	});
 }
+export interface WriterNested {
+	readonly N0: SequenceWriterTypes;
+}
+export interface WriterTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly N: WriterNested;
+}
 export type WriterRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self): Associated1;
 	readonly error_0: {
@@ -45,11 +54,13 @@ export type WriterRecord<
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type WriterObjectRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self): Associated1;
 	readonly error_0: {
@@ -76,7 +87,11 @@ export type WriterObjectRecord<
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
+export interface SequenceWriterTypes {
+	readonly A0: unknown;
+}
 export type SequenceWriterRecord<
 	Self,
 	Associated0
@@ -101,6 +116,9 @@ export type SequenceWriterObjectRecord<
 	};
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface CountingTypes {
+	readonly A0: unknown;
+}
 export type CountingRecord<
 	Self,
 	Associated0
@@ -201,8 +219,9 @@ export function element(self: TextSequence, value: number): ResultType<undefined
 export function written<
 	Writing,
 	Associated0 = unknown,
-	Associated1 = unknown
->(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): ResultType<undefined, Associated0> {
+	Associated1 = unknown,
+	Nested0 extends WriterNested = WriterNested
+>(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1, Nested0>, drop0?: (value: Writing) => void): ResultType<undefined, Associated0> {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -348,7 +367,7 @@ export function counts<
 }
 export function chainedEqualities(): undefined {
 	let v!: Arguments;
-	const args: [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>] = [written<Text, RustStringType, TextSequence>({} satisfies Text, [1, 2] satisfies number[], impl0), written<Text, RustStringType, TextSequence>({} satisfies Text, [5, 13] satisfies number[], impl0)] satisfies [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>];
+	const args: [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>] = [written<Text, RustStringType, TextSequence, impl0Types["N"]>({} satisfies Text, [1, 2] satisfies number[], impl0), written<Text, RustStringType, TextSequence, impl0Types["N"]>({} satisfies Text, [5, 13] satisfies number[], impl0)] satisfies [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, RustString.Debug).fmt), Fmt.arg(args[1], Result.Debug(Unit.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -377,7 +396,7 @@ export function chainedEqualities(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number[]] = [counts<Countdown, number>({ 0: 3 } satisfies Countdown, impl3(impl2), {
+	const args3: [number[]] = [counts<Countdown, number>({ 0: 3 } satisfies Countdown, impl3, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -408,7 +427,43 @@ export const impl1 = {
 	},
 	error_0: RustString.Debug
 };
-export const impl0 = {
+export interface impl0Types extends WriterTypes {
+	readonly A0: RustStringType;
+	readonly A1: TextSequence;
+	readonly N: {
+		readonly N0: {
+			readonly A0: RustStringType;
+		};
+	};
+}
+export const impl0: {
+	"begin"(arg0: Text): TextSequence;
+	readonly error_0: {
+		"fmt"(value: RustStringType, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly sequence_0: DynBound<TextSequence, {
+		"element"(arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, RustStringType>;
+		readonly error_0: {
+			"fmt"(value: RustStringType, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: RustStringType) => void) | undefined;
+	}, {
+		"element"(arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, RustStringType>;
+		readonly error_0: {
+			"fmt"(value: RustStringType, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Error_drop?: ((value: RustStringType) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: RustStringType) => void) | undefined;
+	readonly Sequence_drop?: ((value: TextSequence) => void) | undefined;
+	readonly "#nested"?: impl0Types["N"] | undefined;
+} = {
 	begin: (arg0: Text): TextSequence => {
 		return begin(arg0);
 	},
@@ -418,60 +473,7 @@ export const impl0 = {
 export const impl2 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export function impl3(supertrait0: {
-	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-	readonly count_0: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Count_drop?: ((value: number) => void) | undefined;
-} {
-	const record = {
-		count_0: U8.Debug,
-		Iterator: supertrait0
-	};
-	return record;
-}
+export const impl3 = {
+	count_0: U8.Debug,
+	Iterator: impl2
+};

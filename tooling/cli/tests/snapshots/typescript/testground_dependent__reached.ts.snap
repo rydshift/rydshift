@@ -4,13 +4,13 @@ source: tooling/cli/tests/generated.rs
 import "./testground_dependent.std-locations.ts";
 import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, FutureType, ContextType, PollType, SortLayout, ArrayIter, TextIter, MapIter, LocationType } from "@rydshift/mirror";
+import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
 import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { Either as Either2 } from "./deps/either-2.0.0-[crate]/index.ts";
-import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
-import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { GREETING, drop, shout, untrackedNameOf, largest, ranked, byKey, Peeking, impl2 as impl2_3, next, doubledFuture, checkedDivide, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/shapes.ts";
 import { impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, eq as eq2, impl8 as impl8_2, impl9 as impl9_2, add, impl12, from, next as next2 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
+import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { impl0 as impl0_2, describe as describe4, describeAll, loudPair, callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity, opaquePairIdentity, impl1 as impl1_3, impl2 as impl2_2, boxedNamed, baseGreeting, impl0_2 as impl0_2_2, processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
@@ -165,16 +165,16 @@ function dropGlue12(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue13(value: [number, {
+function dropGlue14(value: [number, {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]]): void {
 	Closure.drop(value[1]);
 }
-function dropGlue14(value: [number, {
+function dropGlue13(value: [number, {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]][]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue13(element);
+		dropGlue14(element);
 	});
 }
 export type Local = {
@@ -270,63 +270,37 @@ export function rankedMarked<T>(items: T[], dictionary1: {
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, string][] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: ArrayIter<T> = Vec.intoIter<T>(items, drop0);
-			let s!: {
-				"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): [T, string];
-			}["call"];
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (item: T): [T, string] => {
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								live2 = false;
-								return [item, "x"] satisfies [T, string];
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(item);
-										}
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(item);
-										}
-									}
+			return ranked<[T, string]>(Iter.collectVec(Iter.map(Vec.intoIter<T>(items, drop0), (item: T): [T, string] => {
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						live2 = false;
+						return [item, "x"] satisfies [T, string];
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(item);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(item);
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							Iter.drop(held);
-						}
 					}
 				}
-			}
-			return ranked<[T, string]>(Iter.collectVec(Iter.map(held, s), (value: [T, string]): void => {
+			}), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
 			}, Layouts.tuple([layout0, {
 				size: 4,
@@ -370,16 +344,16 @@ export function rankedMarked<T>(items: T[], dictionary1: {
 			}]), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
 			});
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue1(items, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue1(items, drop0);
 				}
@@ -608,12 +582,10 @@ export function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 	}]));
 	let live2 = true;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			live2 = false;
-			const held2: ArrayIter<[T, {
-				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"]]> = Vec.intoIter<[T, {
+			return Iter.collectVec(Iter.map(Vec.intoIter<[T, {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]]>(byKey<T>(callbacks, dictionary1, dictionary2, {
 				...dictionary3,
@@ -622,167 +594,139 @@ export function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]]): void => {
 				dropGlue7(value, drop0);
-			});
-			let s3!: {
-				"call"(arg0: [T, {
+			}), (parameter2: [T, {
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]]): [T, number] => {
+				let moved = false;
+				let moved2 = false;
+				moved = true;
+				moved2 = true;
+				let key2!: T;
+				let live3 = false;
+				let callback2!: {
 					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"]], caller0?: LocationType, traitCaller?: LocationType): [T, number];
-			}["call"];
-			let live5 = true;
-			{
-				let unwound5 = false;
-				try {
-					s3 = (parameter2: [T, {
-						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"]]): [T, number] => {
-						let moved = false;
-						let moved2 = false;
-						moved = true;
-						moved2 = true;
-						let key2!: T;
-						let live3 = false;
-						let callback2!: {
-							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						const patternValue2 = parameter2;
-						true && (key2 = patternValue2[0], live3 = true, true) && (callback2 = patternValue2[1], true);
+				}["call"];
+				const patternValue2 = parameter2;
+				true && (key2 = patternValue2[0], live3 = true, true) && (callback2 = patternValue2[1], true);
+				{
+					let unwound4 = false;
+					try {
 						{
-							let unwound4 = false;
+							let unwound3 = false;
 							try {
+								live3 = false;
+								const held: T = key2;
+								let s2!: number;
+								let live4 = true;
 								{
-									let unwound3 = false;
+									let unwound2 = false;
 									try {
-										live3 = false;
-										const held: T = key2;
-										let s2!: number;
-										let live4 = true;
-										{
-											let unwound2 = false;
-											try {
-												s2 = callback2(Location.stdAt(stdSite0), Location.stdAt(stdSite0));
-												live4 = false;
-											} catch (thrown2) {
-												unwound2 = true;
-												unwinding(thrown2, () => {
-													if (live4) {
-														if (drop0 !== void 0) {
-															drop0(held);
-														}
-													}
-												});
-												throw thrown2;
-											} finally {
-												if (!unwound2) {
-													if (live4) {
-														if (drop0 !== void 0) {
-															drop0(held);
-														}
-													}
+										s2 = callback2(Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+										live4 = false;
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(held);
 												}
-											}
-										}
-										return [held, s2] satisfies [T, number];
-									} catch (thrown3) {
-										unwound3 = true;
-										unwinding(thrown3, () => {
-											let failure2!: unknown;
-											try {
-												Closure.drop(callback2);
-											} catch (error3) {
-												failure2 = continued(failure2, error3);
-											}
-											try {
-												if (live3) {
-													if (drop0 !== void 0) {
-														drop0(key2);
-													}
-												}
-											} catch (error4) {
-												failure2 = continued(failure2, error4);
-											}
-											if (failure2 !== void 0) {
-												throw continueUnwinding(failure2);
 											}
 										});
-										throw thrown3;
+										throw thrown2;
 									} finally {
-										if (!unwound3) {
-											let failure2!: unknown;
-											try {
-												Closure.drop(callback2);
-											} catch (error3) {
-												failure2 = continued(failure2, error3);
-											}
-											try {
-												if (live3) {
-													if (drop0 !== void 0) {
-														drop0(key2);
-													}
+										if (!unwound2) {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(held);
 												}
-											} catch (error4) {
-												failure2 = continued(failure2, error4);
-											}
-											if (failure2 !== void 0) {
-												throw continueUnwinding(failure2);
 											}
 										}
 									}
 								}
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
-									{
-										if (!moved) {
-											{
-												const dropped2 = parameter2[0];
-												if (drop0 !== void 0) {
-													drop0(dropped2);
-												}
+								return [held, s2] satisfies [T, number];
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									let failure2!: unknown;
+									try {
+										Closure.drop(callback2);
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
+									}
+									try {
+										if (live3) {
+											if (drop0 !== void 0) {
+												drop0(key2);
 											}
 										}
-										if (!moved2) {
-											Closure.drop(parameter2[1]);
-										}
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
+									}
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
 									}
 								});
-								throw thrown4;
+								throw thrown3;
 							} finally {
-								if (!unwound4) {
-									{
-										if (!moved) {
-											{
-												const dropped2 = parameter2[0];
-												if (drop0 !== void 0) {
-													drop0(dropped2);
-												}
+								if (!unwound3) {
+									let failure2!: unknown;
+									try {
+										Closure.drop(callback2);
+									} catch (error3) {
+										failure2 = continued(failure2, error3);
+									}
+									try {
+										if (live3) {
+											if (drop0 !== void 0) {
+												drop0(key2);
 											}
 										}
-										if (!moved2) {
-											Closure.drop(parameter2[1]);
-										}
+									} catch (error4) {
+										failure2 = continued(failure2, error4);
+									}
+									if (failure2 !== void 0) {
+										throw continueUnwinding(failure2);
 									}
 								}
 							}
 						}
-					};
-					live5 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live5) {
-							Iter.drop(held2);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live5) {
-							Iter.drop(held2);
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							{
+								if (!moved) {
+									{
+										const dropped2 = parameter2[0];
+										if (drop0 !== void 0) {
+											drop0(dropped2);
+										}
+									}
+								}
+								if (!moved2) {
+									Closure.drop(parameter2[1]);
+								}
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							{
+								if (!moved) {
+									{
+										const dropped2 = parameter2[0];
+										if (drop0 !== void 0) {
+											drop0(dropped2);
+										}
+									}
+								}
+								if (!moved2) {
+									Closure.drop(parameter2[1]);
+								}
+							}
 						}
 					}
 				}
-			}
-			return Iter.collectVec(Iter.map(held2, s3), (value: [T, number]): void => {
+			}), (value: [T, number]): void => {
 				dropGlue8(value, drop0);
 			}, Layouts.tuple([layout0, {
 				size: 1,
@@ -794,16 +738,16 @@ export function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}]));
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live2) {
 					dropGlue9(callbacks, drop0);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				if (live2) {
 					dropGlue9(callbacks, drop0);
 				}
@@ -1144,14 +1088,16 @@ export function crates(): undefined {
 			}
 		}
 	}
-	loop: for (const item of [({
+	const items: Shape[] = [({
 		tag: "Circle",
 		radius: 1
 	} satisfies Shape) as Shape, ({
 		tag: "Square",
 		side: 2
-	} satisfies Shape) as Shape] satisfies Shape[]) {
-		const shape: Shape = item;
+	} satisfies Shape) as Shape] satisfies Shape[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = items[i] as Shape;
 		let v4!: Arguments;
 		const args7: [number, Shape] = [Shape.area(shape), shape] satisfies [number, Shape];
 		const args8: Argument[] = [Fmt.arg(args7[1], impl1_2.fmt), Fmt.arg(args7[0], F64.Display.fmt)] satisfies Argument[];
@@ -1318,7 +1264,7 @@ export function crates(): undefined {
 				debugHex: null
 			}]);
 			print(v7);
-			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_897), dropGlue10, {
+			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_896), dropGlue10, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -1349,7 +1295,7 @@ export function crates(): undefined {
 					print(v8);
 					live = false;
 					dropGlue11(louds);
-					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_931), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
+					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_930), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
 						size: 4,
 						align: 2,
 						niche: {
@@ -1507,8 +1453,10 @@ export function forms(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of [4, 5] satisfies number[]) {
-		const value: number = item;
+	const items: number[] = [4, 5] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let patternValue2: Either<number, string> = sided(value);
 		let matched: boolean = false;
 		let even!: number;
@@ -1805,7 +1753,7 @@ export function forms(): undefined {
 		}),
 		Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
-		} }), pointed$[crate]_1275), U32),
+		} }), pointed$[crate]_1274), U32),
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
@@ -2048,8 +1996,9 @@ export function forms(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			loop2: for (const item2 of described) {
-				const item3: DynType<{
+			const len2 = described.length;
+			loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const item: DynType<{
 					"describe"(arg0: unknown, caller0?: LocationType): string;
 					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
@@ -2061,7 +2010,19 @@ export function forms(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item2;
+				}> = described[i2] as DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
+				} & {
+					readonly Describe: {
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v7!: Arguments;
 				const dyn: DynType<{
 					"describe"(arg0: unknown, caller0?: LocationType): string;
@@ -2075,7 +2036,7 @@ export function forms(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item3);
+				}> = deref(item);
 				const s9: string = dyn.vtable.describe(dyn.data, void 0);
 				const dyn2: DynType<{
 					"describe"(arg0: unknown, caller0?: LocationType): string;
@@ -2089,7 +2050,7 @@ export function forms(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item3);
+				}> = deref(item);
 				const args13: [string, string] = [s9, dyn2.vtable.shout(dyn2.data, void 0)] satisfies [string, string];
 				const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
 				v7 = Fmt.compose([
@@ -2628,9 +2589,10 @@ export function layouts(): undefined {
 			});
 		}
 	});
+	const record2 = record;
 	const args15: [string[], [number, boolean][], [string, boolean][]] = [
 		Iter.collectVec(Iter.fromRecordHybrid(peeking, { next: (iterator: Peeking<ArrayIter<string>, string>) => {
-			return Iter.own(record.next)(iterator);
+			return Iter.own(record2.next)(iterator);
 		} }), void 0, {
 			size: 24,
 			align: 8,
@@ -2757,7 +2719,7 @@ export function layouts(): undefined {
 	};
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			const second: {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2766,53 +2728,28 @@ export function layouts(): undefined {
 			};
 			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					let v9!: [number, number][];
 					let tmp!: [number, {
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]][] | undefined;
 					{
-						let unwound2 = false;
+						let unwound = false;
 						try {
 							const s2: unknown = Vec.new() satisfies unknown;
 							live = false;
-							const held: [number, {
+							const s: [number, {
 								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]] = [2, first] satisfies [number, {
 								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]];
-							let s!: [number, {
-								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"]];
-							let live3 = true;
-							{
-								let unwound = false;
-								try {
-									live2 = false;
-									s = [1, second] satisfies [number, {
-										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-									}["call"]];
-									live3 = false;
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										if (live3) {
-											dropGlue13(held);
-										}
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										if (live3) {
-											dropGlue13(held);
-										}
-									}
-								}
-							}
+							live2 = false;
 							const t: [number, {
 								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"]][] = byKey<number>(Vec.made([held, s] satisfies [number, {
+							}["call"]][] = byKey<number>(Vec.made([s, [1, second] satisfies [number, {
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]]] satisfies [number, {
 								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]][], {
 								size: 24,
@@ -2863,18 +2800,18 @@ export function layouts(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								if (tmp !== void 0) {
-									dropGlue14(tmp);
+									dropGlue13(tmp);
 								}
 							});
-							throw thrown2;
+							throw thrown;
 						} finally {
-							if (!unwound2) {
+							if (!unwound) {
 								if (tmp !== void 0) {
-									dropGlue14(tmp);
+									dropGlue13(tmp);
 								}
 							}
 						}
@@ -2906,7 +2843,7 @@ export function layouts(): undefined {
 							"fig",
 							"pear",
 							"apple"
-						] satisfies string[], pointed$[crate]_1775), Str.Ord, Str.PartialOrd, {
+						] satisfies string[], pointed$[crate]_1774), Str.Ord, Str.PartialOrd, {
 							...Str.PartialEq,
 							isEq: true
 						}, Str.Clone, Str.Debug, {
@@ -3055,32 +2992,32 @@ export function layouts(): undefined {
 					}]);
 					print(v11);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live2) {
 							Closure.drop(second);
 						}
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						if (live2) {
 							Closure.drop(second);
 						}
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Closure.drop(first);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Closure.drop(first);
 				}
@@ -3220,13 +3157,13 @@ export const impl8 = { cmp: (arg0: Shown, arg1: Shown): OrderingType => {
 export const impl9 = { untrackedName: (arg0: Tracked, caller0?: LocationType): number => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
-const pointed$[crate]_897: {
+const pointed$[crate]_896: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:897", pointed$[crate]_897);
-const pointed$[crate]_931: {
+Island.registerValue("[crate]:896", pointed$[crate]_896);
+const pointed$[crate]_930: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Reading;
 }["call"] = (argument0: number) => {
 	return {
@@ -3234,16 +3171,16 @@ const pointed$[crate]_931: {
 		0: argument0
 	};
 };
-Island.registerValue("[crate]:931", pointed$[crate]_931);
-const pointed$[crate]_1275: {
+Island.registerValue("[crate]:930", pointed$[crate]_930);
+const pointed$[crate]_1274: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:1275", pointed$[crate]_1275);
-const pointed$[crate]_1775: {
+Island.registerValue("[crate]:1274", pointed$[crate]_1274);
+const pointed$[crate]_1774: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:1775", pointed$[crate]_1775);
+Island.registerValue("[crate]:1774", pointed$[crate]_1774);

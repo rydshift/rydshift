@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, unwinding, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
-import type { ErrorKind, IoError, ReadCursor, BufReaderType, BorrowedBufType, BorrowedCursorType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType, CursorType, IoChainType, CowType, LocationType } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ReadCursor, BufReaderType, BorrowedBufType, BorrowedCursorType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType, CursorType, IoChainType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 24, 73);
 const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 39, 64);
 const panicSite2 = Location.at("tooling/testground/src/read_buffers.rs", 42, 29);
@@ -19,12 +19,12 @@ const panicSite11 = Location.at("tooling/testground/src/read_buffers.rs", 108, 3
 const panicSite12 = Location.at("tooling/testground/src/read_buffers.rs", 121, 73);
 const panicSite13 = Location.at("tooling/testground/src/read_buffers.rs", 128, 73);
 const panicSite14 = Location.at("tooling/testground/src/read_buffers.rs", 137, 73);
-function dropGlue0(value: ResultType<undefined, IoError>): void {
+function dropGlue0(value: ResultType<number | bigint, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
 }
-function dropGlue1(value: ResultType<number | bigint, IoError>): void {
+function dropGlue1(value: ResultType<undefined, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
@@ -339,54 +339,28 @@ export function borrowed(): ResultType<undefined, IoError> {
 	let wanted: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(exact, RangeFull.new(), panicSite5));
 	let v7!: Arguments;
 	let borrow: number[] | SliceMut<number> = Vec.indexRange([113], RangeFull.new(), panicSite6);
-	const held: ResultType<undefined, IoError> = Io.readBufExact(ref(() => {
+	const args13: [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(Io.readBufExact(ref(() => {
 		return borrow;
 	}, (value2: number[] | SliceMut<number>) => {
 		borrow = value2;
-	}), Io.SliceRead, BorrowedBuf.unfilled(wanted));
-	let s!: {
-		"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (error: IoError): ErrorKind => {
-				{
-					let unwound = false;
-					try {
-						return Io.kind(error);
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							Io.dropError(error);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							Io.dropError(error);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue0(held);
+	}), Io.SliceRead, BorrowedBuf.unfilled(wanted)), (error: IoError): ErrorKind => {
+		{
+			let unwound = false;
+			try {
+				return Io.kind(error);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					Io.dropError(error);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					Io.dropError(error);
 				}
 			}
 		}
-	}
-	const args13: [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(held, s), BorrowedBuf.filled(wanted)] satisfies [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>];
+	}), BorrowedBuf.filled(wanted)] satisfies [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -456,10 +430,7 @@ export function borrowed(): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
 export function cursors(): undefined {
-	const repeat: number = 7;
-	let storage: number[] = Array.from({ length: 6 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(6).fill(7);
 	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite8));
 	let cursor: BorrowedCursorType<number> = BorrowedBuf.unfilled(buffer);
 	let v!: Arguments;
@@ -677,9 +648,9 @@ export function cursors(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const repeat2: number = ((void 0 as unknown) as number) satisfies number;
+	const repeat: number = ((void 0 as unknown) as number) satisfies number;
 	let fresh: number[] = Array.from({ length: 3 }, () => {
-		return repeat2;
+		return repeat;
 	});
 	let unknown_: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(fresh, RangeFull.new(), panicSite9));
 	let writing: BorrowedCursorType<number> = BorrowedBuf.unfilled(unknown_);
@@ -894,12 +865,12 @@ export function toEnd(): ResultType<undefined, IoError> {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue1(readText);
+				dropGlue0(readText);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue1(readText);
+				dropGlue0(readText);
 			}
 		}
 	}
@@ -930,14 +901,14 @@ export function main(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue1(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue1(tmp);
 				}
 			}
 		}
@@ -968,14 +939,14 @@ export function main(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (tmp2 !== void 0) {
-					dropGlue0(tmp2);
+					dropGlue1(tmp2);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (tmp2 !== void 0) {
-					dropGlue0(tmp2);
+					dropGlue1(tmp2);
 				}
 			}
 		}
@@ -983,10 +954,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseCursorAppendPastRoom(): undefined {
-	const repeat: number = 0;
-	let storage: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(2).fill(0);
 	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite12));
 	BorrowedCursor.append(BorrowedBuf.unfilled(buffer), [
 		97,
@@ -996,10 +964,7 @@ export function panicCaseCursorAppendPastRoom(): undefined {
 	return;
 }
 export function panicCaseUnfilledBufReplaced(): undefined {
-	const repeat: number = 0;
-	let storage: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(2).fill(0);
 	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
 	BorrowedCursor.withUnfilledBuf(BorrowedBuf.unfilled(buffer), (inner: BorrowedBufType<number>): undefined => {
 		const value: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(1), U8.Clone), {
@@ -1047,14 +1012,14 @@ export function panicCaseReadToEndCountPastBuffer(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue0(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue0(tmp);
 				}
 			}
 		}
@@ -1062,10 +1027,7 @@ export function panicCaseReadToEndCountPastBuffer(): undefined {
 	return;
 }
 export function panicCaseReadExactCountPastBuffer(): undefined {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(4).fill(0);
 	let tmp!: ResultType<undefined, IoError> | undefined;
 	{
 		let unwound = false;
@@ -1078,14 +1040,14 @@ export function panicCaseReadExactCountPastBuffer(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue1(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue1(tmp);
 				}
 			}
 		}

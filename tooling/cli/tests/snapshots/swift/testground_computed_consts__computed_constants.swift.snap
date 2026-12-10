@@ -43,7 +43,7 @@ extension crate {
             return try RydshiftMirror.Integer<Swift.UInt>.add(try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_3<ConstN>.self), try crate.computed_constants.Counted.count(crate.computed_constants.Counted(), crate.computed_constants.const_value_4<ConstN>.self), at: RydshiftMirror.Location(file: "tooling/testground/computed_consts/src/computed_constants.rs", line: (52 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func pick(_ value: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt {
+        public static func pick(_ value: Swift.UInt) -> Swift.UInt {
             let value_1: Swift.UInt = value
             block: do {
                 block_1: do {
@@ -272,12 +272,7 @@ extension crate {
             public typealias Value = Swift.UInt
 
             public static func value() -> Swift.UInt {
-                do throws(RydshiftMirror.Panic) {
-                    return try crate.computed_constants.pick(ConstN.value())
-                } catch let panic {
-                    _ = panic
-                    Swift.fatalError("a constant rustc evaluated panicked")
-                }
+                return crate.computed_constants.pick(ConstN.value())
             }
         }
 

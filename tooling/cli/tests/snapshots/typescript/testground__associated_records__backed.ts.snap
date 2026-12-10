@@ -822,6 +822,9 @@ export function measured<
 		}
 	}
 }
+export interface BackedTypes {
+	readonly A0: unknown;
+}
 export type BackedRecord<
 	Self,
 	Associated0
@@ -4900,16 +4903,7 @@ export const impl8 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl7<V>(dictionary1, dictionary2, impl6<V>(dictionary1), required0),
-			Debug: impl6<V>(dictionary1)
-		};
+		return impl7<V>(dictionary1, dictionary2, impl6<V>(dictionary1), required0);
 	}
 };

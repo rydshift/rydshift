@@ -16,37 +16,23 @@ function dropGlue0(value: RcType<RustStringType>): void {
 function dropGlue2(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
-	if (value.ok) {
-		MutexGuard.drop(value.value);
-	} else {
-		dropGlue2(value.error);
-	}
-}
-function dropGlue3(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
+function dropGlue1(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue5(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
+function dropGlue4(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
-	if (value.ok) {
-		RwLockReadGuard.drop(value.value);
-	} else {
-		dropGlue5(value.error);
-	}
-}
-function dropGlue6(value: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
+function dropGlue3(value: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
 	if (value.ok) {} else {
-		dropGlue5(value.error);
+		dropGlue4(value.error);
 	}
 }
-function dropGlue7(value: RcType<AtomicType<number>>): void {
+function dropGlue5(value: RcType<AtomicType<number>>): void {
 	Rc.drop(value);
 }
-function dropGlue8(value: OptionType<PeekMutType<number>>): void {
+function dropGlue6(value: OptionType<PeekMutType<number>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);
 	}
@@ -264,15 +250,15 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 export function shared(): undefined {
 	let first: RcType<RustStringType> = Rc.new(RustString.from("first"));
 	{
-		let unwound17 = false;
+		let unwound13 = false;
 		try {
 			let second: RcType<RustStringType> = Rc.new(RustString.from("second"));
 			{
-				let unwound16 = false;
+				let unwound12 = false;
 				try {
 					const kept: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(first);
 					{
-						let unwound15 = false;
+						let unwound11 = false;
 						try {
 							Mem.swapObjects(first, second);
 							let v!: Arguments;
@@ -331,7 +317,7 @@ export function shared(): undefined {
 							const old: RcType<RustStringType> = overwritten<RcType<RustStringType>>(first, Rc.new(RustString.from("third")), dropGlue0);
 							let live = true;
 							{
-								let unwound14 = false;
+								let unwound10 = false;
 								try {
 									let v2!: Arguments;
 									const args3: [number | bigint, RcType<RustStringType>, RcType<RustStringType>] = [
@@ -580,101 +566,49 @@ export function shared(): undefined {
 									let tmp3!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
 									let tmp4!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
 									{
-										let unwound6 = false;
+										let unwound4 = false;
 										try {
 											let v6!: Arguments;
-											const held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(unlocked);
-											let s2!: {
-												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-											}["call"];
-											let live2 = true;
-											{
-												let unwound3 = false;
-												try {
-													s2 = (guard: MutexGuardType<number>): number => {
-														{
-															let unwound2 = false;
-															try {
-																return guard.v;
-															} catch (thrown2) {
-																unwound2 = true;
-																unwinding(thrown2, () => {
-																	MutexGuard.drop(guard);
-																});
-																throw thrown2;
-															} finally {
-																if (!unwound2) {
-																	MutexGuard.drop(guard);
-																}
-															}
-														}
-													};
-													live2 = false;
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
-														if (live2) {
-															dropGlue1(held);
-														}
-													});
-													throw thrown3;
-												} finally {
-													if (!unwound3) {
-														if (live2) {
-															dropGlue1(held);
+											const t3: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(Mutex.lock(unlocked), (guard: MutexGuardType<number>): number => {
+												{
+													let unwound2 = false;
+													try {
+														return guard.v;
+													} catch (thrown2) {
+														unwound2 = true;
+														unwinding(thrown2, () => {
+															MutexGuard.drop(guard);
+														});
+														throw thrown2;
+													} finally {
+														if (!unwound2) {
+															MutexGuard.drop(guard);
 														}
 													}
 												}
-											}
-											const t3: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held, s2);
+											});
 											tmp3 = t3;
-											const s4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t3;
-											const held2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(lock);
-											let s3!: {
-												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-											}["call"];
-											let live3 = true;
-											{
-												let unwound5 = false;
-												try {
-													s3 = (guard2: MutexGuardType<number>): number => {
-														{
-															let unwound4 = false;
-															try {
-																return guard2.v;
-															} catch (thrown4) {
-																unwound4 = true;
-																unwinding(thrown4, () => {
-																	MutexGuard.drop(guard2);
-																});
-																throw thrown4;
-															} finally {
-																if (!unwound4) {
-																	MutexGuard.drop(guard2);
-																}
-															}
-														}
-													};
-													live3 = false;
-												} catch (thrown5) {
-													unwound5 = true;
-													unwinding(thrown5, () => {
-														if (live3) {
-															dropGlue1(held2);
-														}
-													});
-													throw thrown5;
-												} finally {
-													if (!unwound5) {
-														if (live3) {
-															dropGlue1(held2);
+											const s2: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t3;
+											const t4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(Mutex.lock(lock), (guard2: MutexGuardType<number>): number => {
+												{
+													let unwound3 = false;
+													try {
+														return guard2.v;
+													} catch (thrown3) {
+														unwound3 = true;
+														unwinding(thrown3, () => {
+															MutexGuard.drop(guard2);
+														});
+														throw thrown3;
+													} finally {
+														if (!unwound3) {
+															MutexGuard.drop(guard2);
 														}
 													}
 												}
-											}
-											const t4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held2, s3);
+											});
 											tmp4 = t4;
-											const args11: [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>] = [s4, t4] satisfies [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>];
+											const args11: [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>] = [s2, t4] satisfies [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>];
 											const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, PoisonError.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v6 = Fmt.compose([
 												"",
@@ -702,20 +636,20 @@ export function shared(): undefined {
 												debugHex: null
 											}]);
 											print(v6);
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												let failure2!: unknown;
 												try {
 													if (tmp4 !== void 0) {
-														dropGlue3(tmp4);
+														dropGlue1(tmp4);
 													}
 												} catch (error3) {
 													failure2 = continued(failure2, error3);
 												}
 												try {
 													if (tmp3 !== void 0) {
-														dropGlue3(tmp3);
+														dropGlue1(tmp3);
 													}
 												} catch (error4) {
 													failure2 = continued(failure2, error4);
@@ -724,20 +658,20 @@ export function shared(): undefined {
 													throw continueUnwinding(failure2);
 												}
 											});
-											throw thrown6;
+											throw thrown4;
 										} finally {
-											if (!unwound6) {
+											if (!unwound4) {
 												let failure2!: unknown;
 												try {
 													if (tmp4 !== void 0) {
-														dropGlue3(tmp4);
+														dropGlue1(tmp4);
 													}
 												} catch (error3) {
 													failure2 = continued(failure2, error3);
 												}
 												try {
 													if (tmp3 !== void 0) {
-														dropGlue3(tmp3);
+														dropGlue1(tmp3);
 													}
 												} catch (error4) {
 													failure2 = continued(failure2, error4);
@@ -754,101 +688,49 @@ export function shared(): undefined {
 									let tmp5!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
 									let tmp6!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
 									{
-										let unwound11 = false;
+										let unwound7 = false;
 										try {
 											let v7!: Arguments;
-											const held3: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(readWrite);
-											let s5!: {
-												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-											}["call"];
-											let live4 = true;
-											{
-												let unwound8 = false;
-												try {
-													s5 = (guard3: RwLockReadGuardType<RustStringType>): RustStringType => {
-														{
-															let unwound7 = false;
-															try {
-																return RustString.Clone.clone(guard3.v);
-															} catch (thrown7) {
-																unwound7 = true;
-																unwinding(thrown7, () => {
-																	RwLockReadGuard.drop(guard3);
-																});
-																throw thrown7;
-															} finally {
-																if (!unwound7) {
-																	RwLockReadGuard.drop(guard3);
-																}
-															}
-														}
-													};
-													live4 = false;
-												} catch (thrown8) {
-													unwound8 = true;
-													unwinding(thrown8, () => {
-														if (live4) {
-															dropGlue4(held3);
-														}
-													});
-													throw thrown8;
-												} finally {
-													if (!unwound8) {
-														if (live4) {
-															dropGlue4(held3);
+											const t5: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(RwLock.read(readWrite), (guard3: RwLockReadGuardType<RustStringType>): RustStringType => {
+												{
+													let unwound5 = false;
+													try {
+														return RustString.Clone.clone(guard3.v);
+													} catch (thrown5) {
+														unwound5 = true;
+														unwinding(thrown5, () => {
+															RwLockReadGuard.drop(guard3);
+														});
+														throw thrown5;
+													} finally {
+														if (!unwound5) {
+															RwLockReadGuard.drop(guard3);
 														}
 													}
 												}
-											}
-											const t5: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held3, s5);
+											});
 											tmp5 = t5;
-											const s7: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = t5;
-											const held4: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(written);
-											let s6!: {
-												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-											}["call"];
-											let live5 = true;
-											{
-												let unwound10 = false;
-												try {
-													s6 = (guard4: RwLockReadGuardType<RustStringType>): RustStringType => {
-														{
-															let unwound9 = false;
-															try {
-																return RustString.Clone.clone(guard4.v);
-															} catch (thrown9) {
-																unwound9 = true;
-																unwinding(thrown9, () => {
-																	RwLockReadGuard.drop(guard4);
-																});
-																throw thrown9;
-															} finally {
-																if (!unwound9) {
-																	RwLockReadGuard.drop(guard4);
-																}
-															}
-														}
-													};
-													live5 = false;
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
-														if (live5) {
-															dropGlue4(held4);
-														}
-													});
-													throw thrown10;
-												} finally {
-													if (!unwound10) {
-														if (live5) {
-															dropGlue4(held4);
+											const s3: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = t5;
+											const t6: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(RwLock.read(written), (guard4: RwLockReadGuardType<RustStringType>): RustStringType => {
+												{
+													let unwound6 = false;
+													try {
+														return RustString.Clone.clone(guard4.v);
+													} catch (thrown6) {
+														unwound6 = true;
+														unwinding(thrown6, () => {
+															RwLockReadGuard.drop(guard4);
+														});
+														throw thrown6;
+													} finally {
+														if (!unwound6) {
+															RwLockReadGuard.drop(guard4);
 														}
 													}
 												}
-											}
-											const t6: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held4, s6);
+											});
 											tmp6 = t6;
-											const args13: [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>] = [s7, t6] satisfies [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>];
+											const args13: [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>] = [s3, t6] satisfies [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>];
 											const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(RustString.Debug, PoisonError.Debug).fmt), Fmt.arg(args13[1], Result.Debug(RustString.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v7 = Fmt.compose([
 												"",
@@ -876,20 +758,20 @@ export function shared(): undefined {
 												debugHex: null
 											}]);
 											print(v7);
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
 												let failure3!: unknown;
 												try {
 													if (tmp6 !== void 0) {
-														dropGlue6(tmp6);
+														dropGlue3(tmp6);
 													}
 												} catch (error5) {
 													failure3 = continued(failure3, error5);
 												}
 												try {
 													if (tmp5 !== void 0) {
-														dropGlue6(tmp5);
+														dropGlue3(tmp5);
 													}
 												} catch (error6) {
 													failure3 = continued(failure3, error6);
@@ -898,20 +780,20 @@ export function shared(): undefined {
 													throw continueUnwinding(failure3);
 												}
 											});
-											throw thrown11;
+											throw thrown7;
 										} finally {
-											if (!unwound11) {
+											if (!unwound7) {
 												let failure3!: unknown;
 												try {
 													if (tmp6 !== void 0) {
-														dropGlue6(tmp6);
+														dropGlue3(tmp6);
 													}
 												} catch (error5) {
 													failure3 = continued(failure3, error5);
 												}
 												try {
 													if (tmp5 !== void 0) {
-														dropGlue6(tmp5);
+														dropGlue3(tmp5);
 													}
 												} catch (error6) {
 													failure3 = continued(failure3, error6);
@@ -926,11 +808,11 @@ export function shared(): undefined {
 									const counted: AtomicType<number> = Mem.replaceObject(count, Atomic.new(8, U32));
 									let atomicShared: RcType<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
 									{
-										let unwound13 = false;
+										let unwound9 = false;
 										try {
 											let atomicOther: RcType<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
 											{
-												let unwound12 = false;
+												let unwound8 = false;
 												try {
 													Mem.swapObjects(atomicShared, atomicOther);
 													let v8!: Arguments;
@@ -1000,78 +882,78 @@ export function shared(): undefined {
 													]);
 													print(v8);
 													return;
-												} catch (thrown12) {
-													unwound12 = true;
-													unwinding(thrown12, () => {
-														dropGlue7(atomicOther);
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
+														dropGlue5(atomicOther);
 													});
-													throw thrown12;
+													throw thrown8;
 												} finally {
-													if (!unwound12) {
-														dropGlue7(atomicOther);
+													if (!unwound8) {
+														dropGlue5(atomicOther);
 													}
 												}
 											}
-										} catch (thrown13) {
-											unwound13 = true;
-											unwinding(thrown13, () => {
-												dropGlue7(atomicShared);
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
+												dropGlue5(atomicShared);
 											});
-											throw thrown13;
+											throw thrown9;
 										} finally {
-											if (!unwound13) {
-												dropGlue7(atomicShared);
+											if (!unwound9) {
+												dropGlue5(atomicShared);
 											}
 										}
 									}
-								} catch (thrown14) {
-									unwound14 = true;
-									unwinding(thrown14, () => {
+								} catch (thrown10) {
+									unwound10 = true;
+									unwinding(thrown10, () => {
 										if (live) {
 											dropGlue0(old);
 										}
 									});
-									throw thrown14;
+									throw thrown10;
 								} finally {
-									if (!unwound14) {
+									if (!unwound10) {
 										if (live) {
 											dropGlue0(old);
 										}
 									}
 								}
 							}
-						} catch (thrown15) {
-							unwound15 = true;
-							unwinding(thrown15, () => {
+						} catch (thrown11) {
+							unwound11 = true;
+							unwinding(thrown11, () => {
 								dropGlue0(kept);
 							});
-							throw thrown15;
+							throw thrown11;
 						} finally {
-							if (!unwound15) {
+							if (!unwound11) {
 								dropGlue0(kept);
 							}
 						}
 					}
-				} catch (thrown16) {
-					unwound16 = true;
-					unwinding(thrown16, () => {
+				} catch (thrown12) {
+					unwound12 = true;
+					unwinding(thrown12, () => {
 						dropGlue0(second);
 					});
-					throw thrown16;
+					throw thrown12;
 				} finally {
-					if (!unwound16) {
+					if (!unwound12) {
 						dropGlue0(second);
 					}
 				}
 			}
-		} catch (thrown17) {
-			unwound17 = true;
-			unwinding(thrown17, () => {
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
 				dropGlue0(first);
 			});
-			throw thrown17;
+			throw thrown13;
 		} finally {
-			if (!unwound17) {
+			if (!unwound13) {
 				dropGlue0(first);
 			}
 		}
@@ -1191,14 +1073,14 @@ export function runtimeObjects(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue8(held);
+					dropGlue6(held);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue8(held);
+					dropGlue6(held);
 				}
 			}
 		}

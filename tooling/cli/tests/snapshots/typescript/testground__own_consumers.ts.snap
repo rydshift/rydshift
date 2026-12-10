@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, ref, RefRecord, deref, Never, Iter, Location } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, fieldRef, RefRecord, deref, Never, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, OrderingType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/own_consumers.rs", 160, 11);
 const panicSite1 = Location.at("tooling/testground/src/own_consumers.rs", 164, 11);
@@ -21,12 +21,7 @@ export type Consumers = {
 	0: OptionType<number>;
 };
 export function next(self: Consumers): OptionType<number> {
-	const place: Consumers = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function reduce<F extends {
 	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -82,12 +77,7 @@ export type Anything = {
 	0: OptionType<number>;
 };
 export function next2(self: Anything): OptionType<number> {
-	const place: Anything = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function any_<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -352,54 +342,24 @@ export function largestBy<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (argument0_: number, argument1_: number): OrderingType => {
-						return U32.Ord.cmp(argument0_, argument1_);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.maxBy(Iter.fromRecordHybrid(held, dictionary1, drop0), s, dictionary1.Item_drop);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.maxBy(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number, argument1_: number): OrderingType => {
+				return U32.Ord.cmp(argument0_, argument1_);
+			}, dictionary1.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -433,54 +393,24 @@ export function smallestBy<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (argument0_: number, argument1_: number): OrderingType => {
-						return U32.Ord.cmp(argument0_, argument1_);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.minBy(Iter.fromRecordHybrid(held, dictionary1, drop0), s, dictionary1.Item_drop);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.minBy(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number, argument1_: number): OrderingType => {
+				return U32.Ord.cmp(argument0_, argument1_);
+			}, dictionary1.Item_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -514,95 +444,35 @@ export function sorted<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): boolean {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: boolean;
 			const own = Reflect.get(impl, "isSortedBy");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (left2: number, right2: number): boolean => {
-							return Cmp.le(RefRecord.sharedPartialOrd(U32.PartialOrd), left2, right2);
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite2);
+				provided = own(items, (left2: number, right2: number): boolean => {
+					return Cmp.le(RefRecord.sharedPartialOrd(U32.PartialOrd), left2, right2);
+				}, panicSite2);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (left: number, right: number): boolean => {
-							return Cmp.le(RefRecord.sharedPartialOrd(U32.PartialOrd), left, right);
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.isSortedBy(Iter.fromRecordHybrid(held, dictionary1, drop0), s, dictionary1.Item_drop);
+				provided = Iter.isSortedBy(Iter.fromRecordHybrid(items, dictionary1, drop0), (left: number, right: number): boolean => {
+					return Cmp.le(RefRecord.sharedPartialOrd(U32.PartialOrd), left, right);
+				}, dictionary1.Item_drop);
 			}
 			return provided;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -807,95 +677,35 @@ export function partitioned<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): boolean {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: boolean;
 			const own = Reflect.get(impl, "isPartitioned");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (value2: number): boolean => {
-							return value2 > 1;
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite4);
+				provided = own(items, (value2: number): boolean => {
+					return value2 > 1;
+				}, panicSite4);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (value: number): boolean => {
-							return value > 1;
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.isPartitioned(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				provided = Iter.isPartitioned(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): boolean => {
+					return value > 1;
+				});
 			}
 			return provided;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -931,98 +741,38 @@ export function inPlace<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): number | bigint {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: number;
 			const own = Reflect.get(impl, "partitionInPlace");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (value2: number): boolean => {
-							return value2 > 1;
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, dictionary1, dictionary2, panicSite5);
+				provided = own(items, (value2: number): boolean => {
+					return value2 > 1;
+				}, dictionary1, dictionary2, panicSite5);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (value: number): boolean => {
-							return value > 1;
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.partitionInPlace(Iter.fromRecordHybrid(held, {
+				provided = Iter.partitionInPlace(Iter.fromRecordHybrid(items, {
 					...dictionary2,
 					...dictionary1
-				}, drop0), s);
+				}, drop0), (value: number): boolean => {
+					return value > 1;
+				});
 			}
 			return IntegerCrossing.wideHybrid(provided);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);

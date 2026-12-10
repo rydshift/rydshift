@@ -9,10 +9,9 @@ extension crate {
         public static func word_counts(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt32)> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1264()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt32)> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.u32)).decode(&reader)
             try reader.finish()
             return value
@@ -21,10 +20,9 @@ extension crate {
         public static func fill_each(_ length: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Array<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString>> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.usize.encode(length, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1266()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: Swift.Array<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString>> = try RydshiftMirror.IslandCodecs.array(RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.bool, RydshiftMirror.IslandCodecs.string), length: (3 as Swift.Int)).decode(&reader)
             try reader.finish()
             return value
@@ -32,10 +30,9 @@ extension crate {
 
         public static func words() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString> {
             let writer = RydshiftMirror.Island.begin()
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1267()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.bool, RydshiftMirror.IslandCodecs.string).decode(&reader)
             try reader.finish()
             return value

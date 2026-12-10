@@ -21,13 +21,15 @@ export function hash(text: string): number | bigint {
 	return value;
 }
 export function pointerSized(): undefined {
-	loop: for (const item of [
+	const items: string[] = [
 		"",
 		"a",
 		"rydshift",
 		"FxHash-style"
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let v!: Arguments;
 		const args: [number | bigint, string] = [hash(text), text] satisfies [number | bigint, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -116,8 +118,8 @@ export function pointerSized(): undefined {
 		}
 	]);
 	print(v2);
-	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite2), Usize.add(safe, 2, panicSite3))) {
-		const value: number | bigint = item2;
+	loop2: for (const item of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite2), Usize.add(safe, 2, panicSite3))) {
+		const value: number | bigint = item;
 		let v3!: Arguments;
 		const args5: [number | bigint] = [value] satisfies [number | bigint];
 		const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];

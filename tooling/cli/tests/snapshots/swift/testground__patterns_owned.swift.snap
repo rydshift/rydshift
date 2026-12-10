@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -126,8 +126,8 @@ extension crate {
         }
 
         public static func pair(_ left: RydshiftMirror.Str, _ right: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.patterns_owned.Pair {
-            let operand: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(left))
-            return crate.patterns_owned.Pair(left: operand!, right: crate.kit.Loud(right))
+            let operand: crate.kit.Loud = crate.kit.Loud(left)
+            return crate.patterns_owned.Pair(left: operand, right: crate.kit.Loud(right))
         }
 
         public static func ticked(_ start: Swift.UInt8) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(crate.kit.Tick, crate.kit.Tick)> {
@@ -207,8 +207,8 @@ extension crate {
                         holds_part_1 = false
                         try crate.patterns_owned.consume(conditional.right)
                     }
-                    let operand_2: Swift.Optional<crate.patterns_owned.Pair> = .`some`(try crate.patterns_owned.pair(RydshiftMirror.Str("nested left"), RydshiftMirror.Str("nested right")))
-                    let nested: crate.patterns_owned.Nested = crate.patterns_owned.Nested(pair: operand_2!, extra: crate.kit.Loud(RydshiftMirror.Str("nested extra")))
+                    let operand_2: crate.patterns_owned.Pair = try crate.patterns_owned.pair(RydshiftMirror.Str("nested left"), RydshiftMirror.Str("nested right"))
+                    let nested: crate.patterns_owned.Nested = crate.patterns_owned.Nested(pair: operand_2, extra: crate.kit.Loud(RydshiftMirror.Str("nested extra")))
                     var holds_part_2: Swift.Bool = true
                     var live_nested: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -216,9 +216,9 @@ extension crate {
                         let taken: crate.kit.Loud = nested.pair.right
                         var live_taken: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let operand_4: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("tuple zero")))
-                            let operand_5: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("tuple one")))
-                            let tuple: (crate.kit.Loud, crate.kit.Loud, crate.kit.Loud) = (operand_4!, operand_5!, crate.kit.Loud(RydshiftMirror.Str("tuple two")))
+                            let operand_4: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("tuple zero"))
+                            let operand_5: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("tuple one"))
+                            let tuple: (crate.kit.Loud, crate.kit.Loud, crate.kit.Loud) = (operand_4, operand_5, crate.kit.Loud(RydshiftMirror.Str("tuple two")))
                             var holds_part_3: Swift.Bool = true
                             var live_tuple: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
@@ -893,8 +893,8 @@ extension crate {
             var temporary: Swift.Optional<Swift.Array<crate.kit.Tick>> = nil
             var holds_part: Swift.Bool = true
             var holds_part_1: Swift.Bool = true
-            let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((1 as Swift.UInt8)))
-            temporary = .`some`([operand!, crate.kit.Tick((2 as Swift.UInt8))])
+            let operand: crate.kit.Tick = crate.kit.Tick((1 as Swift.UInt8))
+            temporary = .`some`([operand, crate.kit.Tick((2 as Swift.UInt8))])
             let value: Swift.Array<crate.kit.Tick> = temporary!
             let first: crate.kit.Tick = value[(0 as Swift.Int)]
             let second: crate.kit.Tick = value[(1 as Swift.Int)]
@@ -924,9 +924,9 @@ extension crate {
                 }
                 var temporary_1: Swift.Optional<Swift.Array<crate.kit.Tick>> = nil
                 var holds_part_2: Swift.Bool = true
-                let operand_2: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((3 as Swift.UInt8)))
-                let operand_3: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((4 as Swift.UInt8)))
-                temporary_1 = .`some`([operand_2!, operand_3!, crate.kit.Tick((5 as Swift.UInt8))])
+                let operand_2: crate.kit.Tick = crate.kit.Tick((3 as Swift.UInt8))
+                let operand_3: crate.kit.Tick = crate.kit.Tick((4 as Swift.UInt8))
+                temporary_1 = .`some`([operand_2, operand_3, crate.kit.Tick((5 as Swift.UInt8))])
                 let value_1: Swift.Array<crate.kit.Tick> = temporary_1!
                 let front: crate.kit.Tick = value_1[(0 as Swift.Int)]
                 holds_part_2 = false
@@ -963,9 +963,9 @@ extension crate {
                     }
                     var temporary_2: Swift.Optional<Swift.Array<crate.kit.Tick>> = nil
                     var holds_part_3: Swift.Bool = true
-                    let operand_5: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((6 as Swift.UInt8)))
-                    let operand_6: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((7 as Swift.UInt8)))
-                    temporary_2 = .`some`([operand_5!, operand_6!, crate.kit.Tick((8 as Swift.UInt8))])
+                    let operand_5: crate.kit.Tick = crate.kit.Tick((6 as Swift.UInt8))
+                    let operand_6: crate.kit.Tick = crate.kit.Tick((7 as Swift.UInt8))
+                    temporary_2 = .`some`([operand_5, operand_6, crate.kit.Tick((8 as Swift.UInt8))])
                     let value_2: Swift.Array<crate.kit.Tick> = temporary_2!
                     let last: crate.kit.Tick = value_2[(2 as Swift.Int)]
                     holds_part_3 = false
@@ -1027,10 +1027,10 @@ extension crate {
                         var holds_part_5: Swift.Bool = true
                         var holds_part_6: Swift.Bool = true
                         var holds_part_7: Swift.Bool = true
-                        let operand_8: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((9 as Swift.UInt8)))
-                        let operand_9: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((10 as Swift.UInt8)))
-                        let operand_10: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((11 as Swift.UInt8)))
-                        temporary_3 = .`some`([operand_8!, operand_9!, operand_10!, crate.kit.Tick((12 as Swift.UInt8))])
+                        let operand_8: crate.kit.Tick = crate.kit.Tick((9 as Swift.UInt8))
+                        let operand_9: crate.kit.Tick = crate.kit.Tick((10 as Swift.UInt8))
+                        let operand_10: crate.kit.Tick = crate.kit.Tick((11 as Swift.UInt8))
+                        temporary_3 = .`some`([operand_8, operand_9, operand_10, crate.kit.Tick((12 as Swift.UInt8))])
                         let value_11: Swift.Array<crate.kit.Tick> = temporary_3!
                         let first_1: crate.kit.Tick = value_11[(0 as Swift.Int)]
                         let middle: Swift.Array<crate.kit.Tick> = Swift.Array(value_11[(1 as Swift.Int) ..< (3 as Swift.Int)])
@@ -1120,10 +1120,10 @@ extension crate {
                             }
                             var temporary_4: Swift.Optional<Swift.Array<(crate.kit.Tick, crate.kit.Tick)>> = nil
                             var holds_part_8: Swift.Bool = true
-                            let operand_12: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((13 as Swift.UInt8)))
-                            let operand_14: Swift.Optional<(crate.kit.Tick, crate.kit.Tick)> = .`some`((operand_12!, crate.kit.Tick((14 as Swift.UInt8))))
-                            let operand_15: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((15 as Swift.UInt8)))
-                            temporary_4 = .`some`([operand_14!, (operand_15!, crate.kit.Tick((16 as Swift.UInt8)))])
+                            let operand_12: crate.kit.Tick = crate.kit.Tick((13 as Swift.UInt8))
+                            let operand_14: (crate.kit.Tick, crate.kit.Tick) = (operand_12, crate.kit.Tick((14 as Swift.UInt8)))
+                            let operand_15: crate.kit.Tick = crate.kit.Tick((15 as Swift.UInt8))
+                            temporary_4 = .`some`([operand_14, (operand_15, crate.kit.Tick((16 as Swift.UInt8)))])
                             let value_18: Swift.Array<(crate.kit.Tick, crate.kit.Tick)> = temporary_4!
                             let left: crate.kit.Tick = value_18[(0 as Swift.Int)].0
                             holds_part_8 = false
@@ -1188,9 +1188,9 @@ extension crate {
                                     var temporary_5: Swift.Optional<Swift.Array<crate.kit.Tick>> = nil
                                     var holds_part_9: Swift.Bool = true
                                     do throws(RydshiftMirror.Panic) {
-                                        let operand_18: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((17 as Swift.UInt8)))
-                                        let operand_19: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((18 as Swift.UInt8)))
-                                        temporary_5 = .`some`([operand_18!, operand_19!, crate.kit.Tick((19 as Swift.UInt8))])
+                                        let operand_18: crate.kit.Tick = crate.kit.Tick((17 as Swift.UInt8))
+                                        let operand_19: crate.kit.Tick = crate.kit.Tick((18 as Swift.UInt8))
+                                        temporary_5 = .`some`([operand_18, operand_19, crate.kit.Tick((19 as Swift.UInt8))])
                                         let value_21: Swift.Array<crate.kit.Tick> = temporary_5!
                                         block: do {
                                             block_1: do {
@@ -1288,12 +1288,12 @@ extension crate {
                                     }
                                 }
                                 do {
-                                    let operand_22: Swift.Optional<Swift.Optional<crate.kit.Tick>> = .`some`(Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((20 as Swift.UInt8))))
-                                    let operand_25: Swift.Optional<(Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>)> = .`some`((operand_22!, Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((21 as Swift.UInt8)))))
-                                    let operand_26: Swift.Optional<Swift.Optional<crate.kit.Tick>> = .`some`(Swift.Optional<crate.kit.Tick>.none)
-                                    let operand_29: Swift.Optional<(Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>)> = .`some`((operand_26!, Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((22 as Swift.UInt8)))))
-                                    let operand_30: Swift.Optional<Swift.Optional<crate.kit.Tick>> = .`some`(Swift.Optional<crate.kit.Tick>.none)
-                                    let value_24 = RydshiftMirror.Elements([operand_25!, operand_29!, (operand_30!, Swift.Optional<crate.kit.Tick>.none)], .sequential).dropping({ (dropped: (Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>)) throws(RydshiftMirror.Panic) -> () in
+                                    let operand_22: Swift.Optional<crate.kit.Tick> = Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((20 as Swift.UInt8)))
+                                    let operand_25: (Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>) = (operand_22, Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((21 as Swift.UInt8))))
+                                    let operand_26: Swift.Optional<crate.kit.Tick> = Swift.Optional<crate.kit.Tick>.none
+                                    let operand_29: (Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>) = (operand_26, Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((22 as Swift.UInt8))))
+                                    let operand_30: Swift.Optional<crate.kit.Tick> = Swift.Optional<crate.kit.Tick>.none
+                                    let value_24 = RydshiftMirror.Elements([operand_25, operand_29, (operand_30, Swift.Optional<crate.kit.Tick>.none)], .sequential).dropping({ (dropped: (Swift.Optional<crate.kit.Tick>, Swift.Optional<crate.kit.Tick>)) throws(RydshiftMirror.Panic) -> () in
                                         do throws(RydshiftMirror.Panic) {
                                             if case .`some`(let payload) = dropped.0 {
                                                 try crate.kit.Tick._drop(payload)
@@ -1425,9 +1425,9 @@ extension crate {
                                     }
                                     try value_24.drop()
                                 }
-                                let operand_34: Swift.Optional<Swift.Optional<crate.kit.Tick>> = .`some`(Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((23 as Swift.UInt8))))
-                                let operand_36: Swift.Optional<Swift.Optional<crate.kit.Tick>> = .`some`(Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((24 as Swift.UInt8))))
-                                let nested: (Swift.Optional<crate.kit.Tick>, (Swift.Optional<crate.kit.Tick>, crate.kit.Tick)) = (operand_34!, (operand_36!, crate.kit.Tick((25 as Swift.UInt8))))
+                                let operand_34: Swift.Optional<crate.kit.Tick> = Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((23 as Swift.UInt8)))
+                                let operand_36: Swift.Optional<crate.kit.Tick> = Swift.Optional<crate.kit.Tick>.`some`(crate.kit.Tick((24 as Swift.UInt8)))
+                                let nested: (Swift.Optional<crate.kit.Tick>, (Swift.Optional<crate.kit.Tick>, crate.kit.Tick)) = (operand_34, (operand_36, crate.kit.Tick((25 as Swift.UInt8))))
                                 var holds_part_12: Swift.Bool = true
                                 var holds_part_13: Swift.Bool = true
                                 var live_nested: Swift.Bool = true
@@ -1905,8 +1905,8 @@ extension crate {
             }
             do {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.kit.Tick>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.kit.Tick>>>(nil)
-                let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((50 as Swift.UInt8)))
-                try crate.patterns_owned.nothing_bound(RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand!, crate.kit.Tick((51 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                let operand: crate.kit.Tick = crate.kit.Tick((50 as Swift.UInt8))
+                try crate.patterns_owned.nothing_bound(RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand, crate.kit.Tick((51 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             }
             do {
                 var operand_4: Swift.Optional<crate.patterns_owned.Pair> = .`some`(try crate.patterns_owned.pair(RydshiftMirror.Str("for left one"), RydshiftMirror.Str("for right one")))
@@ -2751,7 +2751,7 @@ extension crate {
                     }
                     try value_38.drop()
                 }
-                let operand_7: Swift.Optional<RydshiftMirror.Elements<(crate.kit.Tick, crate.kit.Tick)>> = .`some`((try crate.patterns_owned.ticked((130 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.kit.Tick, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () in
+                let operand_7: RydshiftMirror.Elements<(crate.kit.Tick, crate.kit.Tick)> = (try crate.patterns_owned.ticked((130 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.kit.Tick, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () in
                     do throws(RydshiftMirror.Panic) {
                         try crate.kit.Tick._drop(dropped.0)
                     } catch let dropping {
@@ -2762,11 +2762,11 @@ extension crate {
                         throw dropping
                     }
                     try crate.kit.Tick._drop(dropped.1)
-                }))
+                })
                 let called_closure_65: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Tick._drop(dropped)
                 }
-                let lefts: RydshiftMirror.Vec<crate.kit.Tick> = try operand_7!.map({ (parameter: (crate.kit.Tick, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> crate.kit.Tick in
+                let lefts: RydshiftMirror.Vec<crate.kit.Tick> = try operand_7.map({ (parameter: (crate.kit.Tick, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> crate.kit.Tick in
                     let left_8: crate.kit.Tick = parameter.0
                     var holds_part_12: Swift.Bool = true
                     var live_parameter: Swift.Bool = true
@@ -3711,15 +3711,15 @@ extension crate {
             try crate.patterns_owned.fields(true)
             try crate.patterns_owned.fields(false)
             do {
-                let operand_1: Swift.Optional<Swift.Optional<crate.kit.Loud>> = .`some`(Swift.Optional<crate.kit.Loud>.`some`(crate.kit.Loud(RydshiftMirror.Str("option"))))
-                let operand_3: Swift.Optional<RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>> = .`some`(RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>.ok(crate.kit.Loud(RydshiftMirror.Str("ok"))))
-                let operand_4: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("slot zero")))
-                try crate.patterns_owned.matches(operand_1!, operand_3!, crate.patterns_owned.Slot.Full(operand_4!, crate.kit.Loud(RydshiftMirror.Str("slot one"))))
+                let operand_1: Swift.Optional<crate.kit.Loud> = Swift.Optional<crate.kit.Loud>.`some`(crate.kit.Loud(RydshiftMirror.Str("option")))
+                let operand_3: RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud> = RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>.ok(crate.kit.Loud(RydshiftMirror.Str("ok")))
+                let operand_4: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("slot zero"))
+                try crate.patterns_owned.matches(operand_1, operand_3, crate.patterns_owned.Slot.Full(operand_4, crate.kit.Loud(RydshiftMirror.Str("slot one"))))
             }
             do {
-                let operand_7: Swift.Optional<Swift.Optional<crate.kit.Loud>> = .`some`(Swift.Optional<crate.kit.Loud>.none)
-                let operand_9: Swift.Optional<RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>> = .`some`(RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>.err(crate.kit.Loud(RydshiftMirror.Str("err"))))
-                try crate.patterns_owned.matches(operand_7!, operand_9!, crate.patterns_owned.Slot.Empty)
+                let operand_7: Swift.Optional<crate.kit.Loud> = Swift.Optional<crate.kit.Loud>.none
+                let operand_9: RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud> = RydshiftMirror.RustResult<crate.kit.Loud, crate.kit.Loud>.err(crate.kit.Loud(RydshiftMirror.Str("err")))
+                try crate.patterns_owned.matches(operand_7, operand_9, crate.patterns_owned.Slot.Empty)
             }
             block: do {
                 block_1: do {
@@ -3780,27 +3780,27 @@ extension crate {
                 try RydshiftMirror.Io.print(value_5)
             }
             do {
-                let operand_12: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((0 as Swift.UInt8)))
-                let operand_14: Swift.Optional<(crate.kit.Tick, crate.kit.Tick)> = .`some`((operand_12!, crate.kit.Tick((1 as Swift.UInt8))))
-                let operand_15: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((2 as Swift.UInt8)))
-                try crate.patterns_owned.parameters(operand_14!, (operand_15!, crate.kit.Tick((3 as Swift.UInt8))))
+                let operand_12: crate.kit.Tick = crate.kit.Tick((0 as Swift.UInt8))
+                let operand_14: (crate.kit.Tick, crate.kit.Tick) = (operand_12, crate.kit.Tick((1 as Swift.UInt8)))
+                let operand_15: crate.kit.Tick = crate.kit.Tick((2 as Swift.UInt8))
+                try crate.patterns_owned.parameters(operand_14, (operand_15, crate.kit.Tick((3 as Swift.UInt8))))
             }
             do {
-                let operand_18: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("spread first")))
-                let operand_19: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("spread bound")))
-                let operand_21: Swift.Optional<(crate.kit.Loud, crate.kit.Loud)> = .`some`((operand_19!, crate.kit.Loud(RydshiftMirror.Str("spread rest"))))
-                try crate.patterns_owned.spread(operand_18!, operand_21!, crate.kit.Loud(RydshiftMirror.Str("spread last")))
+                let operand_18: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("spread first"))
+                let operand_19: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("spread bound"))
+                let operand_21: (crate.kit.Loud, crate.kit.Loud) = (operand_19, crate.kit.Loud(RydshiftMirror.Str("spread rest")))
+                try crate.patterns_owned.spread(operand_18, operand_21, crate.kit.Loud(RydshiftMirror.Str("spread last")))
             }
             do {
-                let operand_23: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("both left")))
-                try crate.patterns_owned.both((operand_23!, crate.kit.Loud(RydshiftMirror.Str("both right"))))
+                let operand_23: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("both left"))
+                try crate.patterns_owned.both((operand_23, crate.kit.Loud(RydshiftMirror.Str("both right"))))
             }
             do {
                 var temporary: Swift.Optional<crate.kit.Loud> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_9: RydshiftMirror.Arguments
-                    let operand_26: Swift.Optional<crate.kit.Loud> = .`some`(crate.kit.Loud(RydshiftMirror.Str("kept")))
-                    temporary = .`some`(try crate.patterns_owned.kept((operand_26!, (7 as Swift.UInt32))))
+                    let operand_26: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("kept"))
+                    temporary = .`some`(try crate.patterns_owned.kept((operand_26, (7 as Swift.UInt32))))
                     let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary!._0)
                     let value_10: RydshiftMirror.Str = args_6._0
                     let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -3826,11 +3826,11 @@ extension crate {
             }
             do {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.kit.Tick>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.kit.Tick>>>(nil)
-                let operand_28: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((170 as Swift.UInt8)))
+                let operand_28: crate.kit.Tick = crate.kit.Tick((170 as Swift.UInt8))
                 let called_closure_7: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Tick._drop(dropped)
                 }
-                let value_12 = RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand_28!, crate.kit.Tick((171 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_7).enumerate().dropping({ (dropped: (Swift.UInt, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () in
+                let value_12 = RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand_28, crate.kit.Tick((171 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_7).enumerate().dropping({ (dropped: (Swift.UInt, crate.kit.Tick)) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Tick._drop(dropped.1)
                 })
                 do throws(RydshiftMirror.Panic) {
@@ -3912,8 +3912,8 @@ extension crate {
             }
             do {
                 var value_17: RydshiftMirror.Arguments
-                let operand_32: Swift.Optional<crate.patterns_owned.Pair> = .`some`(try crate.patterns_owned.pair(RydshiftMirror.Str("parameter left"), RydshiftMirror.Str("parameter right")))
-                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.patterns_owned.struct_parameter(operand_32!, crate.kit.Loud(RydshiftMirror.Str("after"))))
+                let operand_32: crate.patterns_owned.Pair = try crate.patterns_owned.pair(RydshiftMirror.Str("parameter left"), RydshiftMirror.Str("parameter right"))
+                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.patterns_owned.struct_parameter(operand_32, crate.kit.Loud(RydshiftMirror.Str("after"))))
                 let value_18: RydshiftMirror.Str = args_10._0
                 let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_18, formatter_7)
@@ -4013,16 +4013,16 @@ extension crate {
             }
             do {
                 let value_23: ((crate.kit.Tick, crate.kit.Tick), crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = closure
-                let operand_34: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((160 as Swift.UInt8)))
-                let operand_36: Swift.Optional<(crate.kit.Tick, crate.kit.Tick)> = .`some`((operand_34!, crate.kit.Tick((161 as Swift.UInt8))))
-                try value_23(operand_36!, crate.kit.Tick((162 as Swift.UInt8)))
+                let operand_34: crate.kit.Tick = crate.kit.Tick((160 as Swift.UInt8))
+                let operand_36: (crate.kit.Tick, crate.kit.Tick) = (operand_34, crate.kit.Tick((161 as Swift.UInt8)))
+                try value_23(operand_36, crate.kit.Tick((162 as Swift.UInt8)))
             }
             do {
                 var value_24: RydshiftMirror.Arguments
                 let value_25: crate.patterns_owned.Tally = crate.patterns_owned.Tally((1 as Swift.UInt8))
-                let operand_38: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((163 as Swift.UInt8)))
-                let operand_40: Swift.Optional<(crate.kit.Tick, crate.kit.Tick)> = .`some`((operand_38!, crate.kit.Tick((164 as Swift.UInt8))))
-                let args_14: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.patterns_owned.Tally.method(value_25, operand_40!, crate.kit.Tick((165 as Swift.UInt8))))
+                let operand_38: crate.kit.Tick = crate.kit.Tick((163 as Swift.UInt8))
+                let operand_40: (crate.kit.Tick, crate.kit.Tick) = (operand_38, crate.kit.Tick((164 as Swift.UInt8)))
+                let args_14: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.patterns_owned.Tally.method(value_25, operand_40, crate.kit.Tick((165 as Swift.UInt8))))
                 let value_26: Swift.UInt8 = args_14._0
                 let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_26, formatter_10)
@@ -4033,9 +4033,9 @@ extension crate {
             }
             do {
                 var value_27: RydshiftMirror.Arguments
-                let operand_42: Swift.Optional<crate.patterns_owned.Pair> = .`some`(try crate.patterns_owned.pair(RydshiftMirror.Str("associated left"), RydshiftMirror.Str("associated right")))
-                let operand_43: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((166 as Swift.UInt8)))
-                let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.patterns_owned.Tally.associated(operand_42!, (operand_43!, crate.kit.Tick((167 as Swift.UInt8)))))
+                let operand_42: crate.patterns_owned.Pair = try crate.patterns_owned.pair(RydshiftMirror.Str("associated left"), RydshiftMirror.Str("associated right"))
+                let operand_43: crate.kit.Tick = crate.kit.Tick((166 as Swift.UInt8))
+                let args_16: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(try crate.patterns_owned.Tally.associated(operand_42, (operand_43, crate.kit.Tick((167 as Swift.UInt8)))))
                 let value_28: RydshiftMirror.Str = args_16._0
                 let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_28, formatter_11)
@@ -4097,9 +4097,9 @@ extension crate {
                 }
                 var temporary_1: Swift.Optional<Swift.Array<crate.kit.Tick>> = nil
                 var holds_part_1: Swift.Bool = true
-                let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((26 as Swift.UInt8)))
-                let operand_1: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((27 as Swift.UInt8)))
-                temporary_1 = .`some`([operand!, operand_1!, crate.kit.Tick((28 as Swift.UInt8))])
+                let operand: crate.kit.Tick = crate.kit.Tick((26 as Swift.UInt8))
+                let operand_1: crate.kit.Tick = crate.kit.Tick((27 as Swift.UInt8))
+                temporary_1 = .`some`([operand, operand_1, crate.kit.Tick((28 as Swift.UInt8))])
                 let value_1: Swift.Array<crate.kit.Tick> = temporary_1!
                 let first: crate.kit.Tick = value_1[(0 as Swift.Int)]
                 holds_part_1 = false
@@ -4233,8 +4233,8 @@ extension crate {
         public static func panic_case_parameter_body() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((1 as Swift.UInt8)))
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.patterns_owned.checked((5 as Swift.UInt), (operand!, crate.kit.Tick((2 as Swift.UInt8)))))
+                let operand: crate.kit.Tick = crate.kit.Tick((1 as Swift.UInt8))
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.patterns_owned.checked((5 as Swift.UInt), (operand, crate.kit.Tick((2 as Swift.UInt8)))))
                 let value_1: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)

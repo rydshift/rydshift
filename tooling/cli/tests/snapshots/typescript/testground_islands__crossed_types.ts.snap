@@ -786,8 +786,10 @@ export function enums(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of everyShape()) {
-		const shape: Shape = item;
+	const items: Shape[] = everyShape();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = items[i] as Shape;
 		const twice: Shape = scaled(impl6.clone(shape), 2);
 		let v2!: Arguments;
 		const args3: [number, Shape] = [area(shape), shape] satisfies [number, Shape];

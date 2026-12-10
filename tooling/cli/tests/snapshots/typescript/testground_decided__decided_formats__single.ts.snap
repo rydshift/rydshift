@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground_decided.std-locations.ts";
-import { F32, Fmt, print, measureInUtf16, Range } from "@rydshift/mirror";
+import { F32, Fmt, print, measureInUtf16 } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 measureInUtf16();
 export function scaled(value: number): number {
@@ -10,8 +10,8 @@ export function scaled(value: number): number {
 }
 export function drifted(): number {
 	let total: number = 0;
-	loop: for (const item of Range.new<number>(0, 10)) {
-		const _: number = item;
+	loop: for (let i = 0; i < 10; i = i + 1) {
+		const _: number = i;
 		total = Math.fround(total + .10000000149011612);
 	}
 	return total;

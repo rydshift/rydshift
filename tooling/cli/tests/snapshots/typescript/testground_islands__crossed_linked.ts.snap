@@ -4,8 +4,8 @@ source: tooling/cli/tests/generated.rs
 import "./testground_islands.std-locations.ts";
 import { I8, U64, Usize, F64, Bool, Str, Fmt, print, Island, Vec, unwinding, Option, assignInPlace } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
-import { impl5, impl10 } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { Spelled, measure, Described } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
+import { impl5, impl10 } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import type { Wrapped, Reading } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
@@ -220,7 +220,8 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Reading<bigint>] = [widened(({ tag: "Missing" } satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args6: Argument[] = [Fmt.arg(args5[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args6: Argument[] = [Fmt.arg(args5[0], record.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -238,7 +239,8 @@ export function main(): undefined {
 		tag: "Exact",
 		0: 4294967295
 	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args8: Argument[] = [Fmt.arg(args7[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record2 = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args8: Argument[] = [Fmt.arg(args7[0], record2.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -257,7 +259,8 @@ export function main(): undefined {
 		low: 4,
 		high: 9
 	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args10: Argument[] = [Fmt.arg(args9[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record3 = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args10: Argument[] = [Fmt.arg(args9[0], record3.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",

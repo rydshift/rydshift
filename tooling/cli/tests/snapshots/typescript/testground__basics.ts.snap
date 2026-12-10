@@ -928,12 +928,14 @@ export function shadowing(parameter: number, option: OptionType<number>): [numbe
 	};
 	const captured2: number = 100;
 	let sum: number = 0;
-	loop: for (const item of [
+	const items: number[] = [
 		1,
 		2,
 		3
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		const value2: number = I32.mul(value, 10, panicSite24);
 		sum = I32.add(sum, value2, panicSite25);
 	}

@@ -335,10 +335,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             try RydshiftMirror.IslandCodecs.text.encode(word, &writer)
-            let called_closure_1: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1128()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            })
             let value: Failed = try RydshiftMirror.Island.proxyMoved(held, &reader)
             try reader.finish()
             return value

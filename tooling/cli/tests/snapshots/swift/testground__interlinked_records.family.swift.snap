@@ -8,33 +8,33 @@ extension crate.interlinked_records {
         public protocol Encoder {
             associatedtype Value
 
-            associatedtype _Associated4318_Done
+            associatedtype _Associated4566_Done
 
-            associatedtype _Associated4318_DoneBound0: crate.interlinked_records.family.Report where _Associated4318_DoneBound0.Value == Self._Associated4318_Done
+            associatedtype _Associated4566_DoneBound0: crate.interlinked_records.family.Report where _Associated4566_DoneBound0.Value == Self._Associated4566_Done
 
-            static func _drop_Associated4318_Done(_ param0: _Associated4318_Done) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4566_Done(_ param0: _Associated4566_Done) throws(RydshiftMirror.Panic) -> ()
 
-            static func number(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Self._Associated4318_Done
+            static func number(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Self._Associated4566_Done
 
-            static func record<F, Witness3: crate.interlinked_records.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated4318_Done where Witness3.Value == F, DropF.Value == F
+            static func record<F, Witness3: crate.interlinked_records.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated4566_Done where Witness3.Value == F, DropF.Value == F
 
-            static func tagged<T, E, Witness4: crate.interlinked_records.family.Tag, Witness5: crate.interlinked_records.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated4318_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E
+            static func tagged<T, E, Witness4: crate.interlinked_records.family.Tag, Witness5: crate.interlinked_records.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated4566_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E
         }
 
-        public enum Encoder__Associated4318_Done_Glue<Witness: Encoder>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4318_Done
+        public enum Encoder__Associated4566_Done_Glue<Witness: Encoder>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4566_Done
 
-            public static func drop(_ value: Witness._Associated4318_Done) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4318_Done(value)
+            public static func drop(_ value: Witness._Associated4566_Done) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4566_Done(value)
             }
         }
 
-        public protocol Object_Encoder<_Associated4318_Done>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated4318_Done
+        public protocol Object_Encoder<_Associated4566_Done>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated4566_Done
 
-            associatedtype _Associated4318_DoneBound0: crate.interlinked_records.family.Report where _Associated4318_DoneBound0.Value == _Associated4318_Done
+            associatedtype _Associated4566_DoneBound0: crate.interlinked_records.family.Report where _Associated4566_DoneBound0.Value == _Associated4566_Done
 
-            func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4318_Done
+            func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4566_Done
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -55,11 +55,11 @@ extension crate.interlinked_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated4318_Done = ObjectImplWitness._Associated4318_Done
+                public typealias _Associated4566_Done = ObjectImplWitness._Associated4566_Done
 
-                public typealias _Associated4318_DoneBound0 = ObjectImplWitness._Associated4318_DoneBound0
+                public typealias _Associated4566_DoneBound0 = ObjectImplWitness._Associated4566_DoneBound0
 
-                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4318_Done {
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4566_Done {
                     return try ObjectImplWitness.number(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -89,11 +89,11 @@ extension crate.interlinked_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated4318_Done = ObjectImplWitness._Associated4318_Done
+                public typealias _Associated4566_Done = ObjectImplWitness._Associated4566_Done
 
-                public typealias _Associated4318_DoneBound0 = ObjectImplWitness._Associated4318_DoneBound0
+                public typealias _Associated4566_DoneBound0 = ObjectImplWitness._Associated4566_DoneBound0
 
-                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4318_Done {
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4566_Done {
                     return try ObjectImplWitness.number(self.value, param0)
                 }
 
@@ -119,11 +119,11 @@ extension crate.interlinked_records {
                     self.glue = glue
                 }
 
-                public typealias _Associated4318_Done = ObjectImplWitness._Associated4318_Done
+                public typealias _Associated4566_Done = ObjectImplWitness._Associated4566_Done
 
-                public typealias _Associated4318_DoneBound0 = ObjectImplWitness._Associated4318_DoneBound0
+                public typealias _Associated4566_DoneBound0 = ObjectImplWitness._Associated4566_DoneBound0
 
-                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4318_Done {
+                public func Encoder_number(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated4566_Done {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
@@ -139,23 +139,23 @@ extension crate.interlinked_records {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: crate.interlinked_records.family.Report>: crate.interlinked_records.family.Encoder where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.interlinked_records.family.Object_Encoder<ObjectAssociated0>
 
-                public typealias _Associated4318_Done = ObjectAssociated0
+                public typealias _Associated4566_Done = ObjectAssociated0
 
-                public static func _drop_Associated4318_Done(_ param0: _Associated4318_Done) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated4566_Done(_ param0: _Associated4566_Done) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated4318_DoneBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated4566_DoneBound0 = ObjectAssociatedBound0_0
 
                 public static func number(_ param0: RydshiftMirror.MutRef<any crate.interlinked_records.family.Object_Encoder<ObjectAssociated0>>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
                     return try param0.value.Encoder_number(param1)
                 }
 
-                public static func record<F, Witness3: crate.interlinked_records.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated4318_Done where Witness3.Value == F, DropF.Value == F {
+                public static func record<F, Witness3: crate.interlinked_records.family.Fields, DropF: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: RydshiftMirror.Str, _ param2: F, _ witness3: Witness3.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> Self._Associated4566_Done where Witness3.Value == F, DropF.Value == F {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
 
-                public static func tagged<T, E, Witness4: crate.interlinked_records.family.Tag, Witness5: crate.interlinked_records.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated4318_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E {
+                public static func tagged<T, E, Witness4: crate.interlinked_records.family.Tag, Witness5: crate.interlinked_records.family.Encode, DropT: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: T, _ param2: E, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Self._Associated4566_Done where Witness4.Value == T, Witness5.Value == E, DropT.Value == T, DropE.Value == E {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -164,7 +164,7 @@ extension crate.interlinked_records {
         public protocol Encode {
             associatedtype Value
 
-            static func encode<E, Witness3: crate.interlinked_records.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated4318_Done where Witness3.Value == E, DropE.Value == E
+            static func encode<E, Witness3: crate.interlinked_records.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated4566_Done where Witness3.Value == E, DropE.Value == E
         }
 
         public protocol Object_Encode: RydshiftMirror.DynamicLayout {
@@ -243,7 +243,7 @@ extension crate.interlinked_records {
             public enum Witness: crate.interlinked_records.family.Encode {
                 public typealias Value = any crate.interlinked_records.family.Object_Encode
 
-                public static func encode<E, Witness3: crate.interlinked_records.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated4318_Done where Witness3.Value == E, DropE.Value == E {
+                public static func encode<E, Witness3: crate.interlinked_records.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated4566_Done where Witness3.Value == E, DropE.Value == E {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }

@@ -744,22 +744,17 @@ extension crate.associated_records {
             public static func filed(_ param0: Value, _ param1: any crate.associated_records.charted.Object_Charter<Self._Associated296_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_records.charted.Filed>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>> = { (part: RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>> in
-                        let called_closure_0: (RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> = { (part: RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> in
-                            let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                        return part.placed({ (part: RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> in
+                            return part.placed({ (part: Opened._Associated296_Part) -> Any in
                                 return part
-                            }
-                            let called_closure_1: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            }, { (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
-                        }
-                        let called_closure_1: (RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> = { (part: RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> in
-                            let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            })
+                        }, { (part: RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> in
+                            return part.crossed({ (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            return part.crossed(called_closure_0)
-                        }
-                        return part.placed(called_closure_0, called_closure_1)
+                            })
+                        })
                     }
                     let called_closure_1: (Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
@@ -768,22 +763,17 @@ extension crate.associated_records {
                         return part
                     }
                     let called_closure_3: (RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Opened._Associated296_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Any>> = { (part: RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Opened._Associated296_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Any>> in
-                        let called_closure_0: (RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> in
-                            let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                        return part.placed({ (part: RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> in
+                            return part.placed({ (part: Opened._Associated296_Part) -> Any in
                                 return part
-                            }
-                            let called_closure_1: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            }, { (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
-                        }
-                        let called_closure_1: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            })
+                        }, { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> in
+                            return part.crossed({ (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            return part.crossed(called_closure_0)
-                        }
-                        return part.placed(called_closure_0, called_closure_1)
+                            })
+                        })
                     }
                     let called_closure_4: (Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
@@ -792,25 +782,19 @@ extension crate.associated_records {
                         return part
                     }
                     let called_closure_6: (RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Opened._Associated296_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Any>> = { (part: RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Opened._Associated296_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Any>> in
-                        let called_closure_0: (RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> = { (part: RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> in
-                            let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                        return part.placed({ (part: RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> in
+                            return part.placed({ (part: Opened._Associated296_Part) -> Any in
                                 return part
-                            }
-                            let called_closure_1: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            }, { (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
-                        }
-                        let called_closure_1: (RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> = { (part: RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> in
-                            let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            })
+                        }, { (part: RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> in
+                            return part.crossed({ (part: Any) -> Opened._Associated296_Part in
                                 return (part as? Opened._Associated296_Part)!
-                            }
-                            let called_closure_1: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                            }, { (part: Opened._Associated296_Part) -> Any in
                                 return part
-                            }
-                            return part.crossed(called_closure_0, called_closure_1)
-                        }
-                        return part.placed(called_closure_0, called_closure_1)
+                            })
+                        })
                     }
                     let called_closure_7: (Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any = { (part: Opened._Associated296_Part) throws(RydshiftMirror.Panic) -> Any in
                         return part
@@ -826,24 +810,19 @@ extension crate.associated_records {
             public static func charter(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.charted.Object_Charter<Self._Associated296_Part>> {
                 func opened<Opened: crate.associated_records.charted.Filed>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.charted.Object_Charter<Self._Associated296_Part>> {
                     let given: RydshiftMirror.Box<any crate.associated_records.charted.Object_Charter<Opened._Associated296_Part>> = try Opened.charter((param0 as? Opened.Value)!)
-                    let called_closure_0: (any crate.associated_records.charted.Object_Charter<Opened._Associated296_Part>) -> any crate.associated_records.charted.Object_Charter<Any> = { (part: any crate.associated_records.charted.Object_Charter<Opened._Associated296_Part>) -> any crate.associated_records.charted.Object_Charter<Any> in
+                    return given.crossed({ (part: any crate.associated_records.charted.Object_Charter<Opened._Associated296_Part>) -> any crate.associated_records.charted.Object_Charter<Any> in
                         let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>> = { (part: RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>> in
-                            let called_closure_0: (RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> = { (part: RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> in
-                                let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            return part.placed({ (part: RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState> in
+                                return part.placed({ (part: Any) -> Opened._Associated296_Part in
                                     return (part as? Opened._Associated296_Part)!
-                                }
-                                let called_closure_1: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                }, { (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                return part.placed(called_closure_0, called_closure_1)
-                            }
-                            let called_closure_1: (RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> = { (part: RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> in
-                                let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                })
+                            }, { (part: RydshiftMirror.HashMap<Swift.UInt8, Opened._Associated296_Part, RydshiftMirror.RandomState>) -> RydshiftMirror.HashMap<Swift.UInt8, Any, RydshiftMirror.RandomState> in
+                                return part.crossed({ (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                return part.crossed(called_closure_0)
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
+                                })
+                            })
                         }
                         let called_closure_1: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part in
                             return (part as? Opened._Associated296_Part)!
@@ -852,22 +831,17 @@ extension crate.associated_records {
                             return (part as? Opened._Associated296_Part)!
                         }
                         let called_closure_3: (RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Opened._Associated296_Part>> = { (part: RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<Opened._Associated296_Part>> in
-                            let called_closure_0: (RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> = { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            return part.placed({ (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated296_Part> in
+                                return part.placed({ (part: Any) -> Opened._Associated296_Part in
                                     return (part as? Opened._Associated296_Part)!
-                                }
-                                let called_closure_1: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                }, { (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                return part.placed(called_closure_0, called_closure_1)
-                            }
-                            let called_closure_1: (RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> = { (part: RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> in
-                                let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                })
+                            }, { (part: RydshiftMirror.Vec<Opened._Associated296_Part>) -> RydshiftMirror.Vec<Any> in
+                                return part.crossed({ (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                return part.crossed(called_closure_0)
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
+                                })
+                            })
                         }
                         let called_closure_4: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part in
                             return (part as? Opened._Associated296_Part)!
@@ -876,25 +850,19 @@ extension crate.associated_records {
                             return (part as? Opened._Associated296_Part)!
                         }
                         let called_closure_6: (RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Opened._Associated296_Part>> = { (part: RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Any>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.BTreeSet<Opened._Associated296_Part>> in
-                            let called_closure_0: (RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> = { (part: RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> in
-                                let called_closure_0: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                            return part.placed({ (part: RydshiftMirror.BTreeSet<Any>) -> RydshiftMirror.BTreeSet<Opened._Associated296_Part> in
+                                return part.placed({ (part: Any) -> Opened._Associated296_Part in
                                     return (part as? Opened._Associated296_Part)!
-                                }
-                                let called_closure_1: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                }, { (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                return part.placed(called_closure_0, called_closure_1)
-                            }
-                            let called_closure_1: (RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> = { (part: RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> in
-                                let called_closure_0: (Opened._Associated296_Part) -> Any = { (part: Opened._Associated296_Part) -> Any in
+                                })
+                            }, { (part: RydshiftMirror.BTreeSet<Opened._Associated296_Part>) -> RydshiftMirror.BTreeSet<Any> in
+                                return part.crossed({ (part: Opened._Associated296_Part) -> Any in
                                     return part
-                                }
-                                let called_closure_1: (Any) -> Opened._Associated296_Part = { (part: Any) -> Opened._Associated296_Part in
+                                }, { (part: Any) -> Opened._Associated296_Part in
                                     return (part as? Opened._Associated296_Part)!
-                                }
-                                return part.crossed(called_closure_0, called_closure_1)
-                            }
-                            return part.placed(called_closure_0, called_closure_1)
+                                })
+                            })
                         }
                         let called_closure_7: (Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part = { (part: Any) throws(RydshiftMirror.Panic) -> Opened._Associated296_Part in
                             return (part as? Opened._Associated296_Part)!
@@ -903,8 +871,7 @@ extension crate.associated_records {
                             return (part as? Opened._Associated296_Part)!
                         }
                         return (crate.associated_records.charted._CrossedObject0<Any, Opened._Associated296_Part>(original: part, Charter_chart_param0: called_closure_0, Charter_chart_param1: called_closure_1, Charter_chart_param2: called_closure_2, Charter_file_param0: called_closure_3, Charter_file_param1: called_closure_4, Charter_file_param2: called_closure_5, Charter_sort_param1: called_closure_6, Charter_sort_param2: called_closure_7, Charter_sort_param3: called_closure_8) as any crate.associated_records.charted.Object_Charter<Any>)
-                    }
-                    return given.crossed(called_closure_0)
+                    })
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1032,8 +999,8 @@ extension crate.associated_records {
             public typealias Bound1 = crate.associated_records.charted.impl1<V, Witness1, DropV>
 
             public static func part(_ this: crate.associated_records.charted.Holder<V>, _ mark: Swift.UInt8) throws(RydshiftMirror.Panic) -> (V, Swift.UInt8) {
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/charted.rs", line: (96 as Swift.UInt32), column: (17 as Swift.UInt32))))
-                return (operand!, mark)
+                let operand: V = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/testground/src/associated_records/charted.rs", line: (96 as Swift.UInt32), column: (17 as Swift.UInt32)))
+                return (operand, mark)
             }
 
             public static func filed(_ this: crate.associated_records.charted.Holder<V>, _ charter: any crate.associated_records.charted.Object_Charter<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -1081,13 +1048,13 @@ extension crate.associated_records {
                         }
                         try value_2.Charter_chart(value_3, operand_6!, value_4)
                     }
-                    let operand_11: Swift.Optional<(Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>)> = .`some`(((0 as Swift.UInt8), RydshiftMirror.Vec<(V, Swift.UInt8)>(elements: [try crate.associated_records.charted.impl2<V, Witness1, Witness2, Witness3, Witness4, RydshiftMirror.EqPartialEq<Witness5>, Layout0, DropV>.part(this, (5 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.associated_records.charted._Composed5<Layout0, crate.associated_records.charted._Layout0>>.self))))
+                    let operand_11: (Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>) = ((0 as Swift.UInt8), RydshiftMirror.Vec<(V, Swift.UInt8)>(elements: [try crate.associated_records.charted.impl2<V, Witness1, Witness2, Witness3, Witness4, RydshiftMirror.EqPartialEq<Witness5>, Layout0, DropV>.part(this, (5 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.associated_records.charted._Composed5<Layout0, crate.associated_records.charted._Layout0>>.self)))
                     let called_closure_3: (RydshiftMirror.Vec<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Vec<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () in
                         try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () in
                             try DropV.drop(element.0)
                         })
                     }
-                    let files: RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>> = try RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>>.gathered(RydshiftMirror.Elements([operand_11!, ((4 as Swift.UInt8), RydshiftMirror.Vec<(V, Swift.UInt8)>(growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.associated_records.charted._Composed5<Layout0, crate.associated_records.charted._Layout0>>.self)))], .sequential).dropping({ (dropped: (Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>)) throws(RydshiftMirror.Panic) -> () in
+                    let files: RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>> = try RydshiftMirror.BTreeMap<Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>>.gathered(RydshiftMirror.Elements([operand_11, ((4 as Swift.UInt8), RydshiftMirror.Vec<(V, Swift.UInt8)>(growth: RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.associated_records.charted._Composed5<Layout0, crate.associated_records.charted._Layout0>>.self)))], .sequential).dropping({ (dropped: (Swift.UInt8, RydshiftMirror.Vec<(V, Swift.UInt8)>)) throws(RydshiftMirror.Panic) -> () in
                         try RydshiftMirror.Panics.dropAll(dropped.1.elements, { (element: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () in
                             try DropV.drop(element.0)
                         })
@@ -1710,7 +1677,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4667521406200200555, high: 17770781802587953505)
+                return RydshiftMirror.TypeId(low: 10928273761407408179, high: 4240008182106558784)
             }
         }
 

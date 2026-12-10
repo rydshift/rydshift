@@ -87,6 +87,7 @@ export function clone(self: Count): Count {
 export function default_(): Count {
 	return { 0: U32.Default.default() } satisfies Count;
 }
+export interface MadeTypes {}
 export type MadeRecord<Self> = {
 	"three"(): Self;
 	readonly From: {
@@ -594,9 +595,13 @@ export function from2(value: boolean): Count {
 	const c: boolean = value;
 	let v3!: number;
 	if (c) {
-		v3 = 100;
+		let v!: number;
+		v = 100;
+		v3 = v;
 	} else {
-		v3 = 200;
+		let v2!: number;
+		v2 = 200;
+		v3 = v2;
 	}
 	return { 0: v3 } satisfies Count;
 }
@@ -604,7 +609,7 @@ export function from3(value: Count): number {
 	return value[0];
 }
 export function tryFrom(value: string): ResultType<Count, RustStringType> {
-	return Option.okOrElse(Option.map(Char.toDigit(value, 10), pointed$[crate]_279915), (): RustStringType => {
+	return Option.okOrElse(Option.map(Char.toDigit(value, 10), pointed$[crate]_284201), (): RustStringType => {
 		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string] = [value] satisfies [string];
@@ -671,97 +676,37 @@ export function extend<
 }, drop0?: (value: Items) => void): undefined {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1.intoIter_0;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Associated0 = dictionary1.intoIter(items);
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite1);
+				provided = own(dictionary1.intoIter(items), (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite1);
 			} else {
 				live = false;
-				const held2: Associated0 = dictionary1.intoIter(items);
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s);
+				provided = Iter.map(Iter.fromRecordHybrid(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			const value: number = Iter.sum(provided, U32);
 			self[0] = U32.add(self[0], value, panicSite2);
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -816,9 +761,13 @@ export function extend2<
 						const c: boolean = item2;
 						let v3!: number;
 						if (c) {
-							v3 = 100;
+							let v!: number;
+							v = 100;
+							v3 = v;
 						} else {
-							v3 = 1e3;
+							let v2!: number;
+							v2 = 1e3;
+							v3 = v2;
 						}
 						self[0] = U32.add(self[0], v3, panicSite3);
 					}
@@ -884,95 +833,35 @@ export function sum<Items>(items: Items, dictionary1: {
 }, drop0?: (value: Items) => void): Count {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Items = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite4);
+				provided = own(items, (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite4);
 			} else {
 				live = false;
-				const held2: Items = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return { 0: Iter.sum(provided, U32) } satisfies Count;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1006,103 +895,43 @@ export function sum2<Items>(items: Items, dictionary1: {
 }, drop0?: (value: Items) => void): Count {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: MapIter<boolean, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Items = items;
-				let s2!: {
-					"call"(arg0: boolean, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (item2: boolean): number => {
-							if (item2) {
-								return 10;
-							} else {
-								return 1;
-							}
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
+				provided = own(items, (item2: boolean): number => {
+					if (item2) {
+						return 10;
+					} else {
+						return 1;
 					}
-				}
-				provided = own(held3, s2, panicSite5);
+				}, panicSite5);
 			} else {
 				live = false;
-				const held2: Items = items;
-				let s!: {
-					"call"(arg0: boolean, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (item: boolean): number => {
-							if (item) {
-								return 10;
-							} else {
-								return 1;
-							}
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
+				provided = Iter.map(Iter.fromRecordHybrid(items, dictionary1, drop0), (item: boolean): number => {
+					if (item) {
+						return 10;
+					} else {
+						return 1;
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1, drop0), s);
+				});
 			}
 			return { 0: Iter.sum(provided, U32) } satisfies Count;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1136,95 +965,35 @@ export function product<Items>(items: Items, dictionary1: {
 }, drop0?: (value: Items) => void): Count {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Items = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite6);
+				provided = own(items, (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite6);
 			} else {
 				live = false;
-				const held2: Items = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return { 0: Iter.product(provided, U32) } satisfies Count;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1267,95 +1036,35 @@ export function fromIter<
 }, drop0?: (value: Items) => void): Count {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1.intoIter_0;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Associated0 = dictionary1.intoIter(items);
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite7);
+				provided = own(dictionary1.intoIter(items), (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite7);
 			} else {
 				live = false;
-				const held2: Associated0 = dictionary1.intoIter(items);
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s);
+				provided = Iter.map(Iter.fromRecordHybrid(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return { 0: Option.unwrapOr(Iter.max(provided, U32.Ord, U32.PartialOrd), 0) } satisfies Count;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1398,95 +1107,35 @@ export function fromIter2<
 }, drop0?: (value: Items) => void): Count {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1.intoIter_0;
 			let provided!: MapIter<boolean, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: Associated0 = dictionary1.intoIter(items);
-				let s2!: {
-					"call"(arg0: boolean, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (_2: boolean): number => {
-							return 1;
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite8);
+				provided = own(dictionary1.intoIter(items), (_2: boolean): number => {
+					return 1;
+				}, panicSite8);
 			} else {
 				live = false;
-				const held2: Associated0 = dictionary1.intoIter(items);
-				let s!: {
-					"call"(arg0: boolean, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (_: boolean): number => {
-							return 1;
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (dictionary1.IntoIter_drop !== void 0) {
-									dictionary1.IntoIter_drop(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s);
+				provided = Iter.map(Iter.fromRecordHybrid(dictionary1.intoIter(items), dictionary1.intoIter_0, dictionary1.IntoIter_drop), (_: boolean): number => {
+					return 1;
+				});
 			}
 			return { 0: Iter.sum(provided, U32) } satisfies Count;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1515,9 +1164,13 @@ export function addAssign2(self: Count, other: boolean): undefined {
 	const c: boolean = other;
 	let v3!: number;
 	if (c) {
-		v3 = 1e3;
+		let v!: number;
+		v = 1e3;
+		v3 = v;
 	} else {
-		v3 = 0;
+		let v2!: number;
+		v2 = 0;
+		v3 = v2;
 	}
 	self[0] = U32.add(self[0], v3, panicSite11);
 	return;
@@ -2344,6 +1997,11 @@ export function wrapped<Value>(self: Value, dictionary1: MadeRecord<Value>, drop
 export function wrap<Value>(dictionary1: WrappedRecord<Value>, drop0?: (value: Value) => void): number {
 	return dictionary1.wrapped(dictionary1.From.from(9, panicSite30));
 }
+export interface SourceTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0,
@@ -2449,6 +2107,9 @@ export function sourced<
 			}
 		}
 	}
+}
+export interface SnakeTypes {
+	readonly A0: unknown;
 }
 export type SnakeRecord<
 	Self,
@@ -2565,6 +2226,7 @@ export function clone2(self: Soft): Soft {
 	print(Fmt.compose(["soft\n"], [], []));
 	return { 0: U32.add(self[0], 10, panicSite37) } satisfies Soft;
 }
+export interface LookedTypes {}
 export type LookedRecord<Self> = {
 	readonly Index: {
 		readonly index: (left: Self, right: number, at?: LocationType) => number;
@@ -2639,25 +2301,32 @@ export function looked<Value>(value: Value, dictionary1: LookedRecord<Value>, dr
 	print(v);
 	return;
 }
+export interface HolderNested {
+	readonly N0: LookedTypes;
+}
+export interface HolderTypes {
+	readonly A0: unknown;
+	readonly N: HolderNested;
+}
 export type HolderRecord<
 	Self,
 	Associated0,
-	Associated1,
-	Associated2
+	Nested0 extends HolderNested = HolderNested
 > = {
-	"held"(arg0: Self): Associated2;
-	readonly held_0: DynBound<Associated2, LookedObjectRecord<Associated2>, LookedRecord<Associated2>>;
-	readonly Held_drop?: ((value: Associated2) => void) | undefined;
+	"held"(arg0: Self): Associated0;
+	readonly held_0: DynBound<Associated0, LookedObjectRecord<Associated0>, LookedRecord<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type HolderObjectRecord<
 	Self,
 	Associated0,
-	Associated1,
-	Associated2
+	Nested0 extends HolderNested = HolderNested
 > = {
-	"held"(arg0: Self): Associated2;
-	readonly held_0: DynBound<Associated2, LookedObjectRecord<Associated2>, LookedRecord<Associated2>>;
-	readonly Held_drop?: ((value: Associated2) => void) | undefined;
+	"held"(arg0: Self): Associated0;
+	readonly held_0: DynBound<Associated0, LookedObjectRecord<Associated0>, LookedRecord<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export function held(self: number): Pair {
 	return {
@@ -2668,19 +2337,18 @@ export function held(self: number): Pair {
 export function holder<
 	Value,
 	Associated0 = unknown,
-	Associated1 = unknown,
-	Associated2 = unknown
->(value: Value, dictionary1: HolderRecord<Value, Associated0, Associated1, Associated2>, drop0?: (value: Value) => void): undefined {
+	Nested0 extends HolderNested = HolderNested
+>(value: Value, dictionary1: HolderRecord<Value, Associated0, Nested0>, drop0?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
-			const held2: Associated2 = dictionary1.held(value);
+			const held2: Associated0 = dictionary1.held(value);
 			{
 				let unwound = false;
 				try {
-					looked<Associated2>(held2, dictionary1.held_0, dictionary1.Held_drop);
+					looked<Associated0>(held2, dictionary1.held_0, dictionary1.Held_drop);
 					let v!: Arguments;
 					const args: [number, string] = [dictionary1.held_0.Index.index(held2, 0, panicSite41), dictionary1.held_0.Index_1.index(held2, false, panicSite42)] satisfies [number, string];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -2893,39 +2561,12 @@ export function show<Value>(value: Value, dictionary1: DynBound<Value, ShowObjec
 	return;
 }
 export function main(): undefined {
-	made<Count>(impl22(impl3, impl4, { into: (value: Count, at?: LocationType) => {
-		return impl5.from(value, at);
-	} }, impl6, { tryInto: (value: Count) => {
-		return impl7.tryFrom(value, Location.stdAt(stdSite3));
-	} }, impl8, impl9, impl10, impl11, impl12, impl13, impl14, impl15, impl16, impl17, impl18, impl19, {
-		...impl20,
-		isEq: false
-	}, {
-		...impl21,
-		isEq: false
-	}, impl2, impl1, impl0));
+	made<Count>(impl22);
 	let v!: Arguments;
 	const args: [number, [number, number, RustStringType], [RustStringType, RustStringType]] = [
-		wrap<Count>(impl23(impl22(impl3, impl4, { into: (value: Count, at?: LocationType) => {
-			return impl5.from(value, at);
-		} }, impl6, { tryInto: (value: Count) => {
-			return impl7.tryFrom(value, Location.stdAt(stdSite3));
-		} }, impl8, impl9, impl10, impl11, impl12, impl13, impl14, impl15, impl16, impl17, impl18, impl19, {
-			...impl20,
-			isEq: false
-		}, {
-			...impl21,
-			isEq: false
-		}, impl2, impl1, impl0), impl3)),
+		wrap<Count>(impl23(impl22, impl3)),
 		sourced<Fixed, RustStringType, Count, string>({} satisfies Fixed, impl24),
-		snaked<string, RustStringType>("AbC", impl25({
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}))
+		snaked<string, RustStringType>("AbC", impl25)
 	] satisfies [number, [number, number, RustStringType], [RustStringType, RustStringType]];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], U32.Display.fmt),
@@ -2979,7 +2620,7 @@ export function main(): undefined {
 	print(v);
 	let count!: Count;
 	let soft!: Soft;
-	const patternValue = pairs<Count, Soft>({ 0: 1 } satisfies Count, { 0: 2 } satisfies Soft, impl1, impl27, impl28(impl1));
+	const patternValue = pairs<Count, Soft>({ 0: 1 } satisfies Count, { 0: 2 } satisfies Soft, impl1, impl27, impl28);
 	true && (count = patternValue[0], true) && (soft = patternValue[1], true);
 	let v2!: Arguments;
 	const args3: [number, Count, Soft] = [
@@ -3036,11 +2677,11 @@ export function main(): undefined {
 	looked<Pair>({
 		0: 1,
 		1: 2
-	} satisfies Pair, impl31(impl29, impl30));
-	holder(6, impl32);
-	span<RangeType<number>>(Range.new<number>(1, 5), impl33(Bound.RangeRangeBounds()));
-	span<Own>({} satisfies Own, impl35(impl34));
-	const vt = impl39(impl38(impl37), impl36);
+	} satisfies Pair, impl31);
+	holder<number, Pair, impl32Types["N"]>(6, impl32);
+	span<RangeType<number>>(Range.new<number>(1, 5), impl33);
+	span<Own>({} satisfies Own, impl35);
+	const vt = impl39;
 	const object_: DynType<{} & {
 		readonly Text: {};
 		readonly Named: {};
@@ -3087,7 +2728,7 @@ export function main(): undefined {
 		vtable: {
 			...vt,
 			Text: vt,
-			Named: impl38(impl37),
+			Named: impl38,
 			AsRef: impl37,
 			AsRef$1: impl36
 		}
@@ -3275,8 +2916,8 @@ export function main(): undefined {
 		}
 	]);
 	print(v3);
-	show<Fixed>({} satisfies Fixed, impl42(impl40, impl41));
-	const vt2 = impl42(impl40, impl41);
+	show<Fixed>({} satisfies Fixed, impl42);
+	const vt2 = impl42;
 	const object_2: DynType<{} & {
 		readonly Show: {};
 		readonly Conv: {
@@ -3659,532 +3300,61 @@ export const impl20 = { eq: (arg0: Count, arg1: number, _at?: LocationType): boo
 export const impl21 = { eq: (arg0: Count, arg1: boolean, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export function impl22(supertrait0: {
-	readonly from: (value: number, at?: LocationType) => Count;
-}, supertrait1: {
-	readonly from: (value: boolean, at?: LocationType) => Count;
-}, supertrait2: {
-	readonly into: (value: Count, at?: LocationType) => number;
-}, supertrait3: {
-	readonly tryFrom: (value: string, at?: LocationType) => ResultType<Count, RustStringType>;
-}, supertrait4: {
-	readonly tryInto: (value: Count, at?: LocationType) => ResultType<number, boolean>;
-}, supertrait5: {
-	readonly fromStr: (value: string) => ResultType<Count, number>;
-} & {
-	readonly Err_drop?: ((value: number) => void) | undefined;
-}, supertrait6: {
-	"extend"<
-		Taken,
-		Made
-	>(value: Count, iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Count, item: number, at?: LocationType): undefined;
-	"extendReserve"?(value: Count, additional: number | bigint, at?: LocationType): undefined;
-}, supertrait7: {
-	"extend"<
-		Taken,
-		Made
-	>(value: Count, iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<boolean>;
-			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: boolean) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: boolean) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Count, item: boolean, at?: LocationType): undefined;
-	"extendReserve"?(value: Count, additional: number | bigint, at?: LocationType): undefined;
-}, supertrait8: {
-	"sum"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-}, supertrait9: {
-	"sum"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<boolean>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<boolean>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		readonly Item_drop?: ((value: boolean) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-}, supertrait10: {
-	"product"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-}, supertrait11: {
-	"fromIter"<
-		Taken,
-		Made
-	>(iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-}, supertrait12: {
-	"fromIter"<
-		Taken,
-		Made
-	>(iterator: Taken, takenRecord: {
-		readonly intoIter: (value: Taken) => Made;
-		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<boolean>;
-			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: boolean) => void) | undefined;
-		};
-		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-		readonly Item_drop?: ((value: boolean) => void) | undefined;
-	}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-}, supertrait13: {
-	readonly add: (left: Count, right: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}, supertrait14: {
-	readonly add: (left: Count, right: boolean, at?: LocationType) => bigint;
-} & {
-	readonly Output_drop?: ((value: bigint) => void) | undefined;
-}, supertrait15: {
-	"addAssign"(left: Count, right: number, at?: LocationType): undefined;
-}, supertrait16: {
-	"addAssign"(left: Count, right: boolean, at?: LocationType): undefined;
-}, supertrait17: {
-	readonly eq: (left: Count, right: number, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Count): undefined;
-}, supertrait18: {
-	readonly eq: (left: Count, right: boolean, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Count): undefined;
-}, supertrait19: {
-	readonly default: () => Count;
-}, supertrait20: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}, supertrait21: {
-	"fmt"(value: Count, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"three"(): Count;
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Count;
-	};
-	readonly From_1: {
-		readonly from: (value: boolean, at?: LocationType) => Count;
-	};
-	readonly Into: {
+export const impl22 = {
+	three: (): Count => {
+		return three<Count>(impl3, impl4, { into: (value: Count, at?: LocationType) => {
+			return impl5.from(value, at);
+		} }, impl6, { tryInto: (value: Count) => {
+			return impl7.tryFrom(value, Location.stdAt(stdSite3));
+		} }, impl8, impl9, impl10, impl11, impl12, impl13, impl14, impl15, impl16, impl17, impl18, impl19, {
+			...impl20,
+			isEq: false
+		}, {
+			...impl21,
+			isEq: false
+		}, impl2, impl1, impl0, impl22);
+	},
+	From: impl3,
+	From_1: impl4,
+	Into: ({ into: (value: Count, at?: LocationType) => {
+		return impl5.from(value, at);
+	} } satisfies {
 		readonly into: (value: Count, at?: LocationType) => number;
-	};
-	readonly TryFrom: {
-		readonly tryFrom: (value: string, at?: LocationType) => ResultType<Count, RustStringType>;
-	};
-	readonly TryInto: {
+	}) as {
+		readonly into: (value: Count, at?: LocationType) => number;
+	},
+	TryFrom: impl6,
+	TryInto: ({ tryInto: (value: Count) => {
+		return impl7.tryFrom(value, Location.stdAt(stdSite3));
+	} } satisfies {
 		readonly tryInto: (value: Count, at?: LocationType) => ResultType<number, boolean>;
-	};
-	readonly FromStr: {
-		readonly fromStr: (value: string) => ResultType<Count, number>;
-	} & {
-		readonly Err_drop?: ((value: number) => void) | undefined;
-	};
-	readonly Extend: {
-		"extend"<
-			Taken,
-			Made
-		>(value: Count, iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: number) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Count, item: number, at?: LocationType): undefined;
-		"extendReserve"?(value: Count, additional: number | bigint, at?: LocationType): undefined;
-	};
-	readonly Extend_7: {
-		"extend"<
-			Taken,
-			Made
-		>(value: Count, iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<boolean>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<boolean>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: boolean) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: boolean) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Count, item: boolean, at?: LocationType): undefined;
-		"extendReserve"?(value: Count, additional: number | bigint, at?: LocationType): undefined;
-	};
-	readonly Sum: {
-		"sum"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-	};
-	readonly Sum_9: {
-		"sum"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<boolean>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<boolean>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: boolean) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-	};
-	readonly Product: {
-		"product"<Taken>(iterator: Taken, takenRecord: {
-			readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-	};
-	readonly FromIterator: {
-		"fromIter"<
-			Taken,
-			Made
-		>(iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: number) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-	};
-	readonly FromIterator_12: {
-		"fromIter"<
-			Taken,
-			Made
-		>(iterator: Taken, takenRecord: {
-			readonly intoIter: (value: Taken) => Made;
-			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<boolean>;
-				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<boolean>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<boolean>) | undefined;
-				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: boolean) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<boolean>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<boolean>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: boolean) => void) | undefined;
-			};
-			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
-			readonly Item_drop?: ((value: boolean) => void) | undefined;
-		}, at?: LocationType, dropTaken?: (value: Taken) => void): Count;
-	};
-	readonly Add: {
-		readonly add: (left: Count, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-	readonly Add_14: {
-		readonly add: (left: Count, right: boolean, at?: LocationType) => bigint;
-	} & {
-		readonly Output_drop?: ((value: bigint) => void) | undefined;
-	};
-	readonly AddAssign: {
-		"addAssign"(left: Count, right: number, at?: LocationType): undefined;
-	};
-	readonly AddAssign_16: {
-		"addAssign"(left: Count, right: boolean, at?: LocationType): undefined;
-	};
-	readonly PartialEq: {
-		readonly eq: (left: Count, right: number, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Count): undefined;
-	};
-	readonly PartialEq_18: {
-		readonly eq: (left: Count, right: boolean, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Count): undefined;
-	};
-	readonly Default: {
-		readonly default: () => Count;
-	};
-	readonly Clone: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Count, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record = {
-		three: (): Count => {
-			return three<Count>(supertrait0, supertrait1, supertrait2, supertrait3, supertrait4, supertrait5, supertrait6, supertrait7, supertrait8, supertrait9, supertrait10, supertrait11, supertrait12, supertrait13, supertrait14, supertrait15, supertrait16, supertrait17, supertrait18, supertrait19, supertrait20, supertrait21, record);
-		},
-		From: supertrait0,
-		From_1: supertrait1,
-		Into: supertrait2,
-		TryFrom: supertrait3,
-		TryInto: supertrait4,
-		FromStr: supertrait5,
-		Extend: supertrait6,
-		Extend_7: supertrait7,
-		Sum: supertrait8,
-		Sum_9: supertrait9,
-		Product: supertrait10,
-		FromIterator: supertrait11,
-		FromIterator_12: supertrait12,
-		Add: supertrait13,
-		Add_14: supertrait14,
-		AddAssign: supertrait15,
-		AddAssign_16: supertrait16,
-		PartialEq: supertrait17,
-		PartialEq_18: supertrait18,
-		Default: supertrait19,
-		Clone: supertrait20,
-		Debug: supertrait21
-	};
-	return record;
-}
+	}) as {
+		readonly tryInto: (value: Count, at?: LocationType) => ResultType<number, boolean>;
+	},
+	FromStr: impl8,
+	Extend: impl9,
+	Extend_7: impl10,
+	Sum: impl11,
+	Sum_9: impl12,
+	Product: impl13,
+	FromIterator: impl14,
+	FromIterator_12: impl15,
+	Add: impl16,
+	Add_14: impl17,
+	AddAssign: impl18,
+	AddAssign_16: impl19,
+	PartialEq: {
+		...impl20,
+		isEq: false
+	},
+	PartialEq_18: {
+		...impl21,
+		isEq: false
+	},
+	Default: impl2,
+	Clone: impl1,
+	Debug: impl0
+};
 export function impl23<
 	Value,
 	Associated0 = unknown,
@@ -4195,13 +3365,13 @@ export function impl23<
 >(dictionary1: MadeRecord<Value>, supertrait0: {
 	readonly from: (value: number, at?: LocationType) => Value;
 }, drop0?: (value: Value) => void): WrappedRecord<Value> {
-	const record2 = {
+	const record = {
 		wrapped: (arg0: Value): number => {
 			return wrapped(arg0, dictionary1, drop0);
 		},
 		From: supertrait0
 	};
-	return record2;
+	return record;
 }
 export const impl24 = {
 	text: (arg0: Fixed): string => {
@@ -4241,17 +3411,18 @@ export const impl24 = {
 		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
 	}
 };
-export function impl25(supertrait0: ({
-	readonly toOwned: (value: string) => RustStringType;
-} & {
-	readonly owned_0: {
-		"borrow"(value: RustStringType): string;
-	};
-}) & {
-	readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
-}): {
-	"snake"(arg0: string): RustStringType;
-	readonly ToOwned: ({
+export const impl25 = {
+	snake: (arg0: string): RustStringType => {
+		return snake(arg0);
+	},
+	ToOwned: ({
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	} satisfies ({
 		readonly toOwned: (value: string) => RustStringType;
 	} & {
 		readonly owned_0: {
@@ -4259,140 +3430,61 @@ export function impl25(supertrait0: ({
 		};
 	}) & {
 		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
-	};
-} {
-	const record3 = {
-		snake: (arg0: string): RustStringType => {
-			return snake(arg0);
-		},
-		ToOwned: supertrait0
-	};
-	return record3;
-}
+	}) as ({
+		readonly toOwned: (value: string) => RustStringType;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: RustStringType): string;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+	}
+};
 export const impl26 = { fmt: (arg0: Soft, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
 export const impl27 = { clone: (arg0: Soft, _at?: LocationType): Soft => {
 	return clone2(arg0);
 } };
-export function impl28(supertrait0: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}): {
-	"pairs"(arg0: Count, arg1: Soft): [Count, Soft];
-	readonly Clone: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-} {
-	const record4 = {
-		pairs: (arg0: Count, arg1: Soft): [Count, Soft] => {
-			return pairs<Count, Soft>(arg0, arg1, supertrait0, impl27, record4);
-		},
-		Clone: supertrait0
-	};
-	return record4;
-}
+export const impl28 = {
+	pairs: (arg0: Count, arg1: Soft): [Count, Soft] => {
+		return pairs<Count, Soft>(arg0, arg1, impl1, impl27, impl28);
+	},
+	Clone: impl1
+};
 export const impl29 = { index: (arg0: Pair, arg1: number, caller0?: LocationType): number => {
 	return index(arg0, arg1, caller0 ?? panicSite43);
 } };
 export const impl30 = { index: (arg0: Pair, arg1: boolean, caller0?: LocationType): string => {
 	return index2(arg0, arg1, caller0 ?? panicSite44);
 } };
-export function impl31(supertrait0: {
-	readonly index: (left: Pair, right: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}, supertrait1: {
-	readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-} & {
-	readonly Output_drop?: ((value: string) => void) | undefined;
-}): {
-	readonly Index: {
-		readonly index: (left: Pair, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
+export const impl31 = {
+	Index: impl29,
+	Index_1: impl30
+};
+export interface impl32Types extends HolderTypes {
+	readonly A0: Pair;
+	readonly N: {
+		readonly N0: {};
 	};
-	readonly Index_1: {
-		readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-	} & {
-		readonly Output_drop?: ((value: string) => void) | undefined;
-	};
-} {
-	const record5 = {
-		Index: supertrait0,
-		Index_1: supertrait1
-	};
-	return record5;
 }
-export const impl32 = {
+export const impl32: {
+	"held"(arg0: number): Pair;
+	readonly held_0: DynBound<Pair, LookedObjectRecord<Pair>, LookedRecord<Pair>>;
+	readonly Held_drop?: ((value: Pair) => void) | undefined;
+	readonly "#nested"?: impl32Types["N"] | undefined;
+} = {
 	held: (arg0: number): Pair => {
 		return held(arg0);
 	},
-	held_0: ({
-		...impl31(impl29, impl30),
-		Index: impl29,
-		Index_1: impl30
-	} satisfies {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	} & {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	}) as {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	} & {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	}
+	held_0: impl31
 };
-export function impl33(supertrait0: RangeBoundsRecord<RangeType<number>, number>): {
-	"has"(arg0: RangeType<number>, arg1: number): boolean;
-	readonly RangeBounds: RangeBoundsRecord<RangeType<number>, number>;
-} {
-	const record6 = {
-		has: (arg0: RangeType<number>, arg1: number): boolean => {
-			return has<RangeType<number>>(arg0, arg1, supertrait0, record6);
-		},
-		RangeBounds: supertrait0
-	};
-	return record6;
-}
+export const impl33 = {
+	has: (arg0: RangeType<number>, arg1: number): boolean => {
+		return has<RangeType<number>>(arg0, arg1, Bound.RangeRangeBounds(), impl33);
+	},
+	RangeBounds: (Bound.RangeRangeBounds() satisfies RangeBoundsRecord<RangeType<number>, number>) as RangeBoundsRecord<RangeType<number>, number>
+};
 export const impl34 = {
 	startBound: (arg0: Own): BoundType<number> => {
 		return startBound(arg0);
@@ -4401,83 +3493,36 @@ export const impl34 = {
 		return endBound(arg0);
 	}
 };
-export function impl35(supertrait0: RangeBoundsRecord<Own, number>): {
-	"has"(arg0: Own, arg1: number): boolean;
-	readonly RangeBounds: RangeBoundsRecord<Own, number>;
-} {
-	const record7 = {
-		has: (arg0: Own, arg1: number): boolean => {
-			return has<Own>(arg0, arg1, supertrait0, record7);
-		},
-		RangeBounds: supertrait0
-	};
-	return record7;
-}
+export const impl35 = {
+	has: (arg0: Own, arg1: number): boolean => {
+		return has<Own>(arg0, arg1, impl34, impl35);
+	},
+	RangeBounds: impl34
+};
 export const impl36 = { asRef: (arg0: Words): string => {
 	return asRef(arg0);
 } };
 export const impl37 = { asRef: (arg0: Words): number[] | SliceMut<number> => {
 	return asRef2(arg0);
 } };
-export function impl38(supertrait0: {
-	"asRef"(value: Words): number[] | SliceMut<number>;
-}): {
-	readonly AsRef: {
-		"asRef"(value: Words): number[] | SliceMut<number>;
-	};
-} {
-	const record8 = { AsRef: supertrait0 };
-	return record8;
-}
-export function impl39(supertrait0: {
-	readonly AsRef: {
-		"asRef"(value: Words): number[] | SliceMut<number>;
-	};
-}, supertrait1: {
-	"asRef"(value: Words): string;
-}): {
-	readonly named: {
-		readonly AsRef: {
-			"asRef"(value: Words): number[] | SliceMut<number>;
-		};
-	};
-	readonly AsRef: {
-		"asRef"(value: Words): string;
-	};
-} {
-	const record9 = {
-		named: supertrait0,
-		AsRef: supertrait1
-	};
-	return record9;
-}
+export const impl38 = { AsRef: impl37 };
+export const impl39 = {
+	named: impl38,
+	AsRef: impl36
+};
 export const impl40 = { shared: (arg0: Fixed): number => {
 	return shared(arg0);
 } };
 export const impl41 = { shared: (arg0: Fixed): number => {
 	return shared2(arg0);
 } };
-export function impl42(supertrait0: {
-	"shared"(arg0: Fixed): number;
-}, supertrait1: {
-	"shared"(arg0: Fixed): number;
-}): {
-	readonly conv: {
-		"shared"(arg0: Fixed): number;
-	};
-	readonly conv_1: {
-		"shared"(arg0: Fixed): number;
-	};
-} {
-	const record10 = {
-		conv: supertrait0,
-		conv_1: supertrait1
-	};
-	return record10;
-}
-const pointed$[crate]_279915: {
+export const impl42 = {
+	conv: impl40,
+	conv_1: impl41
+};
+const pointed$[crate]_284201: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Count;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:279915", pointed$[crate]_279915);
+Island.registerValue("[crate]:284201", pointed$[crate]_284201);

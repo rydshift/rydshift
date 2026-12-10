@@ -592,7 +592,25 @@ export function methods(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[];
-	loop: for (const item of shapes.slice()) {
+	const items: DynType<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): string;
+		"sides"(): number;
+		"described"(arg0: unknown): string;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = shapes.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
 		const shape: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
@@ -609,7 +627,23 @@ export function methods(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}> = item;
+		}> = items[i] as DynType<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+			"sides"(): number;
+			"described"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+				"sides"(): number;
+				"described"(arg0: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
 		let v4!: Arguments;
 		const dyn: DynType<{
 			"area"(arg0: unknown): number;

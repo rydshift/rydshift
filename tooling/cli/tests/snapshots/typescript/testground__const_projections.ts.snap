@@ -2,9 +2,31 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, Vec, unwinding, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, FormatterType, RustStringType } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, RustString, Fmt, Formatter, Closure, unfilled, fill, print, Vec, unwinding, continued, continueUnwinding, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/const_projections.rs", 69, 9);
+function dropGlue0<Inner>(value: WrappedShape<Inner>, drop0?: (value: Inner) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<
+	Inner,
+	Associated0
+>(value: WrappedShape<Associated0>, drop0?: (value: Associated0) => void): void {
+	{
+		const dropped2 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
+	}
+}
+export interface PacksTypes {
+	readonly A0: unknown;
+}
 export type PacksRecord<
 	Self,
 	Associated0
@@ -41,10 +63,7 @@ export type Byte = {
 	0: number;
 };
 export function pack(self: Byte): number[] {
-	const repeat: number = self[0];
-	return Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	return Array<number>(4).fill(self[0]);
 }
 export function pack2(self: Byte): [number, number] {
 	return [self[0], U8.wrappingAdd(self[0], 1)] satisfies [number, number];
@@ -171,6 +190,9 @@ export function packed<
 	Associated0 = unknown
 >(value: T, N: number | bigint, dictionary1: PacksRecord<T, Associated0>, drop0?: (value: T) => void): Associated0 {
 	return dictionary1.pack(value);
+}
+export interface UnpacksTypes {
+	readonly A0: unknown;
 }
 export type UnpacksRecord<
 	Self,
@@ -448,7 +470,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number, number] = [roundTrip({ 0: 1 } satisfies Byte, 4, impl2(impl0)), roundTrip({ 0: 1 } satisfies Byte, 2, impl3(impl1))] satisfies [number, number];
+	const args5: [number, number] = [roundTrip({ 0: 1 } satisfies Byte, 4, impl2), roundTrip({ 0: 1 } satisfies Byte, 2, impl3)] satisfies [number, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -534,8 +556,279 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
+	selfBoundRecords();
 	return;
 }
+export interface ShapeNested {
+	readonly N0: ShapeTypes;
+}
+export interface ShapeTypes {
+	readonly A0: unknown;
+	readonly N: ShapeNested;
+}
+export type ShapeRecord<
+	Self,
+	Associated0,
+	Nested0 extends ShapeNested = ShapeNested
+> = {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Associated0;
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Self;
+	};
+	readonly next_0: ShapeRecord<Associated0, Nested0["N0"]["A0"], Nested0["N0"]["N"]>;
+	readonly Next_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export function nextRank<
+	Self,
+	Associated0 = unknown,
+	Nested0 extends ShapeNested = ShapeNested
+>(dictionary1: {
+	"fmt"(value: Self, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly default: () => Self;
+}, dictionary3: ShapeRecord<Self, Associated0, Nested0>, drop0?: (value: Self) => void): number | bigint {
+	return dictionary3.next_0.rank();
+}
+export function next<
+	Self,
+	Associated0 = unknown,
+	Nested0 extends ShapeNested = ShapeNested
+>(dictionary1: {
+	"fmt"(value: Self, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary2: {
+	readonly default: () => Self;
+}, dictionary3: ShapeRecord<Self, Associated0, Nested0>, drop0?: (value: Self) => void): Associated0 {
+	return dictionary3.next_0.Default.default();
+}
+export type Fixed = {};
+export function fmt(self: Fixed, f: FormatterType, N: number | bigint): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Fixed");
+}
+export function default_(N: number | bigint): Fixed {
+	return {} satisfies Fixed;
+}
+export function rank(N: number | bigint): number | bigint {
+	return N;
+}
+export type Same = {};
+export function fmt2(self: Same, f: FormatterType, N: number | bigint): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Same");
+}
+export function default_2(N: number | bigint): Same {
+	return {} satisfies Same;
+}
+export function rank2(N: number | bigint): number | bigint {
+	return N;
+}
+export type WrappedShape<Inner> = {
+	0: Inner;
+};
+export function fmt3<Inner>(self: WrappedShape<Inner>, f: FormatterType, dictionary1: {
+	"fmt"(value: Inner, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Inner) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "WrappedShape", [self[0]], [dictionary1]);
+}
+export function default_3<Inner>(dictionary1: {
+	readonly default: () => Inner;
+}, drop0?: (value: Inner) => void): WrappedShape<Inner> {
+	return { 0: dictionary1.default() } satisfies WrappedShape<Inner>;
+}
+export function rank3<
+	Inner,
+	Associated0 = unknown,
+	Nested0 extends ShapeNested = ShapeNested
+>(dictionary1: ShapeRecord<Inner, Associated0, Nested0>, drop0?: (value: Inner) => void): number | bigint {
+	return Usize.saturatingAdd(dictionary1.rank(), 1);
+}
+export type Dynamic = {};
+export function fmt4(self: Dynamic, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Formatter.writeStr(f, "Dynamic");
+}
+export function default_4(): Dynamic {
+	return {} satisfies Dynamic;
+}
+export function rank4(): number | bigint {
+	return 7;
+}
+export function describeShape<
+	Item,
+	Associated0 = unknown,
+	Nested0 extends ShapeNested = ShapeNested
+>(dictionary1: ShapeRecord<Item, Associated0, Nested0>, drop0?: (value: Item) => void): undefined {
+	let tmp!: Item | undefined;
+	let tmp2!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: Item = dictionary1.Default.default();
+			tmp = t;
+			const s: Item = t;
+			const s2: number | bigint = dictionary1.rank();
+			const t2: Associated0 = dictionary1.next();
+			tmp2 = t2;
+			const args: [Item, number | bigint, Associated0, number | bigint] = [
+				s,
+				s2,
+				t2,
+				dictionary1.nextRank()
+			] satisfies [Item, number | bigint, Associated0, number | bigint];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], dictionary1.Debug.fmt),
+				Fmt.arg(args[1], Usize.Display.fmt),
+				Fmt.arg(args[2], dictionary1.next_0.Debug.fmt),
+				Fmt.arg(args[3], Usize.Display.fmt)
+			] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" rank ",
+				" next ",
+				" rank ",
+				"\n"
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						if (dictionary1.Next_drop !== void 0) {
+							dictionary1.Next_drop(tmp2);
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp !== void 0) {
+						if (drop0 !== void 0) {
+							drop0(tmp);
+						}
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						if (dictionary1.Next_drop !== void 0) {
+							dictionary1.Next_drop(tmp2);
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp !== void 0) {
+						if (drop0 !== void 0) {
+							drop0(tmp);
+						}
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	return;
+}
+export function selfBoundRecords(): undefined {
+	describeShape<Fixed, Fixed, impl8Types["N"]>(impl8(3, impl6(3), impl7(3)));
+	describeShape<Fixed, Fixed, impl8Types["N"]>(impl8(0, impl6(0), impl7(0)));
+	describeShape<Same, Same, impl11Types["N"]>(impl11(4, impl9(4), impl10(4)));
+	describeShape(impl14<Fixed, Fixed, impl8Types["N"]>(impl8(2, impl6(2), impl7(2)), impl12<Fixed>(impl6(2)), impl13<Fixed>(impl7(2))));
+	const record = impl12<Same>(impl9(1));
+	const record2 = impl13<Same>(impl10(1));
+	describeShape(impl14(impl14<Same, Same, impl11Types["N"]>(impl11(1, impl9(1), impl10(1)), record, record2), impl12<WrappedShape<Same>>(record), impl13<WrappedShape<Same>>(record2)));
+	describeShape<Dynamic, Dynamic, impl17Types["N"]>(impl17);
+	return;
+}
+export const impl17: {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Dynamic;
+	readonly Debug: {
+		"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Dynamic;
+	};
+	readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+	readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+	readonly "#nested"?: impl17Types["N"] | undefined;
+} = unfilled();
 export const impl0 = {
 	pack: (arg0: Byte): number[] => {
 		return pack(arg0);
@@ -570,66 +863,18 @@ export const impl1 = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}
 };
-export function impl2(supertrait0: {
-	"pack"(arg0: Byte): number[];
-	"width"(arg0: Byte): number | bigint;
-	readonly packed_0: {
-		"fmt"(value: number[], formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Packed_drop?: ((value: number[]) => void) | undefined;
-}): {
-	"unpack"(arg0: number[]): number;
-	readonly packs: {
-		"pack"(arg0: Byte): number[];
-		"width"(arg0: Byte): number | bigint;
-		readonly packed_0: {
-			"fmt"(value: number[], formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly Packed_drop?: ((value: number[]) => void) | undefined;
-	};
-} {
-	const record = {
-		unpack: (arg0: number[]): number => {
-			return unpack(arg0);
-		},
-		packs: supertrait0
-	};
-	return record;
-}
-export function impl3(supertrait0: {
-	"pack"(arg0: Byte): [number, number];
-	"width"(arg0: Byte): number | bigint;
-	readonly packed_0: {
-		"fmt"(value: [number, number], formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Packed_drop?: ((value: [number, number]) => void) | undefined;
-}): {
-	"unpack"(arg0: [number, number]): number;
-	readonly packs: {
-		"pack"(arg0: Byte): [number, number];
-		"width"(arg0: Byte): number | bigint;
-		readonly packed_0: {
-			"fmt"(value: [number, number], formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-		readonly Packed_drop?: ((value: [number, number]) => void) | undefined;
-	};
-} {
-	const record2 = {
-		unpack: (arg0: [number, number]): number => {
-			return unpack2(arg0);
-		},
-		packs: supertrait0
-	};
-	return record2;
-}
+export const impl2 = {
+	unpack: (arg0: number[]): number => {
+		return unpack(arg0);
+	},
+	packs: impl0
+};
+export const impl3 = {
+	unpack: (arg0: [number, number]): number => {
+		return unpack2(arg0);
+	},
+	packs: impl1
+};
 export const impl4 = {
 	buffer: (arg0: Bytes, N: number | bigint): number[] => {
 		return buffer(arg0, N);
@@ -664,3 +909,574 @@ export const impl5 = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}
 };
+export function impl6(N: number | bigint): {
+	"fmt"(value: Fixed, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Fixed, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt(arg0, arg1, N);
+	} };
+	return record3;
+}
+export function impl7(N: number | bigint): {
+	readonly default: () => Fixed;
+} {
+	const record4 = { default: (): Fixed => {
+		return default_(N);
+	} };
+	return record4;
+}
+export interface impl8Types extends ShapeTypes {
+	readonly A0: Fixed;
+	readonly N: {
+		readonly N0: impl8Types;
+	};
+}
+export function impl8(N: number | bigint, supertrait0: {
+	"fmt"(value: Fixed, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, supertrait1: {
+	readonly default: () => Fixed;
+}): {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Fixed;
+	readonly Debug: {
+		"fmt"(value: Fixed, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Fixed;
+	};
+	readonly next_0: ShapeRecord<Fixed, Fixed, impl8Types["N"]>;
+	readonly Next_drop?: ((value: Fixed) => void) | undefined;
+	readonly "#nested"?: impl8Types["N"] | undefined;
+} {
+	const record5 = ({
+		rank: (): number | bigint => {
+			return rank(N);
+		},
+		nextRank: (): number | bigint => {
+			return nextRank<Fixed, Fixed, impl8Types["N"]>(supertrait0, supertrait1, record5);
+		},
+		next: (): Fixed => {
+			return next<Fixed, Fixed, impl8Types["N"]>(supertrait0, supertrait1, record5);
+		},
+		Debug: supertrait0,
+		Default: supertrait1,
+		get next_0(): {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Fixed;
+			readonly Debug: {
+				"fmt"(value: Fixed, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Fixed;
+			};
+			readonly next_0: ShapeRecord<Fixed, impl8Types["A0"], impl8Types["N"]>;
+			readonly Next_drop?: ((value: Fixed) => void) | undefined;
+			readonly "#nested"?: impl8Types["N"] | undefined;
+		} {
+			return impl8(0, impl6(0), impl7(0));
+		}
+	} satisfies {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Fixed;
+		readonly Debug: {
+			"fmt"(value: Fixed, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Fixed;
+		};
+		readonly next_0: ShapeRecord<Fixed, Fixed, impl8Types["N"]>;
+		readonly Next_drop?: ((value: Fixed) => void) | undefined;
+		readonly "#nested"?: impl8Types["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Fixed;
+			readonly Debug: {
+				"fmt"(value: Fixed, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Fixed;
+			};
+			readonly next_0: ShapeRecord<Fixed, impl8Types["A0"], impl8Types["N"]>;
+			readonly Next_drop?: ((value: Fixed) => void) | undefined;
+			readonly "#nested"?: impl8Types["N"] | undefined;
+		};
+	}) as {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Fixed;
+		readonly Debug: {
+			"fmt"(value: Fixed, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Fixed;
+		};
+		readonly next_0: ShapeRecord<Fixed, Fixed, impl8Types["N"]>;
+		readonly Next_drop?: ((value: Fixed) => void) | undefined;
+		readonly "#nested"?: impl8Types["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Fixed;
+			readonly Debug: {
+				"fmt"(value: Fixed, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Fixed;
+			};
+			readonly next_0: ShapeRecord<Fixed, impl8Types["A0"], impl8Types["N"]>;
+			readonly Next_drop?: ((value: Fixed) => void) | undefined;
+			readonly "#nested"?: impl8Types["N"] | undefined;
+		};
+	};
+	return record5;
+}
+export function impl9(N: number | bigint): {
+	"fmt"(value: Same, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record6 = { fmt: (arg0: Same, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt2(arg0, arg1, N);
+	} };
+	return record6;
+}
+export function impl10(N: number | bigint): {
+	readonly default: () => Same;
+} {
+	const record7 = { default: (): Same => {
+		return default_2(N);
+	} };
+	return record7;
+}
+export interface impl11Types extends ShapeTypes {
+	readonly A0: Same;
+	readonly N: {
+		readonly N0: impl11Types;
+	};
+}
+export function impl11(N: number | bigint, supertrait0: {
+	"fmt"(value: Same, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, supertrait1: {
+	readonly default: () => Same;
+}): {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Same;
+	readonly Debug: {
+		"fmt"(value: Same, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Same;
+	};
+	readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+	readonly Next_drop?: ((value: Same) => void) | undefined;
+	readonly "#nested"?: impl11Types["N"] | undefined;
+} {
+	const record8 = ({
+		rank: (): number | bigint => {
+			return rank2(N);
+		},
+		nextRank: (): number | bigint => {
+			return nextRank<Same, Same, impl11Types["N"]>(supertrait0, supertrait1, record8);
+		},
+		next: (): Same => {
+			return next<Same, Same, impl11Types["N"]>(supertrait0, supertrait1, record8);
+		},
+		Debug: supertrait0,
+		Default: supertrait1,
+		get next_0(): {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Same;
+			readonly Debug: {
+				"fmt"(value: Same, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Same;
+			};
+			readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+			readonly Next_drop?: ((value: Same) => void) | undefined;
+			readonly "#nested"?: impl11Types["N"] | undefined;
+		} {
+			return record8;
+		}
+	} satisfies {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Same;
+		readonly Debug: {
+			"fmt"(value: Same, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Same;
+		};
+		readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+		readonly Next_drop?: ((value: Same) => void) | undefined;
+		readonly "#nested"?: impl11Types["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Same;
+			readonly Debug: {
+				"fmt"(value: Same, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Same;
+			};
+			readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+			readonly Next_drop?: ((value: Same) => void) | undefined;
+			readonly "#nested"?: impl11Types["N"] | undefined;
+		};
+	}) as {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Same;
+		readonly Debug: {
+			"fmt"(value: Same, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Same;
+		};
+		readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+		readonly Next_drop?: ((value: Same) => void) | undefined;
+		readonly "#nested"?: impl11Types["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): Same;
+			readonly Debug: {
+				"fmt"(value: Same, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => Same;
+			};
+			readonly next_0: ShapeRecord<Same, Same, impl11Types["N"]>;
+			readonly Next_drop?: ((value: Same) => void) | undefined;
+			readonly "#nested"?: impl11Types["N"] | undefined;
+		};
+	};
+	return record8;
+}
+export function impl12<Inner>(dictionary1: {
+	"fmt"(value: Inner, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Inner) => void): {
+	"fmt"(value: WrappedShape<Inner>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record9 = { fmt: (arg0: WrappedShape<Inner>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt3<Inner>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record9;
+}
+export function impl13<Inner>(dictionary1: {
+	readonly default: () => Inner;
+}, drop0?: (value: Inner) => void): {
+	readonly default: () => WrappedShape<Inner>;
+} {
+	const record10 = { default: (): WrappedShape<Inner> => {
+		return default_3<Inner>(dictionary1, drop0);
+	} };
+	return record10;
+}
+export interface impl14Types<
+	Inner,
+	Nested0 extends ShapeTypes
+> extends ShapeTypes {
+	readonly A0: WrappedShape<Nested0["A0"]>;
+	readonly N: {
+		readonly N0: impl14Types<Nested0["A0"], Nested0["N"]["N0"]>;
+	};
+}
+export function impl14<
+	Inner,
+	Associated0 = unknown,
+	Nested0 extends ShapeNested = ShapeNested
+>(dictionary1: ShapeRecord<Inner, Associated0, Nested0>, supertrait0: {
+	"fmt"(value: WrappedShape<Inner>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, supertrait1: {
+	readonly default: () => WrappedShape<Inner>;
+}, drop0?: (value: Inner) => void): {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): WrappedShape<Associated0>;
+	readonly Debug: {
+		"fmt"(value: WrappedShape<Inner>, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => WrappedShape<Inner>;
+	};
+	readonly next_0: ShapeRecord<WrappedShape<Associated0>, impl14Types<Associated0, Nested0["N0"]>["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]>;
+	readonly Next_drop?: ((value: WrappedShape<Associated0>) => void) | undefined;
+	readonly "#nested"?: impl14Types<Inner, {
+		readonly A0: Associated0;
+		readonly N: Nested0;
+	}>["N"] | undefined;
+} {
+	const record11 = ({
+		rank: (): number | bigint => {
+			return rank3(dictionary1, drop0);
+		},
+		nextRank: (): number | bigint => {
+			return nextRank<WrappedShape<Inner>, WrappedShape<Associated0>, impl14Types<Inner, {
+				readonly A0: Associated0;
+				readonly N: Nested0;
+			}>["N"]>(supertrait0, supertrait1, record11, (value: WrappedShape<Inner>): void => {
+				dropGlue0(value, drop0);
+			});
+		},
+		next: (): WrappedShape<Associated0> => {
+			return next<WrappedShape<Inner>, WrappedShape<Associated0>, impl14Types<Inner, {
+				readonly A0: Associated0;
+				readonly N: Nested0;
+			}>["N"]>(supertrait0, supertrait1, record11, (value: WrappedShape<Inner>): void => {
+				dropGlue0(value, drop0);
+			});
+		},
+		Next_drop: (value: WrappedShape<Associated0>): void => {
+			dropGlue1(value, dictionary1.Next_drop);
+		},
+		Debug: supertrait0,
+		Default: supertrait1,
+		get next_0(): {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): WrappedShape<Nested0["N0"]["A0"]>;
+			readonly Debug: {
+				"fmt"(value: WrappedShape<Associated0>, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => WrappedShape<Associated0>;
+			};
+			readonly next_0: ShapeRecord<WrappedShape<Nested0["N0"]["A0"]>, impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["N"]>;
+			readonly Next_drop?: ((value: WrappedShape<Nested0["N0"]["A0"]>) => void) | undefined;
+			readonly "#nested"?: impl14Types<Associated0, Nested0["N0"]>["N"] | undefined;
+		} {
+			return impl14(dictionary1.next_0, impl12<Associated0>(dictionary1.next_0.Debug, dictionary1.Next_drop), impl13<Associated0>(dictionary1.next_0.Default, dictionary1.Next_drop), dictionary1.Next_drop);
+		}
+	} satisfies {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): WrappedShape<Associated0>;
+		readonly Debug: {
+			"fmt"(value: WrappedShape<Inner>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => WrappedShape<Inner>;
+		};
+		readonly next_0: ShapeRecord<WrappedShape<Associated0>, impl14Types<Associated0, Nested0["N0"]>["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]>;
+		readonly Next_drop?: ((value: WrappedShape<Associated0>) => void) | undefined;
+		readonly "#nested"?: impl14Types<Inner, {
+			readonly A0: Associated0;
+			readonly N: Nested0;
+		}>["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): WrappedShape<Nested0["N0"]["A0"]>;
+			readonly Debug: {
+				"fmt"(value: WrappedShape<Associated0>, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => WrappedShape<Associated0>;
+			};
+			readonly next_0: ShapeRecord<WrappedShape<Nested0["N0"]["A0"]>, impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["N"]>;
+			readonly Next_drop?: ((value: WrappedShape<Nested0["N0"]["A0"]>) => void) | undefined;
+			readonly "#nested"?: impl14Types<Associated0, Nested0["N0"]>["N"] | undefined;
+		};
+	}) as {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): WrappedShape<Associated0>;
+		readonly Debug: {
+			"fmt"(value: WrappedShape<Inner>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => WrappedShape<Inner>;
+		};
+		readonly next_0: ShapeRecord<WrappedShape<Associated0>, impl14Types<Associated0, Nested0["N0"]>["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]>;
+		readonly Next_drop?: ((value: WrappedShape<Associated0>) => void) | undefined;
+		readonly "#nested"?: impl14Types<Inner, {
+			readonly A0: Associated0;
+			readonly N: Nested0;
+		}>["N"] | undefined;
+	} & {
+		readonly next_0: {
+			"rank"(): number | bigint;
+			"nextRank"(): number | bigint;
+			"next"(): WrappedShape<Nested0["N0"]["A0"]>;
+			readonly Debug: {
+				"fmt"(value: WrappedShape<Associated0>, formatter: FormatterType): unknown;
+			} & {
+				readonly trustedRandomAccess?: boolean | undefined;
+			};
+			readonly Default: {
+				readonly default: () => WrappedShape<Associated0>;
+			};
+			readonly next_0: ShapeRecord<WrappedShape<Nested0["N0"]["A0"]>, impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["A0"], impl14Types<Associated0, Nested0["N0"]>["N"]["N0"]["N"]>;
+			readonly Next_drop?: ((value: WrappedShape<Nested0["N0"]["A0"]>) => void) | undefined;
+			readonly "#nested"?: impl14Types<Associated0, Nested0["N0"]>["N"] | undefined;
+		};
+	};
+	return record11;
+}
+export const impl15 = { fmt: (arg0: Dynamic, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl16 = { default: (): Dynamic => {
+	return default_4();
+} };
+export interface impl17Types extends ShapeTypes {
+	readonly A0: Dynamic;
+	readonly N: {
+		readonly N0: impl17Types;
+	};
+}
+fill(impl17, ({
+	rank: (): number | bigint => {
+		return rank4();
+	},
+	nextRank: (): number | bigint => {
+		return nextRank<Dynamic, Dynamic, impl17Types["N"]>(impl15, impl16, impl17);
+	},
+	next: (): Dynamic => {
+		return next<Dynamic, Dynamic, impl17Types["N"]>(impl15, impl16, impl17);
+	},
+	Debug: impl15,
+	Default: impl16,
+	get next_0(): {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Dynamic;
+		readonly Debug: {
+			"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Dynamic;
+		};
+		readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+		readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+		readonly "#nested"?: impl17Types["N"] | undefined;
+	} {
+		return impl17;
+	}
+} satisfies {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Dynamic;
+	readonly Debug: {
+		"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Dynamic;
+	};
+	readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+	readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+	readonly "#nested"?: impl17Types["N"] | undefined;
+} & {
+	readonly next_0: {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Dynamic;
+		readonly Debug: {
+			"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Dynamic;
+		};
+		readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+		readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+		readonly "#nested"?: impl17Types["N"] | undefined;
+	};
+}) as {
+	"rank"(): number | bigint;
+	"nextRank"(): number | bigint;
+	"next"(): Dynamic;
+	readonly Debug: {
+		"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Dynamic;
+	};
+	readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+	readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+	readonly "#nested"?: impl17Types["N"] | undefined;
+} & {
+	readonly next_0: {
+		"rank"(): number | bigint;
+		"nextRank"(): number | bigint;
+		"next"(): Dynamic;
+		readonly Debug: {
+			"fmt"(value: Dynamic, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Dynamic;
+		};
+		readonly next_0: ShapeRecord<Dynamic, Dynamic, impl17Types["N"]>;
+		readonly Next_drop?: ((value: Dynamic) => void) | undefined;
+		readonly "#nested"?: impl17Types["N"] | undefined;
+	};
+});

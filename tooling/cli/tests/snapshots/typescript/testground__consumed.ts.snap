@@ -289,7 +289,7 @@ export function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_73060();
+					s = closureOf$[crate]_73991();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -610,7 +610,7 @@ export function sums(): undefined {
 	}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
-	const held: Names = { 0: Vec.made([
+	const names: First = impl2.sum<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid({ 0: Vec.made([
 		"m",
 		"no",
 		"pqr"
@@ -629,55 +629,29 @@ export function sums(): undefined {
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Names;
-	let s!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (loud: Loud): number | bigint => {
-				{
-					let unwound = false;
-					try {
-						return IntegerCrossing.wideHybrid(Str.len(loud[0]));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(loud);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(loud);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue2(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue2(held);
-				}
-			}
-		}
-	}
-	const names: First = impl2.sum<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
+	}) } satisfies Names, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
-	}, dropGlue2), s), {
+	}, dropGlue2), (loud: Loud): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(loud);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(loud);
+				}
+			}
+		}
+	}), {
 		next: (iterator: MapIter<Loud, number | bigint>) => {
 			return Iter.next(iterator);
 		},
@@ -693,11 +667,11 @@ export function sums(): undefined {
 	}, Location.stdAt(stdSite0), (value: MapIter<Loud, number | bigint>): void => {
 		Iter.drop(value);
 	});
-	const held2: Loud[] = louds(["one", "two"] satisfies string[]);
+	const held: Loud[] = louds(["one", "two"] satisfies string[]);
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const counted: First = impl3.sum<ArrayIter<Loud>>(Vec.iter(held2), {
+			const counted: First = impl3.sum<ArrayIter<Loud>>(Vec.iter(held), {
 				next: (iterator: ArrayIter<Loud>) => {
 					return Iter.next(iterator);
 				},
@@ -778,15 +752,15 @@ export function sums(): undefined {
 			]);
 			print(v2);
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				dropGlue1(held2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(held);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				dropGlue1(held2);
+			if (!unwound2) {
+				dropGlue1(held);
 			}
 		}
 	}
@@ -2908,7 +2882,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseProductHoldingIterator(): undefined {
-	const held: Names = { 0: Vec.made([
+	const product2: Checked = impl4.product<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid({ 0: Vec.made([
 		"ab",
 		"",
 		"cd"
@@ -2927,55 +2901,29 @@ export function panicCaseProductHoldingIterator(): undefined {
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Names;
-	let s!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (loud: Loud): number | bigint => {
-				{
-					let unwound = false;
-					try {
-						return IntegerCrossing.wideHybrid(Str.len(loud[0]));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(loud);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(loud);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue2(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue2(held);
-				}
-			}
-		}
-	}
-	const product2: Checked = impl4.product<MapIter<Loud, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
+	}) } satisfies Names, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
-	}, dropGlue2), s), {
+	}, dropGlue2), (loud: Loud): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(loud[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(loud);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(loud);
+				}
+			}
+		}
+	}), {
 		next: (iterator: MapIter<Loud, number | bigint>) => {
 			return Iter.next(iterator);
 		},
@@ -3330,10 +3278,10 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 export const impl5 = { consume: (arg0: Loud): undefined => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
-const closureOf$[crate]_73060 = (): {
+const closureOf$[crate]_73991 = (): {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:73060", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:73991", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -3352,9 +3300,9 @@ const closureOf$[crate]_73060 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:73060", Island.of<[]>({
+Island.registerClosure("[crate]:73991", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_73060);
+}), closureOf$[crate]_73991);

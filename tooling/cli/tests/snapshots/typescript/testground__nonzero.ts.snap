@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/nonzero.rs", 27, 11);
 const panicSite1 = Location.at("tooling/testground/src/nonzero.rs", 31, 19);
@@ -2164,14 +2164,16 @@ export function hashes(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSetType<number, RandomStateType>;
-	loop: for (const item of [
+	const items: number[] = [
 		3,
 		5,
 		3,
 		9,
 		5
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		HashSet.insert(seen, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(value), panicSite38));
@@ -2289,13 +2291,13 @@ export function options(): undefined {
 	})(0);
 	let v!: Arguments;
 	const copy: OptionType<number> = maybe;
-	const s: number = Option.mapOr(copy === null ? null : some(unwrapSome(copy) as number), 0, (value: number): number => {
+	const s: number = Option.mapOr(copy === null ? null : copy as number, 0, (value: number): number => {
 		return value;
 	});
 	const copy2: OptionType<number> = none;
 	const args: [number, number, OptionType<number>, OptionType<number>] = [
 		s,
-		Option.mapOr(copy2 === null ? null : some(unwrapSome(copy2) as number), 0, (value2: number): number => {
+		Option.mapOr(copy2 === null ? null : copy2 as number, 0, (value2: number): number => {
 			return value2;
 		}),
 		maybe,
@@ -3134,9 +3136,9 @@ export function valuesOred(): undefined {
 	})(1), panicSite56);
 	let v!: Arguments;
 	const args: [number, number, number] = [
-		U8.bitOr(four, one),
-		U8.bitOr(four, 2),
-		U8.bitOr(8, four)
+		four | one,
+		four | 2,
+		8 | four
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt),
@@ -3187,14 +3189,14 @@ export function valuesOred(): undefined {
 	let flags: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(16), panicSite57);
-	flags = U32.bitOr(flags, Option.unwrap(((value: number): OptionType<number> => {
+	flags = (flags | Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(1), panicSite58));
-	flags = U32.bitOr(flags, 6);
+	})(1), panicSite58)) >>> 0;
+	flags = (flags | 6) >>> 0;
 	let v2!: Arguments;
-	const args3: [number, number] = [I8.bitOr(Option.unwrap(((value: number): OptionType<number> => {
+	const args3: [number, number] = [Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(-128), panicSite59), 1), flags] satisfies [number, number];
+	})(-128), panicSite59) | 1, flags] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[1], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args3[0], I8.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",

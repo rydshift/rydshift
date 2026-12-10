@@ -1262,7 +1262,7 @@ export function madeOfText(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_43370), void 0, {
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_44262), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -2403,7 +2403,7 @@ export function madeOfBytes(): undefined {
 	if (!matched2) {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	loop: for (const item of [Vec.made(Vec.toVec([
+	const items: number[][] = [Vec.made(Vec.toVec([
 		105,
 		110,
 		0,
@@ -2435,8 +2435,10 @@ export function madeOfBytes(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies number[][]) {
-		const bytes: number[] = item;
+	})] satisfies number[][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const bytes: number[] = items[i] as number[];
 		let error4!: FromVecWithNulErrorType;
 		let patternValue4: ResultType<number[], FromVecWithNulErrorType> = CStr.fromVecWithNul(bytes);
 		if (true && !patternValue4.ok && (error4 = patternValue4.error, true)) {
@@ -4657,7 +4659,7 @@ export function indexedAndStepped(): undefined {
 		97,
 		112,
 		0
-	])), pointed$[crate]_46331));
+	])), pointed$[crate]_47223));
 	let v12!: Arguments;
 	const args21: [RustStringType, RustStringType] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
 		115,
@@ -4848,17 +4850,17 @@ export function panicCaseNotNulTerminated(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_43370: {
+const pointed$[crate]_44262: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 }["call"] = (argument0_: number): OptionType<number> => {
 	return ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(argument0_);
 };
-Island.registerValue("[crate]:43370", pointed$[crate]_43370);
-const pointed$[crate]_46331: {
+Island.registerValue("[crate]:44262", pointed$[crate]_44262);
+const pointed$[crate]_47223: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: number): string => {
 	return Char.fromU8(argument0_);
 };
-Island.registerValue("[crate]:46331", pointed$[crate]_46331);
+Island.registerValue("[crate]:47223", pointed$[crate]_47223);

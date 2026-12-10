@@ -292,7 +292,7 @@ export function copies(): undefined {
 	true && (first = patternValue[0], true) && (second = patternValue[1], true);
 	const pointer: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = pointed$[crate]_60573;
+	}["call"] = pointed$[crate]_61463;
 	let third!: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
@@ -380,32 +380,7 @@ export function copies(): undefined {
 	return;
 }
 export function collections(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Cloned = { 0: 1 } satisfies Cloned;
-	let s!: Cloned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Cloned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const original: Cloned[] = Vec.made([held, s] satisfies Cloned[], {
+	const original: Cloned[] = Vec.made([{ 0: 1 } satisfies Cloned, { 0: 2 } satisfies Cloned] satisfies Cloned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -415,19 +390,19 @@ export function collections(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let live2 = true;
+	let live = true;
 	{
-		let unwound14 = false;
+		let unwound11 = false;
 		try {
 			const copied: Cloned[] = Vec.Clone(impl28, dropGlue0, Location.stdAt(stdSite0)).clone(original);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound13 = false;
+				let unwound10 = false;
 				try {
 					const generic: Cloned[] = duplicate<Cloned[]>(original, Vec.Clone(impl28, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound12 = false;
+						let unwound9 = false;
 						try {
 							let v!: Arguments;
 							const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(copied)), IntegerCrossing.wideHybrid(Vec.len(generic))] satisfies [number | bigint, number | bigint];
@@ -458,41 +433,41 @@ export function collections(): undefined {
 								debugHex: null
 							}]);
 							print(v);
-							live4 = false;
-							const s4: Cloned[] = generic;
 							live3 = false;
-							const s3: Cloned[] = copied;
+							const s2: Cloned[] = generic;
 							live2 = false;
+							const s: Cloned[] = copied;
+							live = false;
 							dropGlue2([
-								s4,
-								s3,
+								s2,
+								s,
 								original
 							] satisfies [Cloned[], Cloned[], Cloned[]]);
-							const held2: Cloned = { 0: 3 } satisfies Cloned;
-							let s5!: number;
-							let live5 = true;
+							const held: Cloned = { 0: 3 } satisfies Cloned;
+							let s3!: number;
+							let live4 = true;
 							{
-								let unwound2 = false;
+								let unwound = false;
 								try {
-									s5 = IntegerCrossing.narrowHybrid(3);
-									live5 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live5) {
-											dropGlue0(held2);
+									s3 = IntegerCrossing.narrowHybrid(3);
+									live4 = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live4) {
+											dropGlue0(held);
 										}
 									});
-									throw thrown2;
+									throw thrown;
 								} finally {
-									if (!unwound2) {
-										if (live5) {
-											dropGlue0(held2);
+									if (!unwound) {
+										if (live4) {
+											dropGlue0(held);
 										}
 									}
 								}
 							}
-							const repeated: Cloned[] = Vec.made(Vec.fromElem(held2, s5, impl28, dropGlue0), {
+							const repeated: Cloned[] = Vec.made(Vec.fromElem(held, s3, impl28, dropGlue0), {
 								size: 4,
 								align: 4,
 								copy: false,
@@ -502,35 +477,35 @@ export function collections(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let live6 = true;
+							let live5 = true;
 							{
-								let unwound11 = false;
+								let unwound8 = false;
 								try {
-									const held3: Cloned = { 0: 4 } satisfies Cloned;
-									let s6!: number;
-									let live7 = true;
+									const held2: Cloned = { 0: 4 } satisfies Cloned;
+									let s4!: number;
+									let live6 = true;
 									{
-										let unwound3 = false;
+										let unwound2 = false;
 										try {
-											s6 = IntegerCrossing.narrowHybrid(0);
-											live7 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live7) {
-													dropGlue0(held3);
+											s4 = IntegerCrossing.narrowHybrid(0);
+											live6 = false;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live6) {
+													dropGlue0(held2);
 												}
 											});
-											throw thrown3;
+											throw thrown2;
 										} finally {
-											if (!unwound3) {
-												if (live7) {
-													dropGlue0(held3);
+											if (!unwound2) {
+												if (live6) {
+													dropGlue0(held2);
 												}
 											}
 										}
 									}
-									const none: Cloned[] = Vec.made(Vec.fromElem(held3, s6, impl28, dropGlue0), {
+									const none: Cloned[] = Vec.made(Vec.fromElem(held2, s4, impl28, dropGlue0), {
 										size: 4,
 										align: 4,
 										copy: false,
@@ -541,12 +516,12 @@ export function collections(): undefined {
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
-										let unwound10 = false;
+										let unwound7 = false;
 										try {
 											let v2!: Cloned[];
 											let tmp!: Cloned[] | undefined;
 											{
-												let unwound4 = false;
+												let unwound3 = false;
 												try {
 													const t: Cloned[] = [{ 0: 5 } satisfies Cloned] satisfies Cloned[];
 													tmp = t;
@@ -560,16 +535,16 @@ export function collections(): undefined {
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
-												} catch (thrown4) {
-													unwound4 = true;
-													unwinding(thrown4, () => {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
 														if (tmp !== void 0) {
 															dropGlue3(tmp);
 														}
 													});
-													throw thrown4;
+													throw thrown3;
 												} finally {
-													if (!unwound4) {
+													if (!unwound3) {
 														if (tmp !== void 0) {
 															dropGlue3(tmp);
 														}
@@ -577,9 +552,9 @@ export function collections(): undefined {
 												}
 											}
 											const sliced: Cloned[] = v2;
-											let live8 = true;
+											let live7 = true;
 											{
-												let unwound9 = false;
+												let unwound6 = false;
 												try {
 													let v3!: Arguments;
 													const args3: [number | bigint, number | bigint, number | bigint] = [
@@ -633,10 +608,10 @@ export function collections(): undefined {
 														}
 													]);
 													print(v3);
-													live6 = false;
-													const s7: Cloned[] = repeated;
-													live8 = false;
-													dropGlue4([s7, sliced] satisfies [Cloned[], Cloned[]]);
+													live5 = false;
+													const s5: Cloned[] = repeated;
+													live7 = false;
+													dropGlue4([s5, sliced] satisfies [Cloned[], Cloned[]]);
 													const nested: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
 														size: 4,
 														align: 4,
@@ -783,64 +758,14 @@ export function collections(): undefined {
 														debugHex: null
 													}]);
 													print(v5);
-													const held5: Cloned = { 0: 6 } satisfies Cloned;
-													let s9!: Cloned;
-													let s10!: Cloned;
-													let live10 = true;
-													{
-														let unwound6 = false;
-														try {
-															const held4: Cloned = { 0: 7 } satisfies Cloned;
-															let s8!: Cloned;
-															let live9 = true;
-															{
-																let unwound5 = false;
-																try {
-																	s8 = { 0: 8 } satisfies Cloned;
-																	live9 = false;
-																} catch (thrown5) {
-																	unwound5 = true;
-																	unwinding(thrown5, () => {
-																		if (live9) {
-																			dropGlue0(held4);
-																		}
-																	});
-																	throw thrown5;
-																} finally {
-																	if (!unwound5) {
-																		if (live9) {
-																			dropGlue0(held4);
-																		}
-																	}
-																}
-															}
-															s9 = held4;
-															s10 = s8;
-															live10 = false;
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
-																if (live10) {
-																	dropGlue0(held5);
-																}
-															});
-															throw thrown6;
-														} finally {
-															if (!unwound6) {
-																if (live10) {
-																	dropGlue0(held5);
-																}
-															}
-														}
-													}
 													const tuple: [Cloned, Cloned, Cloned] = [
-														held5,
-														s9,
-														s10
+														{ 0: 6 } satisfies Cloned,
+														{ 0: 7 } satisfies Cloned,
+														{ 0: 8 } satisfies Cloned
 													] satisfies [Cloned, Cloned, Cloned];
-													let live11 = true;
+													let live8 = true;
 													{
-														let unwound8 = false;
+														let unwound5 = false;
 														try {
 															const copied2: [Cloned, Cloned, Cloned] = duplicate<[Cloned, Cloned, Cloned]>(tuple, Tuple.Clone<[Cloned, Cloned, Cloned]>([
 																impl28,
@@ -851,135 +776,135 @@ export function collections(): undefined {
 																dropGlue0,
 																dropGlue0
 															]), dropGlue5);
-															let live12 = true;
+															let live9 = true;
 															{
-																let unwound7 = false;
+																let unwound4 = false;
 																try {
 																	print(Fmt.compose(["tuple witness cloned\n"], [], []));
-																	live12 = false;
+																	live9 = false;
 																	dropGlue5(copied2);
-																	live11 = false;
+																	live8 = false;
 																	dropGlue5(tuple);
 																	return;
-																} catch (thrown7) {
-																	unwound7 = true;
-																	unwinding(thrown7, () => {
-																		if (live12) {
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
+																		if (live9) {
 																			dropGlue5(copied2);
 																		}
 																	});
-																	throw thrown7;
+																	throw thrown4;
 																} finally {
-																	if (!unwound7) {
-																		if (live12) {
+																	if (!unwound4) {
+																		if (live9) {
 																			dropGlue5(copied2);
 																		}
 																	}
 																}
 															}
-														} catch (thrown8) {
-															unwound8 = true;
-															unwinding(thrown8, () => {
-																if (live11) {
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																if (live8) {
 																	dropGlue5(tuple);
 																}
 															});
-															throw thrown8;
+															throw thrown5;
 														} finally {
-															if (!unwound8) {
-																if (live11) {
+															if (!unwound5) {
+																if (live8) {
 																	dropGlue5(tuple);
 																}
 															}
 														}
 													}
-												} catch (thrown9) {
-													unwound9 = true;
-													unwinding(thrown9, () => {
-														if (live8) {
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														if (live7) {
 															dropGlue1(sliced);
 														}
 													});
-													throw thrown9;
+													throw thrown6;
 												} finally {
-													if (!unwound9) {
-														if (live8) {
+													if (!unwound6) {
+														if (live7) {
 															dropGlue1(sliced);
 														}
 													}
 												}
 											}
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
 												dropGlue1(none);
 											});
-											throw thrown10;
+											throw thrown7;
 										} finally {
-											if (!unwound10) {
+											if (!unwound7) {
 												dropGlue1(none);
 											}
 										}
 									}
-								} catch (thrown11) {
-									unwound11 = true;
-									unwinding(thrown11, () => {
-										if (live6) {
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										if (live5) {
 											dropGlue1(repeated);
 										}
 									});
-									throw thrown11;
+									throw thrown8;
 								} finally {
-									if (!unwound11) {
-										if (live6) {
+									if (!unwound8) {
+										if (live5) {
 											dropGlue1(repeated);
 										}
 									}
 								}
 							}
-						} catch (thrown12) {
-							unwound12 = true;
-							unwinding(thrown12, () => {
-								if (live4) {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (live3) {
 									dropGlue1(generic);
 								}
 							});
-							throw thrown12;
+							throw thrown9;
 						} finally {
-							if (!unwound12) {
-								if (live4) {
+							if (!unwound9) {
+								if (live3) {
 									dropGlue1(generic);
 								}
 							}
 						}
 					}
-				} catch (thrown13) {
-					unwound13 = true;
-					unwinding(thrown13, () => {
-						if (live3) {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live2) {
 							dropGlue1(copied);
 						}
 					});
-					throw thrown13;
+					throw thrown10;
 				} finally {
-					if (!unwound13) {
-						if (live3) {
+					if (!unwound10) {
+						if (live2) {
 							dropGlue1(copied);
 						}
 					}
 				}
 			}
-		} catch (thrown14) {
-			unwound14 = true;
-			unwinding(thrown14, () => {
-				if (live2) {
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
+				if (live) {
 					dropGlue1(original);
 				}
 			});
-			throw thrown14;
+			throw thrown11;
 		} finally {
-			if (!unwound14) {
-				if (live2) {
+			if (!unwound11) {
+				if (live) {
 					dropGlue1(original);
 				}
 			}
@@ -999,7 +924,7 @@ export function conversions(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(copied, 4);
-	Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite5).v = 0;
+	Vec.setIndex(array, IntegerCrossing.narrowHybrid(0), 0, panicSite5);
 	const fromMutArray: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
 		align: 4,
@@ -1090,32 +1015,7 @@ export function conversions(): undefined {
 		}
 	]);
 	print(v);
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Cloned = { 0: 11 } satisfies Cloned;
-	let s!: Cloned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 12 } satisfies Cloned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const source: Cloned[] = Vec.made([held, s] satisfies Cloned[], {
+	const source: Cloned[] = Vec.made([{ 0: 11 } satisfies Cloned, { 0: 12 } satisfies Cloned] satisfies Cloned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1126,7 +1026,7 @@ export function conversions(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound21 = false;
+		let unwound20 = false;
 		try {
 			const slice: Cloned[] | SliceMut<Cloned> = source;
 			const fromSlice: Cloned[] = Vec.made(Vec.toVec(slice, impl28, dropGlue0, Location.stdAt(stdSite0)), {
@@ -1140,7 +1040,7 @@ export function conversions(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound20 = false;
+				let unwound19 = false;
 				try {
 					const into: Cloned[] = Vec.made(Vec.toVec(slice, impl28, dropGlue0, Location.stdAt(stdSite0)), {
 						size: 4,
@@ -1153,7 +1053,7 @@ export function conversions(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
-						let unwound19 = false;
+						let unwound18 = false;
 						try {
 							let v2!: Arguments;
 							const args3: [number | bigint, Cloned[], Cloned[]] = [
@@ -1297,7 +1197,7 @@ export function conversions(): undefined {
 							print(v3);
 							let tmp!: Cloned[] | undefined;
 							{
-								let unwound18 = false;
+								let unwound17 = false;
 								try {
 									const t: Cloned[] = [{ 0: 13 } satisfies Cloned] satisfies Cloned[];
 									tmp = t;
@@ -1306,11 +1206,11 @@ export function conversions(): undefined {
 										0: t
 									};
 									const borrowed: CowType<Cloned[] | SliceMut<Cloned>, Cloned[]> = variant;
-									let live2 = true;
+									let live = true;
 									{
-										let unwound17 = false;
+										let unwound16 = false;
 										try {
-											live2 = false;
+											live = false;
 											const owned: Cloned[] = Cow.intoVec(borrowed, impl28, dropGlue0, {
 												size: 4,
 												align: 4,
@@ -1322,7 +1222,7 @@ export function conversions(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
-												let unwound16 = false;
+												let unwound15 = false;
 												try {
 													const variant2: CowType<number[] | SliceMut<number>, number[]> = {
 														tag: "Owned",
@@ -1351,7 +1251,7 @@ export function conversions(): undefined {
 													let v4!: Cloned[];
 													let tmp2!: Cloned[] | undefined;
 													{
-														let unwound2 = false;
+														let unwound = false;
 														try {
 															const t2: Cloned[] = [{ 0: 14 } satisfies Cloned] satisfies Cloned[];
 															tmp2 = t2;
@@ -1360,16 +1260,16 @@ export function conversions(): undefined {
 																0: Vec.indexRange(t2, RangeFull.new(), panicSite7)
 															};
 															v4 = Cow.intoElements(variant3, impl28, dropGlue0, Location.stdAt(stdSite1));
-														} catch (thrown2) {
-															unwound2 = true;
-															unwinding(thrown2, () => {
+														} catch (thrown) {
+															unwound = true;
+															unwinding(thrown, () => {
 																if (tmp2 !== void 0) {
 																	dropGlue3(tmp2);
 																}
 															});
-															throw thrown2;
+															throw thrown;
 														} finally {
-															if (!unwound2) {
+															if (!unwound) {
 																if (tmp2 !== void 0) {
 																	dropGlue3(tmp2);
 																}
@@ -1378,7 +1278,7 @@ export function conversions(): undefined {
 													}
 													const boxed: Cloned[] = v4;
 													{
-														let unwound15 = false;
+														let unwound14 = false;
 														try {
 															const variant4: CowType<number[] | SliceMut<number>, number[]> = {
 																tag: "Owned",
@@ -1395,7 +1295,7 @@ export function conversions(): undefined {
 															};
 															const shared: RcType<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.stdAt(stdSite2)));
 															{
-																let unwound14 = false;
+																let unwound13 = false;
 																try {
 																	const variant5: CowType<string, RustStringType> = {
 																		tag: "Borrowed",
@@ -1608,14 +1508,14 @@ export function conversions(): undefined {
 																		clonedBox = value4;
 																	});
 																	string_3.v = Str.toAsciiUppercase(string_3.v);
-																	const held2: Held = ({
+																	const held: Held = ({
 																		tag: "Owned",
 																		0: fromString
 																	} satisfies Held) as Held;
-																	const copied2: Held = impl0.clone(held2);
+																	const copied2: Held = impl0.clone(held);
 																	let v7!: Arguments;
 																	const args11: [boolean, Held, string, Held] = [
-																		eq(copied2, held2),
+																		eq(copied2, held),
 																		impl0.clone(({
 																			tag: "Borrowed",
 																			0: "lent"
@@ -1684,23 +1584,23 @@ export function conversions(): undefined {
 																	print(v7);
 																	const shared2: RcType<string> = Rc.new("shared");
 																	{
-																		let unwound13 = false;
+																		let unwound12 = false;
 																		try {
 																			const atomic: RcType<string> = Rc.new("arc");
 																			{
-																				let unwound12 = false;
+																				let unwound11 = false;
 																				try {
 																					const ownedShared: RcType<string> = Rc.new(RustString.from("owned").text);
 																					{
-																						let unwound11 = false;
+																						let unwound10 = false;
 																						try {
 																							const atomicOwned: RcType<string> = Rc.new(RustString.from("arc owned").text);
 																							{
-																								let unwound10 = false;
+																								let unwound9 = false;
 																								try {
 																									const fromBox: RcType<string> = Rc.new("boxed");
 																									{
-																										let unwound9 = false;
+																										let unwound8 = false;
 																										try {
 																											let v8!: Arguments;
 																											const args13: [number | bigint, RcType<string>, RcType<string>, RcType<string>, RcType<string>, RcType<string>] = [
@@ -1807,27 +1707,27 @@ export function conversions(): undefined {
 																												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																											}));
 																											{
-																												let unwound8 = false;
+																												let unwound7 = false;
 																												try {
 																													const borrowedShared: RcType<Cloned[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite8), impl28, dropGlue0, Location.stdAt(stdSite2)));
 																													{
-																														let unwound7 = false;
+																														let unwound6 = false;
 																														try {
 																															const fromArray: RcType<number[]> = Rc.new([3, 4] satisfies number[]);
 																															{
-																																let unwound6 = false;
+																																let unwound5 = false;
 																																try {
 																																	const atomicArray: RcType<number[]> = Rc.new([5, 6] satisfies number[]);
 																																	{
-																																		let unwound5 = false;
+																																		let unwound4 = false;
 																																		try {
 																																			const fromBoxed: RcType<number[]> = Rc.new([7, 8] satisfies number[]);
 																																			{
-																																				let unwound4 = false;
+																																				let unwound3 = false;
 																																				try {
 																																					const boxedSlice: Cloned[] = Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite9), impl28, dropGlue0, Location.stdAt(stdSite1));
 																																					{
-																																						let unwound3 = false;
+																																						let unwound2 = false;
 																																						try {
 																																							let v9!: Arguments;
 																																							const args15: [RcType<number[]>, RcType<Cloned[]>, RcType<number[]>, RcType<number[]>, RcType<number[]>, Cloned[]] = [
@@ -2015,8 +1915,8 @@ export function conversions(): undefined {
 																																								}
 																																							]);
 																																							print(v10);
-																																							const held3: OptionType<RustStringType> = some(RustString.from("held"));
-																																							const borrowedOption: OptionType<RustStringType> = Option.asRef(held3);
+																																							const held2: OptionType<RustStringType> = some(RustString.from("held"));
+																																							const borrowedOption: OptionType<RustStringType> = Option.asRef(held2);
 																																							let changed: OptionType<number> = some(1);
 																																							let value5!: Ref<number>;
 																																							let patternValue: OptionType<Ref<number>> = Option.asMut(ref(() => {
@@ -2099,238 +1999,238 @@ export function conversions(): undefined {
 																																							]);
 																																							print(v11);
 																																							return;
-																																						} catch (thrown3) {
-																																							unwound3 = true;
-																																							unwinding(thrown3, () => {
+																																						} catch (thrown2) {
+																																							unwound2 = true;
+																																							unwinding(thrown2, () => {
 																																								dropGlue6(boxedSlice);
 																																							});
-																																							throw thrown3;
+																																							throw thrown2;
 																																						} finally {
-																																							if (!unwound3) {
+																																							if (!unwound2) {
 																																								dropGlue6(boxedSlice);
 																																							}
 																																						}
 																																					}
-																																				} catch (thrown4) {
-																																					unwound4 = true;
-																																					unwinding(thrown4, () => {
+																																				} catch (thrown3) {
+																																					unwound3 = true;
+																																					unwinding(thrown3, () => {
 																																						dropGlue7(fromBoxed);
 																																					});
-																																					throw thrown4;
+																																					throw thrown3;
 																																				} finally {
-																																					if (!unwound4) {
+																																					if (!unwound3) {
 																																						dropGlue7(fromBoxed);
 																																					}
 																																				}
 																																			}
-																																		} catch (thrown5) {
-																																			unwound5 = true;
-																																			unwinding(thrown5, () => {
+																																		} catch (thrown4) {
+																																			unwound4 = true;
+																																			unwinding(thrown4, () => {
 																																				dropGlue7(atomicArray);
 																																			});
-																																			throw thrown5;
+																																			throw thrown4;
 																																		} finally {
-																																			if (!unwound5) {
+																																			if (!unwound4) {
 																																				dropGlue7(atomicArray);
 																																			}
 																																		}
 																																	}
-																																} catch (thrown6) {
-																																	unwound6 = true;
-																																	unwinding(thrown6, () => {
+																																} catch (thrown5) {
+																																	unwound5 = true;
+																																	unwinding(thrown5, () => {
 																																		dropGlue7(fromArray);
 																																	});
-																																	throw thrown6;
+																																	throw thrown5;
 																																} finally {
-																																	if (!unwound6) {
+																																	if (!unwound5) {
 																																		dropGlue7(fromArray);
 																																	}
 																																}
 																															}
-																														} catch (thrown7) {
-																															unwound7 = true;
-																															unwinding(thrown7, () => {
+																														} catch (thrown6) {
+																															unwound6 = true;
+																															unwinding(thrown6, () => {
 																																dropGlue8(borrowedShared);
 																															});
-																															throw thrown7;
+																															throw thrown6;
 																														} finally {
-																															if (!unwound7) {
+																															if (!unwound6) {
 																																dropGlue8(borrowedShared);
 																															}
 																														}
 																													}
-																												} catch (thrown8) {
-																													unwound8 = true;
-																													unwinding(thrown8, () => {
+																												} catch (thrown7) {
+																													unwound7 = true;
+																													unwinding(thrown7, () => {
 																														dropGlue7(fromVector);
 																													});
-																													throw thrown8;
+																													throw thrown7;
 																												} finally {
-																													if (!unwound8) {
+																													if (!unwound7) {
 																														dropGlue7(fromVector);
 																													}
 																												}
 																											}
-																										} catch (thrown9) {
-																											unwound9 = true;
-																											unwinding(thrown9, () => {
+																										} catch (thrown8) {
+																											unwound8 = true;
+																											unwinding(thrown8, () => {
 																												dropGlue9(fromBox);
 																											});
-																											throw thrown9;
+																											throw thrown8;
 																										} finally {
-																											if (!unwound9) {
+																											if (!unwound8) {
 																												dropGlue9(fromBox);
 																											}
 																										}
 																									}
-																								} catch (thrown10) {
-																									unwound10 = true;
-																									unwinding(thrown10, () => {
+																								} catch (thrown9) {
+																									unwound9 = true;
+																									unwinding(thrown9, () => {
 																										dropGlue9(atomicOwned);
 																									});
-																									throw thrown10;
+																									throw thrown9;
 																								} finally {
-																									if (!unwound10) {
+																									if (!unwound9) {
 																										dropGlue9(atomicOwned);
 																									}
 																								}
 																							}
-																						} catch (thrown11) {
-																							unwound11 = true;
-																							unwinding(thrown11, () => {
+																						} catch (thrown10) {
+																							unwound10 = true;
+																							unwinding(thrown10, () => {
 																								dropGlue9(ownedShared);
 																							});
-																							throw thrown11;
+																							throw thrown10;
 																						} finally {
-																							if (!unwound11) {
+																							if (!unwound10) {
 																								dropGlue9(ownedShared);
 																							}
 																						}
 																					}
-																				} catch (thrown12) {
-																					unwound12 = true;
-																					unwinding(thrown12, () => {
+																				} catch (thrown11) {
+																					unwound11 = true;
+																					unwinding(thrown11, () => {
 																						dropGlue9(atomic);
 																					});
-																					throw thrown12;
+																					throw thrown11;
 																				} finally {
-																					if (!unwound12) {
+																					if (!unwound11) {
 																						dropGlue9(atomic);
 																					}
 																				}
 																			}
-																		} catch (thrown13) {
-																			unwound13 = true;
-																			unwinding(thrown13, () => {
+																		} catch (thrown12) {
+																			unwound12 = true;
+																			unwinding(thrown12, () => {
 																				dropGlue9(shared2);
 																			});
-																			throw thrown13;
+																			throw thrown12;
 																		} finally {
-																			if (!unwound13) {
+																			if (!unwound12) {
 																				dropGlue9(shared2);
 																			}
 																		}
 																	}
-																} catch (thrown14) {
-																	unwound14 = true;
-																	unwinding(thrown14, () => {
+																} catch (thrown13) {
+																	unwound13 = true;
+																	unwinding(thrown13, () => {
 																		dropGlue7(shared);
 																	});
-																	throw thrown14;
+																	throw thrown13;
 																} finally {
-																	if (!unwound14) {
+																	if (!unwound13) {
 																		dropGlue7(shared);
 																	}
 																}
 															}
-														} catch (thrown15) {
-															unwound15 = true;
-															unwinding(thrown15, () => {
+														} catch (thrown14) {
+															unwound14 = true;
+															unwinding(thrown14, () => {
 																dropGlue6(boxed);
 															});
-															throw thrown15;
+															throw thrown14;
 														} finally {
-															if (!unwound15) {
+															if (!unwound14) {
 																dropGlue6(boxed);
 															}
 														}
 													}
-												} catch (thrown16) {
-													unwound16 = true;
-													unwinding(thrown16, () => {
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
 														dropGlue1(owned);
 													});
-													throw thrown16;
+													throw thrown15;
 												} finally {
-													if (!unwound16) {
+													if (!unwound15) {
 														dropGlue1(owned);
 													}
 												}
 											}
-										} catch (thrown17) {
-											unwound17 = true;
-											unwinding(thrown17, () => {
-												if (live2) {
+										} catch (thrown16) {
+											unwound16 = true;
+											unwinding(thrown16, () => {
+												if (live) {
 													dropGlue10(borrowed);
 												}
 											});
-											throw thrown17;
+											throw thrown16;
 										} finally {
-											if (!unwound17) {
-												if (live2) {
+											if (!unwound16) {
+												if (live) {
 													dropGlue10(borrowed);
 												}
 											}
 										}
 									}
-								} catch (thrown18) {
-									unwound18 = true;
-									unwinding(thrown18, () => {
+								} catch (thrown17) {
+									unwound17 = true;
+									unwinding(thrown17, () => {
 										if (tmp !== void 0) {
 											dropGlue3(tmp);
 										}
 									});
-									throw thrown18;
+									throw thrown17;
 								} finally {
-									if (!unwound18) {
+									if (!unwound17) {
 										if (tmp !== void 0) {
 											dropGlue3(tmp);
 										}
 									}
 								}
 							}
-						} catch (thrown19) {
-							unwound19 = true;
-							unwinding(thrown19, () => {
+						} catch (thrown18) {
+							unwound18 = true;
+							unwinding(thrown18, () => {
 								dropGlue1(into);
 							});
-							throw thrown19;
+							throw thrown18;
 						} finally {
-							if (!unwound19) {
+							if (!unwound18) {
 								dropGlue1(into);
 							}
 						}
 					}
-				} catch (thrown20) {
-					unwound20 = true;
-					unwinding(thrown20, () => {
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
 						dropGlue1(fromSlice);
 					});
-					throw thrown20;
+					throw thrown19;
 				} finally {
-					if (!unwound20) {
+					if (!unwound19) {
 						dropGlue1(fromSlice);
 					}
 				}
 			}
-		} catch (thrown21) {
-			unwound21 = true;
-			unwinding(thrown21, () => {
+		} catch (thrown20) {
+			unwound20 = true;
+			unwinding(thrown20, () => {
 				dropGlue1(source);
 			});
-			throw thrown21;
+			throw thrown20;
 		} finally {
-			if (!unwound21) {
+			if (!unwound20) {
 				dropGlue1(source);
 			}
 		}
@@ -2350,61 +2250,10 @@ export function panicCaseNeverCopied(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseVecClone(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 0 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 2 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const original: Cloned[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 0 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned
 	] satisfies Cloned[], {
 		size: 4,
 		align: 4,
@@ -2416,11 +2265,11 @@ export function panicCaseVecClone(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const copied: Cloned[] = Vec.Clone(impl28, dropGlue0, Location.stdAt(stdSite0)).clone(original);
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(copied))] satisfies [number | bigint];
@@ -2438,26 +2287,26 @@ export function panicCaseVecClone(): undefined {
 					}]);
 					print(v);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue1(copied);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue1(copied);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue1(original);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue1(original);
 			}
 		}
@@ -2467,63 +2316,12 @@ export function panicCaseGenericVecClone(): undefined {
 	let v!: Cloned[];
 	let tmp!: Cloned[] | undefined;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
-			const s4: unknown = Vec.new() satisfies unknown;
-			const held2: Cloned = { 0: 1 } satisfies Cloned;
-			let s2!: Cloned;
-			let s3!: Cloned;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					const held: Cloned = { 0: 0 } satisfies Cloned;
-					let s!: Cloned;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s = { 0: 2 } satisfies Cloned;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					s2 = held;
-					s3 = s;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue0(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue0(held2);
-						}
-					}
-				}
-			}
 			const t: Cloned[] = Vec.made([
-				held2,
-				s2,
-				s3
+				{ 0: 1 } satisfies Cloned,
+				{ 0: 0 } satisfies Cloned,
+				{ 0: 2 } satisfies Cloned
 			] satisfies Cloned[], {
 				size: 4,
 				align: 4,
@@ -2536,16 +2334,16 @@ export function panicCaseGenericVecClone(): undefined {
 			});
 			tmp = t;
 			v = duplicate<Cloned[]>(t, Vec.Clone(impl28, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (tmp !== void 0) {
 					dropGlue1(tmp);
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (tmp !== void 0) {
 					dropGlue1(tmp);
 				}
@@ -2554,17 +2352,17 @@ export function panicCaseGenericVecClone(): undefined {
 	}
 	const _copied: Cloned[] = v;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			return;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue1(_copied);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue1(_copied);
 			}
 		}
@@ -2711,63 +2509,13 @@ export function panicCaseStepByZero(): undefined {
 	}
 }
 export function panicCaseToVec(): undefined {
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const values: Cloned[] = [
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned,
+		{ 0: 3 } satisfies Cloned
 	] satisfies Cloned[];
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			panicOn(2);
 			const _copy: Cloned[] = Vec.made(Vec.toVec(values, impl28, dropGlue0), {
@@ -2781,29 +2529,29 @@ export function panicCaseToVec(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue1(_copy);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue1(_copy);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue11(values);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue11(values);
 			}
 		}
@@ -2934,63 +2682,13 @@ export function panicCaseFromElem(): undefined {
 	}
 }
 export function panicCaseTupleCloneWitness(): undefined {
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const tuple: [Cloned, Cloned, Cloned] = [
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned,
+		{ 0: 3 } satisfies Cloned
 	] satisfies [Cloned, Cloned, Cloned];
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			panicOn(3);
 			const _copy: [Cloned, Cloned, Cloned] = duplicate<[Cloned, Cloned, Cloned]>(tuple, Tuple.Clone<[Cloned, Cloned, Cloned]>([
@@ -3003,29 +2701,29 @@ export function panicCaseTupleCloneWitness(): undefined {
 				dropGlue0
 			]), dropGlue5);
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue5(_copy);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue5(_copy);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue5(tuple);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue5(tuple);
 			}
 		}
@@ -3130,60 +2828,10 @@ export function panicCaseBtreeMapClone(): undefined {
 	}
 }
 export function panicCaseBinaryHeapClone(): undefined {
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const values: BinaryHeapType<Cloned> = BinaryHeap.from([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned,
+		{ 0: 3 } satisfies Cloned
 	] satisfies Cloned[], impl27, {
 		size: 4,
 		align: 4,
@@ -3195,41 +2843,41 @@ export function panicCaseBinaryHeapClone(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			panicOn(2);
 			const _copy: BinaryHeapType<Cloned> = BinaryHeap.Clone(impl28, dropGlue0).clone(values);
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue14(_copy);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue14(_copy);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue14(values);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue14(values);
 			}
 		}
 	}
 }
 export function panicCaseConcat(): undefined {
-	const held2: Cloned[] = Vec.made([{ 0: 1 } satisfies Cloned] satisfies Cloned[], {
+	const held: Cloned[] = Vec.made([{ 0: 1 } satisfies Cloned] satisfies Cloned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -3239,37 +2887,12 @@ export function panicCaseConcat(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let s3!: Cloned[];
-	let live2 = true;
+	let s!: Cloned[];
+	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
-			const s2: unknown = Vec.new() satisfies unknown;
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s3 = Vec.made([held, s] satisfies Cloned[], {
+			s = Vec.made([{ 0: 2 } satisfies Cloned, { 0: 3 } satisfies Cloned] satisfies Cloned[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -3279,26 +2902,26 @@ export function panicCaseConcat(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
 				}
 			}
 		}
 	}
-	const parts: Cloned[][] = [held2, s3] satisfies Cloned[][];
+	const parts: Cloned[][] = [held, s] satisfies Cloned[][];
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			panicOn(3);
 			const _joined: Cloned[] = Vec.made(Vec.concat(parts, impl28, dropGlue0), {
@@ -3312,36 +2935,36 @@ export function panicCaseConcat(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue1(_joined);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue1(_joined);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue15(parts);
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				dropGlue15(parts);
 			}
 		}
 	}
 }
 export function panicCaseJoin(): undefined {
-	const held2: Cloned[] = Vec.made([{ 0: 1 } satisfies Cloned] satisfies Cloned[], {
+	const held: Cloned[] = Vec.made([{ 0: 1 } satisfies Cloned] satisfies Cloned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -3351,37 +2974,12 @@ export function panicCaseJoin(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let s3!: Cloned[];
-	let live2 = true;
+	let s!: Cloned[];
+	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
-			const s2: unknown = Vec.new() satisfies unknown;
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s3 = Vec.made([held, s] satisfies Cloned[], {
+			s = Vec.made([{ 0: 2 } satisfies Cloned, { 0: 3 } satisfies Cloned] satisfies Cloned[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -3391,30 +2989,30 @@ export function panicCaseJoin(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue1(held);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
+			if (!unwound) {
+				if (live) {
+					dropGlue1(held);
 				}
 			}
 		}
 	}
-	const parts: Cloned[][] = [held2, s3] satisfies Cloned[][];
+	const parts: Cloned[][] = [held, s] satisfies Cloned[][];
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			const separator: Cloned = { 0: 4 } satisfies Cloned;
 			{
-				let unwound4 = false;
+				let unwound3 = false;
 				try {
 					panicOn(3);
 					const _joined: Cloned[] = Vec.made(Vec.join(parts, separator, impl28, dropGlue0), {
@@ -3428,41 +3026,41 @@ export function panicCaseJoin(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
-						let unwound3 = false;
+						let unwound2 = false;
 						try {
 							return;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								dropGlue1(_joined);
 							});
-							throw thrown3;
+							throw thrown2;
 						} finally {
-							if (!unwound3) {
+							if (!unwound2) {
 								dropGlue1(_joined);
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						dropGlue0(separator);
 					});
-					throw thrown4;
+					throw thrown3;
 				} finally {
-					if (!unwound4) {
+					if (!unwound3) {
 						dropGlue0(separator);
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				dropGlue15(parts);
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				dropGlue15(parts);
 			}
 		}
@@ -3570,9 +3168,9 @@ export const impl4 = { clone: (arg0: Point, _at?: LocationType): Point => {
 export const impl5 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-const pointed$[crate]_60573: {
+const pointed$[crate]_61463: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value2: number): number => {
 	return U32.mul(value2, 3, panicSite2);
 };
-Island.registerValue("[crate]:60573", pointed$[crate]_60573);
+Island.registerValue("[crate]:61463", pointed$[crate]_61463);

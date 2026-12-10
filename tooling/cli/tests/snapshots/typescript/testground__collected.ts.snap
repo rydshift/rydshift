@@ -556,7 +556,7 @@ export function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_64816();
+					s = closureOf$[crate]_65706();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -1254,7 +1254,7 @@ export function loops(): undefined {
 	const kept: Tick[] = keepOdd(ticks(Range.new<number>(30, 34)));
 	let live = true;
 	{
-		let unwound12 = false;
+		let unwound11 = false;
 		try {
 			let v3!: Arguments;
 			const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
@@ -1273,40 +1273,16 @@ export function loops(): undefined {
 			print(v3);
 			live = false;
 			dropGlue5(kept);
-			const held: Tick = { 0: 40 } satisfies Tick;
-			let s!: Tick;
-			let live2 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = { 0: 41 } satisfies Tick;
-					live2 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live2) {
-							dropGlue4(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live2) {
-							dropGlue4(held);
-						}
-					}
-				}
-			}
-			const items2: Tick[] = [held, s] satisfies Tick[];
+			const items2: Tick[] = [{ 0: 40 } satisfies Tick, { 0: 41 } satisfies Tick] satisfies Tick[];
 			let taken2 = 0;
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					loop2: for (const item2 of items2) {
 						taken2 = taken2 + 1;
 						const value2: Tick = item2;
 						{
-							let unwound4 = false;
+							let unwound3 = false;
 							try {
 								let v4!: Arguments;
 								const args7: [number] = [value2[0]] satisfies [number];
@@ -1323,29 +1299,29 @@ export function loops(): undefined {
 									debugHex: null
 								}]);
 								print(v4);
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
 									dropGlue4(value2);
 								});
-								throw thrown4;
+								throw thrown3;
 							} finally {
-								if (!unwound4) {
+								if (!unwound3) {
 									dropGlue4(value2);
 								}
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						Vec.dropEach(items2.slice(taken2), (rest2) => {
 							dropGlue4(rest2);
 						});
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						Vec.dropEach(items2.slice(taken2), (rest2) => {
 							dropGlue4(rest2);
 						});
@@ -1353,26 +1329,26 @@ export function loops(): undefined {
 				}
 			}
 			let iterator: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue4);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound11 = false;
+				let unwound10 = false;
 				try {
 					loop3: for (const item3 of iterator) {
 						const value3: Tick = item3;
 						{
-							let unwound6 = false;
+							let unwound5 = false;
 							try {
 								if (value3[0] === 61) {
 									break loop3;
 								}
-							} catch (thrown6) {
-								unwound6 = true;
-								unwinding(thrown6, () => {
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
 									dropGlue4(value3);
 								});
-								throw thrown6;
+								throw thrown5;
 							} finally {
-								if (!unwound6) {
+								if (!unwound5) {
 									dropGlue4(value3);
 								}
 							}
@@ -1393,29 +1369,29 @@ export function loops(): undefined {
 						debugHex: null
 					}]);
 					print(v5);
-					live3 = false;
+					live2 = false;
 					Iter.drop(iterator);
 					const items4: Tick[] = ticks(Range.new<number>(70, 72));
 					let taken4 = 0;
 					{
-						let unwound10 = false;
+						let unwound9 = false;
 						try {
 							loop4: for (const item4 of items4) {
 								taken4 = taken4 + 1;
 								const outer: Tick = item4;
 								{
-									let unwound9 = false;
+									let unwound8 = false;
 									try {
 										const items3: Tick[] = ticks(Range.new<number>(80, 83));
 										let taken3 = 0;
 										{
-											let unwound8 = false;
+											let unwound7 = false;
 											try {
 												loop5: for (const item5 of items3) {
 													taken3 = taken3 + 1;
 													const inner: Tick = item5;
 													{
-														let unwound7 = false;
+														let unwound6 = false;
 														try {
 															if (inner[0] === 81) {
 																continue loop4;
@@ -1449,58 +1425,58 @@ export function loops(): undefined {
 																debugHex: null
 															}]);
 															print(v6);
-														} catch (thrown7) {
-															unwound7 = true;
-															unwinding(thrown7, () => {
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
 																dropGlue4(inner);
 															});
-															throw thrown7;
+															throw thrown6;
 														} finally {
-															if (!unwound7) {
+															if (!unwound6) {
 																dropGlue4(inner);
 															}
 														}
 													}
 												}
-											} catch (thrown8) {
-												unwound8 = true;
-												unwinding(thrown8, () => {
+											} catch (thrown7) {
+												unwound7 = true;
+												unwinding(thrown7, () => {
 													Vec.dropEach(items3.slice(taken3), (rest3) => {
 														dropGlue4(rest3);
 													});
 												});
-												throw thrown8;
+												throw thrown7;
 											} finally {
-												if (!unwound8) {
+												if (!unwound7) {
 													Vec.dropEach(items3.slice(taken3), (rest3) => {
 														dropGlue4(rest3);
 													});
 												}
 											}
 										}
-									} catch (thrown9) {
-										unwound9 = true;
-										unwinding(thrown9, () => {
+									} catch (thrown8) {
+										unwound8 = true;
+										unwinding(thrown8, () => {
 											dropGlue4(outer);
 										});
-										throw thrown9;
+										throw thrown8;
 									} finally {
-										if (!unwound9) {
+										if (!unwound8) {
 											dropGlue4(outer);
 										}
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
 								Vec.dropEach(items4.slice(taken4), (rest4) => {
 									dropGlue4(rest4);
 								});
 							});
-							throw thrown10;
+							throw thrown9;
 						} finally {
-							if (!unwound10) {
+							if (!unwound9) {
 								Vec.dropEach(items4.slice(taken4), (rest4) => {
 									dropGlue4(rest4);
 								});
@@ -1508,32 +1484,32 @@ export function loops(): undefined {
 						}
 					}
 					return;
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
-						if (live3) {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
+						if (live2) {
 							Iter.drop(iterator);
 						}
 					});
-					throw thrown11;
+					throw thrown10;
 				} finally {
-					if (!unwound11) {
-						if (live3) {
+					if (!unwound10) {
+						if (live2) {
 							Iter.drop(iterator);
 						}
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
 				if (live) {
 					dropGlue5(kept);
 				}
 			});
-			throw thrown12;
+			throw thrown11;
 		} finally {
-			if (!unwound12) {
+			if (!unwound11) {
 				if (live) {
 					dropGlue5(kept);
 				}
@@ -1969,10 +1945,10 @@ export const impl9 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl7
 };
-const closureOf$[crate]_64816 = (): {
+const closureOf$[crate]_65706 = (): {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:64816", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:65706", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1991,9 +1967,9 @@ const closureOf$[crate]_64816 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:64816", Island.of<[]>({
+Island.registerClosure("[crate]:65706", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_64816);
+}), closureOf$[crate]_65706);

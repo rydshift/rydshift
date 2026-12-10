@@ -313,12 +313,14 @@ export function specs(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of [
+	const items: number[] = [
 		-12,
 		0,
 		12
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v10!: Arguments;
 		let v11!: RustStringType;
 		let v12!: Arguments;
@@ -382,13 +384,15 @@ export function specs(): undefined {
 		}]);
 		print(v10);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		2.675,
 		.125,
 		1e10,
 		12.34567
-	] satisfies number[]) {
-		const value2: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: number = items2[i2] as number;
 		let v15!: Arguments;
 		let v16!: RustStringType;
 		let v17!: Arguments;
@@ -1173,8 +1177,10 @@ export function derived(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of nested.states) {
-		const state: State = item;
+	const items: State[] = nested.states;
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const state: State = items[i] as State;
 		let matched: boolean = false;
 		if (!matched && true && state.tag === "Ready") {
 			matched = true;

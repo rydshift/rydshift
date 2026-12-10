@@ -103,10 +103,9 @@ extension crate {
             func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
                 _ = scratch.replace(with: try RydshiftMirror.IslandCodecs.string.decode(&changed))
             }
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_969()
-            }
-            var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            }, receive)
             let value: crate.crossed_borrowing_records.Reference<RydshiftMirror.Str> = try { () -> RydshiftMirror.IslandCodec<crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>> in
                 func encode0(_ value: crate.crossed_borrowing_records.Reference<RydshiftMirror.Str>, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
                     if case .Borrowed(let field0) = value {
@@ -574,10 +573,9 @@ extension crate {
         public static func indices(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.crossed_borrowing_records.Indices {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1018()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: crate.crossed_borrowing_records.Indices = try crate.crossed_borrowing_records.Indices._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -602,10 +600,9 @@ extension crate {
             public static func next(_ this: inout crate.crossed_borrowing_records.Indices) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, RydshiftMirror.Str)> {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.crossed_borrowing_records.Indices._islandCodec().encode(this, &writer)
-                let called_closure_0: () -> () = { () -> () in
+                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                     rydshift_lib_testground_islands_island_1021()
-                }
-                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+                })
                 let value: Swift.Optional<(Swift.UInt, RydshiftMirror.Str)> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.usize, RydshiftMirror.IslandCodecs.text)).decode(&reader)
                 try reader.finish()
                 return value
@@ -615,20 +612,18 @@ extension crate {
         public static func remaining(_ indices: crate.crossed_borrowing_records.Indices) throws(RydshiftMirror.Panic) -> Swift.UInt {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_borrowing_records.Indices._islandCodec().encode(indices, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1022()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: Swift.UInt = try RydshiftMirror.IslandCodecs.usize.decode(&reader)
             try reader.finish()
             return value
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
                 rydshift_lib_testground_islands_island_1023()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            })
         }
     }
 }

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRefMut, Discriminant, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, fieldRef, RefRecord, deref, Rc, Weak, RefCell, BorrowRefMut, Discriminant, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefMutType, RustStringType, FutureType, ContextType, PollType, SortLayout, LocationType } from "@rydshift/mirror";
 import { Loud, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/futures.rs", 29, 9);
@@ -410,41 +410,43 @@ export function chosen(flag: boolean): FutureType<string> {
 				const c: boolean = flag3;
 				let v3!: string;
 				if (c) {
-					let patternValue2: FutureType<number> = add(1, 2);
-					let matched3: boolean = false;
-					let __awaitee2!: FutureType<number>;
-					if (!matched3 && (__awaitee2 = patternValue2, true)) {
-						matched3 = true;
-						let polled2!: PollType<number>;
+					let v!: string;
+					let patternValue: FutureType<number> = add(1, 2);
+					let matched2: boolean = false;
+					let __awaitee!: FutureType<number>;
+					if (!matched2 && (__awaitee = patternValue, true)) {
+						matched2 = true;
+						let polled!: PollType<number>;
 						while (true) {
-							polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+							polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
-								return __awaitee2;
-							}, (value2: FutureType<number>) => {
-								__awaitee2 = value2;
+								return __awaitee;
+							}, (value: FutureType<number>) => {
+								__awaitee = value;
 							}), _taskContext, panicSite6);
-							if (polled2.tag !== "Pending") {
+							if (polled.tag !== "Pending") {
 								break;
 							}
 							_taskContext = yield void 0;
 						}
-						polled2[0];
+						polled[0];
 					}
-					if (!matched3) {
+					if (!matched2) {
 						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					v3 = "yes";
+					v = "yes";
+					v3 = v;
 				} else {
-					let v4!: string;
-					v4 = "no";
-					v3 = v4;
+					let v2!: string;
+					v2 = "no";
+					v3 = v2;
 				}
 				const name: string = v3;
-				let v5!: Arguments;
+				let v4!: Arguments;
 				const args: [string, string] = [Loud.name(held), name] satisfies [string, string];
 				const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
-				v5 = Fmt.compose([
+				v4 = Fmt.compose([
 					"chose ",
 					" holding ",
 					"\n"
@@ -469,7 +471,7 @@ export function chosen(flag: boolean): FutureType<string> {
 					precision: null,
 					debugHex: null
 				}]);
-				print(v5);
+				print(v4);
 				return name;
 			} catch (thrown) {
 				unwound = true;
@@ -683,12 +685,7 @@ export function borrows(): FutureType<undefined> {
 			value: 5,
 			other: 9
 		} satisfies Record;
-		const place: Record = record;
-		const field: Ref<number> = ref(() => {
-			return place.value;
-		}, (value2: number) => {
-			place.value = value2;
-		});
+		const field: Ref<number> = fieldRef(record, "value");
 		let patternValue2: Later = later(1);
 		let matched3: boolean = false;
 		let __awaitee2!: Later;
@@ -826,8 +823,8 @@ export function borrows(): FutureType<undefined> {
 		let heldValue: number = 11;
 		const held: Borrowed = { value: ref(() => {
 			return heldValue;
-		}, (value3: number) => {
-			heldValue = value3;
+		}, (value2: number) => {
+			heldValue = value2;
 		}) } satisfies Borrowed;
 		let patternValue4: Later = later(1);
 		let matched5: boolean = false;
@@ -847,15 +844,15 @@ export function borrows(): FutureType<undefined> {
 		if (!matched5) {
 			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const place2: Ref<number> = held.value;
-		place2.v = U32.add(place2.v, 6, panicSite11);
+		const place: Ref<number> = held.value;
+		place.v = U32.add(place.v, 6, panicSite11);
 		let total: number = 0;
-		loop: for (const item of RangeInclusive.new<number>(1, 3, I32)) {
-			const amount: number = item;
+		loop: for (let i = 1; i <= 3; i = i + 1) {
+			const amount: number = i;
 			const running: Ref<number> = ref(() => {
 				return total;
-			}, (value4: number) => {
-				total = value4;
+			}, (value3: number) => {
+				total = value3;
 			});
 			let patternValue5: Later = later(1);
 			let matched6: boolean = false;
@@ -2473,7 +2470,7 @@ export function executor(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: join(doubled(4), doubled(7), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+						data: join<FutureType<number>, FutureType<number>, number, number>(doubled(4), doubled(7), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
@@ -4075,7 +4072,7 @@ export function panicCaseAfterAnAwait(): Promise<undefined> {
 	return Future.promise(panicCaseAfterAnAwaitFuture());
 }
 export function panicCaseBorrowLiveAfterSuspension(): undefined {
-	return blockOn(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, never, ContextType> {
+	return blockOn<FutureType<never>, never>(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, never, ContextType> {
 		const outer: Loud = { 0: "panic outer" } satisfies Loud;
 		{
 			let unwound2 = false;

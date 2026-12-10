@@ -1705,6 +1705,9 @@ export function stepped<
 		}
 	}
 }
+export interface WalkedTypes {
+	readonly A0: unknown;
+}
 export type WalkedRecord<
 	Self,
 	Associated0
@@ -16734,16 +16737,7 @@ export const impl9 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl8<V>(dictionary1, dictionary2, impl7<V>(dictionary1), required0),
-			Debug: impl7<V>(dictionary1)
-		};
+		return impl8<V>(dictionary1, dictionary2, impl7<V>(dictionary1), required0);
 	}
 };

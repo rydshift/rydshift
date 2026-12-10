@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Location, Future } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, ref, deref, Location, Future } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, RustStringType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 import { drop, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -373,10 +373,14 @@ export function paths(code: number, flag: boolean): undefined {
 									const c: boolean = flag;
 									let v5!: Loud;
 									if (c) {
+										let v3!: Loud;
 										live4 = false;
-										v5 = first;
+										v3 = first;
+										v5 = v3;
 									} else {
-										v5 = { 0: "fresh" } satisfies Loud;
+										let v4!: Loud;
+										v4 = { 0: "fresh" } satisfies Loud;
+										v5 = v4;
 									}
 									const second: Loud = v5;
 									{
@@ -751,8 +755,8 @@ export function early(flag: boolean): number {
 	}
 }
 export function loops(): undefined {
-	loop: for (const item of Range.new<number>(0, 3)) {
-		const round: number = item;
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const round: number = i;
 		const value: Loud = { 0: "loop" } satisfies Loud;
 		let live = true;
 		{
@@ -814,8 +818,10 @@ export function loops(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					loop3: for (const item2 of ["one", "two"] satisfies string[]) {
-						const name: string = item2;
+					const items: string[] = ["one", "two"] satisfies string[];
+					const len = items.length;
+					loop3: for (let i2 = 0; i2 < len; i2 = i2 + 1) {
+						const name: string = items[i2] as string;
 						const old: Loud = value3;
 						const was = live3;
 						value3 = { 0: name } satisfies Loud;
@@ -1145,70 +1151,82 @@ export function operands(fail: boolean): ResultType<number, RustStringType> {
 	}
 }
 export function laterOperands(): undefined {
-	const held: Loud = { 0: "first" } satisfies Loud;
-	let s!: Loud;
+	takeTwo({ 0: "first" } satisfies Loud, { 0: "second" } satisfies Loud, 1);
+	const third: Loud = { 0: "third" } satisfies Loud;
 	let live = true;
 	{
-		let unwound = false;
+		let unwound5 = false;
 		try {
-			s = { 0: "second" } satisfies Loud;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
+			const held2: Loud = made("fourth");
+			let s2!: Loud;
+			let s3!: number;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					live = false;
+					const held: Loud = third;
+					let s!: number;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = count(2);
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					}
 				}
 			}
-		}
-	}
-	takeTwo(held, s, 1);
-	const third: Loud = { 0: "third" } satisfies Loud;
-	let live2 = true;
-	{
-		let unwound6 = false;
-		try {
-			const held3: Loud = made("fourth");
-			let s3!: Loud;
+			takeTwo(held2, s2, s3);
+			const held3: Loud = made("computed");
 			let s4!: number;
 			let live4 = true;
 			{
 				let unwound3 = false;
 				try {
-					live2 = false;
-					const held2: Loud = third;
-					let s2!: number;
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = count(2);
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									dropGlue0(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									dropGlue0(held2);
-								}
-							}
-						}
+					const c: boolean = chosen(2);
+					let v3!: number;
+					if (c) {
+						let v!: number;
+						v = 2;
+						v3 = v;
+					} else {
+						let v2!: number;
+						v2 = 3;
+						v3 = v2;
 					}
-					s3 = held2;
-					s4 = s2;
+					s4 = v3;
 					live4 = false;
 				} catch (thrown3) {
 					unwound3 = true;
@@ -1226,21 +1244,25 @@ export function laterOperands(): undefined {
 					}
 				}
 			}
-			takeTwo(held3, s3, s4);
-			const held4: Loud = made("computed");
+			take(held3, s4);
+			const held4: Loud = made("computed other");
 			let s5!: number;
 			let live5 = true;
 			{
 				let unwound4 = false;
 				try {
-					const c: boolean = chosen(2);
-					let v3!: number;
-					if (c) {
-						v3 = 2;
+					const c2: boolean = chosen(0);
+					let v6!: number;
+					if (c2) {
+						let v4!: number;
+						v4 = 4;
+						v6 = v4;
 					} else {
-						v3 = 3;
+						let v5!: number;
+						v5 = 5;
+						v6 = v5;
 					}
-					s5 = v3;
+					s5 = v6;
 					live5 = false;
 				} catch (thrown4) {
 					unwound4 = true;
@@ -1259,50 +1281,18 @@ export function laterOperands(): undefined {
 				}
 			}
 			take(held4, s5);
-			const held5: Loud = made("computed other");
-			let s6!: number;
-			let live6 = true;
-			{
-				let unwound5 = false;
-				try {
-					const c2: boolean = chosen(0);
-					let v6!: number;
-					if (c2) {
-						v6 = 4;
-					} else {
-						v6 = 5;
-					}
-					s6 = v6;
-					live6 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					}
-				}
-			}
-			take(held5, s6);
 			return;
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				if (live2) {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
 					dropGlue0(third);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
-				if (live2) {
+			if (!unwound5) {
+				if (live) {
 					dropGlue0(third);
 				}
 			}
@@ -1422,15 +1412,17 @@ export function assignments(): undefined {
 }
 export function mainFuture(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
-		loop: for (const item of [
+		const items: [number, boolean][] = [
 			[0, true] satisfies [number, boolean],
 			[1, false] satisfies [number, boolean],
 			[2, false] satisfies [number, boolean]
-		] satisfies [number, boolean][]) {
-			const item2: [number, boolean] = item;
+		] satisfies [number, boolean][];
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
+			const item: [number, boolean] = items[i] as [number, boolean];
 			let code!: number;
 			let flag!: boolean;
-			const patternValue = item2;
+			const patternValue = item;
 			true && (code = patternValue[0], true) && (flag = patternValue[1], true);
 			paths(code, flag);
 		}
@@ -1966,9 +1958,13 @@ export function panicCaseComputed(): undefined {
 					const c: boolean = chosen(2);
 					let v3!: number;
 					if (c) {
-						v3 = boom();
+						let v!: number;
+						v = boom();
+						v3 = v;
 					} else {
-						v3 = 1;
+						let v2!: number;
+						v2 = 1;
+						v3 = v2;
 					}
 					s = v3;
 					live = false;

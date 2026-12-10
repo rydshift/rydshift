@@ -652,14 +652,16 @@ export function states(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	loop: for (const item of [
+	const items: string[] = [
 		"alpha",
 		"beta",
 		"gamma",
 		"delta",
 		"epsilon"
-	] satisfies string[]) {
-		const key: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const key: string = items[i] as string;
 		HashMap.insert(seeded, key, IntegerCrossing.wideHybrid(Str.len(key)));
 	}
 	let v7!: Arguments;
@@ -924,8 +926,8 @@ export function sipped(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of Range.new<number>(0, 20)) {
-		const key: number = item;
+	loop: for (let i = 0; i < 20; i = i + 1) {
+		const key: number = i;
 		HashMap.insert(map, U32.mul(key, 3, panicSite6), "x");
 		if (U32.rem(key, 4, panicSite7) === 0) {
 			let v2!: Arguments;
@@ -983,14 +985,16 @@ export function sipped(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop2: for (const item2 of [
+	const items: number[] = [
 		0,
 		9,
 		30,
 		57,
 		100
-	] satisfies number[]) {
-		const key2: number = item2;
+	] satisfies number[];
+	const len = items.length;
+	loop2: for (let i2 = 0; i2 < len; i2 = i2 + 1) {
+		const key2: number = items[i2] as number;
 		let v4!: Arguments;
 		const args7: [OptionType<string>, number] = [HashMap.removeBorrowed(map, key2, { borrow: (value: number) => {
 			return value;
@@ -1431,8 +1435,8 @@ export function tombstoned(id: number): HashMapType<Counted, number, BuildHasher
 	{
 		let unwound3 = false;
 		try {
-			loop: for (const item of Range.new<bigint>(0n, 28n)) {
-				const at: bigint = item;
+			loop: for (let i = 0n; i < 28n; i = i + 1n) {
+				const at: bigint = i;
 				const s: HashMapType<Counted, number, BuildHasherDefaultType> = map;
 				const held: Counted = tagged(at, U32.add(id, U32.cast(at, "u64"), panicSite10));
 				let s2!: number;
@@ -1460,8 +1464,8 @@ export function tombstoned(id: number): HashMapType<Counted, number, BuildHasher
 				}
 				HashMap.insert(s, held, s2, { key: dropGlue0 });
 			}
-			loop2: for (const item2 of Iter.chain(Iter.stepBy(Range.new<bigint>(2n, 28n), IntegerCrossing.narrowHybrid(2)), [25n, 27n] satisfies bigint[], void 0, "positional")) {
-				const at2: bigint = item2;
+			loop2: for (const item of Iter.chain(Iter.stepBy(Range.new<bigint>(2n, 28n), IntegerCrossing.narrowHybrid(2)), [25n, 27n] satisfies bigint[], void 0, "positional")) {
+				const at2: bigint = item;
 				let tmp!: Counted | undefined;
 				{
 					let unwound2 = false;
@@ -1571,13 +1575,15 @@ export function placed(): undefined {
 				}
 			]);
 			print(v);
-			loop: for (const item of [
+			const items: bigint[] = [
 				40n,
 				41n,
 				33n,
 				2n
-			] satisfies bigint[]) {
-				const at: bigint = item;
+			] satisfies bigint[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const at: bigint = items[i] as bigint;
 				HashMap.insert(map, counted(at), 0, { key: dropGlue0 });
 				let v2!: Arguments;
 				const args3: [number | bigint, number | bigint, [number, number]] = [
@@ -1677,8 +1683,8 @@ export function placed(): undefined {
 			{
 				let unwound11 = false;
 				try {
-					loop2: for (const item2 of Range.new<bigint>(0n, 12n)) {
-						const step: bigint = item2;
+					loop2: for (let i2 = 0n; i2 < 12n; i2 = i2 + 1n) {
+						const step: bigint = i2;
 						HashMap.insert(colliding, counted(U64.mul(step, 64n, panicSite11)), void 0, { key: dropGlue0 });
 					}
 					let v4!: Arguments;
@@ -1998,12 +2004,14 @@ export function placed(): undefined {
 							{
 								let unwound4 = false;
 								try {
-									loop3: for (const item3 of [
+									const items2: bigint[] = [
 										3n,
 										1n,
 										2n
-									] satisfies bigint[]) {
-										const at2: bigint = item3;
+									] satisfies bigint[];
+									const len2 = items2.length;
+									loop3: for (let i3 = 0; i3 < len2; i3 = i3 + 1) {
+										const at2: bigint = items2[i3] as bigint;
 										HashMap.insert(announced, tagged(at2, U32.add(2e3, U32.cast(at2, "u64"), panicSite13)), void 0, { key: dropGlue0 });
 									}
 									let v8!: Arguments;
@@ -2069,8 +2077,8 @@ export function placed(): undefined {
 									live = false;
 									const table: HashSetType<number, Announced> = set;
 									dropGlue3(HashSet.hasher(table));
-									loop4: for (const item4 of table) {
-										const value: number = item4;
+									loop4: for (const item of table) {
+										const value: number = item;
 										let v9!: Arguments;
 										const args17: [number] = [value] satisfies [number];
 										const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
@@ -2106,30 +2114,32 @@ export function placed(): undefined {
 									{
 										let unwound8 = false;
 										try {
-											loop5: for (const item5 of [
+											const items3: bigint[] = [
 												7n,
 												5n,
 												9n
-											] satisfies bigint[]) {
-												const at3: bigint = item5;
+											] satisfies bigint[];
+											const len3 = items3.length;
+											loop5: for (let i4 = 0; i4 < len3; i4 = i4 + 1) {
+												const at3: bigint = items3[i4] as bigint;
 												HashMap.insert(looped, tagged(at3, U32.add(4e3, U32.cast(at3, "u64"), panicSite14)), void 0, { key: dropGlue0 });
 											}
 											live2 = false;
-											const items: [Counted, undefined][] = Array.from(looped);
+											const items4: [Counted, undefined][] = Array.from(looped);
 											let taken = 0;
 											{
 												let unwound7 = false;
 												try {
-													loop6: for (const item6 of items) {
+													loop6: for (const item2 of items4) {
 														taken = taken + 1;
-														const item7: [Counted, undefined] = item6;
+														const item3: [Counted, undefined] = item2;
 														let moved = false;
 														{
 															let unwound6 = false;
 															try {
 																moved = true;
 																let key4!: Counted;
-																const patternValue = item7;
+																const patternValue = item3;
 																true && (key4 = patternValue[0], true) && true;
 																{
 																	let unwound5 = false;
@@ -2153,14 +2163,14 @@ export function placed(): undefined {
 																unwound6 = true;
 																unwinding(thrown6, () => {
 																	if (!moved) {
-																		dropGlue0(item7[0]);
+																		dropGlue0(item3[0]);
 																	}
 																});
 																throw thrown6;
 															} finally {
 																if (!unwound6) {
 																	if (!moved) {
-																		dropGlue0(item7[0]);
+																		dropGlue0(item3[0]);
 																	}
 																}
 															}
@@ -2169,14 +2179,14 @@ export function placed(): undefined {
 												} catch (thrown7) {
 													unwound7 = true;
 													unwinding(thrown7, () => {
-														for (const rest of items.slice(taken)) {
+														for (const rest of items4.slice(taken)) {
 															dropGlue4(rest);
 														}
 													});
 													throw thrown7;
 												} finally {
 													if (!unwound7) {
-														for (const rest of items.slice(taken)) {
+														for (const rest of items4.slice(taken)) {
 															dropGlue4(rest);
 														}
 													}
@@ -2360,8 +2370,8 @@ export function longRun(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE).default() satisfies HashMapType<number, number, BuildHasherDefaultType>;
 	let state: number = 12345;
-	loop: for (const item of Range.new<number>(0, 4e3)) {
-		const step: number = item;
+	loop: for (let i = 0; i < 4e3; i = i + 1) {
+		const step: number = i;
 		state = U32.wrappingAdd(U32.wrappingMul(state, 1103515245), 12345);
 		const key: number = U32.rem(U32.shr(state, 16, panicSite16), 600, panicSite16);
 		if (U32.isMultipleOf(state, 3)) {
@@ -2742,13 +2752,15 @@ export function panicCaseResize(): undefined {
 	{
 		let unwound = false;
 		try {
-			loop: for (const item of [
+			const items: bigint[] = [
 				9n,
 				1n,
 				5n,
 				3n
-			] satisfies bigint[]) {
-				const at: bigint = item;
+			] satisfies bigint[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const at: bigint = items[i] as bigint;
 				HashMap.insert(map, tagged(at, U32.add(1e3, U32.cast(at, "u64"), panicSite22)), 0, { key: dropGlue0 });
 			}
 			panicAfter(2);
@@ -2816,9 +2828,13 @@ export function panicCaseClear(): undefined {
 						const c: boolean = key === 4;
 						let v3!: Brittle;
 						if (c) {
-							v3 = Brittle.panicking(name);
+							let v!: Brittle;
+							v = Brittle.panicking(name);
+							v3 = v;
 						} else {
-							v3 = Brittle.quiet(name);
+							let v2!: Brittle;
+							v2 = Brittle.quiet(name);
+							v3 = v2;
 						}
 						const t: OptionType<Brittle> = HashMap.insert(s, s2, v3, { value: dropGlue9 });
 						tmp = t;

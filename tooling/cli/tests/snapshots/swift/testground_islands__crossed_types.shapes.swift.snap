@@ -50,10 +50,9 @@ extension crate.crossed_types {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(by, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1558()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: crate.crossed_types.shapes.Circle = try crate.crossed_types.shapes.Circle._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -62,10 +61,9 @@ extension crate.crossed_types {
         public static func radius(_ circle: crate.crossed_types.shapes.Circle) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
-            let called_closure_0: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1559()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
             return value
@@ -74,7 +72,7 @@ extension crate.crossed_types {
 }
 
 extension crate.crossed_types.shapes.Circle {
-    public static func new(_ centre: crate.crossed_types.Point, _ radius: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.crossed_types.shapes.Circle {
+    public static func new(_ centre: crate.crossed_types.Point, _ radius: Swift.UInt32) -> crate.crossed_types.shapes.Circle {
         return crate.crossed_types.shapes.Circle(centre: centre, radius: radius)
     }
 }

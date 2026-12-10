@@ -2916,98 +2916,72 @@ export function panicCaseOkOrUnused(): undefined {
 	}
 }
 export function panicCaseMapOrClosure(): undefined {
-	const held2: OptionType<Brittle> = some("map_or value handed");
-	let s2!: Brittle;
-	let s3!: {
+	const held: OptionType<Brittle> = some("map_or value handed");
+	let s!: Brittle;
+	let s2!: {
 		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"];
-	let live2 = true;
+	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held: Brittle = Brittle.quiet("map_or fallback held");
-			let s!: {
-				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-			}["call"];
-			let live = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (_value: Brittle): Brittle => {
-						{
-							let unwound = false;
-							try {
-								return panicArguments(Fmt.compose(["map_or closure panics"], [], []), panicSite2);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									dropGlue1(_value);
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									dropGlue1(_value);
-								}
-							}
-						}
-					};
-					live = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live) {
-							dropGlue1(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live) {
-							dropGlue1(held);
+			s = Brittle.quiet("map_or fallback held");
+			s2 = (_value: Brittle): Brittle => {
+				{
+					let unwound = false;
+					try {
+						return panicArguments(Fmt.compose(["map_or closure panics"], [], []), panicSite2);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							dropGlue1(_value);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							dropGlue1(_value);
 						}
 					}
 				}
+			};
+			live = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue0(held);
+				}
 			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
+		}
+	}
+	const operand: OptionType<Brittle> = held;
+	const operand2: Brittle = s;
+	const operand3: {
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
+	}["call"] = s2;
+	const unused: boolean = operand !== null;
+	let v!: Brittle;
+	{
+		let unwound3 = false;
+		try {
+			v = Option.mapOr(operand, operand2, operand3);
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				if (live2) {
-					dropGlue0(held2);
+				if (unused) {
+					dropGlue1(operand2);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
-	const operand: OptionType<Brittle> = held2;
-	const operand2: Brittle = s2;
-	const operand3: {
-		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-	}["call"] = s3;
-	const unused: boolean = operand !== null;
-	let v!: Brittle;
-	{
-		let unwound4 = false;
-		try {
-			v = Option.mapOr(operand, operand2, operand3);
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (unused) {
-					dropGlue1(operand2);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
 				if (unused) {
 					dropGlue1(operand2);
 				}
@@ -3016,121 +2990,95 @@ export function panicCaseMapOrClosure(): undefined {
 	}
 	const _value2: Brittle = v;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				dropGlue1(_value2);
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				dropGlue1(_value2);
 			}
 		}
 	}
 }
 export function panicCaseMapOrUnused(): undefined {
-	const held2: OptionType<Brittle> = some("map_or value mapped");
-	let s2!: Brittle;
-	let s3!: {
+	const held: OptionType<Brittle> = some("map_or value mapped");
+	let s!: Brittle;
+	let s2!: {
 		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"];
-	let live3 = true;
+	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held: Brittle = Brittle.panicking("map_or unused panics");
-			let s!: {
-				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (value: Brittle): Brittle => {
-						let live = true;
-						{
-							let unwound = false;
-							try {
-								live = false;
-								return value;
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live) {
-										dropGlue1(value);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live) {
-										dropGlue1(value);
-									}
-								}
+			s = Brittle.panicking("map_or unused panics");
+			s2 = (value: Brittle): Brittle => {
+				let live = true;
+				{
+					let unwound = false;
+					try {
+						live = false;
+						return value;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live) {
+								dropGlue1(value);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue1(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue1(held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live) {
+								dropGlue1(value);
+							}
 						}
 					}
 				}
+			};
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue0(held);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue0(held);
+				}
 			}
-			s2 = held;
-			s3 = s;
-			live3 = false;
+		}
+	}
+	const operand: OptionType<Brittle> = held;
+	const operand2: Brittle = s;
+	const operand3: {
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
+	}["call"] = s2;
+	const unused: boolean = operand !== null;
+	let v!: Brittle;
+	{
+		let unwound3 = false;
+		try {
+			v = Option.mapOr(operand, operand2, operand3);
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				if (live3) {
-					dropGlue0(held2);
+				if (unused) {
+					dropGlue1(operand2);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				if (live3) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
-	const operand: OptionType<Brittle> = held2;
-	const operand2: Brittle = s2;
-	const operand3: {
-		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
-	}["call"] = s3;
-	const unused: boolean = operand !== null;
-	let v!: Brittle;
-	{
-		let unwound4 = false;
-		try {
-			v = Option.mapOr(operand, operand2, operand3);
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (unused) {
-					dropGlue1(operand2);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
 				if (unused) {
 					dropGlue1(operand2);
 				}
@@ -3139,17 +3087,17 @@ export function panicCaseMapOrUnused(): undefined {
 	}
 	const _value: Brittle = v;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				dropGlue1(_value);
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				dropGlue1(_value);
 			}
 		}

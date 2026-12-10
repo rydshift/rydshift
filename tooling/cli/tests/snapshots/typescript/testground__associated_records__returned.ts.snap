@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U16, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Result, Tuple, ref, RefRecord, deref, assignThrough, Discriminant, VecDeque, AssertUnwindSafe, Unwind, Layouts, Location } from "@rydshift/mirror";
+import { U8, U16, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Result, Tuple, ref, fieldRef, RefRecord, deref, assignThrough, Discriminant, VecDeque, AssertUnwindSafe, Unwind, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, VecDequeType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/returned.rs", 59, 17);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/returned.rs", 119, 10);
@@ -90,6 +90,9 @@ export function fmt<P>(self: Shelf<P>, f: FormatterType, dictionary1: {
 		U8.Debug,
 		VecDeque.Debug(dictionary1)
 	]);
+}
+export interface StockedTypes {
+	readonly A0: unknown;
 }
 export type StockedRecord<
 	Self,
@@ -258,13 +261,7 @@ export function split<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): [[V, number][], Ref<number>] {
-	const s: [V, number][] = shelf2[0];
-	const place: Shelf<[V, number]> = shelf2;
-	return [s, ref(() => {
-		return place[1];
-	}, (value: number) => {
-		place[1] = value;
-	})] satisfies [[V, number][], Ref<number>];
+	return [shelf2[0], fieldRef(shelf2, 1)] satisfies [[V, number][], Ref<number>];
 }
 export function filled<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
 	"fmt"(value: V, formatter: FormatterType): unknown;
@@ -802,7 +799,10 @@ export function whole<
 				1: 6,
 				2: VecDeque.new(layout0) satisfies VecDequeType<Applied<Associated0, [string]>>
 			} satisfies Shelf<Applied<Associated0, [string]>>;
-			Mem.replaceObject(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).shelf(held, shelf2), value);
+			const place: Shelf<Applied<Associated0, [string]>> = dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).shelf(held, shelf2);
+			place[0] = value[0];
+			place[1] = value[1];
+			place[2] = value[2];
 			let v3!: RustStringType;
 			let v4!: Arguments;
 			const args3: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
@@ -1358,16 +1358,7 @@ export const impl3 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2, dictionary3, impl1<V>(dictionary1)),
-			Debug: impl1<V>(dictionary1)
-		};
+		return impl2<V>(dictionary1, dictionary2, dictionary3, impl1<V>(dictionary1));
 	}
 };

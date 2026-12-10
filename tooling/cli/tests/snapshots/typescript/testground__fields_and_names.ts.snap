@@ -425,8 +425,7 @@ export function next<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void, drop1?: (value: J) => void): OptionType<Associated0> {
-	const value: boolean = !self.leftNext;
-	self.leftNext = value;
+	self.leftNext = !self.leftNext;
 	if (self.leftNext) {
 		let patternValue: OptionType<Associated0> = Iter.next(self.left);
 		let matched: boolean = false;
@@ -927,7 +926,7 @@ export function chained<
 							{
 								let unwound2 = false;
 								try {
-									s = (Island.instanceValue("[crate]:102071:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+									s = (Island.instanceValue("[crate]:103162:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 										return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 											let live3 = true;
 											{
@@ -1156,6 +1155,9 @@ export type OffsetRecord<Self> = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 };
+export interface TimeZoneTypes {
+	readonly A0: unknown;
+}
 export type TimeZoneRecord<
 	Self,
 	Associated0
@@ -1460,8 +1462,9 @@ export function projected(): undefined {
 			});
 		}
 	});
+	const record2 = record;
 	const args: [number[]] = [Iter.collectVec(Iter.fromRecordHybrid(woven, { next: (iterator: Interleave<ArrayIter<number>, ArrayIter<number>, number, number>) => {
-		return Iter.own(record.next)(iterator);
+		return Iter.own(record2.next)(iterator);
 	} }), void 0, {
 		size: 4,
 		align: 4,
@@ -1486,7 +1489,7 @@ export function projected(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const record2 = impl1({
+	const record3 = impl1({
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
 		},
@@ -1513,8 +1516,9 @@ export function projected(): undefined {
 			});
 		}
 	});
+	const record4 = record3;
 	const args3: [number[]] = [Iter.collectVec(Iter.skip(Iter.fromRecordHybrid(copy, { next: (iterator: Interleave<ArrayIter<number>, ArrayIter<number>, number, number>) => {
-		return Iter.own(record2.next)(iterator);
+		return Iter.own(record4.next)(iterator);
 	} }), IntegerCrossing.narrowHybrid(1)), void 0, {
 		size: 4,
 		align: 4,
@@ -1595,7 +1599,7 @@ export function projected(): undefined {
 		}
 	});
 	let v3!: Arguments;
-	const record3 = impl1({
+	const record5 = impl1({
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -1622,8 +1626,9 @@ export function projected(): undefined {
 			});
 		}
 	});
+	const record6 = record5;
 	const args5: [string[]] = [Iter.collectVec(Iter.fromRecordHybrid(words, { next: (iterator: Interleave<ArrayIter<string>, ArrayIter<string>, string, string>) => {
-		return Iter.own(record3.next)(iterator);
+		return Iter.own(record6.next)(iterator);
 	} }), void 0, {
 		size: 16,
 		align: 8,
@@ -1930,7 +1935,8 @@ export function projected(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [Slot<Countdown, number>] = [firstSlot<Countdown, number>({ 0: 2 } satisfies Countdown, impl6)] satisfies [Slot<Countdown, number>];
-	const args18: Argument[] = [Fmt.arg(args17[0], impl7<Countdown, number>(impl5, impl6, U8.Debug).fmt)] satisfies Argument[];
+	const record7 = impl7<Countdown, number>(impl5, impl6, U8.Debug);
+	const args18: Argument[] = [Fmt.arg(args17[0], record7.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -1945,7 +1951,8 @@ export function projected(): undefined {
 	print(v9);
 	let v10!: Arguments;
 	const args19: [Slot<Countdown, number>] = [firstSlot<Countdown, number>({ 0: 0 } satisfies Countdown, impl6)] satisfies [Slot<Countdown, number>];
-	const args20: Argument[] = [Fmt.arg(args19[0], impl7<Countdown, number>(impl5, impl6, U8.Debug).fmt)] satisfies Argument[];
+	const record8 = impl7<Countdown, number>(impl5, impl6, U8.Debug);
+	const args20: Argument[] = [Fmt.arg(args19[0], record8.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -2034,10 +2041,11 @@ export function projected(): undefined {
 		print(v11);
 	}
 	let v12!: Arguments;
-	const record4 = impl9<number>({
+	const record9 = impl9<number>({
 		...I32.PartialEq,
 		isEq: true
 	});
+	const record10 = record9;
 	const args23: [number[]] = [Iter.collectVec(Iter.fromRecordHybrid(symmetricDifference<number>([
 		1,
 		2,
@@ -2051,7 +2059,7 @@ export function projected(): undefined {
 		...I32.PartialEq,
 		isEq: true
 	}), { next: (iterator: SymmetricDifference<number>) => {
-		return Iter.own(record4.next)(iterator);
+		return Iter.own(record10.next)(iterator);
 	} }), void 0, {
 		size: 8,
 		align: 8,
@@ -2089,7 +2097,7 @@ export function projected(): undefined {
 		isEq: true
 	});
 	let v13!: Arguments;
-	const record5 = impl9<string>({
+	const record11 = impl9<string>({
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -2097,7 +2105,7 @@ export function projected(): undefined {
 		isEq: true
 	});
 	const args25: [number | bigint] = [Iter.sum(Iter.map(Iter.fromRecordHybrid(words2, { next: (iterator: SymmetricDifference<string>) => {
-		return Iter.own(record5.next)(iterator);
+		return Iter.own(record11.next)(iterator);
 	} }), (word: string): number | bigint => {
 		return IntegerCrossing.wideHybrid(Str.len(word));
 	}), Usize)] satisfies [number | bigint];
@@ -2121,13 +2129,13 @@ export function projected(): undefined {
 	} satisfies DateTime<FixedOffset, FixedOffset>;
 	let at!: bigint;
 	let copy2!: DateTime<FixedOffset, FixedOffset>;
-	const patternValue2 = local<FixedOffset, FixedOffset>(time, impl15(impl11));
+	const patternValue2 = local<FixedOffset, FixedOffset>(time, impl15);
 	true && (at = patternValue2[0], true) && (copy2 = patternValue2[1], true);
 	let v14!: Arguments;
 	const args27: [bigint, FixedOffset, bigint, bigint] = [
 		copy2.at,
 		copy2.offset,
-		impl16<FixedOffset, FixedOffset>(impl11, impl15(impl11), impl11).clone(time).at,
+		impl16<FixedOffset, FixedOffset>(impl11, impl15, impl11).clone(time).at,
 		at
 	] satisfies [bigint, FixedOffset, bigint, bigint];
 	const args28: Argument[] = [
@@ -2296,20 +2304,14 @@ export type Row = {
 };
 export const Row = {
 	filled: function(value: number, N_: number | bigint): Row {
-		const repeat: number = value;
-		return { cells: Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
-			return repeat;
-		}) } satisfies Row;
+		return { cells: Array<number>(IntegerCrossing.narrowHybrid(N_)).fill(value) } satisfies Row;
 	},
 	width: function(self: Row, N_: number | bigint): number | bigint {
 		return N_;
 	}
 };
 export function repeated(value: number, N_: number | bigint): [number[], number | bigint] {
-	const repeat: number = value;
-	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
-		return repeat;
-	}), Usize.mul(N_, 2, panicSite13)] satisfies [number[], number | bigint];
+	return [Array<number>(IntegerCrossing.narrowHybrid(N_)).fill(value), Usize.mul(N_, 2, panicSite13)] satisfies [number[], number | bigint];
 }
 export function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
@@ -2320,10 +2322,10 @@ export function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>,
 }
 export function labels(): number {
 	let total: number = 0;
-	loop: for (const item of MirrorRange.new<number>(0, 4)) {
-		const row: number = item;
-		loop2: for (const item2 of MirrorRange.new<number>(0, 4)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 4; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 4; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column > row) {
 				continue loop;
 			}
@@ -2982,109 +2984,20 @@ export const impl12 = { clone: (value: FixedOffset): FixedOffset => {
 export const impl13 = { fmt: (arg0: FixedOffset, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export function impl14(supertrait0: {
-	readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-} & {
-	"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-}, supertrait1: {
-	"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"seconds"(arg0: FixedOffset): number;
-	readonly Clone: {
-		readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-	} & {
-		"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record8 = {
-		seconds: (arg0: FixedOffset): number => {
-			return seconds(arg0);
-		},
-		Clone: supertrait0,
-		Debug: supertrait1
-	};
-	return record8;
-}
-export function impl15(supertrait0: {
-	readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-} & {
-	"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-}): {
-	"offset"(arg0: FixedOffset): FixedOffset;
-	readonly Clone: {
-		readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-	} & {
-		"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-	};
-	readonly offset_0: OffsetRecord<FixedOffset>;
-	readonly Offset_drop?: ((value: FixedOffset) => void) | undefined;
-} {
-	const record9 = {
-		offset: (arg0: FixedOffset): FixedOffset => {
-			return offset(arg0);
-		},
-		offset_0: ({
-			...impl14(impl11, impl13),
-			Clone: impl11,
-			Debug: impl13
-		} satisfies {
-			"seconds"(arg0: FixedOffset): number;
-			readonly Clone: {
-				readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-			} & {
-				"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-			};
-			readonly Debug: {
-				"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-		} & {
-			readonly Clone: {
-				readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-			} & {
-				"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-			};
-			readonly Debug: {
-				"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-		}) as {
-			"seconds"(arg0: FixedOffset): number;
-			readonly Clone: {
-				readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-			} & {
-				"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-			};
-			readonly Debug: {
-				"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-		} & {
-			readonly Clone: {
-				readonly clone: (value: FixedOffset, at?: LocationType) => FixedOffset;
-			} & {
-				"cloneFrom"?(target: FixedOffset, source: FixedOffset, at?: LocationType): undefined;
-			};
-			readonly Debug: {
-				"fmt"(value: FixedOffset, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			};
-		},
-		Clone: supertrait0
-	};
-	return record9;
-}
+export const impl14 = {
+	seconds: (arg0: FixedOffset): number => {
+		return seconds(arg0);
+	},
+	Clone: impl11,
+	Debug: impl13
+};
+export const impl15 = {
+	offset: (arg0: FixedOffset): FixedOffset => {
+		return offset(arg0);
+	},
+	offset_0: impl14,
+	Clone: impl11
+};
 export function impl16<
 	Tz,
 	Associated0 = unknown
@@ -3101,10 +3014,10 @@ export function impl16<
 } & {
 	"cloneFrom"?(target: DateTime<Tz, Associated0>, source: DateTime<Tz, Associated0>, at?: LocationType): undefined;
 } {
-	const record10 = { clone: (arg0: DateTime<Tz, Associated0>, _at?: LocationType): DateTime<Tz, Associated0> => {
+	const record8 = { clone: (arg0: DateTime<Tz, Associated0>, _at?: LocationType): DateTime<Tz, Associated0> => {
 		return clone3(arg0, dictionary1, dictionary2, dictionary3, drop0);
 	} };
-	return record10;
+	return record8;
 }
 export const impl17 = { fmt: (arg0: Range, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
@@ -3140,7 +3053,7 @@ export const impl20 = { eq: (arg0: Range, arg1: Range, _at?: LocationType): bool
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:102071:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:103162:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{
@@ -3197,7 +3110,7 @@ export const impl20 = { eq: (arg0: Range, arg1: Range, _at?: LocationType): bool
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:3328", function<
+Island.registerMaker("values:[crate]:3576", function<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -3222,7 +3135,7 @@ Island.registerMaker("values:[crate]:3328", function<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:102071:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:103162:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{

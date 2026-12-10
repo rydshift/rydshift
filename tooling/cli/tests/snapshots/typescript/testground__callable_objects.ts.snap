@@ -229,7 +229,7 @@ export function main(): undefined {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = {
 						data: (value3: number): number => {
-							return U8.bitXor(value3, 1);
+							return value3 ^ 1;
 						},
 						layout: {
 							size: 0,

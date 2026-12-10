@@ -60,16 +60,6 @@ function dropGlue1<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue2<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as F;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
 export type ShownRecord<
 	Self,
 	T,
@@ -408,7 +398,7 @@ export function paired<
 }, dictionary3: PairedRecord<I>, layout0: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number | bigint, number] {
 	let live = true;
 	{
-		let unwound6 = false;
+		let unwound4 = false;
 		try {
 			const other2: DynType<{
 				"shown"(arg0: unknown, arg1: I): number | bigint;
@@ -428,7 +418,7 @@ export function paired<
 				readonly [Dyn.PLACED]?: boolean;
 			}> = dictionary3.other(items);
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					const dyn: DynType<{
 						"shown"(arg0: unknown, arg1: I): number | bigint;
@@ -469,151 +459,91 @@ export function paired<
 						return Usize.cast(value, "u8");
 					} });
 					const by: number | bigint = dictionary3.shownBy(items, other2);
-					const s3: number | bigint = shown2;
-					const s4: number | bigint = measured2;
-					const s5: number | bigint = by;
+					const s: number | bigint = shown2;
+					const s2: number | bigint = measured2;
+					const s3: number | bigint = by;
 					const impl = dictionary2;
 					let provided!: MapIter<F, number>;
 					const own = Reflect.get(impl, "map");
 					if (own !== void 0) {
 						live = false;
-						const held3: I = items;
-						let s2!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live3 = true;
-						{
-							let unwound4 = false;
-							try {
-								s2 = (function_2: F): number => {
-									{
-										let unwound3 = false;
-										try {
-											return function_2(panicSite3, Location.stdAt(stdSite0));
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											}
+						provided = own(items, (function_2: F): number => {
+							{
+								let unwound2 = false;
+								try {
+									return function_2(panicSite3, Location.stdAt(stdSite0));
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
-									}
-								};
-								live3 = false;
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
-										}
-									}
-								});
-								throw thrown4;
-							} finally {
-								if (!unwound4) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
 									}
 								}
 							}
-						}
-						provided = own(held3, s2, panicSite4);
+						}, panicSite4);
 					} else {
 						live = false;
-						const held2: I = items;
-						let s!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live2 = true;
-						{
-							let unwound2 = false;
-							try {
-								s = (function_: F): number => {
-									{
-										let unwound = false;
-										try {
-											return function_(panicSite3, Location.stdAt(stdSite0));
-										} catch (thrown) {
-											unwound = true;
-											unwinding(thrown, () => {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											});
-											throw thrown;
-										} finally {
-											if (!unwound) {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											}
+						provided = Iter.map(Iter.fromRecordHybrid(items, dictionary2, drop0), (function_: F): number => {
+							{
+								let unwound = false;
+								try {
+									return function_(panicSite3, Location.stdAt(stdSite0));
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
-									}
-								};
-								live2 = false;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								});
-								throw thrown2;
-							} finally {
-								if (!unwound2) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held2);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
 									}
 								}
 							}
-						}
-						provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+						});
 					}
 					return [
+						s,
+						s2,
 						s3,
-						s4,
-						s5,
 						Iter.sum(provided, I32)
 					] satisfies [number | bigint, number | bigint, number | bigint, number];
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						Dyn.drop(other2);
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						Dyn.drop(other2);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown6;
+			throw thrown4;
 		} finally {
-			if (!unwound6) {
+			if (!unwound4) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -629,7 +559,7 @@ export type Token = {
 export function reader(token: Token): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_79547(token[0]);
+	return closureOf$[crate]_80477(token[0]);
 }
 export type MeasuresRecord<
 	Self,
@@ -859,7 +789,7 @@ export function recounted2<
 }, dictionary3: RecountedRecord<I>, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number] {
 	let live = true;
 	{
-		let unwound6 = false;
+		let unwound4 = false;
 		try {
 			let v!: number | bigint;
 			let tmp!: DynType<{
@@ -947,132 +877,72 @@ export function recounted2<
 				}
 			}
 			const measured2: number | bigint = v;
-			const s3: number | bigint = measured2;
+			const s: number | bigint = measured2;
 			const impl = dictionary2;
 			let provided!: MapIter<F, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s2!: {
-					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound5 = false;
-					try {
-						s2 = (function_2: F): number => {
-							{
-								let unwound4 = false;
-								try {
-									return function_2(panicSite9, Location.stdAt(stdSite0));
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (drop1 !== void 0) {
-											drop1(function_2);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (drop1 !== void 0) {
-											drop1(function_2);
-										}
-									}
+				provided = own(items, (function_2: F): number => {
+					{
+						let unwound3 = false;
+						try {
+							return function_2(panicSite9, Location.stdAt(stdSite0));
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (drop1 !== void 0) {
+									drop1(function_2);
 								}
-							}
-						};
-						live3 = false;
-					} catch (thrown5) {
-						unwound5 = true;
-						unwinding(thrown5, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown5;
-					} finally {
-						if (!unwound5) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (drop1 !== void 0) {
+									drop1(function_2);
 								}
 							}
 						}
 					}
-				}
-				provided = own(held3, s2, panicSite10);
+				}, panicSite10);
 			} else {
 				live = false;
-				const held2: I = items;
-				let s!: {
-					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound3 = false;
-					try {
-						s = (function_: F): number => {
-							{
-								let unwound2 = false;
-								try {
-									return function_(panicSite9, Location.stdAt(stdSite0));
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (drop1 !== void 0) {
-											drop1(function_);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (drop1 !== void 0) {
-											drop1(function_);
-										}
-									}
+				provided = Iter.map(Iter.fromRecordHybrid(items, dictionary2, drop0), (function_: F): number => {
+					{
+						let unwound2 = false;
+						try {
+							return function_(panicSite9, Location.stdAt(stdSite0));
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (drop1 !== void 0) {
+									drop1(function_);
 								}
-							}
-						};
-						live2 = false;
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (drop1 !== void 0) {
+									drop1(function_);
 								}
 							}
 						}
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+				});
 			}
-			return [s3, Iter.sum(provided, I32)] satisfies [number | bigint, number];
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+			return [s, Iter.sum(provided, I32)] satisfies [number | bigint, number];
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown6;
+			throw thrown4;
 		} finally {
-			if (!unwound6) {
+			if (!unwound4) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1115,7 +985,7 @@ export function recountedTwice<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number] {
 	let live = true;
 	{
-		let unwound6 = false;
+		let unwound4 = false;
 		try {
 			const measures: DynType<{
 				"measure"(arg0: unknown, arg1: I): number | bigint;
@@ -1139,7 +1009,7 @@ export function recountedTwice<
 				readonly [Dyn.PLACED]?: boolean;
 			}> = dictionary3.recounted(items);
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					const dyn: DynType<{
 						"measure"(arg0: unknown, arg1: I): number | bigint;
@@ -1185,149 +1055,89 @@ export function recountedTwice<
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(measures);
 					const doubled2: number | bigint = dyn2.vtable.doubled(dyn2.data, items, dictionary4);
-					const s3: number | bigint = measured2;
-					const s4: number | bigint = doubled2;
+					const s: number | bigint = measured2;
+					const s2: number | bigint = doubled2;
 					const impl = dictionary2;
 					let provided!: MapIter<F, number>;
 					const own = Reflect.get(impl, "map");
 					if (own !== void 0) {
 						live = false;
-						const held3: I = items;
-						let s2!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live3 = true;
-						{
-							let unwound4 = false;
-							try {
-								s2 = (function_2: F): number => {
-									{
-										let unwound3 = false;
-										try {
-											return function_2(panicSite11, Location.stdAt(stdSite0));
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											}
+						provided = own(items, (function_2: F): number => {
+							{
+								let unwound2 = false;
+								try {
+									return function_2(panicSite11, Location.stdAt(stdSite0));
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
-									}
-								};
-								live3 = false;
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
-										}
-									}
-								});
-								throw thrown4;
-							} finally {
-								if (!unwound4) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
 									}
 								}
 							}
-						}
-						provided = own(held3, s2, panicSite12);
+						}, panicSite12);
 					} else {
 						live = false;
-						const held2: I = items;
-						let s!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live2 = true;
-						{
-							let unwound2 = false;
-							try {
-								s = (function_: F): number => {
-									{
-										let unwound = false;
-										try {
-											return function_(panicSite11, Location.stdAt(stdSite0));
-										} catch (thrown) {
-											unwound = true;
-											unwinding(thrown, () => {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											});
-											throw thrown;
-										} finally {
-											if (!unwound) {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											}
+						provided = Iter.map(Iter.fromRecordHybrid(items, dictionary2, drop0), (function_: F): number => {
+							{
+								let unwound = false;
+								try {
+									return function_(panicSite11, Location.stdAt(stdSite0));
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
-									}
-								};
-								live2 = false;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								});
-								throw thrown2;
-							} finally {
-								if (!unwound2) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held2);
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
 									}
 								}
 							}
-						}
-						provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+						});
 					}
 					return [
-						s3,
-						s4,
+						s,
+						s2,
 						Iter.sum(provided, I32)
 					] satisfies [number | bigint, number | bigint, number];
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						Dyn.drop(measures);
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						Dyn.drop(measures);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown6;
+			throw thrown4;
 		} finally {
-			if (!unwound6) {
+			if (!unwound4) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -2239,10 +2049,10 @@ export function probed<
 	let live = true;
 	let live2 = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					const probe2: DynType<{
 						"sized"(arg0: unknown, arg1: I, dictionary3: SizesRecord<I>): number | bigint;
@@ -2372,7 +2182,7 @@ export function probed<
 						readonly [Dyn.PLACED]?: boolean;
 					}> = dictionary3.probe(items);
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							const dyn: DynType<{
 								"sized"(arg0: unknown, arg1: I, dictionary3: SizesRecord<I>): number | bigint;
@@ -3016,10 +2826,10 @@ export function probed<
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(s4);
-							const s10: number | bigint = s5;
-							const s11: number | bigint = s6;
-							const s12: boolean = s7;
-							const s13: number | bigint = dyn4.vtable.converted(dyn4.data, more, { into: (value: I, at?: LocationType) => {
+							const s8: number | bigint = s5;
+							const s9: number | bigint = s6;
+							const s10: boolean = s7;
+							const s11: number | bigint = dyn4.vtable.converted(dyn4.data, more, { into: (value: I, at?: LocationType) => {
 								return value;
 							} }, dictionary5, dictionary2);
 							const impl = dictionary2;
@@ -3027,147 +2837,87 @@ export function probed<
 							const own = Reflect.get(impl, "map");
 							if (own !== void 0) {
 								live = false;
-								const held3: I = items;
-								let s9!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live4 = true;
-								{
-									let unwound4 = false;
-									try {
-										s9 = (function_2: F): number => {
-											{
-												let unwound3 = false;
-												try {
-													return function_2(panicSite16, Location.stdAt(stdSite0));
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													});
-													throw thrown3;
-												} finally {
-													if (!unwound3) {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													}
+								provided = own(items, (function_2: F): number => {
+									{
+										let unwound2 = false;
+										try {
+											return function_2(panicSite16, Location.stdAt(stdSite0));
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
-											}
-										};
-										live4 = false;
-									} catch (thrown4) {
-										unwound4 = true;
-										unwinding(thrown4, () => {
-											if (live4) {
-												if (drop0 !== void 0) {
-													drop0(held3);
-												}
-											}
-										});
-										throw thrown4;
-									} finally {
-										if (!unwound4) {
-											if (live4) {
-												if (drop0 !== void 0) {
-													drop0(held3);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
 											}
 										}
 									}
-								}
-								provided = own(held3, s9, panicSite17);
+								}, panicSite17);
 							} else {
 								live = false;
-								const held2: I = items;
-								let s8!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live3 = true;
-								{
-									let unwound2 = false;
-									try {
-										s8 = (function_: F): number => {
-											{
-												let unwound = false;
-												try {
-													return function_(panicSite16, Location.stdAt(stdSite0));
-												} catch (thrown) {
-													unwound = true;
-													unwinding(thrown, () => {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													});
-													throw thrown;
-												} finally {
-													if (!unwound) {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													}
+								provided = Iter.map(Iter.fromRecordHybrid(items, {
+									...dictionary2,
+									...dictionary5
+								}, drop0), (function_: F): number => {
+									{
+										let unwound = false;
+										try {
+											return function_(panicSite16, Location.stdAt(stdSite0));
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
-											}
-										};
-										live3 = false;
-									} catch (thrown2) {
-										unwound2 = true;
-										unwinding(thrown2, () => {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held2);
-												}
-											}
-										});
-										throw thrown2;
-									} finally {
-										if (!unwound2) {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held2);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
 											}
 										}
 									}
-								}
-								provided = Iter.map(Iter.fromRecordHybrid(held2, {
-									...dictionary2,
-									...dictionary5
-								}, drop0), s8);
+								});
 							}
 							return [
+								s8,
+								s9,
 								s10,
 								s11,
-								s12,
-								s13,
 								Iter.sum(provided, I32)
 							] satisfies [number | bigint, number | bigint, boolean, number | bigint, number];
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								Dyn.drop(probe2);
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								Dyn.drop(probe2);
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live2) {
 							if (drop0 !== void 0) {
 								drop0(more);
 							}
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (live2) {
 							if (drop0 !== void 0) {
 								drop0(more);
@@ -3176,18 +2926,18 @@ export function probed<
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -3650,10 +3400,10 @@ export function slicedObjectsOf<
 }, dictionary5: HoldsRecord<I, F>, dictionary6: MeasuredTwiceRecord<I>, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number | bigint, number] {
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					const slicer2: DynType<{
 						"counted"(arg0: unknown, arg1: I, dictionary4: {
@@ -3717,7 +3467,7 @@ export function slicedObjectsOf<
 						readonly [Dyn.PLACED]?: boolean;
 					}> = dictionary3.slicer(items);
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							const dyn: DynType<{
 								"counted"(arg0: unknown, arg1: I, dictionary4: {
@@ -3905,170 +3655,110 @@ export function slicedObjectsOf<
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(slicer2);
-							const s6: number | bigint = s2;
-							const s7: number | bigint = s3;
-							const s8: number | bigint = dyn3.vtable.twice(dyn3.data, items, dictionary6, dictionary2);
+							const s4: number | bigint = s2;
+							const s5: number | bigint = s3;
+							const s6: number | bigint = dyn3.vtable.twice(dyn3.data, items, dictionary6, dictionary2);
 							const impl = dictionary2;
 							let provided!: MapIter<F, number>;
 							const own = Reflect.get(impl, "map");
 							if (own !== void 0) {
 								live = false;
-								const held3: I = items;
-								let s5!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live3 = true;
-								{
-									let unwound4 = false;
-									try {
-										s5 = (function_2: F): number => {
-											{
-												let unwound3 = false;
-												try {
-													return function_2(panicSite21, Location.stdAt(stdSite0));
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													});
-													throw thrown3;
-												} finally {
-													if (!unwound3) {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													}
+								provided = own(items, (function_2: F): number => {
+									{
+										let unwound2 = false;
+										try {
+											return function_2(panicSite21, Location.stdAt(stdSite0));
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
-											}
-										};
-										live3 = false;
-									} catch (thrown4) {
-										unwound4 = true;
-										unwinding(thrown4, () => {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held3);
-												}
-											}
-										});
-										throw thrown4;
-									} finally {
-										if (!unwound4) {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held3);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
 											}
 										}
 									}
-								}
-								provided = own(held3, s5, panicSite22);
+								}, panicSite22);
 							} else {
 								live = false;
-								const held2: I = items;
-								let s4!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live2 = true;
-								{
-									let unwound2 = false;
-									try {
-										s4 = (function_: F): number => {
-											{
-												let unwound = false;
-												try {
-													return function_(panicSite21, Location.stdAt(stdSite0));
-												} catch (thrown) {
-													unwound = true;
-													unwinding(thrown, () => {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													});
-													throw thrown;
-												} finally {
-													if (!unwound) {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													}
+								provided = Iter.map(Iter.fromRecordHybrid(items, {
+									...dictionary2,
+									...dictionary6.ExactSizeIterator
+								}, drop0), (function_: F): number => {
+									{
+										let unwound = false;
+										try {
+											return function_(panicSite21, Location.stdAt(stdSite0));
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
-											}
-										};
-										live2 = false;
-									} catch (thrown2) {
-										unwound2 = true;
-										unwinding(thrown2, () => {
-											if (live2) {
-												if (drop0 !== void 0) {
-													drop0(held2);
-												}
-											}
-										});
-										throw thrown2;
-									} finally {
-										if (!unwound2) {
-											if (live2) {
-												if (drop0 !== void 0) {
-													drop0(held2);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
 											}
 										}
 									}
-								}
-								provided = Iter.map(Iter.fromRecordHybrid(held2, {
-									...dictionary2,
-									...dictionary6.ExactSizeIterator
-								}, drop0), s4);
+								});
 							}
 							return [
+								s4,
+								s5,
 								s6,
-								s7,
-								s8,
 								Iter.sum(provided, I32)
 							] satisfies [number | bigint, number | bigint, number | bigint, number];
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								Dyn.drop(slicer2);
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								Dyn.drop(slicer2);
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (drop1 !== void 0) {
 							drop1(extra);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (drop1 !== void 0) {
 							drop1(extra);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -4202,6 +3892,9 @@ export function rewrapped<
 export function rewrappedOf<W>(wrapped: W, dictionary1: RewrappedRecord<W>, drop0?: (value: W) => void): [number | bigint, number | bigint] {
 	return dictionary1.rewrapped(wrapped);
 }
+export interface TakerTypes {
+	readonly A0: unknown;
+}
 export type TakerRecord<
 	Self,
 	Associated0
@@ -4272,73 +3965,45 @@ export function takenOnce<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number | bigint] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held2: OptionType<F> = dictionary3.taken(items);
-			let s!: number;
-			let s2!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = -1;
-					s2 = (function_: F): number => {
-						{
-							let unwound = false;
-							try {
-								return function_(panicSite23, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop1 !== void 0) {
-										drop1(function_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop1 !== void 0) {
-										drop1(function_);
-									}
-								}
+			const first: number = Option.mapOr(dictionary3.taken(items), -1, (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite23, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop1 !== void 0) {
+								drop1(function_);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue1(held2, drop1);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue1(held2, drop1);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop1 !== void 0) {
+								drop1(function_);
+							}
 						}
 					}
 				}
-			}
-			const first: number = Option.mapOr(held2, s, s2);
-			const s3: number = first;
+			});
+			const s: number = first;
 			live = false;
-			return [s3, IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary2, drop0), dictionary2.Item_drop, panicSite24))] satisfies [number, number | bigint];
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			return [s, IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(items, dictionary2, drop0), dictionary2.Item_drop, panicSite24))] satisfies [number, number | bigint];
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -4347,6 +4012,9 @@ export function takenOnce<
 			}
 		}
 	}
+}
+export interface RestartedTypes {
+	readonly A0: unknown;
 }
 export type RestartedRecord<
 	Self,
@@ -4418,7 +4086,7 @@ export function restarted<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number] {
 	let live = true;
 	{
-		let unwound11 = false;
+		let unwound7 = false;
 		try {
 			let tmp!: OptionType<F> | undefined;
 			{
@@ -4430,14 +4098,14 @@ export function restarted<
 					unwound = true;
 					unwinding(thrown, () => {
 						if (tmp !== void 0) {
-							dropGlue2(tmp, drop1);
+							dropGlue1(tmp, drop1);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (tmp !== void 0) {
-							dropGlue2(tmp, drop1);
+							dropGlue1(tmp, drop1);
 						}
 					}
 				}
@@ -4445,246 +4113,126 @@ export function restarted<
 			const again2: I = dictionary3.again(items);
 			let live2 = true;
 			{
-				let unwound10 = false;
+				let unwound6 = false;
 				try {
 					const impl = dictionary2;
 					let provided!: MapIter<F, number>;
 					const own = Reflect.get(impl, "map");
 					if (own !== void 0) {
 						live = false;
-						const held3: I = items;
-						let s2!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live4 = true;
-						{
-							let unwound5 = false;
-							try {
-								s2 = (function_2: F): number => {
-									{
-										let unwound4 = false;
-										try {
-											return function_2(panicSite25, Location.stdAt(stdSite0));
-										} catch (thrown4) {
-											unwound4 = true;
-											unwinding(thrown4, () => {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											});
-											throw thrown4;
-										} finally {
-											if (!unwound4) {
-												if (drop1 !== void 0) {
-													drop1(function_2);
-												}
-											}
+						provided = own(items, (function_2: F): number => {
+							{
+								let unwound3 = false;
+								try {
+									return function_2(panicSite25, Location.stdAt(stdSite0));
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
-									}
-								};
-								live4 = false;
-							} catch (thrown5) {
-								unwound5 = true;
-								unwinding(thrown5, () => {
-									if (live4) {
-										if (drop0 !== void 0) {
-											drop0(held3);
-										}
-									}
-								});
-								throw thrown5;
-							} finally {
-								if (!unwound5) {
-									if (live4) {
-										if (drop0 !== void 0) {
-											drop0(held3);
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (drop1 !== void 0) {
+											drop1(function_2);
 										}
 									}
 								}
 							}
-						}
-						provided = own(held3, s2, panicSite26);
+						}, panicSite26);
 					} else {
 						live = false;
-						const held2: I = items;
-						let s!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live3 = true;
-						{
-							let unwound3 = false;
-							try {
-								s = (function_: F): number => {
-									{
-										let unwound2 = false;
-										try {
-											return function_(panicSite25, Location.stdAt(stdSite0));
-										} catch (thrown2) {
-											unwound2 = true;
-											unwinding(thrown2, () => {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											});
-											throw thrown2;
-										} finally {
-											if (!unwound2) {
-												if (drop1 !== void 0) {
-													drop1(function_);
-												}
-											}
+						provided = Iter.map(Iter.fromRecordHybrid(items, dictionary2, drop0), (function_: F): number => {
+							{
+								let unwound2 = false;
+								try {
+									return function_(panicSite25, Location.stdAt(stdSite0));
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
-									}
-								};
-								live3 = false;
-							} catch (thrown3) {
-								unwound3 = true;
-								unwinding(thrown3, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								});
-								throw thrown3;
-							} finally {
-								if (!unwound3) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (drop1 !== void 0) {
+											drop1(function_);
 										}
 									}
 								}
 							}
-						}
-						provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+						});
 					}
-					const s5: number = Iter.sum(provided, I32);
+					const s: number = Iter.sum(provided, I32);
 					const impl17 = dictionary2;
 					let provided2!: MapIter<F, number>;
 					const own2 = Reflect.get(impl17, "map");
 					if (own2 !== void 0) {
 						live2 = false;
-						const held5: I = again2;
-						let s4!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live6 = true;
-						{
-							let unwound9 = false;
-							try {
-								s4 = (function_4: F): number => {
-									{
-										let unwound8 = false;
-										try {
-											return function_4(panicSite27, Location.stdAt(stdSite0));
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
-												if (drop1 !== void 0) {
-													drop1(function_4);
-												}
-											});
-											throw thrown8;
-										} finally {
-											if (!unwound8) {
-												if (drop1 !== void 0) {
-													drop1(function_4);
-												}
-											}
+						provided2 = own2(again2, (function_4: F): number => {
+							{
+								let unwound5 = false;
+								try {
+									return function_4(panicSite27, Location.stdAt(stdSite0));
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (drop1 !== void 0) {
+											drop1(function_4);
 										}
-									}
-								};
-								live6 = false;
-							} catch (thrown9) {
-								unwound9 = true;
-								unwinding(thrown9, () => {
-									if (live6) {
-										if (drop0 !== void 0) {
-											drop0(held5);
-										}
-									}
-								});
-								throw thrown9;
-							} finally {
-								if (!unwound9) {
-									if (live6) {
-										if (drop0 !== void 0) {
-											drop0(held5);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										if (drop1 !== void 0) {
+											drop1(function_4);
 										}
 									}
 								}
 							}
-						}
-						provided2 = own2(held5, s4, panicSite28);
+						}, panicSite28);
 					} else {
 						live2 = false;
-						const held4: I = again2;
-						let s3!: {
-							"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-						}["call"];
-						let live5 = true;
-						{
-							let unwound7 = false;
-							try {
-								s3 = (function_3: F): number => {
-									{
-										let unwound6 = false;
-										try {
-											return function_3(panicSite27, Location.stdAt(stdSite0));
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
-												if (drop1 !== void 0) {
-													drop1(function_3);
-												}
-											});
-											throw thrown6;
-										} finally {
-											if (!unwound6) {
-												if (drop1 !== void 0) {
-													drop1(function_3);
-												}
-											}
+						provided2 = Iter.map(Iter.fromRecordHybrid(again2, dictionary2, drop0), (function_3: F): number => {
+							{
+								let unwound4 = false;
+								try {
+									return function_3(panicSite27, Location.stdAt(stdSite0));
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (drop1 !== void 0) {
+											drop1(function_3);
 										}
-									}
-								};
-								live5 = false;
-							} catch (thrown7) {
-								unwound7 = true;
-								unwinding(thrown7, () => {
-									if (live5) {
-										if (drop0 !== void 0) {
-											drop0(held4);
-										}
-									}
-								});
-								throw thrown7;
-							} finally {
-								if (!unwound7) {
-									if (live5) {
-										if (drop0 !== void 0) {
-											drop0(held4);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (drop1 !== void 0) {
+											drop1(function_3);
 										}
 									}
 								}
 							}
-						}
-						provided2 = Iter.map(Iter.fromRecordHybrid(held4, dictionary2, drop0), s3);
+						});
 					}
-					return [s5, Iter.sum(provided2, I32)] satisfies [number, number];
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
+					return [s, Iter.sum(provided2, I32)] satisfies [number, number];
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						if (live2) {
 							if (drop0 !== void 0) {
 								drop0(again2);
 							}
 						}
 					});
-					throw thrown10;
+					throw thrown6;
 				} finally {
-					if (!unwound10) {
+					if (!unwound6) {
 						if (live2) {
 							if (drop0 !== void 0) {
 								drop0(again2);
@@ -4693,18 +4241,18 @@ export function restarted<
 					}
 				}
 			}
-		} catch (thrown11) {
-			unwound11 = true;
-			unwinding(thrown11, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown11;
+			throw thrown7;
 		} finally {
-			if (!unwound11) {
+			if (!unwound7) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -4791,183 +4339,123 @@ export function derivedOf<
 }, drop0?: (value: I) => void, drop1?: (value: F) => void): [number | bigint, number | bigint, number, number] {
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					let count!: number | bigint;
 					let copy!: F;
 					const patternValue = dictionary3.based.based(items, with_);
 					true && (count = patternValue[0], true) && (copy = patternValue[1], true);
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
-							const s3: number | bigint = count;
-							const s4: number | bigint = dictionary3.derived(items);
-							const s5: number = copy(panicSite31, Location.stdAt(stdSite0));
+							const s: number | bigint = count;
+							const s2: number | bigint = dictionary3.derived(items);
+							const s3: number = copy(panicSite31, Location.stdAt(stdSite0));
 							const impl = dictionary2;
 							let provided!: MapIter<F, number>;
 							const own = Reflect.get(impl, "map");
 							if (own !== void 0) {
 								live = false;
-								const held3: I = items;
-								let s2!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live3 = true;
-								{
-									let unwound4 = false;
-									try {
-										s2 = (function_2: F): number => {
-											{
-												let unwound3 = false;
-												try {
-													return function_2(panicSite32, Location.stdAt(stdSite0));
-												} catch (thrown3) {
-													unwound3 = true;
-													unwinding(thrown3, () => {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													});
-													throw thrown3;
-												} finally {
-													if (!unwound3) {
-														if (drop1 !== void 0) {
-															drop1(function_2);
-														}
-													}
+								provided = own(items, (function_2: F): number => {
+									{
+										let unwound2 = false;
+										try {
+											return function_2(panicSite32, Location.stdAt(stdSite0));
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
-											}
-										};
-										live3 = false;
-									} catch (thrown4) {
-										unwound4 = true;
-										unwinding(thrown4, () => {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held3);
-												}
-											}
-										});
-										throw thrown4;
-									} finally {
-										if (!unwound4) {
-											if (live3) {
-												if (drop0 !== void 0) {
-													drop0(held3);
+											});
+											throw thrown2;
+										} finally {
+											if (!unwound2) {
+												if (drop1 !== void 0) {
+													drop1(function_2);
 												}
 											}
 										}
 									}
-								}
-								provided = own(held3, s2, panicSite33);
+								}, panicSite33);
 							} else {
 								live = false;
-								const held2: I = items;
-								let s!: {
-									"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-								}["call"];
-								let live2 = true;
-								{
-									let unwound2 = false;
-									try {
-										s = (function_: F): number => {
-											{
-												let unwound = false;
-												try {
-													return function_(panicSite32, Location.stdAt(stdSite0));
-												} catch (thrown) {
-													unwound = true;
-													unwinding(thrown, () => {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													});
-													throw thrown;
-												} finally {
-													if (!unwound) {
-														if (drop1 !== void 0) {
-															drop1(function_);
-														}
-													}
+								provided = Iter.map(Iter.fromRecordHybrid(items, dictionary2, drop0), (function_: F): number => {
+									{
+										let unwound = false;
+										try {
+											return function_(panicSite32, Location.stdAt(stdSite0));
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
-											}
-										};
-										live2 = false;
-									} catch (thrown2) {
-										unwound2 = true;
-										unwinding(thrown2, () => {
-											if (live2) {
-												if (drop0 !== void 0) {
-													drop0(held2);
-												}
-											}
-										});
-										throw thrown2;
-									} finally {
-										if (!unwound2) {
-											if (live2) {
-												if (drop0 !== void 0) {
-													drop0(held2);
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (drop1 !== void 0) {
+													drop1(function_);
 												}
 											}
 										}
 									}
-								}
-								provided = Iter.map(Iter.fromRecordHybrid(held2, dictionary2, drop0), s);
+								});
 							}
 							return [
+								s,
+								s2,
 								s3,
-								s4,
-								s5,
 								Iter.sum(provided, I32)
 							] satisfies [number | bigint, number | bigint, number, number];
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								if (drop1 !== void 0) {
 									drop1(copy);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								if (drop1 !== void 0) {
 									drop1(copy);
 								}
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (drop1 !== void 0) {
 							drop1(with_);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (drop1 !== void 0) {
 							drop1(with_);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -7255,19 +6743,19 @@ export function impl16<F extends {
 	};
 	return record17;
 }
-const closureOf$[crate]_79547 = (token2: number): {
+const closureOf$[crate]_80477 = (token2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const token3: number = token2;
-	return Island.closureMade("[crate]:79547", [token2], (): number => {
+	return Island.closureMade("[crate]:80477", [token2], (): number => {
 		return token3;
 	});
 };
-Island.registerClosure("[crate]:79547", Island.of<[number]>({
+Island.registerClosure("[crate]:80477", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
 	decode: (reader2) => {
 		return [Island.i32.decode(reader2)];
 	}
-}), closureOf$[crate]_79547);
+}), closureOf$[crate]_80477);

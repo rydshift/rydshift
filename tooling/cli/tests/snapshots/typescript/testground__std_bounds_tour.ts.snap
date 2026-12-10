@@ -2276,7 +2276,7 @@ export function owners(): undefined {
 	cloned.count = 10;
 	const tallies: Tally[] = [{ count: 3 } satisfies Tally] satisfies Tally[];
 	let gathered: Tally[] = Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(tallies);
-	Vec.indexMut(gathered, IntegerCrossing.narrowHybrid(0), panicSite11).v.count = 4;
+	Vec.index(gathered, IntegerCrossing.narrowHybrid(0), panicSite11).count = 4;
 	let v4!: Arguments;
 	const args7: [Tally, Tally, Tally, Tally[], Tally[]] = [
 		original,
@@ -2358,7 +2358,7 @@ export function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_269300), void 0, {
+	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_273586), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2500,9 +2500,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name): string => {
 	return asRef(arg0);
 } };
-const pointed$[crate]_269300: {
+const pointed$[crate]_273586: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("[crate]:269300", pointed$[crate]_269300);
+Island.registerValue("[crate]:273586", pointed$[crate]_273586);

@@ -14,25 +14,20 @@ const panicSite3 = Location.at("tooling/testground/islands/src/held_in_island/ha
 function dropGlue0(value: Cell): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:2557", value);
 }
-function dropGlue1(value: ResultType<Cell, ParseIntErrorType>): void {
-	if (value.ok) {
-		dropGlue0(value.value);
-	} else {}
-}
-function dropGlue2(value: Tokens): void {
+function dropGlue1(value: Tokens): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:2598", value);
 }
-function dropGlue3(value: Cell[]): void {
+function dropGlue2(value: Cell[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue4(value: OptionType<Cell>): void {
+function dropGlue3(value: OptionType<Cell>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue5(value: Pair): void {
+function dropGlue4(value: Pair): void {
 	let failure!: unknown;
 	try {
 		dropGlue0(value.left);
@@ -48,13 +43,13 @@ function dropGlue5(value: Pair): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue6(value: Bits): void {
+function dropGlue5(value: Bits): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:2618", value);
 }
-function dropGlue7(value: Text): void {
+function dropGlue6(value: Text): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:2585", value);
 }
-function dropGlue8(value: Reader): void {
+function dropGlue7(value: Reader): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:2595", value);
 }
 export type Cell = Handle;
@@ -201,67 +196,41 @@ export function larger(left: Cell, right: Cell): Cell {
 export function parse(label: string, text: string): ResultType<Cell, string> {
 	const s: ResultType<bigint, ParseIntErrorType> = I64.fromStr(text);
 	const label2: string = label;
-	const held: ResultType<Cell, ParseIntErrorType> = Result.map(s, (value: bigint): Cell => {
+	return Result.mapErr(Result.map(s, (value: bigint): Cell => {
 		return Cell.make(label2, value);
+	}), (error: ParseIntErrorType): string => {
+		let v!: string;
+		let v2!: Arguments;
+		const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"`",
+			"` is no number: ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = format(v2);
+		return v;
 	});
-	let s2!: {
-		"call"(arg0: ParseIntErrorType, caller0?: LocationType, traitCaller?: LocationType): string;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s2 = (error: ParseIntErrorType): string => {
-				let v!: string;
-				let v2!: Arguments;
-				const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
-				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
-				v2 = Fmt.compose([
-					"`",
-					"` is no number: ",
-					""
-				], args2, [{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}, {
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}]);
-				v = format(v2);
-				return v;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): OptionType<Cell> {
 	const s: boolean = value !== 0n;
@@ -406,14 +375,14 @@ export function pastOne(tokens2: Tokens): Tokens {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue2(tokens2);
+					dropGlue1(tokens2);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue2(tokens2);
+					dropGlue1(tokens2);
 				}
 			}
 		}
@@ -727,7 +696,7 @@ export function handles(): undefined {
 						let unwound20 = false;
 						try {
 							live2 = false;
-							dropGlue3(cells);
+							dropGlue2(cells);
 							live3 = false;
 							const held: Cell = removed;
 							let s!: Cell;
@@ -772,11 +741,13 @@ export function handles(): undefined {
 										debugHex: null
 									}]);
 									print(v8);
-									loop: for (const item of [["parsed", "-12"] satisfies [string, string], ["unparsed", "twelve"] satisfies [string, string]] satisfies [string, string][]) {
-										const item2: [string, string] = item;
+									const items: [string, string][] = [["parsed", "-12"] satisfies [string, string], ["unparsed", "twelve"] satisfies [string, string]] satisfies [string, string][];
+									const len = items.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const item: [string, string] = items[i] as [string, string];
 										let label!: string;
 										let text!: string;
-										const patternValue = item2;
+										const patternValue = item;
 										true && (label = patternValue[0], true) && (text = patternValue[1], true);
 										let patternValue2: ResultType<Cell, string> = parse(label, text);
 										let matched: boolean = false;
@@ -837,8 +808,10 @@ export function handles(): undefined {
 											return panicLiteral("internal error: entered unreachable code: no match arm matched");
 										}
 									}
-									loop2: for (const item3 of [0n, 4n] satisfies bigint[]) {
-										const value: bigint = item3;
+									const items2: bigint[] = [0n, 4n] satisfies bigint[];
+									const len2 = items2.length;
+									loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+										const value: bigint = items2[i2] as bigint;
 										let tmp!: OptionType<Cell> | undefined;
 										{
 											let unwound4 = false;
@@ -864,14 +837,14 @@ export function handles(): undefined {
 												unwound4 = true;
 												unwinding(thrown4, () => {
 													if (tmp !== void 0) {
-														dropGlue4(tmp);
+														dropGlue3(tmp);
 													}
 												});
 												throw thrown4;
 											} finally {
 												if (!unwound4) {
 													if (tmp !== void 0) {
-														dropGlue4(tmp);
+														dropGlue3(tmp);
 													}
 												}
 											}
@@ -964,7 +937,7 @@ export function handles(): undefined {
 															}]);
 															print(v13);
 															live6 = false;
-															dropGlue5(pair);
+															dropGlue4(pair);
 															const shown: Cell = Cell.make("shown", 7n);
 															{
 																let unwound15 = false;
@@ -1112,7 +1085,7 @@ export function handles(): undefined {
 																			}]);
 																			print(v15);
 																			live8 = false;
-																			dropGlue3(several);
+																			dropGlue2(several);
 																			const hello: Text = Text.of("hello");
 																			{
 																				let unwound13 = false;
@@ -1211,14 +1184,14 @@ export function handles(): undefined {
 																										let failure2!: unknown;
 																										try {
 																											if (tmp3 !== void 0) {
-																												dropGlue6(tmp3);
+																												dropGlue5(tmp3);
 																											}
 																										} catch (error3) {
 																											failure2 = continued(failure2, error3);
 																										}
 																										try {
 																											if (tmp2 !== void 0) {
-																												dropGlue7(tmp2);
+																												dropGlue6(tmp2);
 																											}
 																										} catch (error4) {
 																											failure2 = continued(failure2, error4);
@@ -1233,14 +1206,14 @@ export function handles(): undefined {
 																										let failure2!: unknown;
 																										try {
 																											if (tmp3 !== void 0) {
-																												dropGlue6(tmp3);
+																												dropGlue5(tmp3);
 																											}
 																										} catch (error3) {
 																											failure2 = continued(failure2, error3);
 																										}
 																										try {
 																											if (tmp2 !== void 0) {
-																												dropGlue7(tmp2);
+																												dropGlue6(tmp2);
 																											}
 																										} catch (error4) {
 																											failure2 = continued(failure2, error4);
@@ -1291,14 +1264,14 @@ export function handles(): undefined {
 																									unwound8 = true;
 																									unwinding(thrown8, () => {
 																										if (tmp4 !== void 0) {
-																											dropGlue8(tmp4);
+																											dropGlue7(tmp4);
 																										}
 																									});
 																									throw thrown8;
 																								} finally {
 																									if (!unwound8) {
 																										if (tmp4 !== void 0) {
-																											dropGlue8(tmp4);
+																											dropGlue7(tmp4);
 																										}
 																									}
 																								}
@@ -1371,12 +1344,12 @@ export function handles(): undefined {
 																											} catch (thrown9) {
 																												unwound9 = true;
 																												unwinding(thrown9, () => {
-																													dropGlue2(rest);
+																													dropGlue1(rest);
 																												});
 																												throw thrown9;
 																											} finally {
 																												if (!unwound9) {
-																													dropGlue2(rest);
+																													dropGlue1(rest);
 																												}
 																											}
 																										}
@@ -1384,14 +1357,14 @@ export function handles(): undefined {
 																										unwound10 = true;
 																										unwinding(thrown10, () => {
 																											if (live9) {
-																												dropGlue2(read);
+																												dropGlue1(read);
 																											}
 																										});
 																										throw thrown10;
 																									} finally {
 																										if (!unwound10) {
 																											if (live9) {
-																												dropGlue2(read);
+																												dropGlue1(read);
 																											}
 																										}
 																									}
@@ -1408,14 +1381,14 @@ export function handles(): undefined {
 																									unwound11 = true;
 																									unwinding(thrown11, () => {
 																										if (operand.ok) {
-																											dropGlue2(operand.value);
+																											dropGlue1(operand.value);
 																										}
 																									});
 																									throw thrown11;
 																								} finally {
 																									if (!unwound11) {
 																										if (operand.ok) {
-																											dropGlue2(operand.value);
+																											dropGlue1(operand.value);
 																										}
 																									}
 																								}
@@ -1576,24 +1549,24 @@ export function handles(): undefined {
 																						} catch (thrown12) {
 																							unwound12 = true;
 																							unwinding(thrown12, () => {
-																								dropGlue7(copy);
+																								dropGlue6(copy);
 																							});
 																							throw thrown12;
 																						} finally {
 																							if (!unwound12) {
-																								dropGlue7(copy);
+																								dropGlue6(copy);
 																							}
 																						}
 																					}
 																				} catch (thrown13) {
 																					unwound13 = true;
 																					unwinding(thrown13, () => {
-																						dropGlue7(hello);
+																						dropGlue6(hello);
 																					});
 																					throw thrown13;
 																				} finally {
 																					if (!unwound13) {
-																						dropGlue7(hello);
+																						dropGlue6(hello);
 																					}
 																				}
 																			}
@@ -1601,14 +1574,14 @@ export function handles(): undefined {
 																			unwound14 = true;
 																			unwinding(thrown14, () => {
 																				if (live8) {
-																					dropGlue3(several);
+																					dropGlue2(several);
 																				}
 																			});
 																			throw thrown14;
 																		} finally {
 																			if (!unwound14) {
 																				if (live8) {
-																					dropGlue3(several);
+																					dropGlue2(several);
 																				}
 																			}
 																		}
@@ -1629,14 +1602,14 @@ export function handles(): undefined {
 															unwound16 = true;
 															unwinding(thrown16, () => {
 																if (live6) {
-																	dropGlue5(pair);
+																	dropGlue4(pair);
 																}
 															});
 															throw thrown16;
 														} finally {
 															if (!unwound16) {
 																if (live6) {
-																	dropGlue5(pair);
+																	dropGlue4(pair);
 																}
 															}
 														}
@@ -1697,14 +1670,14 @@ export function handles(): undefined {
 					unwound21 = true;
 					unwinding(thrown21, () => {
 						if (live2) {
-							dropGlue3(cells);
+							dropGlue2(cells);
 						}
 					});
 					throw thrown21;
 				} finally {
 					if (!unwound21) {
 						if (live2) {
-							dropGlue3(cells);
+							dropGlue2(cells);
 						}
 					}
 				}

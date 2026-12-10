@@ -166,11 +166,11 @@ extension crate {
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (ignored_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return true
             }
-            let operand: Swift.Optional<RydshiftMirror.FilterIter<Swift.Int32>> = .`some`(RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (7 as Swift.Int32)).filter(called_closure_1))
+            let operand: RydshiftMirror.FilterIter<Swift.Int32> = RydshiftMirror.RustRange<Swift.Int32>((0 as Swift.Int32), (7 as Swift.Int32)).filter(called_closure_1)
             let called_closure_2: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar = { (ignored_2: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
                 return ("a" as Swift.Unicode.Scalar)
             }
-            let filtered_chars: RydshiftMirror.RustString = try operand!.map(called_closure_2).collectString()
+            let filtered_chars: RydshiftMirror.RustString = try operand.map(called_closure_2).collectString()
             let strs: RydshiftMirror.RustString = try RydshiftMirror.Elements([RydshiftMirror.Str("a"), RydshiftMirror.Str("bc"), RydshiftMirror.Str("def")], .positional).collectString()
             let value: RydshiftMirror.Str = RydshiftMirror.Str("a")
             let many_strs: RydshiftMirror.RustString = try RydshiftMirror.Elements(Swift.Array<RydshiftMirror.Str>(repeating: value, count: (10 as Swift.Int)), .positional).collectString()

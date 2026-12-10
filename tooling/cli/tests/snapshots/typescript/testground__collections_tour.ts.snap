@@ -1475,52 +1475,27 @@ export function mapsAndSets(): undefined {
 	print(v);
 	let map: BTreeMapType<Tick, Tick> = BTreeMap.Default<Tick, Tick>(impl33).default() satisfies BTreeMapType<Tick, Tick>;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			let tmp!: OptionType<Tick> | undefined;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
-					const s: BTreeMapType<Tick, Tick> = map;
-					const held: Tick = { 0: 1 } satisfies Tick;
-					let s2!: Tick;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s2 = { 0: 10 } satisfies Tick;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					const t: OptionType<Tick> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Tick> = BTreeMap.insert(map, { 0: 1 } satisfies Tick, { 0: 10 } satisfies Tick, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
 					tmp = t;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
@@ -1529,7 +1504,7 @@ export function mapsAndSets(): undefined {
 			}
 			let set: BTreeSetType<Tick> = BTreeSet.Default<Tick>(impl33).default() satisfies BTreeSetType<Tick>;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					BTreeSet.insert(set, { 0: 2 } satisfies Tick, dropGlue0);
 					let v2!: Arguments;
@@ -1561,26 +1536,26 @@ export function mapsAndSets(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue2(set);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue2(set);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue3(map);
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				dropGlue3(map);
 			}
 		}
@@ -2718,7 +2693,7 @@ export function mapsAndSets(): undefined {
 	const boxed: Greeter = { prefix: RustString.from("boxed") } satisfies Greeter;
 	const shared: RcType<Greeter> = Rc.new({ prefix: RustString.from("shared") } satisfies Greeter);
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			let v17!: Arguments;
 			const args33: [RustStringType, RustStringType] = [Greeter.greet(boxed, "Ada"), Greeter.greet(shared.value, "Lin")] satisfies [RustStringType, RustStringType];
@@ -2750,14 +2725,14 @@ export function mapsAndSets(): undefined {
 			}]);
 			print(v17);
 			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				dropGlue4(shared);
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				dropGlue4(shared);
 			}
 		}

@@ -684,6 +684,9 @@ export function labelled2<P>(self: Fancy, part2: P, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
+export interface FramedTypes {
+	readonly A0: unknown;
+}
 export type FramedRecord<
 	Self,
 	Associated0
@@ -5000,16 +5003,7 @@ export const impl5 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Frame<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl4<V>(dictionary1, dictionary2, dictionary3, impl3<V>(dictionary1), required0),
-			Debug: impl3<V>(dictionary1)
-		};
+		return impl4<V>(dictionary1, dictionary2, dictionary3, impl3<V>(dictionary1), required0);
 	}
 };

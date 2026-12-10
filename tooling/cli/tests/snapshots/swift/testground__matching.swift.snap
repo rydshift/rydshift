@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -1599,7 +1599,7 @@ extension crate {
             }
         }
 
-        public static func is_one(_ value: Swift.Optional<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+        public static func is_one(_ value: Swift.Optional<Swift.Int32>) -> Swift.Bool {
             let value_1: Swift.Optional<Swift.Int32> = value
             block: do {
                 block_1: do {
@@ -1614,7 +1614,7 @@ extension crate {
             }
         }
 
-        public static func never(_ result: RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+        public static func never(_ result: RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>) -> Swift.UInt8 {
             let value: RydshiftMirror.RustResult<Swift.UInt8, Swift.Never> = result
             block: do {
                 block_1: do {
@@ -2195,7 +2195,7 @@ extension crate {
             }
             do {
                 var value_120: RydshiftMirror.Arguments
-                let args_48: (Swift.Bool, Swift.Bool, Swift.UInt8) = (try crate.matching.is_one(Swift.Optional<Swift.Int32>.`some`((2 as Swift.Int32))), try crate.matching.is_one(Swift.Optional<Swift.Int32>.none), try crate.matching.never(RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>.ok((7 as Swift.UInt8))))
+                let args_48: (Swift.Bool, Swift.Bool, Swift.UInt8) = (crate.matching.is_one(Swift.Optional<Swift.Int32>.`some`((2 as Swift.Int32))), crate.matching.is_one(Swift.Optional<Swift.Int32>.none), crate.matching.never(RydshiftMirror.RustResult<Swift.UInt8, Swift.Never>.ok((7 as Swift.UInt8))))
                 let value_121: Swift.Bool = args_48.0
                 let called_closure_61: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_47: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_121, formatter_47)

@@ -17,11 +17,6 @@ function dropGlue0(value: ResultType<undefined, IoError>): void {
 		Io.dropError(value.error);
 	}
 }
-function dropGlue1(value: OptionType<DynType<ErrorVtable>>): void {
-	if (value !== null) {
-		Dyn.drop(value);
-	}
-}
 export function report(out: Ref<undefined>, value: number): boolean {
 	let tmp!: ResultType<undefined, IoError> | undefined;
 	{
@@ -402,7 +397,7 @@ export function converted(): ResultType<undefined, IoError> {
 export function errors(): undefined {
 	const kind: IoError = Io.fromKind("NotFound");
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			let v!: Arguments;
 			const args: [IoError, IoError, boolean] = [
@@ -478,13 +473,13 @@ export function errors(): undefined {
 				});
 			} }.from("plain"));
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					let v2!: Arguments;
 					const args3: [IoError, IoError, OptionType<RustStringType>] = [
 						other,
 						other,
-						Option.map(Io.getRef(other), pointed$[crate]_155810)
+						Option.map(Io.getRef(other), pointed$[crate]_156999)
 					] satisfies [IoError, IoError, OptionType<RustStringType>];
 					const args4: Argument[] = [
 						Fmt.arg(args3[0], Io.Debug.fmt),
@@ -551,13 +546,13 @@ export function errors(): undefined {
 								Error: vt2,
 								Debug: impl3,
 								Display: impl4,
-								[Dyn.COPY_KEY]: "[crate]:155846"
+								[Dyn.COPY_KEY]: "[crate]:157035"
 							}
 						};
 					} }.from({} satisfies Outer));
 					let live = true;
 					{
-						let unwound4 = false;
+						let unwound3 = false;
 						try {
 							let v3!: Arguments;
 							const args5: [IoError, IoError] = [custom, custom] satisfies [IoError, IoError];
@@ -589,7 +584,7 @@ export function errors(): undefined {
 							}]);
 							print(v3);
 							let v4!: Arguments;
-							const args7: [OptionType<RustStringType>, OptionType<RustStringType>] = [Option.map(Io.getRef(custom), pointed$[crate]_155883), Option.map({
+							const args7: [OptionType<RustStringType>, OptionType<RustStringType>] = [Option.map(Io.getRef(custom), pointed$[crate]_157072), Option.map({
 								source: (value: IoError) => {
 									return Io.source(value);
 								},
@@ -599,7 +594,7 @@ export function errors(): undefined {
 								cause: (value: IoError) => {
 									return Io.cause(value);
 								}
-							}.source(custom), pointed$[crate]_155893)] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
+							}.source(custom), pointed$[crate]_157082)] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
 							const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 							v4 = Fmt.compose([
 								"inner ",
@@ -629,52 +624,26 @@ export function errors(): undefined {
 							print(v4);
 							let v5!: Arguments;
 							live = false;
-							const held: OptionType<DynType<ErrorVtable>> = Io.intoInner(custom);
-							let s!: {
-								"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-							}["call"];
-							let live2 = true;
-							{
-								let unwound2 = false;
-								try {
-									s = (error: DynType<ErrorVtable>): RustStringType => {
-										{
-											let unwound = false;
-											try {
-												return RustString.toString(error, Dyn.Display as {
-													"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
-												});
-											} catch (thrown) {
-												unwound = true;
-												unwinding(thrown, () => {
-													Dyn.drop(error);
-												});
-												throw thrown;
-											} finally {
-												if (!unwound) {
-													Dyn.drop(error);
-												}
-											}
-										}
-									};
-									live2 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live2) {
-											dropGlue1(held);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live2) {
-											dropGlue1(held);
+							const args9: [OptionType<RustStringType>] = [Option.map(Io.intoInner(custom), (error: DynType<ErrorVtable>): RustStringType => {
+								{
+									let unwound = false;
+									try {
+										return RustString.toString(error, Dyn.Display as {
+											"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
+										});
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											Dyn.drop(error);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											Dyn.drop(error);
 										}
 									}
 								}
-							}
-							const args9: [OptionType<RustStringType>] = [Option.map(held, s)] satisfies [OptionType<RustStringType>];
+							})] satisfies [OptionType<RustStringType>];
 							const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["owned ", "\n"], args10, [{
 								arg: 0,
@@ -698,7 +667,7 @@ export function errors(): undefined {
 							let error2!: IoError;
 							if (!matched && true && !patternValue.ok && (error2 = patternValue.error, true)) {
 								{
-									let unwound3 = false;
+									let unwound2 = false;
 									try {
 										matched = true;
 										let v6!: Arguments;
@@ -731,56 +700,56 @@ export function errors(): undefined {
 										}]);
 										print(v6);
 										return;
-									} catch (thrown3) {
-										unwound3 = true;
-										unwinding(thrown3, () => {
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
 											Io.dropError(error2);
 										});
-										throw thrown3;
+										throw thrown2;
 									} finally {
-										if (!unwound3) {
+										if (!unwound2) {
 											Io.dropError(error2);
 										}
 									}
 								}
 							}
 							return panicLiteral("internal error: entered unreachable code: no match arm matched");
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								if (live) {
 									Io.dropError(custom);
 								}
 							});
-							throw thrown4;
+							throw thrown3;
 						} finally {
-							if (!unwound4) {
+							if (!unwound3) {
 								if (live) {
 									Io.dropError(custom);
 								}
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						Io.dropError(other);
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						Io.dropError(other);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				Io.dropError(kind);
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				Io.dropError(kind);
 			}
 		}
@@ -1598,12 +1567,14 @@ export function durations(): undefined {
 	}]);
 	print(v9);
 	let total: DurationType = Duration.ZERO;
-	loop: for (const item of [
+	const items: DurationType[] = [
 		half,
 		half,
 		tiny
-	] satisfies DurationType[]) {
-		const step: DurationType = item;
+	] satisfies DurationType[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const step: DurationType = items[i] as DurationType;
 		const target: Ref<DurationType> = ref(() => {
 			return total;
 		}, (value: DurationType) => {
@@ -2090,15 +2061,15 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_155810: {
+const pointed$[crate]_156999: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:155810", pointed$[crate]_155810);
-Island.registerObject("[crate]:155846", Island.of<Outer>({
+Island.registerValue("[crate]:156999", pointed$[crate]_156999);
+Island.registerObject("[crate]:157035", Island.of<Outer>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return {};
@@ -2110,7 +2081,7 @@ Island.registerObject("[crate]:155846", Island.of<Outer>({
 		Error: vt,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:155846"
+		[Dyn.COPY_KEY]: "[crate]:157035"
 	};
 }, {
 	size: 0,
@@ -2122,19 +2093,19 @@ Island.registerObject("[crate]:155846", Island.of<Outer>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_155883: {
+const pointed$[crate]_157072: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:155883", pointed$[crate]_155883);
-const pointed$[crate]_155893: {
+Island.registerValue("[crate]:157072", pointed$[crate]_157072);
+const pointed$[crate]_157082: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_3: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_3, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:155893", pointed$[crate]_155893);
+Island.registerValue("[crate]:157082", pointed$[crate]_157082);

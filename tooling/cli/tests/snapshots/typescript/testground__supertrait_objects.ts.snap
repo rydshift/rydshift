@@ -585,8 +585,8 @@ export function main(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			top<Value>(value, impl4(impl2(impl0), impl3(impl1)), dropGlue2);
-			const vt = impl5(impl0, impl1);
+			top<Value>(value, impl4, dropGlue2);
+			const vt = impl5;
 			pair<number, RustStringType>({
 				data: value,
 				layout: {
@@ -606,7 +606,7 @@ export function main(): undefined {
 					Conv$2: impl1
 				}
 			}, U8.Debug, RustString.Debug);
-			const vt2 = impl6(impl0, impl0);
+			const vt2 = impl6;
 			pair<number, number>({
 				data: value,
 				layout: {
@@ -626,7 +626,7 @@ export function main(): undefined {
 					Conv$2: impl0
 				}
 			}, U8.Debug, U8.Debug);
-			const vt3 = impl4(impl2(impl0), impl3(impl1));
+			const vt3 = impl4;
 			const boxed: DynType<{
 				"all"(arg0: unknown): RustStringType;
 			} & {
@@ -662,9 +662,9 @@ export function main(): undefined {
 				vtable: {
 					...vt3,
 					Top: vt3,
-					Left: impl2(impl0),
+					Left: impl2,
 					Conv: impl0,
-					Right: impl3(impl1),
+					Right: impl3,
 					Conv$4: impl1,
 					[Dyn.DROP_GLUE]: dropGlue2
 				}
@@ -882,7 +882,7 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v);
-							const vt4 = impl5(impl0, impl1);
+							const vt4 = impl5;
 							const shared: DynType<{} & {
 								readonly Pair: {};
 								readonly Conv: {
@@ -1117,105 +1117,20 @@ export const impl1 = {
 		return twice<Value, RustStringType>(arg0, RustString.Debug, impl1, dropGlue2);
 	}
 };
-export function impl2(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}): {
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-} {
-	const record = { conv: supertrait0 };
-	return record;
-}
-export function impl3(supertrait0: {
-	"conv"(arg0: Value): RustStringType;
-	"twice"(arg0: Value): [RustStringType, RustStringType];
-}): {
-	readonly conv: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-} {
-	const record2 = { conv: supertrait0 };
-	return record2;
-}
-export function impl4(supertrait0: {
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-}, supertrait1: {
-	readonly conv: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-}): {
-	"all"(arg0: Value): RustStringType;
-	readonly left: {
-		readonly conv: {
-			"conv"(arg0: Value): number;
-			"twice"(arg0: Value): [number, number];
-		};
-	};
-	readonly right: {
-		readonly conv: {
-			"conv"(arg0: Value): RustStringType;
-			"twice"(arg0: Value): [RustStringType, RustStringType];
-		};
-	};
-} {
-	const record3 = {
-		all: (arg0: Value): RustStringType => {
-			return all<Value>(arg0, supertrait0, supertrait1, record3, dropGlue2);
-		},
-		left: supertrait0,
-		right: supertrait1
-	};
-	return record3;
-}
-export function impl5(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}, supertrait1: {
-	"conv"(arg0: Value): RustStringType;
-	"twice"(arg0: Value): [RustStringType, RustStringType];
-}): {
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-	readonly conv_1: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-} {
-	const record4 = {
-		conv: supertrait0,
-		conv_1: supertrait1
-	};
-	return record4;
-}
-export function impl6(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}, supertrait1: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}): {
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-	readonly conv_1: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-} {
-	const record5 = {
-		conv: supertrait0,
-		conv_1: supertrait1
-	};
-	return record5;
-}
+export const impl2 = { conv: impl0 };
+export const impl3 = { conv: impl1 };
+export const impl4 = {
+	all: (arg0: Value): RustStringType => {
+		return all<Value>(arg0, impl2, impl3, impl4, dropGlue2);
+	},
+	left: impl2,
+	right: impl3
+};
+export const impl5 = {
+	conv: impl0,
+	conv_1: impl1
+};
+export const impl6 = {
+	conv: impl0,
+	conv_1: impl0
+};

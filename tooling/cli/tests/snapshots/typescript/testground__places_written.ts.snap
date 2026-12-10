@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, panicArguments, unwinding, Range, ref, fieldRef, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, SliceMut, HashMapType, BTreeMapType, RustStringType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/places_written.rs", 11, 5);
 const panicSite1 = Location.at("tooling/testground/src/places_written.rs", 16, 11);
@@ -69,7 +69,7 @@ function dropGlue0(value: Counted): void {
 	drop(value);
 }
 export function storeInSlice(values: number[] | SliceMut<number>, index: number | bigint, value: number): undefined {
-	Vec.indexMut(values, IntegerCrossing.narrowHybrid(index), panicSite0).v = value;
+	Vec.setIndex(values, IntegerCrossing.narrowHybrid(index), value, panicSite0);
 	return;
 }
 export function indexed(): undefined {
@@ -120,13 +120,10 @@ export function indexed(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const repeat: number = 0;
-	let fixed: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
-	Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(3), panicSite5).v = 7;
-	const index = Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(0), panicSite6);
-	index.v = I32.sub(index.v, 2, panicSite6);
+	let fixed: number[] = Array<number>(4).fill(0);
+	Vec.setIndex(fixed, IntegerCrossing.narrowHybrid(3), 7, panicSite5);
+	const idx = IntegerCrossing.narrowHybrid(0);
+	fixed[idx] = I32.sub(Vec.index(fixed, idx, panicSite6), 2, panicSite6);
 	let v2!: Arguments;
 	const args3: [number[]] = [fixed] satisfies [number[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -321,11 +318,8 @@ export function panicCaseVecCompoundStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseArrayStorePastTheEnd(): undefined {
-	const repeat: number = 0;
-	let fixed: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
-	Vec.indexMut(fixed, IntegerCrossing.narrowHybrid(4), panicSite18).v = 1;
+	let fixed: number[] = Array<number>(4).fill(0);
+	Vec.setIndex(fixed, IntegerCrossing.narrowHybrid(4), 1, panicSite18);
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -344,10 +338,7 @@ export function panicCaseArrayStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseSliceStorePastTheEnd(): undefined {
-	const repeat: number = 0;
-	let fixed: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let fixed: number[] = Array<number>(4).fill(0);
 	storeInSlice(Vec.indexMutRange(fixed, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(1, 3)), panicSite19), 2, 9);
 	let v!: Arguments;
 	const args: [number[]] = [fixed] satisfies [number[]];
@@ -540,6 +531,9 @@ export function replaceGeneric<T>(value: T | Ref<T>, replacement: T, drop0?: (va
 			}
 		}
 	}
+}
+export interface SlotTypes {
+	readonly A0: unknown;
 }
 export type SlotRecord<
 	Self,
@@ -749,19 +743,9 @@ export function inout(): undefined {
 		}),
 		boxed: 5
 	} satisfies Holder;
-	const place: Pair = holder.pair;
-	inoutBump(ref(() => {
-		return place.left;
-	}, (value: number) => {
-		place.left = value;
-	}));
+	inoutBump(fieldRef(holder.pair, "left"));
 	inoutBump(Vec.indexMut(holder.values, 1, panicSite38));
-	const place2: Holder = holder;
-	inoutBump(ref(() => {
-		return place2.boxed;
-	}, (value2: number) => {
-		place2.boxed = value2;
-	}));
+	inoutBump(fieldRef(holder, "boxed"));
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		holder.pair.left,
@@ -814,18 +798,7 @@ export function inout(): undefined {
 		}
 	]);
 	print(v);
-	const place3: Pair = holder.pair;
-	const s: Ref<number> = ref(() => {
-		return place3.left;
-	}, (value3: number) => {
-		place3.left = value3;
-	});
-	const place4: Pair = holder.pair;
-	swapValues(s, ref(() => {
-		return place4.right;
-	}, (value4: number) => {
-		place4.right = value4;
-	}));
+	swapValues(fieldRef(holder.pair, "left"), fieldRef(holder.pair, "right"));
 	let v2!: Arguments;
 	const args3: [number, number] = [holder.pair.left, holder.pair.right] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
@@ -862,39 +835,28 @@ export function inout(): undefined {
 	let swapCaptured: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = (): undefined => {
-		const place5: Pair = captured;
-		const s2: Ref<number> = ref(() => {
-			return place5.left;
-		}, (value5: number) => {
-			place5.left = value5;
-		});
-		const place6: Pair = captured;
-		return swapValues(s2, ref(() => {
-			return place6.right;
-		}, (value6: number) => {
-			place6.right = value6;
-		}));
+		return swapValues(fieldRef(captured, "left"), fieldRef(captured, "right"));
 	};
 	ref(() => {
 		return swapCaptured;
-	}, (value7: {
+	}, (value: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
-		swapCaptured = value7;
+		swapCaptured = value;
 	}).v();
 	ref(() => {
 		return swapCaptured;
-	}, (value8: {
+	}, (value2: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
-		swapCaptured = value8;
+		swapCaptured = value2;
 	}).v();
 	ref(() => {
 		return swapCaptured;
-	}, (value9: {
+	}, (value3: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
-		swapCaptured = value9;
+		swapCaptured = value3;
 	}).v();
 	let v3!: Arguments;
 	const args5: [number, number] = [captured.left, captured.right] satisfies [number, number];
@@ -928,8 +890,8 @@ export function inout(): undefined {
 	let counter: number = 10;
 	countDown(ref(() => {
 		return counter;
-	}, (value10: number) => {
-		counter = value10;
+	}, (value4: number) => {
+		counter = value4;
 	}), 4);
 	let v4!: Arguments;
 	const args7: [number] = [counter] satisfies [number];
@@ -946,26 +908,16 @@ export function inout(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const place7: Pair = holder.pair;
-	const fieldAlias: Ref<number> = ref(() => {
-		return place7.left;
-	}, (value11: number) => {
-		place7.left = value11;
-	});
+	const fieldAlias: Ref<number> = fieldRef(holder.pair, "left");
 	fieldAlias.v = I32.add(fieldAlias.v, 10, panicSite40);
 	const elementAlias: Ref<number> = Vec.indexMut(holder.values, 2, panicSite41);
 	elementAlias.v = I32.add(elementAlias.v, 20, panicSite42);
-	const place8: Holder = holder;
-	const boxAlias: Ref<number> = ref(() => {
-		return place8.boxed;
-	}, (value12: number) => {
-		place8.boxed = value12;
-	});
+	const boxAlias: Ref<number> = fieldRef(holder, "boxed");
 	boxAlias.v = I32.add(boxAlias.v, 30, panicSite43);
 	aliasParameter(ref(() => {
 		return counter;
-	}, (value13: number) => {
-		counter = value13;
+	}, (value5: number) => {
+		counter = value5;
 	}));
 	let v5!: Arguments;
 	const args9: [number, number, number, number] = [
@@ -1036,8 +988,8 @@ export function inout(): undefined {
 	let retained: number = 40;
 	const retainedAlias: Ref<number> = ref(() => {
 		return retained;
-	}, (value14: number) => {
-		retained = value14;
+	}, (value6: number) => {
+		retained = value6;
 	});
 	retainedAlias.v = I32.add(retainedAlias.v, 1, panicSite45);
 	const stored: Ref<number> = retainedAlias;
@@ -1057,35 +1009,19 @@ export function inout(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const place9: Pair = holder.pair;
-	const s3: Ref<number> = ref(() => {
-		return place9.left;
-	}, (value15: number) => {
-		place9.left = value15;
-	});
-	const place10: Pair = holder.pair;
-	Mem.swap(s3, ref(() => {
-		return place10.right;
-	}, (value16: number) => {
-		place10.right = value16;
-	}));
+	Mem.swap(fieldRef(holder.pair, "left"), fieldRef(holder.pair, "right"));
 	const oldElement: number = Mem.replace(Vec.indexMut(holder.values, 0, panicSite47), 77);
-	const place11: Holder = holder;
-	const takenBox: number = Mem.replace(ref(() => {
-		return place11.boxed;
-	}, (value17: number) => {
-		place11.boxed = value17;
-	}), 0);
+	const takenBox: number = Mem.replace(fieldRef(holder, "boxed"), 0);
 	let placeParameter: number = 90;
 	const oldParameter: number = Mem.replace(ref(() => {
 		return placeParameter;
-	}, (value18: number) => {
-		placeParameter = value18;
+	}, (value7: number) => {
+		placeParameter = value7;
 	}), 91);
 	const parameterResults: [number, number] = memoryParameter(ref(() => {
 		return placeParameter;
-	}, (value19: number) => {
-		placeParameter = value19;
+	}, (value8: number) => {
+		placeParameter = value8;
 	}));
 	let v7!: Arguments;
 	const args13: [number, number, number, number, number, number] = [
@@ -1199,14 +1135,14 @@ export function inout(): undefined {
 	let generic: number = 11;
 	const oldGeneric: number = replaceGeneric<number>(ref(() => {
 		return generic;
-	}, (value20: number) => {
-		generic = value20;
+	}, (value9: number) => {
+		generic = value9;
 	}), 12);
 	let projected: number = 13;
 	const oldProjected: number = replaceProjected<NumberSlot, number>({} satisfies NumberSlot, ref(() => {
 		return projected;
-	}, (value21: number) => {
-		projected = value21;
+	}, (value10: number) => {
+		projected = value10;
 	}), 14, impl0);
 	let v9!: Arguments;
 	const args17: [number, number, number, number] = [
@@ -1350,10 +1286,10 @@ export function inout(): undefined {
 	};
 	const closureResult: number = callClosure(ref(() => {
 		return closure;
-	}, (value22: {
+	}, (value11: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]) => {
-		closure = value22;
+		closure = value11;
 	}));
 	let v12!: Arguments;
 	const args23: [number, number] = [closureResult, closureTotal] satisfies [number, number];
@@ -1389,10 +1325,10 @@ export function inout(): undefined {
 	}["call"] = plusOne;
 	changeFunction(ref(() => {
 		return function_;
-	}, (value23: {
+	}, (value12: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]) => {
-		function_ = value23;
+		function_ = value12;
 	}));
 	let v13!: Arguments;
 	const args25: [number] = [function_(20)] satisfies [number];
@@ -1435,8 +1371,8 @@ export function inout(): undefined {
 	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
 	changeRuntimeObjects(runtimeValues, ref(() => {
 		return runtimeText;
-	}, (value24: RustStringType) => {
-		runtimeText = value24;
+	}, (value13: RustStringType) => {
+		runtimeText = value13;
 	}), runtimeMap);
 	let v14!: Arguments;
 	const args27: [number, RustStringType, number] = [
@@ -1493,8 +1429,8 @@ export function inout(): undefined {
 	let held: number = 1;
 	const through: Ref<number> = kept(ref(() => {
 		return held;
-	}, (value25: number) => {
-		held = value25;
+	}, (value14: number) => {
+		held = value14;
 	}));
 	through.v = I32.add(through.v, 1, panicSite55);
 	let v15!: Arguments;
@@ -1515,18 +1451,18 @@ export function inout(): undefined {
 	let adjusted: number = 3;
 	adjust({} satisfies Doubling, ref(() => {
 		return adjusted;
-	}, (value26: number) => {
-		adjusted = value26;
+	}, (value15: number) => {
+		adjusted = value15;
 	}));
 	adjustTwice<Doubling>({} satisfies Doubling, ref(() => {
 		return adjusted;
-	}, (value27: number) => {
-		adjusted = value27;
+	}, (value16: number) => {
+		adjusted = value16;
 	}), impl2);
 	adjustThrough<Doubling>({} satisfies Doubling, ref(() => {
 		return adjusted;
-	}, (value28: number) => {
-		adjusted = value28;
+	}, (value17: number) => {
+		adjusted = value17;
 	}), impl2);
 	const vt2 = impl2;
 	const object_: DynType<{
@@ -1573,8 +1509,8 @@ export function inout(): undefined {
 	}> = deref(object_);
 	dyn.vtable.adjust(dyn.data, ref(() => {
 		return adjusted;
-	}, (value29: number) => {
-		adjusted = value29;
+	}, (value18: number) => {
+		adjusted = value18;
 	}));
 	let v16!: Arguments;
 	const args31: [number] = [adjusted] satisfies [number];
@@ -1594,8 +1530,8 @@ export function inout(): undefined {
 	let written: number = 1;
 	addThenPanic(ref(() => {
 		return written;
-	}, (value30: number) => {
-		written = value30;
+	}, (value19: number) => {
+		written = value19;
 	}), 2);
 	let v17!: Arguments;
 	const args33: [number] = [written] satisfies [number];
@@ -1648,12 +1584,7 @@ export function panicCaseWriteThenPanic(): undefined {
 	{
 		let unwound = false;
 		try {
-			const place: Counted = value;
-			addThenPanic(ref(() => {
-				return place.drops;
-			}, (value2: number) => {
-				place.drops = value2;
-			}), 50);
+			addThenPanic(fieldRef(value, "drops"), 50);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1801,7 +1732,7 @@ export function views(): undefined {
 	});
 	let lent: number[] = values;
 	const slice: number[] | SliceMut<number> = lent;
-	Vec.indexMut(slice, IntegerCrossing.narrowHybrid(0), panicSite57).v = 9;
+	Vec.setIndex(slice, IntegerCrossing.narrowHybrid(0), 9, panicSite57);
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1925,5 +1856,5 @@ export const impl2 = {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };
-Island.registerValue("[crate]:6371", plusOne);
-Island.registerValue("[crate]:6372", plusTwo);
+Island.registerValue("[crate]:6676", plusOne);
+Island.registerValue("[crate]:6677", plusTwo);

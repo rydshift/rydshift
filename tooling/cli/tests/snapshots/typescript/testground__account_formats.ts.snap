@@ -172,11 +172,13 @@ export function accounts(): undefined {
 	const c: boolean = Account.isPremium(account);
 	let v6!: string;
 	if (c) {
-		v6 = "premium";
+		let v4!: string;
+		v4 = "premium";
+		v6 = v4;
 	} else {
-		let v7!: string;
-		v7 = "standard";
-		v6 = v7;
+		let v5!: string;
+		v5 = "standard";
+		v6 = v5;
 	}
 	const args5: [RustStringType, number, number, string] = [
 		s,
@@ -247,10 +249,10 @@ export function accounts(): undefined {
 	let taxRate!: number;
 	let patternValue: [number, number] = [99.99, .08] satisfies [number, number];
 	true && (basePrice = patternValue[0], true) && (taxRate = patternValue[1], true);
-	let v8!: Arguments;
+	let v7!: Arguments;
 	const args7: [number, number] = [taxRate * 100, basePrice * (1 + taxRate)] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], F64.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
-	v8 = Fmt.compose([
+	v7 = Fmt.compose([
 		"Tax ",
 		"% final $",
 		"\n"
@@ -275,7 +277,7 @@ export function accounts(): undefined {
 		precision: 2,
 		debugHex: null
 	}]);
-	print(v8);
+	print(v7);
 	return;
 }
 export function main(): undefined {

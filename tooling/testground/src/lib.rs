@@ -170,6 +170,7 @@ pub mod number_methods;
 pub mod object_layouts;
 pub mod object_steps;
 pub mod objects;
+pub mod opaque_future_parameters;
 pub mod opaque_returns;
 pub mod operand_places;
 pub mod operator_objects;

@@ -189,8 +189,10 @@ export function matches(): undefined {
 	if (!matched2) {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	loop: for (const item of [some(settled(2)), null] satisfies OptionType<ResultType<number, never>>[]) {
-		const nested2: OptionType<ResultType<number, never>> = item;
+	const items: OptionType<ResultType<number, never>>[] = [some(settled(2)), null] satisfies OptionType<ResultType<number, never>>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const nested2: OptionType<ResultType<number, never>> = items[i] as OptionType<ResultType<number, never>>;
 		let matched3: boolean = false;
 		let value3!: number;
 		if (!matched3 && true && nested2 !== null && true && nested2.ok && (value3 = nested2.value, true)) {
@@ -273,10 +275,12 @@ export function parameters(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of [settled(3), settled(4)] satisfies ResultType<number, never>[]) {
-		const item2: ResultType<number, never> = item;
+	const items: ResultType<number, never>[] = [settled(3), settled(4)] satisfies ResultType<number, never>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: ResultType<number, never> = items[i] as ResultType<number, never>;
 		let value2!: number;
-		const patternValue2 = item2;
+		const patternValue2 = item;
 		true && patternValue2.ok && (value2 = patternValue2.value, true);
 		let v3!: Arguments;
 		const args5: [number] = [value2] satisfies [number];

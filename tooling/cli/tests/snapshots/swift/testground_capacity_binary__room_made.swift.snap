@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -16,10 +16,10 @@ extension crate {
             do {
                 let value = (0 as Swift.UInt)
                 let value_1 = count
-                var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value, value_1)
-                block: while let ignored: Swift.UInt = next {
-                    next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(ignored, value_1)
-                    try text.push(("x" as Swift.Unicode.Scalar))
+                if value < value_1 {
+                    block: for _ in value ..< value_1 {
+                        try text.push(("x" as Swift.Unicode.Scalar))
+                    }
                 }
             }
             return text

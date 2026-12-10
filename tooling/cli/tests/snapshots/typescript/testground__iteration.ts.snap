@@ -254,95 +254,35 @@ export function fusedTotal<I>(iterator: I, dictionary1: {
 }, drop0?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = iterator;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite0);
+				provided = own(iterator, (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite0);
 			} else {
 				live = false;
-				const held: I = iterator;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(iterator, dictionary1, drop0), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return Iter.sum(provided, U32);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
@@ -424,7 +364,7 @@ export function names<
 				{
 					let unwound4 = false;
 					try {
-						s2 = (Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+						s2 = (Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 							return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 								let live4 = true;
 								{
@@ -488,7 +428,7 @@ export function names<
 				{
 					let unwound2 = false;
 					try {
-						s = (Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+						s = (Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 							return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 								let live2 = true;
 								{
@@ -3862,7 +3802,7 @@ export const impl8 = {
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live = true;
 				{
@@ -3894,7 +3834,7 @@ export const impl8 = {
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live2 = true;
 				{
@@ -3926,7 +3866,7 @@ export const impl8 = {
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_3: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live3 = true;
 				{
@@ -3958,7 +3898,7 @@ export const impl8 = {
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_4: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live4 = true;
 				{
@@ -4042,7 +3982,7 @@ export const impl8 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4852", function<
+Island.registerMaker("values:[crate]:5115", function<
 	S,
 	Parameter1,
 	Associated0 = unknown
@@ -4077,7 +4017,7 @@ Island.registerMaker("values:[crate]:4852", function<
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live = true;
 				{
@@ -4109,7 +4049,7 @@ Island.registerMaker("values:[crate]:4852", function<
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live2 = true;
 				{
@@ -4141,7 +4081,7 @@ Island.registerMaker("values:[crate]:4852", function<
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_3: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live3 = true;
 				{
@@ -4173,7 +4113,7 @@ Island.registerMaker("values:[crate]:4852", function<
 		}) as unknown) as {
 			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:165112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 			return (argument0_4: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 				let live4 = true;
 				{

@@ -139,7 +139,7 @@ export function tokenize(expression: string): RustStringType[] {
 			}
 			let token: RustStringType = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_238433)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_242473)) {
 					const extended: Ref<RustStringType> = ref(() => {
 						return token;
 					}, (value: RustStringType) => {
@@ -459,16 +459,18 @@ export function neighbors(grid: number[][] | SliceMut<number[]>, row: number | b
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	loop: for (const item of [
+	const items: [number, number][] = [
 		[-1, 0] satisfies [number, number],
 		[0, -1] satisfies [number, number],
 		[0, 1] satisfies [number, number],
 		[1, 0] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const item2: [number, number] = item;
+	] satisfies [number, number][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, number] = items[i] as [number, number];
 		let rowDelta!: number;
 		let columnDelta!: number;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (rowDelta = patternValue[0], true) && (columnDelta = patternValue[1], true);
 		const nextRow: number = I32.add(I32.cast(row, "usize"), rowDelta, panicSite8);
 		const nextColumn: number = I32.add(I32.cast(column, "usize"), columnDelta, panicSite9);
@@ -514,92 +516,32 @@ export function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 }, drop0?: (value: Parameter1) => void): [string, number | bigint][] {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const impl = dictionary1;
 			let provided!: FilterMapIter<string, string>;
 			const own = Reflect.get(impl, "filterMap");
 			if (own !== void 0) {
 				live = false;
-				const held2: Parameter1 = names;
-				let s2!: {
-					"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (name2: string): OptionType<string> => {
-							return Iter.next(Str.chars(name2));
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite10);
+				provided = own(names, (name2: string): OptionType<string> => {
+					return Iter.next(Str.chars(name2));
+				}, panicSite10);
 			} else {
 				live = false;
-				const held: Parameter1 = names;
-				let s!: {
-					"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (name: string): OptionType<string> => {
-							return Iter.next(Str.chars(name));
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.filterMap(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				provided = Iter.filterMap(Iter.fromRecordHybrid(names, dictionary1, drop0), (name: string): OptionType<string> => {
+					return Iter.next(Str.chars(name));
+				});
 			}
-			const held3: FilterMapIter<string, string> = provided;
-			let s3!: HashMapType<string, number | bigint, RandomStateType>;
-			let s4!: {
+			const held: FilterMapIter<string, string> = provided;
+			let s!: HashMapType<string, number | bigint, RandomStateType>;
+			let s2!: {
 				"call"(arg0: HashMapType<string, number | bigint, RandomStateType>, arg1: string, caller0?: LocationType, traitCaller?: LocationType): HashMapType<string, number | bigint, RandomStateType>;
 			}["call"];
-			let live4 = true;
+			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
-					s3 = HashMap.new(Char.Hash, {
+					s = HashMap.new(Char.Hash, {
 						...Char.PartialEq,
 						isEq: true
 					}, {
@@ -618,29 +560,29 @@ export function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMapType<string, number | bigint, RandomStateType>;
-					s4 = (counts: HashMapType<string, number | bigint, RandomStateType>, initial: string): HashMapType<string, number | bigint, RandomStateType> => {
+					s2 = (counts: HashMapType<string, number | bigint, RandomStateType>, initial: string): HashMapType<string, number | bigint, RandomStateType> => {
 						const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
 						place.v = Usize.add(place.v, 1, panicSite11);
 						return counts;
 					};
-					live4 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live4) {
-							Iter.drop(held3);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
 						}
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
-						if (live4) {
-							Iter.drop(held3);
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
 						}
 					}
 				}
 			}
-			const counts2: HashMapType<string, number | bigint, RandomStateType> = Iter.fold(held3, s3, s4);
+			const counts2: HashMapType<string, number | bigint, RandomStateType> = Iter.fold(held, s, s2);
 			let sorted: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(counts2), void 0, {
 				size: 16,
 				align: 8,
@@ -679,18 +621,18 @@ export function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return sorted;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
@@ -1501,15 +1443,17 @@ export function stations(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
-	loop: for (const item of [
+	const items: string[] = [
 		"pear",
 		"apple",
 		"pear",
 		"plum",
 		"apple",
 		"pear"
-	] satisfies string[]) {
-		const word: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const word: string = items[i] as string;
 		HashMap.orInsertWith(HashMap.andModify(HashMap.entry(counts, word), (count: Ref<number>): undefined => {
 			count.v = I32.add(count.v, 1, panicSite13);
 			return;
@@ -1518,14 +1462,16 @@ export function stations(): undefined {
 		});
 	}
 	let grouped: BTreeMapType<string, string[]> = BTreeMap.new(Char.Ord) satisfies BTreeMapType<string, string[]>;
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"pear",
 		"apple",
 		"plum",
 		"apricot",
 		"peach"
-	] satisfies string[]) {
-		const word2: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const word2: string = items2[i2] as string;
 		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(grouped, Option.unwrapOr(Iter.next(Str.chars(word2)), "")), Vec.Default<string>({
 			size: 16,
 			align: 8,
@@ -2561,31 +2507,6 @@ export function crateIterators(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s5: unknown = Vec.new() satisfies unknown;
-	const held: Countdown = { left: 1 } satisfies Countdown;
-	let s4!: Countdown;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s4 = { left: 2 } satisfies Countdown;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	const iterable4 = {
 		intoIter: (value: Countdown) => {
 			return value;
@@ -2595,7 +2516,7 @@ export function crateIterators(): undefined {
 		} },
 		IntoIter_drop: dropGlue0
 	};
-	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter<Countdown>(Vec.made([held, s4] satisfies Countdown[], {
+	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter<Countdown>(Vec.made([{ left: 1 } satisfies Countdown, { left: 2 } satisfies Countdown] satisfies Countdown[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2659,9 +2580,9 @@ export function crateIterators(): undefined {
 	}, "keeps", (value: Countdown) => {
 		return Iter.fromRecordHybrid(iterable5.intoIter(value), iterable5.intoIter_0, dropGlue0);
 	});
-	let live2 = true;
+	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			let v4!: Arguments;
 			const args7: [OptionType<number>] = [Iter.next(partly)] satisfies [OptionType<number>];
@@ -2681,13 +2602,13 @@ export function crateIterators(): undefined {
 			const copy: FlatMapIter<number, Countdown, number> = Iter.cloneFlatMap<number, Countdown, number>(Range.Clone(U32.Clone), Closure.cloneShared<{
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Countdown;
 			}["call"]>(), Iter.cloneRecord(impl5)).clone(partly);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					let v5!: Arguments;
-					live2 = false;
-					const s6: number[] = Iter.collectVec(partly, void 0, {
+					live = false;
+					const s4: number[] = Iter.collectVec(partly, void 0, {
 						size: 4,
 						align: 4,
 						copy: true,
@@ -2697,8 +2618,8 @@ export function crateIterators(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					live3 = false;
-					const args9: [number[], number[]] = [s6, Iter.collectVec(copy, void 0, {
+					live2 = false;
+					const args9: [number[], number[]] = [s4, Iter.collectVec(copy, void 0, {
 						size: 4,
 						align: 4,
 						copy: true,
@@ -2778,33 +2699,33 @@ export function crateIterators(): undefined {
 					}]);
 					print(v6);
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
 							Iter.drop(copy);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
-						if (live3) {
+					if (!unwound) {
+						if (live2) {
 							Iter.drop(copy);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live2) {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
 					Iter.drop(partly);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live2) {
+			if (!unwound2) {
+				if (live) {
 					Iter.drop(partly);
 				}
 			}
@@ -2838,9 +2759,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next2(deref(arg0));
 } };
-const pointed$[crate]_238433: {
+const pointed$[crate]_242473: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:238433", pointed$[crate]_238433);
+Island.registerValue("[crate]:242473", pointed$[crate]_242473);

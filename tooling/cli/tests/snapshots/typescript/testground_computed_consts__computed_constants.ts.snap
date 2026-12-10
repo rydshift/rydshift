@@ -84,10 +84,7 @@ export function sized<T>(layout0: SortLayout, drop0?: (value: T) => void): numbe
 	return Counted.count({} satisfies Counted, v);
 }
 export function buffer(N: number | bigint): number[] {
-	const repeat: number = 7;
-	return Array.from({ length: IntegerCrossing.narrowHybrid(dbl(N)) }, () => {
-		return repeat;
-	});
+	return Array<number>(IntegerCrossing.narrowHybrid(dbl(N))).fill(7);
 }
 export function outer(M: number | bigint): number | bigint {
 	const s: number | bigint = doubled(M);

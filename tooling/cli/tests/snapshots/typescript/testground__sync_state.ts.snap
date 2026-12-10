@@ -2484,8 +2484,10 @@ export function told(state: OnceStateType): undefined {
 	return;
 }
 export function once(): undefined {
-	loop: for (const item of ["first", "second"] satisfies string[]) {
-		const by: string = item;
+	const items: string[] = ["first", "second"] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const by: string = items[i] as string;
 		Once.callOnce(STARTED(), (): undefined => {
 			let v!: Arguments;
 			const args: [string] = [by] satisfies [string];
@@ -3293,5 +3295,5 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 export const impl5 = { fmt: (arg0: PanickyDebug, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-Island.registerValue("[crate]:8628", plusFour);
-Island.registerValue("[crate]:8629", plusFive);
+Island.registerValue("[crate]:8954", plusFour);
+Island.registerValue("[crate]:8955", plusFive);

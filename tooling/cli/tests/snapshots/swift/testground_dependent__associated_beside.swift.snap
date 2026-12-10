@@ -84,8 +84,8 @@ extension crate {
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<V> = .`some`(value)
-                    let result: crate.associated_beside.Tagged<(V, Swift.UInt8)> = crate.associated_beside.Tagged<(V, Swift.UInt8)>((operand!, (3 as Swift.UInt8)))
+                    let operand: V = value
+                    let result: crate.associated_beside.Tagged<(V, Swift.UInt8)> = crate.associated_beside.Tagged<(V, Swift.UInt8)>((operand, (3 as Swift.UInt8)))
                     if RydshiftMirror.Live.holds(live_value) {
                         live_value = false
                         try DropV.drop(value)

@@ -109,7 +109,7 @@ function dropGlue12(value: RcType<number>[]): void {
 	});
 }
 export function adapters(): undefined {
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_161574)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_162761)) {
 		const item2: Tick = item;
 		{
 			let unwound = false;
@@ -161,7 +161,7 @@ export function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after mapped\n"], [], []));
-	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), pointed$[crate]_161640)) {
+	loop2: for (const item3 of Iter.map(Range.new<number>(10, 15), pointed$[crate]_162827)) {
 		const item4: Tick = item3;
 		{
 			let unwound2 = false;
@@ -291,7 +291,7 @@ export function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after filter mapped\n"], [], []));
-	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_161782), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
+	const iterator: ZipIter<Tick, Tick> = Iter.zip(Iter.map(Range.new<number>(30, 34), pointed$[crate]_162969), ticks(Range.new<number>(40, 42)), dropGlue0, void 0, dropGlue0);
 	{
 		let unwound7 = false;
 		try {
@@ -417,10 +417,10 @@ export function adapters(): undefined {
 			}
 		}
 	}
-	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_161829), dropGlue0);
+	let peeked: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(70, 74), pointed$[crate]_163016), dropGlue0);
 	let live = true;
 	{
-		let unwound48 = false;
+		let unwound44 = false;
 		try {
 			let next!: Tick;
 			let patternValue2: OptionType<Tick> = Iter.peek(peeked);
@@ -510,10 +510,10 @@ export function adapters(): undefined {
 				}
 			}
 			print(Fmt.compose(["after peekable\n"], [], []));
-			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_161930), dropGlue0);
+			let peeked2: Peekable<Tick> = Iter.peekable(Iter.map(Range.new<number>(80, 83), pointed$[crate]_163117), dropGlue0);
 			let live2 = true;
 			{
-				let unwound47 = false;
+				let unwound43 = false;
 				try {
 					let v12!: Arguments;
 					const args21: [OptionType<number>] = [Option.map(Iter.peek(peeked2), (next2: Tick): number => {
@@ -638,7 +638,7 @@ export function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after flat mapped\n"], [], []));
-					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_162050), ticks(Range.new<number>(120, 122)), dropGlue0);
+					const iterator4: ChainIter<Tick> = Iter.chain(Iter.map(Range.new<number>(110, 112), pointed$[crate]_163237), ticks(Range.new<number>(120, 122)), dropGlue0);
 					{
 						let unwound14 = false;
 						try {
@@ -706,7 +706,7 @@ export function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after chained\n"], [], []));
-					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_162121), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
+					loop8: for (const item15 of IntegerCrossing.iterator(Iter.enumerate(Iter.take(Iter.skip(Iter.map(Range.new<number>(130, 137), pointed$[crate]_163308), IntegerCrossing.narrowHybrid(2), dropGlue0), IntegerCrossing.narrowHybrid(3))), (crossed) => {
 						return IntegerCrossing.pair(crossed, (crossed2) => {
 							return IntegerCrossing.wideHybrid(crossed2);
 						}, IntegerCrossing.same);
@@ -1107,57 +1107,31 @@ export function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after scanned\n"], [], []));
-					const held4: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(180, 183)), dropGlue0);
-					let s6!: {
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
-					}["call"];
-					let live6 = true;
+					const iterator8: FuseIter<Tick> = Iter.fuseFused(Iter.inspect(Vec.intoIter<Tick>(ticks(Range.new<number>(180, 183)), dropGlue0), (tick2: Tick): undefined => {
+						let v26!: Arguments;
+						const args49: [number] = [tick2[0]] satisfies [number];
+						const args50: Argument[] = [Fmt.arg(args49[0], U8.Display.fmt)] satisfies Argument[];
+						v26 = Fmt.compose(["inspect ", "\n"], args50, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						print(v26);
+						return;
+					}));
 					{
-						let unwound26 = false;
-						try {
-							s6 = (tick2: Tick): undefined => {
-								let v26!: Arguments;
-								const args49: [number] = [tick2[0]] satisfies [number];
-								const args50: Argument[] = [Fmt.arg(args49[0], U8.Display.fmt)] satisfies Argument[];
-								v26 = Fmt.compose(["inspect ", "\n"], args50, [{
-									arg: 0,
-									fill: " ",
-									align: null,
-									sign: null,
-									alternate: false,
-									zeroPad: false,
-									width: null,
-									precision: null,
-									debugHex: null
-								}]);
-								print(v26);
-								return;
-							};
-							live6 = false;
-						} catch (thrown26) {
-							unwound26 = true;
-							unwinding(thrown26, () => {
-								if (live6) {
-									Iter.drop(held4);
-								}
-							});
-							throw thrown26;
-						} finally {
-							if (!unwound26) {
-								if (live6) {
-									Iter.drop(held4);
-								}
-							}
-						}
-					}
-					const iterator8: FuseIter<Tick> = Iter.fuseFused(Iter.inspect(held4, s6));
-					{
-						let unwound28 = false;
+						let unwound27 = false;
 						try {
 							loop13: for (const item25 of iterator8) {
 								const item26: Tick = item25;
 								{
-									let unwound27 = false;
+									let unwound26 = false;
 									try {
 										if (item26[0] === 181) {
 											let v27!: Arguments;
@@ -1192,68 +1166,42 @@ export function adapters(): undefined {
 											debugHex: null
 										}]);
 										print(v28);
-									} catch (thrown27) {
-										unwound27 = true;
-										unwinding(thrown27, () => {
+									} catch (thrown26) {
+										unwound26 = true;
+										unwinding(thrown26, () => {
 											dropGlue0(item26);
 										});
-										throw thrown27;
+										throw thrown26;
 									} finally {
-										if (!unwound27) {
+										if (!unwound26) {
 											dropGlue0(item26);
 										}
 									}
 								}
 							}
-						} catch (thrown28) {
-							unwound28 = true;
-							unwinding(thrown28, () => {
+						} catch (thrown27) {
+							unwound27 = true;
+							unwinding(thrown27, () => {
 								Iter.drop(iterator8);
 							});
-							throw thrown28;
+							throw thrown27;
 						} finally {
-							if (!unwound28) {
+							if (!unwound27) {
 								Iter.drop(iterator8);
 							}
 						}
 					}
 					print(Fmt.compose(["after inspected\n"], [], []));
-					const held5: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(190, 195)), dropGlue0);
-					let s7!: {
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"];
-					let live7 = true;
+					const iterator9: TakeWhileIter<Tick> = Iter.takeWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(190, 195)), dropGlue0), (tick3: Tick): boolean => {
+						return tick3[0] < 192;
+					}, dropGlue0);
 					{
 						let unwound29 = false;
-						try {
-							s7 = (tick3: Tick): boolean => {
-								return tick3[0] < 192;
-							};
-							live7 = false;
-						} catch (thrown29) {
-							unwound29 = true;
-							unwinding(thrown29, () => {
-								if (live7) {
-									Iter.drop(held5);
-								}
-							});
-							throw thrown29;
-						} finally {
-							if (!unwound29) {
-								if (live7) {
-									Iter.drop(held5);
-								}
-							}
-						}
-					}
-					const iterator9: TakeWhileIter<Tick> = Iter.takeWhile(held5, s7, dropGlue0);
-					{
-						let unwound31 = false;
 						try {
 							loop14: for (const item27 of iterator9) {
 								const item28: Tick = item27;
 								{
-									let unwound30 = false;
+									let unwound28 = false;
 									try {
 										if (item28[0] === 0) {
 											let v29!: Arguments;
@@ -1288,68 +1236,42 @@ export function adapters(): undefined {
 											debugHex: null
 										}]);
 										print(v30);
-									} catch (thrown30) {
-										unwound30 = true;
-										unwinding(thrown30, () => {
+									} catch (thrown28) {
+										unwound28 = true;
+										unwinding(thrown28, () => {
 											dropGlue0(item28);
 										});
-										throw thrown30;
+										throw thrown28;
 									} finally {
-										if (!unwound30) {
+										if (!unwound28) {
 											dropGlue0(item28);
 										}
 									}
 								}
 							}
-						} catch (thrown31) {
-							unwound31 = true;
-							unwinding(thrown31, () => {
+						} catch (thrown29) {
+							unwound29 = true;
+							unwinding(thrown29, () => {
 								Iter.drop(iterator9);
 							});
-							throw thrown31;
+							throw thrown29;
 						} finally {
-							if (!unwound31) {
+							if (!unwound29) {
 								Iter.drop(iterator9);
 							}
 						}
 					}
 					print(Fmt.compose(["after taken while\n"], [], []));
-					const held6: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(200, 206)), dropGlue0);
-					let s8!: {
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-					}["call"];
-					let live8 = true;
+					const iterator10: SkipWhileIter<Tick> = Iter.skipWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(200, 206)), dropGlue0), (tick4: Tick): boolean => {
+						return tick4[0] < 202;
+					}, dropGlue0);
 					{
-						let unwound32 = false;
-						try {
-							s8 = (tick4: Tick): boolean => {
-								return tick4[0] < 202;
-							};
-							live8 = false;
-						} catch (thrown32) {
-							unwound32 = true;
-							unwinding(thrown32, () => {
-								if (live8) {
-									Iter.drop(held6);
-								}
-							});
-							throw thrown32;
-						} finally {
-							if (!unwound32) {
-								if (live8) {
-									Iter.drop(held6);
-								}
-							}
-						}
-					}
-					const iterator10: SkipWhileIter<Tick> = Iter.skipWhile(held6, s8, dropGlue0);
-					{
-						let unwound34 = false;
+						let unwound31 = false;
 						try {
 							loop15: for (const item29 of iterator10) {
 								const item30: Tick = item29;
 								{
-									let unwound33 = false;
+									let unwound30 = false;
 									try {
 										if (item30[0] === 203) {
 											let v31!: Arguments;
@@ -1384,114 +1306,88 @@ export function adapters(): undefined {
 											debugHex: null
 										}]);
 										print(v32);
-									} catch (thrown33) {
-										unwound33 = true;
-										unwinding(thrown33, () => {
+									} catch (thrown30) {
+										unwound30 = true;
+										unwinding(thrown30, () => {
 											dropGlue0(item30);
 										});
-										throw thrown33;
+										throw thrown30;
 									} finally {
-										if (!unwound33) {
+										if (!unwound30) {
 											dropGlue0(item30);
 										}
 									}
 								}
 							}
-						} catch (thrown34) {
-							unwound34 = true;
-							unwinding(thrown34, () => {
+						} catch (thrown31) {
+							unwound31 = true;
+							unwinding(thrown31, () => {
 								Iter.drop(iterator10);
 							});
-							throw thrown34;
+							throw thrown31;
 						} finally {
-							if (!unwound34) {
+							if (!unwound31) {
 								Iter.drop(iterator10);
 							}
 						}
 					}
 					print(Fmt.compose(["after skipped while\n"], [], []));
-					const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(210, 215)), dropGlue0);
-					let s10!: {
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): OptionType<Tick>;
-					}["call"];
-					let live10 = true;
-					{
-						let unwound37 = false;
-						try {
-							s10 = (tick5: Tick): OptionType<Tick> => {
-								let live9 = true;
+					const iterator11: MapWhileIter<Tick, Tick> = Iter.mapWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(210, 215)), dropGlue0), (tick5: Tick): OptionType<Tick> => {
+						let live6 = true;
+						{
+							let unwound33 = false;
+							try {
+								const s6: boolean = tick5[0] < 212;
+								live6 = false;
+								const operand3: boolean = s6;
+								const operand4: Tick = tick5;
+								const unused2: boolean = !operand3;
+								let v33!: OptionType<Tick>;
 								{
-									let unwound36 = false;
+									let unwound32 = false;
 									try {
-										const s9: boolean = tick5[0] < 212;
-										live9 = false;
-										const operand3: boolean = s9;
-										const operand4: Tick = tick5;
-										const unused2: boolean = !operand3;
-										let v33!: OptionType<Tick>;
-										{
-											let unwound35 = false;
-											try {
-												v33 = operand3 ? some(operand4) : null;
-											} catch (thrown35) {
-												unwound35 = true;
-												unwinding(thrown35, () => {
-													if (unused2) {
-														dropGlue0(operand4);
-													}
-												});
-												throw thrown35;
-											} finally {
-												if (!unwound35) {
-													if (unused2) {
-														dropGlue0(operand4);
-													}
-												}
-											}
-										}
-										return v33;
-									} catch (thrown36) {
-										unwound36 = true;
-										unwinding(thrown36, () => {
-											if (live9) {
-												dropGlue0(tick5);
+										v33 = operand3 ? some(operand4) : null;
+									} catch (thrown32) {
+										unwound32 = true;
+										unwinding(thrown32, () => {
+											if (unused2) {
+												dropGlue0(operand4);
 											}
 										});
-										throw thrown36;
+										throw thrown32;
 									} finally {
-										if (!unwound36) {
-											if (live9) {
-												dropGlue0(tick5);
+										if (!unwound32) {
+											if (unused2) {
+												dropGlue0(operand4);
 											}
 										}
 									}
 								}
-							};
-							live10 = false;
-						} catch (thrown37) {
-							unwound37 = true;
-							unwinding(thrown37, () => {
-								if (live10) {
-									Iter.drop(held7);
-								}
-							});
-							throw thrown37;
-						} finally {
-							if (!unwound37) {
-								if (live10) {
-									Iter.drop(held7);
+								return v33;
+							} catch (thrown33) {
+								unwound33 = true;
+								unwinding(thrown33, () => {
+									if (live6) {
+										dropGlue0(tick5);
+									}
+								});
+								throw thrown33;
+							} finally {
+								if (!unwound33) {
+									if (live6) {
+										dropGlue0(tick5);
+									}
 								}
 							}
 						}
-					}
-					const iterator11: MapWhileIter<Tick, Tick> = Iter.mapWhile(held7, s10);
+					});
 					{
-						let unwound39 = false;
+						let unwound35 = false;
 						try {
 							loop16: for (const item31 of iterator11) {
 								const item32: Tick = item31;
 								{
-									let unwound38 = false;
+									let unwound34 = false;
 									try {
 										if (item32[0] === 0) {
 											let v34!: Arguments;
@@ -1526,41 +1422,41 @@ export function adapters(): undefined {
 											debugHex: null
 										}]);
 										print(v35);
-									} catch (thrown38) {
-										unwound38 = true;
-										unwinding(thrown38, () => {
+									} catch (thrown34) {
+										unwound34 = true;
+										unwinding(thrown34, () => {
 											dropGlue0(item32);
 										});
-										throw thrown38;
+										throw thrown34;
 									} finally {
-										if (!unwound38) {
+										if (!unwound34) {
 											dropGlue0(item32);
 										}
 									}
 								}
 							}
-						} catch (thrown39) {
-							unwound39 = true;
-							unwinding(thrown39, () => {
+						} catch (thrown35) {
+							unwound35 = true;
+							unwinding(thrown35, () => {
 								Iter.drop(iterator11);
 							});
-							throw thrown39;
+							throw thrown35;
 						} finally {
-							if (!unwound39) {
+							if (!unwound35) {
 								Iter.drop(iterator11);
 							}
 						}
 					}
 					print(Fmt.compose(["after mapped while\n"], [], []));
 					let values: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(220, 225)), dropGlue0);
-					let live11 = true;
+					let live7 = true;
 					{
-						let unwound46 = false;
+						let unwound42 = false;
 						try {
 							loop17: for (const item33 of Iter.byRef(values)) {
 								const item34: Tick = item33;
 								{
-									let unwound40 = false;
+									let unwound36 = false;
 									try {
 										if (item34[0] === 221) {
 											let v36!: Arguments;
@@ -1595,14 +1491,14 @@ export function adapters(): undefined {
 											debugHex: null
 										}]);
 										print(v37);
-									} catch (thrown40) {
-										unwound40 = true;
-										unwinding(thrown40, () => {
+									} catch (thrown36) {
+										unwound36 = true;
+										unwinding(thrown36, () => {
 											dropGlue0(item34);
 										});
-										throw thrown40;
+										throw thrown36;
 									} finally {
-										if (!unwound40) {
+										if (!unwound36) {
 											dropGlue0(item34);
 										}
 									}
@@ -1624,15 +1520,15 @@ export function adapters(): undefined {
 								debugHex: null
 							}]);
 							print(v38);
-							live11 = false;
+							live7 = false;
 							const iterator12: ArrayIter<Tick> = values;
 							{
-								let unwound42 = false;
+								let unwound38 = false;
 								try {
 									loop18: for (const item35 of iterator12) {
 										const item36: Tick = item35;
 										{
-											let unwound41 = false;
+											let unwound37 = false;
 											try {
 												if (item36[0] === 0) {
 													let v39!: Arguments;
@@ -1667,27 +1563,27 @@ export function adapters(): undefined {
 													debugHex: null
 												}]);
 												print(v40);
-											} catch (thrown41) {
-												unwound41 = true;
-												unwinding(thrown41, () => {
+											} catch (thrown37) {
+												unwound37 = true;
+												unwinding(thrown37, () => {
 													dropGlue0(item36);
 												});
-												throw thrown41;
+												throw thrown37;
 											} finally {
-												if (!unwound41) {
+												if (!unwound37) {
 													dropGlue0(item36);
 												}
 											}
 										}
 									}
-								} catch (thrown42) {
-									unwound42 = true;
-									unwinding(thrown42, () => {
+								} catch (thrown38) {
+									unwound38 = true;
+									unwinding(thrown38, () => {
 										Iter.drop(iterator12);
 									});
-									throw thrown42;
+									throw thrown38;
 								} finally {
-									if (!unwound42) {
+									if (!unwound38) {
 										Iter.drop(iterator12);
 									}
 								}
@@ -1695,18 +1591,18 @@ export function adapters(): undefined {
 							print(Fmt.compose(["after rest\n"], [], []));
 							let values2: Tick[] = ticks(Range.new<number>(230, 236));
 							{
-								let unwound45 = false;
+								let unwound41 = false;
 								try {
 									const iterator13: IterType<Tick> = Vec.drain(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed3) => {
 										return IntegerCrossing.narrowHybrid(crossed3);
 									}), dropGlue0);
 									{
-										let unwound44 = false;
+										let unwound40 = false;
 										try {
 											loop19: for (const item37 of iterator13) {
 												const item38: Tick = item37;
 												{
-													let unwound43 = false;
+													let unwound39 = false;
 													try {
 														if (item38[0] === 232) {
 															let v41!: Arguments;
@@ -1741,27 +1637,27 @@ export function adapters(): undefined {
 															debugHex: null
 														}]);
 														print(v42);
-													} catch (thrown43) {
-														unwound43 = true;
-														unwinding(thrown43, () => {
+													} catch (thrown39) {
+														unwound39 = true;
+														unwinding(thrown39, () => {
 															dropGlue0(item38);
 														});
-														throw thrown43;
+														throw thrown39;
 													} finally {
-														if (!unwound43) {
+														if (!unwound39) {
 															dropGlue0(item38);
 														}
 													}
 												}
 											}
-										} catch (thrown44) {
-											unwound44 = true;
-											unwinding(thrown44, () => {
+										} catch (thrown40) {
+											unwound40 = true;
+											unwinding(thrown40, () => {
 												Iter.drop(iterator13);
 											});
-											throw thrown44;
+											throw thrown40;
 										} finally {
-											if (!unwound44) {
+											if (!unwound40) {
 												Iter.drop(iterator13);
 											}
 										}
@@ -1783,60 +1679,60 @@ export function adapters(): undefined {
 									}]);
 									print(v43);
 									return;
-								} catch (thrown45) {
-									unwound45 = true;
-									unwinding(thrown45, () => {
+								} catch (thrown41) {
+									unwound41 = true;
+									unwinding(thrown41, () => {
 										dropGlue3(values2);
 									});
-									throw thrown45;
+									throw thrown41;
 								} finally {
-									if (!unwound45) {
+									if (!unwound41) {
 										dropGlue3(values2);
 									}
 								}
 							}
-						} catch (thrown46) {
-							unwound46 = true;
-							unwinding(thrown46, () => {
-								if (live11) {
+						} catch (thrown42) {
+							unwound42 = true;
+							unwinding(thrown42, () => {
+								if (live7) {
 									Iter.drop(values);
 								}
 							});
-							throw thrown46;
+							throw thrown42;
 						} finally {
-							if (!unwound46) {
-								if (live11) {
+							if (!unwound42) {
+								if (live7) {
 									Iter.drop(values);
 								}
 							}
 						}
 					}
-				} catch (thrown47) {
-					unwound47 = true;
-					unwinding(thrown47, () => {
+				} catch (thrown43) {
+					unwound43 = true;
+					unwinding(thrown43, () => {
 						if (live2) {
 							Iter.drop(peeked2);
 						}
 					});
-					throw thrown47;
+					throw thrown43;
 				} finally {
-					if (!unwound47) {
+					if (!unwound43) {
 						if (live2) {
 							Iter.drop(peeked2);
 						}
 					}
 				}
 			}
-		} catch (thrown48) {
-			unwound48 = true;
-			unwinding(thrown48, () => {
+		} catch (thrown44) {
+			unwound44 = true;
+			unwinding(thrown44, () => {
 				if (live) {
 					Iter.drop(peeked);
 				}
 			});
-			throw thrown48;
+			throw thrown44;
 		} finally {
-			if (!unwound48) {
+			if (!unwound44) {
 				if (live) {
 					Iter.drop(peeked);
 				}
@@ -2324,35 +2220,9 @@ export function collections(): undefined {
 	}
 }
 export function consumers(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 5)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (item: Tick): boolean => {
-				return U8.rem(item[0], 2, panicSite4) === 0;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
-		}
-	}
-	const kept: Tick[] = Iter.collectVec(Iter.filter(held, s, dropGlue0), dropGlue0, {
+	const kept: Tick[] = Iter.collectVec(Iter.filter(Vec.intoIter<Tick>(ticks(Range.new<number>(0, 5)), dropGlue0), (item: Tick): boolean => {
+		return U8.rem(item[0], 2, panicSite4) === 0;
+	}, dropGlue0), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2362,11 +2232,35 @@ export function consumers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let live2 = true;
+	let live = true;
 	{
-		let unwound30 = false;
+		let unwound22 = false;
 		try {
-			const held2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 16)), dropGlue0);
+			const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 16)), dropGlue0);
+			let s!: number;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = IntegerCrossing.narrowHybrid(2);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			const held2: SkipIter<Tick> = Iter.skip(held, s, dropGlue0);
 			let s2!: number;
 			let live3 = true;
 			{
@@ -2390,31 +2284,7 @@ export function consumers(): undefined {
 					}
 				}
 			}
-			const held3: SkipIter<Tick> = Iter.skip(held2, s2, dropGlue0);
-			let s3!: number;
-			let live4 = true;
-			{
-				let unwound3 = false;
-				try {
-					s3 = IntegerCrossing.narrowHybrid(2);
-					live4 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live4) {
-							Iter.drop(held3);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live4) {
-							Iter.drop(held3);
-						}
-					}
-				}
-			}
-			const middle: Tick[] = Iter.collectVec(Iter.take(held3, s3), dropGlue0, {
+			const middle: Tick[] = Iter.collectVec(Iter.take(held2, s2), dropGlue0, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -2424,9 +2294,9 @@ export function consumers(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			let live5 = true;
+			let live4 = true;
 			{
-				let unwound29 = false;
+				let unwound21 = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept)), IntegerCrossing.wideHybrid(Vec.len(middle))] satisfies [number | bigint, number | bigint];
@@ -2457,17 +2327,17 @@ export function consumers(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					live2 = false;
-					const s4: Tick[] = kept;
-					live5 = false;
-					dropGlue8([s4, middle] satisfies [Tick[], Tick[]]);
+					live = false;
+					const s3: Tick[] = kept;
+					live4 = false;
+					dropGlue8([s3, middle] satisfies [Tick[], Tick[]]);
 					const counted: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 23)), dropGlue0);
-					let live6 = true;
+					let live5 = true;
 					{
-						let unwound28 = false;
+						let unwound20 = false;
 						try {
 							let v2!: Arguments;
-							live6 = false;
+							live5 = false;
 							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(counted, dropGlue0, panicSite5))] satisfies [number | bigint];
 							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 							v2 = Fmt.compose(["counted ", "\n"], args4, [{
@@ -2483,50 +2353,24 @@ export function consumers(): undefined {
 							}]);
 							print(v2);
 							let v3!: Arguments;
-							const held4: OptionType<Tick> = Iter.last(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite6);
-							let s5!: {
-								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live7 = true;
-							{
-								let unwound5 = false;
-								try {
-									s5 = (item2: Tick): number => {
-										{
-											let unwound4 = false;
-											try {
-												return item2[0];
-											} catch (thrown4) {
-												unwound4 = true;
-												unwinding(thrown4, () => {
-													dropGlue0(item2);
-												});
-												throw thrown4;
-											} finally {
-												if (!unwound4) {
-													dropGlue0(item2);
-												}
-											}
-										}
-									};
-									live7 = false;
-								} catch (thrown5) {
-									unwound5 = true;
-									unwinding(thrown5, () => {
-										if (live7) {
-											dropGlue9(held4);
-										}
-									});
-									throw thrown5;
-								} finally {
-									if (!unwound5) {
-										if (live7) {
-											dropGlue9(held4);
+							const args5: [OptionType<number>] = [Option.map(Iter.last(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite6), (item2: Tick): number => {
+								{
+									let unwound3 = false;
+									try {
+										return item2[0];
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											dropGlue0(item2);
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											dropGlue0(item2);
 										}
 									}
 								}
-							}
-							const args5: [OptionType<number>] = [Option.map(held4, s5)] satisfies [OptionType<number>];
+							})] satisfies [OptionType<number>];
 							const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["last ", "\n"], args6, [{
 								arg: 0,
@@ -2542,55 +2386,29 @@ export function consumers(): undefined {
 							print(v3);
 							let tmp!: ArrayIter<Tick> | undefined;
 							{
-								let unwound8 = false;
+								let unwound5 = false;
 								try {
 									let v4!: Arguments;
 									const t: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 45)), dropGlue0);
 									tmp = t;
-									const held5: OptionType<Tick> = Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0);
-									let s6!: {
-										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-									}["call"];
-									let live8 = true;
-									{
-										let unwound7 = false;
-										try {
-											s6 = (item3: Tick): number => {
-												{
-													let unwound6 = false;
-													try {
-														return item3[0];
-													} catch (thrown6) {
-														unwound6 = true;
-														unwinding(thrown6, () => {
-															dropGlue0(item3);
-														});
-														throw thrown6;
-													} finally {
-														if (!unwound6) {
-															dropGlue0(item3);
-														}
-													}
-												}
-											};
-											live8 = false;
-										} catch (thrown7) {
-											unwound7 = true;
-											unwinding(thrown7, () => {
-												if (live8) {
-													dropGlue9(held5);
-												}
-											});
-											throw thrown7;
-										} finally {
-											if (!unwound7) {
-												if (live8) {
-													dropGlue9(held5);
+									const args7: [OptionType<number>] = [Option.map(Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0), (item3: Tick): number => {
+										{
+											let unwound4 = false;
+											try {
+												return item3[0];
+											} catch (thrown4) {
+												unwound4 = true;
+												unwinding(thrown4, () => {
+													dropGlue0(item3);
+												});
+												throw thrown4;
+											} finally {
+												if (!unwound4) {
+													dropGlue0(item3);
 												}
 											}
 										}
-									}
-									const args7: [OptionType<number>] = [Option.map(held5, s6)] satisfies [OptionType<number>];
+									})] satisfies [OptionType<number>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 									v4 = Fmt.compose(["nth ", "\n"], args8, [{
 										arg: 0,
@@ -2604,16 +2422,16 @@ export function consumers(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-								} catch (thrown8) {
-									unwound8 = true;
-									unwinding(thrown8, () => {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
 										if (tmp !== void 0) {
 											Iter.drop(tmp);
 										}
 									});
-									throw thrown8;
+									throw thrown5;
 								} finally {
-									if (!unwound8) {
+									if (!unwound5) {
 										if (tmp !== void 0) {
 											Iter.drop(tmp);
 										}
@@ -2622,57 +2440,31 @@ export function consumers(): undefined {
 							}
 							let tmp2!: ArrayIter<Tick> | undefined;
 							{
-								let unwound11 = false;
+								let unwound7 = false;
 								try {
 									let v5!: Arguments;
 									const t2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 55)), dropGlue0);
 									tmp2 = t2;
-									const held6: OptionType<Tick> = Iter.find(t2, (item4: Tick): boolean => {
+									const args9: [OptionType<number>] = [Option.map(Iter.find(t2, (item4: Tick): boolean => {
 										return item4[0] === 52;
-									}, dropGlue0);
-									let s7!: {
-										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-									}["call"];
-									let live9 = true;
-									{
-										let unwound10 = false;
-										try {
-											s7 = (item5: Tick): number => {
-												{
-													let unwound9 = false;
-													try {
-														return item5[0];
-													} catch (thrown9) {
-														unwound9 = true;
-														unwinding(thrown9, () => {
-															dropGlue0(item5);
-														});
-														throw thrown9;
-													} finally {
-														if (!unwound9) {
-															dropGlue0(item5);
-														}
-													}
-												}
-											};
-											live9 = false;
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
-												if (live9) {
-													dropGlue9(held6);
-												}
-											});
-											throw thrown10;
-										} finally {
-											if (!unwound10) {
-												if (live9) {
-													dropGlue9(held6);
+									}, dropGlue0), (item5: Tick): number => {
+										{
+											let unwound6 = false;
+											try {
+												return item5[0];
+											} catch (thrown6) {
+												unwound6 = true;
+												unwinding(thrown6, () => {
+													dropGlue0(item5);
+												});
+												throw thrown6;
+											} finally {
+												if (!unwound6) {
+													dropGlue0(item5);
 												}
 											}
 										}
-									}
-									const args9: [OptionType<number>] = [Option.map(held6, s7)] satisfies [OptionType<number>];
+									})] satisfies [OptionType<number>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["found ", "\n"], args10, [{
 										arg: 0,
@@ -2686,16 +2478,16 @@ export function consumers(): undefined {
 										debugHex: null
 									}]);
 									print(v5);
-								} catch (thrown11) {
-									unwound11 = true;
-									unwinding(thrown11, () => {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
 										if (tmp2 !== void 0) {
 											Iter.drop(tmp2);
 										}
 									});
-									throw thrown11;
+									throw thrown7;
 								} finally {
-									if (!unwound11) {
+									if (!unwound7) {
 										if (tmp2 !== void 0) {
 											Iter.drop(tmp2);
 										}
@@ -2703,78 +2495,26 @@ export function consumers(): undefined {
 								}
 							}
 							let v6!: Arguments;
-							const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
-							let s8!: {
-								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live10 = true;
-							{
-								let unwound12 = false;
-								try {
-									s8 = (item6: Tick): number => {
-										return U8.rem(item6[0], 3, panicSite7);
-									};
-									live10 = false;
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
-										if (live10) {
-											Iter.drop(held7);
-										}
-									});
-									throw thrown12;
-								} finally {
-									if (!unwound12) {
-										if (live10) {
-											Iter.drop(held7);
+							const args11: [OptionType<number>] = [Option.map(Iter.maxByKey(Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0), (item6: Tick): number => {
+								return U8.rem(item6[0], 3, panicSite7);
+							}, U8.Ord, U8.PartialOrd, dropGlue0), (item7: Tick): number => {
+								{
+									let unwound8 = false;
+									try {
+										return item7[0];
+									} catch (thrown8) {
+										unwound8 = true;
+										unwinding(thrown8, () => {
+											dropGlue0(item7);
+										});
+										throw thrown8;
+									} finally {
+										if (!unwound8) {
+											dropGlue0(item7);
 										}
 									}
 								}
-							}
-							const held8: OptionType<Tick> = Iter.maxByKey(held7, s8, U8.Ord, U8.PartialOrd, dropGlue0);
-							let s9!: {
-								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live11 = true;
-							{
-								let unwound14 = false;
-								try {
-									s9 = (item7: Tick): number => {
-										{
-											let unwound13 = false;
-											try {
-												return item7[0];
-											} catch (thrown13) {
-												unwound13 = true;
-												unwinding(thrown13, () => {
-													dropGlue0(item7);
-												});
-												throw thrown13;
-											} finally {
-												if (!unwound13) {
-													dropGlue0(item7);
-												}
-											}
-										}
-									};
-									live11 = false;
-								} catch (thrown14) {
-									unwound14 = true;
-									unwinding(thrown14, () => {
-										if (live11) {
-											dropGlue9(held8);
-										}
-									});
-									throw thrown14;
-								} finally {
-									if (!unwound14) {
-										if (live11) {
-											dropGlue9(held8);
-										}
-									}
-								}
-							}
-							const args11: [OptionType<number>] = [Option.map(held8, s9)] satisfies [OptionType<number>];
+							})] satisfies [OptionType<number>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["largest ", "\n"], args12, [{
 								arg: 0,
@@ -2788,7 +2528,7 @@ export function consumers(): undefined {
 								debugHex: null
 							}]);
 							print(v6);
-							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_163608), (item8: Tick): boolean => {
+							const mapped: Tick[] = Iter.collectVec(Iter.filter(Iter.map(Range.new<number>(0, 4), pointed$[crate]_164795), (item8: Tick): boolean => {
 								return item8[0] !== 1;
 							}, dropGlue0), dropGlue0, {
 								size: 1,
@@ -2800,9 +2540,9 @@ export function consumers(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let live12 = true;
+							let live6 = true;
 							{
-								let unwound27 = false;
+								let unwound19 = false;
 								try {
 									let v7!: Arguments;
 									const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(mapped))] satisfies [number | bigint];
@@ -2819,62 +2559,36 @@ export function consumers(): undefined {
 										debugHex: null
 									}]);
 									print(v7);
-									live12 = false;
+									live6 = false;
 									dropGlue3(mapped);
-									const held9: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
-									let s10!: {
-										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Tick;
-									}["call"];
-									let live13 = true;
-									{
-										let unwound16 = false;
-										try {
-											s10 = (item9: Tick): Tick => {
-												{
-													let unwound15 = false;
-													try {
-														return { 0: U8.add(item9[0], 100, panicSite8) } satisfies Tick;
-													} catch (thrown15) {
-														unwound15 = true;
-														unwinding(thrown15, () => {
-															dropGlue0(item9);
-														});
-														throw thrown15;
-													} finally {
-														if (!unwound15) {
-															dropGlue0(item9);
-														}
-													}
-												}
-											};
-											live13 = false;
-										} catch (thrown16) {
-											unwound16 = true;
-											unwinding(thrown16, () => {
-												if (live13) {
-													Iter.drop(held9);
-												}
-											});
-											throw thrown16;
-										} finally {
-											if (!unwound16) {
-												if (live13) {
-													Iter.drop(held9);
+									let iterator: MapIter<Tick, Tick> = Iter.map(Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0), (item9: Tick): Tick => {
+										{
+											let unwound9 = false;
+											try {
+												return { 0: U8.add(item9[0], 100, panicSite8) } satisfies Tick;
+											} catch (thrown9) {
+												unwound9 = true;
+												unwinding(thrown9, () => {
+													dropGlue0(item9);
+												});
+												throw thrown9;
+											} finally {
+												if (!unwound9) {
+													dropGlue0(item9);
 												}
 											}
 										}
-									}
-									let iterator: MapIter<Tick, Tick> = Iter.map(held9, s10);
-									let live14 = true;
+									});
+									let live7 = true;
 									{
-										let unwound26 = false;
+										let unwound18 = false;
 										try {
 											const first: OptionType<Tick> = Iter.next(iterator);
-											let live15 = true;
+											let live8 = true;
 											{
-												let unwound25 = false;
+												let unwound17 = false;
 												try {
-													live14 = false;
+													live7 = false;
 													Iter.drop(iterator);
 													let v8!: Arguments;
 													const args15: [OptionType<number>] = [Option.map(Option.asRef(first), (item10: Tick): number => {
@@ -2893,33 +2607,33 @@ export function consumers(): undefined {
 														debugHex: null
 													}]);
 													print(v8);
-													live15 = false;
+													live8 = false;
 													dropGlue9(first);
-													const held10: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 86)), dropGlue0);
-													let s11!: number;
-													let live16 = true;
+													const held3: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 86)), dropGlue0);
+													let s4!: number;
+													let live9 = true;
 													{
-														let unwound17 = false;
+														let unwound10 = false;
 														try {
-															s11 = IntegerCrossing.narrowHybrid(2);
-															live16 = false;
-														} catch (thrown17) {
-															unwound17 = true;
-															unwinding(thrown17, () => {
-																if (live16) {
-																	Iter.drop(held10);
+															s4 = IntegerCrossing.narrowHybrid(2);
+															live9 = false;
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
+																if (live9) {
+																	Iter.drop(held3);
 																}
 															});
-															throw thrown17;
+															throw thrown10;
 														} finally {
-															if (!unwound17) {
-																if (live16) {
-																	Iter.drop(held10);
+															if (!unwound10) {
+																if (live9) {
+																	Iter.drop(held3);
 																}
 															}
 														}
 													}
-													const stepped: Tick[] = Iter.collectVec(Iter.stepBy(held10, s11, dropGlue0), dropGlue0, {
+													const stepped: Tick[] = Iter.collectVec(Iter.stepBy(held3, s4, dropGlue0), dropGlue0, {
 														size: 1,
 														align: 1,
 														copy: false,
@@ -2929,39 +2643,13 @@ export function consumers(): undefined {
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
-													let live17 = true;
+													let live10 = true;
 													{
-														let unwound24 = false;
+														let unwound16 = false;
 														try {
-															const held11: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 95)), dropGlue0);
-															let s12!: {
-																"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-															}["call"];
-															let live18 = true;
-															{
-																let unwound18 = false;
-																try {
-																	s12 = (item11: Tick): boolean => {
-																		return item11[0] < 92;
-																	};
-																	live18 = false;
-																} catch (thrown18) {
-																	unwound18 = true;
-																	unwinding(thrown18, () => {
-																		if (live18) {
-																			Iter.drop(held11);
-																		}
-																	});
-																	throw thrown18;
-																} finally {
-																	if (!unwound18) {
-																		if (live18) {
-																			Iter.drop(held11);
-																		}
-																	}
-																}
-															}
-															const prefix: Tick[] = Iter.collectVec(Iter.takeWhile(held11, s12, dropGlue0), dropGlue0, {
+															const prefix: Tick[] = Iter.collectVec(Iter.takeWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(90, 95)), dropGlue0), (item11: Tick): boolean => {
+																return item11[0] < 92;
+															}, dropGlue0), dropGlue0, {
 																size: 1,
 																align: 1,
 																copy: false,
@@ -2971,9 +2659,9 @@ export function consumers(): undefined {
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															});
-															let live19 = true;
+															let live11 = true;
 															{
-																let unwound23 = false;
+																let unwound15 = false;
 																try {
 																	let v9!: Arguments;
 																	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(stepped)), IntegerCrossing.wideHybrid(Vec.len(prefix))] satisfies [number | bigint, number | bigint];
@@ -3004,13 +2692,13 @@ export function consumers(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v9);
-																	live17 = false;
-																	const s13: Tick[] = stepped;
-																	live19 = false;
-																	dropGlue8([s13, prefix] satisfies [Tick[], Tick[]]);
+																	live10 = false;
+																	const s5: Tick[] = stepped;
+																	live11 = false;
+																	dropGlue8([s5, prefix] satisfies [Tick[], Tick[]]);
 																	const shared: RcType<number> = Rc.new(5);
 																	{
-																		let unwound22 = false;
+																		let unwound14 = false;
 																		try {
 																			const clones: RcType<number>[] = Iter.collectVec(Iter.map(Range.new<number>(0, 3), (_: number): RcType<number> => {
 																				return Rc.Clone<number>().clone(shared);
@@ -3030,9 +2718,9 @@ export function consumers(): undefined {
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																			});
-																			let live20 = true;
+																			let live12 = true;
 																			{
-																				let unwound21 = false;
+																				let unwound13 = false;
 																				try {
 																					let v10!: Arguments;
 																					const args19: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
@@ -3049,32 +2737,32 @@ export function consumers(): undefined {
 																						debugHex: null
 																					}]);
 																					print(v10);
-																					live20 = false;
-																					const held12: ArrayIter<RcType<number>> = Vec.intoIter<RcType<number>>(clones, dropGlue10);
-																					let s14!: number;
-																					let live21 = true;
+																					live12 = false;
+																					const held4: ArrayIter<RcType<number>> = Vec.intoIter<RcType<number>>(clones, dropGlue10);
+																					let s6!: number;
+																					let live13 = true;
 																					{
-																						let unwound19 = false;
+																						let unwound11 = false;
 																						try {
-																							s14 = IntegerCrossing.narrowHybrid(1);
-																							live21 = false;
-																						} catch (thrown19) {
-																							unwound19 = true;
-																							unwinding(thrown19, () => {
-																								if (live21) {
-																									Iter.drop(held12);
+																							s6 = IntegerCrossing.narrowHybrid(1);
+																							live13 = false;
+																						} catch (thrown11) {
+																							unwound11 = true;
+																							unwinding(thrown11, () => {
+																								if (live13) {
+																									Iter.drop(held4);
 																								}
 																							});
-																							throw thrown19;
+																							throw thrown11;
 																						} finally {
-																							if (!unwound19) {
-																								if (live21) {
-																									Iter.drop(held12);
+																							if (!unwound11) {
+																								if (live13) {
+																									Iter.drop(held4);
 																								}
 																							}
 																						}
 																					}
-																					const skipped: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.skip(held12, s14, dropGlue10), dropGlue10, panicSite9));
+																					const skipped: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.skip(held4, s6, dropGlue10), dropGlue10, panicSite9));
 																					let v11!: Arguments;
 																					const args21: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared)), skipped] satisfies [number | bigint, number | bigint];
 																					const args22: Argument[] = [Fmt.arg(args21[1], Usize.Display.fmt), Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3107,7 +2795,7 @@ export function consumers(): undefined {
 																					let tmp3!: WeakType<number> | undefined;
 																					let tmp4!: OptionType<RcType<number>> | undefined;
 																					{
-																						let unwound20 = false;
+																						let unwound12 = false;
 																						try {
 																							let v12!: Arguments;
 																							const t3: WeakType<number> = Rc.downgrade(shared);
@@ -3128,9 +2816,9 @@ export function consumers(): undefined {
 																								debugHex: null
 																							}]);
 																							print(v12);
-																						} catch (thrown20) {
-																							unwound20 = true;
-																							unwinding(thrown20, () => {
+																						} catch (thrown12) {
+																							unwound12 = true;
+																							unwinding(thrown12, () => {
 																								let failure2!: unknown;
 																								try {
 																									if (tmp4 !== void 0) {
@@ -3150,9 +2838,9 @@ export function consumers(): undefined {
 																									throw continueUnwinding(failure2);
 																								}
 																							});
-																							throw thrown20;
+																							throw thrown12;
 																						} finally {
-																							if (!unwound20) {
+																							if (!unwound12) {
 																								let failure2!: unknown;
 																								try {
 																									if (tmp4 !== void 0) {
@@ -3175,157 +2863,157 @@ export function consumers(): undefined {
 																						}
 																					}
 																					return;
-																				} catch (thrown21) {
-																					unwound21 = true;
-																					unwinding(thrown21, () => {
-																						if (live20) {
+																				} catch (thrown13) {
+																					unwound13 = true;
+																					unwinding(thrown13, () => {
+																						if (live12) {
 																							dropGlue12(clones);
 																						}
 																					});
-																					throw thrown21;
+																					throw thrown13;
 																				} finally {
-																					if (!unwound21) {
-																						if (live20) {
+																					if (!unwound13) {
+																						if (live12) {
 																							dropGlue12(clones);
 																						}
 																					}
 																				}
 																			}
-																		} catch (thrown22) {
-																			unwound22 = true;
-																			unwinding(thrown22, () => {
+																		} catch (thrown14) {
+																			unwound14 = true;
+																			unwinding(thrown14, () => {
 																				dropGlue10(shared);
 																			});
-																			throw thrown22;
+																			throw thrown14;
 																		} finally {
-																			if (!unwound22) {
+																			if (!unwound14) {
 																				dropGlue10(shared);
 																			}
 																		}
 																	}
-																} catch (thrown23) {
-																	unwound23 = true;
-																	unwinding(thrown23, () => {
-																		if (live19) {
+																} catch (thrown15) {
+																	unwound15 = true;
+																	unwinding(thrown15, () => {
+																		if (live11) {
 																			dropGlue3(prefix);
 																		}
 																	});
-																	throw thrown23;
+																	throw thrown15;
 																} finally {
-																	if (!unwound23) {
-																		if (live19) {
+																	if (!unwound15) {
+																		if (live11) {
 																			dropGlue3(prefix);
 																		}
 																	}
 																}
 															}
-														} catch (thrown24) {
-															unwound24 = true;
-															unwinding(thrown24, () => {
-																if (live17) {
+														} catch (thrown16) {
+															unwound16 = true;
+															unwinding(thrown16, () => {
+																if (live10) {
 																	dropGlue3(stepped);
 																}
 															});
-															throw thrown24;
+															throw thrown16;
 														} finally {
-															if (!unwound24) {
-																if (live17) {
+															if (!unwound16) {
+																if (live10) {
 																	dropGlue3(stepped);
 																}
 															}
 														}
 													}
-												} catch (thrown25) {
-													unwound25 = true;
-													unwinding(thrown25, () => {
-														if (live15) {
+												} catch (thrown17) {
+													unwound17 = true;
+													unwinding(thrown17, () => {
+														if (live8) {
 															dropGlue9(first);
 														}
 													});
-													throw thrown25;
+													throw thrown17;
 												} finally {
-													if (!unwound25) {
-														if (live15) {
+													if (!unwound17) {
+														if (live8) {
 															dropGlue9(first);
 														}
 													}
 												}
 											}
-										} catch (thrown26) {
-											unwound26 = true;
-											unwinding(thrown26, () => {
-												if (live14) {
+										} catch (thrown18) {
+											unwound18 = true;
+											unwinding(thrown18, () => {
+												if (live7) {
 													Iter.drop(iterator);
 												}
 											});
-											throw thrown26;
+											throw thrown18;
 										} finally {
-											if (!unwound26) {
-												if (live14) {
+											if (!unwound18) {
+												if (live7) {
 													Iter.drop(iterator);
 												}
 											}
 										}
 									}
-								} catch (thrown27) {
-									unwound27 = true;
-									unwinding(thrown27, () => {
-										if (live12) {
+								} catch (thrown19) {
+									unwound19 = true;
+									unwinding(thrown19, () => {
+										if (live6) {
 											dropGlue3(mapped);
 										}
 									});
-									throw thrown27;
+									throw thrown19;
 								} finally {
-									if (!unwound27) {
-										if (live12) {
+									if (!unwound19) {
+										if (live6) {
 											dropGlue3(mapped);
 										}
 									}
 								}
 							}
-						} catch (thrown28) {
-							unwound28 = true;
-							unwinding(thrown28, () => {
-								if (live6) {
+						} catch (thrown20) {
+							unwound20 = true;
+							unwinding(thrown20, () => {
+								if (live5) {
 									Iter.drop(counted);
 								}
 							});
-							throw thrown28;
+							throw thrown20;
 						} finally {
-							if (!unwound28) {
-								if (live6) {
+							if (!unwound20) {
+								if (live5) {
 									Iter.drop(counted);
 								}
 							}
 						}
 					}
-				} catch (thrown29) {
-					unwound29 = true;
-					unwinding(thrown29, () => {
-						if (live5) {
+				} catch (thrown21) {
+					unwound21 = true;
+					unwinding(thrown21, () => {
+						if (live4) {
 							dropGlue3(middle);
 						}
 					});
-					throw thrown29;
+					throw thrown21;
 				} finally {
-					if (!unwound29) {
-						if (live5) {
+					if (!unwound21) {
+						if (live4) {
 							dropGlue3(middle);
 						}
 					}
 				}
 			}
-		} catch (thrown30) {
-			unwound30 = true;
-			unwinding(thrown30, () => {
-				if (live2) {
+		} catch (thrown22) {
+			unwound22 = true;
+			unwinding(thrown22, () => {
+				if (live) {
 					dropGlue3(kept);
 				}
 			});
-			throw thrown30;
+			throw thrown22;
 		} finally {
-			if (!unwound30) {
-				if (live2) {
+			if (!unwound22) {
+				if (live) {
 					dropGlue3(kept);
 				}
 			}
@@ -3341,7 +3029,7 @@ export function main(): undefined {
 }
 export function panicCaseLoopBody(): undefined {
 	const values: number[] = [1, 2] satisfies number[];
-	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_163895)) {
+	loop: for (const item of Iter.map(Range.new<number>(0, 3), pointed$[crate]_165082)) {
 		const tick: Tick = item;
 		{
 			let unwound = false;
@@ -3377,88 +3065,62 @@ export function panicCaseLoopBody(): undefined {
 	return;
 }
 export function panicCaseMapClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 4)), dropGlue0);
-	let s2!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): [number, Tick];
-	}["call"];
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s2 = (tick: Tick): [number, Tick] => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						if (tick[0] === 2) {
-							let v!: Arguments;
-							const args: [number] = [tick[0]] satisfies [number];
-							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-							v = Fmt.compose(["mapped ", ""], args2, [{
-								arg: 0,
-								fill: " ",
-								align: null,
-								sign: null,
-								alternate: false,
-								zeroPad: false,
-								width: null,
-								precision: null,
-								debugHex: null
-							}]);
-							return panicArguments(v, panicSite11);
-						}
-						const s: number = tick[0];
-						live = false;
-						return [s, tick] satisfies [number, Tick];
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								dropGlue0(tick);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								dropGlue0(tick);
-							}
-						}
+	const mapped: MapIter<Tick, [number, Tick]> = Iter.map(Vec.intoIter<Tick>(ticks(Range.new<number>(0, 4)), dropGlue0), (tick: Tick): [number, Tick] => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				if (tick[0] === 2) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["mapped ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					return panicArguments(v, panicSite11);
+				}
+				const s: number = tick[0];
+				live = false;
+				return [s, tick] satisfies [number, Tick];
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue0(tick);
 					}
-				}
-			};
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					Iter.drop(held);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue0(tick);
+					}
 				}
 			}
 		}
-	}
-	const mapped: MapIter<Tick, [number, Tick]> = Iter.map(held, s2);
-	let live3 = true;
+	});
+	let live2 = true;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
-			live3 = false;
+			live2 = false;
 			const iterator: MapIter<Tick, [number, Tick]> = mapped;
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					loop: for (const item of iterator) {
 						const item2: [number, Tick] = item;
 						let moved = false;
 						{
-							let unwound4 = false;
+							let unwound3 = false;
 							try {
 								moved = true;
 								let value!: number;
@@ -3466,7 +3128,7 @@ export function panicCaseMapClosure(): undefined {
 								const patternValue = item2;
 								true && (value = patternValue[0], true) && (tick2 = patternValue[1], true);
 								{
-									let unwound3 = false;
+									let unwound2 = false;
 									try {
 										let v2!: Arguments;
 										const args3: [number, number] = [tick2[0], value] satisfies [number, number];
@@ -3497,28 +3159,28 @@ export function panicCaseMapClosure(): undefined {
 											debugHex: null
 										}]);
 										print(v2);
-									} catch (thrown3) {
-										unwound3 = true;
-										unwinding(thrown3, () => {
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
 											dropGlue0(tick2);
 										});
-										throw thrown3;
+										throw thrown2;
 									} finally {
-										if (!unwound3) {
+										if (!unwound2) {
 											dropGlue0(tick2);
 										}
 									}
 								}
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
 									if (!moved) {
 										dropGlue0(item2[1]);
 									}
 								});
-								throw thrown4;
+								throw thrown3;
 							} finally {
-								if (!unwound4) {
+								if (!unwound3) {
 									if (!moved) {
 										dropGlue0(item2[1]);
 									}
@@ -3526,30 +3188,30 @@ export function panicCaseMapClosure(): undefined {
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						Iter.drop(iterator);
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						Iter.drop(iterator);
 					}
 				}
 			}
 			return;
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				if (live3) {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
 					Iter.drop(mapped);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
-				if (live3) {
+			if (!unwound5) {
+				if (live2) {
 					Iter.drop(mapped);
 				}
 			}
@@ -3557,60 +3219,34 @@ export function panicCaseMapClosure(): undefined {
 	}
 }
 export function panicCaseFilterClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (tick: Tick): boolean => {
-				let b: boolean = tick[0] !== 12;
-				let v!: Arguments;
-				if (!b) {
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["filtered ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite12);
-				}
-				return b;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
+	const iterator: FilterIter<Tick> = Iter.filter(Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0), (tick: Tick): boolean => {
+		let b: boolean = tick[0] !== 12;
+		let v!: Arguments;
+		if (!b) {
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["filtered ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite12);
 		}
-	}
-	const iterator: FilterIter<Tick> = Iter.filter(held, s, dropGlue0);
+		return b;
+	}, dropGlue0);
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			loop: for (const item of iterator) {
 				const item2: Tick = item;
 				{
-					let unwound2 = false;
+					let unwound = false;
 					try {
 						if (item2[0] === 0) {
 							let v2!: Arguments;
@@ -3645,27 +3281,27 @@ export function panicCaseFilterClosure(): undefined {
 							debugHex: null
 						}]);
 						print(v3);
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
 							dropGlue0(item2);
 						});
-						throw thrown2;
+						throw thrown;
 					} finally {
-						if (!unwound2) {
+						if (!unwound) {
 							dropGlue0(item2);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				Iter.drop(iterator);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				Iter.drop(iterator);
 			}
 		}
@@ -3674,60 +3310,34 @@ export function panicCaseFilterClosure(): undefined {
 	return;
 }
 export function panicCaseTakeWhileClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 24)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (tick: Tick): boolean => {
-				let b: boolean = tick[0] !== 21;
-				let v!: Arguments;
-				if (!b) {
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["take_while ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite13);
-				}
-				return b;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
+	const iterator: TakeWhileIter<Tick> = Iter.takeWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(20, 24)), dropGlue0), (tick: Tick): boolean => {
+		let b: boolean = tick[0] !== 21;
+		let v!: Arguments;
+		if (!b) {
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["take_while ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite13);
 		}
-	}
-	const iterator: TakeWhileIter<Tick> = Iter.takeWhile(held, s, dropGlue0);
+		return b;
+	}, dropGlue0);
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			loop: for (const item of iterator) {
 				const item2: Tick = item;
 				{
-					let unwound2 = false;
+					let unwound = false;
 					try {
 						if (item2[0] === 0) {
 							let v2!: Arguments;
@@ -3762,27 +3372,27 @@ export function panicCaseTakeWhileClosure(): undefined {
 							debugHex: null
 						}]);
 						print(v3);
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
 							dropGlue0(item2);
 						});
-						throw thrown2;
+						throw thrown;
 					} finally {
-						if (!unwound2) {
+						if (!unwound) {
 							dropGlue0(item2);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				Iter.drop(iterator);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				Iter.drop(iterator);
 			}
 		}
@@ -3791,60 +3401,34 @@ export function panicCaseTakeWhileClosure(): undefined {
 	return;
 }
 export function panicCaseSkipWhileClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(30, 34)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (tick: Tick): boolean => {
-				let b: boolean = tick[0] !== 31;
-				let v!: Arguments;
-				if (!b) {
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["skip_while ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite14);
-				}
-				return b;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
+	const iterator: SkipWhileIter<Tick> = Iter.skipWhile(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 34)), dropGlue0), (tick: Tick): boolean => {
+		let b: boolean = tick[0] !== 31;
+		let v!: Arguments;
+		if (!b) {
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["skip_while ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite14);
 		}
-	}
-	const iterator: SkipWhileIter<Tick> = Iter.skipWhile(held, s, dropGlue0);
+		return b;
+	}, dropGlue0);
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			loop: for (const item of iterator) {
 				const item2: Tick = item;
 				{
-					let unwound2 = false;
+					let unwound = false;
 					try {
 						if (item2[0] === 0) {
 							let v2!: Arguments;
@@ -3879,27 +3463,27 @@ export function panicCaseSkipWhileClosure(): undefined {
 							debugHex: null
 						}]);
 						print(v3);
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
 							dropGlue0(item2);
 						});
-						throw thrown2;
+						throw thrown;
 					} finally {
-						if (!unwound2) {
+						if (!unwound) {
 							dropGlue0(item2);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				Iter.drop(iterator);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				Iter.drop(iterator);
 			}
 		}
@@ -3908,58 +3492,32 @@ export function panicCaseSkipWhileClosure(): undefined {
 	return;
 }
 export function panicCaseInspectClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 44)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (tick: Tick): undefined => {
-				if (tick[0] === 41) {
-					let v!: Arguments;
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["inspected ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite15);
-				}
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
+	const iterator: InspectIter<Tick> = Iter.inspect(Vec.intoIter<Tick>(ticks(Range.new<number>(40, 44)), dropGlue0), (tick: Tick): undefined => {
+		if (tick[0] === 41) {
+			let v!: Arguments;
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["inspected ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite15);
 		}
-	}
-	const iterator: InspectIter<Tick> = Iter.inspect(held, s);
+	});
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			loop: for (const item of iterator) {
 				const item2: Tick = item;
 				{
-					let unwound2 = false;
+					let unwound = false;
 					try {
 						if (item2[0] === 0) {
 							let v2!: Arguments;
@@ -3994,27 +3552,27 @@ export function panicCaseInspectClosure(): undefined {
 							debugHex: null
 						}]);
 						print(v3);
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
 							dropGlue0(item2);
 						});
-						throw thrown2;
+						throw thrown;
 					} finally {
-						if (!unwound2) {
+						if (!unwound) {
 							dropGlue0(item2);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				Iter.drop(iterator);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				Iter.drop(iterator);
 			}
 		}
@@ -4101,130 +3659,78 @@ export function panicCaseFindClosure(): undefined {
 	}
 }
 export function panicCaseForEachClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (tick: Tick): undefined => {
-				{
-					let unwound = false;
-					try {
-						if (tick[0] === 61) {
-							let v!: Arguments;
-							const args: [number] = [tick[0]] satisfies [number];
-							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-							v = Fmt.compose(["visited ", ""], args2, [{
-								arg: 0,
-								fill: " ",
-								align: null,
-								sign: null,
-								alternate: false,
-								zeroPad: false,
-								width: null,
-								precision: null,
-								debugHex: null
-							}]);
-							return panicArguments(v, panicSite17);
-						}
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(tick);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(tick);
-						}
-					}
+	Iter.forEach(Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0), (tick: Tick): undefined => {
+		{
+			let unwound = false;
+			try {
+				if (tick[0] === 61) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["visited ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					return panicArguments(v, panicSite17);
 				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					Iter.drop(held);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(tick);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(tick);
 				}
 			}
 		}
-	}
-	Iter.forEach(held, s);
+	});
 	return;
 }
 export function panicCaseFoldClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
-	let s!: {
-		"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (total: number, tick: Tick): number => {
-				{
-					let unwound = false;
-					try {
-						if (tick[0] === 71) {
-							let v!: Arguments;
-							const args: [number] = [tick[0]] satisfies [number];
-							const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-							v = Fmt.compose(["folded ", ""], args2, [{
-								arg: 0,
-								fill: " ",
-								align: null,
-								sign: null,
-								alternate: false,
-								zeroPad: false,
-								width: null,
-								precision: null,
-								debugHex: null
-							}]);
-							return panicArguments(v, panicSite18);
-						}
-						return U8.add(total, tick[0], panicSite19);
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(tick);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(tick);
-						}
-					}
+	const total2: number = Iter.fold(Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0), 0, (total: number, tick: Tick): number => {
+		{
+			let unwound = false;
+			try {
+				if (tick[0] === 71) {
+					let v!: Arguments;
+					const args: [number] = [tick[0]] satisfies [number];
+					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["folded ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					return panicArguments(v, panicSite18);
 				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					Iter.drop(held);
+				return U8.add(total, tick[0], panicSite19);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(tick);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(tick);
 				}
 			}
 		}
-	}
-	const total2: number = Iter.fold(held, 0, s);
+	});
 	let v2!: Arguments;
 	const args3: [number] = [total2] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -4243,68 +3749,42 @@ export function panicCaseFoldClosure(): undefined {
 	return;
 }
 export function panicCaseMaxByClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 84)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-	}["call"];
-	let live = true;
+	const largest: OptionType<Tick> = Iter.maxBy(Vec.intoIter<Tick>(ticks(Range.new<number>(80, 84)), dropGlue0), (left: Tick, right: Tick): OrderingType => {
+		if (right[0] === 82) {
+			let v!: Arguments;
+			const args: [number, number] = [left[0], right[0]] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"compared ",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite20);
+		}
+		return U8.Ord.cmp(left[0], right[0]);
+	}, dropGlue0);
 	{
 		let unwound = false;
-		try {
-			s = (left: Tick, right: Tick): OrderingType => {
-				if (right[0] === 82) {
-					let v!: Arguments;
-					const args: [number, number] = [left[0], right[0]] satisfies [number, number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose([
-						"compared ",
-						" ",
-						""
-					], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}, {
-						arg: 1,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite20);
-				}
-				return U8.Ord.cmp(left[0], right[0]);
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
-		}
-	}
-	const largest: OptionType<Tick> = Iter.maxBy(held, s, dropGlue0);
-	{
-		let unwound2 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [boolean] = [Option.isSome(largest)] satisfies [boolean];
@@ -4322,68 +3802,42 @@ export function panicCaseMaxByClosure(): undefined {
 			}]);
 			print(v2);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				dropGlue9(largest);
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				dropGlue9(largest);
 			}
 		}
 	}
 }
 export function panicCaseMaxByKeyClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 94)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
+	const largest: OptionType<Tick> = Iter.maxByKey(Vec.intoIter<Tick>(ticks(Range.new<number>(90, 94)), dropGlue0), (tick: Tick): number => {
+		if (tick[0] === 92) {
+			let v!: Arguments;
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["keyed ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite21);
+		}
+		return tick[0];
+	}, U8.Ord, U8.PartialOrd, dropGlue0);
 	{
 		let unwound = false;
-		try {
-			s = (tick: Tick): number => {
-				if (tick[0] === 92) {
-					let v!: Arguments;
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["keyed ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite21);
-				}
-				return tick[0];
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
-		}
-	}
-	const largest: OptionType<Tick> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
-	{
-		let unwound2 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [boolean] = [Option.isSome(largest)] satisfies [boolean];
@@ -4401,68 +3855,42 @@ export function panicCaseMaxByKeyClosure(): undefined {
 			}]);
 			print(v2);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				dropGlue9(largest);
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				dropGlue9(largest);
 			}
 		}
 	}
 }
 export function panicCasePartitionClosure(): undefined {
-	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(100, 105)), dropGlue0);
-	let s!: {
-		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = (tick: Tick): boolean => {
-				if (tick[0] === 103) {
-					let v!: Arguments;
-					const args: [number] = [tick[0]] satisfies [number];
-					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
-					v = Fmt.compose(["partitioned ", ""], args2, [{
-						arg: 0,
-						fill: " ",
-						align: null,
-						sign: null,
-						alternate: false,
-						zeroPad: false,
-						width: null,
-						precision: null,
-						debugHex: null
-					}]);
-					return panicArguments(v, panicSite22);
-				}
-				return U8.rem(tick[0], 2, panicSite23) === 0;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					Iter.drop(held);
-				}
-			}
-		}
-	}
 	let low!: Tick[];
 	let high!: Tick[];
-	const patternValue = Iter.partition(held, s, dropGlue0, {
+	const patternValue = Iter.partition(Vec.intoIter<Tick>(ticks(Range.new<number>(100, 105)), dropGlue0), (tick: Tick): boolean => {
+		if (tick[0] === 103) {
+			let v!: Arguments;
+			const args: [number] = [tick[0]] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["partitioned ", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			return panicArguments(v, panicSite22);
+		}
+		return U8.rem(tick[0], 2, panicSite23) === 0;
+	}, dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -4474,7 +3902,7 @@ export function panicCasePartitionClosure(): undefined {
 	});
 	true && (low = patternValue[0], true) && (high = patternValue[1], true);
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			let v2!: Arguments;
 			const args3: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(low)), IntegerCrossing.wideHybrid(Vec.len(high))] satisfies [number | bigint, number | bigint];
@@ -4506,9 +3934,9 @@ export function panicCasePartitionClosure(): undefined {
 			}]);
 			print(v2);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				let failure!: unknown;
 				try {
 					dropGlue3(high);
@@ -4524,9 +3952,9 @@ export function panicCasePartitionClosure(): undefined {
 					throw continueUnwinding(failure);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				let failure!: unknown;
 				try {
 					dropGlue3(high);
@@ -4655,57 +4083,57 @@ export function panicCaseNextIfClosure(): undefined {
 		}
 	}
 }
-const pointed$[crate]_161574: {
+const pointed$[crate]_162761: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:161574", pointed$[crate]_161574);
-const pointed$[crate]_161640: {
+Island.registerValue("[crate]:162761", pointed$[crate]_162761);
+const pointed$[crate]_162827: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:161640", pointed$[crate]_161640);
-const pointed$[crate]_161782: {
+Island.registerValue("[crate]:162827", pointed$[crate]_162827);
+const pointed$[crate]_162969: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:161782", pointed$[crate]_161782);
-const pointed$[crate]_161829: {
+Island.registerValue("[crate]:162969", pointed$[crate]_162969);
+const pointed$[crate]_163016: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:161829", pointed$[crate]_161829);
-const pointed$[crate]_161930: {
+Island.registerValue("[crate]:163016", pointed$[crate]_163016);
+const pointed$[crate]_163117: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:161930", pointed$[crate]_161930);
-const pointed$[crate]_162050: {
+Island.registerValue("[crate]:163117", pointed$[crate]_163117);
+const pointed$[crate]_163237: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:162050", pointed$[crate]_162050);
-const pointed$[crate]_162121: {
+Island.registerValue("[crate]:163237", pointed$[crate]_163237);
+const pointed$[crate]_163308: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:162121", pointed$[crate]_162121);
-const pointed$[crate]_163608: {
+Island.registerValue("[crate]:163308", pointed$[crate]_163308);
+const pointed$[crate]_164795: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:163608", pointed$[crate]_163608);
-const pointed$[crate]_163895: {
+Island.registerValue("[crate]:164795", pointed$[crate]_164795);
+const pointed$[crate]_165082: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:163895", pointed$[crate]_163895);
+Island.registerValue("[crate]:165082", pointed$[crate]_165082);

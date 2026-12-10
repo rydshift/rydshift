@@ -1184,8 +1184,9 @@ export function optionValues(): undefined {
 			value: 1
 		}], Isize.Debug, Isize.Hash)
 	});
-	loop: for (const item of nested) {
-		const value2: OptionType<OptionType<number>> = item;
+	const len = nested.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value2: OptionType<OptionType<number>> = nested[i] as OptionType<OptionType<number>>;
 		let matched: boolean = false;
 		if (!matched && true && value2 === null) {
 			matched = true;
@@ -1543,7 +1544,7 @@ export function operators(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	loop: for (const item of [
+	const items: HashSetType<number, RandomStateType>[] = [
 		{ bitand: (left: HashSetType<number, RandomStateType>, right: HashSetType<number, RandomStateType>) => {
 			return Iter.collectHashSet(Iter.cloned(HashSet.intersection(left, right), I32.Clone), I32.Hash, {
 				...I32.PartialEq,
@@ -1604,8 +1605,10 @@ export function operators(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE);
 		} }.sub(hashLeft, hashRight)
-	] satisfies HashSetType<number, RandomStateType>[]) {
-		const result: HashSetType<number, RandomStateType> = item;
+	] satisfies HashSetType<number, RandomStateType>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const result: HashSetType<number, RandomStateType> = items[i] as HashSetType<number, RandomStateType>;
 		let values: number[] = Iter.collectVec(HashSet.iter(result), void 0, {
 			size: 4,
 			align: 4,

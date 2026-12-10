@@ -57,22 +57,12 @@ export type Ship = {
 export const Ship = {
 	comeAbout: function(self: Ship): undefined {
 		Vec.push(self.log, self.heading);
-		const place: Ship = self;
-		turnTwice(ref(() => {
-			return place.heading;
-		}, (value: Direction) => {
-			place.heading = value;
-		}));
+		turnTwice(fieldRef(self, "heading"));
 		return;
 	},
 	headingMut: function(self: Ship): Ref<Direction> {
 		let v!: Ref<Direction>;
-		const place: Ship = self;
-		v = ref(() => {
-			return place.heading;
-		}, (value: Direction) => {
-			place.heading = value;
-		});
+		v = fieldRef(self, "heading");
 		return v;
 	}
 };
@@ -118,8 +108,7 @@ export function swap(left: Ref<Direction>, right: Ref<Direction>): undefined {
 }
 export function turnIfNorth(direction: Ref<Direction>): boolean {
 	if (eq(direction.v, ("North" satisfies Direction) as Direction)) {
-		const value: Direction = ("South" satisfies Direction) as Direction;
-		direction.v = value;
+		direction.v = ("South" satisfies Direction) as Direction;
 		return true;
 	} else {
 		return false;
@@ -493,14 +482,8 @@ export function references(): undefined {
 		}) satisfies Direction[]
 	} satisfies Ship;
 	Ship.comeAbout(ship);
-	const place: Ship = ship;
-	turn(ref(() => {
-		return place.heading;
-	}, (value10: Direction) => {
-		place.heading = value10;
-	}));
-	const value11: Direction = ("North" satisfies Direction) as Direction;
-	Ship.headingMut(ship).v = value11;
+	turn(fieldRef(ship, "heading"));
+	Ship.headingMut(ship).v = ("North" satisfies Direction) as Direction;
 	turn(Ship.headingMut(ship));
 	let v11!: Arguments;
 	const args21: [Ship] = [ship] satisfies [Ship];
@@ -518,12 +501,7 @@ export function references(): undefined {
 	}]);
 	print(v11);
 	let pair: [Direction, number] = [("North" satisfies Direction) as Direction, 1] satisfies [Direction, number];
-	const place2: [Direction, number] = pair;
-	turn(ref(() => {
-		return place2[0];
-	}, (value12: Direction) => {
-		place2[0] = value12;
-	}));
+	turn(fieldRef(pair, 0));
 	let v12!: Arguments;
 	const args23: [[Direction, number]] = [pair] satisfies [[Direction, number]];
 	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Direction, number]>([impl0, I32.Debug]).fmt)] satisfies Argument[];
@@ -541,11 +519,10 @@ export function references(): undefined {
 	print(v12);
 	const reference: Ref<Direction> = ref(() => {
 		return direction;
-	}, (value13: Direction) => {
-		direction = value13;
+	}, (value10: Direction) => {
+		direction = value10;
 	});
-	const value14: Direction = ("West" satisfies Direction) as Direction;
-	reference.v = value14;
+	reference.v = ("West" satisfies Direction) as Direction;
 	turn(reference);
 	let v13!: Arguments;
 	const args25: [Direction] = [direction] satisfies [Direction];
@@ -660,11 +637,11 @@ export function clone4(self: Tracked): Tracked {
 	const result: ResultType<Point, number> = copy.outcome;
 	return {
 		last: copy2 === null ? null : function(): OptionType<Point> {
-			const copy3: Point = unwrapSome(copy2) as Point;
-			return some({
+			const copy3: Point = copy2 as Point;
+			return {
 				x: copy3.x,
 				y: copy3.y
-			} satisfies Point);
+			} satisfies Point;
 		}(),
 		outcome: result.ok ? function(): ResultType<Point, number> {
 			const copy4: Point = (result as {
@@ -686,11 +663,11 @@ export function copiedOption(): undefined {
 	} satisfies Point);
 	const copy: OptionType<Point> = first;
 	let second: OptionType<Point> = copy === null ? null : function(): OptionType<Point> {
-		const copy2: Point = unwrapSome(copy) as Point;
-		return some({
+		const copy2: Point = copy as Point;
+		return {
 			x: copy2.x,
 			y: copy2.y
-		} satisfies Point);
+		} satisfies Point;
 	}();
 	let point!: Point;
 	let patternValue: Ref<OptionType<Point>> = ref(() => {
@@ -786,11 +763,11 @@ export function copiedOption(): undefined {
 	print(v2);
 	const copy4: OptionType<Point> = first;
 	const s: OptionType<Point> = copy4 === null ? null : function(): OptionType<Point> {
-		const copy5: Point = unwrapSome(copy4) as Point;
-		return some({
+		const copy5: Point = copy4 as Point;
+		return {
 			x: copy5.x,
 			y: copy5.y
-		} satisfies Point);
+		} satisfies Point;
 	}();
 	const result2: ResultType<Point, number> = good;
 	const tracked: Tracked = {
@@ -812,11 +789,11 @@ export function copiedOption(): undefined {
 	const result3: ResultType<Point, number> = copy7.outcome;
 	let changed: Tracked = {
 		last: copy8 === null ? null : function(): OptionType<Point> {
-			const copy9: Point = unwrapSome(copy8) as Point;
-			return some({
+			const copy9: Point = copy8 as Point;
+			return {
 				x: copy9.x,
 				y: copy9.y
-			} satisfies Point);
+			} satisfies Point;
 		}(),
 		outcome: result3.ok ? function(): ResultType<Point, number> {
 			const copy10: Point = (result3 as {
@@ -831,22 +808,12 @@ export function copiedOption(): undefined {
 		}).error)
 	} satisfies Tracked;
 	let point3!: Point;
-	const place: Tracked = changed;
-	let patternValue3: OptionType<Point> = Option.asMut(ref(() => {
-		return place.last;
-	}, (value3: OptionType<Point>) => {
-		place.last = value3;
-	}), false);
+	let patternValue3: OptionType<Point> = Option.asMut(fieldRef(changed, "last"), false);
 	if (true && patternValue3 !== null && (point3 = patternValue3, true)) {
 		point3.y = 99;
 	}
 	let point4!: Point;
-	const place2: Tracked = changed;
-	let patternValue4: ResultType<Point, Ref<number>> = Result.asMut(ref(() => {
-		return place2.outcome;
-	}, (value4: ResultType<Point, number>) => {
-		place2.outcome = value4;
-	}), false, true);
+	let patternValue4: ResultType<Point, Ref<number>> = Result.asMut(fieldRef(changed, "outcome"), false, true);
 	if (true && patternValue4.ok && (point4 = patternValue4.value, true)) {
 		point4.x = 77;
 	}
@@ -886,19 +853,14 @@ export function copiedOption(): undefined {
 	const copy11: [OptionType<Point>, number] = pair;
 	const copy12: OptionType<Point> = copy11[0];
 	let pairCopy: [OptionType<Point>, number] = [copy12 === null ? null : function(): OptionType<Point> {
-		const copy13: Point = unwrapSome(copy12) as Point;
-		return some({
+		const copy13: Point = copy12 as Point;
+		return {
 			x: copy13.x,
 			y: copy13.y
-		} satisfies Point);
+		} satisfies Point;
 	}(), copy11[1]] as [OptionType<Point>, number];
 	let point5!: Point;
-	const place3: [OptionType<Point>, number] = pairCopy;
-	let patternValue5: Ref<OptionType<Point>> = ref(() => {
-		return place3[0];
-	}, (value5: OptionType<Point>) => {
-		place3[0] = value5;
-	});
+	let patternValue5: Ref<OptionType<Point>> = fieldRef(pairCopy, 0);
 	if (true && patternValue5.v !== null && (point5 = patternValue5.v, true)) {
 		point5.x = 50;
 	}
@@ -939,18 +901,18 @@ export function copiedOption(): undefined {
 	let nestedCopy: OptionType<OptionType<Point>> = copy14 === null ? null : function(): OptionType<OptionType<Point>> {
 		const copy15: OptionType<Point> = unwrapSome(copy14) as OptionType<Point>;
 		return some(copy15 === null ? null : function(): OptionType<Point> {
-			const copy16: Point = unwrapSome(copy15) as Point;
-			return some({
+			const copy16: Point = copy15 as Point;
+			return {
 				x: copy16.x,
 				y: copy16.y
-			} satisfies Point);
+			} satisfies Point;
 		}());
 	}();
 	let point6!: Point;
 	let patternValue6: Ref<OptionType<OptionType<Point>>> = ref(() => {
 		return nestedCopy;
-	}, (value6: OptionType<OptionType<Point>>) => {
-		nestedCopy = value6;
+	}, (value3: OptionType<OptionType<Point>>) => {
+		nestedCopy = value3;
 	});
 	if (true && patternValue6.v !== null && true && unwrapSome<OptionType<Point>>(patternValue6.v) !== null && (point6 = unwrapSome<Point>(unwrapSome<OptionType<Point>>(patternValue6.v)), true)) {
 		point6.x = 60;
@@ -1184,11 +1146,11 @@ export function clone5(self: Slot): Slot {
 		return {
 			tag: "Holding",
 			0: copy3 === null ? null : function(): OptionType<Point> {
-				const copy4: Point = unwrapSome(copy3) as Point;
-				return some({
+				const copy4: Point = copy3 as Point;
+				return {
 					x: copy4.x,
 					y: copy4.y
-				} satisfies Point);
+				} satisfies Point;
 			}()
 		} satisfies Slot;
 	}() : function(): Slot {
@@ -1334,11 +1296,11 @@ export function indexedCopies(): undefined {
 		return {
 			tag: "Holding",
 			0: copy3 === null ? null : function(): OptionType<Point> {
-				const copy4: Point = unwrapSome(copy3) as Point;
-				return some({
+				const copy4: Point = copy3 as Point;
+				return {
 					x: copy4.x,
 					y: copy4.y
-				} satisfies Point);
+				} satisfies Point;
 			}()
 		} satisfies Slot;
 	}() : function(): Slot {
@@ -1373,11 +1335,11 @@ export function indexedCopies(): undefined {
 		return {
 			tag: "Holding",
 			0: copy7 === null ? null : function(): OptionType<Point> {
-				const copy8: Point = unwrapSome(copy7) as Point;
-				return some({
+				const copy8: Point = copy7 as Point;
+				return {
 					x: copy8.x,
 					y: copy8.y
-				} satisfies Point);
+				} satisfies Point;
 			}()
 		} satisfies Slot;
 	}() : function(): Slot {
@@ -1543,7 +1505,7 @@ export function indexedCopies(): undefined {
 	let gridCopy: OptionType<bigint>[][] = grid.map((element: OptionType<bigint>[]): OptionType<bigint>[] => {
 		return element.slice();
 	});
-	Vec.indexMut(Vec.indexMut(gridCopy, IntegerCrossing.narrowHybrid(0), panicSite5).v, IntegerCrossing.narrowHybrid(0), panicSite5).v = null;
+	Vec.setIndex(Vec.index(gridCopy, IntegerCrossing.narrowHybrid(0), panicSite5), IntegerCrossing.narrowHybrid(0), null, panicSite5);
 	let v4!: Arguments;
 	const args7: [OptionType<undefined>, OptionType<undefined>, OptionType<bigint>[][], OptionType<bigint>[][]] = [
 		unitOption,
@@ -2049,7 +2011,7 @@ export function discriminants(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies OptionType<number>[]), pointed$[crate]_97455), Discriminant.Hash, {
+	] satisfies OptionType<number>[]), pointed$[crate]_98546), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2082,8 +2044,10 @@ export function discriminants(): undefined {
 		("Middle" satisfies Level) as Level,
 		("High" satisfies Level) as Level
 	] satisfies Level[];
-	loop: for (const item of levels.slice()) {
-		const level: Level = item;
+	const items: Level[] = levels.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const level: Level = items[i] as Level;
 		let v4!: Arguments;
 		const enum_: Level = level;
 		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
@@ -2229,12 +2193,14 @@ export function discriminants(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	loop2: for (const item2 of [
+	const items2: Signed[] = [
 		("Negative" satisfies Signed) as Signed,
 		("Next" satisfies Signed) as Signed,
 		("Big" satisfies Signed) as Signed
-	] satisfies Signed[]) {
-		const signed: Signed = item2;
+	] satisfies Signed[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const signed: Signed = items2[i2] as Signed;
 		let v7!: Arguments;
 		const enum_3: Signed = signed;
 		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
@@ -2308,8 +2274,10 @@ export function discriminants(): undefined {
 		]);
 		print(v7);
 	}
-	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
-		const wide: Wide = item3;
+	const items3: Wide[] = [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const wide: Wide = items3[i3] as Wide;
 		let v8!: Arguments;
 		const enum_6: Wide = wide;
 		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
@@ -2490,7 +2458,7 @@ export function discriminants(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_97846), Discriminant.Hash, {
+	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_98937), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2796,8 +2764,9 @@ export function tagField(): undefined {
 			}
 		], Isize.Debug, Isize.Hash)
 	});
-	loop: for (const item of events) {
-		const event: Event = item;
+	const len = events.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const event: Event = events[i] as Event;
 		let v!: Arguments;
 		const args: [RustStringType, Event] = [tagged(event), event] satisfies [RustStringType, Event];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], impl50.fmt)] satisfies Argument[];
@@ -2933,11 +2902,11 @@ export const impl23 = { clone: (value: Tracked): Tracked => {
 	const result: ResultType<Point, number> = copy2.outcome;
 	return {
 		last: copy3 === null ? null : function(): OptionType<Point> {
-			const copy4: Point = unwrapSome(copy3) as Point;
-			return some({
+			const copy4: Point = copy3 as Point;
+			return {
 				x: copy4.x,
 				y: copy4.y
-			} satisfies Point);
+			} satisfies Point;
 		}(),
 		outcome: result.ok ? function(): ResultType<Point, number> {
 			const copy5: Point = (result as {
@@ -2967,11 +2936,11 @@ export const impl27 = { clone: (value: Slot): Slot => {
 		return {
 			tag: "Holding",
 			0: copy8 === null ? null : function(): OptionType<Point> {
-				const copy9: Point = unwrapSome(copy8) as Point;
-				return some({
+				const copy9: Point = copy8 as Point;
+				return {
 					x: copy9.x,
 					y: copy9.y
-				} satisfies Point);
+				} satisfies Point;
 			}()
 		} satisfies Slot;
 	}() : function(): Slot {
@@ -3048,7 +3017,7 @@ export const impl51 = { clone: (arg0: Event, _at?: LocationType): Event => {
 export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-const pointed$[crate]_97455: {
+const pointed$[crate]_98546: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0: OptionType<number>): DiscriminantObject => {
 	return genericDiscriminant<OptionType<number>>(argument0, {
@@ -3074,11 +3043,11 @@ const pointed$[crate]_97455: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:97455", pointed$[crate]_97455);
-const pointed$[crate]_97846: {
+Island.registerValue("[crate]:98546", pointed$[crate]_98546);
+const pointed$[crate]_98937: {
 	"call"(arg0: Shape, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:97846", pointed$[crate]_97846);
+Island.registerValue("[crate]:98937", pointed$[crate]_98937);

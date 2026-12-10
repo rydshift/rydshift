@@ -58,15 +58,15 @@ export function picked(index: number | bigint): [number, number, number, number 
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies number[][];
-	const place: Ref<number> = Vec.indexMutUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2);
+	const place: Ref<number> = Vec.indexMutUnchecked(nested[IntegerCrossing.narrowHybrid(1)] as number[], 2);
 	place.v = U32.add(place.v, 10, panicSite3);
-	Vec.push(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index)), 6);
+	Vec.push(nested[IntegerCrossing.narrowHybrid(index)] as number[], 6);
 	const slice: number[] | SliceMut<number> = Vec.indexRange(array, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite4);
 	return [
-		Vec.indexUnchecked(array, IntegerCrossing.narrowHybrid(index)),
-		Vec.indexUnchecked(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(1)), 2),
+		array[IntegerCrossing.narrowHybrid(index)] as number,
+		Vec.indexUnchecked(nested[IntegerCrossing.narrowHybrid(1)] as number[], 2),
 		Vec.indexUnchecked(slice, IntegerCrossing.narrowHybrid(index)),
-		IntegerCrossing.wideHybrid(Vec.len(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index))))
+		IntegerCrossing.wideHybrid(Vec.len(nested[IntegerCrossing.narrowHybrid(index)] as number[]))
 	] satisfies [number, number, number, number | bigint];
 }
 export function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, string>, failed: ResultType<number, string>): [number, number, string, string, number, number] {

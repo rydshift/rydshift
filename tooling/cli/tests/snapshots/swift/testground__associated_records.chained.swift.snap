@@ -595,13 +595,11 @@ extension crate.associated_records {
                 do throws(RydshiftMirror.Panic) {
                     block: for number: Swift.UInt32 in numbers {
                         do {
-                            let called_closure_0: () -> Witness1._Associated260_Sequence = { () -> Witness1._Associated260_Sequence in
+                            let value: RydshiftMirror.RustResult<(), Witness1._Associated259_Error> = try Witness1._Associated260_SequenceBound0.element(RydshiftMirror.MutRef(get: { () -> Witness1._Associated260_Sequence in
                                 return sequence
-                            }
-                            let called_closure_1: (Witness1._Associated260_Sequence) -> () = { (written: Witness1._Associated260_Sequence) -> () in
+                            }, set: { (written: Witness1._Associated260_Sequence) -> () in
                                 sequence = written
-                            }
-                            let value: RydshiftMirror.RustResult<(), Witness1._Associated259_Error> = try Witness1._Associated260_SequenceBound0.element(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), number)
+                            }), number)
                             if !value.isOk {
                                 if RydshiftMirror.Live.holds(live_sequence) {
                                     live_sequence = false
@@ -626,21 +624,21 @@ extension crate.associated_records {
                     }
                     return result
                 } catch let panic {
-                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_sequence) {
                             try Witness1._drop_Associated260_Sequence(sequence)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
             } catch let panic_1 {
-                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_writer) {
                         try DropWriting.drop(writer)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
         }

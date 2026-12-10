@@ -104,6 +104,11 @@ export function fmt2<
 }, drop0?: (value: C) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Listed", ["items", "first"], [self.items, self.first], [dictionary1, Option.Debug(dictionary3)]);
 }
+export interface ShapedTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
+}
 export type ShapedRecord<
 	Self,
 	Associated0,
@@ -1415,16 +1420,7 @@ export const impl4 = {
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
 		readonly Bag_drop?: ((value: number[]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Square<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0),
-			Debug: impl2<V>(dictionary1)
-		};
+		return impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0);
 	}
 };

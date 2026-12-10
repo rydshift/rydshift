@@ -7,13 +7,11 @@ extension crate {
     public enum paths_text {
         public static func hashed<T, Witness1: RydshiftMirror.HashWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where Witness1.Value == T, DropT.Value == T {
             var hasher: RydshiftMirror.DefaultHasher = RydshiftMirror.DefaultHasher()
-            let called_closure_0: () -> RydshiftMirror.DefaultHasher = { () -> RydshiftMirror.DefaultHasher in
+            try Witness1.hash(value, RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DefaultHasher in
                 return hasher
-            }
-            let called_closure_1: (RydshiftMirror.DefaultHasher) -> () = { (written: RydshiftMirror.DefaultHasher) -> () in
+            }, set: { (written: RydshiftMirror.DefaultHasher) -> () in
                 hasher = written
-            }
-            try Witness1.hash(value, RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.DefaultHasher.Hasher.self)
+            }), RydshiftMirror.DefaultHasher.Hasher.self)
             return try RydshiftMirror.DefaultHasher.Hasher.finish(hasher)
         }
 
@@ -402,13 +400,11 @@ extension crate {
                                 if !(renamed.variant == 4) {
                                     break block_10
                                 }
-                                let called_closure_19: () -> RydshiftMirror.Vec<Swift.UInt8> = { () -> RydshiftMirror.Vec<Swift.UInt8> in
+                                let name_1: RydshiftMirror.MutRef<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<Swift.UInt8> in
                                     return renamed.normalValue
-                                }
-                                let called_closure_20: (RydshiftMirror.Vec<Swift.UInt8>) -> () = { (written: RydshiftMirror.Vec<Swift.UInt8>) -> () in
+                                }, set: { (written: RydshiftMirror.Vec<Swift.UInt8>) -> () in
                                     renamed.normalValue = written
-                                }
-                                let name_1: RydshiftMirror.MutRef<RydshiftMirror.Vec<Swift.UInt8>> = RydshiftMirror.MutRef(get: called_closure_19, set: called_closure_20)
+                                })
                                 do {
                                     let value_41: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("z"))
                                     let value_42 = name_1
@@ -421,15 +417,15 @@ extension crate {
                             var value_43: RydshiftMirror.Arguments
                             let args_24: (RydshiftMirror.PathComponent, RydshiftMirror.PathComponent) = (first, renamed)
                             let value_44: RydshiftMirror.PathComponent = args_24.0
-                            let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.PathComponent.Debug.fmt(value_44, formatter_18)
                             }
-                            let value_46: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_21)
+                            let value_46: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_19)
                             let value_45: RydshiftMirror.PathComponent = args_24.1
-                            let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.PathComponent.Debug.fmt(value_45, formatter_19)
                             }
-                            let args_25: Swift.Array<RydshiftMirror.Argument> = [value_46, RydshiftMirror.Argument(called_closure_22)]
+                            let args_25: Swift.Array<RydshiftMirror.Argument> = [value_46, RydshiftMirror.Argument(called_closure_20)]
                             value_43 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_25)
                             try RydshiftMirror.Io.print(value_43)
                         }
@@ -446,12 +442,12 @@ extension crate {
                     return
                 }
             } catch let panic_1 {
-                let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_components) {
                         try components.drop()
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_1, called_closure_23)
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_21)
                 throw panic_1
             }
         }

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, LocalKey, Island, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, AccessError, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Unwind, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, LocalKey, Island, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, fieldRef, Cell, RefCell, BorrowRef, BorrowRefMut, AccessError, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Unwind, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, LocalKeyType, AccessErrorType, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, RandomStateType, Remade, LocationType, PanicHookInfo } from "@rydshift/mirror";
 import { impl0, impl3, impl4, impl6, impl7, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -91,15 +91,12 @@ function dropGlue2(value: [HashMapType<number, Loud, RandomStateType>, HashSetTy
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue7(value: [number, Loud]): void {
-	dropGlue1(value[1]);
-}
-function dropGlue8(value: BTreeSetType<Loud>): void {
+function dropGlue7(value: BTreeSetType<Loud>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue1(element);
 	});
 }
-function dropGlue9(value: BTreeMapType<number, Loud>): void {
+function dropGlue8(value: BTreeMapType<number, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue1(entry[1]);
 	});
@@ -1529,12 +1526,7 @@ export function cellsSlicesText(): undefined {
 								let owned3 = true;
 								return Closure.remade(Closure.owning((pair2: Ref<[number, number]>): Ref<number> => {
 									let v9!: Ref<number>;
-									const place: [number, number] = pair2.v;
-									v9 = ref(() => {
-										return place[1];
-									}, (value2: number) => {
-										place[1] = value2;
-									});
+									v9 = fieldRef(pair2.v, 1);
 									return v9;
 								}, (): void => {
 									if (owned3) {
@@ -1630,8 +1622,8 @@ export function cellsSlicesText(): undefined {
 								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"]> => {
 								let owned4 = true;
-								return Closure.remade(Closure.owning((value3: number): OrderingType => {
-									return I32.Ord.cmp(value3, 5);
+								return Closure.remade(Closure.owning((value2: number): OrderingType => {
+									return I32.Ord.cmp(value2, 5);
 								}, (): void => {
 									if (owned4) {
 										dropGlue1(capture8);
@@ -1699,8 +1691,8 @@ export function cellsSlicesText(): undefined {
 								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned5 = true;
-								return Closure.remade(Closure.owning((value4: number): number => {
-									return value4;
+								return Closure.remade(Closure.owning((value3: number): number => {
+									return value3;
 								}, (): void => {
 									if (owned5) {
 										dropGlue1(capture10);
@@ -1828,10 +1820,7 @@ export function cellsSlicesText(): undefined {
 							}
 						}
 					}
-					const repeat: number = 0;
-					let filled: number[] = Array.from({ length: 3 }, () => {
-						return repeat;
-					});
+					let filled: number[] = Array<number>(3).fill(0);
 					let next: number = 0;
 					const slice: number[] = filled;
 					const s6: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
@@ -1985,8 +1974,8 @@ export function cellsSlicesText(): undefined {
 								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned8 = true;
-								return Closure.remade(Closure.owning((value5: number): number => {
-									return I32.add(value5, 1, panicSite20);
+								return Closure.remade(Closure.owning((value4: number): number => {
+									return I32.add(value4, 1, panicSite20);
 								}, (): void => {
 									if (owned8) {
 										dropGlue1(capture16);
@@ -2836,7 +2825,7 @@ export function room(): undefined {
 	}, HashMap.WIDE, { value: dropGlue1 });
 	let live = true;
 	{
-		let unwound16 = false;
+		let unwound9 = false;
 		try {
 			HashMap.reserve(map, 64, { value: dropGlue1 });
 			let set: HashSetType<Loud, RandomStateType> = HashSet.from([{ 0: "set element" } satisfies Loud] satisfies Loud[], impl3, {
@@ -2860,34 +2849,10 @@ export function room(): undefined {
 			}, HashMap.WIDE, dropGlue1);
 			let live2 = true;
 			{
-				let unwound15 = false;
+				let unwound8 = false;
 				try {
 					HashSet.reserve(set, 64, dropGlue1);
-					const held: Loud = { 0: "deque front" } satisfies Loud;
-					let s!: Loud;
-					let live3 = true;
-					{
-						let unwound = false;
-						try {
-							s = { 0: "deque back" } satisfies Loud;
-							live3 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live3) {
-									dropGlue1(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live3) {
-									dropGlue1(held);
-								}
-							}
-						}
-					}
-					let deque: VecDequeType<Loud> = VecDeque.from([held, s] satisfies Loud[], {
+					let deque: VecDequeType<Loud> = VecDeque.from([{ 0: "deque front" } satisfies Loud, { 0: "deque back" } satisfies Loud] satisfies Loud[], {
 						size: 16,
 						align: 8,
 						niche: {
@@ -2903,9 +2868,9 @@ export function room(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound14 = false;
+						let unwound7 = false;
 						try {
 							VecDeque.rotateLeft(deque, IntegerCrossing.narrowHybrid(1));
 							VecDeque.reserve(deque, 64, {
@@ -2940,31 +2905,7 @@ export function room(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							const held2: Loud = { 0: "heap low" } satisfies Loud;
-							let s2!: Loud;
-							let live5 = true;
-							{
-								let unwound2 = false;
-								try {
-									s2 = { 0: "heap high" } satisfies Loud;
-									live5 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live5) {
-											dropGlue1(held2);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live5) {
-											dropGlue1(held2);
-										}
-									}
-								}
-							}
-							let heap: BinaryHeapType<Loud> = BinaryHeap.from([held2, s2] satisfies Loud[], impl7, {
+							let heap: BinaryHeapType<Loud> = BinaryHeap.from([{ 0: "heap low" } satisfies Loud, { 0: "heap high" } satisfies Loud] satisfies Loud[], impl7, {
 								size: 16,
 								align: 8,
 								niche: {
@@ -2980,9 +2921,9 @@ export function room(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue1);
-							let live6 = true;
+							let live4 = true;
 							{
-								let unwound13 = false;
+								let unwound6 = false;
 								try {
 									BinaryHeap.reserve(heap, 64, {
 										size: 16,
@@ -3087,43 +3028,19 @@ export function room(): undefined {
 									]);
 									print(v);
 									live = false;
-									const s5: HashMapType<number, Loud, RandomStateType> = map;
+									const s3: HashMapType<number, Loud, RandomStateType> = map;
 									live2 = false;
-									const s4: HashSetType<Loud, RandomStateType> = set;
+									const s2: HashSetType<Loud, RandomStateType> = set;
+									live3 = false;
+									const s: VecDequeType<Loud> = deque;
 									live4 = false;
-									const s3: VecDequeType<Loud> = deque;
-									live6 = false;
 									dropGlue2([
-										s5,
-										s4,
 										s3,
+										s2,
+										s,
 										heap
 									] satisfies [HashMapType<number, Loud, RandomStateType>, HashSetType<Loud, RandomStateType>, VecDequeType<Loud>, BinaryHeapType<Loud>]);
-									const held3: [number, Loud] = [1, { 0: "tree first" } satisfies Loud] satisfies [number, Loud];
-									let s6!: [number, Loud];
-									let live7 = true;
-									{
-										let unwound3 = false;
-										try {
-											s6 = [1, { 0: "tree replacement" } satisfies Loud] satisfies [number, Loud];
-											live7 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live7) {
-													dropGlue7(held3);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live7) {
-													dropGlue7(held3);
-												}
-											}
-										}
-									}
-									const tree: BTreeMapType<number, Loud> = BTreeMap.from([held3, s6] satisfies [number, Loud][], I32.Ord, {
+									const tree: BTreeMapType<number, Loud> = BTreeMap.from([[1, { 0: "tree first" } satisfies Loud] satisfies [number, Loud], [1, { 0: "tree replacement" } satisfies Loud] satisfies [number, Loud]] satisfies [number, Loud][], I32.Ord, {
 										...I32.PartialEq,
 										isEq: true
 									}, {
@@ -3143,33 +3060,9 @@ export function room(): undefined {
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, { value: dropGlue1 });
 									{
-										let unwound12 = false;
+										let unwound5 = false;
 										try {
-											const held4: Loud = { 0: "tree set twice" } satisfies Loud;
-											let s7!: Loud;
-											let live8 = true;
-											{
-												let unwound4 = false;
-												try {
-													s7 = { 0: "tree set twice" } satisfies Loud;
-													live8 = false;
-												} catch (thrown4) {
-													unwound4 = true;
-													unwinding(thrown4, () => {
-														if (live8) {
-															dropGlue1(held4);
-														}
-													});
-													throw thrown4;
-												} finally {
-													if (!unwound4) {
-														if (live8) {
-															dropGlue1(held4);
-														}
-													}
-												}
-											}
-											const treeSet: BTreeSetType<Loud> = BTreeSet.from([held4, s7] satisfies Loud[], impl4, impl7, {
+											const treeSet: BTreeSetType<Loud> = BTreeSet.from([{ 0: "tree set twice" } satisfies Loud, { 0: "tree set twice" } satisfies Loud] satisfies Loud[], impl4, impl7, {
 												...impl6,
 												isEq: true
 											}, {
@@ -3189,33 +3082,9 @@ export function room(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}, dropGlue1);
 											{
-												let unwound11 = false;
+												let unwound4 = false;
 												try {
-													const held5: [number, Loud] = [1, { 0: "map first" } satisfies Loud] satisfies [number, Loud];
-													let s8!: [number, Loud];
-													let live9 = true;
-													{
-														let unwound5 = false;
-														try {
-															s8 = [1, { 0: "map replacement" } satisfies Loud] satisfies [number, Loud];
-															live9 = false;
-														} catch (thrown5) {
-															unwound5 = true;
-															unwinding(thrown5, () => {
-																if (live9) {
-																	dropGlue7(held5);
-																}
-															});
-															throw thrown5;
-														} finally {
-															if (!unwound5) {
-																if (live9) {
-																	dropGlue7(held5);
-																}
-															}
-														}
-													}
-													const map2: HashMapType<number, Loud, RandomStateType> = HashMap.from([held5, s8] satisfies [number, Loud][], I32.Hash, {
+													const map2: HashMapType<number, Loud, RandomStateType> = HashMap.from([[1, { 0: "map first" } satisfies Loud] satisfies [number, Loud], [1, { 0: "map replacement" } satisfies Loud] satisfies [number, Loud]] satisfies [number, Loud][], I32.Hash, {
 														...I32.PartialEq,
 														isEq: true
 													}, {
@@ -3235,33 +3104,9 @@ export function room(): undefined {
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}, HashMap.WIDE, { value: dropGlue1 });
 													{
-														let unwound10 = false;
+														let unwound3 = false;
 														try {
-															const held6: Loud = { 0: "hash set twice" } satisfies Loud;
-															let s9!: Loud;
-															let live10 = true;
-															{
-																let unwound6 = false;
-																try {
-																	s9 = { 0: "hash set twice" } satisfies Loud;
-																	live10 = false;
-																} catch (thrown6) {
-																	unwound6 = true;
-																	unwinding(thrown6, () => {
-																		if (live10) {
-																			dropGlue1(held6);
-																		}
-																	});
-																	throw thrown6;
-																} finally {
-																	if (!unwound6) {
-																		if (live10) {
-																			dropGlue1(held6);
-																		}
-																	}
-																}
-															}
-															const hashSet: HashSetType<Loud, RandomStateType> = HashSet.from([held6, s9] satisfies Loud[], impl3, {
+															const hashSet: HashSetType<Loud, RandomStateType> = HashSet.from([{ 0: "hash set twice" } satisfies Loud, { 0: "hash set twice" } satisfies Loud] satisfies Loud[], impl3, {
 																...impl6,
 																isEq: true
 															}, {
@@ -3281,33 +3126,9 @@ export function room(): undefined {
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}, HashMap.WIDE, dropGlue1);
 															{
-																let unwound9 = false;
+																let unwound2 = false;
 																try {
-																	const held7: Loud = { 0: "from heap a" } satisfies Loud;
-																	let s10!: Loud;
-																	let live11 = true;
-																	{
-																		let unwound7 = false;
-																		try {
-																			s10 = { 0: "from heap b" } satisfies Loud;
-																			live11 = false;
-																		} catch (thrown7) {
-																			unwound7 = true;
-																			unwinding(thrown7, () => {
-																				if (live11) {
-																					dropGlue1(held7);
-																				}
-																			});
-																			throw thrown7;
-																		} finally {
-																			if (!unwound7) {
-																				if (live11) {
-																					dropGlue1(held7);
-																				}
-																			}
-																		}
-																	}
-																	const heap2: BinaryHeapType<Loud> = BinaryHeap.from([held7, s10] satisfies Loud[], impl7, {
+																	const heap2: BinaryHeapType<Loud> = BinaryHeap.from([{ 0: "from heap a" } satisfies Loud, { 0: "from heap b" } satisfies Loud] satisfies Loud[], impl7, {
 																		size: 16,
 																		align: 8,
 																		niche: {
@@ -3324,7 +3145,7 @@ export function room(): undefined {
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}, dropGlue1);
 																	{
-																		let unwound8 = false;
+																		let unwound = false;
 																		try {
 																			let v2!: Arguments;
 																			const args3: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
@@ -3407,124 +3228,124 @@ export function room(): undefined {
 																			]);
 																			print(v2);
 																			return;
-																		} catch (thrown8) {
-																			unwound8 = true;
-																			unwinding(thrown8, () => {
+																		} catch (thrown) {
+																			unwound = true;
+																			unwinding(thrown, () => {
 																				dropGlue6(heap2);
 																			});
-																			throw thrown8;
+																			throw thrown;
 																		} finally {
-																			if (!unwound8) {
+																			if (!unwound) {
 																				dropGlue6(heap2);
 																			}
 																		}
 																	}
-																} catch (thrown9) {
-																	unwound9 = true;
-																	unwinding(thrown9, () => {
+																} catch (thrown2) {
+																	unwound2 = true;
+																	unwinding(thrown2, () => {
 																		dropGlue4(hashSet);
 																	});
-																	throw thrown9;
+																	throw thrown2;
 																} finally {
-																	if (!unwound9) {
+																	if (!unwound2) {
 																		dropGlue4(hashSet);
 																	}
 																}
 															}
-														} catch (thrown10) {
-															unwound10 = true;
-															unwinding(thrown10, () => {
+														} catch (thrown3) {
+															unwound3 = true;
+															unwinding(thrown3, () => {
 																dropGlue3(map2);
 															});
-															throw thrown10;
+															throw thrown3;
 														} finally {
-															if (!unwound10) {
+															if (!unwound3) {
 																dropGlue3(map2);
 															}
 														}
 													}
-												} catch (thrown11) {
-													unwound11 = true;
-													unwinding(thrown11, () => {
-														dropGlue8(treeSet);
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														dropGlue7(treeSet);
 													});
-													throw thrown11;
+													throw thrown4;
 												} finally {
-													if (!unwound11) {
-														dropGlue8(treeSet);
+													if (!unwound4) {
+														dropGlue7(treeSet);
 													}
 												}
 											}
-										} catch (thrown12) {
-											unwound12 = true;
-											unwinding(thrown12, () => {
-												dropGlue9(tree);
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
+												dropGlue8(tree);
 											});
-											throw thrown12;
+											throw thrown5;
 										} finally {
-											if (!unwound12) {
-												dropGlue9(tree);
+											if (!unwound5) {
+												dropGlue8(tree);
 											}
 										}
 									}
-								} catch (thrown13) {
-									unwound13 = true;
-									unwinding(thrown13, () => {
-										if (live6) {
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live4) {
 											dropGlue6(heap);
 										}
 									});
-									throw thrown13;
+									throw thrown6;
 								} finally {
-									if (!unwound13) {
-										if (live6) {
+									if (!unwound6) {
+										if (live4) {
 											dropGlue6(heap);
 										}
 									}
 								}
 							}
-						} catch (thrown14) {
-							unwound14 = true;
-							unwinding(thrown14, () => {
-								if (live4) {
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live3) {
 									dropGlue5(deque);
 								}
 							});
-							throw thrown14;
+							throw thrown7;
 						} finally {
-							if (!unwound14) {
-								if (live4) {
+							if (!unwound7) {
+								if (live3) {
 									dropGlue5(deque);
 								}
 							}
 						}
 					}
-				} catch (thrown15) {
-					unwound15 = true;
-					unwinding(thrown15, () => {
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
 						if (live2) {
 							dropGlue4(set);
 						}
 					});
-					throw thrown15;
+					throw thrown8;
 				} finally {
-					if (!unwound15) {
+					if (!unwound8) {
 						if (live2) {
 							dropGlue4(set);
 						}
 					}
 				}
 			}
-		} catch (thrown16) {
-			unwound16 = true;
-			unwinding(thrown16, () => {
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
 				if (live) {
 					dropGlue3(map);
 				}
 			});
-			throw thrown16;
+			throw thrown9;
 		} finally {
-			if (!unwound16) {
+			if (!unwound9) {
 				if (live) {
 					dropGlue3(map);
 				}
@@ -4044,5 +3865,5 @@ export function panicCaseDequeRetain(): undefined {
 	}
 	return;
 }
-Island.registerValue("[crate]:8239", HELD());
-Island.registerValue("[crate]:8240", COUNT());
+Island.registerValue("[crate]:8565", HELD());
+Island.registerValue("[crate]:8566", COUNT());

@@ -86,7 +86,7 @@ function dropGlue7(value: DynType<{
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_85975(by);
+	return closureOf$[crate]_86897(by);
 }
 export type Shelf<F> = {
 	label: number;
@@ -2618,19 +2618,19 @@ export function impl1<F extends {
 	};
 	return record2;
 }
-const closureOf$[crate]_85975 = (by2: number): {
+const closureOf$[crate]_86897 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:85975", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:86897", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:85975", Island.of<[number]>({
+Island.registerClosure("[crate]:86897", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_85975);
+}), closureOf$[crate]_86897);

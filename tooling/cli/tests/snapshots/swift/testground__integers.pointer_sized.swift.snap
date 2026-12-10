@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -72,19 +72,19 @@ extension crate.integers {
             do {
                 let value_11 = try RydshiftMirror.Integer<Swift.UInt>.sub(safe, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/integers/pointer_sized.rs", line: (24 as Swift.UInt32), column: (18 as Swift.UInt32)))
                 let value_12 = try RydshiftMirror.Integer<Swift.UInt>.add(safe, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/integers/pointer_sized.rs", line: (24 as Swift.UInt32), column: (30 as Swift.UInt32)))
-                var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value_11, value_12)
-                block_1: while let value_13: Swift.UInt = next {
-                    next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(value_13, value_12)
-                    do {
-                        var value_14: RydshiftMirror.Arguments
-                        let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(value_13)
-                        let value_15: Swift.UInt = args_4._0
-                        let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_15, formatter_5)
+                if value_11 < value_12 {
+                    block_1: for value_13: Swift.UInt in value_11 ..< value_12 {
+                        do {
+                            var value_14: RydshiftMirror.Arguments
+                            let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(value_13)
+                            let value_15: Swift.UInt = args_4._0
+                            let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_15, formatter_5)
+                            }
+                            let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                            value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ")], args_5)
+                            try RydshiftMirror.Io.print(value_14)
                         }
-                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
-                        value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" ")], args_5)
-                        try RydshiftMirror.Io.print(value_14)
                     }
                 }
             }

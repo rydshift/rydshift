@@ -940,7 +940,7 @@ export function main(): undefined {
 						Debug: impl3,
 						Display: impl5,
 						[Dyn.DROP_GLUE]: dropGlue0,
-						[Dyn.COPY_KEY]: "[crate]:25062"
+						[Dyn.COPY_KEY]: "[crate]:25055"
 					}
 				};
 			} }.from(Loud.make("program")));
@@ -1021,7 +1021,7 @@ export function main(): undefined {
 								Debug: impl3,
 								Display: impl5,
 								[Dyn.DROP_GLUE]: dropGlue0,
-								[Dyn.COPY_KEY]: "[crate]:25144"
+								[Dyn.COPY_KEY]: "[crate]:25137"
 							}
 						};
 					} }.from(Loud.make("changed")));
@@ -1060,7 +1060,7 @@ export function main(): undefined {
 										Debug: impl3,
 										Display: impl5,
 										[Dyn.DROP_GLUE]: dropGlue0,
-										[Dyn.COPY_KEY]: "[crate]:25161"
+										[Dyn.COPY_KEY]: "[crate]:25154"
 									}
 								};
 							} }.from(Loud.make("round trip"))));
@@ -1638,7 +1638,7 @@ export function main(): undefined {
 																const object_: DynType<ErrorVtable> = payload;
 																const identity = "[identity]";
 																return Dyn.holdsError<Wrapped>(object_.data, object_.layout, identity) ? some(object_.data) : null;
-															}), pointed$[crate]_25570)] satisfies [OptionType<string>];
+															}), pointed$[crate]_25563)] satisfies [OptionType<string>];
 															const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 															v18 = Fmt.compose(["", "\n"], args36, [{
 																arg: 0,
@@ -1699,7 +1699,7 @@ export function main(): undefined {
 																				Debug: impl3,
 																				Display: impl5,
 																				[Dyn.DROP_GLUE]: dropGlue0,
-																				[Dyn.COPY_KEY]: "[crate]:25629"
+																				[Dyn.COPY_KEY]: "[crate]:25622"
 																			}
 																		};
 																	} }.from(Loud.make("journaled"))));
@@ -1735,7 +1735,7 @@ export function main(): undefined {
 																				Debug: impl3,
 																				Display: impl5,
 																				[Dyn.DROP_GLUE]: dropGlue0,
-																				[Dyn.COPY_KEY]: "[crate]:25650"
+																				[Dyn.COPY_KEY]: "[crate]:25643"
 																			}
 																		};
 																	} }.from(Loud.make("the program's"))));
@@ -1939,7 +1939,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25062", Island.of<Loud>({
+Island.registerObject("[crate]:25055", Island.of<Loud>({
 	encode: (writer, value) => {
 		Island.string.encode(writer, value.name);
 		Island.of<Cause>({
@@ -1968,7 +1968,7 @@ Island.registerObject("[crate]:25062", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25062"
+		[Dyn.COPY_KEY]: "[crate]:25055"
 	};
 }, {
 	size: 24,
@@ -1986,7 +1986,7 @@ Island.registerObject("[crate]:25062", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25144", Island.of<Loud>({
+Island.registerObject("[crate]:25137", Island.of<Loud>({
 	encode: (writer4, value4) => {
 		Island.string.encode(writer4, value4.name);
 		Island.of<Cause>({
@@ -2015,7 +2015,7 @@ Island.registerObject("[crate]:25144", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25144"
+		[Dyn.COPY_KEY]: "[crate]:25137"
 	};
 }, {
 	size: 24,
@@ -2033,7 +2033,7 @@ Island.registerObject("[crate]:25144", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25161", Island.of<Loud>({
+Island.registerObject("[crate]:25154", Island.of<Loud>({
 	encode: (writer7, value8) => {
 		Island.string.encode(writer7, value8.name);
 		Island.of<Cause>({
@@ -2062,7 +2062,7 @@ Island.registerObject("[crate]:25161", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25161"
+		[Dyn.COPY_KEY]: "[crate]:25154"
 	};
 }, {
 	size: 24,
@@ -2080,13 +2080,13 @@ Island.registerObject("[crate]:25161", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_25570: {
+const pointed$[crate]_25563: {
 	"call"(arg0: Wrapped, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: Wrapped): string => {
 	return Fmt.display(argument0_, impl9.fmt);
 };
-Island.registerValue("[crate]:25570", pointed$[crate]_25570);
-Island.registerObject("[crate]:25629", Island.of<Loud>({
+Island.registerValue("[crate]:25563", pointed$[crate]_25563);
+Island.registerObject("[crate]:25622", Island.of<Loud>({
 	encode: (writer10, value11) => {
 		Island.string.encode(writer10, value11.name);
 		Island.of<Cause>({
@@ -2115,7 +2115,7 @@ Island.registerObject("[crate]:25629", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25629"
+		[Dyn.COPY_KEY]: "[crate]:25622"
 	};
 }, {
 	size: 24,
@@ -2133,7 +2133,7 @@ Island.registerObject("[crate]:25629", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25650", Island.of<Loud>({
+Island.registerObject("[crate]:25643", Island.of<Loud>({
 	encode: (writer13, value14) => {
 		Island.string.encode(writer13, value14.name);
 		Island.of<Cause>({
@@ -2162,7 +2162,7 @@ Island.registerObject("[crate]:25650", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25650"
+		[Dyn.COPY_KEY]: "[crate]:25643"
 	};
 }, {
 	size: 24,
@@ -2180,7 +2180,7 @@ Island.registerObject("[crate]:25650", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43047", Island.of<Cause>({
+Island.registerObject("[crate]:43040", Island.of<Cause>({
 	encode: (writer16, value17) => {},
 	decode: (reader16) => {
 		return {};
@@ -2192,7 +2192,7 @@ Island.registerObject("[crate]:43047", Island.of<Cause>({
 		Error: vt11,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:43047"
+		[Dyn.COPY_KEY]: "[crate]:43040"
 	};
 }, {
 	size: 0,
@@ -2211,7 +2211,7 @@ Island.registerPayload("[identity]", islandCodec0, () => {
 		Error: vt12,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:43047"
+		[Dyn.COPY_KEY]: "[crate]:43040"
 	};
 }, {
 	size: 0,
@@ -2223,7 +2223,7 @@ Island.registerPayload("[identity]", islandCodec0, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43048", Island.of<Loud>({
+Island.registerObject("[crate]:43041", Island.of<Loud>({
 	encode: (writer18, value19) => {
 		Island.string.encode(writer18, value19.name);
 		Island.of<Cause>({
@@ -2252,7 +2252,7 @@ Island.registerObject("[crate]:43048", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:43048"
+		[Dyn.COPY_KEY]: "[crate]:43041"
 	};
 }, {
 	size: 24,
@@ -2278,7 +2278,7 @@ Island.registerPayload("[identity]", islandCodec1, () => {
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:43048"
+		[Dyn.COPY_KEY]: "[crate]:43041"
 	};
 }, {
 	size: 24,
@@ -2296,7 +2296,7 @@ Island.registerPayload("[identity]", islandCodec1, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43049", Island.of<Wrapped>({
+Island.registerObject("[crate]:43042", Island.of<Wrapped>({
 	encode: (writer22, value23) => {
 		if (value23.tag === "Io") {
 			Island.writeVariant(writer22, 0);
@@ -2407,7 +2407,7 @@ Island.registerObject("[crate]:43049", Island.of<Wrapped>({
 		Debug: impl8,
 		Display: impl9,
 		[Dyn.DROP_GLUE]: dropGlue5,
-		[Dyn.COPY_KEY]: "[crate]:43049"
+		[Dyn.COPY_KEY]: "[crate]:43042"
 	};
 }, {
 	size: 24,
@@ -2462,7 +2462,7 @@ Island.registerPayload("[identity]", Island.of<Wrapped>({
 		Debug: impl8,
 		Display: impl9,
 		[Dyn.DROP_GLUE]: dropGlue5,
-		[Dyn.COPY_KEY]: "[crate]:43049"
+		[Dyn.COPY_KEY]: "[crate]:43042"
 	};
 }, {
 	size: 24,

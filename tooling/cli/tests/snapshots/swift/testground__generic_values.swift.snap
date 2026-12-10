@@ -34,8 +34,8 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
-                let result: T = try operand!.expect(RydshiftMirror.Str("a value"), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (18 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let operand: Swift.Optional<T> = value
+                let result: T = try operand.expect(RydshiftMirror.Str("a value"), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (18 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -62,9 +62,9 @@ extension crate {
                 var live_fallback: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
+                    let operand: Swift.Optional<T> = value
                     live_fallback = false
-                    let value_1 = operand!
+                    let value_1 = operand
                     let value_2 = fallback
                     if case .`some` = value_1 {
                         try DropT.drop(value_2)
@@ -107,12 +107,12 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
+                let operand: Swift.Optional<T> = value
                 let fallback_1: T = fallback
                 let value_1 = { () throws(RydshiftMirror.Panic) -> T in
                     return try Witness1.clone(fallback_1, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (26 as Swift.UInt32), column: (38 as Swift.UInt32)))
                 }
-                let result: T = try operand!.unwrapOrElse(value_1)
+                let result: T = try operand.unwrapOrElse(value_1)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -314,7 +314,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<Swift.Optional<T>>> = .`some`(value)
+                let operand: Swift.Optional<Swift.Optional<T>> = value
                 let called_closure_0: (Swift.Optional<T>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (inner: Swift.Optional<T>) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     var live_inner: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -338,7 +338,7 @@ extension crate {
                         throw panic
                     }
                 }
-                let result_1: Swift.Bool = try operand!.isSomeAnd(called_closure_0)
+                let result_1: Swift.Bool = try operand.isSomeAnd(called_closure_0)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -426,9 +426,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<Swift.Optional<Left>> = .`some`(left)
+                    let operand: Swift.Optional<Left> = left
                     live_right = false
-                    let value = operand!
+                    let value = operand
                     let value_1 = right
                     if case .none = value_1 {
                         if case .`some`(let payload) = value {
@@ -482,8 +482,8 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
-                let result: RydshiftMirror.RustResult<T, RydshiftMirror.RustString> = operand!.okOr(RydshiftMirror.RustString(message))
+                let operand: Swift.Optional<T> = value
+                let result: RydshiftMirror.RustResult<T, RydshiftMirror.RustString> = operand.okOr(RydshiftMirror.RustString(message))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -508,7 +508,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Vec<T>>> = .`some`(value)
+                let operand: Swift.Optional<RydshiftMirror.Vec<T>> = value
                 let value_1: Swift.UInt = fallback
                 let called_closure_0: (RydshiftMirror.Vec<T>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (items: RydshiftMirror.Vec<T>) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var live_items: Swift.Bool = true
@@ -535,7 +535,7 @@ extension crate {
                         throw panic
                     }
                 }
-                let result_1: Swift.UInt = try operand!.mapOr(value_1, called_closure_0)
+                let result_1: Swift.UInt = try operand.mapOr(value_1, called_closure_0)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -1348,7 +1348,7 @@ extension crate {
                 let provided: RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt32>
                 if Witness2.owns(.map) {
                     live_bytes = false
-                    let operand_1: Swift.Optional<T0> = .`some`(bytes)
+                    let operand_1: T0 = bytes
                     let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument0_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                         return Swift.UInt32(argument0_1)
                     }
@@ -1358,17 +1358,17 @@ extension crate {
                             return try adapted.call(argument)
                         }
                     }
-                    provided = try Witness2.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (264 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                    provided = try Witness2.map(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/generic_values.rs", line: (264 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 } else {
                     live_bytes = false
-                    let operand: Swift.Optional<T0> = .`some`(bytes)
+                    let operand: T0 = bytes
                     let called_closure_2: (T0) throws(RydshiftMirror.Panic) -> () = { (dropped: T0) throws(RydshiftMirror.Panic) -> () in
                         try DropT0.drop(dropped)
                     }
                     let called_closure_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument0: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                         return Swift.UInt32(argument0)
                     }
-                    provided = RydshiftMirror.SteppedOwning<Witness2>(operand!, called_closure_2).map(called_closure_3)
+                    provided = RydshiftMirror.SteppedOwning<Witness2>(operand, called_closure_2).map(called_closure_3)
                 }
                 let value_1 = provided
                 let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
@@ -2487,7 +2487,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
+                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
             }
         }
 
@@ -2539,7 +2539,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5561238527668495529, high: 7583637157737841130)
+                return RydshiftMirror.TypeId(low: 5379638852267249468, high: 3548307025052382214)
             }
         }
 
@@ -2591,7 +2591,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1459981442283065228, high: 13087902745308606232)
+                return RydshiftMirror.TypeId(low: 12299083372597666981, high: 17689310193527482593)
             }
         }
     }

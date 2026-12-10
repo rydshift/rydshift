@@ -345,54 +345,24 @@ export function folded<I>(iterator: I, dictionary1: {
 }, drop0?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = iterator;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (sum: number, item: number): number => {
-						return U32.add(U32.mul(sum, 10, panicSite2), item, panicSite2);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.fold(Iter.fromRecordHybrid(held, dictionary1, drop0), 0, s);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.fold(Iter.fromRecordHybrid(iterator, dictionary1, drop0), 0, (sum: number, item: number): number => {
+				return U32.add(U32.mul(sum, 10, panicSite2), item, panicSite2);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
@@ -426,54 +396,24 @@ export function saturated<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (sum: number, value: number): number => {
-						return U32.saturatingAdd(U32.saturatingMul(sum, 1e3), value);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.fold(Iter.fromRecordHybrid(held, dictionary1, drop0), 0, s);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.fold(Iter.fromRecordHybrid(items, dictionary1, drop0), 0, (sum: number, value: number): number => {
+				return U32.saturatingAdd(U32.saturatingMul(sum, 1e3), value);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1535,7 +1475,7 @@ export function loops(): undefined {
 	}
 	let boxedSlice2: number[] = boxedSlice;
 	const viewed: number[] | SliceMut<number> = boxedSlice2;
-	Vec.indexMut(viewed, IntegerCrossing.narrowHybrid(0), panicSite9).v = 40;
+	Vec.setIndex(viewed, IntegerCrossing.narrowHybrid(0), 40, panicSite9);
 	loop3: for (const item3 of boxedSlice2) {
 		const value3: number = item3;
 		let v2!: Arguments;
@@ -2369,7 +2309,7 @@ export function multiplied<
 }
 export function witnesses(): undefined {
 	let v!: Arguments;
-	const held: OptionType<Loud> = first(some({ 0: "option" } satisfies Loud), {
+	const args: [OptionType<string>, OptionType<string>] = [Option.map(first(some({ 0: "option" } satisfies Loud), {
 		intoIter: (value: OptionType<Loud>) => {
 			return Option.intoIter<Loud>(value, dropGlue4);
 		},
@@ -2392,75 +2332,24 @@ export function witnesses(): undefined {
 			Iter.drop(value);
 		},
 		Item_drop: dropGlue4
-	}, dropGlue5);
-	let s!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (value: Loud): string => {
-				{
-					let unwound = false;
-					try {
-						return value[0];
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue4(value);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue4(value);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue5(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue5(held);
+	}, dropGlue5), (value: Loud): string => {
+		{
+			let unwound = false;
+			try {
+				return value[0];
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue4(value);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue4(value);
 				}
 			}
 		}
-	}
-	const s4: OptionType<string> = Option.map(held, s);
-	const held2: Loud = { 0: "front" } satisfies Loud;
-	let s2!: Loud;
-	let live2 = true;
-	{
-		let unwound3 = false;
-		try {
-			s2 = { 0: "back" } satisfies Loud;
-			live2 = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live2) {
-					dropGlue4(held2);
-				}
-			});
-			throw thrown3;
-		} finally {
-			if (!unwound3) {
-				if (live2) {
-					dropGlue4(held2);
-				}
-			}
-		}
-	}
-	const held3: OptionType<Loud> = first(VecDeque.from([held2, s2] satisfies Loud[], {
+	}), Option.map(first(VecDeque.from([{ 0: "front" } satisfies Loud, { 0: "back" } satisfies Loud] satisfies Loud[], {
 		size: 16,
 		align: 8,
 		niche: {
@@ -2498,50 +2387,24 @@ export function witnesses(): undefined {
 			Iter.drop(value);
 		},
 		Item_drop: dropGlue4
-	}, dropGlue6);
-	let s3!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
-	}["call"];
-	let live3 = true;
-	{
-		let unwound5 = false;
-		try {
-			s3 = (value2: Loud): string => {
-				{
-					let unwound4 = false;
-					try {
-						return value2[0];
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							dropGlue4(value2);
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							dropGlue4(value2);
-						}
-					}
-				}
-			};
-			live3 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live3) {
-					dropGlue5(held3);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live3) {
-					dropGlue5(held3);
+	}, dropGlue6), (value2: Loud): string => {
+		{
+			let unwound2 = false;
+			try {
+				return value2[0];
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					dropGlue4(value2);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					dropGlue4(value2);
 				}
 			}
 		}
-	}
-	const args: [OptionType<string>, OptionType<string>] = [s4, Option.map(held3, s3)] satisfies [OptionType<string>, OptionType<string>];
+	})] satisfies [OptionType<string>, OptionType<string>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"first ",
@@ -2858,9 +2721,9 @@ export function witnesses(): undefined {
 		});
 	} }, dropGlue4, dropGlue7);
 	{
-		let unwound8 = false;
+		let unwound5 = false;
 		try {
-			const held4: Loud[] = Vec.made(Vec.new(), {
+			const held: Loud[] = Vec.made(Vec.new(), {
 				size: 16,
 				align: 8,
 				niche: {
@@ -2876,12 +2739,12 @@ export function witnesses(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies Loud[];
-			let s5!: Loud[];
-			let live4 = true;
+			let s!: Loud[];
+			let live = true;
 			{
-				let unwound6 = false;
+				let unwound3 = false;
 				try {
-					s5 = Vec.made([{ 0: "extended" } satisfies Loud] satisfies Loud[], {
+					s = Vec.made([{ 0: "extended" } satisfies Loud] satisfies Loud[], {
 						size: 16,
 						align: 8,
 						niche: {
@@ -2897,24 +2760,24 @@ export function witnesses(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					live4 = false;
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						if (live4) {
-							dropGlue7(held4);
+					live = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live) {
+							dropGlue7(held);
 						}
 					});
-					throw thrown6;
+					throw thrown3;
 				} finally {
-					if (!unwound6) {
-						if (live4) {
-							dropGlue7(held4);
+					if (!unwound3) {
+						if (live) {
+							dropGlue7(held);
 						}
 					}
 				}
 			}
-			const extended2: Loud[] = extended<Loud, Loud[]>(held4, s5, {
+			const extended2: Loud[] = extended<Loud, Loud[]>(held, s, {
 				extend: <
 					Taken,
 					Made
@@ -2951,7 +2814,7 @@ export function witnesses(): undefined {
 				}
 			}, dropGlue4, dropGlue7);
 			{
-				let unwound7 = false;
+				let unwound4 = false;
 				try {
 					let v3!: Arguments;
 					const args5: [number | bigint, number | bigint, number[], number | bigint] = [
@@ -3355,26 +3218,26 @@ export function witnesses(): undefined {
 					]);
 					print(v4);
 					return;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						dropGlue7(extended2);
 					});
-					throw thrown7;
+					throw thrown4;
 				} finally {
-					if (!unwound7) {
+					if (!unwound4) {
 						dropGlue7(extended2);
 					}
 				}
 			}
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				dropGlue7(gathered2);
 			});
-			throw thrown8;
+			throw thrown5;
 		} finally {
-			if (!unwound8) {
+			if (!unwound5) {
 				dropGlue7(gathered2);
 			}
 		}

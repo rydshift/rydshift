@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, IntegerCrossing, Char, RustString, Fmt, Formatter, print, Island, Vec, ok, err, panicLiteral, unwinding, Result, Tuple, deref, Discriminant, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/defaulted.rs", 37, 23);
 function dropGlue0<
 	Read,
@@ -17,6 +17,9 @@ function dropGlue0<
 			}
 		}
 	}
+}
+export interface SourceTypes {
+	readonly A0: unknown;
 }
 export type SourceRecord<
 	Self,
@@ -66,7 +69,7 @@ export function readFrom<
 	{
 		let unwound = false;
 		try {
-			s = (Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+			s = (Island.instanceValue("[crate]:19782:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 				return (argument0: number): Self => {
 					return dictionary1.fromByte(argument0);
 				};
@@ -420,44 +423,7 @@ export const impl4 = {
 	Read,
 	Associated0 = unknown
 >(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
-	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-		return (argument0: number): Self => {
-			return dictionary1.fromByte(argument0);
-		};
-	}) as unknown) as {
-		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
-	}["call"]];
-})<Letter, Counted, RustStringType>(void 0 as never, impl4, impl2, {
-	size: 4,
-	align: 4,
-	niche: {
-		offset: 0,
-		bytes: 4,
-		start: 0n,
-		end: 1114111n
-	},
-	copy: false,
-	freeze: true,
-	dropFree: true,
-	name: "testground::associated_records::defaulted::Letter",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-}, {
-	size: 1,
-	align: 1,
-	copy: false,
-	freeze: true,
-	dropFree: true,
-	name: "testground::associated_records::defaulted::Counted",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<
-	Self,
-	Read,
-	Associated0 = unknown
->(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
-	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:19782:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: number): Self => {
 			return dictionary1.fromByte(argument0);
 		};
@@ -495,12 +461,49 @@ export const impl4 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
+(function<
+	Self,
+	Read,
+	Associated0 = unknown
+>(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
+	return [(Island.instanceValue("[crate]:19782:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: number): Self => {
+			return dictionary1.fromByte(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Self;
+	}["call"]];
+})<Letter, Counted, RustStringType>(void 0 as never, impl4, impl2, {
+	size: 4,
+	align: 4,
+	niche: {
+		offset: 0,
+		bytes: 4,
+		start: 0n,
+		end: 1114111n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::associated_records::defaulted::Letter",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 1,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "testground::associated_records::defaulted::Counted",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
 Island.registerMaker("values:[crate]:444", function<
 	Self,
 	Read,
 	Associated0 = unknown
 >(source: Read | Ref<Read>, dictionary1: ReadableRecord<Self>, dictionary3: SourceRecord<Read, Associated0>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Self) => void, drop1?: (value: Read) => void): unknown {
-	return [(Island.instanceValue("[crate]:19516:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:19782:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: number): Self => {
 			return dictionary1.fromByte(argument0);
 		};

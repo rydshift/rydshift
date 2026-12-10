@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -127,11 +127,11 @@ extension crate {
                 }
                 do {
                     var value_20: RydshiftMirror.Arguments
-                    let operand: Swift.Optional<RydshiftMirror.Iter<RydshiftMirror.RustResult<Swift.Unicode.Scalar, RydshiftMirror.DecodeUtf16Error>>> = .`some`(RydshiftMirror.Char.decodeUtf16(RydshiftMirror.Elements(broken, .positional)))
+                    let operand: RydshiftMirror.Iter<RydshiftMirror.RustResult<Swift.Unicode.Scalar, RydshiftMirror.DecodeUtf16Error>> = RydshiftMirror.Char.decodeUtf16(RydshiftMirror.Elements(broken, .positional))
                     let called_closure_10: (RydshiftMirror.RustResult<Swift.Unicode.Scalar, RydshiftMirror.DecodeUtf16Error>) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar = { (item_1: RydshiftMirror.RustResult<Swift.Unicode.Scalar, RydshiftMirror.DecodeUtf16Error>) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
                         return item_1.unwrapOr(("\u{fffd}" as Swift.Unicode.Scalar))
                     }
-                    let temporary: RydshiftMirror.RustString = try operand!.map(called_closure_10).collectString()
+                    let temporary: RydshiftMirror.RustString = try operand.map(called_closure_10).collectString()
                     let args_12: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                     let value_21: RydshiftMirror.RustString = args_12._0
                     let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -454,8 +454,8 @@ extension crate {
                 next = try RydshiftMirror.Integer<Swift.UInt32>.mul(next, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/text_steps.rs", line: (80 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return next
             }
-            let operand: Swift.Optional<RydshiftMirror.Iter<Swift.UInt32>> = .`some`(RydshiftMirror.RepeatWith<Swift.UInt32>(called_closure_3))
-            let again: RydshiftMirror.Vec<Swift.UInt32> = try operand!.take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: RydshiftMirror.Iter<Swift.UInt32> = RydshiftMirror.RepeatWith<Swift.UInt32>(called_closure_3)
+            let again: RydshiftMirror.Vec<Swift.UInt32> = try operand.take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_4: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(again)
@@ -475,8 +475,8 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_6: RydshiftMirror.Arguments
-                    let operand_1: Swift.Optional<RydshiftMirror.Iter<Swift.Unicode.Scalar>> = .`some`(try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.RepeatWith<Swift.Unicode.Scalar>.Clone>.clone(source, at: RydshiftMirror.Location(file: "tooling/testground/src/text_steps.rs", line: (87 as Swift.UInt32), column: (29 as Swift.UInt32))))
-                    let temporary: RydshiftMirror.RustString = try operand_1!.take((2 as Swift.UInt)).collectString()
+                    let operand_1: RydshiftMirror.Iter<Swift.Unicode.Scalar> = try RydshiftMirror.IterClone<Swift.Unicode.Scalar, RydshiftMirror.RepeatWith<Swift.Unicode.Scalar>.Clone>.clone(source, at: RydshiftMirror.Location(file: "tooling/testground/src/text_steps.rs", line: (87 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                    let temporary: RydshiftMirror.RustString = try operand_1.take((2 as Swift.UInt)).collectString()
                     let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                     let value_7: RydshiftMirror.RustString = args_4._0
                     let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

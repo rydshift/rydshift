@@ -40,12 +40,7 @@ function dropGlue4(value: ResultType<bigint, IoError>): void {
 function dropGlue5(value: IntoInnerErrorType<BufWriterType<number[]>>): void {
 	dropGlue2(value.writer);
 }
-function dropGlue6(value: ResultType<number[], IntoInnerErrorType<BufWriterType<number[]>>>): void {
-	if (value.ok) {} else {
-		dropGlue5(value.error);
-	}
-}
-function dropGlue7(value: ResultType<undefined, IoError>): void {
+function dropGlue6(value: ResultType<undefined, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
@@ -203,27 +198,24 @@ export function slices(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(4).fill(0);
 	const slice3: number[] = buffer;
 	let mutable: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
-	Vec.indexMut(ref(() => {
+	Vec.setIndex(ref(() => {
 		return mutable;
 	}, (value3: number[] | SliceMut<number>) => {
 		mutable = value3;
-	}).v, IntegerCrossing.narrowHybrid(0), panicSite5).v = 9;
+	}).v, IntegerCrossing.narrowHybrid(0), 9, panicSite5);
 	Io.ioSliceMutAdvance(ref(() => {
 		return mutable;
 	}, (value4: number[] | SliceMut<number>) => {
 		mutable = value4;
 	}), IntegerCrossing.narrowHybrid(2));
-	Vec.indexMut(ref(() => {
+	Vec.setIndex(ref(() => {
 		return mutable;
 	}, (value5: number[] | SliceMut<number>) => {
 		mutable = value5;
-	}).v, IntegerCrossing.narrowHybrid(0), panicSite6).v = 7;
+	}).v, IntegerCrossing.narrowHybrid(0), 7, panicSite6);
 	let v4!: Arguments;
 	const args7: [number[]] = [buffer] satisfies [number[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -356,10 +348,7 @@ export function writes(): ResultType<undefined, IoError> {
 						debugHex: null
 					}]);
 					print(v3);
-					const repeat: number = 0;
-					let fixed: number[] = Array.from({ length: 3 }, () => {
-						return repeat;
-					});
+					let fixed: number[] = Array<number>(3).fill(0);
 					const slice: number[] = fixed;
 					let slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 					const wrote3: ResultType<number | bigint, IoError> = Result.map(Io.SliceWrite.writeVectored(ref(() => {
@@ -795,14 +784,8 @@ export function writes(): ResultType<undefined, IoError> {
 	}
 }
 export function reads(): ResultType<undefined, IoError> {
-	const repeat: number = 0;
-	let first: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
-	const repeat2: number = 0;
-	let second: number[] = Array.from({ length: 3 }, () => {
-		return repeat2;
-	});
+	let first: number[] = Array<number>(2).fill(0);
+	let second: number[] = Array<number>(3).fill(0);
 	const slice: number[] = first;
 	const s: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const slice2: number[] = second;
@@ -923,14 +906,8 @@ export function reads(): ResultType<undefined, IoError> {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}));
-			const repeat3: number = 0;
-			let buffer: number[] = Array.from({ length: 2 }, () => {
-				return repeat3;
-			});
-			const repeat4: number = 0;
-			let tail: number[] = Array.from({ length: 2 }, () => {
-				return repeat4;
-			});
+			let buffer: number[] = Array<number>(2).fill(0);
+			let tail: number[] = Array<number>(2).fill(0);
 			const slice4: number[] = buffer;
 			const s3: number[] | SliceMut<number> = Vec.sliceMut(slice4, 0, Vec.len(slice4));
 			const slice5: number[] = tail;
@@ -993,14 +970,8 @@ export function reads(): ResultType<undefined, IoError> {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}) } satisfies Trickle;
-					const repeat5: number = 0;
-					let one: number[] = Array.from({ length: 3 }, () => {
-						return repeat5;
-					});
-					const repeat6: number = 0;
-					let two: number[] = Array.from({ length: 3 }, () => {
-						return repeat6;
-					});
+					let one: number[] = Array<number>(3).fill(0);
+					let two: number[] = Array<number>(3).fill(0);
 					const slice7: number[] = one;
 					const s5: number[] | SliceMut<number> = Vec.sliceMut(slice7, 0, Vec.len(slice7));
 					const slice8: number[] = two;
@@ -1056,14 +1027,8 @@ export function reads(): ResultType<undefined, IoError> {
 								117,
 								116
 							], RangeFull.new(), panicSite7));
-							const repeat7: number = 0;
-							let three: number[] = Array.from({ length: 4 }, () => {
-								return repeat7;
-							});
-							const repeat8: number = 0;
-							let four: number[] = Array.from({ length: 20 }, () => {
-								return repeat8;
-							});
+							let three: number[] = Array<number>(4).fill(0);
+							let four: number[] = Array<number>(20).fill(0);
 							const slice10: number[] = three;
 							const s7: number[] | SliceMut<number> = Vec.sliceMut(slice10, 0, Vec.len(slice10));
 							const slice11: number[] = four;
@@ -1110,7 +1075,7 @@ export function reads(): ResultType<undefined, IoError> {
 										let unwound = false;
 										try {
 											let v6!: Arguments;
-											const t: ResultType<number[], IoError> = Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_304192);
+											const t: ResultType<number[], IoError> = Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_308478);
 											tmp = t;
 											const args11: [ResultType<number[], IoError>] = [t] satisfies [ResultType<number[], IoError>];
 											const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U8.Debug), Io.Debug).fmt)] satisfies Argument[];
@@ -1143,10 +1108,7 @@ export function reads(): ResultType<undefined, IoError> {
 										}
 									}
 									let chained: IoChainType<number[] | SliceMut<number>, number[] | SliceMut<number>> = Io.chain(Vec.indexRange([97, 98], RangeFull.new(), panicSite8), Vec.indexRange([99, 100], RangeFull.new(), panicSite9));
-									const repeat9: number = 0;
-									let out: number[] = Array.from({ length: 3 }, () => {
-										return repeat9;
-									});
+									let out: number[] = Array<number>(3).fill(0);
 									const slice13: number[] = out;
 									let parts5: (number[] | SliceMut<number>)[] = [Vec.sliceMut(slice13, 0, Vec.len(slice13))] satisfies (number[] | SliceMut<number>)[];
 									const s9: IoChainType<number[] | SliceMut<number>, number[] | SliceMut<number>> = chained;
@@ -1186,10 +1148,7 @@ export function reads(): ResultType<undefined, IoError> {
 												debugHex: null
 											}]);
 											print(v7);
-											const repeat10: number = 0;
-											let empty: number[] = Array.from({ length: 1 }, () => {
-												return repeat10;
-											});
+											let empty: number[] = Array<number>(1).fill(0);
 											let tmp2!: ResultType<number | bigint, IoError> | undefined;
 											{
 												let unwound2 = false;
@@ -1325,7 +1284,7 @@ export function copies(): ResultType<undefined, IoError> {
 		borrow = value;
 	}), written, Io.VecWrite);
 	{
-		let unwound7 = false;
+		let unwound6 = false;
 		try {
 			let v!: Arguments;
 			const args: [ResultType<bigint, IoError>, number[]] = [copied, written] satisfies [ResultType<bigint, IoError>, number[]];
@@ -1368,7 +1327,7 @@ export function copies(): ResultType<undefined, IoError> {
 			}) satisfies number[], Io.VecWrite, Io.heldReach);
 			let live = true;
 			{
-				let unwound6 = false;
+				let unwound5 = false;
 				try {
 					let trickle: Trickle = { left: Vec.made(Vec.toVec([
 						116,
@@ -1436,56 +1395,30 @@ export function copies(): ResultType<undefined, IoError> {
 					}
 					let v3!: Arguments;
 					live = false;
-					const held: ResultType<number[], IntoInnerErrorType<BufWriterType<number[]>>> = BufWriter.intoInner(writer);
-					let s!: {
-						"call"(arg0: IntoInnerErrorType<BufWriterType<number[]>>, caller0?: LocationType, traitCaller?: LocationType): IoError;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound3 = false;
-						try {
-							s = (error: IntoInnerErrorType<BufWriterType<number[]>>): IoError => {
-								let live2 = true;
-								{
-									let unwound2 = false;
-									try {
-										live2 = false;
-										return IntoInnerError.intoError(error, dropGlue2);
-									} catch (thrown2) {
-										unwound2 = true;
-										unwinding(thrown2, () => {
-											if (live2) {
-												dropGlue5(error);
-											}
-										});
-										throw thrown2;
-									} finally {
-										if (!unwound2) {
-											if (live2) {
-												dropGlue5(error);
-											}
-										}
+					const try_: ResultType<number[], IoError> = Result.mapErr(BufWriter.intoInner(writer), (error: IntoInnerErrorType<BufWriterType<number[]>>): IoError => {
+						let live2 = true;
+						{
+							let unwound2 = false;
+							try {
+								live2 = false;
+								return IntoInnerError.intoError(error, dropGlue2);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									if (live2) {
+										dropGlue5(error);
 									}
-								}
-							};
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue6(held);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue6(held);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									if (live2) {
+										dropGlue5(error);
+									}
 								}
 							}
 						}
-					}
-					const try_: ResultType<number[], IoError> = Result.mapErr(held, s);
+					});
 					if (!try_.ok) {
 						return err(try_.error);
 					}
@@ -1541,7 +1474,7 @@ export function copies(): ResultType<undefined, IoError> {
 						101
 					], RangeFull.new(), panicSite11)), BufReader.Read(Io.SliceRead, Io.placedReach), counting, impl0, Io.UNBUFFERED_COPY);
 					{
-						let unwound5 = false;
+						let unwound4 = false;
 						try {
 							let v4!: Arguments;
 							const args7: [number, ResultType<bigint, IoError>] = [counting.calls, copied2] satisfies [number, ResultType<bigint, IoError>];
@@ -1609,7 +1542,7 @@ export function copies(): ResultType<undefined, IoError> {
 							}) satisfies number[];
 							const copied3: ResultType<bigint, IoError> = Io.copyDeque(deque, target, Io.VecWrite);
 							{
-								let unwound4 = false;
+								let unwound3 = false;
 								try {
 									let v5!: Arguments;
 									const args9: [ResultType<bigint, IoError>, number[]] = [copied3, target] satisfies [ResultType<bigint, IoError>, number[]];
@@ -1641,54 +1574,54 @@ export function copies(): ResultType<undefined, IoError> {
 									}]);
 									print(v5);
 									return ok(void 0);
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
 										dropGlue4(copied3);
 									});
-									throw thrown4;
+									throw thrown3;
 								} finally {
-									if (!unwound4) {
+									if (!unwound3) {
 										dropGlue4(copied3);
 									}
 								}
 							}
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
 								dropGlue4(copied2);
 							});
-							throw thrown5;
+							throw thrown4;
 						} finally {
-							if (!unwound5) {
+							if (!unwound4) {
 								dropGlue4(copied2);
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
 						if (live) {
 							dropGlue2(writer);
 						}
 					});
-					throw thrown6;
+					throw thrown5;
 				} finally {
-					if (!unwound6) {
+					if (!unwound5) {
 						if (live) {
 							dropGlue2(writer);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				dropGlue4(copied);
 			});
-			throw thrown7;
+			throw thrown6;
 		} finally {
-			if (!unwound7) {
+			if (!unwound6) {
 				dropGlue4(copied);
 			}
 		}
@@ -1721,14 +1654,14 @@ export function main(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue7(tmp);
+					dropGlue6(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue7(tmp);
+					dropGlue6(tmp);
 				}
 			}
 		}
@@ -1758,14 +1691,14 @@ export function main(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (tmp2 !== void 0) {
-					dropGlue7(tmp2);
+					dropGlue6(tmp2);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (tmp2 !== void 0) {
-					dropGlue7(tmp2);
+					dropGlue6(tmp2);
 				}
 			}
 		}
@@ -1795,14 +1728,14 @@ export function main(): undefined {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (tmp3 !== void 0) {
-					dropGlue7(tmp3);
+					dropGlue6(tmp3);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (tmp3 !== void 0) {
-					dropGlue7(tmp3);
+					dropGlue6(tmp3);
 				}
 			}
 		}
@@ -1877,7 +1810,7 @@ export const impl1 = {
 		return false;
 	}
 };
-const pointed$[crate]_304192: {
+const pointed$[crate]_308478: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0_: number[] | SliceMut<number>): number[] => {
 	return Vec.made(Vec.toVec(argument0_, U8.Clone), {
@@ -1891,4 +1824,4 @@ const pointed$[crate]_304192: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:304192", pointed$[crate]_304192);
+Island.registerValue("[crate]:308478", pointed$[crate]_308478);

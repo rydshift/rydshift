@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, fieldRef, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -121,12 +121,7 @@ function dropGlue11(value: RcType<Node>): void {
 		dropGlue12(value.value);
 	}
 }
-function dropGlue15(value: OptionType<RcType<Node>>): void {
-	if (value !== null) {
-		dropGlue11(value);
-	}
-}
-function dropGlue16(value: DynType<{
+function dropGlue15(value: DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -143,14 +138,14 @@ function dropGlue16(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue18(value: OptionType<Remade<{
+function dropGlue17(value: OptionType<Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	if (value !== null) {
 		Closure.drop(value);
 	}
 }
-function dropGlue17(value: DroppingHolder<Remade<{
+function dropGlue16(value: DroppingHolder<Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	let failure!: unknown;
@@ -164,7 +159,7 @@ function dropGlue17(value: DroppingHolder<Remade<{
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue18(value[0]);
+		dropGlue17(value[0]);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -172,7 +167,7 @@ function dropGlue17(value: DroppingHolder<Remade<{
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue19(value: Holder<Remade<{
+function dropGlue18(value: Holder<Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	Closure.drop(value[0]);
@@ -264,7 +259,7 @@ export function boxed(loud: boolean, name3: string): DynType<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
-		let v5!: DynType<{
+		let v2!: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
 		} & {
@@ -277,8 +272,8 @@ export function boxed(loud: boolean, name3: string): DynType<{
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
-		const vt3 = impl2;
-		v5 = {
+		const vt = impl2;
+		v2 = {
 			data: { 0: name3 } satisfies Loud,
 			layout: {
 				size: 16,
@@ -297,15 +292,28 @@ export function boxed(loud: boolean, name3: string): DynType<{
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
-				...vt3,
-				Shape: vt3,
+				...vt,
+				Shape: vt,
 				[Dyn.DROP_GLUE]: dropGlue0
 			}
 		};
-		v4 = v5;
+		v4 = v2;
 	} else {
-		const vt4 = impl1;
-		v4 = {
+		let v3!: DynType<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): string;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		const vt2 = impl1;
+		v3 = {
 			data: { 0: 4 } satisfies Square,
 			layout: {
 				size: 4,
@@ -318,10 +326,11 @@ export function boxed(loud: boolean, name3: string): DynType<{
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
-				...vt4,
-				Shape: vt4
+				...vt2,
+				Shape: vt2
 			}
 		};
+		v4 = v3;
 	}
 	v = v4;
 	return v;
@@ -502,12 +511,7 @@ export function drop_2<Call extends {
 	print(Fmt.compose(["dropping holder\n"], [], []));
 	let call!: Call;
 	let live = false;
-	const place: DroppingHolder<Call> = self;
-	let patternValue: OptionType<Call> = Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<Call>) => {
-		place[0] = value;
-	}));
+	let patternValue: OptionType<Call> = Option.take(fieldRef(self, 0));
 	if (true && patternValue !== null && (call = unwrapSome<Call>(patternValue), live = true, true)) {
 		{
 			let unwound2 = false;
@@ -957,7 +961,7 @@ export function counts(): undefined {
 	const shared: RcType<Loud> = Rc.new(made("shared"));
 	let live = true;
 	{
-		let unwound16 = false;
+		let unwound15 = false;
 		try {
 			const second: RcType<Loud> = Rc.Clone<Loud>().clone(shared);
 			{
@@ -1006,7 +1010,7 @@ export function counts(): undefined {
 			}
 			const weak: WeakType<Loud> = Rc.downgrade(shared);
 			{
-				let unwound15 = false;
+				let unwound14 = false;
 				try {
 					let tmp!: OptionType<RcType<Loud>> | undefined;
 					{
@@ -1144,7 +1148,7 @@ export function counts(): undefined {
 						children: s2
 					} satisfies Node);
 					{
-						let unwound14 = false;
+						let unwound13 = false;
 						try {
 							const held2: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
 							let s3!: RefCellType<RcType<Node>[]>;
@@ -1191,7 +1195,7 @@ export function counts(): undefined {
 								children: s3
 							} satisfies Node);
 							{
-								let unwound13 = false;
+								let unwound12 = false;
 								try {
 									let tmp3!: BorrowRefMutType<WeakType<Node>> | undefined;
 									{
@@ -1256,55 +1260,29 @@ export function counts(): undefined {
 									}
 									let tmp4!: BorrowRefType<WeakType<Node>> | undefined;
 									{
-										let unwound11 = false;
+										let unwound10 = false;
 										try {
 											let v4!: Arguments;
 											const t4: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite6);
 											tmp4 = t4;
-											const held3: OptionType<RcType<Node>> = Weak.upgrade(t4.v);
-											let s4!: {
-												"call"(arg0: RcType<Node>, caller0?: LocationType, traitCaller?: LocationType): string;
-											}["call"];
-											let live5 = true;
-											{
-												let unwound10 = false;
-												try {
-													s4 = (parent: RcType<Node>): string => {
-														{
-															let unwound9 = false;
-															try {
-																return parent.value.name;
-															} catch (thrown9) {
-																unwound9 = true;
-																unwinding(thrown9, () => {
-																	dropGlue11(parent);
-																});
-																throw thrown9;
-															} finally {
-																if (!unwound9) {
-																	dropGlue11(parent);
-																}
-															}
-														}
-													};
-													live5 = false;
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
-														if (live5) {
-															dropGlue15(held3);
-														}
-													});
-													throw thrown10;
-												} finally {
-													if (!unwound10) {
-														if (live5) {
-															dropGlue15(held3);
+											const args7: [OptionType<string>] = [Option.map(Weak.upgrade(t4.v), (parent: RcType<Node>): string => {
+												{
+													let unwound9 = false;
+													try {
+														return parent.value.name;
+													} catch (thrown9) {
+														unwound9 = true;
+														unwinding(thrown9, () => {
+															dropGlue11(parent);
+														});
+														throw thrown9;
+													} finally {
+														if (!unwound9) {
+															dropGlue11(parent);
 														}
 													}
 												}
-											}
-											const args7: [OptionType<string>] = [Option.map(held3, s4)] satisfies [OptionType<string>];
+											})] satisfies [OptionType<string>];
 											const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 											v4 = Fmt.compose(["leaf parent ", "\n"], args8, [{
 												arg: 0,
@@ -1318,16 +1296,16 @@ export function counts(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
 												if (tmp4 !== void 0) {
 													BorrowRef.drop(tmp4);
 												}
 											});
-											throw thrown11;
+											throw thrown10;
 										} finally {
-											if (!unwound11) {
+											if (!unwound10) {
 												if (tmp4 !== void 0) {
 													BorrowRef.drop(tmp4);
 												}
@@ -1336,20 +1314,20 @@ export function counts(): undefined {
 									}
 									let tmp5!: BorrowRefType<RcType<Node>[]> | undefined;
 									{
-										let unwound12 = false;
+										let unwound11 = false;
 										try {
 											let v5!: Arguments;
-											const s5: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(branch));
-											const s6: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(branch));
-											const s7: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(leaf));
-											const s8: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(leaf));
+											const s4: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(branch));
+											const s5: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(branch));
+											const s6: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(leaf));
+											const s7: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(leaf));
 											const t5: BorrowRefType<RcType<Node>[]> = RefCell.borrow(branch.value.children, panicSite7);
 											tmp5 = t5;
 											const args9: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+												s4,
 												s5,
 												s6,
 												s7,
-												s8,
 												IntegerCrossing.wideHybrid(Vec.len(t5.v))
 											] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 											const args10: Argument[] = [
@@ -1424,16 +1402,16 @@ export function counts(): undefined {
 												}
 											]);
 											print(v5);
-										} catch (thrown12) {
-											unwound12 = true;
-											unwinding(thrown12, () => {
+										} catch (thrown11) {
+											unwound11 = true;
+											unwinding(thrown11, () => {
 												if (tmp5 !== void 0) {
 													BorrowRef.drop(tmp5);
 												}
 											});
-											throw thrown12;
+											throw thrown11;
 										} finally {
-											if (!unwound12) {
+											if (!unwound11) {
 												if (tmp5 !== void 0) {
 													BorrowRef.drop(tmp5);
 												}
@@ -1441,52 +1419,52 @@ export function counts(): undefined {
 										}
 									}
 									return;
-								} catch (thrown13) {
-									unwound13 = true;
-									unwinding(thrown13, () => {
+								} catch (thrown12) {
+									unwound12 = true;
+									unwinding(thrown12, () => {
 										dropGlue11(branch);
 									});
-									throw thrown13;
+									throw thrown12;
 								} finally {
-									if (!unwound13) {
+									if (!unwound12) {
 										dropGlue11(branch);
 									}
 								}
 							}
-						} catch (thrown14) {
-							unwound14 = true;
-							unwinding(thrown14, () => {
+						} catch (thrown13) {
+							unwound13 = true;
+							unwinding(thrown13, () => {
 								dropGlue11(leaf);
 							});
-							throw thrown14;
+							throw thrown13;
 						} finally {
-							if (!unwound14) {
+							if (!unwound13) {
 								dropGlue11(leaf);
 							}
 						}
 					}
-				} catch (thrown15) {
-					unwound15 = true;
-					unwinding(thrown15, () => {
+				} catch (thrown14) {
+					unwound14 = true;
+					unwinding(thrown14, () => {
 						Weak.drop(weak);
 					});
-					throw thrown15;
+					throw thrown14;
 				} finally {
-					if (!unwound15) {
+					if (!unwound14) {
 						Weak.drop(weak);
 					}
 				}
 			}
-		} catch (thrown16) {
-			unwound16 = true;
-			unwinding(thrown16, () => {
+		} catch (thrown15) {
+			unwound15 = true;
+			unwinding(thrown15, () => {
 				if (live) {
 					dropGlue8(shared);
 				}
 			});
-			throw thrown16;
+			throw thrown15;
 		} finally {
-			if (!unwound16) {
+			if (!unwound15) {
 				if (live) {
 					dropGlue8(shared);
 				}
@@ -1853,12 +1831,12 @@ export function objects(): undefined {
 										} catch (thrown3) {
 											unwound3 = true;
 											unwinding(thrown3, () => {
-												dropGlue16(shapes2);
+												dropGlue15(shapes2);
 											});
 											throw thrown3;
 										} finally {
 											if (!unwound3) {
-												dropGlue16(shapes2);
+												dropGlue15(shapes2);
 											}
 										}
 									}
@@ -2009,7 +1987,7 @@ export function callables(): undefined {
 									return make3(made4[0]);
 								});
 							};
-							dropGlue17({ 0: some(make3(dropped)) } satisfies DroppingHolder<Remade<{
+							dropGlue16({ 0: some(make3(dropped)) } satisfies DroppingHolder<Remade<{
 								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>>);
 							run<undefined, Loud>({ 0: "default normal" } satisfies Loud, false, impl5<Loud>(dropGlue0), void 0, dropGlue0);
@@ -2177,12 +2155,12 @@ export function panicCaseCallableHolder(): undefined {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue19(_holder);
+						dropGlue18(_holder);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue19(_holder);
+						dropGlue18(_holder);
 					}
 				}
 			}
@@ -2242,12 +2220,12 @@ export function panicCaseCallableDestructor(): undefined {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue17(_holder);
+						dropGlue16(_holder);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue17(_holder);
+						dropGlue16(_holder);
 					}
 				}
 			}

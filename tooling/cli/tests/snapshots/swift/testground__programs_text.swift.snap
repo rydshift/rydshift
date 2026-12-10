@@ -108,8 +108,8 @@ extension crate {
         }
 
         public static func line_summary(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt, RydshiftMirror.RustString, Swift.UInt)> {
-            let operand: Swift.Optional<RydshiftMirror.EnumerateIter<RydshiftMirror.Str>> = .`some`(text.lines().enumerate())
-            return try operand!.filterMap({ (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, RydshiftMirror.RustString, Swift.UInt)> in
+            let operand: RydshiftMirror.EnumerateIter<RydshiftMirror.Str> = text.lines().enumerate()
+            return try operand.filterMap({ (parameter: (Swift.UInt, RydshiftMirror.Str)) throws(RydshiftMirror.Panic) -> Swift.Optional<(Swift.UInt, RydshiftMirror.RustString, Swift.UInt)> in
                 let index: Swift.UInt = parameter.0
                 let line: RydshiftMirror.Str = parameter.1
                 let trimmed: RydshiftMirror.Str = line.trim()
@@ -228,18 +228,18 @@ extension crate {
             let called_closure_0: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool = { (part: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return !part.isEmpty
             }
-            let operand: Swift.Optional<RydshiftMirror.FilterIter<RydshiftMirror.Str>> = .`some`(name.split(.chars([("-" as Swift.Unicode.Scalar), (" " as Swift.Unicode.Scalar), ("\t" as Swift.Unicode.Scalar)][...], .array)).filter(called_closure_0))
+            let operand: RydshiftMirror.FilterIter<RydshiftMirror.Str> = name.split(.chars([("-" as Swift.Unicode.Scalar), (" " as Swift.Unicode.Scalar), ("\t" as Swift.Unicode.Scalar)][...], .array)).filter(called_closure_0)
             let called_closure_1: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> = { (part_1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> in
                 return try RydshiftMirror.Chars(part_1).next()
             }
-            let operand_1: Swift.Optional<RydshiftMirror.FilterMapIter<RydshiftMirror.Str, Swift.Unicode.Scalar>> = .`some`(operand!.filterMap(called_closure_1))
+            let operand_1: RydshiftMirror.FilterMapIter<RydshiftMirror.Str, Swift.Unicode.Scalar> = operand.filterMap(called_closure_1)
             let called_closure_2: (Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> RydshiftMirror.Elements<Swift.Unicode.Scalar> = { (argument0: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> RydshiftMirror.Elements<Swift.Unicode.Scalar> in
                 return RydshiftMirror.Char.toUppercase(argument0)
             }
             let called_closure_3: (RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> = { (inner: RydshiftMirror.Elements<Swift.Unicode.Scalar>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Unicode.Scalar> in
                 return inner
             }
-            return try operand_1!.flatMap(called_closure_2, called_closure_3, RydshiftMirror.Holds.many, keeps: true).collectString()
+            return try operand_1.flatMap(called_closure_2, called_closure_3, RydshiftMirror.Holds.many, keeps: true).collectString()
         }
 
         public static func concordance(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> {
@@ -318,7 +318,7 @@ extension crate {
             let called_closure_0: (Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Bool = { (ch: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return !RydshiftMirror.Char.isWhitespace(ch)
             }
-            let operand: Swift.Optional<RydshiftMirror.FilterIter<Swift.Unicode.Scalar>> = .`some`(RydshiftMirror.Chars(text).filter(called_closure_0))
+            let operand: RydshiftMirror.FilterIter<Swift.Unicode.Scalar> = RydshiftMirror.Chars(text).filter(called_closure_0)
             let called_closure_1: (Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> (Swift.Unicode.Scalar, RydshiftMirror.Str) = { (ch_1: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> (Swift.Unicode.Scalar, RydshiftMirror.Str) in
                 var value: RydshiftMirror.Str
                 if RydshiftMirror.Char.isAlphabetic(ch_1) {
@@ -343,7 +343,7 @@ extension crate {
                 let `class`: RydshiftMirror.Str = value
                 return (ch_1, `class`)
             }
-            return try operand!.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            return try operand.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         }
 
         public static func statistics() throws(RydshiftMirror.Panic) -> () {
@@ -483,11 +483,11 @@ extension crate {
                 let called_closure_16: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (argument0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                     return argument0.trim()
                 }
-                let operand: Swift.Optional<RydshiftMirror.MapIter<RydshiftMirror.Str, RydshiftMirror.Str>> = .`some`(RydshiftMirror.Str(" red, green ,, blue ").trim().split(.char(("," as Swift.Unicode.Scalar))).map(called_closure_16))
+                let operand: RydshiftMirror.MapIter<RydshiftMirror.Str, RydshiftMirror.Str> = RydshiftMirror.Str(" red, green ,, blue ").trim().split(.char(("," as Swift.Unicode.Scalar))).map(called_closure_16)
                 let called_closure_17: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool = { (part: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return !part.isEmpty
                 }
-                let temporary_3: RydshiftMirror.Vec<RydshiftMirror.Str> = try operand!.filter(called_closure_17).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let temporary_3: RydshiftMirror.Vec<RydshiftMirror.Str> = try operand.filter(called_closure_17).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(temporary_3)
                 let value_35: RydshiftMirror.Vec<RydshiftMirror.Str> = args_12._0
                 let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -497,8 +497,8 @@ extension crate {
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("trim/split "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_34)
             }
-            let operand_1: Swift.Optional<RydshiftMirror.Elements<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)>> = .`some`((try crate.programs_text.concordance(text)).intoIter(.sequential))
-            let repeated: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try operand_1!.filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let operand_1: RydshiftMirror.Elements<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = (try crate.programs_text.concordance(text)).intoIter(.sequential)
+            let repeated: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)> = try operand_1.filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let lines: RydshiftMirror.Vec<Swift.UInt> = parameter.1
                 return lines.len > (1 as Swift.UInt)
             }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
@@ -593,7 +593,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2705662166096818569, high: 3844911128667452531)
+                return RydshiftMirror.TypeId(low: 9076948552586745553, high: 18280581218927233103)
             }
         }
 
@@ -619,7 +619,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17381849372370356828, high: 6598775778292452780)
+                return RydshiftMirror.TypeId(low: 2192831401081287015, high: 9592691798603146314)
             }
         }
     }

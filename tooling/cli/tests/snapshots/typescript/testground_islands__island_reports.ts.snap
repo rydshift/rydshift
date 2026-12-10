@@ -602,10 +602,7 @@ export function field(index: number): number {
 	return U32.cast(bytes, "usize");
 }
 export function ofValues(count: number): number {
-	const repeat: number = 7;
-	const numbers: number[] = Array.from({ length: 9 }, () => {
-		return repeat;
-	});
+	const numbers: number[] = Array<number>(9).fill(7);
 	const part: number[] | SliceMut<number> = Vec.indexRange(numbers, IntegerCrossing.narrowRangeHybrid(RangeTo.new(Usize.min(Usize.cast(count, "u8"), 9))), panicSite0);
 	const text: string = "café";
 	const record: Record = {
@@ -731,7 +728,7 @@ export function held(): number {
 		} satisfies Record
 	} satisfies Nested;
 	let area: number = 0;
-	loop: for (const item of [
+	const items: Shape[] = [
 		({ tag: "Empty" } satisfies Shape) as Shape,
 		({
 			tag: "Circle",
@@ -742,8 +739,10 @@ export function held(): number {
 			width: 2,
 			height: 4
 		} satisfies Shape) as Shape
-	] satisfies Shape[]) {
-		const shape: Shape = item;
+	] satisfies Shape[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = items[i] as Shape;
 		let v!: number;
 		let matched: boolean = false;
 		if (!matched && true && shape.tag === "Empty") {

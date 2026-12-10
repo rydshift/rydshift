@@ -1910,12 +1910,14 @@ export function searches(): undefined {
 		debugHex: null
 	}]);
 	print(v35);
-	loop: for (const item of [
+	const items: [string, string][] = [
 		["é", "z"] satisfies [string, string],
 		["🦀", "é"] satisfies [string, string],
 		["same", "same"] satisfies [string, string]
-	] satisfies [string, string][]) {
-		const pair: [string, string] = item;
+	] satisfies [string, string][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const pair: [string, string] = items[i] as [string, string];
 		let v36!: Arguments;
 		const args71: [OrderingType, [string, string]] = [comparison(pair[0], pair[1]), pair] satisfies [OrderingType, [string, string]];
 		const args72: Argument[] = [Fmt.arg(args71[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args71[0], Ordering.Debug.fmt)] satisfies Argument[];
@@ -1946,14 +1948,16 @@ export function searches(): undefined {
 		}]);
 		print(v36);
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"A",
 		"é",
 		"7",
 		" ",
 		"\n"
-	] satisfies string[]) {
-		const character5: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const character5: string = items2[i2] as string;
 		let v37!: Arguments;
 		const args73: [[boolean, boolean, boolean, boolean, boolean, boolean], string] = [[
 			Char.isAlphabetic(character5),
@@ -2523,7 +2527,7 @@ export function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_291328), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_295614), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -4187,8 +4191,10 @@ export function utf8(): undefined {
 		] satisfies number[],
 		[192, 175] satisfies number[]
 	] satisfies (number[] | SliceMut<number>)[];
-	loop: for (const item of cases2.slice()) {
-		const bytes: number[] | SliceMut<number> = item;
+	const items: (number[] | SliceMut<number>)[] = cases2.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const bytes: number[] | SliceMut<number> = items[i] as number[] | SliceMut<number>;
 		describe(bytes);
 	}
 	const owned: ResultType<RustStringType, FromUtf8ErrorType> = RustString.fromUtf8(Vec.made([
@@ -4568,17 +4574,16 @@ export function main(): undefined {
 	return;
 }
 export function encoded(): undefined {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
-	loop: for (const item of [
+	let buffer: number[] = Array<number>(4).fill(0);
+	const items: string[] = [
 		"a",
 		"é",
 		"€",
 		"🦀"
-	] satisfies string[]) {
-		const character: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const character: string = items[i] as string;
 		const s: string = character;
 		const slice: number[] = buffer;
 		const text: Ref<string> = Char.encodeUtf8(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
@@ -4676,10 +4681,7 @@ export function encoded(): undefined {
 	}, (value: RustStringType) => {
 		written = value;
 	});
-	const repeat2: number = 0;
-	const slice2: number[] = Array.from({ length: 4 }, () => {
-		return repeat2;
-	});
+	const slice2: number[] = Array<number>(4).fill(0);
 	const string_2: Ref<RustStringType> = s2;
 	string_2.v = RustString.pushStr(string_2.v, Char.encodeUtf8("ß", Vec.sliceMut(slice2, 0, Vec.len(slice2))).v);
 	let v5!: Arguments;
@@ -4798,10 +4800,7 @@ export function encoded(): undefined {
 	return;
 }
 export function panicCaseEncodeIntoAShortBuffer(): undefined {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 1 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(1).fill(0);
 	let v!: Arguments;
 	const slice: number[] = buffer;
 	const args: [Ref<string>] = [Char.encodeUtf8("ß", Vec.sliceMut(slice, 0, Vec.len(slice)))] satisfies [Ref<string>];
@@ -4820,9 +4819,9 @@ export function panicCaseEncodeIntoAShortBuffer(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_291328: {
+const pointed$[crate]_295614: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:291328", pointed$[crate]_291328);
+Island.registerValue("[crate]:295614", pointed$[crate]_295614);

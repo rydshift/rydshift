@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -177,8 +177,8 @@ extension crate {
             let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Tick._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.kit.Tick>> = .`some`((try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value = operand!
+            let operand: RydshiftMirror.Elements<crate.kit.Tick> = (try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> in
                 let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key = { (tick: crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key in
                     return crate.lent_closures.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(tick._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/testground/src/lent_closures.rs", line: (63 as Swift.UInt32), column: (67 as Swift.UInt32))))
@@ -218,8 +218,8 @@ extension crate {
                 let called_closure_5: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                     try crate.kit.Tick._drop(dropped)
                 }
-                let operand_1: Swift.Optional<RydshiftMirror.Elements<crate.kit.Tick>> = .`some`((try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_5))
-                let value_4 = operand_1!
+                let operand_1: RydshiftMirror.Elements<crate.kit.Tick> = (try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_5)
+                let value_4 = operand_1
                 let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> in
                     let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key = { (tick_2: crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key in
                         return crate.lent_closures.Key(try RydshiftMirror.Integer<Swift.UInt8>.rem(tick_2._0, (3 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/testground/src/lent_closures.rs", line: (66 as Swift.UInt32), column: (68 as Swift.UInt32))))
@@ -473,10 +473,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -559,10 +558,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -606,11 +604,11 @@ extension crate {
         }
 
         public static func panic_case_vec_dedup_by() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((20 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((20 as Swift.UInt8)))
-            let operand_2: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((21 as Swift.UInt8)))
-            let operand_3: Swift.Optional<crate.kit.Tick> = .`some`(crate.kit.Tick((21 as Swift.UInt8)))
-            let values: RydshiftMirror.Vec<crate.kit.Tick> = RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand!, operand_1!, operand_2!, operand_3!, crate.kit.Tick((22 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
+            let operand: crate.kit.Tick = crate.kit.Tick((20 as Swift.UInt8))
+            let operand_1: crate.kit.Tick = crate.kit.Tick((20 as Swift.UInt8))
+            let operand_2: crate.kit.Tick = crate.kit.Tick((21 as Swift.UInt8))
+            let operand_3: crate.kit.Tick = crate.kit.Tick((21 as Swift.UInt8))
+            let values: RydshiftMirror.Vec<crate.kit.Tick> = RydshiftMirror.Vec<crate.kit.Tick>(elements: [operand, operand_1, operand_2, operand_3, crate.kit.Tick((22 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -654,10 +652,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -740,10 +737,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, crate.lent_closures.Key> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, crate.lent_closures.Key> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.kit.Tick>, crate.lent_closures.Key> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -800,7 +796,7 @@ extension crate {
                     let capture: crate.kit.Loud = crate.kit.Loud(RydshiftMirror.Str("resize closure"))
                     var live_capture: Swift.Bool = true
                     live_capture = false
-                    let operand: Swift.Optional<crate.kit.Loud> = .`some`(capture)
+                    let operand: crate.kit.Loud = capture
                     func make(_ taken: crate.kit.Loud, _ taken_1: Swift.UInt8) -> RydshiftMirror.Owning<crate.kit.Tick> {
                         let capture_1: crate.kit.Loud = taken
                         var made_1: Swift.UInt8 = taken_1
@@ -836,12 +832,11 @@ extension crate {
                             }
                             return make(cloned, cloned_1)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.kit.Tick> = { () -> RydshiftMirror.Owning<crate.kit.Tick> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.kit.Tick> in
                             return make(capture_1, made_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
-                    value = make(operand!, made)
+                    value = make(operand, made)
                     if RydshiftMirror.Live.holds(live_capture) {
                         try crate.kit.Loud._drop(capture)
                     }
@@ -925,10 +920,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.kit.Tick, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1019,10 +1013,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> = { () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1105,10 +1098,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> = { () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.MutRef<crate.kit.Tick>, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1208,10 +1200,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value_1 = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1298,10 +1289,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value_1 = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1398,10 +1388,9 @@ extension crate {
                             let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make(cloned)
                         }
-                        let called_closure_3: () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.lent_closures.Tagged, Swift.Bool> in
                             return make(capture_1)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                        })
                     }
                     value_1 = make(capture)
                     if RydshiftMirror.Live.holds(live_capture) {
@@ -1473,10 +1462,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<crate.kit.Tick> = { () -> RydshiftMirror.Owning<crate.kit.Tick> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<crate.kit.Tick> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {
@@ -1562,10 +1550,9 @@ extension crate {
                         let cloned: crate.kit.Loud = try crate.kit.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8, crate.kit.Tick> = { () -> RydshiftMirror.Owning<Swift.UInt8, crate.kit.Tick> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt8, crate.kit.Tick> in
                         return make(capture_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 value = make(capture)
                 if RydshiftMirror.Live.holds(live_capture) {
@@ -1602,8 +1589,8 @@ extension crate {
             let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Tick._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.kit.Tick>> = .`some`((try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_4 = operand!
+            let operand: RydshiftMirror.Elements<crate.kit.Tick> = (try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_4 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> in
                 let called_closure_0: (crate.kit.Tick, crate.kit.Tick) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left: crate.kit.Tick, right: crate.kit.Tick) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                     if right._0 == (72 as Swift.UInt8) {
@@ -1669,8 +1656,8 @@ extension crate {
             let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.kit.Tick) throws(RydshiftMirror.Panic) -> () in
                 try crate.kit.Tick._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.kit.Tick>> = .`some`((try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_2 = operand!
+            let operand: RydshiftMirror.Elements<crate.kit.Tick> = (try crate.kit.ticks(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_2 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.kit.Tick> in
                 let called_closure_0: (crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key = { (tick: crate.kit.Tick) throws(RydshiftMirror.Panic) -> crate.lent_closures.Key in
                     if tick._0 == (82 as Swift.UInt8) {

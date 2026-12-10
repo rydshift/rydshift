@@ -87,40 +87,16 @@ export type Pair = {
 	second: Loud;
 };
 export function pair(first: string, second: string): Pair {
-	const held: Loud = { 0: first } satisfies Loud;
-	let s!: Loud;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: second } satisfies Loud;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	return {
-		first: held,
-		second: s
+		first: { 0: first } satisfies Loud,
+		second: { 0: second } satisfies Loud
 	} satisfies Pair;
 }
 export function parts(): undefined {
 	const handed: Pair = pair("handed first", "handed second");
 	let moved = false;
 	{
-		let unwound15 = false;
+		let unwound14 = false;
 		try {
 			moved = true;
 			const make = (handed2: Loud): Remade<{
@@ -146,7 +122,7 @@ export function parts(): undefined {
 			}["call"]> = make(handed.first);
 			let live = true;
 			{
-				let unwound14 = false;
+				let unwound13 = false;
 				try {
 					let tmp!: Loud | undefined;
 					{
@@ -209,7 +185,7 @@ export function parts(): undefined {
 					const kept: Pair = pair("kept first", "kept second");
 					let moved2 = false;
 					{
-						let unwound13 = false;
+						let unwound12 = false;
 						try {
 							moved2 = true;
 							const make2 = (kept2: Loud): Remade<{
@@ -234,7 +210,7 @@ export function parts(): undefined {
 								"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 							}["call"]> = make2(kept.first);
 							{
-								let unwound12 = false;
+								let unwound11 = false;
 								try {
 									let v3!: Arguments;
 									const args3: [number | bigint, number | bigint, string] = [
@@ -291,7 +267,7 @@ export function parts(): undefined {
 									const consumed: Pair = pair("consumed first", "consumed second");
 									let moved3 = false;
 									{
-										let unwound11 = false;
+										let unwound10 = false;
 										try {
 											moved3 = true;
 											const make3 = (consumed2: Loud): Remade<{
@@ -318,7 +294,7 @@ export function parts(): undefined {
 											}["call"]> = make3(consumed.first);
 											let live2 = true;
 											{
-												let unwound10 = false;
+												let unwound9 = false;
 												try {
 													live2 = false;
 													const once2: Remade<{
@@ -358,7 +334,7 @@ export function parts(): undefined {
 													const early: Pair = pair("early first", "early second");
 													let moved4 = false;
 													{
-														let unwound9 = false;
+														let unwound8 = false;
 														try {
 															moved4 = true;
 															const make4 = (early2: Loud): Remade<{
@@ -384,7 +360,7 @@ export function parts(): undefined {
 															}["call"]> = make4(early.second);
 															let live3 = true;
 															{
-																let unwound8 = false;
+																let unwound7 = false;
 																try {
 																	live3 = false;
 																	const closure: Remade<{
@@ -393,20 +369,8 @@ export function parts(): undefined {
 																	Closure.drop(closure);
 																	let v5!: undefined;
 																	{
-																		let unwound4 = false;
-																		try {
-																			v5 = void 0;
-																		} catch (thrown4) {
-																			unwound4 = true;
-																			unwinding(thrown4, () => {
-																				Closure.drop(closure);
-																			});
-																			throw thrown4;
-																		} finally {
-																			if (!unwound4) {
-																				Closure.drop(closure);
-																			}
-																		}
+																		v5 = void 0;
+																		Closure.drop(closure);
 																	}
 																	let v6!: Arguments;
 																	const args7: [string] = [early.first[0]] satisfies [string];
@@ -427,7 +391,7 @@ export function parts(): undefined {
 																	let moved5 = false;
 																	let moved6 = false;
 																	{
-																		let unwound7 = false;
+																		let unwound6 = false;
 																		try {
 																			moved5 = true;
 																			const make5 = (both2: Loud): Remade<{
@@ -452,7 +416,7 @@ export function parts(): undefined {
 																				"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																			}["call"]> = make5(both.first);
 																			{
-																				let unwound6 = false;
+																				let unwound5 = false;
 																				try {
 																					moved6 = true;
 																					const make6 = (both3: Loud): Remade<{
@@ -477,7 +441,7 @@ export function parts(): undefined {
 																						"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																					}["call"]> = make6(both.second);
 																					{
-																						let unwound5 = false;
+																						let unwound4 = false;
 																						try {
 																							let v7!: Arguments;
 																							const args9: [string, string] = [right(), left()] satisfies [string, string];
@@ -509,33 +473,33 @@ export function parts(): undefined {
 																							}]);
 																							print(v7);
 																							return;
-																						} catch (thrown5) {
-																							unwound5 = true;
-																							unwinding(thrown5, () => {
+																						} catch (thrown4) {
+																							unwound4 = true;
+																							unwinding(thrown4, () => {
 																								Closure.drop(right);
 																							});
-																							throw thrown5;
+																							throw thrown4;
 																						} finally {
-																							if (!unwound5) {
+																							if (!unwound4) {
 																								Closure.drop(right);
 																							}
 																						}
 																					}
-																				} catch (thrown6) {
-																					unwound6 = true;
-																					unwinding(thrown6, () => {
+																				} catch (thrown5) {
+																					unwound5 = true;
+																					unwinding(thrown5, () => {
 																						Closure.drop(left);
 																					});
-																					throw thrown6;
+																					throw thrown5;
 																				} finally {
-																					if (!unwound6) {
+																					if (!unwound5) {
 																						Closure.drop(left);
 																					}
 																				}
 																			}
-																		} catch (thrown7) {
-																			unwound7 = true;
-																			unwinding(thrown7, () => {
+																		} catch (thrown6) {
+																			unwound6 = true;
+																			unwinding(thrown6, () => {
 																				{
 																					if (!moved5) {
 																						dropGlue0(both.first);
@@ -545,9 +509,9 @@ export function parts(): undefined {
 																					}
 																				}
 																			});
-																			throw thrown7;
+																			throw thrown6;
 																		} finally {
-																			if (!unwound7) {
+																			if (!unwound6) {
 																				{
 																					if (!moved5) {
 																						dropGlue0(both.first);
@@ -559,25 +523,25 @@ export function parts(): undefined {
 																			}
 																		}
 																	}
-																} catch (thrown8) {
-																	unwound8 = true;
-																	unwinding(thrown8, () => {
+																} catch (thrown7) {
+																	unwound7 = true;
+																	unwinding(thrown7, () => {
 																		if (live3) {
 																			Closure.drop(holder);
 																		}
 																	});
-																	throw thrown8;
+																	throw thrown7;
 																} finally {
-																	if (!unwound8) {
+																	if (!unwound7) {
 																		if (live3) {
 																			Closure.drop(holder);
 																		}
 																	}
 																}
 															}
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
 																{
 																	dropGlue0(early.first);
 																	if (!moved4) {
@@ -585,9 +549,9 @@ export function parts(): undefined {
 																	}
 																}
 															});
-															throw thrown9;
+															throw thrown8;
 														} finally {
-															if (!unwound9) {
+															if (!unwound8) {
 																{
 																	dropGlue0(early.first);
 																	if (!moved4) {
@@ -597,25 +561,25 @@ export function parts(): undefined {
 															}
 														}
 													}
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
 														if (live2) {
 															Closure.drop(consume);
 														}
 													});
-													throw thrown10;
+													throw thrown9;
 												} finally {
-													if (!unwound10) {
+													if (!unwound9) {
 														if (live2) {
 															Closure.drop(consume);
 														}
 													}
 												}
 											}
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
 												{
 													if (!moved3) {
 														dropGlue0(consumed.first);
@@ -623,9 +587,9 @@ export function parts(): undefined {
 													dropGlue0(consumed.second);
 												}
 											});
-											throw thrown11;
+											throw thrown10;
 										} finally {
-											if (!unwound11) {
+											if (!unwound10) {
 												{
 													if (!moved3) {
 														dropGlue0(consumed.first);
@@ -635,21 +599,21 @@ export function parts(): undefined {
 											}
 										}
 									}
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
 										Closure.drop(keep);
 									});
-									throw thrown12;
+									throw thrown11;
 								} finally {
-									if (!unwound12) {
+									if (!unwound11) {
 										Closure.drop(keep);
 									}
 								}
 							}
-						} catch (thrown13) {
-							unwound13 = true;
-							unwinding(thrown13, () => {
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
 								{
 									if (!moved2) {
 										dropGlue0(kept.first);
@@ -657,9 +621,9 @@ export function parts(): undefined {
 									dropGlue0(kept.second);
 								}
 							});
-							throw thrown13;
+							throw thrown12;
 						} finally {
-							if (!unwound13) {
+							if (!unwound12) {
 								{
 									if (!moved2) {
 										dropGlue0(kept.first);
@@ -669,25 +633,25 @@ export function parts(): undefined {
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						if (live) {
 							Closure.drop(first);
 						}
 					});
-					throw thrown14;
+					throw thrown13;
 				} finally {
-					if (!unwound14) {
+					if (!unwound13) {
 						if (live) {
 							Closure.drop(first);
 						}
 					}
 				}
 			}
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
 				{
 					if (!moved) {
 						dropGlue0(handed.first);
@@ -695,9 +659,9 @@ export function parts(): undefined {
 					dropGlue0(handed.second);
 				}
 			});
-			throw thrown15;
+			throw thrown14;
 		} finally {
-			if (!unwound15) {
+			if (!unwound14) {
 				{
 					if (!moved) {
 						dropGlue0(handed.first);
@@ -1048,7 +1012,7 @@ export function clones(): undefined {
 	const owned: Cloned = { 0: 3 } satisfies Cloned;
 	let live = true;
 	{
-		let unwound10 = false;
+		let unwound6 = false;
 		try {
 			live = false;
 			const make4 = (owned2: Cloned): Remade<{
@@ -1074,7 +1038,7 @@ export function clones(): undefined {
 			}["call"]> = make4(owned);
 			let live2 = true;
 			{
-				let unwound9 = false;
+				let unwound5 = false;
 				try {
 					const copy2: Remade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1089,7 +1053,7 @@ export function clones(): undefined {
 					});
 					let live3 = true;
 					{
-						let unwound8 = false;
+						let unwound4 = false;
 						try {
 							let v8!: Arguments;
 							const args11: [number, number] = [held(), copy2()] satisfies [number, number];
@@ -1127,20 +1091,8 @@ export function clones(): undefined {
 							Closure.drop(closure);
 							let v9!: undefined;
 							{
-								let unwound = false;
-								try {
-									v9 = void 0;
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										Closure.drop(closure);
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										Closure.drop(closure);
-									}
-								}
+								v9 = void 0;
+								Closure.drop(closure);
 							}
 							print(Fmt.compose(["first dropped\n"], [], []));
 							live3 = false;
@@ -1150,81 +1102,19 @@ export function clones(): undefined {
 							Closure.drop(closure2);
 							let v10!: undefined;
 							{
-								let unwound2 = false;
-								try {
-									v10 = void 0;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										Closure.drop(closure2);
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										Closure.drop(closure2);
-									}
-								}
-							}
-							const held3: Cloned = { 0: 1 } satisfies Cloned;
-							let s2!: Cloned;
-							let s3!: Cloned;
-							let live5 = true;
-							{
-								let unwound4 = false;
-								try {
-									const held2: Cloned = { 0: 2 } satisfies Cloned;
-									let s!: Cloned;
-									let live4 = true;
-									{
-										let unwound3 = false;
-										try {
-											s = { 0: 4 } satisfies Cloned;
-											live4 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live4) {
-													dropGlue2(held2);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live4) {
-													dropGlue2(held2);
-												}
-											}
-										}
-									}
-									s2 = held2;
-									s3 = s;
-									live5 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live5) {
-											dropGlue2(held3);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live5) {
-											dropGlue2(held3);
-										}
-									}
-								}
+								v10 = void 0;
+								Closure.drop(closure2);
 							}
 							const values: [Cloned, Cloned, Cloned] = [
-								held3,
-								s2,
-								s3
+								{ 0: 1 } satisfies Cloned,
+								{ 0: 2 } satisfies Cloned,
+								{ 0: 4 } satisfies Cloned
 							] satisfies [Cloned, Cloned, Cloned];
-							let live6 = true;
+							let live4 = true;
 							{
-								let unwound7 = false;
+								let unwound3 = false;
 								try {
-									live6 = false;
+									live4 = false;
 									const make5 = (values2: [Cloned, Cloned, Cloned]): Remade<{
 										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]> => {
@@ -1254,7 +1144,7 @@ export function clones(): undefined {
 										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]> = make5(values);
 									{
-										let unwound6 = false;
+										let unwound2 = false;
 										try {
 											const copy3: Remade<{
 												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1262,7 +1152,7 @@ export function clones(): undefined {
 												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]>().clone(tupled);
 											{
-												let unwound5 = false;
+												let unwound = false;
 												try {
 													let v11!: Arguments;
 													const args13: [number, number] = [tupled(), copy3()] satisfies [number, number];
@@ -1333,88 +1223,88 @@ export function clones(): undefined {
 													}]);
 													print(v12);
 													return;
-												} catch (thrown5) {
-													unwound5 = true;
-													unwinding(thrown5, () => {
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
 														Closure.drop(copy3);
 													});
-													throw thrown5;
+													throw thrown;
 												} finally {
-													if (!unwound5) {
+													if (!unwound) {
 														Closure.drop(copy3);
 													}
 												}
 											}
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
 												Closure.drop(tupled);
 											});
-											throw thrown6;
+											throw thrown2;
 										} finally {
-											if (!unwound6) {
+											if (!unwound2) {
 												Closure.drop(tupled);
 											}
 										}
 									}
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live6) {
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (live4) {
 											dropGlue3(values);
 										}
 									});
-									throw thrown7;
+									throw thrown3;
 								} finally {
-									if (!unwound7) {
-										if (live6) {
+									if (!unwound3) {
+										if (live4) {
 											dropGlue3(values);
 										}
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
 								if (live3) {
 									Closure.drop(copy2);
 								}
 							});
-							throw thrown8;
+							throw thrown4;
 						} finally {
-							if (!unwound8) {
+							if (!unwound4) {
 								if (live3) {
 									Closure.drop(copy2);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
 						if (live2) {
 							Closure.drop(held);
 						}
 					});
-					throw thrown9;
+					throw thrown5;
 				} finally {
-					if (!unwound9) {
+					if (!unwound5) {
 						if (live2) {
 							Closure.drop(held);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				if (live) {
 					dropGlue2(owned);
 				}
 			});
-			throw thrown10;
+			throw thrown6;
 		} finally {
-			if (!unwound10) {
+			if (!unwound6) {
 				if (live) {
 					dropGlue2(owned);
 				}
@@ -1792,60 +1682,12 @@ export function mainFuture(): FutureType<undefined> {
 		clones();
 		let v!: Arguments;
 		let v2!: string;
-		const held: Loud = { 0: "polled left" } satisfies Loud;
-		let s!: Loud;
-		let live = true;
-		{
-			let unwound = false;
-			try {
-				s = { 0: "polled right" } satisfies Loud;
-				live = false;
-			} catch (thrown) {
-				unwound = true;
-				unwinding(thrown, () => {
-					if (live) {
-						dropGlue0(held);
-					}
-				});
-				throw thrown;
-			} finally {
-				if (!unwound) {
-					if (live) {
-						dropGlue0(held);
-					}
-				}
-			}
-		}
-		const held2: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
-		let s2!: Loud;
-		let live2 = true;
-		{
-			let unwound2 = false;
-			try {
-				s2 = { 0: "polled last" } satisfies Loud;
-				live2 = false;
-			} catch (thrown2) {
-				unwound2 = true;
-				unwinding(thrown2, () => {
-					if (live2) {
-						dropGlue4(held2);
-					}
-				});
-				throw thrown2;
-			} finally {
-				if (!unwound2) {
-					if (live2) {
-						dropGlue4(held2);
-					}
-				}
-			}
-		}
-		let patternValue: FutureType<string> = awaited(held2, s2);
+		let patternValue: FutureType<string> = awaited([{ 0: "polled left" } satisfies Loud, { 0: "polled right" } satisfies Loud] satisfies [Loud, Loud], { 0: "polled last" } satisfies Loud);
 		let matched: boolean = false;
 		let __awaitee!: FutureType<string>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					matched = true;
 					let polled!: PollType<string>;
@@ -1863,14 +1705,14 @@ export function mainFuture(): FutureType<undefined> {
 						_taskContext = yield void 0;
 					}
 					v2 = polled[0];
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						Future.drop(__awaitee);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						Future.drop(__awaitee);
 					}
 				}
@@ -1900,7 +1742,7 @@ export function mainFuture(): FutureType<undefined> {
 		let __awaitee2!: FutureType<string>;
 		if (!matched2 && (__awaitee2 = patternValue2, true)) {
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					matched2 = true;
 					let polled2!: PollType<string>;
@@ -1918,14 +1760,14 @@ export function mainFuture(): FutureType<undefined> {
 						_taskContext = yield void 0;
 					}
 					v4 = polled2[0];
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						Future.drop(__awaitee2);
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						Future.drop(__awaitee2);
 					}
 				}
@@ -1948,108 +1790,12 @@ export function mainFuture(): FutureType<undefined> {
 			debugHex: null
 		}]);
 		print(v3);
-		const held3: Loud = { 0: "unpolled left" } satisfies Loud;
-		let s3!: Loud;
-		let live3 = true;
-		{
-			let unwound5 = false;
-			try {
-				s3 = { 0: "unpolled right" } satisfies Loud;
-				live3 = false;
-			} catch (thrown5) {
-				unwound5 = true;
-				unwinding(thrown5, () => {
-					if (live3) {
-						dropGlue0(held3);
-					}
-				});
-				throw thrown5;
-			} finally {
-				if (!unwound5) {
-					if (live3) {
-						dropGlue0(held3);
-					}
-				}
-			}
-		}
-		const held4: [Loud, Loud] = [held3, s3] satisfies [Loud, Loud];
-		let s4!: Loud;
-		let live4 = true;
-		{
-			let unwound6 = false;
-			try {
-				s4 = { 0: "unpolled last" } satisfies Loud;
-				live4 = false;
-			} catch (thrown6) {
-				unwound6 = true;
-				unwinding(thrown6, () => {
-					if (live4) {
-						dropGlue4(held4);
-					}
-				});
-				throw thrown6;
-			} finally {
-				if (!unwound6) {
-					if (live4) {
-						dropGlue4(held4);
-					}
-				}
-			}
-		}
-		Future.drop(awaited(held4, s4));
+		Future.drop(awaited([{ 0: "unpolled left" } satisfies Loud, { 0: "unpolled right" } satisfies Loud] satisfies [Loud, Loud], { 0: "unpolled last" } satisfies Loud));
 		print(Fmt.compose(["suspended\n"], [], []));
-		const held5: Loud = { 0: "suspended left" } satisfies Loud;
-		let s5!: Loud;
-		let live5 = true;
+		let future: FutureType<string> = awaited([{ 0: "suspended left" } satisfies Loud, { 0: "suspended right" } satisfies Loud] satisfies [Loud, Loud], { 0: "suspended last" } satisfies Loud);
+		let live = true;
 		{
-			let unwound7 = false;
-			try {
-				s5 = { 0: "suspended right" } satisfies Loud;
-				live5 = false;
-			} catch (thrown7) {
-				unwound7 = true;
-				unwinding(thrown7, () => {
-					if (live5) {
-						dropGlue0(held5);
-					}
-				});
-				throw thrown7;
-			} finally {
-				if (!unwound7) {
-					if (live5) {
-						dropGlue0(held5);
-					}
-				}
-			}
-		}
-		const held6: [Loud, Loud] = [held5, s5] satisfies [Loud, Loud];
-		let s6!: Loud;
-		let live6 = true;
-		{
-			let unwound8 = false;
-			try {
-				s6 = { 0: "suspended last" } satisfies Loud;
-				live6 = false;
-			} catch (thrown8) {
-				unwound8 = true;
-				unwinding(thrown8, () => {
-					if (live6) {
-						dropGlue4(held6);
-					}
-				});
-				throw thrown8;
-			} finally {
-				if (!unwound8) {
-					if (live6) {
-						dropGlue4(held6);
-					}
-				}
-			}
-		}
-		let future: FutureType<string> = awaited(held6, s6);
-		let live7 = true;
-		{
-			let unwound9 = false;
+			let unwound3 = false;
 			try {
 				const polled3: PollType<string> = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
@@ -2073,21 +1819,21 @@ export function mainFuture(): FutureType<undefined> {
 					debugHex: null
 				}]);
 				print(v5);
-				live7 = false;
+				live = false;
 				Future.drop(future);
 				print(Fmt.compose(["end\n"], [], []));
 				return;
-			} catch (thrown9) {
-				unwound9 = true;
-				unwinding(thrown9, () => {
-					if (live7) {
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					if (live) {
 						Future.drop(future);
 					}
 				});
-				throw thrown9;
+				throw thrown3;
 			} finally {
-				if (!unwound9) {
-					if (live7) {
+				if (!unwound3) {
+					if (live) {
 						Future.drop(future);
 					}
 				}
@@ -2169,74 +1915,24 @@ export function panicCasePartUnwinds(): undefined {
 	}
 }
 export function panicCaseClonePanics(): undefined {
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue2(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue2(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			}
-		}
-	}
 	let first!: Cloned;
-	let live3 = false;
+	let live = false;
 	let second!: Cloned;
-	let live4 = false;
+	let live2 = false;
 	let third!: Cloned;
-	let live5 = false;
+	let live3 = false;
 	const patternValue = [
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned,
+		{ 0: 3 } satisfies Cloned
 	] satisfies [Cloned, Cloned, Cloned];
-	true && (first = patternValue[0], live3 = true, true) && (second = patternValue[1], live4 = true, true) && (third = patternValue[2], live5 = true, true);
+	true && (first = patternValue[0], live = true, true) && (second = patternValue[1], live2 = true, true) && (third = patternValue[2], live3 = true, true);
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
+			live = false;
+			live2 = false;
 			live3 = false;
-			live4 = false;
-			live5 = false;
 			const make = (first2: Cloned, second2: Cloned, third2: Cloned): Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
@@ -2279,18 +1975,18 @@ export function panicCaseClonePanics(): undefined {
 					return make(made[0], made[1], made[2]);
 				});
 			};
-			const held3: Remade<{
+			const held: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(first, second, third);
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					PANIC_ON().v = 3;
 					const _copy: Remade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = duplicate<Remade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"]>>(held3, Closure.cloneRemade<{
+					}["call"]>>(held, Closure.cloneRemade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(), (value: Remade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2298,53 +1994,53 @@ export function panicCaseClonePanics(): undefined {
 						Closure.drop(value);
 					});
 					{
-						let unwound3 = false;
+						let unwound = false;
 						try {
 							return;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								Closure.drop(_copy);
 							});
-							throw thrown3;
+							throw thrown;
 						} finally {
-							if (!unwound3) {
+							if (!unwound) {
 								Closure.drop(_copy);
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						Closure.drop(held3);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Closure.drop(held);
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
-						Closure.drop(held3);
+					if (!unwound2) {
+						Closure.drop(held);
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				let failure!: unknown;
 				try {
-					if (live5) {
+					if (live3) {
 						dropGlue2(third);
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
-					if (live4) {
+					if (live2) {
 						dropGlue2(second);
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
 				}
 				try {
-					if (live3) {
+					if (live) {
 						dropGlue2(first);
 					}
 				} catch (error3) {
@@ -2354,26 +2050,26 @@ export function panicCaseClonePanics(): undefined {
 					throw continueUnwinding(failure);
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				let failure!: unknown;
 				try {
-					if (live5) {
+					if (live3) {
 						dropGlue2(third);
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
-					if (live4) {
+					if (live2) {
 						dropGlue2(second);
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
 				}
 				try {
-					if (live3) {
+					if (live) {
 						dropGlue2(first);
 					}
 				} catch (error3) {
@@ -2387,66 +2083,16 @@ export function panicCaseClonePanics(): undefined {
 	}
 }
 export function panicCaseTupleClonePanics(): undefined {
-	const held2: Cloned = { 0: 1 } satisfies Cloned;
-	let s2!: Cloned;
-	let s3!: Cloned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Cloned = { 0: 2 } satisfies Cloned;
-			let s!: Cloned;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Cloned;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue2(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue2(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue2(held2);
-				}
-			}
-		}
-	}
 	const values: [Cloned, Cloned, Cloned] = [
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Cloned,
+		{ 0: 2 } satisfies Cloned,
+		{ 0: 3 } satisfies Cloned
 	] satisfies [Cloned, Cloned, Cloned];
-	let live3 = true;
+	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
-			live3 = false;
+			live = false;
 			const make = (values2: [Cloned, Cloned, Cloned]): Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
@@ -2476,7 +2122,7 @@ export function panicCaseTupleClonePanics(): undefined {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(values);
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					PANIC_ON().v = 3;
 					const _copy: Remade<{
@@ -2485,44 +2131,44 @@ export function panicCaseTupleClonePanics(): undefined {
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>().clone(tupled);
 					{
-						let unwound3 = false;
+						let unwound = false;
 						try {
 							return;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								Closure.drop(_copy);
 							});
-							throw thrown3;
+							throw thrown;
 						} finally {
-							if (!unwound3) {
+							if (!unwound) {
 								Closure.drop(_copy);
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						Closure.drop(tupled);
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						Closure.drop(tupled);
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live3) {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
 					dropGlue3(values);
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
-				if (live3) {
+			if (!unwound3) {
+				if (live) {
 					dropGlue3(values);
 				}
 			}

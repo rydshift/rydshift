@@ -173,10 +173,12 @@ export const Graph = {
 			let patternValue: OptionType<number | bigint> = VecDeque.popFront(queue);
 			if (true && patternValue !== null && (node = patternValue, true)) {
 				Vec.push(order, node);
-				loop2: for (const item of Vec.index(self.adjacency, node, panicSite3)) {
-					const item2: [number | bigint, bigint] = item;
+				const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node, panicSite3);
+				const len = items.length;
+				loop2: for (let i = 0; i < len; i = i + 1) {
+					const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 					let neighbor!: number | bigint;
-					const patternValue2 = item2;
+					const patternValue2 = item;
 					true && (neighbor = patternValue2[0], true) && true;
 					if (!Vec.index(visited, neighbor, panicSite4)) {
 						Vec.indexMut(visited, neighbor, panicSite5).v = true;
@@ -193,12 +195,14 @@ export const Graph = {
 		if (Vec.index(visited, IntegerCrossing.narrowHybrid(node), panicSite6)) {
 			return;
 		}
-		Vec.indexMut(visited, IntegerCrossing.narrowHybrid(node), panicSite7).v = true;
+		Vec.setIndex(visited, IntegerCrossing.narrowHybrid(node), true, panicSite7);
 		Vec.push(order, node);
-		loop: for (const item of Vec.index(self.adjacency, node, panicSite8)) {
-			const item2: [number | bigint, bigint] = item;
+		const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node, panicSite8);
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
+			const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 			let neighbor!: number | bigint;
-			const patternValue = item2;
+			const patternValue = item;
 			true && (neighbor = patternValue[0], true) && true;
 			Graph.depthFirst(self, neighbor, visited, order);
 		}
@@ -262,10 +266,12 @@ export const Graph = {
 			let patternValue4: OptionType<ReverseType<number | bigint>> = BinaryHeap.pop(ready);
 			if (true && patternValue4 !== null && true && true && (node2 = patternValue4[0], true)) {
 				Vec.push(order, node2);
-				loop3: for (const item3 of Vec.index(self.adjacency, node2, panicSite11)) {
-					const item4: [number | bigint, bigint] = item3;
+				const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node2, panicSite11);
+				const len = items.length;
+				loop3: for (let i = 0; i < len; i = i + 1) {
+					const item3: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 					let neighbor2!: number | bigint;
-					const patternValue5 = item4;
+					const patternValue5 = item3;
 					true && (neighbor2 = patternValue5[0], true) && true;
 					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2, panicSite12);
 					place2.v = I32.sub(place2.v, 1, panicSite13);
@@ -324,11 +330,13 @@ export const Graph = {
 				})) {
 					continue loop;
 				}
-				loop2: for (const item of Vec.index(self.adjacency, node, panicSite17)) {
-					const item2: [number | bigint, bigint] = item;
+				const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node, panicSite17);
+				const len = items.length;
+				loop2: for (let i = 0; i < len; i = i + 1) {
+					const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 					let neighbor!: number | bigint;
 					let weight!: bigint;
-					const patternValue2 = item2;
+					const patternValue2 = item;
 					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
 					const candidate: bigint = U64.add(distance, weight, panicSite18);
 					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite19), (known2: bigint): boolean => {
@@ -466,10 +474,7 @@ export function graphs(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies (number | bigint)[];
 	const s: Graph = graph;
-	const repeat: boolean = false;
-	const slice: boolean[] = Array.from({ length: 7 }, () => {
-		return repeat;
-	});
+	const slice: boolean[] = Array<boolean>(7).fill(false);
 	const slice2: boolean[] | SliceMut<boolean> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	Graph.depthFirst(s, 0, Vec.sliceMut(slice2, 0, Vec.len(slice2)), order);
 	let v!: Arguments;
@@ -1127,7 +1132,8 @@ export function matrices(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const product: Matrix<bigint> = mul<bigint>(impl2<bigint>(I64.Clone).clone(left), Matrix.make<bigint>(3, 2, Vec.made([
+	const record = impl2<bigint>(I64.Clone);
+	const product: Matrix<bigint> = mul<bigint>(record.clone(left), Matrix.make<bigint>(3, 2, Vec.made([
 		7n,
 		8n,
 		9n,
@@ -1166,19 +1172,24 @@ export function matrices(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
+	const s2: Matrix<bigint> = Matrix.transpose<bigint>(left, I64.Clone, I64.Clone, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s3: bigint = trace<bigint>(product, I64.Clone, I64.Clone, I64.Add, I64.Default);
+	const record2 = impl2<bigint>(I64.Clone);
+	const s: Matrix<bigint> = record2.clone(product);
+	const record3 = impl2<bigint>(I64.Clone);
 	const args: [Matrix<bigint>, bigint, boolean, Matrix<bigint>, Matrix<bigint>] = [
-		Matrix.transpose<bigint>(left, I64.Clone, I64.Clone, {
-			size: 8,
-			align: 8,
-			copy: true,
-			freeze: true,
-			dropFree: true,
-			name: "i64",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}),
-		trace<bigint>(product, I64.Clone, I64.Clone, I64.Add, I64.Default),
-		eq<bigint>(mul<bigint>(impl2<bigint>(I64.Clone).clone(product), impl2<bigint>(I64.Clone).clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+		s2,
+		s3,
+		eq<bigint>(mul<bigint>(s, record3.clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 			size: 8,
 			align: 8,
 			copy: true,
@@ -1194,10 +1205,16 @@ export function matrices(): undefined {
 		left,
 		product
 	] satisfies [Matrix<bigint>, bigint, boolean, Matrix<bigint>, Matrix<bigint>];
+	const record4 = impl13<bigint>(I64.Display);
+	const s4: Argument = Fmt.arg(args[3], record4.fmt);
+	const record5 = impl13<bigint>(I64.Display);
+	const s5: Argument = s4;
+	const s6: Argument = Fmt.arg(args[0], record5.fmt);
+	const record6 = impl13<bigint>(I64.Display);
 	const args2: Argument[] = [
-		Fmt.arg(args[3], impl13<bigint>(I64.Display).fmt),
-		Fmt.arg(args[0], impl13<bigint>(I64.Display).fmt),
-		Fmt.arg(args[4], impl13<bigint>(I64.Display).fmt),
+		s5,
+		s6,
+		Fmt.arg(args[4], record6.fmt),
 		Fmt.arg(args[1], I64.Display.fmt),
 		Fmt.arg(args[2], Bool.Display.fmt)
 	] satisfies Argument[];
@@ -1277,7 +1294,8 @@ export function matrices(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl13<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record7 = impl13<bigint>(I64.Display);
+	const args4: Argument[] = [Fmt.arg(args3[0], record7.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -1347,7 +1365,7 @@ export function matrices(): undefined {
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]>(floats, pointed$[crate]_237335, F64.Clone, F64.Clone, {
+		}["call"]>(floats, pointed$[crate]_241375, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
 			copy: true,
@@ -1360,11 +1378,19 @@ export function matrices(): undefined {
 		floats,
 		edited
 	] satisfies [number, Matrix<number>, Matrix<number>, Matrix<number>];
+	const record8 = impl13<number>(F64.Display);
+	const s7: Argument = Fmt.arg(args5[2], record8.fmt);
+	const s8: Argument = Fmt.arg(args5[0], F64.Display.fmt);
+	const record9 = impl13<number>(F64.Display);
+	const s9: Argument = s7;
+	const s10: Argument = s8;
+	const s11: Argument = Fmt.arg(args5[1], record9.fmt);
+	const record10 = impl13<number>(F64.Display);
 	const args6: Argument[] = [
-		Fmt.arg(args5[2], impl13<number>(F64.Display).fmt),
-		Fmt.arg(args5[0], F64.Display.fmt),
-		Fmt.arg(args5[1], impl13<number>(F64.Display).fmt),
-		Fmt.arg(args5[3], impl13<number>(F64.Display).fmt)
+		s9,
+		s10,
+		s11,
+		Fmt.arg(args5[3], record10.fmt)
 	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1582,9 +1608,9 @@ export function impl13<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$[crate]_237335: {
+const pointed$[crate]_241375: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("[crate]:237335", pointed$[crate]_237335);
+Island.registerValue("[crate]:241375", pointed$[crate]_241375);

@@ -73,40 +73,26 @@ function dropGlue4<
 		}
 	}
 }
-function dropGlue6(value: PoisonErrorType<MutexGuardType<number>>): void {
-	MutexGuard.drop(PoisonError.intoInner(value));
-}
-function dropGlue5(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
-	if (value.ok) {
-		MutexGuard.drop(value.value);
-	} else {
-		dropGlue6(value.error);
-	}
-}
-function dropGlue8(value: PoisonErrorType<RwLockReadGuardType<number>>): void {
+function dropGlue6(value: PoisonErrorType<RwLockReadGuardType<number>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue7(value: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>>): void {
-	if (value.ok) {
-		RwLockReadGuard.drop(value.value);
-	} else {
-		dropGlue8(value.error);
-	}
-}
-function dropGlue9(value: ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>>): void {
-	if (value.ok) {} else {
-		dropGlue8(value.error);
-	}
-}
-function dropGlue10(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
+function dropGlue5(value: ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>>): void {
 	if (value.ok) {} else {
 		dropGlue6(value.error);
 	}
 }
-function dropGlue11(value: RcType<RustStringType>): void {
+function dropGlue8(value: PoisonErrorType<MutexGuardType<number>>): void {
+	MutexGuard.drop(PoisonError.intoInner(value));
+}
+function dropGlue7(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
+	if (value.ok) {} else {
+		dropGlue8(value.error);
+	}
+}
+function dropGlue9(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue12(value: RcType<Point>): void {
+function dropGlue10(value: RcType<Point>): void {
 	Rc.drop(value);
 }
 export type ReceiverRecord<Self> = {
@@ -1135,15 +1121,17 @@ export function compare<
 	const c: boolean = dictionary2.area(self) >= dictionary4.area(other);
 	let v3!: string;
 	if (c) {
-		v3 = ">=";
+		let v!: string;
+		v = ">=";
+		v3 = v;
 	} else {
-		let v4!: string;
-		v4 = "<";
-		v3 = v4;
+		let v2!: string;
+		v2 = "<";
+		v3 = v2;
 	}
 	const order: string = v3;
-	let v5!: RustStringType;
-	let v6!: Arguments;
+	let v4!: RustStringType;
+	let v5!: Arguments;
 	const args: [RustStringType, RustStringType, string] = [
 		dictionary2.name(self),
 		dictionary4.name(other),
@@ -1154,7 +1142,7 @@ export function compare<
 		Fmt.arg(args[2], Str.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt)
 	] satisfies Argument[];
-	v6 = Fmt.compose([
+	v5 = Fmt.compose([
 		"",
 		" ",
 		" ",
@@ -1194,8 +1182,8 @@ export function compare<
 			debugHex: null
 		}
 	]);
-	v5 = RustString.format(v6);
-	return v5;
+	v4 = RustString.format(v5);
+	return v4;
 }
 export function twice3<
 	Self,
@@ -1552,10 +1540,10 @@ export function dispatch(): undefined {
 	const args7: [RustStringType, RustStringType] = [compare<Tile, Rectangle>({ 0: 3 } satisfies Tile, {
 		0: 2,
 		1: 4
-	} satisfies Rectangle, impl4, impl6(impl4), impl7(impl5)), compared<Rectangle, Tile>({
+	} satisfies Rectangle, impl4, impl6, impl7), compared<Rectangle, Tile>({
 		0: 1,
 		1: 1
-	} satisfies Rectangle, { 0: 2 } satisfies Tile, impl7(impl5), impl6(impl4))] satisfies [RustStringType, RustStringType];
+	} satisfies Rectangle, { 0: 2 } satisfies Tile, impl7, impl6)] satisfies [RustStringType, RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1584,7 +1572,7 @@ export function dispatch(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustStringType, RustStringType] = [compared<Tile, Tile>({ 0: 5 } satisfies Tile, { 0: 5 } satisfies Tile, impl6(impl4), impl6(impl4)), Labelled.with_<string, number>({ 0: "area" } satisfies Labelled<string>, area2({ 0: 4 } satisfies Tile), Str.Display, U32.Display)] satisfies [RustStringType, RustStringType];
+	const args9: [RustStringType, RustStringType] = [compared<Tile, Tile>({ 0: 5 } satisfies Tile, { 0: 5 } satisfies Tile, impl6, impl6), Labelled.with_<string, number>({ 0: "area" } satisfies Labelled<string>, area2({ 0: 4 } satisfies Tile), Str.Display, U32.Display)] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1614,9 +1602,9 @@ export function dispatch(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [number, number, number] = [
-		direct<Robot>({} satisfies Robot, impl10(impl9)),
-		whereBound<Robot>({} satisfies Robot, impl11(impl9)),
-		split<Robot>({} satisfies Robot, impl12(impl9))
+		direct<Robot>({} satisfies Robot, impl10),
+		whereBound<Robot>({} satisfies Robot, impl11),
+		split<Robot>({} satisfies Robot, impl12)
 	] satisfies [number, number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], U8.Display.fmt),
@@ -1731,7 +1719,7 @@ export function spoken4(self: Held2): RustStringType {
 	return RustString.from("right");
 }
 export function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
@@ -2559,11 +2547,11 @@ export function conversions(): undefined {
 		y: 0
 	} satisfies Point);
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			const atomicShared: RcType<RustStringType> = Rc.new(RustString.from("arc"));
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					let v!: Arguments;
 					const args: [Point, RcType<Point>, RcType<RustStringType>] = [
@@ -2635,111 +2623,59 @@ export function conversions(): undefined {
 					let tmp2!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
 					let tmp3!: ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>> | undefined;
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							let v2!: Arguments;
 							const s: number = Cell.get(cell2);
 							const t: BorrowRefType<number[]> = RefCell.borrow(refcell, panicSite5);
 							tmp = t;
-							const s3: number = s;
-							const s4: BorrowRefType<number[]> = t;
-							const held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(lock);
-							let s2!: {
-								"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live = true;
-							{
-								let unwound2 = false;
-								try {
-									s2 = (guard: MutexGuardType<number>): number => {
-										{
-											let unwound = false;
-											try {
-												return guard.v;
-											} catch (thrown) {
-												unwound = true;
-												unwinding(thrown, () => {
-													MutexGuard.drop(guard);
-												});
-												throw thrown;
-											} finally {
-												if (!unwound) {
-													MutexGuard.drop(guard);
-												}
-											}
-										}
-									};
-									live = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live) {
-											dropGlue5(held);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live) {
-											dropGlue5(held);
+							const s2: number = s;
+							const s3: BorrowRefType<number[]> = t;
+							const t2: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(Mutex.lock(lock), (guard: MutexGuardType<number>): number => {
+								{
+									let unwound = false;
+									try {
+										return guard.v;
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											MutexGuard.drop(guard);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											MutexGuard.drop(guard);
 										}
 									}
 								}
-							}
-							const t2: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held, s2);
+							});
 							tmp2 = t2;
-							const s6: number = s3;
-							const s7: BorrowRefType<number[]> = s4;
-							const s8: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t2;
-							const held2: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>> = RwLock.read(readWrite);
-							let s5!: {
-								"call"(arg0: RwLockReadGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live2 = true;
-							{
-								let unwound4 = false;
-								try {
-									s5 = (guard2: RwLockReadGuardType<number>): number => {
-										{
-											let unwound3 = false;
-											try {
-												return guard2.v;
-											} catch (thrown3) {
-												unwound3 = true;
-												unwinding(thrown3, () => {
-													RwLockReadGuard.drop(guard2);
-												});
-												throw thrown3;
-											} finally {
-												if (!unwound3) {
-													RwLockReadGuard.drop(guard2);
-												}
-											}
-										}
-									};
-									live2 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live2) {
-											dropGlue7(held2);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live2) {
-											dropGlue7(held2);
+							const s4: number = s2;
+							const s5: BorrowRefType<number[]> = s3;
+							const s6: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t2;
+							const t3: ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>> = Result.map(RwLock.read(readWrite), (guard2: RwLockReadGuardType<number>): number => {
+								{
+									let unwound2 = false;
+									try {
+										return guard2.v;
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											RwLockReadGuard.drop(guard2);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											RwLockReadGuard.drop(guard2);
 										}
 									}
 								}
-							}
-							const t3: ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>> = Result.map(held2, s5);
+							});
 							tmp3 = t3;
 							const args3: [number, BorrowRefType<number[]>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>>, bigint] = [
+								s4,
+								s5,
 								s6,
-								s7,
-								s8,
 								t3,
 								Atomic.load(counter, AtomicOrdering.Relaxed)
 							] satisfies [number, BorrowRefType<number[]>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<RwLockReadGuardType<number>>>, bigint];
@@ -2815,20 +2751,20 @@ export function conversions(): undefined {
 								}
 							]);
 							print(v2);
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								let failure!: unknown;
 								try {
 									if (tmp3 !== void 0) {
-										dropGlue9(tmp3);
+										dropGlue5(tmp3);
 									}
 								} catch (error) {
 									failure = continued(failure, error);
 								}
 								try {
 									if (tmp2 !== void 0) {
-										dropGlue10(tmp2);
+										dropGlue7(tmp2);
 									}
 								} catch (error2) {
 									failure = continued(failure, error2);
@@ -2844,20 +2780,20 @@ export function conversions(): undefined {
 									throw continueUnwinding(failure);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								let failure!: unknown;
 								try {
 									if (tmp3 !== void 0) {
-										dropGlue9(tmp3);
+										dropGlue5(tmp3);
 									}
 								} catch (error) {
 									failure = continued(failure, error);
 								}
 								try {
 									if (tmp2 !== void 0) {
-										dropGlue10(tmp2);
+										dropGlue7(tmp2);
 									}
 								} catch (error2) {
 									failure = continued(failure, error2);
@@ -3097,27 +3033,27 @@ export function conversions(): undefined {
 					]);
 					print(v5);
 					return;
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
-						dropGlue11(atomicShared);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						dropGlue9(atomicShared);
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
-						dropGlue11(atomicShared);
+					if (!unwound4) {
+						dropGlue9(atomicShared);
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				dropGlue12(shared2);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue10(shared2);
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
-				dropGlue12(shared2);
+			if (!unwound5) {
+				dropGlue10(shared2);
 			}
 		}
 	}
@@ -3194,103 +3130,42 @@ export const impl4 = { clone: (arg0: Tile, _at?: LocationType): Tile => {
 export const impl5 = { clone: (arg0: Rectangle, _at?: LocationType): Rectangle => {
 	return clone2(arg0);
 } };
-export function impl6(supertrait0: {
-	readonly clone: (value: Tile, at?: LocationType) => Tile;
-} & {
-	"cloneFrom"?(target: Tile, source: Tile, at?: LocationType): undefined;
-}): {
-	"area"(arg0: Tile): number;
-	"name"(arg0: Tile): RustStringType;
-	"compare"<Other>(arg0: Tile, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Tile, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Tile, at?: LocationType) => Tile;
-	} & {
-		"cloneFrom"?(target: Tile, source: Tile, at?: LocationType): undefined;
-	};
-} {
-	const record = {
-		area: (arg0: Tile): number => {
-			return area2(arg0);
-		},
-		name: (arg0: Tile): RustStringType => {
-			return name3(arg0);
-		},
-		compare: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return compare<Tile, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return twice3<Tile, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record;
-}
-export function impl7(supertrait0: {
-	readonly clone: (value: Rectangle, at?: LocationType) => Rectangle;
-} & {
-	"cloneFrom"?(target: Rectangle, source: Rectangle, at?: LocationType): undefined;
-}): {
-	"area"(arg0: Rectangle): number;
-	"name"(arg0: Rectangle): RustStringType;
-	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Rectangle, at?: LocationType) => Rectangle;
-	} & {
-		"cloneFrom"?(target: Rectangle, source: Rectangle, at?: LocationType): undefined;
-	};
-} {
-	const record2 = {
-		area: (arg0: Rectangle): number => {
-			return area3(arg0);
-		},
-		name: (arg0: Rectangle): RustStringType => {
-			return name4(arg0);
-		},
-		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return twice3<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record2;
-}
+export const impl6 = {
+	area: (arg0: Tile): number => {
+		return area2(arg0);
+	},
+	name: (arg0: Tile): RustStringType => {
+		return name3(arg0);
+	},
+	compare: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return compare<Tile, Other>(arg0, arg1, impl4, impl6, dictionary1, void 0, drop0);
+	},
+	twice: <Other>(arg0: Tile, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return twice3<Tile, Other>(arg0, arg1, impl4, impl6, dictionary1, void 0, drop0);
+	},
+	Clone: impl4
+};
+export const impl7 = {
+	area: (arg0: Rectangle): number => {
+		return area3(arg0);
+	},
+	name: (arg0: Rectangle): RustStringType => {
+		return name4(arg0);
+	},
+	compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return compare<Rectangle, Other>(arg0, arg1, impl5, impl7, dictionary1, void 0, drop0);
+	},
+	twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return twice3<Rectangle, Other>(arg0, arg1, impl5, impl7, dictionary1, void 0, drop0);
+	},
+	Clone: impl5
+};
 export const impl9 = { value: (arg0: Robot): number => {
 	return value(arg0);
 } };
-export function impl10(supertrait0: {
-	"value"(arg0: Robot): number;
-}): {
-	readonly parent: {
-		"value"(arg0: Robot): number;
-	};
-} {
-	const record3 = { parent: supertrait0 };
-	return record3;
-}
-export function impl11(supertrait0: {
-	"value"(arg0: Robot): number;
-}): {
-	readonly parent: {
-		"value"(arg0: Robot): number;
-	};
-} {
-	const record4 = { parent: supertrait0 };
-	return record4;
-}
-export function impl12(supertrait0: {
-	"value"(arg0: Robot): number;
-}): {
-	readonly parent: {
-		"value"(arg0: Robot): number;
-	};
-} {
-	const record5 = { parent: supertrait0 };
-	return record5;
-}
+export const impl10 = { parent: impl9 };
+export const impl11 = { parent: impl9 };
+export const impl12 = { parent: impl9 };
 export const impl13 = { spoken: (arg0: Tile): RustStringType => {
 	return spoken(arg0);
 } };
@@ -3314,28 +3189,28 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 } };
 (function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
@@ -3355,28 +3230,28 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 });
 (function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
@@ -3394,30 +3269,30 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:8906", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+Island.registerMaker("values:[crate]:9232", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};
 		}) as unknown) as {
 			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"],
-		(Island.instanceValue("[crate]:296475:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: T): RustStringType => {
 				return dictionary1.spoken(argument0);
 			};

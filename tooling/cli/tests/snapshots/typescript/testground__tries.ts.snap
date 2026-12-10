@@ -590,8 +590,10 @@ export function polls(): undefined {
 		tag: "Ready",
 		0: err(RustString.from("bad"))
 	};
-	loop: for (const item of [s8, variant9] satisfies PollType<ResultType<number, RustStringType>>[]) {
-		const polled: PollType<ResultType<number, RustStringType>> = item;
+	const items: PollType<ResultType<number, RustStringType>>[] = [s8, variant9] satisfies PollType<ResultType<number, RustStringType>>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const polled: PollType<ResultType<number, RustStringType>> = items[i] as PollType<ResultType<number, RustStringType>>;
 		let v3!: Arguments;
 		const args5: [PollType<ResultType<number, RustStringType>>, PollType<ResultType<number, number | bigint>>] = [Poll.mapOk(Poll.Clone(Result.Clone(U8.Clone, RustString.Clone)).clone(polled), (value3: number): number => {
 			return U8.add(value3, 1, panicSite17);
@@ -630,14 +632,14 @@ export function polls(): undefined {
 		tag: "Ready",
 		0: some(ok(7))
 	};
-	const item2: PollType<OptionType<ResultType<number, RustStringType>>> = variant10;
+	const item: PollType<OptionType<ResultType<number, RustStringType>>> = variant10;
 	const variant11: PollType<OptionType<ResultType<number, RustStringType>>> = {
 		tag: "Ready",
 		0: null
 	};
 	const ended: PollType<OptionType<ResultType<number, RustStringType>>> = variant11;
 	let v4!: Arguments;
-	const args7: [PollType<OptionType<ResultType<number, RustStringType>>>, PollType<OptionType<ResultType<number, number | bigint>>>] = [Poll.mapOkOption(item2, (value4: number): number => {
+	const args7: [PollType<OptionType<ResultType<number, RustStringType>>>, PollType<OptionType<ResultType<number, number | bigint>>>] = [Poll.mapOkOption(item, (value4: number): number => {
 		return U32.mul(U32.cast(value4, "u8"), 3, panicSite18);
 	}), Poll.mapErrOption(ended, (error2: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.len(error2));
@@ -1225,7 +1227,7 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[], pointed$[crate]_301742)] satisfies [ResultType<number, ParseIntErrorType>[]];
+	] satisfies string[], pointed$[crate]_306028)] satisfies [ResultType<number, ParseIntErrorType>[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -1331,9 +1333,9 @@ export const impl5 = { fmt: (arg0: Code, arg1: FormatterType): ResultType<undefi
 export const impl6 = { from: (arg0: number, _at?: LocationType): Code => {
 	return from2(arg0);
 } };
-const pointed$[crate]_301742: {
+const pointed$[crate]_306028: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, ParseIntErrorType>;
 }["call"] = (argument0_: string): ResultType<number, ParseIntErrorType> => {
 	return I32.fromStr(argument0_);
 };
-Island.registerValue("[crate]:301742", pointed$[crate]_301742);
+Island.registerValue("[crate]:306028", pointed$[crate]_306028);

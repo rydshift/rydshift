@@ -1622,7 +1622,7 @@ export function conversions(): undefined {
 			Error: vt2,
 			Debug: impl0,
 			Display: impl1,
-			[Dyn.COPY_KEY]: "[crate]:198025"
+			[Dyn.COPY_KEY]: "[crate]:201656"
 		}
 	};
 	{
@@ -3036,7 +3036,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:198025", Island.of<Failure>({
+Island.registerObject("[crate]:201656", Island.of<Failure>({
 	encode: (writer, value) => {
 		Island.u32.encode(writer, value[0]);
 		Island.u16.encode(writer, value[1]);
@@ -3054,7 +3054,7 @@ Island.registerObject("[crate]:198025", Island.of<Failure>({
 		Error: vt,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:198025"
+		[Dyn.COPY_KEY]: "[crate]:201656"
 	};
 }, {
 	size: 8,

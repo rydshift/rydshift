@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, fieldRef, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_machines.rs", 27, 9);
 const panicSite1 = Location.at("tooling/testground/src/programs_machines.rs", 78, 22);
@@ -326,18 +326,24 @@ export const Traffic = {
 		]);
 		v2 = RustString.format(v3);
 		const description: RustStringType = v2;
-		const s: RustStringType = RustString.Clone.clone(description);
-		const place: Traffic = self;
-		const value2: OptionType<History> = some({
-			description: s,
-			previous: Option.take(ref(() => {
-				return place.history;
-			}, (value: OptionType<History>) => {
-				place.history = value;
-			}))
+		const value: OptionType<History> = some({
+			description: RustString.Clone.clone(description),
+			previous: Option.take(fieldRef(self, "history"))
 		} satisfies History);
-		self.history = value2;
-		loop: for (const item of self.observers) {
+		self.history = value;
+		const items: DynType<{
+			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+		} & {
+			readonly Observer: {
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}, RcType<RefCellType<unknown>>>[] = self.observers;
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
 			const observer: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -348,7 +354,17 @@ export const Traffic = {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, RcType<RefCellType<unknown>>> = item;
+			}, RcType<RefCellType<unknown>>> = items[i] as DynType<{
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			} & {
+				readonly Observer: {
+					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}, RcType<RefCellType<unknown>>>;
 			let tmp!: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -780,7 +796,8 @@ export function vend(state: Vending, press: Press, observers: DynType<{
 	const patternValue2 = v;
 	true && (next = patternValue2[0], true) && (returned = patternValue2[1], true);
 	Mem.replaceObject(state, next);
-	loop: for (const item2 of observers) {
+	const len = observers.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
 		const observer: DynType<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		} & {
@@ -791,7 +808,17 @@ export function vend(state: Vending, press: Press, observers: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}, RcType<RefCellType<unknown>>> = item2;
+		}, RcType<RefCellType<unknown>>> = observers[i] as DynType<{
+			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+		} & {
+			readonly Observer: {
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}, RcType<RefCellType<unknown>>>;
 		let tmp!: DynType<{
 			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 		} & {
@@ -1098,14 +1125,16 @@ export function machines(): undefined {
 							{
 								let unwound3 = false;
 								try {
-									loop: for (const item of [
+									const items: Signal[] = [
 										("Timer" satisfies Signal) as Signal,
 										("Timer" satisfies Signal) as Signal,
 										("Emergency" satisfies Signal) as Signal,
 										("Timer" satisfies Signal) as Signal,
 										("Reset" satisfies Signal) as Signal
-									] satisfies Signal[]) {
-										const signal: Signal = item;
+									] satisfies Signal[];
+									const len = items.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const signal: Signal = items[i] as Signal;
 										Traffic.dispatch(traffic, signal);
 									}
 									let v!: Arguments;
@@ -1147,7 +1176,7 @@ export function machines(): undefined {
 											price: 125
 										} satisfies Press) as Press;
 									};
-									loop2: for (const item2 of [
+									const items2: Press[] = [
 										tea(),
 										({
 											tag: "Insert",
@@ -1174,8 +1203,10 @@ export function machines(): undefined {
 											tag: "Insert",
 											0: 20
 										} satisfies Press) as Press
-									] satisfies Press[]) {
-										const press: Press = item2;
+									] satisfies Press[];
+									const len2 = items2.length;
+									loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+										const press: Press = items2[i2] as Press;
 										let v2!: Arguments;
 										const args3: [ResultType<number, Refusal>] = [vend(state, press, observers)] satisfies [ResultType<number, Refusal>];
 										const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U32.Debug, impl22).fmt)] satisfies Argument[];

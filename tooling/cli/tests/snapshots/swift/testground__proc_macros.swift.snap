@@ -246,54 +246,46 @@ extension crate {
                 try RydshiftMirror.Io.print(value)
             }
             var extended: RydshiftMirror.TokenStream = RydshiftMirror.ProcMacro.newStream()
-            let called_closure_1: () -> RydshiftMirror.TokenStream = { () -> RydshiftMirror.TokenStream in
+            try RydshiftMirror.Stepped<crate.proc_macros.impl0>(crate.proc_macros.Told(left: (1 as Swift.UInt32))).extendStreams(into: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.TokenStream in
                 return extended
-            }
-            let called_closure_2: (RydshiftMirror.TokenStream) -> () = { (written: RydshiftMirror.TokenStream) -> () in
+            }, set: { (written: RydshiftMirror.TokenStream) -> () in
                 extended = written
-            }
-            try RydshiftMirror.Stepped<crate.proc_macros.impl0>(crate.proc_macros.Told(left: (1 as Swift.UInt32))).extendStreams(into: RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2))
-            let called_closure_3: () -> RydshiftMirror.TokenStream = { () -> RydshiftMirror.TokenStream in
+            }))
+            try RydshiftMirror.Vec<Swift.Never>(growth: RydshiftMirror.VecGrowth(size: (20 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).extendTrees(into: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.TokenStream in
                 return extended
-            }
-            let called_closure_4: (RydshiftMirror.TokenStream) -> () = { (written_1: RydshiftMirror.TokenStream) -> () in
+            }, set: { (written_1: RydshiftMirror.TokenStream) -> () in
                 extended = written_1
-            }
-            try RydshiftMirror.Vec<Swift.Never>(growth: RydshiftMirror.VecGrowth(size: (20 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).extendTrees(into: RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4))
-            let called_closure_5: () -> RydshiftMirror.TokenStream = { () -> RydshiftMirror.TokenStream in
+            }))
+            try RydshiftMirror.Iter<Swift.Never>.empty().extendItems(into: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.TokenStream in
                 return extended
-            }
-            let called_closure_6: (RydshiftMirror.TokenStream) -> () = { (written_2: RydshiftMirror.TokenStream) -> () in
+            }, set: { (written_2: RydshiftMirror.TokenStream) -> () in
                 extended = written_2
-            }
-            try RydshiftMirror.Iter<Swift.Never>.empty().extendItems(into: RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6))
-            let called_closure_7: () -> RydshiftMirror.TokenStream = { () -> RydshiftMirror.TokenStream in
+            }))
+            try RydshiftMirror.Stepped<crate.proc_macros.impl1<Swift.Never, RydshiftMirror.NoGlue<Swift.Never>>>(crate.proc_macros.Hinted<Swift.Never>(lower: (3 as Swift.UInt), items: RydshiftMirror.PhantomData())).extendItems(into: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.TokenStream in
                 return extended
-            }
-            let called_closure_8: (RydshiftMirror.TokenStream) -> () = { (written_3: RydshiftMirror.TokenStream) -> () in
+            }, set: { (written_3: RydshiftMirror.TokenStream) -> () in
                 extended = written_3
-            }
-            try RydshiftMirror.Stepped<crate.proc_macros.impl1<Swift.Never, RydshiftMirror.NoGlue<Swift.Never>>>(crate.proc_macros.Hinted<Swift.Never>(lower: (3 as Swift.UInt), items: RydshiftMirror.PhantomData())).extendItems(into: RydshiftMirror.MutRef(get: called_closure_7, set: called_closure_8))
+            }))
             let from_trees: RydshiftMirror.TokenStream = try RydshiftMirror.Vec<Swift.Never>(growth: RydshiftMirror.VecGrowth(size: (20 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).collectTokenTrees()
             let from_streams: RydshiftMirror.TokenStream = try RydshiftMirror.Vec<RydshiftMirror.TokenStream>(elements: [RydshiftMirror.ProcMacro.newStream(), RydshiftMirror.ProcMacro.newStream()], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).collectTokenStreams()
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: (RydshiftMirror.TokenStream, RydshiftMirror.TokenStream, RydshiftMirror.TokenStream) = (extended, from_trees, from_streams)
                 let value_3: RydshiftMirror.TokenStream = args_2.0
-                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TokenStream.Debug.fmt(value_3, formatter_1)
                 }
-                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
                 let value_4: RydshiftMirror.TokenStream = args_2.1
-                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TokenStream.Debug.fmt(value_4, formatter_2)
                 }
-                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                 let value_6: RydshiftMirror.TokenStream = args_2.2
-                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TokenStream.Debug.fmt(value_6, formatter_3)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_5, value_7, RydshiftMirror.Argument(called_closure_11)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_5, value_7, RydshiftMirror.Argument(called_closure_3)]
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_2)
             }
@@ -652,21 +644,19 @@ extension crate {
 
         public static func panic_case_hint_no_buffer_holds() throws(RydshiftMirror.Panic) -> () {
             var stream: RydshiftMirror.TokenStream = RydshiftMirror.ProcMacro.newStream()
-            let called_closure_0: () -> RydshiftMirror.TokenStream = { () -> RydshiftMirror.TokenStream in
+            try RydshiftMirror.Stepped<crate.proc_macros.impl1<Swift.Never, RydshiftMirror.NoGlue<Swift.Never>>>(crate.proc_macros.Hinted<Swift.Never>(lower: (18446744073709551615 as Swift.UInt), items: RydshiftMirror.PhantomData())).extendTrees(into: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.TokenStream in
                 return stream
-            }
-            let called_closure_1: (RydshiftMirror.TokenStream) -> () = { (written: RydshiftMirror.TokenStream) -> () in
+            }, set: { (written: RydshiftMirror.TokenStream) -> () in
                 stream = written
-            }
-            try RydshiftMirror.Stepped<crate.proc_macros.impl1<Swift.Never, RydshiftMirror.NoGlue<Swift.Never>>>(crate.proc_macros.Hinted<Swift.Never>(lower: (18446744073709551615 as Swift.UInt), items: RydshiftMirror.PhantomData())).extendTrees(into: RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
+            }))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.TokenStream> = RydshiftMirror.Tuple1(stream)
                 let value_1: RydshiftMirror.TokenStream = args._0
-                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TokenStream.Debug.fmt(value_1, formatter)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }

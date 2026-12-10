@@ -64,12 +64,12 @@ function dropGlue4<F>(value: F[], drop0?: (value: F) => void): void {
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_83484(by);
+	return closureOf$[crate]_84409(by);
 }
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_83495(base, by);
+	return closureOf$[crate]_84420(base, by);
 }
 export type HandlerRecord<
 	Self,
@@ -1537,15 +1537,17 @@ export function heaps(): undefined {
 	}) satisfies BinaryHeapType<Job<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>;
-	loop: for (const item of [
+	const items: [number, number][] = [
 		[3, 1] satisfies [number, number],
 		[7, 2] satisfies [number, number],
 		[5, 3] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const item2: [number, number] = item;
+	] satisfies [number, number][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, number] = items[i] as [number, number];
 		let priority!: number;
 		let by!: number;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (priority = patternValue[0], true) && (by = patternValue[1], true);
 		BinaryHeap.push(heap, {
 			priority,
@@ -1696,6 +1698,9 @@ export function heaps(): undefined {
 	print(v3);
 	return;
 }
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	F,
@@ -1782,133 +1787,73 @@ export function runItems<
 }, drop0?: (value: F) => void, drop1?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			const impl = dictionary3;
 			let provided!: MapIter<F, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound4 = false;
-					try {
-						s2 = (function_2: F): number => {
-							{
-								let unwound3 = false;
-								try {
-									return function_2(panicSite20, Location.stdAt(stdSite0));
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										if (drop0 !== void 0) {
-											drop0(function_2);
-										}
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										if (drop0 !== void 0) {
-											drop0(function_2);
-										}
-									}
+				provided = own(items, (function_2: F): number => {
+					{
+						let unwound2 = false;
+						try {
+							return function_2(panicSite20, Location.stdAt(stdSite0));
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (drop0 !== void 0) {
+									drop0(function_2);
 								}
-							}
-						};
-						live3 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live3) {
-								if (drop1 !== void 0) {
-									drop1(held2);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live3) {
-								if (drop1 !== void 0) {
-									drop1(held2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (drop0 !== void 0) {
+									drop0(function_2);
 								}
 							}
 						}
 					}
-				}
-				provided = own(held2, s2, panicSite21);
+				}, panicSite21);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						s = (function_: F): number => {
-							{
-								let unwound = false;
-								try {
-									return function_(panicSite20, Location.stdAt(stdSite0));
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										if (drop0 !== void 0) {
-											drop0(function_);
-										}
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										if (drop0 !== void 0) {
-											drop0(function_);
-										}
-									}
+				provided = Iter.map(Iter.fromRecordHybrid(items, dictionary3, drop1), (function_: F): number => {
+					{
+						let unwound = false;
+						try {
+							return function_(panicSite20, Location.stdAt(stdSite0));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop0 !== void 0) {
+									drop0(function_);
 								}
-							}
-						};
-						live2 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop1 !== void 0) {
-									drop1(held);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop1 !== void 0) {
-									drop1(held);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop0 !== void 0) {
+									drop0(function_);
 								}
 							}
 						}
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3, drop1), s);
+				});
 			}
 			return Iter.sum(provided, I32);
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(items);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(items);
@@ -2164,7 +2109,7 @@ export function noisy(value: number): {
 		let unwound = false;
 		try {
 			live = false;
-			return closureOf$[crate]_84677(held);
+			return closureOf$[crate]_85599(held);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2687,32 +2632,32 @@ export function impl8<F extends {
 	};
 	return record7;
 }
-const closureOf$[crate]_83484 = (by2: number): {
+const closureOf$[crate]_84409 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:83484", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:84409", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:83484", Island.of<[number]>({
+Island.registerClosure("[crate]:84409", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_83484);
-const closureOf$[crate]_83495 = (base2: number, by2: number): {
+}), closureOf$[crate]_84409);
+const closureOf$[crate]_84420 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:83495", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:84420", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:83495", Island.of<[number, number]>({
+Island.registerClosure("[crate]:84420", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2720,13 +2665,13 @@ Island.registerClosure("[crate]:83495", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_83495);
-const closureOf$[crate]_84677 = (held2: Noisy): {
+}), closureOf$[crate]_84420);
+const closureOf$[crate]_85599 = (held2: Noisy): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: Noisy = held2;
 	let owned = true;
-	return Island.closureMade("[crate]:84677", [held2], Closure.owning((): number => {
+	return Island.closureMade("[crate]:85599", [held2], Closure.owning((): number => {
 		return Noisy.value(held3);
 	}, (): void => {
 		if (owned) {
@@ -2734,7 +2679,7 @@ const closureOf$[crate]_84677 = (held2: Noisy): {
 		}
 	}));
 };
-Island.registerClosure("[crate]:84677", Island.of<[Noisy]>({
+Island.registerClosure("[crate]:85599", Island.of<[Noisy]>({
 	encode: (writer, value2) => {
 		Island.of<Noisy>({
 			encode: (writer2, value3) => {
@@ -2755,4 +2700,4 @@ Island.registerClosure("[crate]:84677", Island.of<[Noisy]>({
 			}
 		}).decode(reader)];
 	}
-}), closureOf$[crate]_84677);
+}), closureOf$[crate]_85599);

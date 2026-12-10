@@ -819,6 +819,9 @@ export type Viewing<P> = {
 	}>;
 	part: P;
 };
+export interface ContainedTypes {
+	readonly A0: unknown;
+}
 export type ContainedRecord<
 	Self,
 	Associated0
@@ -8820,16 +8823,7 @@ export const impl12 = {
 			readonly default: () => [V, number];
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl11<V>(dictionary1, dictionary2, dictionary3, dictionary4, impl10<V>(dictionary1), required0),
-			Debug: impl10<V>(dictionary1)
-		};
+		return impl11<V>(dictionary1, dictionary2, dictionary3, dictionary4, impl10<V>(dictionary1), required0);
 	}
 };

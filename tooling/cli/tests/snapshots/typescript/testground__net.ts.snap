@@ -210,7 +210,7 @@ export function v4(): undefined {
 		}
 	]);
 	print(v3);
-	loop: for (const item of [
+	const items: string[] = [
 		"10.1.2.3",
 		"172.16.0.1",
 		"192.168.1.1",
@@ -225,8 +225,10 @@ export function v4(): undefined {
 		"256.1.1.1",
 		"",
 		"a.b.c.d"
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let patternValue: ResultType<Ipv4AddrType, AddrParseErrorType> = Ipv4Addr.FromStr.fromStr(text);
 		let matched: boolean = false;
 		let address!: Ipv4AddrType;
@@ -624,8 +626,10 @@ export function v6(): undefined {
 		Ipv6Addr.new(1, 2, 3, 4, 5, 6, 7, 8),
 		Ipv6Addr.new(1, 0, 3, 4, 5, 6, 7, 8)
 	] satisfies Ipv6AddrType[];
-	loop: for (const item of samples.slice()) {
-		const address: Ipv6AddrType = item;
+	const items: Ipv6AddrType[] = samples.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const address: Ipv6AddrType = items[i] as Ipv6AddrType;
 		let v!: Arguments;
 		const args: [Ipv6AddrType, number[], number[], boolean, boolean, boolean, OptionType<Ipv4AddrType>, OptionType<Ipv4AddrType>, IpAddrType, Ipv6AddrType] = [
 			address,
@@ -790,7 +794,7 @@ export function v6(): undefined {
 		]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"::",
 		"::1",
 		"2001:db8::1",
@@ -803,8 +807,10 @@ export function v6(): undefined {
 		"fe80::1%eth0",
 		"::1.2.3.4",
 		":::"
-	] satisfies string[]) {
-		const text: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const text: string = items2[i2] as string;
 		let patternValue: ResultType<Ipv6AddrType, AddrParseErrorType> = Ipv6Addr.FromStr.fromStr(text);
 		let matched: boolean = false;
 		let address2!: Ipv6AddrType;
@@ -1057,10 +1063,12 @@ export function either(): undefined {
 		] satisfies number[]),
 		IpAddr.fromIpv6(Ipv6Addr.UNSPECIFIED)
 	] satisfies IpAddrType[];
-	loop: for (const item of addresses.map((element: IpAddrType): IpAddrType => {
+	const items: IpAddrType[] = addresses.map((element: IpAddrType): IpAddrType => {
 		return { ...element };
-	})) {
-		const address: IpAddrType = item;
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const address: IpAddrType = items[i] as IpAddrType;
 		let v!: Arguments;
 		const args: [IpAddrType, boolean, boolean, boolean, boolean, boolean, IpAddrType, IpAddrType] = [
 			address,
@@ -1239,12 +1247,14 @@ export function either(): undefined {
 			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"1.2.3.4",
 		"::1",
 		"nope"
-	] satisfies string[]) {
-		const text: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const text: string = items2[i2] as string;
 		const parsed: ResultType<IpAddrType, AddrParseErrorType> = IpAddr.FromStr.fromStr(text);
 		let v5!: Arguments;
 		const args7: [ResultType<IpAddrType, AddrParseErrorType>] = [parsed] satisfies [ResultType<IpAddrType, AddrParseErrorType>];
@@ -1760,7 +1770,7 @@ export function sockets(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	loop: for (const item of [
+	const items: string[] = [
 		"127.0.0.1:80",
 		"[::1]:443",
 		"[::1%3]:443",
@@ -1768,8 +1778,10 @@ export function sockets(): undefined {
 		"[::1]",
 		"1.2.3.4:99999",
 		"[fe80::1]:0"
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let patternValue: ResultType<SocketAddrType, AddrParseErrorType> = SocketAddr.FromStr.fromStr(text);
 		let matched: boolean = false;
 		let address!: SocketAddrType;

@@ -51,7 +51,7 @@ extension crate.modules {
 }
 
 extension crate.modules.shapes.Meter {
-    public static func new(_ reading: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.modules.shapes.Meter {
+    public static func new(_ reading: Swift.Int64) -> crate.modules.shapes.Meter {
         return crate.modules.shapes.Meter(reading: reading, calls: (0 as Swift.UInt32))
     }
 

@@ -365,7 +365,7 @@ export function drop_4(self: Tick): undefined {
 	return;
 }
 export function ticks(range: RangeType<number>): Tick[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_172310), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_173497), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -684,9 +684,9 @@ export const impl33 = { cmp: (arg0: Tick, arg1: Tick): OrderingType => {
 export const impl38 = { get: (arg0: Loud, caller0?: LocationType): string => {
 	return get(arg0);
 } };
-const pointed$[crate]_172310: {
+const pointed$[crate]_173497: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:172310", pointed$[crate]_172310);
+Island.registerValue("[crate]:173497", pointed$[crate]_173497);

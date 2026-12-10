@@ -133,11 +133,15 @@ export function bytesWithoutCase(): undefined {
 			91
 		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>]
 	] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>][];
-	loop: for (const item of pairs.slice()) {
-		const item2: [number[] | SliceMut<number>, number[] | SliceMut<number>] = item;
+	const items: [number[] | SliceMut<number>, number[] | SliceMut<number>][] = pairs.map((element: [number[] | SliceMut<number>, number[] | SliceMut<number>]): [number[] | SliceMut<number>, number[] | SliceMut<number>] => {
+		return [element[0], element[1]] as [number[] | SliceMut<number>, number[] | SliceMut<number>];
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number[] | SliceMut<number>, number[] | SliceMut<number>] = items[i] as [number[] | SliceMut<number>, number[] | SliceMut<number>];
 		let left!: number[] | SliceMut<number>;
 		let right!: number[] | SliceMut<number>;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
 		let v!: Arguments;
 		const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, boolean] = [
@@ -1433,12 +1437,14 @@ export function kinds(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	loop: for (const item of [
+	const items: ErrorKind[] = [
 		"NotFound",
 		"Other",
 		"Unsupported"
-	] satisfies ErrorKind[]) {
-		const kind: ErrorKind = item;
+	] satisfies ErrorKind[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const kind: ErrorKind = items[i] as ErrorKind;
 		let v5!: Arguments;
 		const args9: [bigint, ErrorKind] = [hashed<ErrorKind>(kind, Io.ErrorKindHash), kind] satisfies [bigint, ErrorKind];
 		const args10: Argument[] = [Fmt.arg(args9[1], Io.ErrorKindDebug.fmt), Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
@@ -1476,8 +1482,10 @@ export function kinds(): undefined {
 		F64.classify(Number.POSITIVE_INFINITY),
 		F64.classify(2.5)
 	] satisfies string[];
-	loop2: for (const item2 of categories.slice()) {
-		const category: string = item2;
+	const items2: string[] = categories.slice();
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const category: string = items2[i2] as string;
 		let v6!: Arguments;
 		const args11: [boolean, string] = [{
 			...Str.PartialEq,

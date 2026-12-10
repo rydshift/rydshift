@@ -247,6 +247,9 @@ export function relabel<
 		}
 	}
 }
+export interface MeasuredTypes {
+	readonly A0: unknown;
+}
 export type MeasuredRecord<
 	Self,
 	Associated0
@@ -337,6 +340,10 @@ export function measured<
 			}
 		}
 	}
+}
+export interface OutputModeTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
 }
 export type OutputModeRecord<
 	Self,

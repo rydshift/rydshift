@@ -498,7 +498,7 @@ export function described(error: DynType<ErrorVtable>): RustStringType {
 		cause: (value: DynType<ErrorVtable>) => {
 			return value.vtable.Error.cause(value.data);
 		}
-	}.source(error), pointed$[crate]_253854), error] satisfies [OptionType<RustStringType>, DynType<ErrorVtable>];
+	}.source(error), pointed$[crate]_257894), error] satisfies [OptionType<RustStringType>, DynType<ErrorVtable>];
 	const args2: Argument[] = [Fmt.arg(args[1], RustString.unspecialized(Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	}).fmt), Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -657,7 +657,7 @@ export function weighed<P>(problem: P, dictionary1: DynBound<P, ProblemObjectRec
 	return v;
 }
 export function problems(): undefined {
-	const vt = impl8(impl7);
+	const vt = impl8;
 	const problem: DynType<{
 		"weight"(arg0: unknown): number;
 	} & {
@@ -982,7 +982,7 @@ export function problems(): undefined {
 				}>) => {
 					return value.vtable.Error.cause(value.data);
 				}
-			}.source(problem), pointed$[crate]_254043)] satisfies [OptionType<RustStringType>];
+			}.source(problem), pointed$[crate]_258083)] satisfies [OptionType<RustStringType>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -1576,7 +1576,7 @@ export function problems(): undefined {
 						cause: (value: DynType<ErrorVtable>) => {
 							return value.vtable.Error.cause(value.data);
 						}
-					}.source(upcast), pointed$[crate]_254162), upcast] satisfies [OptionType<RustStringType>, DynType<ErrorVtable>];
+					}.source(upcast), pointed$[crate]_258202), upcast] satisfies [OptionType<RustStringType>, DynType<ErrorVtable>];
 					const args12: Argument[] = [Fmt.arg(args11[1], (Dyn.Display as {
 						"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 					}).fmt), Fmt.arg(args11[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
@@ -1606,7 +1606,7 @@ export function problems(): undefined {
 						debugHex: null
 					}]);
 					print(v6);
-					const vt2 = impl9(impl8(impl7));
+					const vt2 = impl9;
 					const grave: DynType<{
 						"verdict"(arg0: unknown): RustStringType;
 					} & {
@@ -1659,7 +1659,7 @@ export function problems(): undefined {
 						vtable: {
 							...vt2,
 							Grave: vt2,
-							Problem: impl8(impl7),
+							Problem: impl8,
 							Error: impl7,
 							Debug: impl5,
 							Display: impl6
@@ -4077,6 +4077,7 @@ export function heldIterators(): undefined {
 		}
 	}
 }
+export interface StreamTypes {}
 export type StreamRecord<Self> = {
 	"origin"(arg0: Self): string;
 	readonly Iterator: {
@@ -4127,6 +4128,7 @@ export type StreamObjectRecord<Self> = {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 };
+export interface MarkedTypes {}
 export type MarkedRecord<Self> = {
 	"mark"(arg0: Self): string;
 	readonly stream: DynBound<Self, StreamObjectRecord<Self>, StreamRecord<Self>>;
@@ -4137,6 +4139,9 @@ export type MarkedObjectRecord<Self> = {
 };
 export function mark<Self>(self: Self, dictionary1: DynBound<Self, StreamObjectRecord<Self>, StreamRecord<Self>>, dictionary2: DynBound<Self, MarkedObjectRecord<Self>, MarkedRecord<Self>>, drop0?: (value: Self) => void): string {
 	return "*";
+}
+export interface TaggedTypes {
+	readonly A0: unknown;
 }
 export type TaggedRecord<
 	Self,
@@ -4384,7 +4389,7 @@ export function tagged<T>(items: T | Ref<T>, dictionary1: DynBound<T, {
 	return [dictionary1.tag(deref(items)), Iter.next(Iter.fromRecordHybrid(items, dictionary1.Iterator))] satisfies [number, OptionType<number>];
 }
 export function iteratorSupertraits(): undefined {
-	const vt = impl15(impl14);
+	const vt = impl15;
 	let boxed: DynType<{
 		"origin"(arg0: unknown): string;
 	} & {
@@ -4987,7 +4992,7 @@ export function iteratorSupertraits(): undefined {
 				next: 1,
 				limit: 5
 			} satisfies Counter;
-			const vt2 = impl16(impl15(impl14));
+			const vt2 = impl16;
 			const marked: DynType<{
 				"mark"(arg0: unknown): string;
 			} & {
@@ -5046,7 +5051,7 @@ export function iteratorSupertraits(): undefined {
 				vtable: {
 					...vt2,
 					Marked: vt2,
-					Stream: impl15(impl14),
+					Stream: impl15,
 					Iterator: impl14
 				}
 			};
@@ -5475,7 +5480,7 @@ export function iteratorSupertraits(): undefined {
 				debugHex: null
 			}]);
 			print(v7);
-			const vt3 = impl18(impl17);
+			const vt3 = impl18;
 			let tags: DynType<{
 				"tag"(arg0: unknown): number;
 			} & {
@@ -5954,6 +5959,9 @@ export function iteratorSupertraits(): undefined {
 		}
 	}
 }
+export interface ShapedTypes {
+	readonly A0: unknown;
+}
 export type ShapedRecord<
 	Self,
 	Associated0
@@ -6277,7 +6285,7 @@ export function bounded(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			const vt3 = impl21(impl20(U8.Display));
+			const vt3 = impl21;
 			const titled: DynType<{} & {
 				readonly Titled: {};
 				readonly Named: {};
@@ -6303,7 +6311,7 @@ export function bounded(): undefined {
 				vtable: {
 					...vt3,
 					Titled: vt3,
-					Named: impl20(U8.Display),
+					Named: impl20,
 					Display: U8.Display,
 					[Dyn.PLACED]: true
 				}
@@ -6633,7 +6641,7 @@ export function identities(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			const vt3 = impl22({ typeId: "[identity]" });
+			const vt3 = impl22;
 			const kinded: DynType<{
 				"kind"(arg0: unknown): number;
 			} & {
@@ -6836,60 +6844,18 @@ export const impl7 = {
 		return impl7.source(value);
 	}
 };
-export function impl8(supertrait0: {
-	readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-} & {
-	readonly description: (value: Failure) => string;
-} & {
-	readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-}): {
-	"weight"(arg0: Failure): number;
-	readonly Error: {
-		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Failure) => string;
-	} & {
-		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	};
-} {
-	const record = {
-		weight: (arg0: Failure): number => {
-			return weight(arg0);
-		},
-		Error: supertrait0
-	};
-	return record;
-}
-export function impl9(supertrait0: {
-	"weight"(arg0: Failure): number;
-	readonly Error: {
-		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Failure) => string;
-	} & {
-		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	};
-}): {
-	"verdict"(arg0: Failure): RustStringType;
-	readonly problem: {
-		"weight"(arg0: Failure): number;
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	};
-} {
-	const record2 = {
-		verdict: (arg0: Failure): RustStringType => {
-			return verdict<Failure>(arg0, supertrait0, impl6, impl5, record2);
-		},
-		problem: supertrait0
-	};
-	return record2;
-}
+export const impl8 = {
+	weight: (arg0: Failure): number => {
+		return weight(arg0);
+	},
+	Error: impl7
+};
+export const impl9 = {
+	verdict: (arg0: Failure): RustStringType => {
+		return verdict<Failure>(arg0, impl8, impl6, impl5, impl9);
+	},
+	problem: impl8
+};
 export const impl10 = { poke: (arg0: Poker | Ref<Poker>): number => {
 	return poke(deref(arg0));
 } };
@@ -6909,7 +6875,7 @@ export function impl12<A>(drop0?: (value: A) => void): {
 	}): A;
 	"tag"(arg0: Kept<A> | Ref<Kept<A>>): number;
 } {
-	const record3 = {
+	const record = {
 		kept: (arg0: Kept<A>, dictionary1: {
 			readonly clone: (value: A, at?: LocationType) => A;
 		} & {
@@ -6921,7 +6887,7 @@ export function impl12<A>(drop0?: (value: A) => void): {
 			return tag<A>(deref(arg0), drop0);
 		}
 	};
-	return record3;
+	return record;
 }
 export const impl13 = {
 	show: (arg0: number): RustStringType => {
@@ -6934,177 +6900,27 @@ export const impl13 = {
 export const impl14 = { next: (arg0: Counter | Ref<Counter>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export function impl15(supertrait0: {
-	readonly next: (iterator: Counter, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Counter, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Counter, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Counter, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Counter, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Counter, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Counter, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Counter, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	"origin"(arg0: Counter): string;
-	readonly Iterator: {
-		readonly next: (iterator: Counter, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Counter, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Counter, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Counter, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Counter, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Counter, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Counter, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Counter, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record4 = {
-		origin: (arg0: Counter): string => {
-			return origin(arg0);
-		},
-		Iterator: supertrait0
-	};
-	return record4;
-}
-export function impl16(supertrait0: {
-	"origin"(arg0: Counter): string;
-	readonly Iterator: {
-		readonly next: (iterator: Counter, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Counter, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Counter, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Counter, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Counter, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Counter, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Counter, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Counter, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-}): {
-	"mark"(arg0: Counter): string;
-	readonly stream: {
-		"origin"(arg0: Counter): string;
-		readonly Iterator: {
-			readonly next: (iterator: Counter, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Counter, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Counter, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Counter, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Counter, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Counter, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Counter, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Counter, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Counter, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Counter, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		};
-	};
-} {
-	const record5 = {
-		mark: (arg0: Counter): string => {
-			return mark<Counter>(arg0, supertrait0, record5);
-		},
-		stream: supertrait0
-	};
-	return record5;
-}
+export const impl15 = {
+	origin: (arg0: Counter): string => {
+		return origin(arg0);
+	},
+	Iterator: impl14
+};
+export const impl16 = {
+	mark: (arg0: Counter): string => {
+		return mark<Counter>(arg0, impl15, impl16);
+	},
+	stream: impl15
+};
 export const impl17 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next2(deref(arg0));
 } };
-export function impl18(supertrait0: {
-	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	"tag"(arg0: Countdown): number;
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record6 = {
-		tag: (arg0: Countdown): number => {
-			return tag2(arg0);
-		},
-		Iterator: supertrait0
-	};
-	return record6;
-}
+export const impl18 = {
+	tag: (arg0: Countdown): number => {
+		return tag2(arg0);
+	},
+	Iterator: impl17
+};
 export const impl19 = {
 	part: (arg0: number): number => {
 		return part(arg0);
@@ -7126,69 +6942,35 @@ export const impl19 = {
 		"assertReceiverIsTotalEq"?(value: number): undefined;
 	}
 };
-export function impl20(supertrait0: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}): {
-	readonly Display: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-} {
-	const record7 = { Display: supertrait0 };
-	return record7;
-}
-export function impl21(supertrait0: {
-	readonly Display: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-}): {
-	readonly named: {
-		readonly Display: {
-			"fmt"(value: number, formatter: FormatterType): unknown;
-		};
-	};
-} {
-	const record8 = { named: supertrait0 };
-	return record8;
-}
-export function impl22(supertrait0: {
-	readonly typeId: string;
-	readonly typeIdOf?: ((value: number) => string) | undefined;
-}): {
-	"kind"(arg0: number): number;
-	readonly Any: {
-		readonly typeId: string;
-		readonly typeIdOf?: ((value: number) => string) | undefined;
-	};
-} {
-	const record9 = {
-		kind: (arg0: number): number => {
-			return kind(arg0);
-		},
-		Any: supertrait0
-	};
-	return record9;
-}
-const pointed$[crate]_253854: {
+export const impl20 = { Display: U8.Display };
+export const impl21 = { named: impl20 };
+export const impl22 = {
+	kind: (arg0: number): number => {
+		return kind(arg0);
+	},
+	Any: { typeId: "[identity]" }
+};
+const pointed$[crate]_257894: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:253854", pointed$[crate]_253854);
-const pointed$[crate]_254043: {
+Island.registerValue("[crate]:257894", pointed$[crate]_257894);
+const pointed$[crate]_258083: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:254043", pointed$[crate]_254043);
-const pointed$[crate]_254162: {
+Island.registerValue("[crate]:258083", pointed$[crate]_258083);
+const pointed$[crate]_258202: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:254162", pointed$[crate]_254162);
+Island.registerValue("[crate]:258202", pointed$[crate]_258202);

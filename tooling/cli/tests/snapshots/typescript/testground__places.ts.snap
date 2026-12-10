@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, ref, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, fieldRef, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, MutexType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, AtomicType, Remade, LocationType } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -113,12 +113,7 @@ export function bumped(): [number, Point, number[]] {
 	}, (value: number) => {
 		local = value;
 	}));
-	const place: Point = point;
-	bump(ref(() => {
-		return place.horizontal;
-	}, (value2: number) => {
-		place.horizontal = value2;
-	}));
+	bump(fieldRef(point, "horizontal"));
 	bump(Vec.indexMut(values2, 1, panicSite1));
 	const s: number = local;
 	const copy: Point = point;
@@ -140,7 +135,8 @@ export function assign(target: Record, text: Ref<RustStringType>, values2: numbe
 		name: RustString.from("new"),
 		score: 9
 	} satisfies Record;
-	Mem.replaceObject(target, value);
+	target.name = value.name;
+	target.score = value.score;
 	const value2: RustStringType = RustString.from("set");
 	text.v = value2;
 	const value3: number[] = Vec.made([4, 5] satisfies number[], {
@@ -207,24 +203,8 @@ export function swaps(): undefined {
 		horizontal: 1,
 		vertical: 2
 	} satisfies Point;
-	const place: Point = point;
-	const s: Ref<number> = ref(() => {
-		return place.horizontal;
-	}, (value2: number) => {
-		place.horizontal = value2;
-	});
-	const place2: Point = point;
-	Mem.swap(s, ref(() => {
-		return place2.vertical;
-	}, (value3: number) => {
-		place2.vertical = value3;
-	}));
-	const place3: Point = point;
-	const old: number = Mem.replace(ref(() => {
-		return place3.horizontal;
-	}, (value4: number) => {
-		place3.horizontal = value4;
-	}), 8);
+	Mem.swap(fieldRef(point, "horizontal"), fieldRef(point, "vertical"));
+	const old: number = Mem.replace(fieldRef(point, "horizontal"), 8);
 	let first: Record = {
 		name: RustString.from("first"),
 		score: 3
@@ -456,35 +436,19 @@ export function swaps(): undefined {
 	let text: RustStringType = RustString.from("before");
 	const was: RustStringType = Mem.replace(ref(() => {
 		return text;
-	}, (value5: RustStringType) => {
-		text = value5;
+	}, (value2: RustStringType) => {
+		text = value2;
 	}), RustString.from("after"));
 	const suffix: RustStringType = RustString.from("…");
 	const target: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value6: RustStringType) => {
-		text = value6;
+	}, (value3: RustStringType) => {
+		text = value3;
 	});
 	target.v = RustString.pushStr(target.v, suffix.text);
 	let locals: [RustStringType, RustStringType] = [RustString.from("l"), RustString.from("r")] satisfies [RustStringType, RustStringType];
-	const place4: [RustStringType, RustStringType] = locals;
-	const s2: Ref<RustStringType> = ref(() => {
-		return place4[0];
-	}, (value7: RustStringType) => {
-		place4[0] = value7;
-	});
-	const place5: [RustStringType, RustStringType] = locals;
-	Mem.swap(s2, ref(() => {
-		return place5[1];
-	}, (value8: RustStringType) => {
-		place5[1] = value8;
-	}));
-	const place6: [RustStringType, RustStringType] = locals;
-	const takenText: RustStringType = Mem.replace(ref(() => {
-		return place6[0];
-	}, (value9: RustStringType) => {
-		place6[0] = value9;
-	}), RustString.new());
+	Mem.swap(fieldRef(locals, 0), fieldRef(locals, 1));
+	const takenText: RustStringType = Mem.replace(fieldRef(locals, 0), RustString.new());
 	let v4!: Arguments;
 	const args7: [RustStringType[], RustStringType, RustStringType, [RustStringType, RustStringType], RustStringType] = [
 		texts,
@@ -568,8 +532,8 @@ export function swaps(): undefined {
 	let boxed: number = 1;
 	const unboxed: number = Mem.replace(ref(() => {
 		return boxed;
-	}, (value10: number) => {
-		boxed = value10;
+	}, (value4: number) => {
+		boxed = value4;
 	}), 2);
 	let v5!: Arguments;
 	const args9: [number, number] = [unboxed, boxed] satisfies [number, number];
@@ -694,8 +658,10 @@ export function throughReferences(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of ["", "é"] satisfies string[]) {
-		const seed: string = item;
+	const items: string[] = ["", "é"] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const seed: string = items[i] as string;
 		let built: RustStringType = RustString.from(seed);
 		append(ref(() => {
 			return built;
@@ -1193,8 +1159,8 @@ export function numbered(value: number): FutureType<number> {
 	});
 }
 export function values(): undefined {
-	loop: for (const item of Range.new<number>(0, 2)) {
-		const _: number = item;
+	loop: for (let i = 0; i < 2; i = i + 1) {
+		const _: number = i;
 		let v!: Arguments;
 		const args: [[number, Point, number[]]] = [bumped()] satisfies [[number, Point, number[]]];
 		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, Point, number[]]>([
@@ -1372,8 +1338,8 @@ export function values(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop2: for (const item2 of Vec.iterMut(all)) {
-		const value: Ref<number> = item2;
+	loop2: for (const item of Vec.iterMut(all)) {
+		const value: Ref<number> = item;
 		value.v = I32.add(value.v, 1, panicSite9);
 	}
 	let nested: number[][] = Vec.made([Vec.made([1, 2] satisfies number[], {
@@ -1425,8 +1391,8 @@ export function values(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop3: for (const item3 of points) {
-		const point: Point = item3;
+	loop3: for (const item2 of points) {
+		const point: Point = item2;
 		point.horizontal = I32.add(point.horizontal, 10, panicSite13);
 	}
 	let scalar: number = 5;

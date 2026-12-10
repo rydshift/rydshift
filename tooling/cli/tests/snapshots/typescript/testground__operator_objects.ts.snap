@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
+import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, fieldRef, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/operator_objects.rs", 27, 19);
 const panicSite1 = Location.at("tooling/testground/src/operator_objects.rs", 27, 9);
@@ -43,12 +43,7 @@ export function deref(self: Holder): RustStringType {
 }
 export function derefMut(self: Holder): Ref<RustStringType> {
 	let v!: Ref<RustStringType>;
-	const place: Holder = self;
-	v = ref(() => {
-		return place[0];
-	}, (value: RustStringType) => {
-		place[0] = value;
-	});
+	v = fieldRef(self, 0);
 	return v;
 }
 export type Backwards = {

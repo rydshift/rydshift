@@ -250,7 +250,7 @@ export function doubled(N: number | bigint): (number | bigint)[] {
 	}));
 }
 export function arrays(): undefined {
-	loop: for (const item of [
+	const items: (number[] | SliceMut<number>)[] = [
 		Vec.indexRange([] satisfies number[], RangeFull.new(), panicSite1),
 		[1] satisfies number[],
 		[1, 2] satisfies number[],
@@ -266,8 +266,10 @@ export function arrays(): undefined {
 			4,
 			5
 		] satisfies number[]
-	] satisfies (number[] | SliceMut<number>)[]) {
-		const values2: number[] | SliceMut<number> = item;
+	] satisfies (number[] | SliceMut<number>)[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const values2: number[] | SliceMut<number> = items[i] as number[] | SliceMut<number>;
 		let v!: Arguments;
 		const args: [RustStringType] = [shape(values2)] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -307,11 +309,8 @@ export function arrays(): undefined {
 		return value < 4;
 	}));
 	let v2!: Arguments;
-	const repeat: number = 0;
 	const args3: [number | bigint, number | bigint, number[]] = [
-		IntegerCrossing.wideHybrid(Vec.partitionPoint(Array.from({ length: 0 }, () => {
-			return repeat;
-		}), (_: number): boolean => {
+		IntegerCrossing.wideHybrid(Vec.partitionPoint(Array<number>(0).fill(0), (_: number): boolean => {
 			return true;
 		})),
 		point,
@@ -390,8 +389,8 @@ export function arrays(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop2: for (const item2 of Iter.rev(chunks)) {
-		const chunk: number[] | SliceMut<number> = item2;
+	loop2: for (const item of Iter.rev(chunks)) {
+		const chunk: number[] | SliceMut<number> = item;
 		let v4!: Arguments;
 		const args7: [number[] | SliceMut<number>] = [chunk] satisfies [number[] | SliceMut<number>];
 		const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -838,7 +837,7 @@ export function vectors(): undefined {
 		return IntegerCrossing.narrowHybrid(crossed);
 	}));
 	if (true && patternValue2 !== null && (middle = patternValue2, true)) {
-		Vec.indexMut(middle, IntegerCrossing.narrowHybrid(0), panicSite8).v.x = 20;
+		Vec.index(middle, IntegerCrossing.narrowHybrid(0), panicSite8).x = 20;
 	}
 	let v4!: Arguments;
 	const args7: [Point[]] = [points] satisfies [Point[]];

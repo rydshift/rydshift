@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, Closure, format, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Cell, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, Closure, format, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, fieldRef, deref, Cell, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynBound, OptionType, Arguments, Argument, IterType, Ref, CellType, OrderingType, SliceMut, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { drop as drop_2, impl1 as impl1_2, drop_13, impl29, impl30, drop_16, impl36, drop_19, impl43, drop_28, callMut7, drop_30, impl69, impl70, impl71, drop_31, impl74, impl75, drop_33, impl80, impl81, impl82, drop_34, callMut10, drop_40, callMut12, drop_44, callMut15, drop_49, impl125, impl126, drop_59, callMut22, drop_66, callMut23, drop_69, callMut25, drop_73, impl185, drop_75, impl190, drop_80, impl202, drop_88, callMut36, drop_89, callMut37, drop_96, impl245, drop_102, impl258, impl259, drop_104, impl264 } from "./__rydshift_island_values.ts";
 import type { __RydshiftIslandValue02f7ad187f713788, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue2ed1e70252d9919a, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue4d30faf2a1b6b824, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValued5a7bc7a98460bc2, __RydshiftIslandValuedc881425fdff22a4, __RydshiftIslandValuee4c7d9a38492e18f } from "./__rydshift_island_values.ts";
@@ -440,7 +440,7 @@ export type TaggedObjectRecord<Self> = {
 	"raise"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): undefined;
 };
 export function labels<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): string {
-	return Str.joinBorrowed(Iter.collectVec(Iter.mapTracked(Vec.iter(values), (Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Str.joinBorrowed(Iter.collectVec(Iter.mapTracked(Vec.iter(values), (Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Self): string => {
 			return dictionary1.label(argument0, Location.stdAt(stdSite0));
 		};
@@ -1532,12 +1532,7 @@ export function byRef(self: Relay): Relay {
 	}]);
 	print(v2);
 	let v3!: Relay;
-	const place: Relay = self;
-	let patternValue: Ref<OptionType<Relay>> = ref(() => {
-		return place.inner;
-	}, (value: OptionType<Relay>) => {
-		place.inner = value;
-	});
+	let patternValue: Ref<OptionType<Relay>> = fieldRef(self, "inner");
 	let matched: boolean = false;
 	let inner!: Relay;
 	if (!matched && true && patternValue.v !== null && (inner = patternValue.v, true)) {
@@ -3134,28 +3129,28 @@ export const impl7 = {
 };
 (function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
@@ -3175,28 +3170,28 @@ export const impl7 = {
 });
 Island.registerMaker("values:[crate]:2333", function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
 	return [
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};
 		}) as unknown) as {
 			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
 		}["call"],
-		(Island.instanceValue("[crate]:36438:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 			return (argument0: Self): string => {
 				return dictionary1.label(argument0, Location.stdAt(stdSite0));
 			};

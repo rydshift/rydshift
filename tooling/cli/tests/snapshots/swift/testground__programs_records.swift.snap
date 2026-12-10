@@ -1192,7 +1192,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
+                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
             }
         }
 
@@ -1218,7 +1218,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17192002245566069025, high: 12330623693505012587)
+                return RydshiftMirror.TypeId(low: 3500159816251920623, high: 8714253533750030721)
             }
         }
 
@@ -1244,7 +1244,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12022241560117237370, high: 10572345847856864583)
+                return RydshiftMirror.TypeId(low: 5464644384636412066, high: 5611189709515853409)
             }
         }
 
@@ -1270,7 +1270,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17709665150991625523, high: 16732105849493736742)
+                return RydshiftMirror.TypeId(low: 15838766992836363341, high: 4097072835906140739)
             }
         }
 
@@ -1296,7 +1296,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9526840729009189231, high: 14251055285791430318)
+                return RydshiftMirror.TypeId(low: 3470837083871798108, high: 2224801252069802002)
             }
         }
 
@@ -1322,14 +1322,14 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16489010797733540325, high: 15321377410922475201)
+                return RydshiftMirror.TypeId(low: 16394800059349608207, high: 9106952074349032058)
             }
         }
     }
 }
 
 extension crate.programs_records.Preferences {
-    public static func new() throws(RydshiftMirror.Panic) -> crate.programs_records.Preferences {
+    public static func new() -> crate.programs_records.Preferences {
         return crate.programs_records.Preferences(email: true, marketing: false, digest: true)
     }
 
@@ -1355,7 +1355,7 @@ extension crate.programs_records.Account {
         if name.len < (3 as Swift.UInt) {
             return RydshiftMirror.RustResult<crate.programs_records.Account, crate.programs_records.AppError>.err(crate.programs_records.AppError.Io(code: (3 as Swift.Int32), reason: RydshiftMirror.RustString(RydshiftMirror.Str("name too short"))))
         }
-        return RydshiftMirror.RustResult<crate.programs_records.Account, crate.programs_records.AppError>.ok(crate.programs_records.Account(id: id, name: RydshiftMirror.RustString(name), phone: Swift.Optional<RydshiftMirror.RustString>.none, tier: crate.programs_records.Tier.Free, balance: try crate.programs_records.impl4.`default`(), preferences: try crate.programs_records.Preferences.new(), settings: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("theme")), RydshiftMirror.RustString(RydshiftMirror.Str("dark")))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true))))
+        return RydshiftMirror.RustResult<crate.programs_records.Account, crate.programs_records.AppError>.ok(crate.programs_records.Account(id: id, name: RydshiftMirror.RustString(name), phone: Swift.Optional<RydshiftMirror.RustString>.none, tier: crate.programs_records.Tier.Free, balance: try crate.programs_records.impl4.`default`(), preferences: crate.programs_records.Preferences.new(), settings: try RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.RustString>.gathered(RydshiftMirror.Elements([(RydshiftMirror.RustString(RydshiftMirror.Str("theme")), RydshiftMirror.RustString(RydshiftMirror.Str("dark")))], .sequential), RydshiftMirror.RustString.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.SortLayout(size: (48 as Swift.Int), copy: false, freeze: true))))
     }
 
     public static func upgrade(_ this: inout crate.programs_records.Account, _ tier: crate.programs_records.Tier) throws(RydshiftMirror.Panic) -> Swift.Bool {

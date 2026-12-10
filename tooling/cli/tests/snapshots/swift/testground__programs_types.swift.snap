@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -889,8 +889,8 @@ extension crate {
             }
             let versions: RydshiftMirror.Vec<crate.programs_types.Version> = RydshiftMirror.Vec<crate.programs_types.Version>(elements: [crate.programs_types.Version(major: (2 as Swift.UInt8), minor: (0 as Swift.UInt8), patch: (0 as Swift.UInt8)), crate.programs_types.Version(major: (1 as Swift.UInt8), minor: (9 as Swift.UInt8), patch: (4 as Swift.UInt8)), crate.programs_types.Version(major: (1 as Swift.UInt8), minor: (10 as Swift.UInt8), patch: (0 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (3 as Swift.Int), align: (1 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&versions.elements, crate.programs_types.impl32.self, RydshiftMirror.SortLayout(size: (3 as Swift.Int), copy: true, freeze: true))
-            let operand: Swift.Optional<RydshiftMirror.CopiedIter<crate.programs_types.Version>> = .`some`(RydshiftMirror.Elements(versions.elements[...], .coercible).copied())
-            let names: RydshiftMirror.BTreeMap<crate.programs_types.Version, RydshiftMirror.Str> = try RydshiftMirror.BTreeMap<crate.programs_types.Version, RydshiftMirror.Str>.gathered(try operand!.zip(RydshiftMirror.Elements([RydshiftMirror.Str("old"), RydshiftMirror.Str("current"), RydshiftMirror.Str("next")], .positional)), crate.programs_types.impl29.self, RydshiftMirror.EqPartialEq<crate.programs_types.impl31>.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
+            let operand: RydshiftMirror.CopiedIter<crate.programs_types.Version> = RydshiftMirror.Elements(versions.elements[...], .coercible).copied()
+            let names: RydshiftMirror.BTreeMap<crate.programs_types.Version, RydshiftMirror.Str> = try RydshiftMirror.BTreeMap<crate.programs_types.Version, RydshiftMirror.Str>.gathered(try operand.zip(RydshiftMirror.Elements([RydshiftMirror.Str("old"), RydshiftMirror.Str("current"), RydshiftMirror.Str("next")], .positional)), crate.programs_types.impl29.self, RydshiftMirror.EqPartialEq<crate.programs_types.impl31>.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: true, freeze: true))
             let stability: RydshiftMirror.Vec<crate.programs_types.Stability> = RydshiftMirror.Vec<crate.programs_types.Stability>(elements: [crate.programs_types.Stability.Deprecated, crate.programs_types.Stability.Experimental, crate.programs_types.Stability.Stable], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
             try RydshiftMirror.Sorts.sort(&stability.elements, crate.programs_types.impl41.self, RydshiftMirror.SortLayout(size: (1 as Swift.Int), copy: true, freeze: true))
             do {

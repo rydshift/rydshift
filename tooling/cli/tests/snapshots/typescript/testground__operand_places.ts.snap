@@ -494,13 +494,10 @@ export function operandPlaces(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies string[]) } satisfies Log;
-	const repeat: number = 0;
-	let cells: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let cells: number[] = Array<number>(4).fill(0);
 	const value: number = Log.note<number>(log, "value", 5);
-	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 1)), panicSite12);
-	index.v = U32.add(index.v, value, panicSite12);
+	const idx = IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 1));
+	cells[idx] = U32.add(Vec.index(cells, idx, panicSite12), value, panicSite12);
 	let v!: Arguments;
 	const args: [RustStringType, number[]] = [Log.take(log), cells] satisfies [RustStringType, number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -562,7 +559,7 @@ export function operandPlaces(): undefined {
 	}]);
 	print(v2);
 	const value2: number = Log.note<number>(log, "value", 7);
-	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 2)), panicSite14).v = value2;
+	Vec.setIndex(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 2)), value2, panicSite14);
 	let v3!: Arguments;
 	const args5: [RustStringType, number[]] = [Log.take(log), cells] satisfies [RustStringType, number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -808,16 +805,14 @@ export function operandPlaces(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const repeat2: number = 0;
-	const repeat3: number[] = Array.from({ length: 2 }, () => {
-		return repeat2;
-	});
+	const repeat: number[] = Array<number>(2).fill(0);
 	let grid: number[][] = Array.from({ length: 2 }, () => {
-		return repeat3.slice();
+		return repeat.slice();
 	});
 	const value3: number = Log.note<number>(log, "amount", 4);
-	const index2 = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "row", 1)), panicSite17).v, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "column", 0)), panicSite17);
-	index2.v = U32.add(index2.v, value3, panicSite17);
+	const place: number[] = Vec.index(grid, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "row", 1)), panicSite17);
+	const idx2 = IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "column", 0));
+	place[idx2] = U32.add(Vec.index(place, idx2, panicSite17), value3, panicSite17);
 	let v10!: Arguments;
 	const args19: [RustStringType, number[][]] = [Log.take(log), grid] satisfies [RustStringType, number[][]];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -902,12 +897,9 @@ export function step(log: CellType<number>, name: string, value: number | bigint
 }
 export function assignments(): undefined {
 	const log: CellType<number> = Cell.new(0);
-	const repeat: number | bigint = 0;
-	let cells: (number | bigint)[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let cells: (number | bigint)[] = Array<number | bigint>(4).fill(0);
 	const value: number | bigint = step(log, "value", 2);
-	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "place", 1)), panicSite21).v = value;
+	Vec.setIndex(cells, IntegerCrossing.narrowHybrid(step(log, "place", 1)), value, panicSite21);
 	let v!: Arguments;
 	const args: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -938,8 +930,8 @@ export function assignments(): undefined {
 	}]);
 	print(v);
 	const value2: number | bigint = step(log, "compound value", 4);
-	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "compound place", 3)), panicSite22);
-	index.v = Usize.add(index.v, value2, panicSite22);
+	const idx = IntegerCrossing.narrowHybrid(step(log, "compound place", 3));
+	cells[idx] = Usize.add(Vec.index(cells, idx, panicSite22), value2, panicSite22);
 	let v2!: Arguments;
 	const args3: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
@@ -1045,7 +1037,7 @@ export function advance(input: Ref<number[] | SliceMut<number>>): number {
 }
 export function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
 	const taken: number[] | SliceMut<number> = Mem.replace(output, []);
-	Vec.indexMut(taken, IntegerCrossing.narrowHybrid(0), panicSite27).v = 9;
+	Vec.setIndex(taken, IntegerCrossing.narrowHybrid(0), 9, panicSite27);
 	const value: number[] | SliceMut<number> = Vec.indexMutRange(taken, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite28);
 	output.v = value;
 	return;
@@ -1226,10 +1218,7 @@ export function rebinding(): undefined {
 		}
 	]);
 	print(v3);
-	const repeat: number = 0;
-	let storage: number[] = Array.from({ length: 3 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(3).fill(0);
 	const slice: number[] = storage;
 	let output: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	shrink(ref(() => {
@@ -1844,11 +1833,11 @@ export function mutated<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			Vec.indexMut(dictionary1.asMut(ref(() => {
+			Vec.setIndex(dictionary1.asMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), panicSite43).v = 9;
+			})), IntegerCrossing.narrowHybrid(0), 9, panicSite43);
 			let v!: Arguments;
 			const args: [number[] | SliceMut<number>] = [dictionary1.asMut(ref(() => {
 				return value;
@@ -1894,11 +1883,11 @@ export function borrowedMut<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			Vec.indexMut(dictionary1.borrowMut(ref(() => {
+			Vec.setIndex(dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), panicSite44).v = 7;
+			})), IntegerCrossing.narrowHybrid(0), 7, panicSite44);
 			let v!: Arguments;
 			const args: [number[] | SliceMut<number>] = [dictionary1.borrowMut(ref(() => {
 				return value;

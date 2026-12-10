@@ -152,7 +152,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            var meter: crate.modules.shapes.Meter = try crate.modules.shapes.Meter.new((7 as Swift.Int64))
+            var meter: crate.modules.shapes.Meter = crate.modules.shapes.Meter.new((7 as Swift.Int64))
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1: Swift.Int64 = try crate.modules.shapes.Meter.scaled(meter)
@@ -183,7 +183,7 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let high: crate.modules.shapes.Meter = try crate.modules.shapes.Meter.new((500 as Swift.Int64))
+            let high: crate.modules.shapes.Meter = crate.modules.shapes.Meter.new((500 as Swift.Int64))
             _ = crate.modules.shapes.Meter.scaled
             block: for level: crate.modules.elsewhere.Level in [try crate.modules.shapes.Meter.level(meter), try crate.modules.shapes.Meter.level(high)] {
                 let value_11: crate.modules.elsewhere.Level = level

@@ -1,9 +1,9 @@
-//! Covers: fixtures::trait_const_arguments.
+//! Covers: fixtures::trait_const_arguments, fixtures::self_bound_records.
 //! Traits named at constants: one generic over a constant implemented at two, each its own trait,
 //! through generic code bound by both and through code generic over the constant; a projection
-//! whose trait takes a constant, of a supertrait too; and an associated type generic over a
+//! whose trait takes a constant, of a supertrait too; an associated type generic over a
 //! constant of its own, taken by default and written, read through generic code at constants it
-//! names and at one it is handed.
+//! names and at one it is handed; and impls whose associated types are bound by their own trait.
 use std::fmt::Debug;
 
 trait Packs<const N: usize> {
@@ -125,4 +125,82 @@ pub fn main() {
         buffer_at::<1, Bytes>(&Bytes(3)),
         buffer_at::<4, Words>(&Words(5))
     );
+    self_bound_records();
+}
+
+trait Shape: Debug + Default {
+    type Next: Shape;
+
+    fn rank() -> usize;
+
+    fn next_rank() -> usize {
+        <Self::Next as Shape>::rank()
+    }
+
+    fn next() -> Self::Next {
+        Self::Next::default()
+    }
+}
+
+#[derive(Debug, Default)]
+struct Fixed<const N: usize>;
+
+impl<const N: usize> Shape for Fixed<N> {
+    type Next = Fixed<0>;
+
+    fn rank() -> usize {
+        N
+    }
+}
+
+#[derive(Debug, Default)]
+struct Same<const N: usize>;
+
+impl<const N: usize> Shape for Same<N> {
+    type Next = Self;
+
+    fn rank() -> usize {
+        N
+    }
+}
+
+#[derive(Debug, Default)]
+struct WrappedShape<Inner>(Inner);
+
+impl<Inner: Shape> Shape for WrappedShape<Inner> {
+    type Next = WrappedShape<Inner::Next>;
+
+    fn rank() -> usize {
+        Inner::rank().saturating_add(1)
+    }
+}
+
+#[derive(Debug, Default)]
+struct Dynamic;
+
+impl Shape for Dynamic {
+    type Next = Dynamic;
+
+    fn rank() -> usize {
+        7
+    }
+}
+
+fn describe_shape<Item: Shape>() {
+    println!(
+        "{:?} rank {} next {:?} rank {}",
+        Item::default(),
+        Item::rank(),
+        Item::next(),
+        Item::next_rank()
+    );
+}
+
+fn self_bound_records() {
+    describe_shape::<Fixed<3>>();
+    describe_shape::<Fixed<0>>();
+    describe_shape::<Same<4>>();
+    describe_shape::<WrappedShape<Fixed<2>>>();
+    describe_shape::<WrappedShape<WrappedShape<Same<1>>>>();
+    describe_shape::<Dynamic>();
 }

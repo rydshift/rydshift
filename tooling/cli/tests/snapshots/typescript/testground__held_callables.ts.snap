@@ -712,7 +712,7 @@ export function shown<T>(value: T, dictionary1: {
 	return RustString.toString(value, dictionary1);
 }
 export function formattedObjects(): undefined {
-	const vt = impl3(impl1, impl2);
+	const vt = impl3;
 	const shared: DynType<{
 		"name"(arg0: unknown): RustStringType;
 		"sharedName"(arg0: unknown): RustStringType;
@@ -763,7 +763,7 @@ export function formattedObjects(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const vt2 = impl3(impl1, impl2);
+			const vt2 = impl3;
 			const boxed2: DynType<{
 				"name"(arg0: unknown): RustStringType;
 				"sharedName"(arg0: unknown): RustStringType;
@@ -815,7 +815,7 @@ export function formattedObjects(): undefined {
 				let unwound = false;
 				try {
 					let pinned2: Tag = { 0: RustString.from("ppp") } satisfies Tag;
-					const vt3 = impl3(impl1, impl2);
+					const vt3 = impl3;
 					const pinnedDyn: DynType<{
 						"name"(arg0: unknown): RustStringType;
 						"sharedName"(arg0: unknown): RustStringType;
@@ -2481,40 +2481,19 @@ export const impl1 = { fmt: (arg0: Tag, arg1: FormatterType): ResultType<undefin
 export const impl2 = { fmt: (arg0: Tag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export function impl3(supertrait0: {
-	"fmt"(value: Tag, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}, supertrait1: {
-	"fmt"(value: Tag, formatter: FormatterType): unknown;
-}): {
-	"name"(arg0: Tag): RustStringType;
-	"sharedName"(arg0: RcType<Tag>): RustStringType;
-	"pinned"(arg0: Tag): number | bigint;
-	readonly Debug: {
-		"fmt"(value: Tag, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Display: {
-		"fmt"(value: Tag, formatter: FormatterType): unknown;
-	};
-} {
-	const record = {
-		name: (arg0: Tag): RustStringType => {
-			return name(arg0);
-		},
-		sharedName: (arg0: RcType<Tag>): RustStringType => {
-			return sharedName(arg0);
-		},
-		pinned: (arg0: Tag | Ref<Tag>): number | bigint => {
-			return pinned(deref(arg0));
-		},
-		Debug: supertrait0,
-		Display: supertrait1
-	};
-	return record;
-}
+export const impl3 = {
+	name: (arg0: Tag): RustStringType => {
+		return name(arg0);
+	},
+	sharedName: (arg0: RcType<Tag>): RustStringType => {
+		return sharedName(arg0);
+	},
+	pinned: (arg0: Tag | Ref<Tag>): number | bigint => {
+		return pinned(deref(arg0));
+	},
+	Debug: impl1,
+	Display: impl2
+};
 export const impl4 = { describe: (arg0: DynType<{
 	"name"(arg0: unknown): RustStringType;
 	"sharedName"(arg0: unknown): RustStringType;

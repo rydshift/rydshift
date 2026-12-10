@@ -2323,7 +2323,9 @@ export function main(): undefined {
 		null
 	] satisfies OptionType<ResultType<number, string>>[];
 	let v22!: Arguments;
-	const s: boolean[] = Vec.map(candidates.slice(), (candidate: OptionType<ResultType<number, string>>): boolean => {
+	const s: boolean[] = Vec.map(candidates.map((element: OptionType<ResultType<number, string>>): OptionType<ResultType<number, string>> => {
+		return element;
+	}), (candidate: OptionType<ResultType<number, string>>): boolean => {
 		let matched2: boolean = false;
 		let value2!: number;
 		if (!matched2 && true && candidate !== null && true && candidate.ok && (value2 = candidate.value, true)) {

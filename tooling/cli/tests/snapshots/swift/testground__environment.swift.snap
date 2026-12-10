@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -58,8 +58,8 @@ extension crate {
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_4)
             }
-            let operand: Swift.Optional<RydshiftMirror.EnvVars> = .`some`(RydshiftMirror.Env.vars())
-            let ours: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = try operand!.filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.RustString)) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let operand: RydshiftMirror.EnvVars = RydshiftMirror.Env.vars()
+            let ours: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = try operand.filter({ (parameter: (RydshiftMirror.RustString, RydshiftMirror.RustString)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let key: RydshiftMirror.RustString = parameter.0
                 return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.RustString, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEqStr>>>.eq(key, crate.environment.KEY, at: RydshiftMirror.Location(file: "tooling/testground/src/environment.rs", line: (29 as Swift.UInt32), column: (69 as Swift.UInt32)))
             }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
@@ -74,8 +74,8 @@ extension crate {
                 value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_10)
             }
-            let operand_1: Swift.Optional<RydshiftMirror.EnvVarsOs> = .`some`(RydshiftMirror.Env.varsOs())
-            let ours_os: RydshiftMirror.Vec<(RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)> = try operand_1!.filter({ (parameter_1: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
+            let operand_1: RydshiftMirror.EnvVarsOs = RydshiftMirror.Env.varsOs()
+            let ours_os: RydshiftMirror.Vec<(RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)> = try operand_1.filter({ (parameter_1: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let key_1: RydshiftMirror.Vec<Swift.UInt8> = parameter_1.0
                 return try RydshiftMirror.EqPartialEq<RydshiftMirror.OsStrs.PartialEq<RydshiftMirror.BytesSide, RydshiftMirror.StrSide>>.eq(key_1, crate.environment.KEY, at: RydshiftMirror.Location(file: "tooling/testground/src/environment.rs", line: (31 as Swift.UInt32), column: (79 as Swift.UInt32)))
             }).collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
@@ -334,14 +334,14 @@ extension crate {
         }
 
         public static func iterators() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.EnvArgs> = .`some`(RydshiftMirror.Env.args())
-            let rest: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand!.skip((1 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            let operand: RydshiftMirror.EnvArgs = RydshiftMirror.Env.args()
+            let rest: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand.skip((1 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var temporary: Swift.Optional<RydshiftMirror.SkipIter<RydshiftMirror.RustString>> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.Arguments
-                    let operand_1: Swift.Optional<RydshiftMirror.EnvArgs> = .`some`(RydshiftMirror.Env.args())
-                    temporary = .`some`(operand_1!.skip((1 as Swift.UInt)))
+                    let operand_1: RydshiftMirror.EnvArgs = RydshiftMirror.Env.args()
+                    temporary = .`some`(operand_1.skip((1 as Swift.UInt)))
                     let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try temporary!.sizeHint()).0 == rest.len)
                     let value_1: Swift.Bool = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -365,8 +365,8 @@ extension crate {
                     try dropped.drop()
                 }
             }
-            let operand_2: Swift.Optional<RydshiftMirror.EnvArgsOs> = .`some`(RydshiftMirror.Env.argsOs())
-            let rest_os: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try operand_2!.skip((1 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            let operand_2: RydshiftMirror.EnvArgsOs = RydshiftMirror.Env.argsOs()
+            let rest_os: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt8>> = try operand_2.skip((1 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value_2: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(rest_os.len == rest.len)

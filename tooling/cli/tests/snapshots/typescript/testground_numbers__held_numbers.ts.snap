@@ -14,7 +14,7 @@ export function narrow(dividend: number, divisor: number, left: number, right: n
 			(left & right) >>> 0,
 			(left | right) >>> 0,
 			(left ^ right) >>> 0,
-			U32.not(left)
+			~left >>> 0
 		] satisfies [number, number, number, number],
 		[
 			left << 3 >>> 0,
@@ -190,17 +190,19 @@ export function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
 	});
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: [number, number][] = [
 		[7, 2] satisfies [number, number],
 		[-7, 2] satisfies [number, number],
 		[7, -2] satisfies [number, number],
 		[-7, -2] satisfies [number, number],
 		[1, 5] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const item2: [number, number] = item;
+	] satisfies [number, number][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, number] = items[i] as [number, number];
 		let dividend!: number;
 		let divisor!: number;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (dividend = patternValue[0], true) && (divisor = patternValue[1], true);
 		let v!: Arguments;
 		const args: [string] = [narrow(dividend, divisor, 2147483649, 4026531855, 100, 7)] satisfies [string];
@@ -1183,15 +1185,17 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
-	loop2: for (const item3 of [
+	const items2: [number, number][] = [
 		[9000000001, 50] satisfies [number, number],
 		[12, -7] satisfies [number, number],
 		[9000000001, -20] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const item4: [number, number] = item3;
+	] satisfies [number, number][];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const item2: [number, number] = items2[i2] as [number, number];
 		let account!: number;
 		let change!: number;
-		const patternValue2 = item4;
+		const patternValue2 = item2;
 		true && (account = patternValue2[0], true) && (change = patternValue2[1], true);
 		const place: Ref<number> = HashMap.orInsert(HashMap.entry(balances, account), 0);
 		place.v = place.v + change;
@@ -1445,32 +1449,25 @@ export function main(): undefined {
 	]);
 	print(v16);
 	let v17!: Arguments;
-	const s: number = Iter.sum(Iter.map(Iter.rev(Range.new<number>(0, 5)), (value3: number): number => {
-		return value3 * -3;
-	}), {
-		sumIdentity: I128Number.sumIdentity,
-		add: I128Number.wrappingAdd
-	});
-	const s2: number = total<number>([
-		0xe8d4a51000,
-		2,
-		3
-	] satisfies number[], 0, { add: U64Number.wrappingAdd }, U64Number.Clone, U64Number.Clone);
-	const s3: number = total<number>([-1, -2] satisfies number[], 10, { add: I64Number.wrappingAdd }, I64Number.Clone, I64Number.Clone);
-	const s4: OptionType<number> = Iter.max(Vec.iter([
-		3,
-		90,
-		7
-	] satisfies number[]), U128Number.Ord, RefRecord.sharedPartialOrd(U128Number.PartialOrd));
-	const repeat: number = 0;
 	const args33: [number, number, number, OptionType<number>, OptionType<number>] = [
-		s,
-		s2,
-		s3,
-		s4,
-		Iter.max(Vec.iter(Array.from({ length: 0 }, () => {
-			return repeat;
-		})), I64Number.Ord, RefRecord.sharedPartialOrd(I64Number.PartialOrd))
+		Iter.sum(Iter.map(Iter.rev(Range.new<number>(0, 5)), (value3: number): number => {
+			return value3 * -3;
+		}), {
+			sumIdentity: I128Number.sumIdentity,
+			add: I128Number.wrappingAdd
+		}),
+		total<number>([
+			0xe8d4a51000,
+			2,
+			3
+		] satisfies number[], 0, { add: U64Number.wrappingAdd }, U64Number.Clone, U64Number.Clone),
+		total<number>([-1, -2] satisfies number[], 10, { add: I64Number.wrappingAdd }, I64Number.Clone, I64Number.Clone),
+		Iter.max(Vec.iter([
+			3,
+			90,
+			7
+		] satisfies number[]), U128Number.Ord, RefRecord.sharedPartialOrd(U128Number.PartialOrd)),
+		Iter.max(Vec.iter(Array<number>(0).fill(0)), I64Number.Ord, RefRecord.sharedPartialOrd(I64Number.PartialOrd))
 	] satisfies [number, number, number, OptionType<number>, OptionType<number>];
 	const args34: Argument[] = [
 		Fmt.arg(args33[0], I128Number.Display.fmt),

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -11,9 +11,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.add(operand, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -49,9 +49,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.sub(operand!, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (12 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.sub(operand, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (12 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -87,9 +87,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.mul(operand!, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.mul(operand, right, at: RydshiftMirror.Location(file: "tooling/testground/wrapping/src/wrapped_arithmetic.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -144,7 +144,7 @@ extension crate {
             return RydshiftMirror.Vec<Swift.Int32>(elements: [(2147483647 as Swift.Int32), (2147483647 as Swift.Int32), (3 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
-        public static func shl(_ value: Swift.Int32, _ amount: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+        public static func shl(_ value: Swift.Int32, _ amount: Swift.UInt32) -> Swift.Int32 {
             return RydshiftMirror.Integer<Swift.Int32>.wrappingShl(value, amount)
         }
 
@@ -225,7 +225,7 @@ extension crate {
             counter = counter &+ (2 as Swift.UInt8)
             do {
                 var value_24: RydshiftMirror.Arguments
-                let args_4: (Swift.Int32, Swift.UInt8) = (try crate.wrapped_arithmetic.shl((1 as Swift.Int32), (33 as Swift.UInt32)), counter)
+                let args_4: (Swift.Int32, Swift.UInt8) = (crate.wrapped_arithmetic.shl((1 as Swift.Int32), (33 as Swift.UInt32)), counter)
                 let value_25: Swift.UInt8 = args_4.1
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_25, formatter_12)

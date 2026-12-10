@@ -656,6 +656,9 @@ export function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
 		}
 	}
 }
+export interface TalliedTypes {
+	readonly A0: unknown;
+}
 export type TalliedRecord<
 	Self,
 	Associated0
@@ -1513,11 +1516,7 @@ export function tables(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s: number[] | SliceMut<number> = pairs;
-	const repeat: number = 0;
-	grown<number, number[]>(s, Array.from({ length: 2 }, () => {
-		return repeat;
-	}), U16.Hash, {
+	grown<number, number[]>(pairs, Array<number>(2).fill(0), U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
 	}, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0)), Vec.Debug(U8.Debug), {
@@ -1716,10 +1715,7 @@ export function tables(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const repeat2: number = 7;
-	talliedOne<number[]>(Array.from({ length: 3 }, () => {
-		return repeat2;
-	}), Vec.Hash(U8.Hash), {
+	talliedOne<number[]>(Array<number>(3).fill(7), Vec.Hash(U8.Hash), {
 		...Vec.PartialEq({
 			...U8.PartialEq,
 			isEq: true
@@ -2269,7 +2265,7 @@ export function ranks(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 		}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
-	}["call"] = pointed$[crate]_173376;
+	}["call"] = pointed$[crate]_174563;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -2721,8 +2717,9 @@ export function identities(): undefined {
 				"[identity]",
 				"[identity]"
 			] satisfies string[];
-			loop: for (const item of identities2) {
-				const identity: string = item;
+			const len = identities2.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const identity: string = identities2[i] as string;
 				let v4!: Arguments;
 				const args7: [bigint, string] = [hashed<string>(identity, TypeId.Hash), identity] satisfies [bigint, string];
 				const args8: Argument[] = [Fmt.arg(args7[1], TypeId.Debug.fmt), Fmt.arg(args7[0], U64.Display.fmt)] satisfies Argument[];
@@ -2820,8 +2817,9 @@ export function identities(): undefined {
 				"[identity]",
 				"[identity]"
 			] satisfies string[];
-			loop2: for (const item2 of own) {
-				const identity2: string = item2;
+			const len2 = own.length;
+			loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const identity2: string = own[i2] as string;
 				let v6!: Arguments;
 				let v7!: RustStringType;
 				let v8!: Arguments;
@@ -2937,8 +2935,8 @@ export function identities(): undefined {
 				debugHex: null
 			}]);
 			print(v9);
-			loop3: for (const item3 of Vec.windows(identities2, IntegerCrossing.narrowHybrid(2), panicSite18)) {
-				const pair: string[] | SliceMut<string> = item3;
+			loop3: for (const item of Vec.windows(identities2, IntegerCrossing.narrowHybrid(2), panicSite18)) {
+				const pair: string[] | SliceMut<string> = item;
 				let first!: string;
 				let second!: string;
 				if (true && pair.length === 2 && (first = Vec.index(pair, 0), true) && (second = Vec.index(pair, 1), true)) {
@@ -3235,7 +3233,7 @@ export function identities(): undefined {
 							{
 								let unwound2 = false;
 								try {
-									loop4: for (const item4 of iterator) {
+									loop4: for (const item2 of iterator) {
 										const payload: DynType<{
 											readonly typeId: string;
 										} & {
@@ -3246,7 +3244,7 @@ export function identities(): undefined {
 											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
-										}> = item4;
+										}> = item2;
 										{
 											let unwound = false;
 											try {
@@ -3380,6 +3378,9 @@ export function identities(): undefined {
 		}
 	}
 }
+export interface PairTypes {
+	readonly A0: unknown;
+}
 export type PairRecord<
 	Self,
 	U,
@@ -3394,6 +3395,9 @@ export type PairObjectRecord<
 > = {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface GatherTypes {
+	readonly A0: unknown;
+}
 export type GatherRecord<
 	Self,
 	Associated0
@@ -3551,6 +3555,9 @@ export function gatheredThrough<
 	v = RustString.format(v2);
 	return v;
 }
+export interface LaneTypes {
+	readonly A0: unknown;
+}
 export type LaneRecord<
 	Self,
 	Associated0
@@ -3563,6 +3570,9 @@ export type LaneObjectRecord<
 > = {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface LanesTypes {
+	readonly A0: unknown;
+}
 export type LanesRecord<
 	Self,
 	Associated0
@@ -4002,8 +4012,8 @@ export function impl18<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 	};
 	return record8;
 }
-Island.registerValue("[crate]:5090", bySix);
-const pointed$[crate]_173376: {
+Island.registerValue("[crate]:5353", bySix);
+const pointed$[crate]_174563: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 	}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
@@ -4024,4 +4034,4 @@ const pointed$[crate]_173376: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:173376", pointed$[crate]_173376);
+Island.registerValue("[crate]:174563", pointed$[crate]_174563);

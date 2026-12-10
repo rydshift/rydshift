@@ -37,7 +37,7 @@ export function below<T>(value: T, other: number, dictionary1: {
 	] satisfies [boolean, OptionType<OrderingType>, boolean];
 }
 export function orders(): undefined {
-	const vt = impl0(U8.PartialOrd);
+	const vt = impl0;
 	const ranked: DynType<{
 		"rank"(arg0: unknown): number;
 	} & {
@@ -634,11 +634,7 @@ export function measured<
 	})));
 }
 export function iterators(): undefined {
-	const vt = impl1({ nextBack: (iterator: ArrayIter<number>) => {
-		return Iter.nextBack(iterator);
-	} }, { len: (iterator: ArrayIter<number>) => {
-		return IntegerCrossing.wideHybrid(Iter.len(iterator));
-	} });
+	const vt = impl1;
 	let ends: DynType<{
 		"label"(arg0: unknown): string;
 	} & {
@@ -1409,9 +1405,7 @@ export function iterators(): undefined {
 			}]);
 			print(v2);
 			let range: RangeType<number> = Range.new<number>(0, 8);
-			const vt2 = impl2({ nextBack: (iterator: RangeType<number>) => {
-				return Iter.nextBack(iterator);
-			} });
+			const vt2 = impl2;
 			const back: DynType<{} & {
 				readonly Back: {};
 				readonly DoubleEndedIterator: {
@@ -1859,6 +1853,7 @@ export type LinesObjectRecord<Self> = {
 		readonly IoRead: IoReadRecord<Self | Ref<Self>, number | bigint>;
 	};
 };
+export interface HandleMutTypes {}
 export type HandleMutRecord<Self> = {
 	readonly DerefMut: {
 		"derefMut"(value: Self | Ref<Self>): Ref<number>;
@@ -1894,14 +1889,7 @@ export function upcasts(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const vt = impl3({
-		...Io.cursorBufRead({ asRef: (value: number[]) => {
-			return value;
-		} }),
-		IoRead: Io.cursorRead({ asRef: (value: number[]) => {
-			return value;
-		} })
-	});
+	const vt = impl3;
 	const lines: DynType<{} & {
 		readonly Lines: {};
 		readonly BufRead: BufReadRecord<unknown, number | bigint> & {
@@ -1957,10 +1945,7 @@ export function upcasts(): undefined {
 		...dyn.vtable,
 		...dyn.vtable.IoRead
 	});
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(2).fill(0);
 	const s: DynType<IoReadRecord<unknown, number | bigint> & {
 		readonly IoRead: IoReadRecord<unknown, number | bigint>;
 	} & {
@@ -2092,9 +2077,7 @@ export function upcasts(): undefined {
 	}]);
 	print(v2);
 	const held: number = 5;
-	const vt2 = impl4({ derefMut: (value: Ref<number>) => {
-		return value;
-	} });
+	const vt2 = impl4;
 	const handle: DynType<{} & {
 		readonly HandleMut: {};
 		readonly DerefMut: {
@@ -2182,9 +2165,7 @@ export function upcasts(): undefined {
 	}]);
 	print(v3);
 	let byte: number = 2;
-	const vt3 = impl5({ borrowMut: (value: Ref<number>) => {
-		return value;
-	} });
+	const vt3 = impl5;
 	const slot: DynType<{} & {
 		readonly Slot: {};
 		readonly BorrowMut: {
@@ -2758,85 +2739,65 @@ export function main(): undefined {
 	heldObjects();
 	return;
 }
-export function impl0(supertrait0: {
-	readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
-}): {
-	"rank"(arg0: number): number;
-	readonly PartialOrd: {
-		readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
-	};
-} {
-	const record = {
-		rank: (arg0: number): number => {
-			return rank(arg0);
-		},
-		PartialOrd: supertrait0
-	};
-	return record;
-}
-export function impl1(supertrait0: {
-	"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-}, supertrait1: {
-	readonly len?: {
-		"len"(iterator: ArrayIter<number>): number | bigint;
-	}["len"] | undefined;
-}): {
-	"label"(arg0: ArrayIter<number>): string;
-	readonly DoubleEndedIterator: {
+export const impl0 = {
+	rank: (arg0: number): number => {
+		return rank(arg0);
+	},
+	PartialOrd: U8.PartialOrd
+};
+export const impl1 = {
+	label: (arg0: ArrayIter<number>): string => {
+		return label(arg0);
+	},
+	DoubleEndedIterator: ({ nextBack: (iterator: ArrayIter<number>) => {
+		return Iter.nextBack(iterator);
+	} } satisfies {
 		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-	};
-	readonly ExactSizeIterator: {
+	}) as {
+		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
+	},
+	ExactSizeIterator: ({ len: (iterator: ArrayIter<number>) => {
+		return IntegerCrossing.wideHybrid(Iter.len(iterator));
+	} } satisfies {
 		readonly len?: {
 			"len"(iterator: ArrayIter<number>): number | bigint;
 		}["len"] | undefined;
-	};
-} {
-	const record2 = {
-		label: (arg0: ArrayIter<number>): string => {
-			return label(arg0);
-		},
-		DoubleEndedIterator: supertrait0,
-		ExactSizeIterator: supertrait1
-	};
-	return record2;
-}
-export function impl2(supertrait0: {
+	}) as {
+		readonly len?: {
+			"len"(iterator: ArrayIter<number>): number | bigint;
+		}["len"] | undefined;
+	}
+};
+export const impl2 = { DoubleEndedIterator: ({ nextBack: (iterator: RangeType<number>) => {
+	return Iter.nextBack(iterator);
+} } satisfies {
 	"nextBack"(iterator: RangeType<number>): OptionType<number>;
-}): {
-	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: RangeType<number>): OptionType<number>;
-	};
-} {
-	const record3 = { DoubleEndedIterator: supertrait0 };
-	return record3;
-}
-export function impl3(supertrait0: BufReadRecord<CursorType<number[]>, number | bigint> & {
+}) as {
+	"nextBack"(iterator: RangeType<number>): OptionType<number>;
+} };
+export const impl3 = { BufRead: ({
+	...Io.cursorBufRead({ asRef: (value: number[]) => {
+		return value;
+	} }),
+	IoRead: Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} })
+} satisfies BufReadRecord<CursorType<number[]>, number | bigint> & {
 	readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
-}): {
-	readonly BufRead: BufReadRecord<CursorType<number[]>, number | bigint> & {
-		readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
-	};
-} {
-	const record4 = { BufRead: supertrait0 };
-	return record4;
-}
-export function impl4(supertrait0: {
+}) as BufReadRecord<CursorType<number[]>, number | bigint> & {
+	readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
+} };
+export const impl4 = { DerefMut: ({ derefMut: (value: Ref<number>) => {
+	return value;
+} } satisfies {
 	"derefMut"(value: Ref<number>): Ref<number>;
-}): {
-	readonly DerefMut: {
-		"derefMut"(value: Ref<number>): Ref<number>;
-	};
-} {
-	const record5 = { DerefMut: supertrait0 };
-	return record5;
-}
-export function impl5(supertrait0: {
+}) as {
+	"derefMut"(value: Ref<number>): Ref<number>;
+} };
+export const impl5 = { BorrowMut: ({ borrowMut: (value: Ref<number>) => {
+	return value;
+} } satisfies {
 	"borrowMut"(value: Ref<number>): Ref<number>;
-}): {
-	readonly BorrowMut: {
-		"borrowMut"(value: Ref<number>): Ref<number>;
-	};
-} {
-	const record6 = { BorrowMut: supertrait0 };
-	return record6;
-}
+}) as {
+	"borrowMut"(value: Ref<number>): Ref<number>;
+} };

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -76,7 +76,7 @@ extension crate {
             }
         }
 
-        public static func settled(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> {
+        public static func settled(_ value: Swift.UInt32) -> RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> {
             return RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>.ok(value)
         }
 
@@ -84,7 +84,7 @@ extension crate {
             return RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.RustString>.err(RydshiftMirror.RustString(message))
         }
 
-        public static func nested(_ value: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        public static func nested(_ value: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>) -> Swift.UInt32 {
             let value_1: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>> = value
             if !((value_1 != nil) && value_1!.isOk) {
                 return (0 as Swift.UInt32)
@@ -94,7 +94,7 @@ extension crate {
         }
 
         public static func lets() throws(RydshiftMirror.Panic) -> () {
-            let value: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> = try crate.irrefutable_patterns.settled((7 as Swift.UInt32))
+            let value: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> = crate.irrefutable_patterns.settled((7 as Swift.UInt32))
             let value_1: Swift.UInt32 = value.okValue
             do {
                 var value_2: RydshiftMirror.Arguments
@@ -133,10 +133,10 @@ extension crate {
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("circle "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_8)
             }
-            _ = try crate.irrefutable_patterns.settled((1 as Swift.UInt32))
+            _ = crate.irrefutable_patterns.settled((1 as Swift.UInt32))
             do {
                 var value_11: RydshiftMirror.Arguments
-                let args_6: (Swift.UInt32, Swift.UInt32) = (try crate.irrefutable_patterns.nested(Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.`some`(try crate.irrefutable_patterns.settled((8 as Swift.UInt32)))), try crate.irrefutable_patterns.nested(Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.none))
+                let args_6: (Swift.UInt32, Swift.UInt32) = (crate.irrefutable_patterns.nested(Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.`some`(crate.irrefutable_patterns.settled((8 as Swift.UInt32)))), crate.irrefutable_patterns.nested(Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.none))
                 let value_12: Swift.UInt32 = args_6.0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_12, formatter_3)
@@ -174,7 +174,7 @@ extension crate {
 
         public static func matches() throws(RydshiftMirror.Panic) -> () {
             var value: Swift.UInt32
-            let value_1: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> = try crate.irrefutable_patterns.settled((9 as Swift.UInt32))
+            let value_1: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> = crate.irrefutable_patterns.settled((9 as Swift.UInt32))
             block: do {
                 block_1: do {
                     if !value_1.isOk {
@@ -222,7 +222,7 @@ extension crate {
                     RydshiftMirror.Panics.unmatched()
                 }
             }
-            block_4: for nested: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>> in [Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.`some`(try crate.irrefutable_patterns.settled((2 as Swift.UInt32))), Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.none] {
+            block_4: for nested: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>> in [Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.`some`(crate.irrefutable_patterns.settled((2 as Swift.UInt32))), Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>.none] {
                 let value_9: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>> = nested
                 block_5: do {
                     block_6: do {
@@ -256,7 +256,7 @@ extension crate {
             return
         }
 
-        public static func unwrapped(_ parameter: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        public static func unwrapped(_ parameter: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>) -> Swift.UInt32 {
             let value: Swift.UInt32 = parameter.okValue
             return value
         }
@@ -264,7 +264,7 @@ extension crate {
         public static func parameters() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.irrefutable_patterns.unwrapped(try crate.irrefutable_patterns.settled((11 as Swift.UInt32))))
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(crate.irrefutable_patterns.unwrapped(crate.irrefutable_patterns.settled((11 as Swift.UInt32))))
                 let value_1: Swift.UInt32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
@@ -273,12 +273,12 @@ extension crate {
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parameter "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>>> = .`some`(RydshiftMirror.Elements([try crate.irrefutable_patterns.settled((1 as Swift.UInt32)), try crate.irrefutable_patterns.settled((2 as Swift.UInt32))], .sequential))
+            let operand: RydshiftMirror.Elements<RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>> = RydshiftMirror.Elements([crate.irrefutable_patterns.settled((1 as Swift.UInt32)), crate.irrefutable_patterns.settled((2 as Swift.UInt32))], .sequential)
             let called_closure_1: (RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (parameter: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 let value_2: Swift.UInt32 = parameter.okValue
                 return value_2
             }
-            let values: RydshiftMirror.Vec<Swift.UInt32> = try operand!.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let values: RydshiftMirror.Vec<Swift.UInt32> = try operand.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_3: RydshiftMirror.Arguments
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(values)
@@ -290,7 +290,7 @@ extension crate {
                 value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("closure "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_3)
             }
-            block: for item: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> in [try crate.irrefutable_patterns.settled((3 as Swift.UInt32)), try crate.irrefutable_patterns.settled((4 as Swift.UInt32))] {
+            block: for item: RydshiftMirror.RustResult<Swift.UInt32, Swift.Never> in [crate.irrefutable_patterns.settled((3 as Swift.UInt32)), crate.irrefutable_patterns.settled((4 as Swift.UInt32))] {
                 let value_5: Swift.UInt32 = item.okValue
                 do {
                     var value_6: RydshiftMirror.Arguments

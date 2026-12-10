@@ -220,10 +220,7 @@ export function textAndSlices(): undefined {
 	print(v3);
 	const _state: RandomStateType = RandomState.new();
 	const _default: BuildHasherDefaultType = BuildHasherDefault.new() satisfies BuildHasherDefaultType;
-	const repeat: number = 0;
-	let target: number[] = Array.from({ length: 3 }, () => {
-		return repeat;
-	});
+	let target: number[] = Array<number>(3).fill(0);
 	const slice: number[] = target;
 	Vec.copyFromSlice(Vec.sliceMut(slice, 0, Vec.len(slice)), [
 		1,
@@ -594,10 +591,7 @@ export function textAndSlices(): undefined {
 	]);
 	print(v14);
 	let counter: number = 0;
-	const repeat2: number = 0;
-	let filled: number[] = Array.from({ length: 4 }, () => {
-		return repeat2;
-	});
+	let filled: number[] = Array<number>(4).fill(0);
 	const slice4: number[] = filled;
 	Vec.fillWith(Vec.sliceMut(slice4, 0, Vec.len(slice4)), (): number => {
 		counter = I32.add(counter, 1, panicSite13);

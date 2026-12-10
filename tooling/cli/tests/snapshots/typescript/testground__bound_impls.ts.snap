@@ -39,27 +39,20 @@ function dropGlue2(value: RcType<number[]>): void {
 function dropGlue3(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: PoisonErrorType<MutexGuardType<number>>): void {
+function dropGlue4(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
-	if (value.ok) {
-		MutexGuard.drop(value.value);
-	} else {
-		dropGlue5(value.error);
-	}
-}
-function dropGlue6<A>(value: A[], drop0?: (value: A) => void): void {
+function dropGlue5<A>(value: A[], drop0?: (value: A) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue7(value: RcType<string[]>): void {
+function dropGlue6(value: RcType<string[]>): void {
 	Rc.drop(value);
 }
-function dropGlue8(value: RcType<string>): void {
+function dropGlue7(value: RcType<string>): void {
 	Rc.drop(value);
 }
 export function made<
@@ -611,13 +604,13 @@ export function boundConversions(): undefined {
 		return Rc.new(value);
 	} }, void 0, dropGlue1);
 	{
-		let unwound9 = false;
+		let unwound8 = false;
 		try {
 			const atomic: RcType<string> = converted<string, RcType<string>>("atomic", { into: (value: string, at?: LocationType) => {
 				return Rc.new(value);
 			} }, void 0, dropGlue1);
 			{
-				let unwound8 = false;
+				let unwound7 = false;
 				try {
 					const bytes: number[] = made<string, number[]>("ab", { from: (value: string) => {
 						return Vec.made(Vec.fromStringBytes(value), {
@@ -649,7 +642,7 @@ export function boundConversions(): undefined {
 						return Rc.new(Cow.intoText(value));
 					} }, void 0, dropGlue1);
 					{
-						let unwound7 = false;
+						let unwound6 = false;
 						try {
 							let v2!: Arguments;
 							const args3: [number | bigint, RustStringType, string, RcType<string>, RcType<string>, number[], RustStringType, RcType<string>] = [
@@ -823,7 +816,7 @@ export function boundConversions(): undefined {
 								return Rc.new(Vec.toVec(value, U8.Clone, void 0, Location.stdAt(stdSite1)));
 							} }, void 0, dropGlue2);
 							{
-								let unwound6 = false;
+								let unwound5 = false;
 								try {
 									const fromBoxed: number[] = made<number[], number[]>([8] satisfies number[], { from: (value: number[]) => {
 										return Vec.made(Vec.from(value), {
@@ -1055,7 +1048,7 @@ export function boundConversions(): undefined {
 										return Rc.new(value);
 									} }, void 0, dropGlue3);
 									{
-										let unwound5 = false;
+										let unwound4 = false;
 										try {
 											const lent: OptionType<number> = made<OptionType<number>, OptionType<number>>(some(6), { from: (value: OptionType<number>) => {
 												return Option.asRef(value);
@@ -1074,82 +1067,56 @@ export function boundConversions(): undefined {
 											}
 											let tmp!: BorrowRefType<number> | undefined;
 											{
-												let unwound4 = false;
+												let unwound3 = false;
 												try {
 													let v6!: Arguments;
 													const s4: number = Cell.get(cell2);
 													const t: BorrowRefType<number> = RefCell.borrow(refcell, panicSite8);
 													tmp = t;
-													const s6: number = s4;
-													const s7: BorrowRefType<number> = t;
-													const held2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
-													let s5!: {
-														"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-													}["call"];
-													let live = true;
+													const s5: number = s4;
+													const s6: BorrowRefType<number> = t;
+													const operand: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(Mutex.lock(mutex), (value3: MutexGuardType<number>): number => {
+														{
+															let unwound = false;
+															try {
+																return value3.v;
+															} catch (thrown) {
+																unwound = true;
+																unwinding(thrown, () => {
+																	MutexGuard.drop(value3);
+																});
+																throw thrown;
+															} finally {
+																if (!unwound) {
+																	MutexGuard.drop(value3);
+																}
+															}
+														}
+													});
+													let v7!: number;
 													{
 														let unwound2 = false;
 														try {
-															s5 = (value3: MutexGuardType<number>): number => {
-																{
-																	let unwound = false;
-																	try {
-																		return value3.v;
-																	} catch (thrown) {
-																		unwound = true;
-																		unwinding(thrown, () => {
-																			MutexGuard.drop(value3);
-																		});
-																		throw thrown;
-																	} finally {
-																		if (!unwound) {
-																			MutexGuard.drop(value3);
-																		}
-																	}
-																}
-															};
-															live = false;
+															v7 = Result.unwrapOr(operand, 0);
 														} catch (thrown2) {
 															unwound2 = true;
 															unwinding(thrown2, () => {
-																if (live) {
-																	dropGlue4(held2);
+																if (!operand.ok) {
+																	dropGlue4(operand.error);
 																}
 															});
 															throw thrown2;
 														} finally {
 															if (!unwound2) {
-																if (live) {
-																	dropGlue4(held2);
-																}
-															}
-														}
-													}
-													const operand: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held2, s5);
-													let v7!: number;
-													{
-														let unwound3 = false;
-														try {
-															v7 = Result.unwrapOr(operand, 0);
-														} catch (thrown3) {
-															unwound3 = true;
-															unwinding(thrown3, () => {
 																if (!operand.ok) {
-																	dropGlue5(operand.error);
-																}
-															});
-															throw thrown3;
-														} finally {
-															if (!unwound3) {
-																if (!operand.ok) {
-																	dropGlue5(operand.error);
+																	dropGlue4(operand.error);
 																}
 															}
 														}
 													}
 													const args7: [number, BorrowRefType<number>, number, OptionType<number>, RcType<number>, OptionType<number>, OptionType<number>] = [
+														s5,
 														s6,
-														s7,
 														v7,
 														option,
 														counted,
@@ -1254,16 +1221,16 @@ export function boundConversions(): undefined {
 														}
 													]);
 													print(v6);
-												} catch (thrown4) {
-													unwound4 = true;
-													unwinding(thrown4, () => {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
 														if (tmp !== void 0) {
 															BorrowRef.drop(tmp);
 														}
 													});
-													throw thrown4;
+													throw thrown3;
 												} finally {
-													if (!unwound4) {
+													if (!unwound3) {
 														if (tmp !== void 0) {
 															BorrowRef.drop(tmp);
 														}
@@ -1473,62 +1440,62 @@ export function boundConversions(): undefined {
 												return;
 											}
 											return panicLiteral("internal error: entered unreachable code: no match arm matched");
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												dropGlue3(counted);
 											});
-											throw thrown5;
+											throw thrown4;
 										} finally {
-											if (!unwound5) {
+											if (!unwound4) {
 												dropGlue3(counted);
 											}
 										}
 									}
-								} catch (thrown6) {
-									unwound6 = true;
-									unwinding(thrown6, () => {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
 										dropGlue2(sharedSlice);
 									});
-									throw thrown6;
+									throw thrown5;
 								} finally {
-									if (!unwound6) {
+									if (!unwound5) {
 										dropGlue2(sharedSlice);
 									}
 								}
 							}
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
 								dropGlue1(rcOfCow);
 							});
-							throw thrown7;
+							throw thrown6;
 						} finally {
-							if (!unwound7) {
+							if (!unwound6) {
 								dropGlue1(rcOfCow);
 							}
 						}
 					}
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
 						dropGlue1(atomic);
 					});
-					throw thrown8;
+					throw thrown7;
 				} finally {
-					if (!unwound8) {
+					if (!unwound7) {
 						dropGlue1(atomic);
 					}
 				}
 			}
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				dropGlue1(shared);
 			});
-			throw thrown9;
+			throw thrown8;
 		} finally {
-			if (!unwound9) {
+			if (!unwound8) {
 				dropGlue1(shared);
 			}
 		}
@@ -1571,7 +1538,7 @@ export function triedByInto(): undefined {
 	}), void 0, "positional"), Location.stdAt(stdSite2)));
 	let v!: Arguments;
 	const args: [ResultType<number, never>, ResultType<RustStringType, never>, ResultType<number[], never>, ResultType<string, never>] = [
-		Result.map(iterator, pointed$[crate]_30558),
+		Result.map(iterator, pointed$[crate]_30802),
 		text,
 		itself,
 		boxedText
@@ -1706,14 +1673,14 @@ export function gathered<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue6(items, drop1);
+					dropGlue5(items, drop1);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue6(items, drop1);
+					dropGlue5(items, drop1);
 				}
 			}
 		}
@@ -2502,12 +2469,12 @@ export function gatheredWrappers(): undefined {
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
-						dropGlue7(atomic);
+						dropGlue6(atomic);
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
-						dropGlue7(atomic);
+						dropGlue6(atomic);
 					}
 				}
 			}
@@ -2634,7 +2601,7 @@ export function boundViews(): undefined {
 		} }, Str.Debug),
 		shown(Rc.new("r"), { deref: (value: RcType<string>) => {
 			return value.value;
-		} }, Char.Debug, dropGlue8)
+		} }, Char.Debug, dropGlue7)
 	] satisfies [RustStringType, RustStringType, RustStringType, RustStringType, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
@@ -2909,9 +2876,9 @@ export function main(): undefined {
 	boundViews();
 	return;
 }
-const pointed$[crate]_30558: {
+const pointed$[crate]_30802: {
 	"call"(arg0: ArrayIter<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: ArrayIter<number>): number => {
 	return Iter.sum(argument0_, U8);
 };
-Island.registerValue("[crate]:30558", pointed$[crate]_30558);
+Island.registerValue("[crate]:30802", pointed$[crate]_30802);

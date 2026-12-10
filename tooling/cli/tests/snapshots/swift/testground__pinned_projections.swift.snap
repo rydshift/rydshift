@@ -1,0 +1,402 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum pinned_projections {
+        public protocol Service {
+            associatedtype Value
+
+            associatedtype Request
+
+            associatedtype _Associated6264_Response
+
+            associatedtype _Associated6265_Future
+
+            static func _drop_Associated6264_Response(_ param0: _Associated6264_Response) throws(RydshiftMirror.Panic) -> ()
+
+            static func _drop_Associated6265_Future(_ param0: _Associated6265_Future) throws(RydshiftMirror.Panic) -> ()
+
+            static func call(_ param0: Value, _ param1: Request) throws(RydshiftMirror.Panic) -> Self._Associated6265_Future
+        }
+
+        public enum Service__Associated6264_Response_Glue<Witness: Service>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated6264_Response
+
+            public static func drop(_ value: Witness._Associated6264_Response) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated6264_Response(value)
+            }
+        }
+
+        public enum Service__Associated6265_Future_Glue<Witness: Service>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated6265_Future
+
+            public static func drop(_ value: Witness._Associated6265_Future) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated6265_Future(value)
+            }
+        }
+
+        public protocol Object_Service<Request, _Associated6264_Response, _Associated6265_Future>: RydshiftMirror.DynamicLayout {
+            associatedtype Request
+
+            associatedtype _Associated6264_Response
+
+            associatedtype _Associated6265_Future
+
+            func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Service {
+            public struct Boxed<ObjectImplWitness: crate.pinned_projections.Service>: Object_Service {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Request = ObjectImplWitness.Request
+
+                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+
+                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+
+                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                    return try ObjectImplWitness.call(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.pinned_projections.Service>: Object_Service {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Request = ObjectImplWitness.Request
+
+                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+
+                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+
+                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                    return try ObjectImplWitness.call(self.value.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.pinned_projections.Service>: Object_Service {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Request = ObjectImplWitness.Request
+
+                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+
+                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+
+                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                    return try ObjectImplWitness.call(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociated2, ObjectAssociatedDrop1: RydshiftMirror.DropGlue, ObjectAssociatedDrop2: RydshiftMirror.DropGlue>: crate.pinned_projections.Service where ObjectAssociatedDrop1.Value == ObjectAssociated1, ObjectAssociatedDrop2.Value == ObjectAssociated2 {
+                public typealias Value = any crate.pinned_projections.Object_Service<ObjectAssociated0, ObjectAssociated1, ObjectAssociated2>
+
+                public typealias Request = ObjectAssociated0
+
+                public typealias _Associated6264_Response = ObjectAssociated1
+
+                public static func _drop_Associated6264_Response(_ param0: _Associated6264_Response) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop1.drop(param0)
+                }
+
+                public typealias _Associated6265_Future = ObjectAssociated2
+
+                public static func _drop_Associated6265_Future(_ param0: _Associated6265_Future) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop2.drop(param0)
+                }
+
+                public static func call(_ param0: any crate.pinned_projections.Object_Service<ObjectAssociated0, ObjectAssociated1, ObjectAssociated2>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> ObjectAssociated2 {
+                    return try param0.Service_call(param1)
+                }
+            }
+        }
+
+        public struct Response<Body> {
+            public var _0: Body
+
+            public init(_ _0: Body) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropBody: RydshiftMirror.DropGlue>(_ value: Self, _ dropBody: DropBody.Type) throws(RydshiftMirror.Panic) -> () where DropBody.Value == Body {
+                try DropBody.drop(value._0)
+            }
+        }
+
+        public struct Inner {
+            public init() {
+            }
+        }
+
+        public enum impl0: crate.pinned_projections.Service {
+            public typealias Value = crate.pinned_projections.Inner
+
+            public typealias Request = Swift.UInt8
+
+            public typealias _Associated6264_Response = crate.pinned_projections.Response<Swift.UInt16>
+
+            public static func _drop_Associated6264_Response(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public typealias _Associated6265_Future = crate.pinned_projections.Response<Swift.UInt16>
+
+            public static func _drop_Associated6265_Future(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func call(_ this: crate.pinned_projections.Inner, _ request: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.pinned_projections.Response<Swift.UInt16> {
+                return crate.pinned_projections.Response<Swift.UInt16>(try RydshiftMirror.Integer<Swift.UInt16>.mul(Swift.UInt16(request), (3 as Swift.UInt16), at: RydshiftMirror.Location(file: "tooling/testground/src/pinned_projections.rs", line: (25 as Swift.UInt32), column: (18 as Swift.UInt32))))
+            }
+        }
+
+        public struct Ready<Body> {
+            public var _0: Body
+
+            public init(_ _0: Body) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropBody: RydshiftMirror.DropGlue>(_ value: Self, _ dropBody: DropBody.Type) throws(RydshiftMirror.Panic) -> () where DropBody.Value == Body {
+                try DropBody.drop(value._0)
+            }
+        }
+
+        public struct Follow<S> {
+            public var _0: S
+
+            public init(_ _0: S) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropS: RydshiftMirror.DropGlue>(_ value: Self, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where DropS.Value == S {
+                try DropS.drop(value._0)
+            }
+        }
+
+        public enum impl1<S, Body, Witness0: crate.pinned_projections.Service, DropS: RydshiftMirror.DropGlue, DropBody: RydshiftMirror.DropGlue>: crate.pinned_projections.Service where Witness0.Value == S, Witness0.Request == Swift.UInt8, Witness0._Associated6264_Response == crate.pinned_projections.Response<Body>, Witness0._Associated6265_Future == crate.pinned_projections.Response<Body>, DropS.Value == S, DropBody.Value == Body {
+            public typealias Value = crate.pinned_projections.Follow<S>
+
+            public typealias Request = Swift.UInt8
+
+            public typealias _Associated6264_Response = Body
+
+            public static func _drop_Associated6264_Response(_ dropped: Body) throws(RydshiftMirror.Panic) -> () {
+                try DropBody.drop(dropped)
+            }
+
+            public typealias _Associated6265_Future = crate.pinned_projections.Ready<Body>
+
+            public static func _drop_Associated6265_Future(_ dropped: crate.pinned_projections.Ready<Body>) throws(RydshiftMirror.Panic) -> () {
+                try crate.pinned_projections.Ready<Body>._drop(dropped, DropBody.self)
+            }
+
+            public static func call(_ this: crate.pinned_projections.Follow<S>, _ request: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.pinned_projections.Ready<Body> {
+                let value: crate.pinned_projections.Response<Body> = try Witness0.call(this._0, request)
+                let body: Body = value._0
+                var live_body: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_body = false
+                    let result: crate.pinned_projections.Ready<Body> = crate.pinned_projections.Ready<Body>(body)
+                    if RydshiftMirror.Live.holds(live_body) {
+                        live_body = false
+                        try DropBody.drop(body)
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_body) {
+                            try DropBody.drop(body)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public enum Pending {
+            case Waiting(crate.pinned_projections.Ready<Swift.UInt16>)
+            case Done
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Waiting = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Done = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Waiting = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Done = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Waiting_0: crate.pinned_projections.Ready<Swift.UInt16> {
+                get {
+                    if case .Waiting(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Waiting(_) = self {
+                        self = .Waiting(newValue)
+                    }
+                }
+            }
+        }
+
+        public static func taken(_ pending_place: inout crate.pinned_projections.Pending) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var pending_held: crate.pinned_projections.Pending = pending_place
+            defer {
+                pending_place = pending_held
+            }
+            let pending: RydshiftMirror.MutRef<crate.pinned_projections.Pending> = RydshiftMirror.MutRef(get: { () -> crate.pinned_projections.Pending in
+                return pending_held
+            }, set: { (written: crate.pinned_projections.Pending) -> () in
+                pending_held = written
+            })
+            let value: RydshiftMirror.MutRef<crate.pinned_projections.Pending> = pending
+            block: do {
+                block_1: do {
+                    if !(value.value._variant == (0 as Swift.Int)) {
+                        break block_1
+                    }
+                    let body: RydshiftMirror.MutRef<Swift.UInt16> = RydshiftMirror.MutRef(get: { () -> Swift.UInt16 in
+                        return value.value._Waiting_0._0
+                    }, set: { (written_1: Swift.UInt16) -> () in
+                        value.value._Waiting_0._0 = written_1
+                    })
+                    var value_1: RydshiftMirror.RustString
+                    var value_2: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.MutRef<Swift.UInt16>> = RydshiftMirror.Tuple1(body)
+                    let value_3: RydshiftMirror.MutRef<Swift.UInt16> = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.MutRef<Swift.UInt16>.Display<RydshiftMirror.Integer<Swift.UInt16>.Display>.fmt(value_3, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("ready "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                    value_1 = try RydshiftMirror.RustString.format(value_2)
+                    return value_1
+                }
+                block_2: do {
+                    if !(value.value._variant == (1 as Swift.Int)) {
+                        break block_2
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("done"))
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            var waiting: crate.pinned_projections.Pending = crate.pinned_projections.Pending.Waiting(try crate.pinned_projections.impl1<crate.pinned_projections.Inner, Swift.UInt16, crate.pinned_projections.impl0, RydshiftMirror.NoGlue<crate.pinned_projections.Inner>, RydshiftMirror.NoGlue<Swift.UInt16>>.call(crate.pinned_projections.Follow<crate.pinned_projections.Inner>(crate.pinned_projections.Inner()), (14 as Swift.UInt8)))
+            do {
+                var value: RydshiftMirror.Arguments
+                let value_1 = RydshiftMirror.MutRef(get: { () -> crate.pinned_projections.Pending in
+                    return waiting
+                }, set: { (written: crate.pinned_projections.Pending) -> () in
+                    waiting = written
+                })
+                let temporary: RydshiftMirror.RustString = try crate.pinned_projections.taken(&value_1.value)
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                let value_2: RydshiftMirror.RustString = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            var done: crate.pinned_projections.Pending = crate.pinned_projections.Pending.Done
+            do {
+                var value_3: RydshiftMirror.Arguments
+                let value_4 = RydshiftMirror.MutRef(get: { () -> crate.pinned_projections.Pending in
+                    return done
+                }, set: { (written_1: crate.pinned_projections.Pending) -> () in
+                    done = written_1
+                })
+                let temporary_1: RydshiftMirror.RustString = try crate.pinned_projections.taken(&value_4.value)
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
+                let value_5: RydshiftMirror.RustString = args_2._0
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_3)
+            }
+            return
+        }
+    }
+}

@@ -239,13 +239,14 @@ export function main(): undefined {
 	const holder: Holder<ArrayIter<string>> = { items: owned } satisfies Holder<ArrayIter<string>>;
 	let v!: Arguments;
 	const args: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
-	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>({
+	const record = impl0<ArrayIter<string>>({
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
-	}).fmt)] satisfies Argument[];
+	});
+	const args2: Argument[] = [Fmt.arg(args[0], record.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -260,13 +261,14 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [Holder<ArrayIter<string>>] = [holder] satisfies [Holder<ArrayIter<string>>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>({
+	const record2 = impl0<ArrayIter<string>>({
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
-	}).fmt)] satisfies Argument[];
+	});
+	const args4: Argument[] = [Fmt.arg(args3[0], record2.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -779,8 +781,8 @@ export function impl0<I>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record3 = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
 	} };
-	return record;
+	return record3;
 }

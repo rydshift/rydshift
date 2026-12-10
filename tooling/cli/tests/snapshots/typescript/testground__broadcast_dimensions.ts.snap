@@ -1,0 +1,2626 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Fmt, knot, unfilled, fill, print, Vec, unwinding, Discriminant, Location } from "@rydshift/mirror";
+import type { DynBound, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
+const stdSite1 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
+const panicSite0 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 126, 42);
+const panicSite1 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 126, 57);
+const panicSite2 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 126, 37);
+const panicSite3 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 126, 5);
+const panicSite4 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 133, 42);
+const panicSite5 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 133, 59);
+const panicSite6 = Location.at("tooling/testground/src/broadcast_dimensions.rs", 133, 5);
+export interface DimAddNested {
+	readonly N0: DimensionTypes;
+}
+export interface DimAddTypes {
+	readonly A0: unknown;
+	readonly N: DimAddNested;
+}
+export type DimAddRecord<
+	Self,
+	Other,
+	Associated0,
+	Nested0 extends DimAddNested = DimAddNested
+> = {
+	readonly output_0: DimensionRecord<Associated0, Nested0["N0"]["A0"], Nested0["N0"]["A1"], Nested0["N0"]["A2"], Nested0["N0"]["A3"], Nested0["N0"]["A4"], Nested0["N0"]["N"]>;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export type DimAddObjectRecord<
+	Self,
+	Other,
+	Associated0,
+	Nested0 extends DimAddNested = DimAddNested
+> = {
+	readonly output_0: DimensionRecord<Associated0, Nested0["N0"]["A0"], Nested0["N0"]["A1"], Nested0["N0"]["A2"], Nested0["N0"]["A3"], Nested0["N0"]["A4"], Nested0["N0"]["N"]>;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export interface DimMaxNested {
+	readonly N0: DimensionTypes;
+}
+export interface DimMaxTypes {
+	readonly A0: unknown;
+	readonly N: DimMaxNested;
+}
+export type DimMaxRecord<
+	Self,
+	Other,
+	Associated0,
+	Nested0 extends DimMaxNested = DimMaxNested
+> = {
+	readonly output_0: DimensionRecord<Associated0, Nested0["N0"]["A0"], Nested0["N0"]["A1"], Nested0["N0"]["A2"], Nested0["N0"]["A3"], Nested0["N0"]["A4"], Nested0["N0"]["N"]>;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export type DimMaxObjectRecord<
+	Self,
+	Other,
+	Associated0,
+	Nested0 extends DimMaxNested = DimMaxNested
+> = {
+	readonly output_0: DimensionRecord<Associated0, Nested0["N0"]["A0"], Nested0["N0"]["A1"], Nested0["N0"]["A2"], Nested0["N0"]["A3"], Nested0["N0"]["A4"], Nested0["N0"]["N"]>;
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export interface DimensionNested {
+	readonly N0: DimensionTypes;
+	readonly N1: DimensionTypes;
+	readonly N2: DimensionTypes;
+	readonly N3: DimensionTypes;
+	readonly N4: DimensionTypes;
+	readonly N5: DimensionTypes;
+}
+export interface DimensionTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
+	readonly A3: unknown;
+	readonly A4: unknown;
+	readonly N: DimensionNested;
+}
+export type DimensionRecord<
+	Self,
+	Associated0,
+	Associated1,
+	Associated2,
+	Associated3,
+	Associated4,
+	Nested0 extends DimensionNested = DimensionNested
+> = {
+	"ndim"(arg0: Self, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Self;
+	readonly Clone: {
+		readonly clone: (value: Self, at?: LocationType) => Self;
+	} & {
+		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Self, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Self;
+	};
+	readonly dimMax: DynBound<Self, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}>;
+	readonly dimMax_4: DynBound<Self, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}>;
+	readonly dimMax_5: DynBound<Self, {
+		readonly output_0: DimensionRecord<Associated4, Nested0["N5"]["A0"], Nested0["N5"]["A1"], Nested0["N5"]["A2"], Nested0["N5"]["A3"], Nested0["N5"]["A4"], Nested0["N5"]["N"]>;
+		readonly Output_drop?: ((value: Associated4) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N5"];
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<Associated4, Nested0["N5"]["A0"], Nested0["N5"]["A1"], Nested0["N5"]["A2"], Nested0["N5"]["A3"], Nested0["N5"]["A4"], Nested0["N5"]["N"]>;
+		readonly Output_drop?: ((value: Associated4) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N5"];
+		} | undefined;
+	}>;
+	readonly dimAdd: DynBound<Self, DimAddObjectRecord<Self, Self, Associated0, {
+		readonly N0: Nested0["N1"];
+	}>, DimAddRecord<Self, Self, Associated0, {
+		readonly N0: Nested0["N1"];
+	}>>;
+	readonly dimAdd_7: DynBound<Self, DimAddObjectRecord<Self, Associated3, Associated1, {
+		readonly N0: Nested0["N2"];
+	}>, DimAddRecord<Self, Associated3, Associated1, {
+		readonly N0: Nested0["N2"];
+	}>>;
+	readonly dimAdd_8: DynBound<Self, DimAddObjectRecord<Self, Associated4, Associated2, {
+		readonly N0: Nested0["N3"];
+	}>, DimAddRecord<Self, Associated4, Associated2, {
+		readonly N0: Nested0["N3"];
+	}>>;
+	readonly dimAdd_9: DynBound<Self, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<Self, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+		readonly Output_drop?: ((value: Self) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: {
+				readonly A0: Associated0;
+				readonly A1: Associated1;
+				readonly A2: Associated2;
+				readonly A3: Associated3;
+				readonly A4: Associated4;
+				readonly N: Nested0;
+			};
+		} | undefined;
+	}>;
+	readonly dimAdd_10: DynBound<Self, {
+		readonly output_0: DimensionRecord<Associated4, Nested0["N5"]["A0"], Nested0["N5"]["A1"], Nested0["N5"]["A2"], Nested0["N5"]["A3"], Nested0["N5"]["A4"], Nested0["N5"]["N"]>;
+		readonly Output_drop?: ((value: Associated4) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N5"];
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<Associated4, Nested0["N5"]["A0"], Nested0["N5"]["A1"], Nested0["N5"]["A2"], Nested0["N5"]["A3"], Nested0["N5"]["A4"], Nested0["N5"]["N"]>;
+		readonly Output_drop?: ((value: Associated4) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N5"];
+		} | undefined;
+	}>;
+	readonly dimAdd_11: DynBound<Self, {
+		readonly output_0: DimensionRecord<IxDyn, impl15Types["A0"], impl15Types["A1"], impl15Types["A2"], impl15Types["A3"], impl15Types["A4"], impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N0"];
+		} | undefined;
+	}, {
+		readonly output_0: DimensionRecord<IxDyn, impl15Types["A0"], impl15Types["A1"], impl15Types["A2"], impl15Types["A3"], impl15Types["A4"], impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: Nested0["N0"];
+		} | undefined;
+	}>;
+	readonly smaller_0: DimensionRecord<Associated3, Nested0["N4"]["A0"], Nested0["N4"]["A1"], Nested0["N4"]["A2"], Nested0["N4"]["A3"], Nested0["N4"]["A4"], Nested0["N4"]["N"]>;
+	readonly larger_0: DimensionRecord<Associated4, Nested0["N5"]["A0"], Nested0["N5"]["A1"], Nested0["N5"]["A2"], Nested0["N5"]["A3"], Nested0["N5"]["A4"], Nested0["N5"]["N"]>;
+	readonly Smaller_drop?: ((value: Associated3) => void) | undefined;
+	readonly Larger_drop?: ((value: Associated4) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
+};
+export type Ix0 = {
+	0: (number | bigint)[];
+};
+export function clone(self: Ix0): Ix0 {
+	return { 0: Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Ix0;
+}
+export function fmt(self: Ix0, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Ix0", [self[0]], [Vec.Debug(Usize.Debug)]);
+}
+export function default_(): Ix0 {
+	return { 0: { default: () => {
+		return [];
+	} }.default() } satisfies Ix0;
+}
+export type Ix1 = {
+	0: (number | bigint)[];
+};
+export function clone2(self: Ix1): Ix1 {
+	return { 0: Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Ix1;
+}
+export function fmt2(self: Ix1, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Ix1", [self[0]], [Vec.Debug(Usize.Debug)]);
+}
+export function default_2(): Ix1 {
+	return { 0: Vec.ArrayDefault(Usize.Default, 1).default() } satisfies Ix1;
+}
+export type Ix2 = {
+	0: (number | bigint)[];
+};
+export function clone3(self: Ix2): Ix2 {
+	return { 0: Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Ix2;
+}
+export function fmt3(self: Ix2, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Ix2", [self[0]], [Vec.Debug(Usize.Debug)]);
+}
+export function default_3(): Ix2 {
+	return { 0: Vec.ArrayDefault(Usize.Default, 2).default() } satisfies Ix2;
+}
+export type IxDyn = {
+	0: (number | bigint)[];
+};
+export function clone4(self: IxDyn): IxDyn {
+	return { 0: Vec.Clone(Usize.Clone, void 0, Location.stdAt(stdSite1)).clone(self[0]) } satisfies IxDyn;
+}
+export function fmt4(self: IxDyn, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "IxDyn", [self[0]], [Vec.Debug(Usize.Debug)]);
+}
+export function default_4(): IxDyn {
+	return { 0: Vec.Default<number | bigint>({
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "usize",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}).default() satisfies (number | bigint)[] } satisfies IxDyn;
+}
+export function ndim(self: Ix0): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+}
+export function zeros(_ndim: number | bigint): Ix0 {
+	return impl2.default();
+}
+export function ndim2(self: Ix1): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+}
+export function zeros2(_ndim: number | bigint): Ix1 {
+	return impl5.default();
+}
+export function ndim3(self: Ix2): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+}
+export function zeros3(_ndim: number | bigint): Ix2 {
+	return impl8.default();
+}
+export function ndim4(self: IxDyn): number | bigint {
+	return IntegerCrossing.wideHybrid(Vec.len(self[0]));
+}
+export function zeros4(ndim5: number | bigint): IxDyn {
+	return { 0: Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(ndim5), Usize.Clone), {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "usize",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies IxDyn;
+}
+export function added<
+	A,
+	B,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown,
+	Associated3 = unknown,
+	Associated4 = unknown,
+	Associated5 = unknown,
+	Associated6 = unknown,
+	Associated7 = unknown,
+	Associated8 = unknown,
+	Associated9 = unknown,
+	Associated10 = unknown,
+	Nested0 extends DimensionNested = DimensionNested,
+	Nested1 extends DimAddNested = DimAddNested,
+	Nested2 extends DimensionNested = DimensionNested
+>(left: A, right: B, dictionary2: DimensionRecord<A, Associated0, Associated2, Associated3, Associated7, Associated8, Nested0>, dictionary3: DimAddRecord<A, B, Associated1, Nested1>, dictionary4: DimensionRecord<B, Associated4, Associated5, Associated6, Associated9, Associated10, Nested2>, drop0?: (value: A) => void, drop1?: (value: B) => void): Associated1 {
+	return dictionary3.output_0.zeros(Usize.add(dictionary2.ndim(left, panicSite0), dictionary4.ndim(right, panicSite1), panicSite2), panicSite3);
+}
+export function broadcast<
+	A,
+	B,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown,
+	Associated3 = unknown,
+	Associated4 = unknown,
+	Associated5 = unknown,
+	Associated6 = unknown,
+	Associated7 = unknown,
+	Associated8 = unknown,
+	Associated9 = unknown,
+	Associated10 = unknown,
+	Nested0 extends DimensionNested = DimensionNested,
+	Nested1 extends DimMaxNested = DimMaxNested,
+	Nested2 extends DimensionNested = DimensionNested
+>(left: A, right: B, dictionary2: DimensionRecord<A, Associated0, Associated1, Associated2, Associated7, Associated8, Nested0>, dictionary3: DimMaxRecord<A, B, Associated6, Nested1>, dictionary4: DimensionRecord<B, Associated3, Associated4, Associated5, Associated9, Associated10, Nested2>, drop0?: (value: A) => void, drop1?: (value: B) => void): Associated6 {
+	return dictionary3.output_0.zeros(Usize.max(dictionary2.ndim(left, panicSite4), dictionary4.ndim(right, panicSite5)), panicSite6);
+}
+export function grown<
+	D,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown,
+	Associated3 = unknown,
+	Associated4 = unknown,
+	Nested0 extends DimensionNested = DimensionNested
+>(dimension: D, dictionary1: DimensionRecord<D, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>, drop0?: (value: D) => void): Associated4 {
+	return added<D, Ix1, Associated0, Associated4, Associated1, Associated2, Ix2, Ix1, IxDyn, Associated3, Associated4, Ix0, Ix2, Nested0, {
+		readonly N0: Nested0["N5"];
+	}, impl13Types["N"]>(dimension, impl5.default(), dictionary1, dictionary1.dimAdd_10, impl13, drop0);
+}
+export function shrunkBack<
+	D,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown,
+	Associated3 = unknown,
+	Associated4 = unknown,
+	Nested0 extends DimensionNested = DimensionNested
+>(dimension: D, dictionary1: DimensionRecord<D, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>, drop0?: (value: D) => void): D {
+	let tmp!: Associated3 | undefined;
+	{
+		let unwound = false;
+		try {
+			const s: D = dimension;
+			const t: Associated3 = dictionary1.smaller_0.Default.default();
+			tmp = t;
+			return broadcast(s, t, dictionary1, dictionary1.dimMax_4, dictionary1.smaller_0, drop0, dictionary1.Smaller_drop);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Smaller_drop !== void 0) {
+						dictionary1.Smaller_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Smaller_drop !== void 0) {
+						dictionary1.Smaller_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [Ix2] = [added<Ix1, Ix1, Ix2, Ix2, Ix1, IxDyn, Ix2, Ix1, IxDyn, Ix0, Ix2, Ix0, Ix2, impl13Types["N"], impl21Types["N"], impl13Types["N"]>(impl5.default(), impl5.default(), impl13, impl21, impl13)] satisfies [Ix2];
+	const args2: Argument[] = [Fmt.arg(args[0], impl7.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [IxDyn] = [added<Ix2, Ix1, IxDyn, IxDyn, IxDyn, IxDyn, Ix2, Ix1, IxDyn, Ix1, IxDyn, Ix0, Ix2, impl14Types["N"], impl25Types["N"], impl13Types["N"]>(impl8.default(), impl5.default(), impl14, impl25, impl13)] satisfies [IxDyn];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl10.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Ix2] = [broadcast<Ix0, Ix2, Ix0, Ix0, Ix1, IxDyn, IxDyn, IxDyn, Ix2, Ix0, Ix1, Ix1, IxDyn, impl12Types["N"], impl35Types["N"], impl14Types["N"]>(impl2.default(), impl8.default(), impl12, impl35, impl14)] satisfies [Ix2];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl7.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [IxDyn] = [broadcast<IxDyn, Ix1, IxDyn, IxDyn, IxDyn, Ix2, Ix1, IxDyn, IxDyn, IxDyn, IxDyn, Ix0, Ix2, impl15Types["N"], impl42Types["N"], impl13Types["N"]>({ 0: Vec.made([
+		1,
+		2,
+		3
+	] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "usize",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies IxDyn, impl5.default(), impl15, impl42, impl13)] satisfies [IxDyn];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl10.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [Ix2] = [broadcast<Ix2, Ix2, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, Ix2, Ix1, IxDyn, Ix1, IxDyn, impl14Types["N"], impl32Types<Ix2, impl14Types>["N"], impl14Types["N"]>(impl8.default(), impl8.default(), impl14, knot((knot11: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl32Types<Ix2, impl14Types>["N"] | undefined;
+	}) => {
+		return impl32<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>(impl14);
+	}), impl14)] satisfies [Ix2];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl7.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [Ix1] = [grown<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>(impl2.default(), impl12)] satisfies [Ix1];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl4.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [IxDyn] = [grown<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>(impl8.default(), impl14)] satisfies [IxDyn];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl10.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Ix1] = [shrunkBack<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>(impl5.default(), impl13)] satisfies [Ix1];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl4.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	const larger: IxDyn = grown<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>({ 0: Vec.made([4, 5] satisfies (number | bigint)[], {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "usize",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies IxDyn, impl15);
+	let v9!: Arguments;
+	const args17: [number | bigint, IxDyn] = [ndim4(larger), larger] satisfies [number | bigint, IxDyn];
+	const args18: Argument[] = [Fmt.arg(args17[1], impl10.fmt), Fmt.arg(args17[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export const impl24: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl14Types;
+	} | undefined;
+} = unfilled();
+export const impl26: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl14Types["N"]["N1"];
+	} | undefined;
+} = unfilled();
+export const impl22: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl22Types["N"] | undefined;
+} = unfilled();
+export const impl29: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl15Types;
+	} | undefined;
+} = unfilled();
+export const impl28: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl15Types;
+	} | undefined;
+} = unfilled();
+export const impl31: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl15Types["N"]["N0"];
+	} | undefined;
+} = unfilled();
+export const impl15: {
+	"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+	readonly Clone: {
+		readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+	} & {
+		"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => IxDyn;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+	readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl15Types["N"] | undefined;
+} = unfilled();
+export const impl19: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl19Types["N"] | undefined;
+} = unfilled();
+export const impl20: {
+	readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Output_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl13Types["N"]["N2"];
+	} | undefined;
+} = unfilled();
+export const impl21: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl13Types["N"]["N1"];
+	} | undefined;
+} = unfilled();
+export const impl38: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl38Types["N"] | undefined;
+} = unfilled();
+export const impl14: {
+	"ndim"(arg0: Ix2, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Ix2;
+	readonly Clone: {
+		readonly clone: (value: Ix2, at?: LocationType) => Ix2;
+	} & {
+		"cloneFrom"?(target: Ix2, source: Ix2, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Ix2, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Ix2;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl32Types<Ix2, impl14Types>["N"] | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl38Types["N"] | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl43Types["N"] | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl26Types["N"] | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl25Types["N"] | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl27Types["N"] | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl24Types["N"] | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl25Types["N"] | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl27Types["N"] | undefined;
+	};
+	readonly smaller_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Smaller_drop?: ((value: Ix1) => void) | undefined;
+	readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl14Types["N"] | undefined;
+} = unfilled();
+export const impl37: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl37Types["N"] | undefined;
+} = unfilled();
+export const impl17: {
+	readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Output_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl17Types["N"] | undefined;
+} = unfilled();
+export const impl16: {
+	readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+	readonly Output_drop?: ((value: Ix0) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: impl12Types["N"]["N1"];
+	} | undefined;
+} = unfilled();
+export const impl34: {
+	readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Output_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl34Types["N"] | undefined;
+} = unfilled();
+export const impl13: {
+	"ndim"(arg0: Ix1, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Ix1;
+	readonly Clone: {
+		readonly clone: (value: Ix1, at?: LocationType) => Ix1;
+	} & {
+		"cloneFrom"?(target: Ix1, source: Ix1, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Ix1, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Ix1;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl32Types<Ix1, impl13Types>["N"] | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl34Types["N"] | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl37Types["N"] | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl21Types["N"] | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl20Types["N"] | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl22Types["N"] | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl20Types["N"] | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl21Types["N"] | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl23Types["N"] | undefined;
+	};
+	readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+	readonly larger_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+	readonly Larger_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl13Types["N"] | undefined;
+} = unfilled();
+export const impl33: {
+	readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Output_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl33Types["N"] | undefined;
+} = unfilled();
+export const impl12: {
+	"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+	readonly Clone: {
+		readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+	} & {
+		"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Ix0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Ix0;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl33Types["N"] | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+	readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+	readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl12Types["N"] | undefined;
+} = unfilled();
+export const impl0 = { clone: (arg0: Ix0, _at?: LocationType): Ix0 => {
+	return clone(arg0);
+} };
+export const impl1 = { fmt: (arg0: Ix0, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl2 = { default: (): Ix0 => {
+	return default_();
+} };
+export const impl3 = { clone: (arg0: Ix1, _at?: LocationType): Ix1 => {
+	return clone2(arg0);
+} };
+export const impl4 = { fmt: (arg0: Ix1, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { default: (): Ix1 => {
+	return default_2();
+} };
+export const impl6 = { clone: (arg0: Ix2, _at?: LocationType): Ix2 => {
+	return clone3(arg0);
+} };
+export const impl7 = { fmt: (arg0: Ix2, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt3(arg0, arg1);
+} };
+export const impl8 = { default: (): Ix2 => {
+	return default_3();
+} };
+export const impl9 = { clone: (arg0: IxDyn, _at?: LocationType): IxDyn => {
+	return clone4(arg0);
+} };
+export const impl10 = { fmt: (arg0: IxDyn, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt4(arg0, arg1);
+} };
+export const impl11 = { default: (): IxDyn => {
+	return default_4();
+} };
+export interface impl32Types<
+	D,
+	Nested0 extends DimensionTypes
+> extends DimMaxTypes {
+	readonly A0: D;
+	readonly N: {
+		readonly N0: Nested0;
+	};
+}
+export function impl32<
+	D,
+	Associated0 = unknown,
+	Associated1 = unknown,
+	Associated2 = unknown,
+	Associated3 = unknown,
+	Associated4 = unknown,
+	Nested0 extends DimensionNested = DimensionNested
+>(dictionary1: DimensionRecord<D, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>, drop0?: (value: D) => void): {
+	readonly output_0: DimensionRecord<D, Associated0, Associated1, Associated2, Associated3, Associated4, Nested0>;
+	readonly Output_drop?: ((value: D) => void) | undefined;
+	readonly "#nested"?: {
+		readonly N0: {
+			readonly A0: Associated0;
+			readonly A1: Associated1;
+			readonly A2: Associated2;
+			readonly A3: Associated3;
+			readonly A4: Associated4;
+			readonly N: Nested0;
+		};
+	} | undefined;
+} {
+	const record = {
+		Output_drop: drop0,
+		output_0: dictionary1
+	};
+	return record;
+}
+export interface impl43Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl43: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl43Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl23Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl23: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl23Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl25Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl25: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl25Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl27Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl27: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl27Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl24Types extends DimAddTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+fill(impl24, { output_0: impl14 });
+export interface impl26Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl26, { output_0: impl15 });
+export interface impl22Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl22, { output_0: impl15 });
+export interface impl29Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl29, { output_0: impl15 });
+export interface impl28Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl28, { output_0: impl15 });
+export interface impl31Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl31, { output_0: impl15 });
+export interface impl15Types extends DimensionTypes {
+	readonly A0: IxDyn;
+	readonly A1: IxDyn;
+	readonly A2: IxDyn;
+	readonly A3: IxDyn;
+	readonly A4: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+		readonly N1: impl15Types;
+		readonly N2: impl15Types;
+		readonly N3: impl15Types;
+		readonly N4: impl15Types;
+		readonly N5: impl15Types;
+	};
+}
+fill(impl15, ({
+	ndim: (arg0: IxDyn, caller0?: LocationType): number | bigint => {
+		return ndim4(arg0);
+	},
+	zeros: (arg0: number | bigint, caller0?: LocationType): IxDyn => {
+		return zeros4(arg0);
+	},
+	Clone: impl9,
+	Debug: impl10,
+	Default: impl11,
+	dimMax: knot((knot28: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	}) => {
+		return impl32<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>(impl15);
+	}),
+	dimMax_4: knot((knot30: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	}) => {
+		return impl32<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>(impl15);
+	}),
+	dimMax_5: knot((knot32: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	}) => {
+		return impl32<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>(impl15);
+	}),
+	dimAdd: impl31,
+	dimAdd_7: impl31,
+	dimAdd_8: impl31,
+	dimAdd_9: impl28,
+	dimAdd_10: impl29,
+	dimAdd_11: impl31,
+	get smaller_0(): {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	} {
+		return impl15;
+	},
+	get larger_0(): {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	} {
+		return impl15;
+	}
+} satisfies {
+	"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+	readonly Clone: {
+		readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+	} & {
+		"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => IxDyn;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+	readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl15Types["N"] | undefined;
+} & {
+	readonly smaller_0: {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	};
+	readonly larger_0: {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	};
+}) as {
+	"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+	readonly Clone: {
+		readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+	} & {
+		"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => IxDyn;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types;
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl15Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+	readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl15Types["N"] | undefined;
+} & {
+	readonly smaller_0: {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	};
+	readonly larger_0: {
+		"ndim"(arg0: IxDyn, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): IxDyn;
+		readonly Clone: {
+			readonly clone: (value: IxDyn, at?: LocationType) => IxDyn;
+		} & {
+			"cloneFrom"?(target: IxDyn, source: IxDyn, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: IxDyn, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => IxDyn;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types;
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl15Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly larger_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Smaller_drop?: ((value: IxDyn) => void) | undefined;
+		readonly Larger_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: impl15Types["N"] | undefined;
+	};
+});
+export interface impl19Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+fill(impl19, { output_0: impl15 });
+export interface impl20Types extends DimAddTypes {
+	readonly A0: Ix1;
+	readonly N: {
+		readonly N0: impl13Types;
+	};
+}
+fill(impl20, { output_0: impl13 });
+export interface impl21Types extends DimAddTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+fill(impl21, { output_0: impl14 });
+export interface impl38Types extends DimMaxTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+fill(impl38, { output_0: impl14 });
+export interface impl14Types extends DimensionTypes {
+	readonly A0: IxDyn;
+	readonly A1: IxDyn;
+	readonly A2: IxDyn;
+	readonly A3: Ix1;
+	readonly A4: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+		readonly N1: impl15Types;
+		readonly N2: impl15Types;
+		readonly N3: impl15Types;
+		readonly N4: impl13Types;
+		readonly N5: impl15Types;
+	};
+}
+fill(impl14, {
+	ndim: (arg0: Ix2, caller0?: LocationType): number | bigint => {
+		return ndim3(arg0);
+	},
+	zeros: (arg0: number | bigint, caller0?: LocationType): Ix2 => {
+		return zeros3(arg0);
+	},
+	smaller_0: impl13,
+	larger_0: impl15,
+	Clone: impl6,
+	Debug: impl7,
+	Default: impl8,
+	dimMax: knot((knot40: {
+		readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+		readonly Output_drop?: ((value: Ix2) => void) | undefined;
+		readonly "#nested"?: impl32Types<Ix2, impl14Types>["N"] | undefined;
+	}) => {
+		return impl32<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>(impl14);
+	}),
+	dimMax_4: impl38,
+	dimMax_5: impl43,
+	dimAdd: impl26,
+	dimAdd_7: impl25,
+	dimAdd_8: impl27,
+	dimAdd_9: impl24,
+	dimAdd_10: impl25,
+	dimAdd_11: impl27
+});
+export interface impl37Types extends DimMaxTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+fill(impl37, { output_0: impl14 });
+export interface impl17Types extends DimAddTypes {
+	readonly A0: Ix1;
+	readonly N: {
+		readonly N0: impl13Types;
+	};
+}
+fill(impl17, { output_0: impl13 });
+export interface impl16Types extends DimAddTypes {
+	readonly A0: Ix0;
+	readonly N: {
+		readonly N0: impl12Types;
+	};
+}
+fill(impl16, { output_0: impl12 });
+export interface impl34Types extends DimMaxTypes {
+	readonly A0: Ix1;
+	readonly N: {
+		readonly N0: impl13Types;
+	};
+}
+fill(impl34, { output_0: impl13 });
+export interface impl13Types extends DimensionTypes {
+	readonly A0: Ix2;
+	readonly A1: Ix1;
+	readonly A2: IxDyn;
+	readonly A3: Ix0;
+	readonly A4: Ix2;
+	readonly N: {
+		readonly N0: impl15Types;
+		readonly N1: impl14Types;
+		readonly N2: impl13Types;
+		readonly N3: impl15Types;
+		readonly N4: impl12Types;
+		readonly N5: impl14Types;
+	};
+}
+fill(impl13, {
+	ndim: (arg0: Ix1, caller0?: LocationType): number | bigint => {
+		return ndim2(arg0);
+	},
+	zeros: (arg0: number | bigint, caller0?: LocationType): Ix1 => {
+		return zeros2(arg0);
+	},
+	smaller_0: impl12,
+	larger_0: impl14,
+	Clone: impl3,
+	Debug: impl4,
+	Default: impl5,
+	dimMax: knot((knot48: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl32Types<Ix1, impl13Types>["N"] | undefined;
+	}) => {
+		return impl32<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>(impl13);
+	}),
+	dimMax_4: impl34,
+	dimMax_5: impl37,
+	dimAdd: impl21,
+	dimAdd_7: impl20,
+	dimAdd_8: impl22,
+	dimAdd_9: impl20,
+	dimAdd_10: impl21,
+	dimAdd_11: impl23
+});
+export interface impl33Types extends DimMaxTypes {
+	readonly A0: Ix1;
+	readonly N: {
+		readonly N0: impl13Types;
+	};
+}
+fill(impl33, { output_0: impl13 });
+export interface impl12Types extends DimensionTypes {
+	readonly A0: Ix0;
+	readonly A1: Ix0;
+	readonly A2: Ix1;
+	readonly A3: Ix0;
+	readonly A4: Ix1;
+	readonly N: {
+		readonly N0: impl15Types;
+		readonly N1: impl12Types;
+		readonly N2: impl12Types;
+		readonly N3: impl13Types;
+		readonly N4: impl12Types;
+		readonly N5: impl13Types;
+	};
+}
+fill(impl12, ({
+	ndim: (arg0: Ix0, caller0?: LocationType): number | bigint => {
+		return ndim(arg0);
+	},
+	zeros: (arg0: number | bigint, caller0?: LocationType): Ix0 => {
+		return zeros(arg0);
+	},
+	larger_0: impl13,
+	Clone: impl0,
+	Debug: impl1,
+	Default: impl2,
+	dimMax: knot((knot52: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	}) => {
+		return impl32<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>(impl12);
+	}),
+	dimMax_4: knot((knot54: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	}) => {
+		return impl32<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>(impl12);
+	}),
+	dimMax_5: impl33,
+	dimAdd: impl16,
+	dimAdd_7: impl16,
+	dimAdd_8: impl17,
+	dimAdd_9: impl16,
+	dimAdd_10: impl17,
+	dimAdd_11: impl19,
+	get smaller_0(): {
+		"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+		readonly Clone: {
+			readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+		} & {
+			"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: Ix0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Ix0;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: impl33Types["N"] | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+		readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl12Types["N"] | undefined;
+	} {
+		return impl12;
+	}
+} satisfies {
+	"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+	readonly Clone: {
+		readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+	} & {
+		"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Ix0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Ix0;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl33Types["N"] | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+	readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+	readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl12Types["N"] | undefined;
+} & {
+	readonly smaller_0: {
+		"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+		readonly Clone: {
+			readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+		} & {
+			"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: Ix0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Ix0;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: impl33Types["N"] | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+		readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl12Types["N"] | undefined;
+	};
+}) as {
+	"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+	"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+	readonly Clone: {
+		readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+	} & {
+		"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+	};
+	readonly Debug: {
+		"fmt"(value: Ix0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Default: {
+		readonly default: () => Ix0;
+	};
+	readonly dimMax: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_4: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types;
+		} | undefined;
+	};
+	readonly dimMax_5: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl33Types["N"] | undefined;
+	};
+	readonly dimAdd: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_7: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_8: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_9: {
+		readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly Output_drop?: ((value: Ix0) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N1"];
+		} | undefined;
+	};
+	readonly dimAdd_10: {
+		readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Output_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N3"];
+		} | undefined;
+	};
+	readonly dimAdd_11: {
+		readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+		readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+		readonly "#nested"?: {
+			readonly N0: impl12Types["N"]["N0"];
+		} | undefined;
+	};
+	readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+	readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+	readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+	readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+	readonly "#nested"?: impl12Types["N"] | undefined;
+} & {
+	readonly smaller_0: {
+		"ndim"(arg0: Ix0, caller0?: LocationType): number | bigint;
+		"zeros"(arg0: number | bigint, caller0?: LocationType): Ix0;
+		readonly Clone: {
+			readonly clone: (value: Ix0, at?: LocationType) => Ix0;
+		} & {
+			"cloneFrom"?(target: Ix0, source: Ix0, at?: LocationType): undefined;
+		};
+		readonly Debug: {
+			"fmt"(value: Ix0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly Default: {
+			readonly default: () => Ix0;
+		};
+		readonly dimMax: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_4: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types;
+			} | undefined;
+		};
+		readonly dimMax_5: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: impl33Types["N"] | undefined;
+		};
+		readonly dimAdd: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_7: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_8: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_9: {
+			readonly output_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+			readonly Output_drop?: ((value: Ix0) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N1"];
+			} | undefined;
+		};
+		readonly dimAdd_10: {
+			readonly output_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+			readonly Output_drop?: ((value: Ix1) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N3"];
+			} | undefined;
+		};
+		readonly dimAdd_11: {
+			readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+			readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+			readonly "#nested"?: {
+				readonly N0: impl12Types["N"]["N0"];
+			} | undefined;
+		};
+		readonly smaller_0: DimensionRecord<Ix0, Ix0, Ix0, Ix1, Ix0, Ix1, impl12Types["N"]>;
+		readonly larger_0: DimensionRecord<Ix1, Ix2, Ix1, IxDyn, Ix0, Ix2, impl13Types["N"]>;
+		readonly Smaller_drop?: ((value: Ix0) => void) | undefined;
+		readonly Larger_drop?: ((value: Ix1) => void) | undefined;
+		readonly "#nested"?: impl12Types["N"] | undefined;
+	};
+});
+export interface impl18Types extends DimAddTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+export const impl18: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl18Types["N"] | undefined;
+} = { output_0: impl14 };
+export interface impl30Types extends DimAddTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl30: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl30Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl35Types extends DimMaxTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+export const impl35: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl35Types["N"] | undefined;
+} = { output_0: impl14 };
+export interface impl36Types extends DimMaxTypes {
+	readonly A0: Ix2;
+	readonly N: {
+		readonly N0: impl14Types;
+	};
+}
+export const impl36: {
+	readonly output_0: DimensionRecord<Ix2, IxDyn, IxDyn, IxDyn, Ix1, IxDyn, impl14Types["N"]>;
+	readonly Output_drop?: ((value: Ix2) => void) | undefined;
+	readonly "#nested"?: impl36Types["N"] | undefined;
+} = { output_0: impl14 };
+export interface impl39Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl39: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl39Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl40Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl40: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl40Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl41Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl41: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl41Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl42Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl42: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl42Types["N"] | undefined;
+} = { output_0: impl15 };
+export interface impl44Types extends DimMaxTypes {
+	readonly A0: IxDyn;
+	readonly N: {
+		readonly N0: impl15Types;
+	};
+}
+export const impl44: {
+	readonly output_0: DimensionRecord<IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, IxDyn, impl15Types["N"]>;
+	readonly Output_drop?: ((value: IxDyn) => void) | undefined;
+	readonly "#nested"?: impl44Types["N"] | undefined;
+} = { output_0: impl15 };

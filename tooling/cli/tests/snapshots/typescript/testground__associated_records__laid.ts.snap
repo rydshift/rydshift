@@ -413,16 +413,16 @@ export function held<
 			let v2!: Arguments;
 			const t: Applied<Associated0, [number]> = dictionary2.hold(holder, 7, U16.Clone);
 			tmp = t;
-			const s: RustStringType = shown<Applied<Associated0, [number]>>(t, dictionary2.holding_0(U16.Clone, Layouts.identified(Layouts.tuple([{
-				size: 2,
+			const s: RustStringType = shown<Applied<Associated0, [number]>>(t, dictionary2.holding_0(U16.Clone, {
+				size: 4,
 				align: 2,
 				copy: true,
 				freeze: true,
 				dropFree: true,
-				name: "u16",
+				name: "(u16, u8)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, layout0]), "[identity]", [layout0]), Layouts.identified(Layouts.tuple([layout0, {
+			}, Layouts.identified(Layouts.tuple([layout0, {
 				size: 2,
 				align: 2,
 				copy: true,
@@ -434,8 +434,8 @@ export function held<
 			}]), "[identity]", [layout0])), dictionary2.Holding_drop?.(void 0));
 			const t2: Applied<Associated1, [number]> = dictionary2.defaulted(holder, 5, U8.Clone);
 			tmp2 = t2;
-			const s3: RustStringType = s;
-			const s4: RustStringType = shown<Applied<Associated1, [number]>>(t2, dictionary2.defaulted_0(U8.Clone, {
+			const s2: RustStringType = s;
+			const s3: RustStringType = shown<Applied<Associated1, [number]>>(t2, dictionary2.defaulted_0(U8.Clone, {
 				size: 1,
 				align: 1,
 				copy: true,
@@ -445,15 +445,11 @@ export function held<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), dictionary2.Defaulted_drop?.(void 0));
-			const s2: H = holder;
-			const repeat: bigint = 3n;
-			const t3: Applied<Associated1, [bigint[]]> = dictionary2.defaulted(s2, Array.from({ length: 3 }, () => {
-				return repeat;
-			}), Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)));
+			const t3: Applied<Associated1, [bigint[]]> = dictionary2.defaulted(holder, Array<bigint>(3).fill(3n), Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)));
 			tmp3 = t3;
 			const args: [RustStringType, RustStringType, RustStringType] = [
+				s2,
 				s3,
-				s4,
 				shown<Applied<Associated1, [bigint[]]>>(t3, dictionary2.defaulted_0(Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)), {
 					size: 24,
 					align: 8,
@@ -627,7 +623,16 @@ export function heldAt<
 					let v2!: Arguments;
 					const t: Applied<Associated0, [Value]> = dictionary3.hold(holder, dictionary4.clone(value, panicSite2), dictionary4, drop2);
 					tmp = t;
-					const s2: RustStringType = shown<Applied<Associated0, [Value]>>(t, dictionary3.holding_0(dictionary4, Layouts.identified(Layouts.tuple([layout0, layout1]), "[identity]", [layout0, layout1]), Layouts.identified(Layouts.tuple([layout1, layout0]), "[identity]", [layout1, layout0])), dictionary3.Holding_drop?.(drop2));
+					const s2: RustStringType = shown<Applied<Associated0, [Value]>>(t, dictionary3.holding_0(dictionary4, Layouts.identified(Layouts.tuple([layout0, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]), "[identity]", [layout0]), Layouts.identified(Layouts.tuple([layout1, layout0]), "[identity]", [layout1, layout0])), dictionary3.Holding_drop?.(drop2));
 					const s: H = holder;
 					live = false;
 					const t2: Applied<Associated1, [Value]> = dictionary3.defaulted(s, value, dictionary4, drop2);

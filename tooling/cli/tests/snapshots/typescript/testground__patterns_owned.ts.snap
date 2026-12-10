@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Range, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, MapIter, LocationType } from "@rydshift/mirror";
 import { drop, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/patterns_owned.rs", 36, 35);
@@ -19,21 +19,18 @@ const panicSite9 = Location.at("tooling/testground/src/patterns_owned.rs", 292, 
 const panicSite10 = Location.at("tooling/testground/src/patterns_owned.rs", 302, 57);
 const panicSite11 = Location.at("tooling/testground/src/patterns_owned.rs", 302, 38);
 const panicSite12 = Location.at("tooling/testground/src/patterns_owned.rs", 302, 29);
-function dropGlue0(value: Loud): void {
-	drop(value);
-}
-function dropGlue1(value: Tick): void {
+function dropGlue0(value: Tick): void {
 	drop_4(value);
 }
-function dropGlue2(value: [Tick, Tick]): void {
+function dropGlue1(value: [Tick, Tick]): void {
 	let failure!: unknown;
 	try {
-		dropGlue1(value[0]);
+		dropGlue0(value[0]);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue1(value[1]);
+		dropGlue0(value[1]);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -41,15 +38,18 @@ function dropGlue2(value: [Tick, Tick]): void {
 		throw continueUnwinding(failure);
 	}
 }
+function dropGlue2(value: Loud): void {
+	drop(value);
+}
 function dropGlue3(value: Pair): void {
 	let failure!: unknown;
 	try {
-		dropGlue0(value.left);
+		dropGlue2(value.left);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue0(value.right);
+		dropGlue2(value.right);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -60,17 +60,17 @@ function dropGlue3(value: Pair): void {
 function dropGlue4(value: [Loud, Loud, Loud]): void {
 	let failure3!: unknown;
 	try {
-		dropGlue0(value[0]);
+		dropGlue2(value[0]);
 	} catch (error5) {
 		failure3 = continued(failure3, error5);
 	}
 	try {
-		dropGlue0(value[1]);
+		dropGlue2(value[1]);
 	} catch (error6) {
 		failure3 = continued(failure3, error6);
 	}
 	try {
-		dropGlue0(value[2]);
+		dropGlue2(value[2]);
 	} catch (error7) {
 		failure3 = continued(failure3, error7);
 	}
@@ -86,7 +86,7 @@ function dropGlue5(value: Nested): void {
 		failure4 = continued(failure4, error8);
 	}
 	try {
-		dropGlue0(value.extra);
+		dropGlue2(value.extra);
 	} catch (error9) {
 		failure4 = continued(failure4, error9);
 	}
@@ -98,12 +98,12 @@ function dropGlue6(value: Slot): void {
 	if (value.tag === "Full") {
 		let failure!: unknown;
 		try {
-			dropGlue0(value[0]);
+			dropGlue2(value[0]);
 		} catch (error) {
 			failure = continued(failure, error);
 		}
 		try {
-			dropGlue0(value[1]);
+			dropGlue2(value[1]);
 		} catch (error2) {
 			failure = continued(failure, error2);
 		}
@@ -114,19 +114,19 @@ function dropGlue6(value: Slot): void {
 }
 function dropGlue7(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
-		dropGlue0(value.value);
+		dropGlue2(value.value);
 	} else {
-		dropGlue0(value.error);
+		dropGlue2(value.error);
 	}
 }
 function dropGlue8(value: OptionType<Loud>): void {
 	if (value !== null) {
-		dropGlue0(value);
+		dropGlue2(value);
 	}
 }
 function dropGlue9(value: OptionType<Tick>): void {
 	if (value !== null) {
-		dropGlue1(value);
+		dropGlue0(value);
 	}
 }
 function dropGlue10(value: [OptionType<Tick>, OptionType<Tick>]): void {
@@ -153,7 +153,7 @@ function dropGlue12(value: [OptionType<Tick>, Tick]): void {
 		failure8 = continued(failure8, error19);
 	}
 	try {
-		dropGlue1(value[1]);
+		dropGlue0(value[1]);
 	} catch (error20) {
 		failure8 = continued(failure8, error20);
 	}
@@ -179,23 +179,23 @@ function dropGlue11(value: [OptionType<Tick>, [OptionType<Tick>, Tick]]): void {
 }
 function dropGlue13(value: Tick[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue1(element);
+		dropGlue0(element);
 	});
 }
 function dropGlue14(value: Tick[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue1(element);
+		dropGlue0(element);
 	});
 }
 function dropGlue15(value: [Loud, Loud]): void {
 	let failure!: unknown;
 	try {
-		dropGlue0(value[0]);
+		dropGlue2(value[0]);
 	} catch (error) {
 		failure = continued(failure, error);
 	}
 	try {
-		dropGlue0(value[1]);
+		dropGlue2(value[1]);
 	} catch (error2) {
 		failure = continued(failure, error2);
 	}
@@ -204,10 +204,10 @@ function dropGlue15(value: [Loud, Loud]): void {
 	}
 }
 function dropGlue16(value: [Loud, number]): void {
-	dropGlue0(value[0]);
+	dropGlue2(value[0]);
 }
 function dropGlue17(value: [number | bigint, Tick]): void {
-	dropGlue1(value[1]);
+	dropGlue0(value[1]);
 }
 export type Pair = {
 	left: Loud;
@@ -225,33 +225,9 @@ export type Slot = {
 	readonly tag: "Empty";
 };
 export function pair(left: string, right: string): Pair {
-	const held: Loud = { 0: left } satisfies Loud;
-	let s!: Loud;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: right } satisfies Loud;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	return {
-		left: held,
-		right: s
+		left: { 0: left } satisfies Loud,
+		right: { 0: right } satisfies Loud
 	} satisfies Pair;
 }
 export function ticked(start: number): [Tick, Tick][] {
@@ -268,20 +244,20 @@ export function ticked(start: number): [Tick, Tick][] {
 				unwound = true;
 				unwinding(thrown, () => {
 					if (live) {
-						dropGlue1(held);
+						dropGlue0(held);
 					}
 				});
 				throw thrown;
 			} finally {
 				if (!unwound) {
 					if (live) {
-						dropGlue1(held);
+						dropGlue0(held);
 					}
 				}
 			}
 		}
 		return [held, s] satisfies [Tick, Tick];
-	}), dropGlue2, {
+	}), dropGlue1, {
 		size: 2,
 		align: 1,
 		copy: false,
@@ -315,12 +291,12 @@ export function consume(value: Loud): undefined {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue0(value);
+				dropGlue2(value);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue0(value);
+				dropGlue2(value);
 			}
 		}
 	}
@@ -329,119 +305,45 @@ export function fields(flag: boolean): undefined {
 	const moved: Pair = pair("field left", "field right");
 	let moved2 = false;
 	{
-		let unwound14 = false;
+		let unwound11 = false;
 		try {
 			moved2 = true;
 			consume(moved.left);
 			const conditional: Pair = pair("conditional left", "conditional right");
 			let moved3 = false;
 			{
-				let unwound13 = false;
+				let unwound10 = false;
 				try {
 					if (flag) {
 						moved3 = true;
 						consume(conditional.right);
 					}
-					const held: Pair = pair("nested left", "nested right");
-					let s!: Loud;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s = { 0: "nested extra" } satisfies Loud;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue3(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue3(held);
-								}
-							}
-						}
-					}
 					const nested: Nested = {
-						pair: held,
-						extra: s
+						pair: pair("nested left", "nested right"),
+						extra: { 0: "nested extra" } satisfies Loud
 					} satisfies Nested;
 					let moved4 = false;
 					{
-						let unwound12 = false;
+						let unwound9 = false;
 						try {
 							moved4 = true;
 							const taken: Loud = nested.pair.right;
 							{
-								let unwound11 = false;
+								let unwound8 = false;
 								try {
-									const held3: Loud = { 0: "tuple zero" } satisfies Loud;
-									let s3!: Loud;
-									let s4!: Loud;
-									let live3 = true;
-									{
-										let unwound3 = false;
-										try {
-											const held2: Loud = { 0: "tuple one" } satisfies Loud;
-											let s2!: Loud;
-											let live2 = true;
-											{
-												let unwound2 = false;
-												try {
-													s2 = { 0: "tuple two" } satisfies Loud;
-													live2 = false;
-												} catch (thrown2) {
-													unwound2 = true;
-													unwinding(thrown2, () => {
-														if (live2) {
-															dropGlue0(held2);
-														}
-													});
-													throw thrown2;
-												} finally {
-													if (!unwound2) {
-														if (live2) {
-															dropGlue0(held2);
-														}
-													}
-												}
-											}
-											s3 = held2;
-											s4 = s2;
-											live3 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live3) {
-													dropGlue0(held3);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live3) {
-													dropGlue0(held3);
-												}
-											}
-										}
-									}
 									const tuple: [Loud, Loud, Loud] = [
-										held3,
-										s3,
-										s4
+										{ 0: "tuple zero" } satisfies Loud,
+										{ 0: "tuple one" } satisfies Loud,
+										{ 0: "tuple two" } satisfies Loud
 									] satisfies [Loud, Loud, Loud];
 									let moved5 = false;
 									{
-										let unwound10 = false;
+										let unwound7 = false;
 										try {
 											moved5 = true;
 											const middle: Loud = tuple[1];
 											{
-												let unwound9 = false;
+												let unwound6 = false;
 												try {
 													let v!: Arguments;
 													const args: [string, string, string] = [
@@ -497,33 +399,33 @@ export function fields(flag: boolean): undefined {
 													print(v);
 													let v2!: Pair;
 													let temporary!: Pair;
-													let live4 = false;
+													let live = false;
 													let moved6 = false;
 													{
-														let unwound4 = false;
+														let unwound = false;
 														try {
 															temporary = pair("pattern left", "pattern right");
-															live4 = true;
+															live = true;
 															moved6 = true;
 															v2 = temporary;
-														} catch (thrown4) {
-															unwound4 = true;
-															unwinding(thrown4, () => {
-																if (live4) {
+														} catch (thrown) {
+															unwound = true;
+															unwinding(thrown, () => {
+																if (live) {
 																	if (!moved6) {
-																		dropGlue0(temporary.left);
+																		dropGlue2(temporary.left);
 																	}
-																	dropGlue0(temporary.right);
+																	dropGlue2(temporary.right);
 																}
 															});
-															throw thrown4;
+															throw thrown;
 														} finally {
-															if (!unwound4) {
-																if (live4) {
+															if (!unwound) {
+																if (live) {
 																	if (!moved6) {
-																		dropGlue0(temporary.left);
+																		dropGlue2(temporary.left);
 																	}
-																	dropGlue0(temporary.right);
+																	dropGlue2(temporary.right);
 																}
 															}
 														}
@@ -533,14 +435,14 @@ export function fields(flag: boolean): undefined {
 													const patternValue = v2;
 													true && (left = patternValue.left, true);
 													{
-														let unwound8 = false;
+														let unwound5 = false;
 														try {
 															let wholeLeft!: Loud;
 															let right!: Loud;
 															const patternValue2 = pair("whole left", "whole right");
 															true && (wholeLeft = patternValue2.left, true) && (right = patternValue2.right, true);
 															{
-																let unwound7 = false;
+																let unwound4 = false;
 																try {
 																	let v3!: Arguments;
 																	const args3: [string, string, string] = [
@@ -597,27 +499,26 @@ export function fields(flag: boolean): undefined {
 																	let reassigned: Pair = pair("reassign left", "reassign right");
 																	let moved7 = false;
 																	{
-																		let unwound6 = false;
+																		let unwound3 = false;
 																		try {
 																			moved7 = true;
 																			consume(reassigned.left);
-																			const value: Loud = { 0: "reassign new" } satisfies Loud;
 																			const old: Loud = reassigned.left;
-																			reassigned.left = value;
+																			reassigned.left = { 0: "reassign new" } satisfies Loud;
 																			{
-																				let unwound5 = false;
+																				let unwound2 = false;
 																				try {
 																					if (!moved7) {
-																						dropGlue0(old);
+																						dropGlue2(old);
 																					}
-																				} catch (thrown5) {
-																					unwound5 = true;
-																					unwinding(thrown5, () => {
+																				} catch (thrown2) {
+																					unwound2 = true;
+																					unwinding(thrown2, () => {
 																						moved7 = false;
 																					});
-																					throw thrown5;
+																					throw thrown2;
 																				} finally {
-																					if (!unwound5) {
+																					if (!unwound2) {
 																						moved7 = false;
 																					}
 																				}
@@ -638,39 +539,39 @@ export function fields(flag: boolean): undefined {
 																			}]);
 																			print(v4);
 																			return;
-																		} catch (thrown6) {
-																			unwound6 = true;
-																			unwinding(thrown6, () => {
+																		} catch (thrown3) {
+																			unwound3 = true;
+																			unwinding(thrown3, () => {
 																				{
 																					if (!moved7) {
-																						dropGlue0(reassigned.left);
+																						dropGlue2(reassigned.left);
 																					}
-																					dropGlue0(reassigned.right);
+																					dropGlue2(reassigned.right);
 																				}
 																			});
-																			throw thrown6;
+																			throw thrown3;
 																		} finally {
-																			if (!unwound6) {
+																			if (!unwound3) {
 																				{
 																					if (!moved7) {
-																						dropGlue0(reassigned.left);
+																						dropGlue2(reassigned.left);
 																					}
-																					dropGlue0(reassigned.right);
+																					dropGlue2(reassigned.right);
 																				}
 																			}
 																		}
 																	}
-																} catch (thrown7) {
-																	unwound7 = true;
-																	unwinding(thrown7, () => {
+																} catch (thrown4) {
+																	unwound4 = true;
+																	unwinding(thrown4, () => {
 																		let failure2!: unknown;
 																		try {
-																			dropGlue0(right);
+																			dropGlue2(right);
 																		} catch (error3) {
 																			failure2 = continued(failure2, error3);
 																		}
 																		try {
-																			dropGlue0(wholeLeft);
+																			dropGlue2(wholeLeft);
 																		} catch (error4) {
 																			failure2 = continued(failure2, error4);
 																		}
@@ -678,17 +579,17 @@ export function fields(flag: boolean): undefined {
 																			throw continueUnwinding(failure2);
 																		}
 																	});
-																	throw thrown7;
+																	throw thrown4;
 																} finally {
-																	if (!unwound7) {
+																	if (!unwound4) {
 																		let failure2!: unknown;
 																		try {
-																			dropGlue0(right);
+																			dropGlue2(right);
 																		} catch (error3) {
 																			failure2 = continued(failure2, error3);
 																		}
 																		try {
-																			dropGlue0(wholeLeft);
+																			dropGlue2(wholeLeft);
 																		} catch (error4) {
 																			failure2 = continued(failure2, error4);
 																		}
@@ -698,130 +599,130 @@ export function fields(flag: boolean): undefined {
 																	}
 																}
 															}
-														} catch (thrown8) {
-															unwound8 = true;
-															unwinding(thrown8, () => {
-																dropGlue0(left);
+														} catch (thrown5) {
+															unwound5 = true;
+															unwinding(thrown5, () => {
+																dropGlue2(left);
 															});
-															throw thrown8;
+															throw thrown5;
 														} finally {
-															if (!unwound8) {
-																dropGlue0(left);
+															if (!unwound5) {
+																dropGlue2(left);
 															}
 														}
 													}
-												} catch (thrown9) {
-													unwound9 = true;
-													unwinding(thrown9, () => {
-														dropGlue0(middle);
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
+														dropGlue2(middle);
 													});
-													throw thrown9;
+													throw thrown6;
 												} finally {
-													if (!unwound9) {
-														dropGlue0(middle);
+													if (!unwound6) {
+														dropGlue2(middle);
 													}
 												}
 											}
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
 												{
-													dropGlue0(tuple[0]);
+													dropGlue2(tuple[0]);
 													if (!moved5) {
-														dropGlue0(tuple[1]);
+														dropGlue2(tuple[1]);
 													}
-													dropGlue0(tuple[2]);
+													dropGlue2(tuple[2]);
 												}
 											});
-											throw thrown10;
+											throw thrown7;
 										} finally {
-											if (!unwound10) {
+											if (!unwound7) {
 												{
-													dropGlue0(tuple[0]);
+													dropGlue2(tuple[0]);
 													if (!moved5) {
-														dropGlue0(tuple[1]);
+														dropGlue2(tuple[1]);
 													}
-													dropGlue0(tuple[2]);
+													dropGlue2(tuple[2]);
 												}
 											}
 										}
 									}
-								} catch (thrown11) {
-									unwound11 = true;
-									unwinding(thrown11, () => {
-										dropGlue0(taken);
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										dropGlue2(taken);
 									});
-									throw thrown11;
+									throw thrown8;
 								} finally {
-									if (!unwound11) {
-										dropGlue0(taken);
+									if (!unwound8) {
+										dropGlue2(taken);
 									}
 								}
 							}
-						} catch (thrown12) {
-							unwound12 = true;
-							unwinding(thrown12, () => {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
 								{
-									dropGlue0(nested.pair.left);
+									dropGlue2(nested.pair.left);
 									if (!moved4) {
-										dropGlue0(nested.pair.right);
+										dropGlue2(nested.pair.right);
 									}
-									dropGlue0(nested.extra);
+									dropGlue2(nested.extra);
 								}
 							});
-							throw thrown12;
+							throw thrown9;
 						} finally {
-							if (!unwound12) {
+							if (!unwound9) {
 								{
-									dropGlue0(nested.pair.left);
+									dropGlue2(nested.pair.left);
 									if (!moved4) {
-										dropGlue0(nested.pair.right);
+										dropGlue2(nested.pair.right);
 									}
-									dropGlue0(nested.extra);
+									dropGlue2(nested.extra);
 								}
 							}
 						}
 					}
-				} catch (thrown13) {
-					unwound13 = true;
-					unwinding(thrown13, () => {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
 						{
-							dropGlue0(conditional.left);
+							dropGlue2(conditional.left);
 							if (!moved3) {
-								dropGlue0(conditional.right);
+								dropGlue2(conditional.right);
 							}
 						}
 					});
-					throw thrown13;
+					throw thrown10;
 				} finally {
-					if (!unwound13) {
+					if (!unwound10) {
 						{
-							dropGlue0(conditional.left);
+							dropGlue2(conditional.left);
 							if (!moved3) {
-								dropGlue0(conditional.right);
+								dropGlue2(conditional.right);
 							}
 						}
 					}
 				}
 			}
-		} catch (thrown14) {
-			unwound14 = true;
-			unwinding(thrown14, () => {
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
 				{
 					if (!moved2) {
-						dropGlue0(moved.left);
+						dropGlue2(moved.left);
 					}
-					dropGlue0(moved.right);
+					dropGlue2(moved.right);
 				}
 			});
-			throw thrown14;
+			throw thrown11;
 		} finally {
-			if (!unwound14) {
+			if (!unwound11) {
 				{
 					if (!moved2) {
-						dropGlue0(moved.left);
+						dropGlue2(moved.left);
 					}
-					dropGlue0(moved.right);
+					dropGlue2(moved.right);
 				}
 			}
 		}
@@ -866,12 +767,12 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
-											dropGlue0(inner);
+											dropGlue2(inner);
 										});
 										throw thrown;
 									} finally {
 										if (!unwound) {
-											dropGlue0(inner);
+											dropGlue2(inner);
 										}
 									}
 								}
@@ -909,12 +810,12 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 									} catch (thrown2) {
 										unwound2 = true;
 										unwinding(thrown2, () => {
-											dropGlue0(value);
+											dropGlue2(value);
 										});
 										throw thrown2;
 									} finally {
 										if (!unwound2) {
-											dropGlue0(value);
+											dropGlue2(value);
 										}
 									}
 								}
@@ -982,12 +883,12 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 									} catch (thrown3) {
 										unwound3 = true;
 										unwinding(thrown3, () => {
-											dropGlue0(first);
+											dropGlue2(first);
 										});
 										throw thrown3;
 									} finally {
 										if (!unwound3) {
-											dropGlue0(first);
+											dropGlue2(first);
 										}
 									}
 								}
@@ -1006,9 +907,9 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 							unwinding(thrown4, () => {
 								if (full.tag === "Full") {
 									if (!moved3) {
-										dropGlue0(full[0]);
+										dropGlue2(full[0]);
 									}
-									dropGlue0(full[1]);
+									dropGlue2(full[1]);
 								} else {
 									dropGlue6(full);
 								}
@@ -1018,9 +919,9 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 							if (!unwound4) {
 								if (full.tag === "Full") {
 									if (!moved3) {
-										dropGlue0(full[0]);
+										dropGlue2(full[0]);
 									}
-									dropGlue0(full[1]);
+									dropGlue2(full[1]);
 								} else {
 									dropGlue6(full);
 								}
@@ -1032,7 +933,7 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 					unwinding(thrown5, () => {
 						if (result.ok) {
 							if (!moved2) {
-								dropGlue0(result.value);
+								dropGlue2(result.value);
 							}
 						} else {
 							dropGlue7(result);
@@ -1043,7 +944,7 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 					if (!unwound5) {
 						if (result.ok) {
 							if (!moved2) {
-								dropGlue0(result.value);
+								dropGlue2(result.value);
 							}
 						} else {
 							dropGlue7(result);
@@ -1056,7 +957,7 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 			unwinding(thrown6, () => {
 				if (slot !== null) {
 					if (!moved) {
-						dropGlue0(slot);
+						dropGlue2(slot);
 					}
 				} else {
 					dropGlue8(slot);
@@ -1067,7 +968,7 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 			if (!unwound6) {
 				if (slot !== null) {
 					if (!moved) {
-						dropGlue0(slot);
+						dropGlue2(slot);
 					}
 				} else {
 					dropGlue8(slot);
@@ -1079,88 +980,33 @@ export function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, 
 export function arrays(): undefined {
 	let v!: Tick[];
 	let temporary!: Tick[];
-	let live2 = false;
+	let live = false;
 	let moved = false;
 	let moved2 = false;
 	{
-		let unwound2 = false;
-		try {
-			const held: Tick = { 0: 1 } satisfies Tick;
-			let s!: Tick;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 2 } satisfies Tick;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue1(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue1(held);
-						}
-					}
+		temporary = [{ 0: 1 } satisfies Tick, { 0: 2 } satisfies Tick] satisfies Tick[];
+		live = true;
+		moved = true;
+		moved2 = true;
+		v = temporary;
+		if (live) {
+			let failure!: unknown;
+			try {
+				if (!moved2) {
+					dropGlue0(Vec.index(temporary, 1));
 				}
+			} catch (error) {
+				failure = continued(failure, error);
 			}
-			temporary = [held, s] satisfies Tick[];
-			live2 = true;
-			moved = true;
-			moved2 = true;
-			v = temporary;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					let failure!: unknown;
-					try {
-						if (!moved2) {
-							dropGlue1(Vec.index(temporary, 1));
-						}
-					} catch (error) {
-						failure = continued(failure, error);
-					}
-					try {
-						if (!moved) {
-							dropGlue1(Vec.index(temporary, 0));
-						}
-					} catch (error2) {
-						failure = continued(failure, error2);
-					}
-					if (failure !== void 0) {
-						throw continueUnwinding(failure);
-					}
+			try {
+				if (!moved) {
+					dropGlue0(Vec.index(temporary, 0));
 				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					let failure!: unknown;
-					try {
-						if (!moved2) {
-							dropGlue1(Vec.index(temporary, 1));
-						}
-					} catch (error) {
-						failure = continued(failure, error);
-					}
-					try {
-						if (!moved) {
-							dropGlue1(Vec.index(temporary, 0));
-						}
-					} catch (error2) {
-						failure = continued(failure, error2);
-					}
-					if (failure !== void 0) {
-						throw continueUnwinding(failure);
-					}
-				}
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
 			}
 		}
 	}
@@ -1171,120 +1017,39 @@ export function arrays(): undefined {
 	const patternValue = v;
 	true && patternValue.length === 2 && (first = Vec.index(patternValue, 0), true) && (second = Vec.index(patternValue, 1), true);
 	{
-		let unwound36 = false;
+		let unwound16 = false;
 		try {
 			let v2!: Tick[];
 			let temporary2!: Tick[];
-			let live5 = false;
+			let live2 = false;
 			let moved3 = false;
 			{
-				let unwound5 = false;
-				try {
-					const held3: Tick = { 0: 3 } satisfies Tick;
-					let s3!: Tick;
-					let s4!: Tick;
-					let live4 = true;
-					{
-						let unwound4 = false;
-						try {
-							const held2: Tick = { 0: 4 } satisfies Tick;
-							let s2!: Tick;
-							let live3 = true;
-							{
-								let unwound3 = false;
-								try {
-									s2 = { 0: 5 } satisfies Tick;
-									live3 = false;
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										if (live3) {
-											dropGlue1(held2);
-										}
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										if (live3) {
-											dropGlue1(held2);
-										}
-									}
-								}
-							}
-							s3 = held2;
-							s4 = s2;
-							live4 = false;
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
-								if (live4) {
-									dropGlue1(held3);
-								}
-							});
-							throw thrown4;
-						} finally {
-							if (!unwound4) {
-								if (live4) {
-									dropGlue1(held3);
-								}
-							}
-						}
+				temporary2 = [
+					{ 0: 3 } satisfies Tick,
+					{ 0: 4 } satisfies Tick,
+					{ 0: 5 } satisfies Tick
+				] satisfies Tick[];
+				live2 = true;
+				moved3 = true;
+				v2 = temporary2;
+				if (live2) {
+					let failure2!: unknown;
+					try {
+						Vec.dropEach(temporary2.slice(1, 3), (element) => {
+							dropGlue0(element);
+						});
+					} catch (error3) {
+						failure2 = continued(failure2, error3);
 					}
-					temporary2 = [
-						held3,
-						s3,
-						s4
-					] satisfies Tick[];
-					live5 = true;
-					moved3 = true;
-					v2 = temporary2;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live5) {
-							let failure2!: unknown;
-							try {
-								Vec.dropEach(temporary2.slice(1, 3), (element) => {
-									dropGlue1(element);
-								});
-							} catch (error3) {
-								failure2 = continued(failure2, error3);
-							}
-							try {
-								if (!moved3) {
-									dropGlue1(Vec.index(temporary2, 0));
-								}
-							} catch (error4) {
-								failure2 = continued(failure2, error4);
-							}
-							if (failure2 !== void 0) {
-								throw continueUnwinding(failure2);
-							}
+					try {
+						if (!moved3) {
+							dropGlue0(Vec.index(temporary2, 0));
 						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live5) {
-							let failure2!: unknown;
-							try {
-								Vec.dropEach(temporary2.slice(1, 3), (element) => {
-									dropGlue1(element);
-								});
-							} catch (error3) {
-								failure2 = continued(failure2, error3);
-							}
-							try {
-								if (!moved3) {
-									dropGlue1(Vec.index(temporary2, 0));
-								}
-							} catch (error4) {
-								failure2 = continued(failure2, error4);
-							}
-							if (failure2 !== void 0) {
-								throw continueUnwinding(failure2);
-							}
-						}
+					} catch (error4) {
+						failure2 = continued(failure2, error4);
+					}
+					if (failure2 !== void 0) {
+						throw continueUnwinding(failure2);
 					}
 				}
 			}
@@ -1293,120 +1058,39 @@ export function arrays(): undefined {
 			const patternValue2 = v2;
 			true && patternValue2.length >= 1 && (front = Vec.index(patternValue2, 0), true);
 			{
-				let unwound35 = false;
+				let unwound15 = false;
 				try {
 					let v3!: Tick[];
 					let temporary3!: Tick[];
-					let live8 = false;
+					let live3 = false;
 					let moved4 = false;
 					{
-						let unwound8 = false;
-						try {
-							const held5: Tick = { 0: 6 } satisfies Tick;
-							let s6!: Tick;
-							let s7!: Tick;
-							let live7 = true;
-							{
-								let unwound7 = false;
-								try {
-									const held4: Tick = { 0: 7 } satisfies Tick;
-									let s5!: Tick;
-									let live6 = true;
-									{
-										let unwound6 = false;
-										try {
-											s5 = { 0: 8 } satisfies Tick;
-											live6 = false;
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
-												if (live6) {
-													dropGlue1(held4);
-												}
-											});
-											throw thrown6;
-										} finally {
-											if (!unwound6) {
-												if (live6) {
-													dropGlue1(held4);
-												}
-											}
-										}
-									}
-									s6 = held4;
-									s7 = s5;
-									live7 = false;
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live7) {
-											dropGlue1(held5);
-										}
-									});
-									throw thrown7;
-								} finally {
-									if (!unwound7) {
-										if (live7) {
-											dropGlue1(held5);
-										}
-									}
+						temporary3 = [
+							{ 0: 6 } satisfies Tick,
+							{ 0: 7 } satisfies Tick,
+							{ 0: 8 } satisfies Tick
+						] satisfies Tick[];
+						live3 = true;
+						moved4 = true;
+						v3 = temporary3;
+						if (live3) {
+							let failure3!: unknown;
+							try {
+								if (!moved4) {
+									dropGlue0(Vec.index(temporary3, 2));
 								}
+							} catch (error5) {
+								failure3 = continued(failure3, error5);
 							}
-							temporary3 = [
-								held5,
-								s6,
-								s7
-							] satisfies Tick[];
-							live8 = true;
-							moved4 = true;
-							v3 = temporary3;
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
-								if (live8) {
-									let failure3!: unknown;
-									try {
-										if (!moved4) {
-											dropGlue1(Vec.index(temporary3, 2));
-										}
-									} catch (error5) {
-										failure3 = continued(failure3, error5);
-									}
-									try {
-										Vec.dropEach(temporary3.slice(0, 2), (element2) => {
-											dropGlue1(element2);
-										});
-									} catch (error6) {
-										failure3 = continued(failure3, error6);
-									}
-									if (failure3 !== void 0) {
-										throw continueUnwinding(failure3);
-									}
-								}
-							});
-							throw thrown8;
-						} finally {
-							if (!unwound8) {
-								if (live8) {
-									let failure3!: unknown;
-									try {
-										if (!moved4) {
-											dropGlue1(Vec.index(temporary3, 2));
-										}
-									} catch (error5) {
-										failure3 = continued(failure3, error5);
-									}
-									try {
-										Vec.dropEach(temporary3.slice(0, 2), (element2) => {
-											dropGlue1(element2);
-										});
-									} catch (error6) {
-										failure3 = continued(failure3, error6);
-									}
-									if (failure3 !== void 0) {
-										throw continueUnwinding(failure3);
-									}
-								}
+							try {
+								Vec.dropEach(temporary3.slice(0, 2), (element2) => {
+									dropGlue0(element2);
+								});
+							} catch (error6) {
+								failure3 = continued(failure3, error6);
+							}
+							if (failure3 !== void 0) {
+								throw continueUnwinding(failure3);
 							}
 						}
 					}
@@ -1415,7 +1099,7 @@ export function arrays(): undefined {
 					const patternValue3 = v3;
 					true && patternValue3.length >= 1 && (last = Vec.index(patternValue3, patternValue3.length - 1), true);
 					{
-						let unwound34 = false;
+						let unwound14 = false;
 						try {
 							let v4!: Arguments;
 							const args: [number, number, number, number] = [
@@ -1485,179 +1169,56 @@ export function arrays(): undefined {
 							print(v4);
 							let v5!: Tick[];
 							let temporary4!: Tick[];
-							let live12 = false;
+							let live4 = false;
 							let moved5 = false;
 							let moved6 = false;
 							let moved7 = false;
 							let moved8 = false;
 							{
-								let unwound12 = false;
-								try {
-									const held8: Tick = { 0: 9 } satisfies Tick;
-									let s11!: Tick;
-									let s12!: Tick;
-									let s13!: Tick;
-									let live11 = true;
-									{
-										let unwound11 = false;
-										try {
-											const held7: Tick = { 0: 10 } satisfies Tick;
-											let s9!: Tick;
-											let s10!: Tick;
-											let live10 = true;
-											{
-												let unwound10 = false;
-												try {
-													const held6: Tick = { 0: 11 } satisfies Tick;
-													let s8!: Tick;
-													let live9 = true;
-													{
-														let unwound9 = false;
-														try {
-															s8 = { 0: 12 } satisfies Tick;
-															live9 = false;
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
-																if (live9) {
-																	dropGlue1(held6);
-																}
-															});
-															throw thrown9;
-														} finally {
-															if (!unwound9) {
-																if (live9) {
-																	dropGlue1(held6);
-																}
-															}
-														}
-													}
-													s9 = held6;
-													s10 = s8;
-													live10 = false;
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
-														if (live10) {
-															dropGlue1(held7);
-														}
-													});
-													throw thrown10;
-												} finally {
-													if (!unwound10) {
-														if (live10) {
-															dropGlue1(held7);
-														}
-													}
-												}
-											}
-											s11 = held7;
-											s12 = s9;
-											s13 = s10;
-											live11 = false;
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
-												if (live11) {
-													dropGlue1(held8);
-												}
-											});
-											throw thrown11;
-										} finally {
-											if (!unwound11) {
-												if (live11) {
-													dropGlue1(held8);
-												}
-											}
+								temporary4 = [
+									{ 0: 9 } satisfies Tick,
+									{ 0: 10 } satisfies Tick,
+									{ 0: 11 } satisfies Tick,
+									{ 0: 12 } satisfies Tick
+								] satisfies Tick[];
+								live4 = true;
+								moved5 = true;
+								moved6 = true;
+								moved7 = true;
+								moved8 = true;
+								v5 = temporary4;
+								if (live4) {
+									let failure4!: unknown;
+									try {
+										if (!moved6) {
+											dropGlue0(Vec.index(temporary4, 3));
 										}
+									} catch (error7) {
+										failure4 = continued(failure4, error7);
 									}
-									temporary4 = [
-										held8,
-										s11,
-										s12,
-										s13
-									] satisfies Tick[];
-									live12 = true;
-									moved5 = true;
-									moved6 = true;
-									moved7 = true;
-									moved8 = true;
-									v5 = temporary4;
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
-										if (live12) {
-											let failure4!: unknown;
-											try {
-												if (!moved6) {
-													dropGlue1(Vec.index(temporary4, 3));
-												}
-											} catch (error7) {
-												failure4 = continued(failure4, error7);
-											}
-											try {
-												if (!moved8) {
-													dropGlue1(Vec.index(temporary4, 2));
-												}
-											} catch (error8) {
-												failure4 = continued(failure4, error8);
-											}
-											try {
-												if (!moved7) {
-													dropGlue1(Vec.index(temporary4, 1));
-												}
-											} catch (error9) {
-												failure4 = continued(failure4, error9);
-											}
-											try {
-												if (!moved5) {
-													dropGlue1(Vec.index(temporary4, 0));
-												}
-											} catch (error10) {
-												failure4 = continued(failure4, error10);
-											}
-											if (failure4 !== void 0) {
-												throw continueUnwinding(failure4);
-											}
+									try {
+										if (!moved8) {
+											dropGlue0(Vec.index(temporary4, 2));
 										}
-									});
-									throw thrown12;
-								} finally {
-									if (!unwound12) {
-										if (live12) {
-											let failure4!: unknown;
-											try {
-												if (!moved6) {
-													dropGlue1(Vec.index(temporary4, 3));
-												}
-											} catch (error7) {
-												failure4 = continued(failure4, error7);
-											}
-											try {
-												if (!moved8) {
-													dropGlue1(Vec.index(temporary4, 2));
-												}
-											} catch (error8) {
-												failure4 = continued(failure4, error8);
-											}
-											try {
-												if (!moved7) {
-													dropGlue1(Vec.index(temporary4, 1));
-												}
-											} catch (error9) {
-												failure4 = continued(failure4, error9);
-											}
-											try {
-												if (!moved5) {
-													dropGlue1(Vec.index(temporary4, 0));
-												}
-											} catch (error10) {
-												failure4 = continued(failure4, error10);
-											}
-											if (failure4 !== void 0) {
-												throw continueUnwinding(failure4);
-											}
+									} catch (error8) {
+										failure4 = continued(failure4, error8);
+									}
+									try {
+										if (!moved7) {
+											dropGlue0(Vec.index(temporary4, 1));
 										}
+									} catch (error9) {
+										failure4 = continued(failure4, error9);
+									}
+									try {
+										if (!moved5) {
+											dropGlue0(Vec.index(temporary4, 0));
+										}
+									} catch (error10) {
+										failure4 = continued(failure4, error10);
+									}
+									if (failure4 !== void 0) {
+										throw continueUnwinding(failure4);
 									}
 								}
 							}
@@ -1672,7 +1233,7 @@ export function arrays(): undefined {
 							let rest!: Tick[];
 							true && patternValue4.length >= 2 && (first2 = Vec.index(patternValue4, 0), true) && (last2 = Vec.index(patternValue4, patternValue4.length - 1), true) && (rest = Vec.slice(patternValue4, 1, patternValue4.length - 1), true) && true && (middle = rest, true) && true;
 							{
-								let unwound33 = false;
+								let unwound13 = false;
 								try {
 									let v6!: Arguments;
 									const args3: [number, number | bigint, number] = [
@@ -1728,144 +1289,36 @@ export function arrays(): undefined {
 									print(v6);
 									let v7!: [Tick, Tick][];
 									let temporary5!: [Tick, Tick][];
-									let live16 = false;
+									let live5 = false;
 									let moved9 = false;
 									{
-										let unwound16 = false;
-										try {
-											const held9: Tick = { 0: 13 } satisfies Tick;
-											let s14!: Tick;
-											let live13 = true;
-											{
-												let unwound13 = false;
-												try {
-													s14 = { 0: 14 } satisfies Tick;
-													live13 = false;
-												} catch (thrown13) {
-													unwound13 = true;
-													unwinding(thrown13, () => {
-														if (live13) {
-															dropGlue1(held9);
-														}
-													});
-													throw thrown13;
-												} finally {
-													if (!unwound13) {
-														if (live13) {
-															dropGlue1(held9);
-														}
-													}
-												}
+										temporary5 = [[{ 0: 13 } satisfies Tick, { 0: 14 } satisfies Tick] satisfies [Tick, Tick], [{ 0: 15 } satisfies Tick, { 0: 16 } satisfies Tick] satisfies [Tick, Tick]] satisfies [Tick, Tick][];
+										live5 = true;
+										moved9 = true;
+										v7 = temporary5;
+										if (live5) {
+											let failure5!: unknown;
+											try {
+												Vec.dropEach(temporary5.slice(1, 2), (element3) => {
+													dropGlue1(element3);
+												});
+											} catch (error11) {
+												failure5 = continued(failure5, error11);
 											}
-											const held11: [Tick, Tick] = [held9, s14] satisfies [Tick, Tick];
-											let s16!: [Tick, Tick];
-											let live15 = true;
-											{
-												let unwound15 = false;
-												try {
-													const held10: Tick = { 0: 15 } satisfies Tick;
-													let s15!: Tick;
-													let live14 = true;
-													{
-														let unwound14 = false;
-														try {
-															s15 = { 0: 16 } satisfies Tick;
-															live14 = false;
-														} catch (thrown14) {
-															unwound14 = true;
-															unwinding(thrown14, () => {
-																if (live14) {
-																	dropGlue1(held10);
-																}
-															});
-															throw thrown14;
-														} finally {
-															if (!unwound14) {
-																if (live14) {
-																	dropGlue1(held10);
-																}
-															}
-														}
-													}
-													s16 = [held10, s15] satisfies [Tick, Tick];
-													live15 = false;
-												} catch (thrown15) {
-													unwound15 = true;
-													unwinding(thrown15, () => {
-														if (live15) {
-															dropGlue2(held11);
-														}
-													});
-													throw thrown15;
-												} finally {
-													if (!unwound15) {
-														if (live15) {
-															dropGlue2(held11);
-														}
-													}
+											try {
+												if (!moved9) {
+													dropGlue0(Vec.index(temporary5, 0)[0]);
 												}
+											} catch (error12) {
+												failure5 = continued(failure5, error12);
 											}
-											temporary5 = [held11, s16] satisfies [Tick, Tick][];
-											live16 = true;
-											moved9 = true;
-											v7 = temporary5;
-										} catch (thrown16) {
-											unwound16 = true;
-											unwinding(thrown16, () => {
-												if (live16) {
-													let failure5!: unknown;
-													try {
-														Vec.dropEach(temporary5.slice(1, 2), (element3) => {
-															dropGlue2(element3);
-														});
-													} catch (error11) {
-														failure5 = continued(failure5, error11);
-													}
-													try {
-														if (!moved9) {
-															dropGlue1(Vec.index(temporary5, 0)[0]);
-														}
-													} catch (error12) {
-														failure5 = continued(failure5, error12);
-													}
-													try {
-														dropGlue1(Vec.index(temporary5, 0)[1]);
-													} catch (error13) {
-														failure5 = continued(failure5, error13);
-													}
-													if (failure5 !== void 0) {
-														throw continueUnwinding(failure5);
-													}
-												}
-											});
-											throw thrown16;
-										} finally {
-											if (!unwound16) {
-												if (live16) {
-													let failure5!: unknown;
-													try {
-														Vec.dropEach(temporary5.slice(1, 2), (element3) => {
-															dropGlue2(element3);
-														});
-													} catch (error11) {
-														failure5 = continued(failure5, error11);
-													}
-													try {
-														if (!moved9) {
-															dropGlue1(Vec.index(temporary5, 0)[0]);
-														}
-													} catch (error12) {
-														failure5 = continued(failure5, error12);
-													}
-													try {
-														dropGlue1(Vec.index(temporary5, 0)[1]);
-													} catch (error13) {
-														failure5 = continued(failure5, error13);
-													}
-													if (failure5 !== void 0) {
-														throw continueUnwinding(failure5);
-													}
-												}
+											try {
+												dropGlue0(Vec.index(temporary5, 0)[1]);
+											} catch (error13) {
+												failure5 = continued(failure5, error13);
+											}
+											if (failure5 !== void 0) {
+												throw continueUnwinding(failure5);
 											}
 										}
 									}
@@ -1874,7 +1327,7 @@ export function arrays(): undefined {
 									const patternValue5 = v7;
 									true && patternValue5.length >= 1 && true && (left = Vec.index(patternValue5, 0)[0], true) && true;
 									{
-										let unwound32 = false;
+										let unwound12 = false;
 										try {
 											let v8!: Arguments;
 											const args5: [number] = [left[0]] satisfies [number];
@@ -1892,67 +1345,17 @@ export function arrays(): undefined {
 											}]);
 											print(v8);
 											let temporary6!: Tick[];
-											let live19 = false;
+											let live6 = false;
 											let moved10 = false;
 											{
-												let unwound20 = false;
+												let unwound2 = false;
 												try {
-													const held13: Tick = { 0: 17 } satisfies Tick;
-													let s18!: Tick;
-													let s19!: Tick;
-													let live18 = true;
-													{
-														let unwound18 = false;
-														try {
-															const held12: Tick = { 0: 18 } satisfies Tick;
-															let s17!: Tick;
-															let live17 = true;
-															{
-																let unwound17 = false;
-																try {
-																	s17 = { 0: 19 } satisfies Tick;
-																	live17 = false;
-																} catch (thrown17) {
-																	unwound17 = true;
-																	unwinding(thrown17, () => {
-																		if (live17) {
-																			dropGlue1(held12);
-																		}
-																	});
-																	throw thrown17;
-																} finally {
-																	if (!unwound17) {
-																		if (live17) {
-																			dropGlue1(held12);
-																		}
-																	}
-																}
-															}
-															s18 = held12;
-															s19 = s17;
-															live18 = false;
-														} catch (thrown18) {
-															unwound18 = true;
-															unwinding(thrown18, () => {
-																if (live18) {
-																	dropGlue1(held13);
-																}
-															});
-															throw thrown18;
-														} finally {
-															if (!unwound18) {
-																if (live18) {
-																	dropGlue1(held13);
-																}
-															}
-														}
-													}
 													temporary6 = [
-														held13,
-														s18,
-														s19
+														{ 0: 17 } satisfies Tick,
+														{ 0: 18 } satisfies Tick,
+														{ 0: 19 } satisfies Tick
 													] satisfies Tick[];
-													live19 = true;
+													live6 = true;
 													let patternValue6: Tick[] = temporary6;
 													let matched: boolean = false;
 													if (!matched && true && patternValue6.length >= 1 && true && Vec.index(patternValue6, 0)[0] === 0) {
@@ -1962,7 +1365,7 @@ export function arrays(): undefined {
 													let middle2!: Tick;
 													if (!matched && true && patternValue6.length === 3 && true && (middle2 = Vec.index(patternValue6, 1), true) && true) {
 														{
-															let unwound19 = false;
+															let unwound = false;
 															try {
 																matched = true;
 																moved10 = true;
@@ -1981,15 +1384,15 @@ export function arrays(): undefined {
 																	debugHex: null
 																}]);
 																print(v9);
-															} catch (thrown19) {
-																unwound19 = true;
-																unwinding(thrown19, () => {
-																	dropGlue1(middle2);
+															} catch (thrown) {
+																unwound = true;
+																unwinding(thrown, () => {
+																	dropGlue0(middle2);
 																});
-																throw thrown19;
+																throw thrown;
 															} finally {
-																if (!unwound19) {
-																	dropGlue1(middle2);
+																if (!unwound) {
+																	dropGlue0(middle2);
 																}
 															}
 														}
@@ -1997,28 +1400,28 @@ export function arrays(): undefined {
 													if (!matched) {
 														return panicLiteral("internal error: entered unreachable code: no match arm matched");
 													}
-												} catch (thrown20) {
-													unwound20 = true;
-													unwinding(thrown20, () => {
-														if (live19) {
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														if (live6) {
 															let failure6!: unknown;
 															try {
 																Vec.dropEach(temporary6.slice(2, 3), (element4) => {
-																	dropGlue1(element4);
+																	dropGlue0(element4);
 																});
 															} catch (error14) {
 																failure6 = continued(failure6, error14);
 															}
 															try {
 																if (!moved10) {
-																	dropGlue1(Vec.index(temporary6, 1));
+																	dropGlue0(Vec.index(temporary6, 1));
 																}
 															} catch (error15) {
 																failure6 = continued(failure6, error15);
 															}
 															try {
 																Vec.dropEach(temporary6.slice(0, 1), (element5) => {
-																	dropGlue1(element5);
+																	dropGlue0(element5);
 																});
 															} catch (error16) {
 																failure6 = continued(failure6, error16);
@@ -2028,28 +1431,28 @@ export function arrays(): undefined {
 															}
 														}
 													});
-													throw thrown20;
+													throw thrown2;
 												} finally {
-													if (!unwound20) {
-														if (live19) {
+													if (!unwound2) {
+														if (live6) {
 															let failure6!: unknown;
 															try {
 																Vec.dropEach(temporary6.slice(2, 3), (element4) => {
-																	dropGlue1(element4);
+																	dropGlue0(element4);
 																});
 															} catch (error14) {
 																failure6 = continued(failure6, error14);
 															}
 															try {
 																if (!moved10) {
-																	dropGlue1(Vec.index(temporary6, 1));
+																	dropGlue0(Vec.index(temporary6, 1));
 																}
 															} catch (error15) {
 																failure6 = continued(failure6, error15);
 															}
 															try {
 																Vec.dropEach(temporary6.slice(0, 1), (element5) => {
-																	dropGlue1(element5);
+																	dropGlue0(element5);
 																});
 															} catch (error16) {
 																failure6 = continued(failure6, error16);
@@ -2061,112 +1464,88 @@ export function arrays(): undefined {
 													}
 												}
 											}
-											const held14: OptionType<Tick> = some({ 0: 20 } satisfies Tick);
-											let s20!: OptionType<Tick>;
-											let live20 = true;
+											const held: OptionType<Tick> = some({ 0: 20 } satisfies Tick);
+											let s!: OptionType<Tick>;
+											let live7 = true;
 											{
-												let unwound21 = false;
+												let unwound3 = false;
 												try {
-													s20 = some({ 0: 21 } satisfies Tick);
-													live20 = false;
-												} catch (thrown21) {
-													unwound21 = true;
-													unwinding(thrown21, () => {
-														if (live20) {
-															dropGlue9(held14);
+													s = some({ 0: 21 } satisfies Tick);
+													live7 = false;
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live7) {
+															dropGlue9(held);
 														}
 													});
-													throw thrown21;
+													throw thrown3;
 												} finally {
-													if (!unwound21) {
-														if (live20) {
-															dropGlue9(held14);
+													if (!unwound3) {
+														if (live7) {
+															dropGlue9(held);
 														}
 													}
 												}
 											}
-											const held17: [OptionType<Tick>, OptionType<Tick>] = [held14, s20] satisfies [OptionType<Tick>, OptionType<Tick>];
-											let s23!: [OptionType<Tick>, OptionType<Tick>];
-											let s24!: [OptionType<Tick>, OptionType<Tick>];
-											let live23 = true;
+											const held3: [OptionType<Tick>, OptionType<Tick>] = [held, s] satisfies [OptionType<Tick>, OptionType<Tick>];
+											let s3!: [OptionType<Tick>, OptionType<Tick>];
+											let s4!: [OptionType<Tick>, OptionType<Tick>];
+											let live9 = true;
 											{
-												let unwound24 = false;
+												let unwound5 = false;
 												try {
-													const held15: OptionType<Tick> = null;
-													let s21!: OptionType<Tick>;
-													let live21 = true;
+													const held2: OptionType<Tick> = null;
+													let s2!: OptionType<Tick>;
+													let live8 = true;
 													{
-														let unwound22 = false;
+														let unwound4 = false;
 														try {
-															s21 = some({ 0: 22 } satisfies Tick);
-															live21 = false;
-														} catch (thrown22) {
-															unwound22 = true;
-															unwinding(thrown22, () => {
-																if (live21) {
-																	dropGlue9(held15);
+															s2 = some({ 0: 22 } satisfies Tick);
+															live8 = false;
+														} catch (thrown4) {
+															unwound4 = true;
+															unwinding(thrown4, () => {
+																if (live8) {
+																	dropGlue9(held2);
 																}
 															});
-															throw thrown22;
+															throw thrown4;
 														} finally {
-															if (!unwound22) {
-																if (live21) {
-																	dropGlue9(held15);
+															if (!unwound4) {
+																if (live8) {
+																	dropGlue9(held2);
 																}
 															}
 														}
 													}
-													const held16: [OptionType<Tick>, OptionType<Tick>] = [held15, s21] satisfies [OptionType<Tick>, OptionType<Tick>];
-													let s22!: [OptionType<Tick>, OptionType<Tick>];
-													let live22 = true;
-													{
-														let unwound23 = false;
-														try {
-															s22 = [null, null] satisfies [OptionType<Tick>, OptionType<Tick>];
-															live22 = false;
-														} catch (thrown23) {
-															unwound23 = true;
-															unwinding(thrown23, () => {
-																if (live22) {
-																	dropGlue10(held16);
-																}
-															});
-															throw thrown23;
-														} finally {
-															if (!unwound23) {
-																if (live22) {
-																	dropGlue10(held16);
-																}
-															}
-														}
-													}
-													s23 = held16;
-													s24 = s22;
-													live23 = false;
-												} catch (thrown24) {
-													unwound24 = true;
-													unwinding(thrown24, () => {
-														if (live23) {
-															dropGlue10(held17);
+													s3 = [held2, s2] satisfies [OptionType<Tick>, OptionType<Tick>];
+													s4 = [null, null] satisfies [OptionType<Tick>, OptionType<Tick>];
+													live9 = false;
+												} catch (thrown5) {
+													unwound5 = true;
+													unwinding(thrown5, () => {
+														if (live9) {
+															dropGlue10(held3);
 														}
 													});
-													throw thrown24;
+													throw thrown5;
 												} finally {
-													if (!unwound24) {
-														if (live23) {
-															dropGlue10(held17);
+													if (!unwound5) {
+														if (live9) {
+															dropGlue10(held3);
 														}
 													}
 												}
 											}
 											const items: [OptionType<Tick>, OptionType<Tick>][] = [
-												held17,
-												s23,
-												s24
+												held3,
+												s3,
+												s4
 											] satisfies [OptionType<Tick>, OptionType<Tick>][];
 											let taken = 0;
 											{
-												let unwound27 = false;
+												let unwound8 = false;
 												try {
 													loop: for (const item of items) {
 														taken = taken + 1;
@@ -2174,14 +1553,14 @@ export function arrays(): undefined {
 														let moved11 = false;
 														let moved12 = false;
 														{
-															let unwound26 = false;
+															let unwound7 = false;
 															try {
 																let matched2: boolean = false;
 																let kept2!: Tick;
 																let alternative: number = -1;
 																if (!matched2 && (false || true && true && pair2[0] !== null && (kept2 = unwrapSome<Tick>(pair2[0]), true) && true && (alternative = 0, true) || true && true && pair2[0] === null && true && pair2[1] !== null && (kept2 = unwrapSome<Tick>(pair2[1]), true) && (alternative = 1, true))) {
 																	{
-																		let unwound25 = false;
+																		let unwound6 = false;
 																		try {
 																			matched2 = true;
 																			if (true && alternative === 0) {
@@ -2205,15 +1584,15 @@ export function arrays(): undefined {
 																				debugHex: null
 																			}]);
 																			print(v10);
-																		} catch (thrown25) {
-																			unwound25 = true;
-																			unwinding(thrown25, () => {
-																				dropGlue1(kept2);
+																		} catch (thrown6) {
+																			unwound6 = true;
+																			unwinding(thrown6, () => {
+																				dropGlue0(kept2);
 																			});
-																			throw thrown25;
+																			throw thrown6;
 																		} finally {
-																			if (!unwound25) {
-																				dropGlue1(kept2);
+																			if (!unwound6) {
+																				dropGlue0(kept2);
 																			}
 																		}
 																	}
@@ -2225,40 +1604,40 @@ export function arrays(): undefined {
 																if (!matched2) {
 																	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 																}
-															} catch (thrown26) {
-																unwound26 = true;
-																unwinding(thrown26, () => {
+															} catch (thrown7) {
+																unwound7 = true;
+																unwinding(thrown7, () => {
 																	{
 																		if (pair2[0] !== null) {
 																			if (!moved11) {
-																				dropGlue1(unwrapSome<Tick>(pair2[0]));
+																				dropGlue0(unwrapSome<Tick>(pair2[0]));
 																			}
 																		} else {
 																			dropGlue9(pair2[0]);
 																		}
 																		if (pair2[1] !== null) {
 																			if (!moved12) {
-																				dropGlue1(unwrapSome<Tick>(pair2[1]));
+																				dropGlue0(unwrapSome<Tick>(pair2[1]));
 																			}
 																		} else {
 																			dropGlue9(pair2[1]);
 																		}
 																	}
 																});
-																throw thrown26;
+																throw thrown7;
 															} finally {
-																if (!unwound26) {
+																if (!unwound7) {
 																	{
 																		if (pair2[0] !== null) {
 																			if (!moved11) {
-																				dropGlue1(unwrapSome<Tick>(pair2[0]));
+																				dropGlue0(unwrapSome<Tick>(pair2[0]));
 																			}
 																		} else {
 																			dropGlue9(pair2[0]);
 																		}
 																		if (pair2[1] !== null) {
 																			if (!moved12) {
-																				dropGlue1(unwrapSome<Tick>(pair2[1]));
+																				dropGlue0(unwrapSome<Tick>(pair2[1]));
 																			}
 																		} else {
 																			dropGlue9(pair2[1]);
@@ -2268,81 +1647,57 @@ export function arrays(): undefined {
 															}
 														}
 													}
-												} catch (thrown27) {
-													unwound27 = true;
-													unwinding(thrown27, () => {
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
 														Vec.dropEach(items.slice(taken), (rest2) => {
 															dropGlue10(rest2);
 														});
 													});
-													throw thrown27;
+													throw thrown8;
 												} finally {
-													if (!unwound27) {
+													if (!unwound8) {
 														Vec.dropEach(items.slice(taken), (rest2) => {
 															dropGlue10(rest2);
 														});
 													}
 												}
 											}
-											const held19: OptionType<Tick> = some({ 0: 23 } satisfies Tick);
-											let s26!: [OptionType<Tick>, Tick];
-											let live25 = true;
+											const held4: OptionType<Tick> = some({ 0: 23 } satisfies Tick);
+											let s5!: [OptionType<Tick>, Tick];
+											let live10 = true;
 											{
-												let unwound29 = false;
+												let unwound9 = false;
 												try {
-													const held18: OptionType<Tick> = some({ 0: 24 } satisfies Tick);
-													let s25!: Tick;
-													let live24 = true;
-													{
-														let unwound28 = false;
-														try {
-															s25 = { 0: 25 } satisfies Tick;
-															live24 = false;
-														} catch (thrown28) {
-															unwound28 = true;
-															unwinding(thrown28, () => {
-																if (live24) {
-																	dropGlue9(held18);
-																}
-															});
-															throw thrown28;
-														} finally {
-															if (!unwound28) {
-																if (live24) {
-																	dropGlue9(held18);
-																}
-															}
-														}
-													}
-													s26 = [held18, s25] satisfies [OptionType<Tick>, Tick];
-													live25 = false;
-												} catch (thrown29) {
-													unwound29 = true;
-													unwinding(thrown29, () => {
-														if (live25) {
-															dropGlue9(held19);
+													s5 = [some({ 0: 24 } satisfies Tick), { 0: 25 } satisfies Tick] satisfies [OptionType<Tick>, Tick];
+													live10 = false;
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
+														if (live10) {
+															dropGlue9(held4);
 														}
 													});
-													throw thrown29;
+													throw thrown9;
 												} finally {
-													if (!unwound29) {
-														if (live25) {
-															dropGlue9(held19);
+													if (!unwound9) {
+														if (live10) {
+															dropGlue9(held4);
 														}
 													}
 												}
 											}
-											const nested: [OptionType<Tick>, [OptionType<Tick>, Tick]] = [held19, s26] satisfies [OptionType<Tick>, [OptionType<Tick>, Tick]];
+											const nested: [OptionType<Tick>, [OptionType<Tick>, Tick]] = [held4, s5] satisfies [OptionType<Tick>, [OptionType<Tick>, Tick]];
 											let moved13 = false;
 											let moved14 = false;
 											{
-												let unwound31 = false;
+												let unwound11 = false;
 												try {
 													let first3!: Tick;
 													let alternative2: number = -1;
 													if (false || true && true && nested[0] !== null && (first3 = unwrapSome<Tick>(nested[0]), true) && true && true && nested[1][0] !== null && true && true && (alternative2 = 0, true) || true && true && nested[0] === null && true && true && nested[1][0] !== null && (first3 = unwrapSome<Tick>(nested[1][0]), true) && true && (alternative2 = 1, true)) {
 														{
-															let unwound30 = false;
+															let unwound10 = false;
 															try {
 																if (true && alternative2 === 0) {
 																	moved13 = true;
@@ -2365,83 +1720,83 @@ export function arrays(): undefined {
 																	debugHex: null
 																}]);
 																print(v11);
-															} catch (thrown30) {
-																unwound30 = true;
-																unwinding(thrown30, () => {
-																	dropGlue1(first3);
+															} catch (thrown10) {
+																unwound10 = true;
+																unwinding(thrown10, () => {
+																	dropGlue0(first3);
 																});
-																throw thrown30;
+																throw thrown10;
 															} finally {
-																if (!unwound30) {
-																	dropGlue1(first3);
+																if (!unwound10) {
+																	dropGlue0(first3);
 																}
 															}
 														}
 													}
 													print(Fmt.compose(["end arrays\n"], [], []));
 													return;
-												} catch (thrown31) {
-													unwound31 = true;
-													unwinding(thrown31, () => {
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														{
 															if (nested[0] !== null) {
 																if (!moved13) {
-																	dropGlue1(unwrapSome<Tick>(nested[0]));
+																	dropGlue0(unwrapSome<Tick>(nested[0]));
 																}
 															} else {
 																dropGlue9(nested[0]);
 															}
 															if (nested[1][0] !== null) {
 																if (!moved14) {
-																	dropGlue1(unwrapSome<Tick>(nested[1][0]));
+																	dropGlue0(unwrapSome<Tick>(nested[1][0]));
 																}
 															} else {
 																dropGlue9(nested[1][0]);
 															}
-															dropGlue1(nested[1][1]);
+															dropGlue0(nested[1][1]);
 														}
 													});
-													throw thrown31;
+													throw thrown11;
 												} finally {
-													if (!unwound31) {
+													if (!unwound11) {
 														{
 															if (nested[0] !== null) {
 																if (!moved13) {
-																	dropGlue1(unwrapSome<Tick>(nested[0]));
+																	dropGlue0(unwrapSome<Tick>(nested[0]));
 																}
 															} else {
 																dropGlue9(nested[0]);
 															}
 															if (nested[1][0] !== null) {
 																if (!moved14) {
-																	dropGlue1(unwrapSome<Tick>(nested[1][0]));
+																	dropGlue0(unwrapSome<Tick>(nested[1][0]));
 																}
 															} else {
 																dropGlue9(nested[1][0]);
 															}
-															dropGlue1(nested[1][1]);
+															dropGlue0(nested[1][1]);
 														}
 													}
 												}
 											}
-										} catch (thrown32) {
-											unwound32 = true;
-											unwinding(thrown32, () => {
-												dropGlue1(left);
+										} catch (thrown12) {
+											unwound12 = true;
+											unwinding(thrown12, () => {
+												dropGlue0(left);
 											});
-											throw thrown32;
+											throw thrown12;
 										} finally {
-											if (!unwound32) {
-												dropGlue1(left);
+											if (!unwound12) {
+												dropGlue0(left);
 											}
 										}
 									}
-								} catch (thrown33) {
-									unwound33 = true;
-									unwinding(thrown33, () => {
+								} catch (thrown13) {
+									unwound13 = true;
+									unwinding(thrown13, () => {
 										let failure10!: unknown;
 										try {
-											dropGlue1(last2);
+											dropGlue0(last2);
 										} catch (error23) {
 											failure10 = continued(failure10, error23);
 										}
@@ -2451,7 +1806,7 @@ export function arrays(): undefined {
 											failure10 = continued(failure10, error24);
 										}
 										try {
-											dropGlue1(first2);
+											dropGlue0(first2);
 										} catch (error25) {
 											failure10 = continued(failure10, error25);
 										}
@@ -2459,12 +1814,12 @@ export function arrays(): undefined {
 											throw continueUnwinding(failure10);
 										}
 									});
-									throw thrown33;
+									throw thrown13;
 								} finally {
-									if (!unwound33) {
+									if (!unwound13) {
 										let failure10!: unknown;
 										try {
-											dropGlue1(last2);
+											dropGlue0(last2);
 										} catch (error23) {
 											failure10 = continued(failure10, error23);
 										}
@@ -2474,7 +1829,7 @@ export function arrays(): undefined {
 											failure10 = continued(failure10, error24);
 										}
 										try {
-											dropGlue1(first2);
+											dropGlue0(first2);
 										} catch (error25) {
 											failure10 = continued(failure10, error25);
 										}
@@ -2484,41 +1839,41 @@ export function arrays(): undefined {
 									}
 								}
 							}
-						} catch (thrown34) {
-							unwound34 = true;
-							unwinding(thrown34, () => {
-								dropGlue1(last);
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
+								dropGlue0(last);
 							});
-							throw thrown34;
+							throw thrown14;
 						} finally {
-							if (!unwound34) {
-								dropGlue1(last);
+							if (!unwound14) {
+								dropGlue0(last);
 							}
 						}
 					}
-				} catch (thrown35) {
-					unwound35 = true;
-					unwinding(thrown35, () => {
-						dropGlue1(front);
+				} catch (thrown15) {
+					unwound15 = true;
+					unwinding(thrown15, () => {
+						dropGlue0(front);
 					});
-					throw thrown35;
+					throw thrown15;
 				} finally {
-					if (!unwound35) {
-						dropGlue1(front);
+					if (!unwound15) {
+						dropGlue0(front);
 					}
 				}
 			}
-		} catch (thrown36) {
-			unwound36 = true;
-			unwinding(thrown36, () => {
+		} catch (thrown16) {
+			unwound16 = true;
+			unwinding(thrown16, () => {
 				let failure11!: unknown;
 				try {
-					dropGlue1(second);
+					dropGlue0(second);
 				} catch (error26) {
 					failure11 = continued(failure11, error26);
 				}
 				try {
-					dropGlue1(first);
+					dropGlue0(first);
 				} catch (error27) {
 					failure11 = continued(failure11, error27);
 				}
@@ -2526,17 +1881,17 @@ export function arrays(): undefined {
 					throw continueUnwinding(failure11);
 				}
 			});
-			throw thrown36;
+			throw thrown16;
 		} finally {
-			if (!unwound36) {
+			if (!unwound16) {
 				let failure11!: unknown;
 				try {
-					dropGlue1(second);
+					dropGlue0(second);
 				} catch (error26) {
 					failure11 = continued(failure11, error26);
 				}
 				try {
-					dropGlue1(first);
+					dropGlue0(first);
 				} catch (error27) {
 					failure11 = continued(failure11, error27);
 				}
@@ -2622,12 +1977,12 @@ export function loops(): OptionType<number> {
 								unwinding(thrown, () => {
 									let failure!: unknown;
 									try {
-										dropGlue1(right);
+										dropGlue0(right);
 									} catch (error) {
 										failure = continued(failure, error);
 									}
 									try {
-										dropGlue1(left);
+										dropGlue0(left);
 									} catch (error2) {
 										failure = continued(failure, error2);
 									}
@@ -2640,12 +1995,12 @@ export function loops(): OptionType<number> {
 								if (!unwound) {
 									let failure!: unknown;
 									try {
-										dropGlue1(right);
+										dropGlue0(right);
 									} catch (error) {
 										failure = continued(failure, error);
 									}
 									try {
-										dropGlue1(left);
+										dropGlue0(left);
 									} catch (error2) {
 										failure = continued(failure, error2);
 									}
@@ -2660,10 +2015,10 @@ export function loops(): OptionType<number> {
 						unwinding(thrown2, () => {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
 								if (!moved2) {
-									dropGlue1(item2[1]);
+									dropGlue0(item2[1]);
 								}
 							}
 						});
@@ -2672,10 +2027,10 @@ export function loops(): OptionType<number> {
 						if (!unwound2) {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
 								if (!moved2) {
-									dropGlue1(item2[1]);
+									dropGlue0(item2[1]);
 								}
 							}
 						}
@@ -2686,14 +2041,14 @@ export function loops(): OptionType<number> {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			}
 		}
@@ -2735,12 +2090,12 @@ export function loops(): OptionType<number> {
 							} catch (thrown4) {
 								unwound4 = true;
 								unwinding(thrown4, () => {
-									dropGlue1(left2);
+									dropGlue0(left2);
 								});
 								throw thrown4;
 							} finally {
 								if (!unwound4) {
-									dropGlue1(left2);
+									dropGlue0(left2);
 								}
 							}
 						}
@@ -2749,9 +2104,9 @@ export function loops(): OptionType<number> {
 						unwinding(thrown5, () => {
 							{
 								if (!moved3) {
-									dropGlue1(item4[0]);
+									dropGlue0(item4[0]);
 								}
-								dropGlue1(item4[1]);
+								dropGlue0(item4[1]);
 							}
 						});
 						throw thrown5;
@@ -2759,9 +2114,9 @@ export function loops(): OptionType<number> {
 						if (!unwound5) {
 							{
 								if (!moved3) {
-									dropGlue1(item4[0]);
+									dropGlue0(item4[0]);
 								}
-								dropGlue1(item4[1]);
+								dropGlue0(item4[1]);
 							}
 						}
 					}
@@ -2771,44 +2126,19 @@ export function loops(): OptionType<number> {
 			unwound6 = true;
 			unwinding(thrown6, () => {
 				Vec.dropEach(items2.slice(taken2), (rest2) => {
-					dropGlue2(rest2);
+					dropGlue1(rest2);
 				});
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
 				Vec.dropEach(items2.slice(taken2), (rest2) => {
-					dropGlue2(rest2);
+					dropGlue1(rest2);
 				});
 			}
 		}
 	}
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Tick = { 0: 50 } satisfies Tick;
-	let s!: Tick;
-	let live = true;
-	{
-		let unwound7 = false;
-		try {
-			s = { 0: 51 } satisfies Tick;
-			live = false;
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown7;
-		} finally {
-			if (!unwound7) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	nothingBound(Vec.made([held, s] satisfies Tick[], {
+	nothingBound(Vec.made([{ 0: 50 } satisfies Tick, { 0: 51 } satisfies Tick] satisfies Tick[], {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2818,48 +2148,48 @@ export function loops(): OptionType<number> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const held2: Pair = pair("for left one", "for right one");
-	let s3!: Pair;
-	let live2 = true;
+	const held: Pair = pair("for left one", "for right one");
+	let s!: Pair;
+	let live = true;
 	{
-		let unwound8 = false;
+		let unwound7 = false;
 		try {
-			s3 = pair("for left two", "for right two");
-			live2 = false;
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
-				if (live2) {
-					dropGlue3(held2);
+			s = pair("for left two", "for right two");
+			live = false;
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					dropGlue3(held);
 				}
 			});
-			throw thrown8;
+			throw thrown7;
 		} finally {
-			if (!unwound8) {
-				if (live2) {
-					dropGlue3(held2);
+			if (!unwound7) {
+				if (live) {
+					dropGlue3(held);
 				}
 			}
 		}
 	}
-	const items3: Pair[] = [held2, s3] satisfies Pair[];
+	const items3: Pair[] = [held, s] satisfies Pair[];
 	let taken3 = 0;
 	{
-		let unwound11 = false;
+		let unwound10 = false;
 		try {
 			loop3: for (const item5 of items3) {
 				taken3 = taken3 + 1;
 				const item6: Pair = item5;
 				let moved4 = false;
 				{
-					let unwound10 = false;
+					let unwound9 = false;
 					try {
 						moved4 = true;
 						let left3!: Loud;
 						const patternValue3 = item6;
 						true && (left3 = patternValue3.left, true);
 						{
-							let unwound9 = false;
+							let unwound8 = false;
 							try {
 								let v4!: Arguments;
 								const args7: [string] = [left3[0]] satisfies [string];
@@ -2876,51 +2206,51 @@ export function loops(): OptionType<number> {
 									debugHex: null
 								}]);
 								print(v4);
-							} catch (thrown9) {
-								unwound9 = true;
-								unwinding(thrown9, () => {
-									dropGlue0(left3);
+							} catch (thrown8) {
+								unwound8 = true;
+								unwinding(thrown8, () => {
+									dropGlue2(left3);
 								});
-								throw thrown9;
+								throw thrown8;
 							} finally {
-								if (!unwound9) {
-									dropGlue0(left3);
+								if (!unwound8) {
+									dropGlue2(left3);
 								}
 							}
 						}
-					} catch (thrown10) {
-						unwound10 = true;
-						unwinding(thrown10, () => {
+					} catch (thrown9) {
+						unwound9 = true;
+						unwinding(thrown9, () => {
 							{
 								if (!moved4) {
-									dropGlue0(item6.left);
+									dropGlue2(item6.left);
 								}
-								dropGlue0(item6.right);
+								dropGlue2(item6.right);
 							}
 						});
-						throw thrown10;
+						throw thrown9;
 					} finally {
-						if (!unwound10) {
+						if (!unwound9) {
 							{
 								if (!moved4) {
-									dropGlue0(item6.left);
+									dropGlue2(item6.left);
 								}
-								dropGlue0(item6.right);
+								dropGlue2(item6.right);
 							}
 						}
 					}
 				}
 			}
-		} catch (thrown11) {
-			unwound11 = true;
-			unwinding(thrown11, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				Vec.dropEach(items3.slice(taken3), (rest3) => {
 					dropGlue3(rest3);
 				});
 			});
-			throw thrown11;
+			throw thrown10;
 		} finally {
-			if (!unwound11) {
+			if (!unwound10) {
 				Vec.dropEach(items3.slice(taken3), (rest3) => {
 					dropGlue3(rest3);
 				});
@@ -2937,14 +2267,14 @@ export function loops(): OptionType<number> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies Tick[];
-	let live3 = true;
+	let live2 = true;
 	{
-		let unwound40 = false;
+		let unwound38 = false;
 		try {
 			const items4: [Tick, Tick][] = ticked(60);
 			let taken4 = 0;
 			{
-				let unwound14 = false;
+				let unwound13 = false;
 				try {
 					loop4: for (const item7 of items4) {
 						taken4 = taken4 + 1;
@@ -2952,21 +2282,21 @@ export function loops(): OptionType<number> {
 						let moved5 = false;
 						let moved6 = false;
 						{
-							let unwound13 = false;
+							let unwound12 = false;
 							try {
 								moved5 = true;
 								moved6 = true;
 								let left4!: Tick;
 								let right2!: Tick;
-								let live4 = false;
+								let live3 = false;
 								const patternValue4 = item8;
-								true && (left4 = patternValue4[0], true) && (right2 = patternValue4[1], live4 = true, true);
+								true && (left4 = patternValue4[0], true) && (right2 = patternValue4[1], live3 = true, true);
 								{
-									let unwound12 = false;
+									let unwound11 = false;
 									try {
-										const s4: Tick[] = kept2;
-										live4 = false;
-										Vec.push(s4, right2);
+										const s2: Tick[] = kept2;
+										live3 = false;
+										Vec.push(s2, right2);
 										let v5!: Arguments;
 										const args9: [number] = [left4[0]] satisfies [number];
 										const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
@@ -2982,19 +2312,19 @@ export function loops(): OptionType<number> {
 											debugHex: null
 										}]);
 										print(v5);
-									} catch (thrown12) {
-										unwound12 = true;
-										unwinding(thrown12, () => {
+									} catch (thrown11) {
+										unwound11 = true;
+										unwinding(thrown11, () => {
 											let failure2!: unknown;
 											try {
-												if (live4) {
-													dropGlue1(right2);
+												if (live3) {
+													dropGlue0(right2);
 												}
 											} catch (error3) {
 												failure2 = continued(failure2, error3);
 											}
 											try {
-												dropGlue1(left4);
+												dropGlue0(left4);
 											} catch (error4) {
 												failure2 = continued(failure2, error4);
 											}
@@ -3002,19 +2332,19 @@ export function loops(): OptionType<number> {
 												throw continueUnwinding(failure2);
 											}
 										});
-										throw thrown12;
+										throw thrown11;
 									} finally {
-										if (!unwound12) {
+										if (!unwound11) {
 											let failure2!: unknown;
 											try {
-												if (live4) {
-													dropGlue1(right2);
+												if (live3) {
+													dropGlue0(right2);
 												}
 											} catch (error3) {
 												failure2 = continued(failure2, error3);
 											}
 											try {
-												dropGlue1(left4);
+												dropGlue0(left4);
 											} catch (error4) {
 												failure2 = continued(failure2, error4);
 											}
@@ -3024,62 +2354,62 @@ export function loops(): OptionType<number> {
 										}
 									}
 								}
-							} catch (thrown13) {
-								unwound13 = true;
-								unwinding(thrown13, () => {
+							} catch (thrown12) {
+								unwound12 = true;
+								unwinding(thrown12, () => {
 									{
 										if (!moved5) {
-											dropGlue1(item8[0]);
+											dropGlue0(item8[0]);
 										}
 										if (!moved6) {
-											dropGlue1(item8[1]);
+											dropGlue0(item8[1]);
 										}
 									}
 								});
-								throw thrown13;
+								throw thrown12;
 							} finally {
-								if (!unwound13) {
+								if (!unwound12) {
 									{
 										if (!moved5) {
-											dropGlue1(item8[0]);
+											dropGlue0(item8[0]);
 										}
 										if (!moved6) {
-											dropGlue1(item8[1]);
+											dropGlue0(item8[1]);
 										}
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						Vec.dropEach(items4.slice(taken4), (rest4) => {
-							dropGlue2(rest4);
+							dropGlue1(rest4);
 						});
 					});
-					throw thrown14;
+					throw thrown13;
 				} finally {
-					if (!unwound14) {
+					if (!unwound13) {
 						Vec.dropEach(items4.slice(taken4), (rest4) => {
-							dropGlue2(rest4);
+							dropGlue1(rest4);
 						});
 					}
 				}
 			}
-			live3 = false;
+			live2 = false;
 			dropGlue14(kept2);
 			const items5: [Tick, Tick][] = ticked(70);
 			let taken5 = 0;
 			{
-				let unwound17 = false;
+				let unwound16 = false;
 				try {
 					loop5: for (const item9 of items5) {
 						taken5 = taken5 + 1;
 						const item10: [Tick, Tick] = item9;
 						let moved7 = false;
 						{
-							let unwound16 = false;
+							let unwound15 = false;
 							try {
 								moved7 = true;
 								let left5!: Tick;
@@ -3087,7 +2417,7 @@ export function loops(): OptionType<number> {
 								const patternValue5 = item10;
 								true && (left5 = patternValue5[0], true) && (right3 = patternValue5[1], true);
 								{
-									let unwound15 = false;
+									let unwound14 = false;
 									try {
 										let v6!: Arguments;
 										const args11: [number, number] = [left5[0], right3[0]] satisfies [number, number];
@@ -3118,53 +2448,53 @@ export function loops(): OptionType<number> {
 											debugHex: null
 										}]);
 										print(v6);
-									} catch (thrown15) {
-										unwound15 = true;
-										unwinding(thrown15, () => {
-											dropGlue1(right3);
+									} catch (thrown14) {
+										unwound14 = true;
+										unwinding(thrown14, () => {
+											dropGlue0(right3);
 										});
-										throw thrown15;
+										throw thrown14;
 									} finally {
-										if (!unwound15) {
-											dropGlue1(right3);
+										if (!unwound14) {
+											dropGlue0(right3);
 										}
 									}
 								}
-							} catch (thrown16) {
-								unwound16 = true;
-								unwinding(thrown16, () => {
+							} catch (thrown15) {
+								unwound15 = true;
+								unwinding(thrown15, () => {
 									{
-										dropGlue1(item10[0]);
+										dropGlue0(item10[0]);
 										if (!moved7) {
-											dropGlue1(item10[1]);
+											dropGlue0(item10[1]);
 										}
 									}
 								});
-								throw thrown16;
+								throw thrown15;
 							} finally {
-								if (!unwound16) {
+								if (!unwound15) {
 									{
-										dropGlue1(item10[0]);
+										dropGlue0(item10[0]);
 										if (!moved7) {
-											dropGlue1(item10[1]);
+											dropGlue0(item10[1]);
 										}
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown17) {
-					unwound17 = true;
-					unwinding(thrown17, () => {
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
 						Vec.dropEach(items5.slice(taken5), (rest5) => {
-							dropGlue2(rest5);
+							dropGlue1(rest5);
 						});
 					});
-					throw thrown17;
+					throw thrown16;
 				} finally {
-					if (!unwound17) {
+					if (!unwound16) {
 						Vec.dropEach(items5.slice(taken5), (rest5) => {
-							dropGlue2(rest5);
+							dropGlue1(rest5);
 						});
 					}
 				}
@@ -3172,21 +2502,21 @@ export function loops(): OptionType<number> {
 			const items6: [Tick, Tick][] = ticked(80);
 			let taken6 = 0;
 			{
-				let unwound20 = false;
+				let unwound19 = false;
 				try {
 					loop6: for (const item11 of items6) {
 						taken6 = taken6 + 1;
 						const item12: [Tick, Tick] = item11;
 						let moved8 = false;
 						{
-							let unwound19 = false;
+							let unwound18 = false;
 							try {
 								moved8 = true;
 								let left6!: Tick;
 								const patternValue6 = item12;
 								true && true && (left6 = patternValue6[0], true) && true && true && true;
 								{
-									let unwound18 = false;
+									let unwound17 = false;
 									try {
 										let v7!: Arguments;
 										const args13: [number] = [left6[0]] satisfies [number];
@@ -3203,53 +2533,53 @@ export function loops(): OptionType<number> {
 											debugHex: null
 										}]);
 										print(v7);
-									} catch (thrown18) {
-										unwound18 = true;
-										unwinding(thrown18, () => {
-											dropGlue1(left6);
+									} catch (thrown17) {
+										unwound17 = true;
+										unwinding(thrown17, () => {
+											dropGlue0(left6);
 										});
-										throw thrown18;
+										throw thrown17;
 									} finally {
-										if (!unwound18) {
-											dropGlue1(left6);
+										if (!unwound17) {
+											dropGlue0(left6);
 										}
 									}
 								}
-							} catch (thrown19) {
-								unwound19 = true;
-								unwinding(thrown19, () => {
+							} catch (thrown18) {
+								unwound18 = true;
+								unwinding(thrown18, () => {
 									{
 										if (!moved8) {
-											dropGlue1(item12[0]);
+											dropGlue0(item12[0]);
 										}
-										dropGlue1(item12[1]);
+										dropGlue0(item12[1]);
 									}
 								});
-								throw thrown19;
+								throw thrown18;
 							} finally {
-								if (!unwound19) {
+								if (!unwound18) {
 									{
 										if (!moved8) {
-											dropGlue1(item12[0]);
+											dropGlue0(item12[0]);
 										}
-										dropGlue1(item12[1]);
+										dropGlue0(item12[1]);
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown20) {
-					unwound20 = true;
-					unwinding(thrown20, () => {
+				} catch (thrown19) {
+					unwound19 = true;
+					unwinding(thrown19, () => {
 						Vec.dropEach(items6.slice(taken6), (rest6) => {
-							dropGlue2(rest6);
+							dropGlue1(rest6);
 						});
 					});
-					throw thrown20;
+					throw thrown19;
 				} finally {
-					if (!unwound20) {
+					if (!unwound19) {
 						Vec.dropEach(items6.slice(taken6), (rest6) => {
-							dropGlue2(rest6);
+							dropGlue1(rest6);
 						});
 					}
 				}
@@ -3257,21 +2587,21 @@ export function loops(): OptionType<number> {
 			const items7: [Tick, Tick][] = ticked(90);
 			let taken7 = 0;
 			{
-				let unwound23 = false;
+				let unwound22 = false;
 				try {
 					loop7: for (const item13 of items7) {
 						taken7 = taken7 + 1;
 						const item14: [Tick, Tick] = item13;
-						let live5 = true;
+						let live4 = true;
 						{
-							let unwound22 = false;
+							let unwound21 = false;
 							try {
-								live5 = false;
+								live4 = false;
 								let whole!: [Tick, Tick];
 								const patternValue7 = item14;
 								true && (whole = patternValue7, true) && true && true && true;
 								{
-									let unwound21 = false;
+									let unwound20 = false;
 									try {
 										let v8!: Arguments;
 										const args15: [number, number] = [whole[0][0], whole[1][0]] satisfies [number, number];
@@ -3302,47 +2632,47 @@ export function loops(): OptionType<number> {
 											debugHex: null
 										}]);
 										print(v8);
-									} catch (thrown21) {
-										unwound21 = true;
-										unwinding(thrown21, () => {
-											dropGlue2(whole);
+									} catch (thrown20) {
+										unwound20 = true;
+										unwinding(thrown20, () => {
+											dropGlue1(whole);
 										});
-										throw thrown21;
+										throw thrown20;
 									} finally {
-										if (!unwound21) {
-											dropGlue2(whole);
+										if (!unwound20) {
+											dropGlue1(whole);
 										}
 									}
 								}
-							} catch (thrown22) {
-								unwound22 = true;
-								unwinding(thrown22, () => {
-									if (live5) {
-										dropGlue2(item14);
+							} catch (thrown21) {
+								unwound21 = true;
+								unwinding(thrown21, () => {
+									if (live4) {
+										dropGlue1(item14);
 									}
 								});
-								throw thrown22;
+								throw thrown21;
 							} finally {
-								if (!unwound22) {
-									if (live5) {
-										dropGlue2(item14);
+								if (!unwound21) {
+									if (live4) {
+										dropGlue1(item14);
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown23) {
-					unwound23 = true;
-					unwinding(thrown23, () => {
+				} catch (thrown22) {
+					unwound22 = true;
+					unwinding(thrown22, () => {
 						Vec.dropEach(items7.slice(taken7), (rest7) => {
-							dropGlue2(rest7);
+							dropGlue1(rest7);
 						});
 					});
-					throw thrown23;
+					throw thrown22;
 				} finally {
-					if (!unwound23) {
+					if (!unwound22) {
 						Vec.dropEach(items7.slice(taken7), (rest7) => {
-							dropGlue2(rest7);
+							dropGlue1(rest7);
 						});
 					}
 				}
@@ -3350,7 +2680,7 @@ export function loops(): OptionType<number> {
 			const items8: [Tick, Tick][] = ticked(100);
 			let taken8 = 0;
 			{
-				let unwound26 = false;
+				let unwound25 = false;
 				try {
 					loop8: for (const item15 of items8) {
 						taken8 = taken8 + 1;
@@ -3358,7 +2688,7 @@ export function loops(): OptionType<number> {
 						let moved9 = false;
 						let moved10 = false;
 						{
-							let unwound25 = false;
+							let unwound24 = false;
 							try {
 								moved9 = true;
 								moved10 = true;
@@ -3367,7 +2697,7 @@ export function loops(): OptionType<number> {
 								const patternValue8 = item16;
 								true && (left7 = patternValue8[0], true) && (right4 = patternValue8[1], true);
 								{
-									let unwound24 = false;
+									let unwound23 = false;
 									try {
 										if (left7[0] === 102) {
 											continue loop8;
@@ -3401,17 +2731,17 @@ export function loops(): OptionType<number> {
 											debugHex: null
 										}]);
 										print(v9);
-									} catch (thrown24) {
-										unwound24 = true;
-										unwinding(thrown24, () => {
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
 											let failure3!: unknown;
 											try {
-												dropGlue1(right4);
+												dropGlue0(right4);
 											} catch (error5) {
 												failure3 = continued(failure3, error5);
 											}
 											try {
-												dropGlue1(left7);
+												dropGlue0(left7);
 											} catch (error6) {
 												failure3 = continued(failure3, error6);
 											}
@@ -3419,17 +2749,17 @@ export function loops(): OptionType<number> {
 												throw continueUnwinding(failure3);
 											}
 										});
-										throw thrown24;
+										throw thrown23;
 									} finally {
-										if (!unwound24) {
+										if (!unwound23) {
 											let failure3!: unknown;
 											try {
-												dropGlue1(right4);
+												dropGlue0(right4);
 											} catch (error5) {
 												failure3 = continued(failure3, error5);
 											}
 											try {
-												dropGlue1(left7);
+												dropGlue0(left7);
 											} catch (error6) {
 												failure3 = continued(failure3, error6);
 											}
@@ -3439,45 +2769,45 @@ export function loops(): OptionType<number> {
 										}
 									}
 								}
-							} catch (thrown25) {
-								unwound25 = true;
-								unwinding(thrown25, () => {
+							} catch (thrown24) {
+								unwound24 = true;
+								unwinding(thrown24, () => {
 									{
 										if (!moved9) {
-											dropGlue1(item16[0]);
+											dropGlue0(item16[0]);
 										}
 										if (!moved10) {
-											dropGlue1(item16[1]);
+											dropGlue0(item16[1]);
 										}
 									}
 								});
-								throw thrown25;
+								throw thrown24;
 							} finally {
-								if (!unwound25) {
+								if (!unwound24) {
 									{
 										if (!moved9) {
-											dropGlue1(item16[0]);
+											dropGlue0(item16[0]);
 										}
 										if (!moved10) {
-											dropGlue1(item16[1]);
+											dropGlue0(item16[1]);
 										}
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown26) {
-					unwound26 = true;
-					unwinding(thrown26, () => {
+				} catch (thrown25) {
+					unwound25 = true;
+					unwinding(thrown25, () => {
 						Vec.dropEach(items8.slice(taken8), (rest8) => {
-							dropGlue2(rest8);
+							dropGlue1(rest8);
 						});
 					});
-					throw thrown26;
+					throw thrown25;
 				} finally {
-					if (!unwound26) {
+					if (!unwound25) {
 						Vec.dropEach(items8.slice(taken8), (rest8) => {
-							dropGlue2(rest8);
+							dropGlue1(rest8);
 						});
 					}
 				}
@@ -3485,40 +2815,40 @@ export function loops(): OptionType<number> {
 			const items10: [Tick, Tick][] = ticked(110);
 			let taken10 = 0;
 			{
-				let unwound32 = false;
+				let unwound31 = false;
 				try {
 					loop9: for (const item17 of items10) {
 						taken10 = taken10 + 1;
 						const item18: [Tick, Tick] = item17;
 						let moved11 = false;
 						{
-							let unwound31 = false;
+							let unwound30 = false;
 							try {
 								moved11 = true;
 								let left8!: Tick;
 								const patternValue9 = item18;
 								true && (left8 = patternValue9[0], true) && true;
 								{
-									let unwound30 = false;
+									let unwound29 = false;
 									try {
 										const items9: [Tick, Tick][] = ticked(U8.add(left8[0], 10, panicSite4));
 										let taken9 = 0;
 										{
-											let unwound29 = false;
+											let unwound28 = false;
 											try {
 												loop10: for (const item19 of items9) {
 													taken9 = taken9 + 1;
 													const item20: [Tick, Tick] = item19;
 													let moved12 = false;
 													{
-														let unwound28 = false;
+														let unwound27 = false;
 														try {
 															moved12 = true;
 															let inner!: Tick;
 															const patternValue10 = item20;
 															true && (inner = patternValue10[0], true) && true;
 															{
-																let unwound27 = false;
+																let unwound26 = false;
 																try {
 																	if (inner[0] === 124) {
 																		let v10!: Arguments;
@@ -3538,188 +2868,162 @@ export function loops(): OptionType<number> {
 																		print(v10);
 																		break loop9;
 																	}
-																} catch (thrown27) {
-																	unwound27 = true;
-																	unwinding(thrown27, () => {
-																		dropGlue1(inner);
+																} catch (thrown26) {
+																	unwound26 = true;
+																	unwinding(thrown26, () => {
+																		dropGlue0(inner);
 																	});
-																	throw thrown27;
+																	throw thrown26;
 																} finally {
-																	if (!unwound27) {
-																		dropGlue1(inner);
+																	if (!unwound26) {
+																		dropGlue0(inner);
 																	}
 																}
 															}
-														} catch (thrown28) {
-															unwound28 = true;
-															unwinding(thrown28, () => {
+														} catch (thrown27) {
+															unwound27 = true;
+															unwinding(thrown27, () => {
 																{
 																	if (!moved12) {
-																		dropGlue1(item20[0]);
+																		dropGlue0(item20[0]);
 																	}
-																	dropGlue1(item20[1]);
+																	dropGlue0(item20[1]);
 																}
 															});
-															throw thrown28;
+															throw thrown27;
 														} finally {
-															if (!unwound28) {
+															if (!unwound27) {
 																{
 																	if (!moved12) {
-																		dropGlue1(item20[0]);
+																		dropGlue0(item20[0]);
 																	}
-																	dropGlue1(item20[1]);
+																	dropGlue0(item20[1]);
 																}
 															}
 														}
 													}
 												}
-											} catch (thrown29) {
-												unwound29 = true;
-												unwinding(thrown29, () => {
+											} catch (thrown28) {
+												unwound28 = true;
+												unwinding(thrown28, () => {
 													Vec.dropEach(items9.slice(taken9), (rest9) => {
-														dropGlue2(rest9);
+														dropGlue1(rest9);
 													});
 												});
-												throw thrown29;
+												throw thrown28;
 											} finally {
-												if (!unwound29) {
+												if (!unwound28) {
 													Vec.dropEach(items9.slice(taken9), (rest9) => {
-														dropGlue2(rest9);
+														dropGlue1(rest9);
 													});
 												}
 											}
 										}
-									} catch (thrown30) {
-										unwound30 = true;
-										unwinding(thrown30, () => {
-											dropGlue1(left8);
+									} catch (thrown29) {
+										unwound29 = true;
+										unwinding(thrown29, () => {
+											dropGlue0(left8);
 										});
-										throw thrown30;
+										throw thrown29;
 									} finally {
-										if (!unwound30) {
-											dropGlue1(left8);
+										if (!unwound29) {
+											dropGlue0(left8);
 										}
 									}
 								}
-							} catch (thrown31) {
-								unwound31 = true;
-								unwinding(thrown31, () => {
+							} catch (thrown30) {
+								unwound30 = true;
+								unwinding(thrown30, () => {
 									{
 										if (!moved11) {
-											dropGlue1(item18[0]);
+											dropGlue0(item18[0]);
 										}
-										dropGlue1(item18[1]);
+										dropGlue0(item18[1]);
 									}
 								});
-								throw thrown31;
+								throw thrown30;
 							} finally {
-								if (!unwound31) {
+								if (!unwound30) {
 									{
 										if (!moved11) {
-											dropGlue1(item18[0]);
+											dropGlue0(item18[0]);
 										}
-										dropGlue1(item18[1]);
+										dropGlue0(item18[1]);
 									}
 								}
 							}
 						}
 					}
-				} catch (thrown32) {
-					unwound32 = true;
-					unwinding(thrown32, () => {
+				} catch (thrown31) {
+					unwound31 = true;
+					unwinding(thrown31, () => {
 						Vec.dropEach(items10.slice(taken10), (rest10) => {
-							dropGlue2(rest10);
+							dropGlue1(rest10);
 						});
 					});
-					throw thrown32;
+					throw thrown31;
 				} finally {
-					if (!unwound32) {
+					if (!unwound31) {
 						Vec.dropEach(items10.slice(taken10), (rest10) => {
-							dropGlue2(rest10);
+							dropGlue1(rest10);
 						});
 					}
 				}
 			}
-			const held3: ArrayIter<[Tick, Tick]> = Vec.intoIter<[Tick, Tick]>(ticked(130), dropGlue2);
-			let s5!: {
-				"call"(arg0: [Tick, Tick], caller0?: LocationType, traitCaller?: LocationType): Tick;
-			}["call"];
-			let live7 = true;
-			{
-				let unwound35 = false;
-				try {
-					s5 = (parameter: [Tick, Tick]): Tick => {
-						let moved13 = false;
-						moved13 = true;
-						let left9!: Tick;
-						let live6 = false;
-						const patternValue11 = parameter;
-						true && (left9 = patternValue11[0], live6 = true, true) && true;
+			const lefts: Tick[] = Iter.collectVec(Iter.map(Vec.intoIter<[Tick, Tick]>(ticked(130), dropGlue1), (parameter: [Tick, Tick]): Tick => {
+				let moved13 = false;
+				moved13 = true;
+				let left9!: Tick;
+				let live5 = false;
+				const patternValue11 = parameter;
+				true && (left9 = patternValue11[0], live5 = true, true) && true;
+				{
+					let unwound33 = false;
+					try {
 						{
-							let unwound34 = false;
+							let unwound32 = false;
 							try {
-								{
-									let unwound33 = false;
-									try {
-										live6 = false;
-										return left9;
-									} catch (thrown33) {
-										unwound33 = true;
-										unwinding(thrown33, () => {
-											if (live6) {
-												dropGlue1(left9);
-											}
-										});
-										throw thrown33;
-									} finally {
-										if (!unwound33) {
-											if (live6) {
-												dropGlue1(left9);
-											}
-										}
-									}
-								}
-							} catch (thrown34) {
-								unwound34 = true;
-								unwinding(thrown34, () => {
-									{
-										if (!moved13) {
-											dropGlue1(parameter[0]);
-										}
-										dropGlue1(parameter[1]);
+								live5 = false;
+								return left9;
+							} catch (thrown32) {
+								unwound32 = true;
+								unwinding(thrown32, () => {
+									if (live5) {
+										dropGlue0(left9);
 									}
 								});
-								throw thrown34;
+								throw thrown32;
 							} finally {
-								if (!unwound34) {
-									{
-										if (!moved13) {
-											dropGlue1(parameter[0]);
-										}
-										dropGlue1(parameter[1]);
+								if (!unwound32) {
+									if (live5) {
+										dropGlue0(left9);
 									}
 								}
 							}
 						}
-					};
-					live7 = false;
-				} catch (thrown35) {
-					unwound35 = true;
-					unwinding(thrown35, () => {
-						if (live7) {
-							Iter.drop(held3);
-						}
-					});
-					throw thrown35;
-				} finally {
-					if (!unwound35) {
-						if (live7) {
-							Iter.drop(held3);
+					} catch (thrown33) {
+						unwound33 = true;
+						unwinding(thrown33, () => {
+							{
+								if (!moved13) {
+									dropGlue0(parameter[0]);
+								}
+								dropGlue0(parameter[1]);
+							}
+						});
+						throw thrown33;
+					} finally {
+						if (!unwound33) {
+							{
+								if (!moved13) {
+									dropGlue0(parameter[0]);
+								}
+								dropGlue0(parameter[1]);
+							}
 						}
 					}
 				}
-			}
-			const lefts: Tick[] = Iter.collectVec(Iter.map(held3, s5), dropGlue1, {
+			}), dropGlue0, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -3729,113 +3033,113 @@ export function loops(): OptionType<number> {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			let live8 = true;
+			let live6 = true;
 			{
-				let unwound39 = false;
+				let unwound37 = false;
 				try {
-					live8 = false;
+					live6 = false;
 					dropGlue14(lefts);
 					const items11: [Tick, Tick][] = ticked(140);
 					let taken11 = 0;
 					{
-						let unwound38 = false;
+						let unwound36 = false;
 						try {
 							loop11: for (const item21 of items11) {
 								taken11 = taken11 + 1;
 								const item22: [Tick, Tick] = item21;
 								let moved14 = false;
 								{
-									let unwound37 = false;
+									let unwound35 = false;
 									try {
 										moved14 = true;
 										let left10!: Tick;
 										const patternValue12 = item22;
 										true && (left10 = patternValue12[0], true) && true;
 										{
-											let unwound36 = false;
+											let unwound34 = false;
 											try {
 												if (left10[0] === 142) {
 													return some(left10[0]);
 												}
-											} catch (thrown36) {
-												unwound36 = true;
-												unwinding(thrown36, () => {
-													dropGlue1(left10);
+											} catch (thrown34) {
+												unwound34 = true;
+												unwinding(thrown34, () => {
+													dropGlue0(left10);
 												});
-												throw thrown36;
+												throw thrown34;
 											} finally {
-												if (!unwound36) {
-													dropGlue1(left10);
+												if (!unwound34) {
+													dropGlue0(left10);
 												}
 											}
 										}
-									} catch (thrown37) {
-										unwound37 = true;
-										unwinding(thrown37, () => {
+									} catch (thrown35) {
+										unwound35 = true;
+										unwinding(thrown35, () => {
 											{
 												if (!moved14) {
-													dropGlue1(item22[0]);
+													dropGlue0(item22[0]);
 												}
-												dropGlue1(item22[1]);
+												dropGlue0(item22[1]);
 											}
 										});
-										throw thrown37;
+										throw thrown35;
 									} finally {
-										if (!unwound37) {
+										if (!unwound35) {
 											{
 												if (!moved14) {
-													dropGlue1(item22[0]);
+													dropGlue0(item22[0]);
 												}
-												dropGlue1(item22[1]);
+												dropGlue0(item22[1]);
 											}
 										}
 									}
 								}
 							}
-						} catch (thrown38) {
-							unwound38 = true;
-							unwinding(thrown38, () => {
+						} catch (thrown36) {
+							unwound36 = true;
+							unwinding(thrown36, () => {
 								Vec.dropEach(items11.slice(taken11), (rest11) => {
-									dropGlue2(rest11);
+									dropGlue1(rest11);
 								});
 							});
-							throw thrown38;
+							throw thrown36;
 						} finally {
-							if (!unwound38) {
+							if (!unwound36) {
 								Vec.dropEach(items11.slice(taken11), (rest11) => {
-									dropGlue2(rest11);
+									dropGlue1(rest11);
 								});
 							}
 						}
 					}
 					return null;
-				} catch (thrown39) {
-					unwound39 = true;
-					unwinding(thrown39, () => {
-						if (live8) {
+				} catch (thrown37) {
+					unwound37 = true;
+					unwinding(thrown37, () => {
+						if (live6) {
 							dropGlue14(lefts);
 						}
 					});
-					throw thrown39;
+					throw thrown37;
 				} finally {
-					if (!unwound39) {
-						if (live8) {
+					if (!unwound37) {
+						if (live6) {
 							dropGlue14(lefts);
 						}
 					}
 				}
 			}
-		} catch (thrown40) {
-			unwound40 = true;
-			unwinding(thrown40, () => {
-				if (live3) {
+		} catch (thrown38) {
+			unwound38 = true;
+			unwinding(thrown38, () => {
+				if (live2) {
 					dropGlue14(kept2);
 				}
 			});
-			throw thrown40;
+			throw thrown38;
 		} finally {
-			if (!unwound40) {
-				if (live3) {
+			if (!unwound38) {
+				if (live2) {
 					dropGlue14(kept2);
 				}
 			}
@@ -3863,12 +3167,12 @@ export function nothingBound(values: Tick[]): undefined {
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue1(_);
+									dropGlue0(_);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue1(_);
+									dropGlue0(_);
 								}
 							}
 						}
@@ -3877,14 +3181,14 @@ export function nothingBound(values: Tick[]): undefined {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						Vec.dropEach(items.slice(taken), (rest) => {
-							dropGlue1(rest);
+							dropGlue0(rest);
 						});
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						Vec.dropEach(items.slice(taken), (rest) => {
-							dropGlue1(rest);
+							dropGlue0(rest);
 						});
 					}
 				}
@@ -3971,12 +3275,12 @@ export function questioned(floor: number): OptionType<number> {
 								unwinding(thrown, () => {
 									let failure!: unknown;
 									try {
-										dropGlue1(right);
+										dropGlue0(right);
 									} catch (error) {
 										failure = continued(failure, error);
 									}
 									try {
-										dropGlue1(left);
+										dropGlue0(left);
 									} catch (error2) {
 										failure = continued(failure, error2);
 									}
@@ -3989,12 +3293,12 @@ export function questioned(floor: number): OptionType<number> {
 								if (!unwound) {
 									let failure!: unknown;
 									try {
-										dropGlue1(right);
+										dropGlue0(right);
 									} catch (error) {
 										failure = continued(failure, error);
 									}
 									try {
-										dropGlue1(left);
+										dropGlue0(left);
 									} catch (error2) {
 										failure = continued(failure, error2);
 									}
@@ -4009,10 +3313,10 @@ export function questioned(floor: number): OptionType<number> {
 						unwinding(thrown2, () => {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
 								if (!moved2) {
-									dropGlue1(item2[1]);
+									dropGlue0(item2[1]);
 								}
 							}
 						});
@@ -4021,10 +3325,10 @@ export function questioned(floor: number): OptionType<number> {
 						if (!unwound2) {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
 								if (!moved2) {
-									dropGlue1(item2[1]);
+									dropGlue0(item2[1]);
 								}
 							}
 						}
@@ -4035,14 +3339,14 @@ export function questioned(floor: number): OptionType<number> {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			}
 		}
@@ -4105,12 +3409,12 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 								} catch (thrown) {
 									unwound = true;
 									unwinding(thrown, () => {
-										dropGlue1(second);
+										dropGlue0(second);
 									});
 									throw thrown;
 								} finally {
 									if (!unwound) {
-										dropGlue1(second);
+										dropGlue0(second);
 									}
 								}
 							}
@@ -4118,9 +3422,9 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								{
-									dropGlue1(parameter2[0]);
+									dropGlue0(parameter2[0]);
 									if (!moved2) {
-										dropGlue1(parameter2[1]);
+										dropGlue0(parameter2[1]);
 									}
 								}
 							});
@@ -4128,9 +3432,9 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 						} finally {
 							if (!unwound2) {
 								{
-									dropGlue1(parameter2[0]);
+									dropGlue0(parameter2[0]);
 									if (!moved2) {
-										dropGlue1(parameter2[1]);
+										dropGlue0(parameter2[1]);
 									}
 								}
 							}
@@ -4139,12 +3443,12 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
-						dropGlue1(first);
+						dropGlue0(first);
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
-						dropGlue1(first);
+						dropGlue0(first);
 					}
 				}
 			}
@@ -4153,9 +3457,9 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 			unwinding(thrown4, () => {
 				{
 					if (!moved) {
-						dropGlue1(parameter[0]);
+						dropGlue0(parameter[0]);
 					}
-					dropGlue1(parameter[1]);
+					dropGlue0(parameter[1]);
 				}
 			});
 			throw thrown4;
@@ -4163,9 +3467,9 @@ export function parameters(parameter: [Tick, Tick], parameter2: [Tick, Tick]): u
 			if (!unwound4) {
 				{
 					if (!moved) {
-						dropGlue1(parameter[0]);
+						dropGlue0(parameter[0]);
 					}
-					dropGlue1(parameter[1]);
+					dropGlue0(parameter[1]);
 				}
 			}
 		}
@@ -4245,24 +3549,24 @@ export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefi
 								} catch (thrown) {
 									unwound = true;
 									unwinding(thrown, () => {
-										dropGlue0(last);
+										dropGlue2(last);
 									});
 									throw thrown;
 								} finally {
 									if (!unwound) {
-										dropGlue0(last);
+										dropGlue2(last);
 									}
 								}
 							}
 						} catch (thrown2) {
 							unwound2 = true;
 							unwinding(thrown2, () => {
-								dropGlue0(bound);
+								dropGlue2(bound);
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
-								dropGlue0(bound);
+								dropGlue2(bound);
 							}
 						}
 					}
@@ -4271,9 +3575,9 @@ export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefi
 					unwinding(thrown3, () => {
 						{
 							if (!moved) {
-								dropGlue0(parameter[0]);
+								dropGlue2(parameter[0]);
 							}
-							dropGlue0(parameter[1]);
+							dropGlue2(parameter[1]);
 						}
 					});
 					throw thrown3;
@@ -4281,9 +3585,9 @@ export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefi
 					if (!unwound3) {
 						{
 							if (!moved) {
-								dropGlue0(parameter[0]);
+								dropGlue2(parameter[0]);
 							}
-							dropGlue0(parameter[1]);
+							dropGlue2(parameter[1]);
 						}
 					}
 				}
@@ -4291,12 +3595,12 @@ export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefi
 		} catch (thrown4) {
 			unwound4 = true;
 			unwinding(thrown4, () => {
-				dropGlue0(first);
+				dropGlue2(first);
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
-				dropGlue0(first);
+				dropGlue2(first);
 			}
 		}
 	}
@@ -4351,12 +3655,12 @@ export function both(parameter: [Loud, Loud]): undefined {
 					unwinding(thrown, () => {
 						let failure!: unknown;
 						try {
-							dropGlue0(right);
+							dropGlue2(right);
 						} catch (error) {
 							failure = continued(failure, error);
 						}
 						try {
-							dropGlue0(left);
+							dropGlue2(left);
 						} catch (error2) {
 							failure = continued(failure, error2);
 						}
@@ -4369,12 +3673,12 @@ export function both(parameter: [Loud, Loud]): undefined {
 					if (!unwound) {
 						let failure!: unknown;
 						try {
-							dropGlue0(right);
+							dropGlue2(right);
 						} catch (error) {
 							failure = continued(failure, error);
 						}
 						try {
-							dropGlue0(left);
+							dropGlue2(left);
 						} catch (error2) {
 							failure = continued(failure, error2);
 						}
@@ -4389,10 +3693,10 @@ export function both(parameter: [Loud, Loud]): undefined {
 			unwinding(thrown2, () => {
 				{
 					if (!moved) {
-						dropGlue0(parameter[0]);
+						dropGlue2(parameter[0]);
 					}
 					if (!moved2) {
-						dropGlue0(parameter[1]);
+						dropGlue2(parameter[1]);
 					}
 				}
 			});
@@ -4401,10 +3705,10 @@ export function both(parameter: [Loud, Loud]): undefined {
 			if (!unwound2) {
 				{
 					if (!moved) {
-						dropGlue0(parameter[0]);
+						dropGlue2(parameter[0]);
 					}
 					if (!moved2) {
-						dropGlue0(parameter[1]);
+						dropGlue2(parameter[1]);
 					}
 				}
 			}
@@ -4430,14 +3734,14 @@ export function kept(parameter: [Loud, number]): Loud {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live) {
-							dropGlue0(value);
+							dropGlue2(value);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live) {
-							dropGlue0(value);
+							dropGlue2(value);
 						}
 					}
 				}
@@ -4446,14 +3750,14 @@ export function kept(parameter: [Loud, number]): Loud {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (!moved) {
-					dropGlue0(parameter[0]);
+					dropGlue2(parameter[0]);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (!moved) {
-					dropGlue0(parameter[0]);
+					dropGlue2(parameter[0]);
 				}
 			}
 		}
@@ -4507,24 +3811,24 @@ export function structParameter(parameter: Pair, after: Loud): string {
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {
-								dropGlue0(after);
+								dropGlue2(after);
 							});
 							throw thrown;
 						} finally {
 							if (!unwound) {
-								dropGlue0(after);
+								dropGlue2(after);
 							}
 						}
 					}
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
-						dropGlue0(left);
+						dropGlue2(left);
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
-						dropGlue0(left);
+						dropGlue2(left);
 					}
 				}
 			}
@@ -4533,9 +3837,9 @@ export function structParameter(parameter: Pair, after: Loud): string {
 			unwinding(thrown3, () => {
 				{
 					if (!moved) {
-						dropGlue0(parameter.left);
+						dropGlue2(parameter.left);
 					}
-					dropGlue0(parameter.right);
+					dropGlue2(parameter.right);
 				}
 			});
 			throw thrown3;
@@ -4543,9 +3847,9 @@ export function structParameter(parameter: Pair, after: Loud): string {
 			if (!unwound3) {
 				{
 					if (!moved) {
-						dropGlue0(parameter.left);
+						dropGlue2(parameter.left);
 					}
-					dropGlue0(parameter.right);
+					dropGlue2(parameter.right);
 				}
 			}
 		}
@@ -4626,24 +3930,24 @@ export const Tally = {
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue1(last);
+									dropGlue0(last);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue1(last);
+									dropGlue0(last);
 								}
 							}
 						}
 					} catch (thrown2) {
 						unwound2 = true;
 						unwinding(thrown2, () => {
-							dropGlue1(left);
+							dropGlue0(left);
 						});
 						throw thrown2;
 					} finally {
 						if (!unwound2) {
-							dropGlue1(left);
+							dropGlue0(left);
 						}
 					}
 				}
@@ -4652,9 +3956,9 @@ export const Tally = {
 				unwinding(thrown3, () => {
 					{
 						if (!moved) {
-							dropGlue1(parameter[0]);
+							dropGlue0(parameter[0]);
 						}
-						dropGlue1(parameter[1]);
+						dropGlue0(parameter[1]);
 					}
 				});
 				throw thrown3;
@@ -4662,9 +3966,9 @@ export const Tally = {
 				if (!unwound3) {
 					{
 						if (!moved) {
-							dropGlue1(parameter[0]);
+							dropGlue0(parameter[0]);
 						}
-						dropGlue1(parameter[1]);
+						dropGlue0(parameter[1]);
 					}
 				}
 			}
@@ -4726,12 +4030,12 @@ export const Tally = {
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
-											dropGlue1(second);
+											dropGlue0(second);
 										});
 										throw thrown;
 									} finally {
 										if (!unwound) {
-											dropGlue1(second);
+											dropGlue0(second);
 										}
 									}
 								}
@@ -4739,9 +4043,9 @@ export const Tally = {
 								unwound2 = true;
 								unwinding(thrown2, () => {
 									{
-										dropGlue1(parameter2[0]);
+										dropGlue0(parameter2[0]);
 										if (!moved2) {
-											dropGlue1(parameter2[1]);
+											dropGlue0(parameter2[1]);
 										}
 									}
 								});
@@ -4749,9 +4053,9 @@ export const Tally = {
 							} finally {
 								if (!unwound2) {
 									{
-										dropGlue1(parameter2[0]);
+										dropGlue0(parameter2[0]);
 										if (!moved2) {
-											dropGlue1(parameter2[1]);
+											dropGlue0(parameter2[1]);
 										}
 									}
 								}
@@ -4760,12 +4064,12 @@ export const Tally = {
 					} catch (thrown3) {
 						unwound3 = true;
 						unwinding(thrown3, () => {
-							dropGlue0(right);
+							dropGlue2(right);
 						});
 						throw thrown3;
 					} finally {
 						if (!unwound3) {
-							dropGlue0(right);
+							dropGlue2(right);
 						}
 					}
 				}
@@ -4773,9 +4077,9 @@ export const Tally = {
 				unwound4 = true;
 				unwinding(thrown4, () => {
 					{
-						dropGlue0(parameter.left);
+						dropGlue2(parameter.left);
 						if (!moved) {
-							dropGlue0(parameter.right);
+							dropGlue2(parameter.right);
 						}
 					}
 				});
@@ -4783,9 +4087,9 @@ export const Tally = {
 			} finally {
 				if (!unwound4) {
 					{
-						dropGlue0(parameter.left);
+						dropGlue2(parameter.left);
 						if (!moved) {
-							dropGlue0(parameter.right);
+							dropGlue2(parameter.right);
 						}
 					}
 				}
@@ -4796,141 +4100,69 @@ export const Tally = {
 export function main(): undefined {
 	fields(true);
 	fields(false);
-	const held3: OptionType<Loud> = some({ 0: "option" } satisfies Loud);
+	const held: OptionType<Loud> = some({ 0: "option" } satisfies Loud);
+	let s!: ResultType<Loud, Loud>;
+	let s2!: Slot;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = ok({ 0: "ok" } satisfies Loud);
+			s2 = ({
+				tag: "Full",
+				0: { 0: "slot zero" } satisfies Loud,
+				1: { 0: "slot one" } satisfies Loud
+			} satisfies Slot) as Slot;
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue8(held);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue8(held);
+				}
+			}
+		}
+	}
+	matches(held, s, s2);
+	const held2: OptionType<Loud> = null;
 	let s3!: ResultType<Loud, Loud>;
 	let s4!: Slot;
-	let live3 = true;
+	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held2: ResultType<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
-			let s2!: Slot;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					const held: Loud = { 0: "slot zero" } satisfies Loud;
-					let s!: Loud;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s = { 0: "slot one" } satisfies Loud;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					s2 = ({
-						tag: "Full",
-						0: held,
-						1: s
-					} satisfies Slot) as Slot;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue7(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue7(held2);
-						}
-					}
-				}
-			}
-			s3 = held2;
-			s4 = s2;
-			live3 = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live3) {
-					dropGlue8(held3);
+			s3 = err({ 0: "err" } satisfies Loud);
+			s4 = ({ tag: "Empty" } satisfies Slot) as Slot;
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue8(held2);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live3) {
-					dropGlue8(held3);
+			if (!unwound2) {
+				if (live2) {
+					dropGlue8(held2);
 				}
 			}
 		}
 	}
-	matches(held3, s3, s4);
-	const held5: OptionType<Loud> = null;
-	let s6!: ResultType<Loud, Loud>;
-	let s7!: Slot;
-	let live5 = true;
-	{
-		let unwound5 = false;
-		try {
-			const held4: ResultType<Loud, Loud> = err({ 0: "err" } satisfies Loud);
-			let s5!: Slot;
-			let live4 = true;
-			{
-				let unwound4 = false;
-				try {
-					s5 = ({ tag: "Empty" } satisfies Slot) as Slot;
-					live4 = false;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live4) {
-							dropGlue7(held4);
-						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
-						if (live4) {
-							dropGlue7(held4);
-						}
-					}
-				}
-			}
-			s6 = held4;
-			s7 = s5;
-			live5 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live5) {
-					dropGlue8(held5);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live5) {
-					dropGlue8(held5);
-				}
-			}
-		}
-	}
-	matches(held5, s6, s7);
+	matches(held2, s3, s4);
 	let inner!: Loud;
 	let patternValue: OptionType<Loud> = some({ 0: "if let" } satisfies Loud);
 	if (true && patternValue !== null && (inner = patternValue, true)) {
 		{
-			let unwound6 = false;
+			let unwound3 = false;
 			try {
 				let v!: Arguments;
 				const args: [string] = [inner[0]] satisfies [string];
@@ -4947,15 +4179,15 @@ export function main(): undefined {
 					debugHex: null
 				}]);
 				print(v);
-			} catch (thrown6) {
-				unwound6 = true;
-				unwinding(thrown6, () => {
-					dropGlue0(inner);
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					dropGlue2(inner);
 				});
-				throw thrown6;
+				throw thrown3;
 			} finally {
-				if (!unwound6) {
-					dropGlue0(inner);
+				if (!unwound3) {
+					dropGlue2(inner);
 				}
 			}
 		}
@@ -5005,182 +4237,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const held6: Tick = { 0: 0 } satisfies Tick;
-	let s8!: Tick;
-	let live6 = true;
-	{
-		let unwound7 = false;
-		try {
-			s8 = { 0: 1 } satisfies Tick;
-			live6 = false;
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
-				if (live6) {
-					dropGlue1(held6);
-				}
-			});
-			throw thrown7;
-		} finally {
-			if (!unwound7) {
-				if (live6) {
-					dropGlue1(held6);
-				}
-			}
-		}
-	}
-	const held8: [Tick, Tick] = [held6, s8] satisfies [Tick, Tick];
-	let s10!: [Tick, Tick];
-	let live8 = true;
-	{
-		let unwound9 = false;
-		try {
-			const held7: Tick = { 0: 2 } satisfies Tick;
-			let s9!: Tick;
-			let live7 = true;
-			{
-				let unwound8 = false;
-				try {
-					s9 = { 0: 3 } satisfies Tick;
-					live7 = false;
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
-						if (live7) {
-							dropGlue1(held7);
-						}
-					});
-					throw thrown8;
-				} finally {
-					if (!unwound8) {
-						if (live7) {
-							dropGlue1(held7);
-						}
-					}
-				}
-			}
-			s10 = [held7, s9] satisfies [Tick, Tick];
-			live8 = false;
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
-				if (live8) {
-					dropGlue2(held8);
-				}
-			});
-			throw thrown9;
-		} finally {
-			if (!unwound9) {
-				if (live8) {
-					dropGlue2(held8);
-				}
-			}
-		}
-	}
-	parameters(held8, s10);
-	const held11: Loud = { 0: "spread first" } satisfies Loud;
-	let s13!: [Loud, Loud];
-	let s14!: Loud;
-	let live11 = true;
-	{
-		let unwound12 = false;
-		try {
-			const held9: Loud = { 0: "spread bound" } satisfies Loud;
-			let s11!: Loud;
-			let live9 = true;
-			{
-				let unwound10 = false;
-				try {
-					s11 = { 0: "spread rest" } satisfies Loud;
-					live9 = false;
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
-						if (live9) {
-							dropGlue0(held9);
-						}
-					});
-					throw thrown10;
-				} finally {
-					if (!unwound10) {
-						if (live9) {
-							dropGlue0(held9);
-						}
-					}
-				}
-			}
-			const held10: [Loud, Loud] = [held9, s11] satisfies [Loud, Loud];
-			let s12!: Loud;
-			let live10 = true;
-			{
-				let unwound11 = false;
-				try {
-					s12 = { 0: "spread last" } satisfies Loud;
-					live10 = false;
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
-						if (live10) {
-							dropGlue15(held10);
-						}
-					});
-					throw thrown11;
-				} finally {
-					if (!unwound11) {
-						if (live10) {
-							dropGlue15(held10);
-						}
-					}
-				}
-			}
-			s13 = held10;
-			s14 = s12;
-			live11 = false;
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
-				if (live11) {
-					dropGlue0(held11);
-				}
-			});
-			throw thrown12;
-		} finally {
-			if (!unwound12) {
-				if (live11) {
-					dropGlue0(held11);
-				}
-			}
-		}
-	}
-	spread(held11, s13, s14);
-	const held12: Loud = { 0: "both left" } satisfies Loud;
-	let s15!: Loud;
-	let live12 = true;
-	{
-		let unwound13 = false;
-		try {
-			s15 = { 0: "both right" } satisfies Loud;
-			live12 = false;
-		} catch (thrown13) {
-			unwound13 = true;
-			unwinding(thrown13, () => {
-				if (live12) {
-					dropGlue0(held12);
-				}
-			});
-			throw thrown13;
-		} finally {
-			if (!unwound13) {
-				if (live12) {
-					dropGlue0(held12);
-				}
-			}
-		}
-	}
-	both([held12, s15] satisfies [Loud, Loud]);
+	parameters([{ 0: 0 } satisfies Tick, { 0: 1 } satisfies Tick] satisfies [Tick, Tick], [{ 0: 2 } satisfies Tick, { 0: 3 } satisfies Tick] satisfies [Tick, Tick]);
+	spread({ 0: "spread first" } satisfies Loud, [{ 0: "spread bound" } satisfies Loud, { 0: "spread rest" } satisfies Loud] satisfies [Loud, Loud], { 0: "spread last" } satisfies Loud);
+	both([{ 0: "both left" } satisfies Loud, { 0: "both right" } satisfies Loud] satisfies [Loud, Loud]);
 	let tmp!: Loud | undefined;
 	{
-		let unwound14 = false;
+		let unwound4 = false;
 		try {
 			let v4!: Arguments;
 			const t: Loud = kept([{ 0: "kept" } satisfies Loud, 7] satisfies [Loud, number]);
@@ -5199,48 +4261,23 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-		} catch (thrown14) {
-			unwound14 = true;
-			unwinding(thrown14, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue2(tmp);
 				}
 			});
-			throw thrown14;
+			throw thrown4;
 		} finally {
-			if (!unwound14) {
+			if (!unwound4) {
 				if (tmp !== void 0) {
-					dropGlue0(tmp);
+					dropGlue2(tmp);
 				}
 			}
 		}
 	}
-	const s17: unknown = Vec.new() satisfies unknown;
-	const held13: Tick = { 0: 170 } satisfies Tick;
-	let s16!: Tick;
-	let live13 = true;
-	{
-		let unwound15 = false;
-		try {
-			s16 = { 0: 171 } satisfies Tick;
-			live13 = false;
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
-				if (live13) {
-					dropGlue1(held13);
-				}
-			});
-			throw thrown15;
-		} finally {
-			if (!unwound15) {
-				if (live13) {
-					dropGlue1(held13);
-				}
-			}
-		}
-	}
-	const iterator: MapIter<[number, Tick], [number | bigint, Tick]> = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<Tick>(Vec.made([held13, s16] satisfies Tick[], {
+	const iterator: MapIter<[number, Tick], [number | bigint, Tick]> = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<Tick>(Vec.made([{ 0: 170 } satisfies Tick, { 0: 171 } satisfies Tick] satisfies Tick[], {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -5249,19 +4286,19 @@ export function main(): undefined {
 		name: "testground::kit::Tick",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), dropGlue1)), (crossed) => {
+	}), dropGlue0)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
 	});
 	{
-		let unwound18 = false;
+		let unwound7 = false;
 		try {
 			loop: for (const item of iterator) {
 				const item2: [number | bigint, Tick] = item;
 				let moved = false;
 				{
-					let unwound17 = false;
+					let unwound6 = false;
 					try {
 						moved = true;
 						let index!: number | bigint;
@@ -5269,7 +4306,7 @@ export function main(): undefined {
 						const patternValue2 = item2;
 						true && (index = patternValue2[0], true) && (item3 = patternValue2[1], true);
 						{
-							let unwound16 = false;
+							let unwound5 = false;
 							try {
 								if (index === 1) {
 									break loop;
@@ -5303,73 +4340,49 @@ export function main(): undefined {
 									debugHex: null
 								}]);
 								print(v5);
-							} catch (thrown16) {
-								unwound16 = true;
-								unwinding(thrown16, () => {
-									dropGlue1(item3);
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
+									dropGlue0(item3);
 								});
-								throw thrown16;
+								throw thrown5;
 							} finally {
-								if (!unwound16) {
-									dropGlue1(item3);
+								if (!unwound5) {
+									dropGlue0(item3);
 								}
 							}
 						}
-					} catch (thrown17) {
-						unwound17 = true;
-						unwinding(thrown17, () => {
+					} catch (thrown6) {
+						unwound6 = true;
+						unwinding(thrown6, () => {
 							if (!moved) {
-								dropGlue1(item2[1]);
+								dropGlue0(item2[1]);
 							}
 						});
-						throw thrown17;
+						throw thrown6;
 					} finally {
-						if (!unwound17) {
+						if (!unwound6) {
 							if (!moved) {
-								dropGlue1(item2[1]);
+								dropGlue0(item2[1]);
 							}
 						}
 					}
 				}
 			}
-		} catch (thrown18) {
-			unwound18 = true;
-			unwinding(thrown18, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				Iter.drop(iterator);
 			});
-			throw thrown18;
+			throw thrown7;
 		} finally {
-			if (!unwound18) {
+			if (!unwound7) {
 				Iter.drop(iterator);
 			}
 		}
 	}
 	let v6!: Arguments;
-	const held14: Pair = pair("parameter left", "parameter right");
-	let s18!: Loud;
-	let live14 = true;
-	{
-		let unwound19 = false;
-		try {
-			s18 = { 0: "after" } satisfies Loud;
-			live14 = false;
-		} catch (thrown19) {
-			unwound19 = true;
-			unwinding(thrown19, () => {
-				if (live14) {
-					dropGlue3(held14);
-				}
-			});
-			throw thrown19;
-		} finally {
-			if (!unwound19) {
-				if (live14) {
-					dropGlue3(held14);
-				}
-			}
-		}
-	}
-	const args11: [string] = [structParameter(held14, s18)] satisfies [string];
+	const args11: [string] = [structParameter(pair("parameter left", "parameter right"), { 0: "after" } satisfies Loud)] satisfies [string];
 	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["returned ", "\n"], args12, [{
 		arg: 0,
@@ -5392,13 +4405,13 @@ export function main(): undefined {
 		const patternValue3 = parameter;
 		true && (left = patternValue3[0], true) && true;
 		{
-			let unwound22 = false;
+			let unwound10 = false;
 			try {
 				{
-					let unwound21 = false;
+					let unwound9 = false;
 					try {
 						{
-							let unwound20 = false;
+							let unwound8 = false;
 							try {
 								let v7!: Arguments;
 								const args13: [number, number] = [left[0], last[0]] satisfies [number, number];
@@ -5430,154 +4443,56 @@ export function main(): undefined {
 								}]);
 								print(v7);
 								return;
-							} catch (thrown20) {
-								unwound20 = true;
-								unwinding(thrown20, () => {
-									dropGlue1(last);
+							} catch (thrown8) {
+								unwound8 = true;
+								unwinding(thrown8, () => {
+									dropGlue0(last);
 								});
-								throw thrown20;
+								throw thrown8;
 							} finally {
-								if (!unwound20) {
-									dropGlue1(last);
+								if (!unwound8) {
+									dropGlue0(last);
 								}
 							}
 						}
-					} catch (thrown21) {
-						unwound21 = true;
-						unwinding(thrown21, () => {
-							dropGlue1(left);
+					} catch (thrown9) {
+						unwound9 = true;
+						unwinding(thrown9, () => {
+							dropGlue0(left);
 						});
-						throw thrown21;
+						throw thrown9;
 					} finally {
-						if (!unwound21) {
-							dropGlue1(left);
+						if (!unwound9) {
+							dropGlue0(left);
 						}
 					}
 				}
-			} catch (thrown22) {
-				unwound22 = true;
-				unwinding(thrown22, () => {
+			} catch (thrown10) {
+				unwound10 = true;
+				unwinding(thrown10, () => {
 					{
 						if (!moved2) {
-							dropGlue1(parameter[0]);
+							dropGlue0(parameter[0]);
 						}
-						dropGlue1(parameter[1]);
+						dropGlue0(parameter[1]);
 					}
 				});
-				throw thrown22;
+				throw thrown10;
 			} finally {
-				if (!unwound22) {
+				if (!unwound10) {
 					{
 						if (!moved2) {
-							dropGlue1(parameter[0]);
+							dropGlue0(parameter[0]);
 						}
-						dropGlue1(parameter[1]);
+						dropGlue0(parameter[1]);
 					}
 				}
 			}
 		}
 	};
-	const held15: Tick = { 0: 160 } satisfies Tick;
-	let s19!: Tick;
-	let live15 = true;
-	{
-		let unwound23 = false;
-		try {
-			s19 = { 0: 161 } satisfies Tick;
-			live15 = false;
-		} catch (thrown23) {
-			unwound23 = true;
-			unwinding(thrown23, () => {
-				if (live15) {
-					dropGlue1(held15);
-				}
-			});
-			throw thrown23;
-		} finally {
-			if (!unwound23) {
-				if (live15) {
-					dropGlue1(held15);
-				}
-			}
-		}
-	}
-	const held16: [Tick, Tick] = [held15, s19] satisfies [Tick, Tick];
-	let s20!: Tick;
-	let live16 = true;
-	{
-		let unwound24 = false;
-		try {
-			s20 = { 0: 162 } satisfies Tick;
-			live16 = false;
-		} catch (thrown24) {
-			unwound24 = true;
-			unwinding(thrown24, () => {
-				if (live16) {
-					dropGlue2(held16);
-				}
-			});
-			throw thrown24;
-		} finally {
-			if (!unwound24) {
-				if (live16) {
-					dropGlue2(held16);
-				}
-			}
-		}
-	}
-	closure(held16, s20);
+	closure([{ 0: 160 } satisfies Tick, { 0: 161 } satisfies Tick] satisfies [Tick, Tick], { 0: 162 } satisfies Tick);
 	let v8!: Arguments;
-	const s22: Tally = { 0: 1 } satisfies Tally;
-	const held17: Tick = { 0: 163 } satisfies Tick;
-	let s21!: Tick;
-	let live17 = true;
-	{
-		let unwound25 = false;
-		try {
-			s21 = { 0: 164 } satisfies Tick;
-			live17 = false;
-		} catch (thrown25) {
-			unwound25 = true;
-			unwinding(thrown25, () => {
-				if (live17) {
-					dropGlue1(held17);
-				}
-			});
-			throw thrown25;
-		} finally {
-			if (!unwound25) {
-				if (live17) {
-					dropGlue1(held17);
-				}
-			}
-		}
-	}
-	const s23: Tally = s22;
-	const held18: [Tick, Tick] = [held17, s21] satisfies [Tick, Tick];
-	let s24!: Tick;
-	let live18 = true;
-	{
-		let unwound26 = false;
-		try {
-			s24 = { 0: 165 } satisfies Tick;
-			live18 = false;
-		} catch (thrown26) {
-			unwound26 = true;
-			unwinding(thrown26, () => {
-				if (live18) {
-					dropGlue2(held18);
-				}
-			});
-			throw thrown26;
-		} finally {
-			if (!unwound26) {
-				if (live18) {
-					dropGlue2(held18);
-				}
-			}
-		}
-	}
-	const args15: [number] = [Tally.method(s23, held18, s24)] satisfies [number];
+	const args15: [number] = [Tally.method({ 0: 1 } satisfies Tally, [{ 0: 163 } satisfies Tick, { 0: 164 } satisfies Tick] satisfies [Tick, Tick], { 0: 165 } satisfies Tick)] satisfies [number];
 	const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["returned ", "\n"], args16, [{
 		arg: 0,
@@ -5592,55 +4507,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const held20: Pair = pair("associated left", "associated right");
-	let s26!: [Tick, Tick];
-	let live20 = true;
-	{
-		let unwound28 = false;
-		try {
-			const held19: Tick = { 0: 166 } satisfies Tick;
-			let s25!: Tick;
-			let live19 = true;
-			{
-				let unwound27 = false;
-				try {
-					s25 = { 0: 167 } satisfies Tick;
-					live19 = false;
-				} catch (thrown27) {
-					unwound27 = true;
-					unwinding(thrown27, () => {
-						if (live19) {
-							dropGlue1(held19);
-						}
-					});
-					throw thrown27;
-				} finally {
-					if (!unwound27) {
-						if (live19) {
-							dropGlue1(held19);
-						}
-					}
-				}
-			}
-			s26 = [held19, s25] satisfies [Tick, Tick];
-			live20 = false;
-		} catch (thrown28) {
-			unwound28 = true;
-			unwinding(thrown28, () => {
-				if (live20) {
-					dropGlue3(held20);
-				}
-			});
-			throw thrown28;
-		} finally {
-			if (!unwound28) {
-				if (live20) {
-					dropGlue3(held20);
-				}
-			}
-		}
-	}
-	const args17: [string] = [Tally.associated(held20, s26)] satisfies [string];
+	const args17: [string] = [Tally.associated(pair("associated left", "associated right"), [{ 0: 166 } satisfies Tick, { 0: 167 } satisfies Tick] satisfies [Tick, Tick])] satisfies [string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["returned ", "\n"], args18, [{
 		arg: 0,
@@ -5674,9 +4541,9 @@ export function panicCaseAfterPartialMove(): undefined {
 			unwinding(thrown, () => {
 				if (live) {
 					if (!moved) {
-						dropGlue0(temporary.left);
+						dropGlue2(temporary.left);
 					}
-					dropGlue0(temporary.right);
+					dropGlue2(temporary.right);
 				}
 			});
 			throw thrown;
@@ -5684,9 +4551,9 @@ export function panicCaseAfterPartialMove(): undefined {
 			if (!unwound) {
 				if (live) {
 					if (!moved) {
-						dropGlue0(temporary.left);
+						dropGlue2(temporary.left);
 					}
-					dropGlue0(temporary.right);
+					dropGlue2(temporary.right);
 				}
 			}
 		}
@@ -5696,120 +4563,39 @@ export function panicCaseAfterPartialMove(): undefined {
 	const patternValue = v;
 	true && (left = patternValue.left, true);
 	{
-		let unwound6 = false;
+		let unwound3 = false;
 		try {
 			let v2!: Tick[];
 			let temporary2!: Tick[];
-			let live4 = false;
+			let live2 = false;
 			let moved2 = false;
 			{
-				let unwound4 = false;
-				try {
-					const held2: Tick = { 0: 26 } satisfies Tick;
-					let s2!: Tick;
-					let s3!: Tick;
-					let live3 = true;
-					{
-						let unwound3 = false;
-						try {
-							const held: Tick = { 0: 27 } satisfies Tick;
-							let s!: Tick;
-							let live2 = true;
-							{
-								let unwound2 = false;
-								try {
-									s = { 0: 28 } satisfies Tick;
-									live2 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live2) {
-											dropGlue1(held);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live2) {
-											dropGlue1(held);
-										}
-									}
-								}
-							}
-							s2 = held;
-							s3 = s;
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue1(held2);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue1(held2);
-								}
-							}
-						}
+				temporary2 = [
+					{ 0: 26 } satisfies Tick,
+					{ 0: 27 } satisfies Tick,
+					{ 0: 28 } satisfies Tick
+				] satisfies Tick[];
+				live2 = true;
+				moved2 = true;
+				v2 = temporary2;
+				if (live2) {
+					let failure!: unknown;
+					try {
+						Vec.dropEach(temporary2.slice(1, 3), (element) => {
+							dropGlue0(element);
+						});
+					} catch (error) {
+						failure = continued(failure, error);
 					}
-					temporary2 = [
-						held2,
-						s2,
-						s3
-					] satisfies Tick[];
-					live4 = true;
-					moved2 = true;
-					v2 = temporary2;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live4) {
-							let failure!: unknown;
-							try {
-								Vec.dropEach(temporary2.slice(1, 3), (element) => {
-									dropGlue1(element);
-								});
-							} catch (error) {
-								failure = continued(failure, error);
-							}
-							try {
-								if (!moved2) {
-									dropGlue1(Vec.index(temporary2, 0));
-								}
-							} catch (error2) {
-								failure = continued(failure, error2);
-							}
-							if (failure !== void 0) {
-								throw continueUnwinding(failure);
-							}
+					try {
+						if (!moved2) {
+							dropGlue0(Vec.index(temporary2, 0));
 						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
-						if (live4) {
-							let failure!: unknown;
-							try {
-								Vec.dropEach(temporary2.slice(1, 3), (element) => {
-									dropGlue1(element);
-								});
-							} catch (error) {
-								failure = continued(failure, error);
-							}
-							try {
-								if (!moved2) {
-									dropGlue1(Vec.index(temporary2, 0));
-								}
-							} catch (error2) {
-								failure = continued(failure, error2);
-							}
-							if (failure !== void 0) {
-								throw continueUnwinding(failure);
-							}
-						}
+					} catch (error2) {
+						failure = continued(failure, error2);
+					}
+					if (failure !== void 0) {
+						throw continueUnwinding(failure);
 					}
 				}
 			}
@@ -5818,7 +4604,7 @@ export function panicCaseAfterPartialMove(): undefined {
 			const patternValue2 = v2;
 			true && patternValue2.length >= 1 && (first = Vec.index(patternValue2, 0), true);
 			{
-				let unwound5 = false;
+				let unwound2 = false;
 				try {
 					let v3!: Arguments;
 					const args: [string, number] = [left[0], first[0]] satisfies [string, number];
@@ -5850,27 +4636,27 @@ export function panicCaseAfterPartialMove(): undefined {
 					}]);
 					print(v3);
 					return panicArguments(Fmt.compose(["panic after partial moves"], [], []), panicSite7);
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						dropGlue1(first);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						dropGlue0(first);
 					});
-					throw thrown5;
+					throw thrown2;
 				} finally {
-					if (!unwound5) {
-						dropGlue1(first);
+					if (!unwound2) {
+						dropGlue0(first);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				dropGlue0(left);
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				dropGlue2(left);
 			});
-			throw thrown6;
+			throw thrown3;
 		} finally {
-			if (!unwound6) {
-				dropGlue0(left);
+			if (!unwound3) {
+				dropGlue2(left);
 			}
 		}
 	}
@@ -5893,12 +4679,12 @@ export function checked(index: number | bigint, parameter: [Tick, Tick]): number
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue1(left);
+						dropGlue0(left);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue1(left);
+						dropGlue0(left);
 					}
 				}
 			}
@@ -5907,9 +4693,9 @@ export function checked(index: number | bigint, parameter: [Tick, Tick]): number
 			unwinding(thrown2, () => {
 				{
 					if (!moved) {
-						dropGlue1(parameter[0]);
+						dropGlue0(parameter[0]);
 					}
-					dropGlue1(parameter[1]);
+					dropGlue0(parameter[1]);
 				}
 			});
 			throw thrown2;
@@ -5917,9 +4703,9 @@ export function checked(index: number | bigint, parameter: [Tick, Tick]): number
 			if (!unwound2) {
 				{
 					if (!moved) {
-						dropGlue1(parameter[0]);
+						dropGlue0(parameter[0]);
 					}
-					dropGlue1(parameter[1]);
+					dropGlue0(parameter[1]);
 				}
 			}
 		}
@@ -5927,31 +4713,7 @@ export function checked(index: number | bigint, parameter: [Tick, Tick]): number
 }
 export function panicCaseParameterBody(): undefined {
 	let v!: Arguments;
-	const held: Tick = { 0: 1 } satisfies Tick;
-	let s!: Tick;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Tick;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	const args: [number] = [checked(5, [held, s] satisfies [Tick, Tick])] satisfies [number];
+	const args: [number] = [checked(5, [{ 0: 1 } satisfies Tick, { 0: 2 } satisfies Tick] satisfies [Tick, Tick])] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -5968,10 +4730,7 @@ export function panicCaseParameterBody(): undefined {
 	return;
 }
 export function panicCaseLoopBody(): undefined {
-	const repeat: number = 0;
-	const values: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	const values: number[] = Array<number>(2).fill(0);
 	const items: [Tick, Tick][] = ticked(90);
 	let taken = 0;
 	{
@@ -6009,12 +4768,12 @@ export function panicCaseLoopBody(): undefined {
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue1(left);
+									dropGlue0(left);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue1(left);
+									dropGlue0(left);
 								}
 							}
 						}
@@ -6023,9 +4782,9 @@ export function panicCaseLoopBody(): undefined {
 						unwinding(thrown2, () => {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
-								dropGlue1(item2[1]);
+								dropGlue0(item2[1]);
 							}
 						});
 						throw thrown2;
@@ -6033,9 +4792,9 @@ export function panicCaseLoopBody(): undefined {
 						if (!unwound2) {
 							{
 								if (!moved) {
-									dropGlue1(item2[0]);
+									dropGlue0(item2[0]);
 								}
-								dropGlue1(item2[1]);
+								dropGlue0(item2[1]);
 							}
 						}
 					}
@@ -6045,14 +4804,14 @@ export function panicCaseLoopBody(): undefined {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				Vec.dropEach(items.slice(taken), (rest) => {
-					dropGlue2(rest);
+					dropGlue1(rest);
 				});
 			}
 		}

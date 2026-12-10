@@ -11,9 +11,9 @@ extension crate.modules.utilities {
                 var live_function: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_function = false
-                    let operand: Swift.Optional<RydshiftMirror.Owning<T, RydshiftMirror.Location, RydshiftMirror.Location, U>> = .`some`(function)
+                    let operand: RydshiftMirror.Owning<T, RydshiftMirror.Location, RydshiftMirror.Location, U> = function
                     live_value = false
-                    let value_1 = operand!
+                    let value_1 = operand
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> U = { () throws(RydshiftMirror.Panic) -> U in
                         return try value_1.call(value, RydshiftMirror.Location(file: "tooling/testground/src/modules.rs", line: (178 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
                     }

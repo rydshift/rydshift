@@ -403,8 +403,10 @@ export function main(): undefined {
 	const byPath: {
 		"call"(arg0: Meter, caller0?: LocationType, traitCaller?: LocationType): bigint;
 	}["call"] = Meter.scaled;
-	loop: for (const item of [Meter.level(meter), Meter.level(high)] satisfies Level[]) {
-		const level: Level = item;
+	const items: Level[] = [Meter.level(meter), Meter.level(high)] satisfies Level[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const level: Level = items[i] as Level;
 		let matched: boolean = false;
 		if (!matched && true && level.tag === "Low") {
 			matched = true;
@@ -627,8 +629,9 @@ export function main(): undefined {
 		Reading.make("usual", 18, ("Medium" satisfies Level2) as Level2),
 		Reading.make("alert", 140, ("High" satisfies Level2) as Level2)
 	] satisfies Reading[];
-	loop2: for (const item2 of readings) {
-		const reading: Reading = item2;
+	const len2 = readings.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const reading: Reading = readings[i2] as Reading;
 		let v6!: Arguments;
 		const args11: [RustStringType, boolean] = [headline<Reading>(reading, impl0_3), valid(reading)] satisfies [RustStringType, boolean];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];

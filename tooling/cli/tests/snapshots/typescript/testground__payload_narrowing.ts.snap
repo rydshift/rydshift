@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, U8, U16, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I8, U8, U16, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, Option, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/payload_narrowing.rs", 65, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
@@ -35,11 +35,11 @@ export function clone2(self: Datetime): Datetime {
 	const copy2: OptionType<Date> = copy.date;
 	return {
 		date: copy2 === null ? null : function(): OptionType<Date> {
-			const copy3: Date = unwrapSome(copy2) as Date;
-			return some({
+			const copy3: Date = copy2 as Date;
+			return {
 				year: copy3.year,
 				month: copy3.month
-			} satisfies Date);
+			} satisfies Date;
 		}(),
 		offset: copy.offset
 	} satisfies Datetime;
@@ -105,11 +105,11 @@ export function visited(step: number): RustStringType {
 		const copy5: OptionType<Date> = copy4.date;
 		return {
 			date: copy5 === null ? null : function(): OptionType<Date> {
-				const copy6: Date = unwrapSome(copy5) as Date;
-				return some({
+				const copy6: Date = copy5 as Date;
+				return {
 					year: copy6.year,
 					month: copy6.month
-				} satisfies Date);
+				} satisfies Date;
 			}(),
 			offset: copy4.offset
 		} satisfies Datetime;
@@ -119,11 +119,11 @@ export function visited(step: number): RustStringType {
 		const copy8: OptionType<Date> = copy7.date;
 		let patternValue2: Datetime = {
 			date: copy8 === null ? null : function(): OptionType<Date> {
-				const copy9: Date = unwrapSome(copy8) as Date;
-				return some({
+				const copy9: Date = copy8 as Date;
+				return {
 					year: copy9.year,
 					month: copy9.month
-				} satisfies Date);
+				} satisfies Date;
 			}(),
 			offset: copy7.offset
 		} satisfies Datetime;
@@ -385,22 +385,22 @@ export function years(values: Datetime[] | SliceMut<Datetime>): number[] {
 		const copy2: OptionType<Date> = copy.date;
 		return {
 			date: copy2 === null ? null : function(): OptionType<Date> {
-				const copy3: Date = unwrapSome(copy2) as Date;
-				return some({
+				const copy3: Date = copy2 as Date;
+				return {
 					year: copy3.year,
 					month: copy3.month
-				} satisfies Date);
+				} satisfies Date;
 			}(),
 			offset: copy.offset
 		} satisfies Datetime;
 	}), (datetime: Datetime): OptionType<number> => {
 		const copy4: OptionType<Date> = datetime.date;
 		return Option.map(copy4 === null ? null : function(): OptionType<Date> {
-			const copy5: Date = unwrapSome(copy4) as Date;
-			return some({
+			const copy5: Date = copy4 as Date;
+			return {
 				year: copy5.year,
 				month: copy5.month
-			} satisfies Date);
+			} satisfies Date;
 		}(), (date: Date): number => {
 			return date.year;
 		});
@@ -416,8 +416,8 @@ export function years(values: Datetime[] | SliceMut<Datetime>): number[] {
 	});
 }
 export function main(): undefined {
-	loop: for (const item of Range.new<number>(0, 3)) {
-		const step: number = item;
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const step: number = i;
 		let v!: Arguments;
 		const args: [RustStringType] = [visited(step)] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -545,11 +545,11 @@ export function main(): undefined {
 	const copy2: OptionType<Date> = copy.date;
 	const options: OptionType<Datetime>[] = [some({
 		date: copy2 === null ? null : function(): OptionType<Date> {
-			const copy3: Date = unwrapSome(copy2) as Date;
-			return some({
+			const copy3: Date = copy2 as Date;
+			return {
 				year: copy3.year,
 				month: copy3.month
-			} satisfies Date);
+			} satisfies Date;
 		}(),
 		offset: copy.offset
 	} satisfies Datetime), null] satisfies OptionType<Datetime>[];
@@ -624,11 +624,11 @@ export const impl6 = { clone: (value: Datetime): Datetime => {
 	const copy3: OptionType<Date> = copy2.date;
 	return {
 		date: copy3 === null ? null : function(): OptionType<Date> {
-			const copy4: Date = unwrapSome(copy3) as Date;
-			return some({
+			const copy4: Date = copy3 as Date;
+			return {
 				year: copy4.year,
 				month: copy4.month
-			} satisfies Date);
+			} satisfies Date;
 		}(),
 		offset: copy2.offset
 	} satisfies Datetime;

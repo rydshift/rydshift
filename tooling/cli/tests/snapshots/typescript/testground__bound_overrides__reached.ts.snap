@@ -1121,42 +1121,14 @@ export function unequal<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): boolean {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: boolean;
 			const own3 = Reflect.get(impl, "ne");
 			if (own3 !== void 0) {
 				live = false;
-				const held4: I = items;
-				let s4!: number[];
-				let live5 = true;
-				{
-					let unwound4 = false;
-					try {
-						s4 = [1] satisfies number[];
-						live5 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live5) {
-								if (drop0 !== void 0) {
-									drop0(held4);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live5) {
-								if (drop0 !== void 0) {
-									drop0(held4);
-								}
-							}
-						}
-					}
-				}
-				provided = own3(held4, s4, {
+				provided = own3(items, [1] satisfies number[], {
 					intoIter: (value: number[]) => {
 						return Vec.intoIter<number>(value, void 0, "positional");
 					},
@@ -1182,35 +1154,7 @@ export function unequal<I>(items: I, dictionary1: {
 				const own2 = Reflect.get(impl, "eq");
 				if (own2 !== void 0) {
 					live = false;
-					const held3: I = items;
-					let s3!: number[];
-					let live4 = true;
-					{
-						let unwound3 = false;
-						try {
-							s3 = [1] satisfies number[];
-							live4 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live4) {
-									if (drop0 !== void 0) {
-										drop0(held3);
-									}
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live4) {
-									if (drop0 !== void 0) {
-										drop0(held3);
-									}
-								}
-							}
-						}
-					}
-					provided = !own2(held3, s3, {
+					provided = !own2(items, [1] satisfies number[], {
 						intoIter: (value: number[]) => {
 							return Vec.intoIter<number>(value, void 0, "positional");
 						},
@@ -1236,39 +1180,11 @@ export function unequal<I>(items: I, dictionary1: {
 					const own = Reflect.get(impl, "eqBy");
 					if (own !== void 0) {
 						live = false;
-						const held2: I = items;
-						let s2!: number[];
-						let live3 = true;
-						{
-							let unwound2 = false;
-							try {
-								s2 = [1] satisfies number[];
-								live3 = false;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								});
-								throw thrown2;
-							} finally {
-								if (!unwound2) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								}
-							}
-						}
 						const compared = {
 							...U32.PartialEq,
 							isEq: true
 						};
-						provided = !own(held2, s2, (left: never, right: never) => {
+						provided = !own(items, [1] satisfies number[], (left: never, right: never) => {
 							return compared.eq(left, right);
 						}, {
 							intoIter: (value: number[]) => {
@@ -1291,35 +1207,7 @@ export function unequal<I>(items: I, dictionary1: {
 						}, Location.stdAt(stdSite2));
 					} else {
 						live = false;
-						const held: I = items;
-						let s!: number[];
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								s = [1] satisfies number[];
-								live2 = false;
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held);
-										}
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held);
-										}
-									}
-								}
-							}
-						}
-						provided = Iter.ne(Iter.fromRecordHybrid(held, dictionary1, drop0), s, {
+						provided = Iter.ne(Iter.fromRecordHybrid(items, dictionary1, drop0), [1] satisfies number[], {
 							...U32.PartialEq,
 							isEq: true
 						}, dictionary1.Item_drop);
@@ -1327,18 +1215,18 @@ export function unequal<I>(items: I, dictionary1: {
 				}
 			}
 			return provided;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown;
 		} finally {
-			if (!unwound5) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1372,46 +1260,16 @@ export function keyed<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: OptionType<number>;
 			const own2 = Reflect.get(impl, "maxByKey");
 			if (own2 !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s3!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live4 = true;
-				{
-					let unwound3 = false;
-					try {
-						s3 = (value3: number): number => {
-							return value3;
-						};
-						live4 = false;
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own2(held3, s3, U32.Ord, U32.PartialOrd, {
+				provided = own2(items, (value3: number): number => {
+					return value3;
+				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
 				}, panicSite8);
@@ -1419,93 +1277,33 @@ export function keyed<I>(items: I, dictionary1: {
 				const own = Reflect.get(impl, "map");
 				if (own !== void 0) {
 					live = false;
-					const held2: I = items;
-					let s2!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = (value2: number): number => {
-								return value2;
-							};
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							}
-						}
-					}
-					const key = s2;
-					own(held2, (item: never) => {
+					const key = (value2: number): number => {
+						return value2;
+					};
+					own(items, (item: never) => {
 						return [key(item), item];
 					}, Location.stdAt(stdSite4));
 					throw new TypeError("an impl's own map gave back a Map");
 				} else {
 					live = false;
-					const held: I = items;
-					let s!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live2 = true;
-					{
-						let unwound = false;
-						try {
-							s = (value: number): number => {
-								return value;
-							};
-							live2 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							}
-						}
-					}
-					provided = Iter.maxByKey(Iter.fromRecordHybrid(held, dictionary1, drop0), s, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
+					provided = Iter.maxByKey(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): number => {
+						return value;
+					}, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
 				}
 			}
 			return provided;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown;
 		} finally {
-			if (!unwound4) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);

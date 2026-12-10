@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, U64, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U32, U64, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, fieldRef, deref, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
 import type { DynBound, OptionType, Arguments, Argument, Ref, SliceMut, HasherType, BuildHasherDefaultType, BuildHasher, FutureType, ContextType, PollType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/projections_owned.rs", 38, 53);
 const panicSite1 = Location.at("tooling/testground/src/projections_owned.rs", 56, 9);
@@ -573,6 +573,9 @@ export function hasherLeft<State>(value: HasherType, dictionary1: BuildHasher<St
 		}
 	}
 }
+export interface MoreTypes {
+	readonly A0: unknown;
+}
 export type MoreRecord<
 	Self,
 	Associated0
@@ -820,6 +823,10 @@ export function throughSupertrait<
 		}
 	}
 }
+export interface AssociatedSourceTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+}
 export type AssociatedSourceRecord<
 	Self,
 	Associated0,
@@ -904,23 +911,32 @@ export function iter(self: Owned[]): ArrayIter<Owned> {
 		}
 	}
 }
+export interface AssociatedMoreSourceNested {
+	readonly N0: MoreTypes;
+}
+export interface AssociatedMoreSourceTypes {
+	readonly A0: unknown;
+	readonly N: AssociatedMoreSourceNested;
+}
 export type AssociatedMoreSourceRecord<
 	Self,
 	Associated0,
-	Associated1
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
 > = {
-	"more"(arg0: Self): Associated1;
-	readonly iter_0: DynBound<Associated1, MoreObjectRecord<Associated1, Associated0>, MoreRecord<Associated1, Associated0>>;
-	readonly Iter_drop?: ((value: Associated1) => void) | undefined;
+	"more"(arg0: Self): Associated0;
+	readonly iter_0: DynBound<Associated0, MoreObjectRecord<Associated0, Nested0["N0"]["A0"]>, MoreRecord<Associated0, Nested0["N0"]["A0"]>>;
+	readonly Iter_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type AssociatedMoreSourceObjectRecord<
 	Self,
 	Associated0,
-	Associated1
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
 > = {
-	"more"(arg0: Self): Associated1;
-	readonly iter_0: DynBound<Associated1, MoreObjectRecord<Associated1, Associated0>, MoreRecord<Associated1, Associated0>>;
-	readonly Iter_drop?: ((value: Associated1) => void) | undefined;
+	"more"(arg0: Self): Associated0;
+	readonly iter_0: DynBound<Associated0, MoreObjectRecord<Associated0, Nested0["N0"]["A0"]>, MoreRecord<Associated0, Nested0["N0"]["A0"]>>;
+	readonly Iter_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export function more(self: Owned[]): ArrayIter<Owned> {
 	let live = true;
@@ -982,14 +998,14 @@ export function throughAssociated<
 export function throughAssociatedSupertrait<
 	Parameter0,
 	Associated0 = unknown,
-	Associated1 = unknown
->(source: Parameter0, panicFirst: boolean, dictionary1: AssociatedMoreSourceRecord<Parameter0, Associated0, Associated1>, drop0?: (value: Parameter0) => void): undefined {
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
+>(source: Parameter0, panicFirst: boolean, dictionary1: AssociatedMoreSourceRecord<Parameter0, Associated0, Nested0>, drop0?: (value: Parameter0) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			throughIterator<Associated1, Associated0>(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
+			throughIterator(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1110,12 +1126,7 @@ export const Holder = {
 		{
 			let unwound = false;
 			try {
-				const place: Holder<I, Associated0> = self;
-				const s: Ref<OptionType<Associated0>> = ref(() => {
-					return place.item;
-				}, (value: OptionType<Associated0>) => {
-					place.item = value;
-				});
+				const s: Ref<OptionType<Associated0>> = fieldRef(self, "item");
 				live = false;
 				return Option.replace(s, replacement);
 			} catch (thrown) {
@@ -1193,6 +1204,9 @@ export const Bare = { reset: function<
 	dropGlue5(old, dictionary1.IntoIter_drop);
 	return;
 } };
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -1230,14 +1244,9 @@ export const Pulled = { pull: function<
 	S,
 	Associated0 = unknown
 >(self: Pulled<S, Associated0>, dictionary1: SourceRecord<S, Associated0>, drop0?: (value: S) => void): undefined {
-	const place: Pulled<S, Associated0> = self;
-	const value2: OptionType<Associated0> = dictionary1.out(ref(() => {
-		return place.source;
-	}, (value: S) => {
-		place.source = value;
-	}));
+	const value: OptionType<Associated0> = dictionary1.out(fieldRef(self, "source"));
 	const old: OptionType<Associated0> = self.last;
-	self.last = value2;
+	self.last = value;
 	dropGlue6(old, dictionary1.Out_drop);
 	return;
 } };
@@ -1273,32 +1282,7 @@ export function cleared<
 	return;
 }
 export function main(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Owned = { 0: 1 } satisfies Owned;
-	let s!: Owned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Owned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughIterator(Vec.intoIter<Owned>(Vec.made([held, s] satisfies Owned[], {
+	throughIterator(Vec.intoIter<Owned>(Vec.made([{ 0: 1 } satisfies Owned, { 0: 2 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1324,32 +1308,7 @@ export function main(): undefined {
 	}, (value: ArrayIter<Owned>): void => {
 		Iter.drop(value);
 	});
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Owned = { 0: 3 } satisfies Owned;
-	let s3!: Owned;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s3 = { 0: 4 } satisfies Owned;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			}
-		}
-	}
-	firstLeft(Vec.intoIter<Owned>(Vec.made([held2, s3] satisfies Owned[], {
+	firstLeft(Vec.intoIter<Owned>(Vec.made([{ 0: 3 } satisfies Owned, { 0: 4 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1375,7 +1334,7 @@ export function main(): undefined {
 	}, (value: ArrayIter<Owned>): void => {
 		Iter.drop(value);
 	});
-	outputLeft(made(5), false, {
+	outputLeft<FutureType<Owned>, Owned>(made(5), false, {
 		...{ poll: (value: FutureType<Owned> | Ref<FutureType<Owned>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} },
@@ -1383,7 +1342,7 @@ export function main(): undefined {
 	});
 	let tmp!: Owned | undefined;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			let v!: Arguments;
 			const t: Owned = blockOn<FutureType<Owned>, Owned>(made(6), {
@@ -1407,48 +1366,23 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (tmp !== void 0) {
 					dropGlue1(tmp);
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (tmp !== void 0) {
 					dropGlue1(tmp);
 				}
 			}
 		}
 	}
-	const s6: unknown = Vec.new() satisfies unknown;
-	const held3: Owned = { 0: 8 } satisfies Owned;
-	let s5!: Owned;
-	let live3 = true;
-	{
-		let unwound4 = false;
-		try {
-			s5 = { 0: 9 } satisfies Owned;
-			live3 = false;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (live3) {
-					dropGlue1(held3);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
-				if (live3) {
-					dropGlue1(held3);
-				}
-			}
-		}
-	}
-	throughSupertrait(Vec.intoIter<Owned>(Vec.made([held3, s5] satisfies Owned[], {
+	throughSupertrait(Vec.intoIter<Owned>(Vec.made([{ 0: 8 } satisfies Owned, { 0: 9 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1490,32 +1424,7 @@ export function main(): undefined {
 	}), (value: ArrayIter<Owned>): void => {
 		Iter.drop(value);
 	});
-	const s8: unknown = Vec.new() satisfies unknown;
-	const held4: Owned = { 0: 12 } satisfies Owned;
-	let s7!: Owned;
-	let live4 = true;
-	{
-		let unwound5 = false;
-		try {
-			s7 = { 0: 13 } satisfies Owned;
-			live4 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live4) {
-					dropGlue1(held4);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live4) {
-					dropGlue1(held4);
-				}
-			}
-		}
-	}
-	throughAssociated(Vec.made([held4, s7] satisfies Owned[], {
+	throughAssociated(Vec.made([{ 0: 12 } satisfies Owned, { 0: 13 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1525,32 +1434,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false, impl6, dropGlue2);
-	const s10: unknown = Vec.new() satisfies unknown;
-	const held5: Owned = { 0: 16 } satisfies Owned;
-	let s9!: Owned;
-	let live5 = true;
-	{
-		let unwound6 = false;
-		try {
-			s9 = { 0: 17 } satisfies Owned;
-			live5 = false;
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				if (live5) {
-					dropGlue1(held5);
-				}
-			});
-			throw thrown6;
-		} finally {
-			if (!unwound6) {
-				if (live5) {
-					dropGlue1(held5);
-				}
-			}
-		}
-	}
-	throughAssociatedSupertrait(Vec.made([held5, s9] satisfies Owned[], {
+	throughAssociatedSupertrait<Owned[], ArrayIter<Owned>, impl7Types["N"]>(Vec.made([{ 0: 16 } satisfies Owned, { 0: 17 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1591,62 +1475,11 @@ export function main(): undefined {
 			return dropGlue7?.(Hasher.original<OwnedHasher>(value));
 		}
 	});
-	const s14: unknown = Vec.new() satisfies unknown;
-	const held7: Owned = { 0: 31 } satisfies Owned;
-	let s12!: Owned;
-	let s13!: Owned;
-	let live7 = true;
-	{
-		let unwound8 = false;
-		try {
-			const held6: Owned = { 0: 32 } satisfies Owned;
-			let s11!: Owned;
-			let live6 = true;
-			{
-				let unwound7 = false;
-				try {
-					s11 = { 0: 33 } satisfies Owned;
-					live6 = false;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (live6) {
-							dropGlue1(held6);
-						}
-					});
-					throw thrown7;
-				} finally {
-					if (!unwound7) {
-						if (live6) {
-							dropGlue1(held6);
-						}
-					}
-				}
-			}
-			s12 = held6;
-			s13 = s11;
-			live7 = false;
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
-				if (live7) {
-					dropGlue1(held7);
-				}
-			});
-			throw thrown8;
-		} finally {
-			if (!unwound8) {
-				if (live7) {
-					dropGlue1(held7);
-				}
-			}
-		}
-	}
 	let holder: Holder<ArrayIter<Owned>, Owned> = {
 		source: Vec.intoIter<Owned>(Vec.made([
-			held7,
-			s12,
-			s13
+			{ 0: 31 } satisfies Owned,
+			{ 0: 32 } satisfies Owned,
+			{ 0: 33 } satisfies Owned
 		] satisfies Owned[], {
 			size: 4,
 			align: 4,
@@ -1660,7 +1493,7 @@ export function main(): undefined {
 		item: null
 	} satisfies Holder<ArrayIter<Owned>, Owned>;
 	{
-		let unwound15 = false;
+		let unwound6 = false;
 		try {
 			Holder.step<ArrayIter<Owned>, Owned>(holder, {
 				next: (iterator: ArrayIter<Owned>) => {
@@ -1715,7 +1548,7 @@ export function main(): undefined {
 			});
 			let tmp2!: OptionType<Owned> | undefined;
 			{
-				let unwound9 = false;
+				let unwound2 = false;
 				try {
 					let v2!: Arguments;
 					const t2: OptionType<Owned> = Holder.swapped<ArrayIter<Owned>, Owned>(holder, { 0: 39 } satisfies Owned, {
@@ -1750,16 +1583,16 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (tmp2 !== void 0) {
 							dropGlue8(tmp2);
 						}
 					});
-					throw thrown9;
+					throw thrown2;
 				} finally {
-					if (!unwound9) {
+					if (!unwound2) {
 						if (tmp2 !== void 0) {
 							dropGlue8(tmp2);
 						}
@@ -1783,32 +1616,7 @@ export function main(): undefined {
 			}, (value: ArrayIter<Owned>): void => {
 				Iter.drop(value);
 			});
-			const s16: unknown = Vec.new() satisfies unknown;
-			const held8: Owned = { 0: 34 } satisfies Owned;
-			let s15!: Owned;
-			let live8 = true;
-			{
-				let unwound10 = false;
-				try {
-					s15 = { 0: 35 } satisfies Owned;
-					live8 = false;
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
-						if (live8) {
-							dropGlue1(held8);
-						}
-					});
-					throw thrown10;
-				} finally {
-					if (!unwound10) {
-						if (live8) {
-							dropGlue1(held8);
-						}
-					}
-				}
-			}
-			let bare: Bare<Owned[], ArrayIter<Owned>> = { iter: some(Vec.intoIter<Owned>(Vec.made([held8, s15] satisfies Owned[], {
+			let bare: Bare<Owned[], ArrayIter<Owned>> = { iter: some(Vec.intoIter<Owned>(Vec.made([{ 0: 34 } satisfies Owned, { 0: 35 } satisfies Owned] satisfies Owned[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -1819,7 +1627,7 @@ export function main(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), dropGlue1)) } satisfies Bare<Owned[], ArrayIter<Owned>>;
 			{
-				let unwound14 = false;
+				let unwound5 = false;
 				try {
 					Bare.reset(bare, {
 						intoIter: (value: Owned[]) => {
@@ -1845,33 +1653,8 @@ export function main(): undefined {
 						},
 						Item_drop: dropGlue1
 					}, dropGlue2);
-					const s18: unknown = Vec.new() satisfies unknown;
-					const held9: Owned = { 0: 36 } satisfies Owned;
-					let s17!: Owned;
-					let live9 = true;
-					{
-						let unwound11 = false;
-						try {
-							s17 = { 0: 37 } satisfies Owned;
-							live9 = false;
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
-								if (live9) {
-									dropGlue1(held9);
-								}
-							});
-							throw thrown11;
-						} finally {
-							if (!unwound11) {
-								if (live9) {
-									dropGlue1(held9);
-								}
-							}
-						}
-					}
 					let drained: Holder<ArrayIter<Owned>, Owned> = {
-						source: Vec.intoIter<Owned>(Vec.made([held9, s17] satisfies Owned[], {
+						source: Vec.intoIter<Owned>(Vec.made([{ 0: 36 } satisfies Owned, { 0: 37 } satisfies Owned] satisfies Owned[], {
 							size: 4,
 							align: 4,
 							copy: false,
@@ -1884,7 +1667,7 @@ export function main(): undefined {
 						item: null
 					} satisfies Holder<ArrayIter<Owned>, Owned>;
 					{
-						let unwound13 = false;
+						let unwound4 = false;
 						try {
 							Holder.step<ArrayIter<Owned>, Owned>(drained, {
 								next: (iterator: ArrayIter<Owned>) => {
@@ -1918,64 +1701,64 @@ export function main(): undefined {
 								last: null
 							} satisfies Pulled<Counter, Owned>;
 							{
-								let unwound12 = false;
+								let unwound3 = false;
 								try {
 									Pulled.pull<Counter, Owned>(pulled, impl11);
 									Pulled.pull<Counter, Owned>(pulled, impl11);
 									print(Fmt.compose(["pulled\n"], [], []));
 									print(Fmt.compose(["end\n"], [], []));
 									return;
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
 										dropGlue9(pulled);
 									});
-									throw thrown12;
+									throw thrown3;
 								} finally {
-									if (!unwound12) {
+									if (!unwound3) {
 										dropGlue9(pulled);
 									}
 								}
 							}
-						} catch (thrown13) {
-							unwound13 = true;
-							unwinding(thrown13, () => {
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
 								dropGlue10(drained);
 							});
-							throw thrown13;
+							throw thrown4;
 						} finally {
-							if (!unwound13) {
+							if (!unwound4) {
 								dropGlue10(drained);
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
 						dropGlue11(bare);
 					});
-					throw thrown14;
+					throw thrown5;
 				} finally {
-					if (!unwound14) {
+					if (!unwound5) {
 						dropGlue11(bare);
 					}
 				}
 			}
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				dropGlue10(holder);
 			});
-			throw thrown15;
+			throw thrown6;
 		} finally {
-			if (!unwound15) {
+			if (!unwound6) {
 				dropGlue10(holder);
 			}
 		}
 	}
 }
 export function panicCaseOutput(): undefined {
-	outputLeft(made(7), true, {
+	outputLeft<FutureType<Owned>, Owned>(made(7), true, {
 		...{ poll: (value: FutureType<Owned> | Ref<FutureType<Owned>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} },
@@ -1984,32 +1767,7 @@ export function panicCaseOutput(): undefined {
 	return;
 }
 export function panicCaseSupertraitItem(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Owned = { 0: 10 } satisfies Owned;
-	let s!: Owned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 11 } satisfies Owned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughSupertrait(Vec.intoIter<Owned>(Vec.made([held, s] satisfies Owned[], {
+	throughSupertrait(Vec.intoIter<Owned>(Vec.made([{ 0: 10 } satisfies Owned, { 0: 11 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2054,32 +1812,7 @@ export function panicCaseSupertraitItem(): undefined {
 	return;
 }
 export function panicCaseAssociatedItem(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Owned = { 0: 14 } satisfies Owned;
-	let s!: Owned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 15 } satisfies Owned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughAssociated(Vec.made([held, s] satisfies Owned[], {
+	throughAssociated(Vec.made([{ 0: 14 } satisfies Owned, { 0: 15 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2092,32 +1825,7 @@ export function panicCaseAssociatedItem(): undefined {
 	return;
 }
 export function panicCaseAssociatedSupertraitItem(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Owned = { 0: 18 } satisfies Owned;
-	let s!: Owned;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 19 } satisfies Owned;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughAssociatedSupertrait(Vec.made([held, s] satisfies Owned[], {
+	throughAssociatedSupertrait<Owned[], ArrayIter<Owned>, impl7Types["N"]>(Vec.made([{ 0: 18 } satisfies Owned, { 0: 19 } satisfies Owned] satisfies Owned[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2271,61 +1979,17 @@ export const impl6 = {
 		readonly Item_drop?: ((value: Owned) => void) | undefined;
 	}
 };
-export const impl7 = {
-	more: (arg0: Owned[]): ArrayIter<Owned> => {
-		return more(arg0);
-	},
-	Iter_drop: (value: ArrayIter<Owned>): void => {
-		Iter.drop(value);
-	},
-	iter_0: ({
-		...impl5({
-			next: (iterator: ArrayIter<Owned>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Owned>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
-					return IntegerCrossing.wideHybrid(crossed4);
-				}, (crossed5) => {
-					return Option.map(crossed5, (crossed6) => {
-						return IntegerCrossing.wideHybrid(crossed6);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}, {
-			next: (iterator: ArrayIter<Owned>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Owned>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
-					return IntegerCrossing.wideHybrid(crossed7);
-				}, (crossed8) => {
-					return Option.map(crossed8, (crossed9) => {
-						return IntegerCrossing.wideHybrid(crossed9);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}, (value: ArrayIter<Owned>): void => {
-			Iter.drop(value);
-		}),
-		Iterator: {
-			next: (iterator: ArrayIter<Owned>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Owned>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
-					return IntegerCrossing.wideHybrid(crossed10);
-				}, (crossed11) => {
-					return Option.map(crossed11, (crossed12) => {
-						return IntegerCrossing.wideHybrid(crossed12);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}
-	} satisfies {
+export interface impl7Types extends AssociatedMoreSourceTypes {
+	readonly A0: ArrayIter<Owned>;
+	readonly N: {
+		readonly N0: {
+			readonly A0: Owned;
+		};
+	};
+}
+export const impl7: {
+	"more"(arg0: Owned[]): ArrayIter<Owned>;
+	readonly iter_0: DynBound<ArrayIter<Owned>, {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>;
 			readonly sizeHint?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -2348,7 +2012,70 @@ export const impl7 = {
 		} & {
 			readonly Item_drop?: ((value: Owned) => void) | undefined;
 		};
-	} & {
+	}, {
+		readonly Iterator: {
+			readonly next: (iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>;
+			readonly sizeHint?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<Owned>, index: number | bigint, caller0?: LocationType) => OptionType<Owned>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<Owned>, initial: Folded, folder: (accumulated: Folded, value: Owned) => Folded): Folded;
+			"any"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
+			"rfind"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
+			"position"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
+			"maxBy"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
+			"minBy"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
+			"nthBack"?(iterator: ArrayIter<Owned>, index: number | bigint, caller0?: LocationType): OptionType<Owned>;
+			"findMap"?<Mapped>(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: Owned) => void) | undefined;
+		};
+	}>;
+	readonly Iter_drop?: ((value: ArrayIter<Owned>) => void) | undefined;
+	readonly "#nested"?: impl7Types["N"] | undefined;
+} = {
+	more: (arg0: Owned[]): ArrayIter<Owned> => {
+		return more(arg0);
+	},
+	Iter_drop: (value: ArrayIter<Owned>): void => {
+		Iter.drop(value);
+	},
+	iter_0: (impl5({
+		next: (iterator: ArrayIter<Owned>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Owned>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		},
+		Item_drop: dropGlue1
+	}, {
+		next: (iterator: ArrayIter<Owned>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Owned>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		},
+		Item_drop: dropGlue1
+	}, (value: ArrayIter<Owned>): void => {
+		Iter.drop(value);
+	}) satisfies {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>;
 			readonly sizeHint?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -2372,29 +2099,6 @@ export const impl7 = {
 			readonly Item_drop?: ((value: Owned) => void) | undefined;
 		};
 	}) as {
-		readonly Iterator: {
-			readonly next: (iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>;
-			readonly sizeHint?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<Owned>, index: number | bigint, caller0?: LocationType) => OptionType<Owned>) | undefined;
-			"fold"?<Folded>(iterator: ArrayIter<Owned>, initial: Folded, folder: (accumulated: Folded, value: Owned) => Folded): Folded;
-			"any"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
-			"rfind"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
-			"position"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
-			"maxBy"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
-			"minBy"?(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Owned>;
-			"nthBack"?(iterator: ArrayIter<Owned>, index: number | bigint, caller0?: LocationType): OptionType<Owned>;
-			"findMap"?<Mapped>(iterator: ArrayIter<Owned>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: Owned) => void) | undefined;
-		};
-	} & {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Owned>, caller0?: LocationType) => OptionType<Owned>;
 			readonly sizeHint?: ((iterator: ArrayIter<Owned>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;

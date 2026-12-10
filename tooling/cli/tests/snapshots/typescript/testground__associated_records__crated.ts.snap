@@ -152,6 +152,9 @@ export function fmt3<P>(self: Chain<P>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export interface PieceTypes {
+	readonly A0: unknown;
+}
 export type PieceRecord<
 	Self,
 	Associated0
@@ -615,62 +618,37 @@ export function chained<V>(self: Tile<V>, links: number, dictionary1: {
 	"assertReceiverIsTotalEq"?(value: V): undefined;
 }, drop0?: (value: V) => void): Chain<[V, number]> {
 	const s2: RangeType<number> = Range.new<number>(0, links);
-	const held: Chain<[V, number]> = ({ tag: "End" } satisfies Chain<[V, number]>) as Chain<[V, number]>;
-	let s3!: {
-		"call"(arg0: Chain<[V, number]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): Chain<[V, number]>;
-	}["call"];
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const self2: Tile<V> = self;
-			s3 = (chain: Chain<[V, number]>, link: number): Chain<[V, number]> => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						const s: [V, number] = [dictionary2.clone(self2[0], panicSite3), link] satisfies [V, number];
-						live = false;
-						return ({
-							tag: "Link",
-							0: s,
-							1: chain
-						} satisfies Chain<[V, number]>) as Chain<[V, number]>;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								dropGlue2(chain, drop0);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								dropGlue2(chain, drop0);
-							}
-						}
+	const s3: Chain<[V, number]> = ({ tag: "End" } satisfies Chain<[V, number]>) as Chain<[V, number]>;
+	const self2: Tile<V> = self;
+	return Iter.fold(s2, s3, (chain: Chain<[V, number]>, link: number): Chain<[V, number]> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: [V, number] = [dictionary2.clone(self2[0], panicSite3), link] satisfies [V, number];
+				live = false;
+				return ({
+					tag: "Link",
+					0: s,
+					1: chain
+				} satisfies Chain<[V, number]>) as Chain<[V, number]>;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue2(chain, drop0);
 					}
-				}
-			};
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue2(held, drop0);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue2(held, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue2(chain, drop0);
+					}
 				}
 			}
 		}
-	}
-	return Iter.fold(s2, held, s3);
+	});
 }
 export function length<V>(self: Tile<V>, chain: Chain<[V, number]>, dictionary1: {
 	"fmt"(value: V, formatter: FormatterType): unknown;
@@ -1468,16 +1446,7 @@ export const impl6 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1)),
-			Debug: impl4<V>(dictionary1)
-		};
+		return impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1));
 	}
 };

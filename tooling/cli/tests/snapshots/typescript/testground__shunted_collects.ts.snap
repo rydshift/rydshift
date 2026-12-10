@@ -562,7 +562,7 @@ export function fromIter3<
 }
 export function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number, string>>): ResultType<Noisy, RustStringType>[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: ResultType<number, string>): ResultType<Noisy, RustStringType> => {
-		return Result.mapErr(Result.map(value, pointed$[crate]_259146), pointed$[crate]_259151);
+		return Result.mapErr(Result.map(value, pointed$[crate]_263432), pointed$[crate]_263437);
 	}), dropGlue2, {
 		size: 24,
 		align: 8,
@@ -2212,15 +2212,15 @@ export const impl8 = { fromIter: <
 }, caller0?: LocationType, drop0?: (value: I) => void): Blank => {
 	return fromIter3(arg0, dictionary1, drop0);
 } };
-const pointed$[crate]_259146: {
+const pointed$[crate]_263432: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:259146", pointed$[crate]_259146);
-const pointed$[crate]_259151: {
+Island.registerValue("[crate]:263432", pointed$[crate]_263432);
+const pointed$[crate]_263437: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:259151", pointed$[crate]_259151);
+Island.registerValue("[crate]:263437", pointed$[crate]_263437);

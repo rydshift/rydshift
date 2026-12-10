@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Io, Vec, ok, err, unwinding, Option, Result, Unit, RangeFrom, ref, deref, FmtError, Discriminant, VecDeque, BinaryHeap, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
-import type { DynType, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, RustStringType, IoWriteRecord, CowType, LocationType } from "@rydshift/mirror";
+import type { DynType, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, RustStringType, IoWriteRecord, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/writers.rs", 21, 9);
 const panicSite1 = Location.at("tooling/testground/src/writers.rs", 79, 12);
 const panicSite2 = Location.at("tooling/testground/src/writers.rs", 176, 44);
@@ -903,7 +903,7 @@ export function writers(): ResultType<undefined, IoError> {
 		}
 	};
 	{
-		let unwound9 = false;
+		let unwound8 = false;
 		try {
 			const vt2 = {
 				write: (writer: DynType<{
@@ -1128,10 +1128,7 @@ export function writers(): ResultType<undefined, IoError> {
 				debugHex: null
 			}]);
 			print(v10);
-			const repeat: number = 0;
-			let storage: number[] = Array.from({ length: 5 }, () => {
-				return repeat;
-			});
+			let storage: number[] = Array<number>(5).fill(0);
 			const slice: number[] = storage;
 			let slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 			let v11!: Arguments;
@@ -1168,7 +1165,7 @@ export function writers(): ResultType<undefined, IoError> {
 			}]);
 			print(v11);
 			let v12!: Arguments;
-			const held: ResultType<undefined, IoError> = Io.SliceWrite.writeAll(ref(() => {
+			const args23: [ResultType<undefined, ErrorKind>] = [Result.mapErr(Io.SliceWrite.writeAll(ref(() => {
 				return slice2;
 			}, (value7: number[] | SliceMut<number>) => {
 				slice2 = value7;
@@ -1176,50 +1173,24 @@ export function writers(): ResultType<undefined, IoError> {
 				120,
 				121,
 				122
-			]);
-			let s2!: {
-				"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
-			}["call"];
-			let live = true;
-			{
-				let unwound5 = false;
-				try {
-					s2 = (error3: IoError): ErrorKind => {
-						{
-							let unwound4 = false;
-							try {
-								return Io.kind(error3);
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
-									Io.dropError(error3);
-								});
-								throw thrown4;
-							} finally {
-								if (!unwound4) {
-									Io.dropError(error3);
-								}
-							}
-						}
-					};
-					live = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live) {
-							dropGlue0(held);
+			]), (error3: IoError): ErrorKind => {
+				{
+					let unwound4 = false;
+					try {
+						return Io.kind(error3);
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							Io.dropError(error3);
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							Io.dropError(error3);
 						}
 					}
 				}
-			}
-			const args23: [ResultType<undefined, ErrorKind>] = [Result.mapErr(held, s2)] satisfies [ResultType<undefined, ErrorKind>];
+			})] satisfies [ResultType<undefined, ErrorKind>];
 			const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
 			v12 = Fmt.compose(["", "\n"], args24, [{
 				arg: 0,
@@ -1234,7 +1205,7 @@ export function writers(): ResultType<undefined, IoError> {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const s3: number | bigint = IntegerCrossing.wideHybrid(Vec.len(slice2));
+			const s2: number | bigint = IntegerCrossing.wideHybrid(Vec.len(slice2));
 			const operand: ResultType<number | bigint, IoError> = Result.map(Io.SliceWrite.write(ref(() => {
 				return slice2;
 			}, (value8: number[] | SliceMut<number>) => {
@@ -1249,26 +1220,26 @@ export function writers(): ResultType<undefined, IoError> {
 			});
 			let v14!: OptionType<number | bigint>;
 			{
-				let unwound6 = false;
+				let unwound5 = false;
 				try {
 					v14 = Result.ok(operand);
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
 						if (!operand.ok) {
 							Io.dropError(operand.error);
 						}
 					});
-					throw thrown6;
+					throw thrown5;
 				} finally {
-					if (!unwound6) {
+					if (!unwound5) {
 						if (!operand.ok) {
 							Io.dropError(operand.error);
 						}
 					}
 				}
 			}
-			const args25: [number | bigint, OptionType<number | bigint>] = [s3, v14] satisfies [number | bigint, OptionType<number | bigint>];
+			const args25: [number | bigint, OptionType<number | bigint>] = [s2, v14] satisfies [number | bigint, OptionType<number | bigint>];
 			const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 			v13 = Fmt.compose([
 				"",
@@ -1311,10 +1282,7 @@ export function writers(): ResultType<undefined, IoError> {
 				debugHex: null
 			}]);
 			print(v15);
-			const repeat2: number = 0;
-			let buffer2: number[] = Array.from({ length: 4 }, () => {
-				return repeat2;
-			});
+			let buffer2: number[] = Array<number>(4).fill(0);
 			const slice3: number[] = buffer2;
 			let cursor: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
 			const written: ResultType<undefined, IoError> = Io.SliceWrite.writeFmt(ref(() => {
@@ -1323,7 +1291,7 @@ export function writers(): ResultType<undefined, IoError> {
 				cursor = value9;
 			}), Fmt.compose(["12"], [], []));
 			{
-				let unwound8 = false;
+				let unwound7 = false;
 				try {
 					let v16!: Arguments;
 					const args29: [number | bigint, ResultType<undefined, IoError>, number[]] = [
@@ -1396,19 +1364,19 @@ export function writers(): ResultType<undefined, IoError> {
 					}));
 					let v18!: OptionType<undefined>;
 					{
-						let unwound7 = false;
+						let unwound6 = false;
 						try {
 							v18 = Result.ok(operand2);
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
 								if (!operand2.ok) {
 									Io.dropError(operand2.error);
 								}
 							});
-							throw thrown7;
+							throw thrown6;
 						} finally {
-							if (!unwound7) {
+							if (!unwound6) {
 								if (!operand2.ok) {
 									Io.dropError(operand2.error);
 								}
@@ -1471,26 +1439,26 @@ export function writers(): ResultType<undefined, IoError> {
 					]);
 					print(v17);
 					return ok(void 0);
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
 						dropGlue0(written);
 					});
-					throw thrown8;
+					throw thrown7;
 				} finally {
-					if (!unwound8) {
+					if (!unwound7) {
 						dropGlue0(written);
 					}
 				}
 			}
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				Dyn.drop(boxed);
 			});
-			throw thrown9;
+			throw thrown8;
 		} finally {
-			if (!unwound9) {
+			if (!unwound8) {
 				Dyn.drop(boxed);
 			}
 		}

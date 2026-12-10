@@ -587,6 +587,9 @@ export type NamedRecord<Self> = {
 export type NamedObjectRecord<Self> = {
 	"name"(arg0: Self): RustStringType;
 };
+export interface DescribedTypes {
+	readonly A0: unknown;
+}
 export type DescribedRecord<
 	Self,
 	Associated0
@@ -2336,34 +2339,11 @@ export const impl12 = {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}): {
 		readonly cmp: (left: Pair<V>, right: Pair<V>) => OrderingType;
-	} & {
-		readonly PartialEq: {
-			readonly eq: (left: Pair<V>, right: Pair<V>, at?: LocationType) => boolean;
-		} & {
-			readonly isEq?: boolean | undefined;
-			"assertReceiverIsTotalEq"?(value: Pair<V>): undefined;
-		};
-		readonly PartialOrd: {
-			readonly partialCmp: (left: Pair<V>, right: Pair<V>, at?: LocationType) => OptionType<OrderingType>;
-		};
 	} => {
-		return {
-			...impl4<V>(dictionary2, dictionary3, {
-				...dictionary4,
-				isEq: true
-			}),
-			PartialEq: {
-				...impl1<V>({
-					...dictionary4,
-					isEq: true
-				}),
-				isEq: true
-			},
-			PartialOrd: impl3<V>(dictionary3, {
-				...dictionary4,
-				isEq: true
-			})
-		};
+		return impl4<V>(dictionary2, dictionary3, {
+			...dictionary4,
+			isEq: true
+		});
 	},
 	span_2: <V>(dictionary1: {
 		readonly from: (value: number, at?: LocationType) => V;
@@ -2390,27 +2370,11 @@ export const impl12 = {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}): {
 		readonly partialCmp: (left: Pair<V>, right: Pair<V>, at?: LocationType) => OptionType<OrderingType>;
-	} & {
-		readonly PartialEq: {
-			readonly eq: (left: Pair<V>, right: Pair<V>, at?: LocationType) => boolean;
-		} & {
-			readonly isEq?: boolean | undefined;
-			"assertReceiverIsTotalEq"?(value: Pair<V>): undefined;
-		};
 	} => {
-		return {
-			...impl3<V>(dictionary3, {
-				...dictionary4,
-				isEq: true
-			}),
-			PartialEq: {
-				...impl1<V>({
-					...dictionary4,
-					isEq: true
-				}),
-				isEq: true
-			}
-		};
+		return impl3<V>(dictionary3, {
+			...dictionary4,
+			isEq: true
+		});
 	},
 	span_3: <V>(dictionary1: {
 		readonly from: (value: number, at?: LocationType) => V;
@@ -2602,20 +2566,7 @@ export const impl12 = {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly Part_drop?: ((value: number) => void) | undefined;
-	} & {
-		readonly named: {
-			"name"(arg0: Pair<V>): RustStringType;
-		};
-		readonly Debug: {
-			"fmt"(value: Pair<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl11<V>(dictionary7, impl10<V>(dictionary7), impl7<V>(dictionary7)),
-			named: impl10<V>(dictionary7),
-			Debug: impl7<V>(dictionary7)
-		};
+		return impl11<V>(dictionary7, impl10<V>(dictionary7), impl7<V>(dictionary7));
 	}
 };

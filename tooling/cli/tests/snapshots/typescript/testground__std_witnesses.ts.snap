@@ -1131,32 +1131,7 @@ export function witnesses(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Tick = { 0: 1 } satisfies Tick;
-	let s!: Tick;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Tick;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue3(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue3(held);
-				}
-			}
-		}
-	}
-	const owned: Tick[] = Vec.made([held, s] satisfies Tick[], {
+	const owned: Tick[] = Vec.made([{ 0: 1 } satisfies Tick, { 0: 2 } satisfies Tick] satisfies Tick[], {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -1167,7 +1142,7 @@ export function witnesses(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound9 = false;
+		let unwound8 = false;
 		try {
 			let v5!: Arguments;
 			const args9: [number | bigint, number | bigint] = [counted(owned, {
@@ -1772,7 +1747,7 @@ export function witnesses(): undefined {
 				debugHex: null
 			}]);
 			print(v8);
-			const held2: HashSetType<Tick, RandomStateType> = HashSet.from([{ 0: 10 } satisfies Tick] satisfies Tick[], impl32, {
+			const held: HashSetType<Tick, RandomStateType> = HashSet.from([{ 0: 10 } satisfies Tick] satisfies Tick[], impl32, {
 				...impl35,
 				isEq: true
 			}, {
@@ -1785,12 +1760,12 @@ export function witnesses(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, HashMap.WIDE, dropGlue3);
-			let s3!: Tick[];
-			let live2 = true;
+			let s!: Tick[];
+			let live = true;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
-					s3 = Vec.made([{ 0: 10 } satisfies Tick] satisfies Tick[], {
+					s = Vec.made([{ 0: 10 } satisfies Tick] satisfies Tick[], {
 						size: 1,
 						align: 1,
 						copy: false,
@@ -1800,24 +1775,24 @@ export function witnesses(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue4(held2);
+					live = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							dropGlue4(held);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue4(held2);
+					if (!unwound) {
+						if (live) {
+							dropGlue4(held);
 						}
 					}
 				}
 			}
-			const set: HashSetType<Tick, RandomStateType> = extended<Tick, HashSetType<Tick, RandomStateType>>(held2, s3, {
+			const set: HashSetType<Tick, RandomStateType> = extended<Tick, HashSetType<Tick, RandomStateType>>(held, s, {
 				extend: <
 					Taken,
 					Made
@@ -1853,9 +1828,9 @@ export function witnesses(): undefined {
 					return HashSet.extendReserve(deref(value), additional);
 				}
 			}, dropGlue3, dropGlue4);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound8 = false;
+				let unwound7 = false;
 				try {
 					let v9!: Arguments;
 					const args17: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(set))] satisfies [number | bigint];
@@ -1872,9 +1847,9 @@ export function witnesses(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					live3 = false;
+					live2 = false;
 					dropGlue4(set);
-					const held3: HashMapType<number, Tick, RandomStateType> = HashMap.from([[1, { 0: 3 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
+					const held2: HashMapType<number, Tick, RandomStateType> = HashMap.from([[1, { 0: 3 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
 						...I32.PartialEq,
 						isEq: true
 					}, {
@@ -1887,12 +1862,12 @@ export function witnesses(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue3 });
-					let s4!: [number, Tick][];
-					let live4 = true;
+					let s2!: [number, Tick][];
+					let live3 = true;
 					{
-						let unwound3 = false;
+						let unwound2 = false;
 						try {
-							s4 = Vec.made([[1, { 0: 4 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], {
+							s2 = Vec.made([[1, { 0: 4 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], {
 								size: 8,
 								align: 4,
 								copy: false,
@@ -1902,24 +1877,24 @@ export function witnesses(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							live4 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live4) {
-									dropGlue5(held3);
+							live3 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live3) {
+									dropGlue5(held2);
 								}
 							});
-							throw thrown3;
+							throw thrown2;
 						} finally {
-							if (!unwound3) {
-								if (live4) {
-									dropGlue5(held3);
+							if (!unwound2) {
+								if (live3) {
+									dropGlue5(held2);
 								}
 							}
 						}
 					}
-					const map2: HashMapType<number, Tick, RandomStateType> = extended<[number, Tick], HashMapType<number, Tick, RandomStateType>>(held3, s4, {
+					const map2: HashMapType<number, Tick, RandomStateType> = extended<[number, Tick], HashMapType<number, Tick, RandomStateType>>(held2, s2, {
 						extend: <
 							Taken,
 							Made
@@ -1955,9 +1930,9 @@ export function witnesses(): undefined {
 							return HashMap.extendReserve(deref(value), additional);
 						}
 					}, dropGlue6, dropGlue5);
-					let live5 = true;
+					let live4 = true;
 					{
-						let unwound7 = false;
+						let unwound6 = false;
 						try {
 							let v10!: Arguments;
 							const args19: [OptionType<Tick>] = [HashMap.getBorrowed(map2, 1, { borrow: (value: number) => {
@@ -1979,7 +1954,7 @@ export function witnesses(): undefined {
 								debugHex: null
 							}]);
 							print(v10);
-							live5 = false;
+							live4 = false;
 							dropGlue5(map2);
 							const copies: number[] = extended<number, number[]>(Vec.made(Vec.new(), {
 								size: 4,
@@ -2106,13 +2081,13 @@ export function witnesses(): undefined {
 								return "";
 							} }), dropGlue7);
 							{
-								let unwound6 = false;
+								let unwound5 = false;
 								try {
 									const sharedElements: RcType<number[]> = made<RcType<number[]>>(Rc.Default<number[]>({ default: () => {
 										return [];
 									} }), dropGlue8);
 									{
-										let unwound5 = false;
+										let unwound4 = false;
 										try {
 											const none: RustStringType[] = made<RustStringType[]>({ default: () => {
 												return [];
@@ -2271,14 +2246,14 @@ export function witnesses(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let greatest!: PeekMutType<number>;
-											let live6 = false;
+											let live5 = false;
 											let patternValue: OptionType<PeekMutType<number>> = BinaryHeap.peekMut(heap2);
-											if (true && patternValue !== null && (greatest = patternValue, live6 = true, true)) {
+											if (true && patternValue !== null && (greatest = patternValue, live5 = true, true)) {
 												{
-													let unwound4 = false;
+													let unwound3 = false;
 													try {
 														let v14!: Arguments;
-														live6 = false;
+														live5 = false;
 														const args27: [number] = [read<PeekMutType<number>>(greatest, { deref: (value: PeekMutType<number>) => {
 															return value.v;
 														} }, (value: PeekMutType<number>): void => {
@@ -2297,17 +2272,17 @@ export function witnesses(): undefined {
 															debugHex: null
 														}]);
 														print(v14);
-													} catch (thrown4) {
-														unwound4 = true;
-														unwinding(thrown4, () => {
-															if (live6) {
+													} catch (thrown3) {
+														unwound3 = true;
+														unwinding(thrown3, () => {
+															if (live5) {
 																PeekMut.drop(greatest);
 															}
 														});
-														throw thrown4;
+														throw thrown3;
 													} finally {
-														if (!unwound4) {
-															if (live6) {
+														if (!unwound3) {
+															if (live5) {
 																PeekMut.drop(greatest);
 															}
 														}
@@ -2595,70 +2570,70 @@ export function witnesses(): undefined {
 											}]);
 											print(v18);
 											return;
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												dropGlue8(sharedElements);
 											});
-											throw thrown5;
+											throw thrown4;
 										} finally {
-											if (!unwound5) {
+											if (!unwound4) {
 												dropGlue8(sharedElements);
 											}
 										}
 									}
-								} catch (thrown6) {
-									unwound6 = true;
-									unwinding(thrown6, () => {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
 										dropGlue7(shared);
 									});
-									throw thrown6;
+									throw thrown5;
 								} finally {
-									if (!unwound6) {
+									if (!unwound5) {
 										dropGlue7(shared);
 									}
 								}
 							}
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
-								if (live5) {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live4) {
 									dropGlue5(map2);
 								}
 							});
-							throw thrown7;
+							throw thrown6;
 						} finally {
-							if (!unwound7) {
-								if (live5) {
+							if (!unwound6) {
+								if (live4) {
 									dropGlue5(map2);
 								}
 							}
 						}
 					}
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
-						if (live3) {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live2) {
 							dropGlue4(set);
 						}
 					});
-					throw thrown8;
+					throw thrown7;
 				} finally {
-					if (!unwound8) {
-						if (live3) {
+					if (!unwound7) {
+						if (live2) {
 							dropGlue4(set);
 						}
 					}
 				}
 			}
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				dropGlue9(owned);
 			});
-			throw thrown9;
+			throw thrown8;
 		} finally {
-			if (!unwound9) {
+			if (!unwound8) {
 				dropGlue9(owned);
 			}
 		}

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U16, U32, Str, RustString, Fmt, Closure, print, unwinding, ref, deref, assignThrough, Location } from "@rydshift/mirror";
+import { U8, U16, U32, Str, RustString, Fmt, Closure, print, unwinding, ref, fieldRef, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, callMut as callMut2, call as call2 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
@@ -77,12 +77,7 @@ export type Bounded<F> = {
 export const Bounded = { applied: function<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Bounded<F>, value: number, drop0?: (value: F) => void): number {
-	const place: Bounded<F> = self;
-	return deref(ref(() => {
-		return place.step;
-	}, (value2: F) => {
-		place.step = value2;
-	}))(value, panicSite2, Location.stdAt(stdSite0));
+	return deref(fieldRef(self, "step"))(value, panicSite2, Location.stdAt(stdSite0));
 } };
 export function heldByBounded(): undefined {
 	let bounded: Bounded<Adder> = {

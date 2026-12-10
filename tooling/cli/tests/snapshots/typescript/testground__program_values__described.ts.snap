@@ -15,6 +15,9 @@ const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5
 const panicSite4 = Location.at("tooling/testground/src/program_values/described.rs", 118, 19);
 const panicSite5 = Location.at("tooling/testground/src/program_values/described.rs", 122, 5);
 const panicSite6 = Location.at("tooling/testground/src/program_values/described.rs", 134, 19);
+export interface DescribedTypes {
+	readonly A0: unknown;
+}
 export type DescribedRecord<
 	Self,
 	Associated0
@@ -611,7 +614,7 @@ export function boundByCrateTraits(): undefined {
 	const callable = Closure.callable((argument0: number) => {
 		return call(held, [argument0]);
 	}, held);
-	const given: [RustStringType, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0(impl1_2), (value: unknown) => {
+	const given: [RustStringType, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0, (value: unknown) => {
 		const held2: Adder = value as Adder;
 		const callable2 = Closure.callable((argument0: number) => {
 			return call(held2, [argument0]);
@@ -698,7 +701,7 @@ export function boundByCrateTraits(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [(((madeFresh as unknown) as (handed0: unknown) => unknown)(Closure.heldRecord(impl0(impl1_2), (value2: unknown) => {
+	const args5: [number] = [(((madeFresh as unknown) as (handed0: unknown) => unknown)(Closure.heldRecord(impl0, (value2: unknown) => {
 		const held3: Adder = value2 as Adder;
 		const callable3 = Closure.callable((argument0: number) => {
 			return call(held3, [argument0]);
@@ -835,11 +838,35 @@ export function boundByOperators(): undefined {
 	print(v2);
 	return;
 }
-export function impl0(supertrait0: {
-	"fmt"(value: Adder, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
+export const impl0 = ({
+	described: (arg0: Adder): RustStringType => {
+		return described(arg0);
+	},
+	part: (arg0: Adder): number => {
+		return part(arg0);
+	},
+	bumped: (arg0: Adder | Ref<Adder>): undefined => {
+		return bumped(deref(arg0));
+	},
+	doubled: (arg0: Adder): Adder => {
+		return doubled(arg0);
+	},
+	fresh: (): Adder => {
+		return fresh();
+	},
+	labelled: (arg0: Adder): RustStringType => {
+		return labelled<Adder, number>(arg0, impl1_2, impl0);
+	},
+	KIND,
+	part_0: U32.Debug,
+	get Debug(): {
+		"fmt"(value: Adder, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	} {
+		return impl1_2;
+	}
+} satisfies {
 	"described"(arg0: Adder): RustStringType;
 	"part"(arg0: Adder): number;
 	"bumped"(arg0: Adder | Ref<Adder>): undefined;
@@ -858,32 +885,38 @@ export function impl0(supertrait0: {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: number) => void) | undefined;
-} {
-	const record = {
-		described: (arg0: Adder): RustStringType => {
-			return described(arg0);
-		},
-		part: (arg0: Adder): number => {
-			return part(arg0);
-		},
-		bumped: (arg0: Adder | Ref<Adder>): undefined => {
-			return bumped(deref(arg0));
-		},
-		doubled: (arg0: Adder): Adder => {
-			return doubled(arg0);
-		},
-		fresh: (): Adder => {
-			return fresh();
-		},
-		labelled: (arg0: Adder): RustStringType => {
-			return labelled<Adder, number>(arg0, supertrait0, record);
-		},
-		KIND,
-		part_0: U32.Debug,
-		Debug: supertrait0
+} & {
+	readonly Debug: {
+		"fmt"(value: Adder, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
 	};
-	return record;
-}
+}) as {
+	"described"(arg0: Adder): RustStringType;
+	"part"(arg0: Adder): number;
+	"bumped"(arg0: Adder | Ref<Adder>): undefined;
+	"doubled"(arg0: Adder): Adder;
+	"fresh"(): Adder;
+	"labelled"(arg0: Adder): RustStringType;
+	readonly KIND: () => string;
+	readonly Debug: {
+		"fmt"(value: Adder, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly part_0: {
+		"fmt"(value: number, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Part_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Debug: {
+		"fmt"(value: Adder, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+};
 export const impl1 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

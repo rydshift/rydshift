@@ -114,6 +114,11 @@ export function fmt<
 		U8.Debug
 	]);
 }
+export interface BaggedTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
+}
 export type BaggedRecord<
 	Self,
 	Associated0,
@@ -1251,16 +1256,7 @@ export const impl3 = {
 			readonly IntoIter_drop?: ((value: ArrayIter<[V, number]>) => void) | undefined;
 		};
 		readonly Bag_drop?: ((value: [V, number][]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Sack<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2, impl1<V>(dictionary1), required0),
-			Debug: impl1<V>(dictionary1)
-		};
+		return impl2<V>(dictionary1, dictionary2, impl1<V>(dictionary1), required0);
 	}
 };

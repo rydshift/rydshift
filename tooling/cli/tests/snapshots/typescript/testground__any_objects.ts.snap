@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynType, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, ArrayIter, FilterIter, LocationType } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, ArrayIter, FilterIter } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/any_objects.rs", 22, 13);
@@ -81,16 +81,6 @@ function dropGlue3(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue4(value: ResultType<Pair<number>, DynType<ErrorVtable>>): void {
-	if (value.ok) {} else {
-		Dyn.drop(value.error);
-	}
-}
-function dropGlue5(value: OptionType<DynType<ErrorVtable>>): void {
-	if (value !== null) {
-		Dyn.drop(value);
-	}
-}
 export type Countdown = {
 	0: number;
 };
@@ -133,12 +123,12 @@ export function kept(loud: boolean): DynType<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
-		let v5!: DynType<{
+		let v2!: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
-		v5 = {
+		v2 = {
 			data: { 0: "kept" } satisfies Loud,
 			layout: {
 				size: 16,
@@ -158,11 +148,11 @@ export function kept(loud: boolean): DynType<{
 			},
 			vtable: {
 				[Dyn.DROP_GLUE]: dropGlue0,
-				[Dyn.COPY_KEY]: "[crate]:12138"
+				[Dyn.COPY_KEY]: "[crate]:12404"
 			}
 		};
 		v4 = {
-			data: v5,
+			data: v2,
 			layout: {
 				size: 0,
 				align: 1,
@@ -181,11 +171,16 @@ export function kept(loud: boolean): DynType<{
 				}>): void => {
 					Dyn.drop(value);
 				},
-				[Dyn.COPY_KEY]: "[crate]:12140"
+				[Dyn.COPY_KEY]: "[crate]:12406"
 			}
 		};
 	} else {
-		v4 = {
+		let v3!: DynType<{
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		v3 = {
 			data: 7,
 			layout: {
 				size: 4,
@@ -197,8 +192,9 @@ export function kept(loud: boolean): DynType<{
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.COPY_KEY]: "[crate]:12143" }
+			vtable: { [Dyn.COPY_KEY]: "[crate]:12409" }
 		};
+		v4 = v3;
 	}
 	v = {
 		data: v4,
@@ -220,7 +216,7 @@ export function kept(loud: boolean): DynType<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:12146"
+			[Dyn.COPY_KEY]: "[crate]:12412"
 		}
 	};
 	return {
@@ -243,7 +239,7 @@ export function kept(loud: boolean): DynType<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:12148"
+			[Dyn.COPY_KEY]: "[crate]:12414"
 		}
 	};
 }
@@ -476,30 +472,30 @@ export function chosen(even: boolean): DynType<ErasedIteratorRecord<number, numb
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
-		let v5!: DynType<ErasedIteratorRecord<number, number | bigint> & {
+		let v2!: DynType<ErasedIteratorRecord<number, number | bigint> & {
 			readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
-		const vt3 = {
+		const vt = {
 			next: (iterator: FilterIter<number>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: FilterIter<number>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
-					return IntegerCrossing.wideHybrid(crossed4);
-				}, (crossed5) => {
-					return Option.map(crossed5, (crossed6) => {
-						return IntegerCrossing.wideHybrid(crossed6);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
 					});
 				});
 			}
 		};
-		v5 = {
-			data: Iter.filter(Range.new<number>(0, 6), (value2: number): boolean => {
-				return U32.rem(value2, 2, panicSite5) === 0;
+		v2 = {
+			data: Iter.filter(Range.new<number>(0, 6), (value: number): boolean => {
+				return U32.rem(value, 2, panicSite5) === 0;
 			}),
 			layout: {
 				size: 8,
@@ -512,14 +508,21 @@ export function chosen(even: boolean): DynType<ErasedIteratorRecord<number, numb
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
-				...vt3,
-				Iterator: vt3
+				...vt,
+				Iterator: vt
 			}
 		};
-		v4 = v5;
+		v4 = v2;
 	} else {
-		const vt4 = impl0;
-		v4 = {
+		let v3!: DynType<ErasedIteratorRecord<number, number | bigint> & {
+			readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		const vt2 = impl0;
+		v3 = {
 			data: { 0: 3 } satisfies Countdown,
 			layout: {
 				size: 4,
@@ -532,10 +535,11 @@ export function chosen(even: boolean): DynType<ErasedIteratorRecord<number, numb
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
 			vtable: {
-				...vt4,
-				Iterator: vt4
+				...vt2,
+				Iterator: vt2
 			}
 		};
+		v4 = v3;
 	}
 	v = v4;
 	return v;
@@ -557,8 +561,10 @@ export function total(items: DynType<ErasedIteratorRecord<number, number | bigin
 	return Iter.sum(Iter.byRef(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), U32);
 }
 export function iterators(): undefined {
-	loop: for (const item of [true, false] satisfies boolean[]) {
-		const even: boolean = item;
+	const items: boolean[] = [true, false] satisfies boolean[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const even: boolean = items[i] as boolean;
 		let v!: Arguments;
 		const dyn: DynType<ErasedIteratorRecord<number, number | bigint> & {
 			readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -616,7 +622,7 @@ export function iterators(): undefined {
 		}
 	};
 	{
-		let unwound10 = false;
+		let unwound8 = false;
 		try {
 			let v2!: Arguments;
 			const dyn2: DynType<ErasedIteratorRecord<number, number | bigint> & {
@@ -851,57 +857,6 @@ export function iterators(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			const s6: unknown = Vec.new() satisfies unknown;
-			const held2: Loud = { 0: "first" } satisfies Loud;
-			let s4!: Loud;
-			let s5!: Loud;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					const held: Loud = { 0: "second" } satisfies Loud;
-					let s3!: Loud;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s3 = { 0: "third" } satisfies Loud;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					s4 = held;
-					s5 = s3;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue0(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue0(held2);
-						}
-					}
-				}
-			}
 			const vt5 = {
 				next: (iterator: ArrayIter<Loud>) => {
 					return Iter.next(iterator);
@@ -925,9 +880,9 @@ export function iterators(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
 				data: Vec.intoIter<Loud>(Vec.made([
-					held2,
-					s4,
-					s5
+					{ 0: "first" } satisfies Loud,
+					{ 0: "second" } satisfies Loud,
+					{ 0: "third" } satisfies Loud
 				] satisfies Loud[], {
 					size: 16,
 					align: 8,
@@ -968,9 +923,9 @@ export function iterators(): undefined {
 					}
 				}
 			};
-			let live3 = true;
+			let live = true;
 			{
-				let unwound9 = false;
+				let unwound7 = false;
 				try {
 					let first!: Loud;
 					const dyn6: DynType<ErasedIteratorRecord<Loud, number | bigint> & {
@@ -983,7 +938,7 @@ export function iterators(): undefined {
 					let patternValue: OptionType<Loud> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator)));
 					if (true && patternValue !== null && (first = patternValue, true)) {
 						{
-							let unwound3 = false;
+							let unwound = false;
 							try {
 								let v5!: Arguments;
 								const args9: [string] = [first[0]] satisfies [string];
@@ -1000,20 +955,20 @@ export function iterators(): undefined {
 									debugHex: null
 								}]);
 								print(v5);
-							} catch (thrown3) {
-								unwound3 = true;
-								unwinding(thrown3, () => {
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
 									dropGlue0(first);
 								});
-								throw thrown3;
+								throw thrown;
 							} finally {
-								if (!unwound3) {
+								if (!unwound) {
 									dropGlue0(first);
 								}
 							}
 						}
 					}
-					live3 = false;
+					live = false;
 					Dyn.drop(owning);
 					const vt6 = { nextBack: (iterator: ArrayIter<number>) => {
 						return Iter.nextBack(iterator);
@@ -1079,9 +1034,9 @@ export function iterators(): undefined {
 							}
 						}
 					};
-					let live4 = true;
+					let live2 = true;
 					{
-						let unwound8 = false;
+						let unwound6 = false;
 						try {
 							const vt7 = impl2;
 							const spanned: DynType<{
@@ -1116,12 +1071,12 @@ export function iterators(): undefined {
 									Iterator: impl1
 								}
 							};
-							let live5 = true;
+							let live3 = true;
 							{
-								let unwound7 = false;
+								let unwound5 = false;
 								try {
 									let v6!: Arguments;
-									live4 = false;
+									live2 = false;
 									const dyn7: DynType<{
 										"nextBack"(iterator: unknown): OptionType<number>;
 									} & {
@@ -1134,7 +1089,7 @@ export function iterators(): undefined {
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(back);
-									const s7: number[] = Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator))), void 0, {
+									const s3: number[] = Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn7), Iter.objectMembers(dyn7.vtable.Iterator, dyn7.vtable.DoubleEndedIterator))), void 0, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -1144,7 +1099,7 @@ export function iterators(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									live5 = false;
+									live3 = false;
 									const dyn8: DynType<{
 										"nextBack"(iterator: unknown): OptionType<number>;
 									} & {
@@ -1157,7 +1112,7 @@ export function iterators(): undefined {
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(spanned);
-									const args11: [number[], number[]] = [s7, Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn8), Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator))), void 0, {
+									const args11: [number[], number[]] = [s3, Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn8), Iter.objectMembers(dyn8.vtable.Iterator, dyn8.vtable.DoubleEndedIterator))), void 0, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -1194,8 +1149,8 @@ export function iterators(): undefined {
 										debugHex: null
 									}]);
 									print(v6);
-									const s9: unknown = Vec.new() satisfies unknown;
-									const held3: DynType<{
+									const s5: unknown = Vec.new() satisfies unknown;
+									const held: DynType<{
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
@@ -1219,19 +1174,19 @@ export function iterators(): undefined {
 											}>): void => {
 												Dyn.drop(value);
 											},
-											[Dyn.COPY_KEY]: "[crate]:12556"
+											[Dyn.COPY_KEY]: "[crate]:12822"
 										}
 									};
-									let s8!: DynType<{
+									let s4!: DynType<{
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}>;
-									let live6 = true;
+									let live4 = true;
 									{
-										let unwound4 = false;
+										let unwound2 = false;
 										try {
-											s8 = {
+											s4 = {
 												data: kept(false),
 												layout: {
 													size: 0,
@@ -1251,31 +1206,31 @@ export function iterators(): undefined {
 													}>): void => {
 														Dyn.drop(value);
 													},
-													[Dyn.COPY_KEY]: "[crate]:12559"
+													[Dyn.COPY_KEY]: "[crate]:12825"
 												}
 											};
-											live6 = false;
-										} catch (thrown4) {
-											unwound4 = true;
-											unwinding(thrown4, () => {
-												if (live6) {
-													Dyn.drop(held3);
+											live4 = false;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live4) {
+													Dyn.drop(held);
 												}
 											});
-											throw thrown4;
+											throw thrown2;
 										} finally {
-											if (!unwound4) {
-												if (live6) {
-													Dyn.drop(held3);
+											if (!unwound2) {
+												if (live4) {
+													Dyn.drop(held);
 												}
 											}
 										}
 									}
-									const held4: DynType<{
+									const held2: DynType<{
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}>[] = Vec.made([held3, s8] satisfies DynType<{
+									}>[] = Vec.made([held, s4] satisfies DynType<{
 										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
@@ -1295,12 +1250,12 @@ export function iterators(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									let live7 = true;
+									let live5 = true;
 									{
-										let unwound6 = false;
+										let unwound4 = false;
 										try {
 											let v7!: Arguments;
-											const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(held4))] satisfies [number | bigint];
+											const args13: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(held2))] satisfies [number | bigint];
 											const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 											v7 = Fmt.compose(["holding ", "\n"], args14, [{
 												arg: 0,
@@ -1314,8 +1269,8 @@ export function iterators(): undefined {
 												debugHex: null
 											}]);
 											print(v7);
-											live7 = false;
-											dropGlue1(held4);
+											live5 = false;
+											dropGlue1(held2);
 											const quiet: DynType<{
 												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 												readonly [Dyn.COPY_KEY]?: string;
@@ -1338,103 +1293,103 @@ export function iterators(): undefined {
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: { [Dyn.COPY_KEY]: "[crate]:12593" }
+												vtable: { [Dyn.COPY_KEY]: "[crate]:12859" }
 											};
-											let live8 = true;
+											let live6 = true;
 											{
-												let unwound5 = false;
+												let unwound3 = false;
 												try {
-													live8 = false;
+													live6 = false;
 													Dyn.drop(quiet);
 													return;
-												} catch (thrown5) {
-													unwound5 = true;
-													unwinding(thrown5, () => {
-														if (live8) {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
+														if (live6) {
 															Dyn.drop(quiet);
 														}
 													});
-													throw thrown5;
+													throw thrown3;
 												} finally {
-													if (!unwound5) {
-														if (live8) {
+													if (!unwound3) {
+														if (live6) {
 															Dyn.drop(quiet);
 														}
 													}
 												}
 											}
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
-												if (live7) {
-													dropGlue1(held4);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live5) {
+													dropGlue1(held2);
 												}
 											});
-											throw thrown6;
+											throw thrown4;
 										} finally {
-											if (!unwound6) {
-												if (live7) {
-													dropGlue1(held4);
+											if (!unwound4) {
+												if (live5) {
+													dropGlue1(held2);
 												}
 											}
 										}
 									}
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live5) {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live3) {
 											Dyn.drop(spanned);
 										}
 									});
-									throw thrown7;
+									throw thrown5;
 								} finally {
-									if (!unwound7) {
-										if (live5) {
+									if (!unwound5) {
+										if (live3) {
 											Dyn.drop(spanned);
 										}
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
-								if (live4) {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live2) {
 									Dyn.drop(back);
 								}
 							});
-							throw thrown8;
+							throw thrown6;
 						} finally {
-							if (!unwound8) {
-								if (live4) {
+							if (!unwound6) {
+								if (live2) {
 									Dyn.drop(back);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
-						if (live3) {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						if (live) {
 							Dyn.drop(owning);
 						}
 					});
-					throw thrown9;
+					throw thrown7;
 				} finally {
-					if (!unwound9) {
-						if (live3) {
+					if (!unwound7) {
+						if (live) {
 							Dyn.drop(owning);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				Dyn.drop(stepped);
 			});
-			throw thrown10;
+			throw thrown8;
 		} finally {
-			if (!unwound10) {
+			if (!unwound8) {
 				Dyn.drop(stepped);
 			}
 		}
@@ -1731,7 +1686,8 @@ export function anys(): undefined {
 	{
 		let unwound9 = false;
 		try {
-			loop: for (const item of values) {
+			const len = values.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
 				const value: DynType<{
 					readonly typeId: string;
 				} & {
@@ -1742,7 +1698,17 @@ export function anys(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item;
+				}> = values[i] as DynType<{
+					readonly typeId: string;
+				} & {
+					readonly Any: {
+						readonly typeId: string;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v!: Arguments;
 				const args: [RustStringType] = [described(value)] satisfies [RustStringType];
 				const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -2049,7 +2015,7 @@ export function anys(): undefined {
 							]);
 							print(v6);
 							const s8: unknown = Vec.new() satisfies unknown;
-							const vt7 = impl3({ typeId: "[identity]" });
+							const vt7 = impl3;
 							const components: DynType<{
 								"name"(arg0: unknown): RustStringType;
 								"asAny"(arg0: unknown): DynType<{
@@ -2158,7 +2124,8 @@ export function anys(): undefined {
 							{
 								let unwound6 = false;
 								try {
-									loop2: for (const item2 of components) {
+									const len2 = components.length;
+									loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
 										const component: DynType<{
 											"name"(arg0: unknown): RustStringType;
 											"asAny"(arg0: unknown): DynType<{
@@ -2195,7 +2162,43 @@ export function anys(): undefined {
 											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 											readonly [Dyn.COPY_KEY]?: string;
 											readonly [Dyn.PLACED]?: boolean;
-										}> = item2;
+										}> = components[i2] as DynType<{
+											"name"(arg0: unknown): RustStringType;
+											"asAny"(arg0: unknown): DynType<{
+												readonly typeId: string;
+											} & {
+												readonly Any: {
+													readonly typeId: string;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}>;
+										} & {
+											readonly Component: {
+												"name"(arg0: unknown): RustStringType;
+												"asAny"(arg0: unknown): DynType<{
+													readonly typeId: string;
+												} & {
+													readonly Any: {
+														readonly typeId: string;
+													};
+												} & {
+													readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+													readonly [Dyn.COPY_KEY]?: string;
+													readonly [Dyn.PLACED]?: boolean;
+												}>;
+											};
+											readonly Any: {
+												readonly typeId: string;
+												readonly typeIdOf?: ((value: unknown) => string) | undefined;
+											};
+										} & {
+											readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+											readonly [Dyn.COPY_KEY]?: string;
+											readonly [Dyn.PLACED]?: boolean;
+										}>;
 										let health!: Health;
 										const dyn: DynType<{
 											"name"(arg0: unknown): RustStringType;
@@ -2342,7 +2345,7 @@ export function anys(): undefined {
 										vtable: {
 											...vt9,
 											Any: vt9,
-											[Dyn.COPY_KEY]: "[crate]:12883",
+											[Dyn.COPY_KEY]: "[crate]:13149",
 											[Dyn.PLACED]: true
 										}
 									};
@@ -2805,10 +2808,10 @@ export function errors(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound12 = false;
+		let unwound10 = false;
 		try {
 			tested("text", text);
-			const vt = impl10(impl6);
+			const vt = impl10;
 			const coded: DynType<{
 				"code"(arg0: unknown): number;
 			} & {
@@ -2855,7 +2858,7 @@ export function errors(): undefined {
 				}
 			};
 			{
-				let unwound11 = false;
+				let unwound9 = false;
 				try {
 					let v!: Arguments;
 					const dyn: DynType<{
@@ -2915,7 +2918,7 @@ export function errors(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
-						let unwound10 = false;
+						let unwound8 = false;
 						try {
 							let refused!: Refused;
 							const object_: DynType<ErrorVtable> = changed;
@@ -2996,57 +2999,31 @@ export function errors(): undefined {
 							let live = false;
 							if (!matched && true && !patternValue2.ok && (back = patternValue2.error, live = true, true)) {
 								{
-									let unwound5 = false;
+									let unwound4 = false;
 									try {
 										matched = true;
 										let v4!: Arguments;
 										live = false;
 										const object_4: DynType<ErrorVtable> = back;
 										const identity4 = "[identity]";
-										const held: ResultType<Pair<number>, DynType<ErrorVtable>> = Dyn.holdsError<Pair<number>>(object_4.data, object_4.layout, identity4) ? ok(object_4.data) : err(object_4);
-										let s!: {
-											"call"(arg0: Pair<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-										}["call"];
-										let live2 = true;
+										const operand: ResultType<number, DynType<ErrorVtable>> = Result.map(Dyn.holdsError<Pair<number>>(object_4.data, object_4.layout, identity4) ? ok(object_4.data) : err(object_4), (pair2: Pair<number>): number => {
+											return pair2[1];
+										});
+										let v5!: OptionType<number>;
 										{
 											let unwound3 = false;
 											try {
-												s = (pair2: Pair<number>): number => {
-													return pair2[1];
-												};
-												live2 = false;
+												v5 = Result.ok(operand);
 											} catch (thrown3) {
 												unwound3 = true;
 												unwinding(thrown3, () => {
-													if (live2) {
-														dropGlue4(held);
+													if (!operand.ok) {
+														Dyn.drop(operand.error);
 													}
 												});
 												throw thrown3;
 											} finally {
 												if (!unwound3) {
-													if (live2) {
-														dropGlue4(held);
-													}
-												}
-											}
-										}
-										const operand: ResultType<number, DynType<ErrorVtable>> = Result.map(held, s);
-										let v5!: OptionType<number>;
-										{
-											let unwound4 = false;
-											try {
-												v5 = Result.ok(operand);
-											} catch (thrown4) {
-												unwound4 = true;
-												unwinding(thrown4, () => {
-													if (!operand.ok) {
-														Dyn.drop(operand.error);
-													}
-												});
-												throw thrown4;
-											} finally {
-												if (!unwound4) {
 													if (!operand.ok) {
 														Dyn.drop(operand.error);
 													}
@@ -3067,16 +3044,16 @@ export function errors(): undefined {
 											debugHex: null
 										}]);
 										print(v4);
-									} catch (thrown5) {
-										unwound5 = true;
-										unwinding(thrown5, () => {
+									} catch (thrown4) {
+										unwound4 = true;
+										unwinding(thrown4, () => {
 											if (live) {
 												Dyn.drop(back);
 											}
 										});
-										throw thrown5;
+										throw thrown4;
 									} finally {
-										if (!unwound5) {
+										if (!unwound4) {
 											if (live) {
 												Dyn.drop(back);
 											}
@@ -3106,13 +3083,13 @@ export function errors(): undefined {
 										Error: vt3,
 										Debug: impl4,
 										Display: impl5,
-										[Dyn.COPY_KEY]: "[crate]:13298"
+										[Dyn.COPY_KEY]: "[crate]:13564"
 									}
 								};
 							} }.from({ 0: 7 } satisfies Refused));
-							let live3 = true;
+							let live2 = true;
 							{
-								let unwound9 = false;
+								let unwound7 = false;
 								try {
 									let refused2!: Refused;
 									let patternValue3: OptionType<Refused> = Option.andThen(Io.getMut(ref(() => {
@@ -3128,81 +3105,55 @@ export function errors(): undefined {
 										refused2[0] = 70;
 									}
 									let v6!: Arguments;
-									live3 = false;
-									const held2: OptionType<DynType<ErrorVtable>> = Io.intoInner(io);
-									let s2!: {
-										"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): OptionType<Refused>;
-									}["call"];
-									let live5 = true;
-									{
-										let unwound8 = false;
-										try {
-											s2 = (inner2: DynType<ErrorVtable>): OptionType<Refused> => {
-												let live4 = true;
+									live2 = false;
+									const args9: [OptionType<number>] = [Option.map(Option.andThen(Io.intoInner(io), (inner2: DynType<ErrorVtable>): OptionType<Refused> => {
+										let live3 = true;
+										{
+											let unwound6 = false;
+											try {
+												live3 = false;
+												const object_6: DynType<ErrorVtable> = inner2;
+												const identity6 = "[identity]";
+												const operand2: ResultType<Refused, DynType<ErrorVtable>> = Dyn.holdsError<Refused>(object_6.data, object_6.layout, identity6) ? ok(object_6.data) : err(object_6);
+												let v7!: OptionType<Refused>;
 												{
-													let unwound7 = false;
+													let unwound5 = false;
 													try {
-														live4 = false;
-														const object_6: DynType<ErrorVtable> = inner2;
-														const identity6 = "[identity]";
-														const operand2: ResultType<Refused, DynType<ErrorVtable>> = Dyn.holdsError<Refused>(object_6.data, object_6.layout, identity6) ? ok(object_6.data) : err(object_6);
-														let v7!: OptionType<Refused>;
-														{
-															let unwound6 = false;
-															try {
-																v7 = Result.ok(operand2);
-															} catch (thrown6) {
-																unwound6 = true;
-																unwinding(thrown6, () => {
-																	if (!operand2.ok) {
-																		Dyn.drop(operand2.error);
-																	}
-																});
-																throw thrown6;
-															} finally {
-																if (!unwound6) {
-																	if (!operand2.ok) {
-																		Dyn.drop(operand2.error);
-																	}
-																}
-															}
-														}
-														return v7;
-													} catch (thrown7) {
-														unwound7 = true;
-														unwinding(thrown7, () => {
-															if (live4) {
-																Dyn.drop(inner2);
+														v7 = Result.ok(operand2);
+													} catch (thrown5) {
+														unwound5 = true;
+														unwinding(thrown5, () => {
+															if (!operand2.ok) {
+																Dyn.drop(operand2.error);
 															}
 														});
-														throw thrown7;
+														throw thrown5;
 													} finally {
-														if (!unwound7) {
-															if (live4) {
-																Dyn.drop(inner2);
+														if (!unwound5) {
+															if (!operand2.ok) {
+																Dyn.drop(operand2.error);
 															}
 														}
 													}
 												}
-											};
-											live5 = false;
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
-												if (live5) {
-													dropGlue5(held2);
-												}
-											});
-											throw thrown8;
-										} finally {
-											if (!unwound8) {
-												if (live5) {
-													dropGlue5(held2);
+												return v7;
+											} catch (thrown6) {
+												unwound6 = true;
+												unwinding(thrown6, () => {
+													if (live3) {
+														Dyn.drop(inner2);
+													}
+												});
+												throw thrown6;
+											} finally {
+												if (!unwound6) {
+													if (live3) {
+														Dyn.drop(inner2);
+													}
 												}
 											}
 										}
-									}
-									const args9: [OptionType<number>] = [Option.map(Option.andThen(held2, s2), (refused3: Refused): number => {
+									}), (refused3: Refused): number => {
 										return refused3[0];
 									})] satisfies [OptionType<number>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -3219,54 +3170,54 @@ export function errors(): undefined {
 									}]);
 									print(v6);
 									return;
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
-										if (live3) {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live2) {
 											Io.dropError(io);
 										}
 									});
-									throw thrown9;
+									throw thrown7;
 								} finally {
-									if (!unwound9) {
-										if (live3) {
+									if (!unwound7) {
+										if (live2) {
 											Io.dropError(io);
 										}
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
 								Dyn.drop(changed);
 							});
-							throw thrown10;
+							throw thrown8;
 						} finally {
-							if (!unwound10) {
+							if (!unwound8) {
 								Dyn.drop(changed);
 							}
 						}
 					}
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
 						Dyn.drop(coded);
 					});
-					throw thrown11;
+					throw thrown9;
 				} finally {
-					if (!unwound11) {
+					if (!unwound9) {
 						Dyn.drop(coded);
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				Dyn.drop(text);
 			});
-			throw thrown12;
+			throw thrown10;
 		} finally {
-			if (!unwound12) {
+			if (!unwound10) {
 				Dyn.drop(text);
 			}
 		}
@@ -3287,12 +3238,11 @@ export const impl1 = { next: (arg0: Bounds | Ref<Bounds>): OptionType<number> =>
 export const impl2 = { nextBack: (arg0: Bounds | Ref<Bounds>): OptionType<number> => {
 	return nextBack(deref(arg0));
 } };
-export function impl3(supertrait0: {
-	readonly typeId: string;
-	readonly typeIdOf?: ((value: Health) => string) | undefined;
-}): {
-	"name"(arg0: Health): RustStringType;
-	"asAny"(arg0: Health): DynType<{
+export const impl3 = {
+	name: (arg0: Health): RustStringType => {
+		return name(arg0);
+	},
+	asAny: (arg0: Health): DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -3302,33 +3252,11 @@ export function impl3(supertrait0: {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>;
-	readonly Any: {
-		readonly typeId: string;
-		readonly typeIdOf?: ((value: Health) => string) | undefined;
-	};
-} {
-	const record = {
-		name: (arg0: Health): RustStringType => {
-			return name(arg0);
-		},
-		asAny: (arg0: Health): DynType<{
-			readonly typeId: string;
-		} & {
-			readonly Any: {
-				readonly typeId: string;
-			};
-		} & {
-			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}> => {
-			return asAny(arg0);
-		},
-		Any: supertrait0
-	};
-	return record;
-}
+	}> => {
+		return asAny(arg0);
+	},
+	Any: { typeId: "[identity]" }
+};
 export const impl4 = { fmt: (arg0: Refused, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
@@ -3355,10 +3283,10 @@ export function impl7<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Pair<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record = { fmt: (arg0: Pair<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt3<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record2;
+	return record;
 }
 export function impl8<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -3367,10 +3295,10 @@ export function impl8<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	"fmt"(value: Pair<T>, formatter: FormatterType): unknown;
 } {
-	const record3 = { fmt: (arg0: Pair<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record2 = { fmt: (arg0: Pair<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt4<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record3;
+	return record2;
 }
 export function impl9<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -3383,7 +3311,7 @@ export function impl9<T>(dictionary1: {
 } & {
 	readonly cause: (value: Pair<T>) => OptionType<DynType<ErrorVtable>>;
 } {
-	const record4 = {
+	const record3 = {
 		source: (value: Pair<T>): null => {
 			return null;
 		},
@@ -3391,36 +3319,18 @@ export function impl9<T>(dictionary1: {
 			return Dyn.DEPRECATED_DESCRIPTION;
 		},
 		cause: (value: Pair<T>) => {
-			return record4.source(value);
+			return record3.source(value);
 		}
 	};
-	return record4;
+	return record3;
 }
-export function impl10(supertrait0: {
-	readonly source: (value: Refused) => OptionType<DynType<ErrorVtable>>;
-} & {
-	readonly description: (value: Refused) => string;
-} & {
-	readonly cause: (value: Refused) => OptionType<DynType<ErrorVtable>>;
-}): {
-	"code"(arg0: Refused): number;
-	readonly Error: {
-		readonly source: (value: Refused) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Refused) => string;
-	} & {
-		readonly cause: (value: Refused) => OptionType<DynType<ErrorVtable>>;
-	};
-} {
-	const record5 = {
-		code: (arg0: Refused): number => {
-			return code(arg0);
-		},
-		Error: supertrait0
-	};
-	return record5;
-}
-Island.registerObject("[crate]:12138", Island.of<Loud>({
+export const impl10 = {
+	code: (arg0: Refused): number => {
+		return code(arg0);
+	},
+	Error: impl6
+};
+Island.registerObject("[crate]:12404", Island.of<Loud>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value[0]);
 	},
@@ -3430,7 +3340,7 @@ Island.registerObject("[crate]:12138", Island.of<Loud>({
 }), () => {
 	return {
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:12138"
+		[Dyn.COPY_KEY]: "[crate]:12404"
 	};
 }, {
 	size: 16,
@@ -3448,7 +3358,7 @@ Island.registerObject("[crate]:12138", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12140", Island.dynObject<DynType<{
+Island.registerObject("[crate]:12406", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3461,7 +3371,7 @@ Island.registerObject("[crate]:12140", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12140"
+		[Dyn.COPY_KEY]: "[crate]:12406"
 	};
 }, {
 	size: 0,
@@ -3473,8 +3383,8 @@ Island.registerObject("[crate]:12140", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12143", Island.u32, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:12143" };
+Island.registerObject("[crate]:12409", Island.u32, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:12409" };
 }, {
 	size: 4,
 	align: 4,
@@ -3485,7 +3395,7 @@ Island.registerObject("[crate]:12143", Island.u32, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12146", Island.dynObject<DynType<{
+Island.registerObject("[crate]:12412", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3498,7 +3408,7 @@ Island.registerObject("[crate]:12146", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12146"
+		[Dyn.COPY_KEY]: "[crate]:12412"
 	};
 }, {
 	size: 0,
@@ -3510,7 +3420,7 @@ Island.registerObject("[crate]:12146", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12148", Island.dynObject<DynType<{
+Island.registerObject("[crate]:12414", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3523,7 +3433,7 @@ Island.registerObject("[crate]:12148", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12148"
+		[Dyn.COPY_KEY]: "[crate]:12414"
 	};
 }, {
 	size: 0,
@@ -3535,7 +3445,7 @@ Island.registerObject("[crate]:12148", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12556", Island.dynObject<DynType<{
+Island.registerObject("[crate]:12822", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3548,7 +3458,7 @@ Island.registerObject("[crate]:12556", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12556"
+		[Dyn.COPY_KEY]: "[crate]:12822"
 	};
 }, {
 	size: 0,
@@ -3560,7 +3470,7 @@ Island.registerObject("[crate]:12556", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12559", Island.dynObject<DynType<{
+Island.registerObject("[crate]:12825", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3573,7 +3483,7 @@ Island.registerObject("[crate]:12559", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12559"
+		[Dyn.COPY_KEY]: "[crate]:12825"
 	};
 }, {
 	size: 0,
@@ -3585,8 +3495,8 @@ Island.registerObject("[crate]:12559", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12593", Island.rustString, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:12593" };
+Island.registerObject("[crate]:12859", Island.rustString, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:12859" };
 }, {
 	size: 24,
 	align: 8,
@@ -3603,12 +3513,12 @@ Island.registerObject("[crate]:12593", Island.rustString, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12883", Island.u8, () => {
+Island.registerObject("[crate]:13149", Island.u8, () => {
 	const vt8 = { typeId: "[identity]" };
 	return {
 		...vt8,
 		Any: vt8,
-		[Dyn.COPY_KEY]: "[crate]:12883",
+		[Dyn.COPY_KEY]: "[crate]:13149",
 		[Dyn.PLACED]: true
 	};
 }, {
@@ -3637,7 +3547,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:13298", Island.of<Refused>({
+Island.registerObject("[crate]:13564", Island.of<Refused>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
@@ -3651,7 +3561,7 @@ Island.registerObject("[crate]:13298", Island.of<Refused>({
 		Error: vt2,
 		Debug: impl4,
 		Display: impl5,
-		[Dyn.COPY_KEY]: "[crate]:13298"
+		[Dyn.COPY_KEY]: "[crate]:13564"
 	};
 }, {
 	size: 4,

@@ -181,18 +181,27 @@ export function caesar(text: string, amount: number): RustStringType {
 		const c2: boolean = Char.isAsciiLowercase(character);
 		let v4!: number;
 		if (c2) {
-			v4 = 97;
-		} else if (Char.isAsciiUppercase(character)) {
-			v4 = 65;
+			let v!: number;
+			v = 97;
+			v4 = v;
 		} else {
-			return character;
+			const c: boolean = Char.isAsciiUppercase(character);
+			let v3!: number;
+			if (c) {
+				let v2!: number;
+				v2 = 65;
+				v3 = v2;
+			} else {
+				return character;
+			}
+			v4 = v3;
 		}
 		const base: number = v4;
 		return Char.fromU8(U8.add(base, U8.rem(U8.add(U8.sub(U8.cast(character, "char"), base, panicSite1), U8.rem(amount, 26, panicSite2), panicSite3), 26, panicSite3), panicSite4));
 	}));
 }
 export function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_231811, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_235877, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -333,11 +342,15 @@ export function SYMBOLS(): [number, string][] {
 }
 export function toRoman(value2: number): RustStringType {
 	let result: RustStringType = RustString.new();
-	loop: for (const item of SYMBOLS().slice()) {
-		const item2: [number, string] = item;
+	const items: [number, string][] = SYMBOLS().map((element: [number, string]): [number, string] => {
+		return [element[0], element[1]] as [number, string];
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, string] = items[i] as [number, string];
 		let number_!: number;
 		let symbol_!: string;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
 		loop2: while (true) {
 			if (value2 >= number_) {
@@ -392,7 +405,9 @@ export function fromRoman(text: string): OptionType<number> {
 	}.eq(toRoman(total2), text) ? some(total2) : null;
 }
 export function value(character: string): OptionType<number> {
-	return Option.andThen(Iter.find(Vec.iter(SYMBOLS().slice()), (parameter: [number, string]): boolean => {
+	return Option.andThen(Iter.find(Vec.iter(SYMBOLS().map((element: [number, string]): [number, string] => {
+		return [element[0], element[1]] as [number, string];
+	})), (parameter: [number, string]): boolean => {
 		let symbol_!: string;
 		const patternValue = parameter;
 		true && true && (symbol_ = patternValue[1], true);
@@ -944,9 +959,13 @@ export function longestCommonSubsequence(left: string, right: string): RustStrin
 			}.eq(leftCharacter, rightCharacter);
 			let v3!: number;
 			if (c) {
-				v3 = I32.add(Vec.index(Vec.index(lengths, leftIndex, panicSite70), rightIndex, panicSite71), 1, panicSite72);
+				let v!: number;
+				v = I32.add(Vec.index(Vec.index(lengths, leftIndex, panicSite70), rightIndex, panicSite71), 1, panicSite72);
+				v3 = v;
 			} else {
-				v3 = I32.max(Vec.index(Vec.index(lengths, leftIndex, panicSite73), Usize.add(rightIndex, 1, panicSite74), panicSite75), Vec.index(Vec.index(lengths, Usize.add(leftIndex, 1, panicSite76), panicSite77), rightIndex, panicSite78));
+				let v2!: number;
+				v2 = I32.max(Vec.index(Vec.index(lengths, leftIndex, panicSite73), Usize.add(rightIndex, 1, panicSite74), panicSite75), Vec.index(Vec.index(lengths, Usize.add(leftIndex, 1, panicSite76), panicSite77), rightIndex, panicSite78));
+				v3 = v2;
 			}
 			Vec.indexMut(Vec.index(lengths, Usize.add(leftIndex, 1, panicSite79), panicSite80), Usize.add(rightIndex, 1, panicSite81), panicSite82).v = v3;
 		}
@@ -1003,13 +1022,13 @@ export function queens(row: number | bigint, size: number | bigint, columns: boo
 		let patternValue: [number | bigint, number | bigint] = [Usize.add(row, column, panicSite99), Usize.sub(Usize.add(Usize.sub(Usize.mul(3, size, panicSite100), 2, panicSite100), row, panicSite100), column, panicSite100)] satisfies [number | bigint, number | bigint];
 		true && (down = patternValue[0], true) && (up = patternValue[1], true);
 		if (!Vec.index(columns, IntegerCrossing.narrowHybrid(column), panicSite101) && !Vec.index(diagonals, IntegerCrossing.narrowHybrid(down), panicSite102) && !Vec.index(diagonals, IntegerCrossing.narrowHybrid(up), panicSite103)) {
-			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite104).v = true;
-			Vec.indexMut(diagonals, IntegerCrossing.narrowHybrid(down), panicSite105).v = true;
-			Vec.indexMut(diagonals, IntegerCrossing.narrowHybrid(up), panicSite106).v = true;
+			Vec.setIndex(columns, IntegerCrossing.narrowHybrid(column), true, panicSite104);
+			Vec.setIndex(diagonals, IntegerCrossing.narrowHybrid(down), true, panicSite105);
+			Vec.setIndex(diagonals, IntegerCrossing.narrowHybrid(up), true, panicSite106);
 			total = Usize.add(total, queens(Usize.add(row, 1, panicSite107), size, columns, diagonals), panicSite108);
-			Vec.indexMut(columns, IntegerCrossing.narrowHybrid(column), panicSite109).v = false;
-			Vec.indexMut(diagonals, IntegerCrossing.narrowHybrid(down), panicSite110).v = false;
-			Vec.indexMut(diagonals, IntegerCrossing.narrowHybrid(up), panicSite111).v = false;
+			Vec.setIndex(columns, IntegerCrossing.narrowHybrid(column), false, panicSite109);
+			Vec.setIndex(diagonals, IntegerCrossing.narrowHybrid(down), false, panicSite110);
+			Vec.setIndex(diagonals, IntegerCrossing.narrowHybrid(up), false, panicSite111);
 		}
 	}
 	return total;
@@ -1571,9 +1590,9 @@ export function panicCaseInvalidBase(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_231811: {
+const pointed$[crate]_235877: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:231811", pointed$[crate]_231811);
+Island.registerValue("[crate]:235877", pointed$[crate]_235877);

@@ -305,7 +305,7 @@ export function phantoms(): undefined {
 	} satisfies Tagged<Marker>;
 	let v3!: Arguments;
 	const args5: [number, Tagged<Marker>] = [copied2.id, markedCopy] satisfies [number, Tagged<Marker>];
-	const args6: Argument[] = [Fmt.arg(args5[1], impl6<Marker>(impl3, {
+	const record = impl6<Marker>(impl3, {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -314,7 +314,8 @@ export function phantoms(): undefined {
 		name: "testground::trait_values::Marker",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
+	});
+	const args6: Argument[] = [Fmt.arg(args5[1], record.fmt), Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
 		" ",
@@ -343,7 +344,7 @@ export function phantoms(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [Tagged<Marker>] = [markedCopy] satisfies [Tagged<Marker>];
-	const args8: Argument[] = [Fmt.arg(args7[0], impl6<Marker>(impl3, {
+	const record2 = impl6<Marker>(impl3, {
 		size: 0,
 		align: 1,
 		copy: true,
@@ -352,7 +353,8 @@ export function phantoms(): undefined {
 		name: "testground::trait_values::Marker",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).fmt)] satisfies Argument[];
+	});
+	const args8: Argument[] = [Fmt.arg(args7[0], record2.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -719,6 +721,9 @@ export type GenericRecord<
 };
 export function next(value2: number): number {
 	return U8.add(value2, 1, panicSite0);
+}
+export interface AssociatedTypes {
+	readonly A0: unknown;
 }
 export type AssociatedRecord<
 	Self,
@@ -2427,4 +2432,4 @@ export const impl24 = {
 	},
 	owned_0: impl23
 };
-Island.registerValue("[crate]:9016", Selected.incremented);
+Island.registerValue("[crate]:9342", Selected.incremented);

@@ -224,6 +224,9 @@ export function swapped<P>(self: Plain, left: P | Ref<P>, right: P | Ref<P>, dic
 	Mem.swapThrough(left, right);
 	return;
 }
+export interface MutatedTypes {
+	readonly A0: unknown;
+}
 export type MutatedRecord<
 	Self,
 	Associated0
@@ -1857,16 +1860,7 @@ export const impl6 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1), required0),
-			Debug: impl4<V>(dictionary1)
-		};
+		return impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1), required0);
 	}
 };

@@ -132,7 +132,7 @@ export function hex<T>(value: T, dictionary1: {
 	return v;
 }
 export function formatting(): undefined {
-	const vt = impl0(U16.LowerHex, U16.UpperHex, U16.Octal, U16.Binary);
+	const vt = impl0;
 	const hexed: DynType<{} & {
 		readonly Hexed: {};
 		readonly LowerHex: {
@@ -457,7 +457,7 @@ export function formatting(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt2 = impl0(U16.LowerHex, U16.UpperHex, U16.Octal, U16.Binary);
+	const vt2 = impl0;
 	const boxed: DynType<{} & {
 		readonly Hexed: {};
 		readonly LowerHex: {
@@ -550,7 +550,7 @@ export function formatting(): undefined {
 							}
 						}
 					}
-					const vt3 = impl1(impl0(U16.LowerHex, U16.UpperHex, U16.Octal, U16.Binary));
+					const vt3 = impl1;
 					const wide: DynType<{} & {
 						readonly Wide: {};
 						readonly Hexed: {};
@@ -585,7 +585,7 @@ export function formatting(): undefined {
 						vtable: {
 							...vt3,
 							Wide: vt3,
-							Hexed: impl0(U16.LowerHex, U16.UpperHex, U16.Octal, U16.Binary),
+							Hexed: impl0,
 							LowerHex: U16.LowerHex,
 							UpperHex: U16.UpperHex,
 							Octal: U16.Octal,
@@ -782,7 +782,7 @@ export function formatting(): undefined {
 						}
 					]);
 					print(v5);
-					const vt4 = impl2(F64.LowerExp, F64.UpperExp);
+					const vt4 = impl2;
 					const scientific: DynType<{} & {
 						readonly Scientific: {};
 						readonly LowerExp: {
@@ -896,7 +896,7 @@ export function formatting(): undefined {
 						debugHex: null
 					}]);
 					print(v6);
-					const vt5 = impl4(impl3);
+					const vt5 = impl4;
 					const pointed: DynType<{} & {
 						readonly Pointed: {};
 						readonly Pointer: {
@@ -1144,10 +1144,7 @@ export function stringed<T>(value: T, dictionary1: {
 	return dictionary1.toString(value);
 }
 export function comparisons(): undefined {
-	const vt = impl6({
-		...U8.PartialEq,
-		isEq: true
-	});
+	const vt = impl6;
 	const matched: DynType<{
 		"base"(arg0: unknown): number;
 	} & {
@@ -1491,7 +1488,7 @@ export function comparisons(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt2 = impl7(Char.Display);
+	const vt2 = impl7;
 	const labeled: DynType<{} & {
 		readonly Labeled: {};
 		readonly Display: {
@@ -1609,9 +1606,7 @@ export function comparisons(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const vt3 = impl8({ toString: (value: number) => {
-		return RustString.toString(value, I32.Display);
-	} });
+	const vt3 = impl8;
 	const stringy: DynType<{} & {
 		readonly Stringy: {};
 		readonly ToString: {
@@ -1772,9 +1767,7 @@ export function bumped<T>(value: T | Ref<T>, dictionary1: {
 }
 export function views(): undefined {
 	const name: RustStringType = RustString.from("named");
-	const vt = impl9({ asRef: (value: RustStringType) => {
-		return value.text;
-	} });
+	const vt = impl9;
 	const named: DynType<{} & {
 		readonly Named: {};
 		readonly AsRef: {
@@ -1924,9 +1917,7 @@ export function views(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt2 = impl10({ borrow: (value: number) => {
-		return value;
-	} });
+	const vt2 = impl10;
 	const kept: DynType<{} & {
 		readonly Kept: {};
 		readonly Borrow: {
@@ -1998,9 +1989,7 @@ export function views(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const vt3 = impl11({ asMut: (value: number[]) => {
-		return deref(value);
-	} });
+	const vt3 = impl11;
 	const buffer: DynType<{} & {
 		readonly Buffer: {};
 		readonly AsMut: {
@@ -2068,9 +2057,7 @@ export function views(): undefined {
 	}]);
 	print(v4);
 	let byte: number = 4;
-	const vt4 = impl12({ borrowMut: (value: Ref<number>) => {
-		return value;
-	} });
+	const vt4 = impl12;
 	const slot: DynType<{} & {
 		readonly Slot: {};
 		readonly BorrowMut: {
@@ -2209,6 +2196,7 @@ export function views(): undefined {
 	print(v6);
 	return;
 }
+export interface HandleTypes {}
 export type HandleRecord<Self> = {
 	readonly Deref: {
 		"deref"(value: Self): number;
@@ -2223,6 +2211,7 @@ export type HandleObjectRecord<Self> = {
 		readonly Target_drop?: ((value: number) => void) | undefined;
 	};
 };
+export interface HandleMutTypes {}
 export type HandleMutRecord<Self> = {
 	readonly DerefMut: {
 		"derefMut"(value: Self | Ref<Self>): Ref<number>;
@@ -2242,9 +2231,7 @@ export function pointee<T>(value: T, dictionary1: {
 }
 export function dereferences(): undefined {
 	const held: number = 7;
-	const vt = impl13({ deref: (value: number) => {
-		return value;
-	} });
+	const vt = impl13;
 	const handle: DynType<{} & {
 		readonly Handle: {};
 		readonly Deref: {
@@ -2363,9 +2350,7 @@ export function dereferences(): undefined {
 	}]);
 	print(v);
 	let lent: number = 20;
-	const vt2 = impl14({ derefMut: (value: Ref<number>) => {
-		return value;
-	} });
+	const vt2 = impl14;
 	const handleMut: DynType<{} & {
 		readonly HandleMut: {};
 		readonly DerefMut: {
@@ -2576,7 +2561,7 @@ export function emitted<W>(writer: W | Ref<W>, dictionary1: IoWriteRecord<W | Re
 }
 export function writers(): undefined {
 	let text: RustStringType = RustString.new();
-	const vt = impl15(RustString.FmtWrite);
+	const vt = impl15;
 	const sink: DynType<{
 		"count"(arg0: unknown): number | bigint;
 	} & {
@@ -2859,7 +2844,7 @@ export function writers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	const vt2 = impl16(Io.VecWrite);
+	const vt2 = impl16;
 	const out: DynType<{} & {
 		readonly Out: {};
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -3242,10 +3227,7 @@ export function firstLine<R>(reader: R | Ref<R>, dictionary1: BufReadRecord<R | 
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function readSome<R>(reader: R | Ref<R>, dictionary1: IoReadRecord<R | Ref<R>, number | bigint>, drop0?: (value: R) => void): RustStringType {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(2).fill(0);
 	const s: R | Ref<R> = reader;
 	const slice: number[] = buffer;
 	let patternValue: ResultType<number | bigint, IoError> = dictionary1.read(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
@@ -3394,14 +3376,7 @@ export function readers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const vt = impl17({
-		...Io.cursorBufRead({ asRef: (value: number[]) => {
-			return value;
-		} }),
-		IoRead: Io.cursorRead({ asRef: (value: number[]) => {
-			return value;
-		} })
-	});
+	const vt = impl17;
 	const lines: DynType<{} & {
 		readonly Lines: {};
 		readonly BufRead: BufReadRecord<unknown, number | bigint> & {
@@ -4075,11 +4050,7 @@ export function readers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const vt2 = impl18(Io.cursorSeek({ asRef: (value: number[]) => {
-		return value;
-	} }), Io.cursorRead({ asRef: (value: number[]) => {
-		return value;
-	} }));
+	const vt2 = impl18;
 	const seeker: DynType<{} & {
 		readonly Seeker: {};
 		readonly Seek: SeekRecord<unknown, bigint>;
@@ -4535,7 +4506,7 @@ export function reported<T>(value: T, dictionary1: {
 }
 export function hashers(): undefined {
 	let hasher: DefaultHasherType = DefaultHasher.new();
-	const vt = impl19(Hasher.record);
+	const vt = impl19;
 	let mixer: DynType<{} & {
 		readonly Mixer: {};
 		readonly Hasher: HasherRecord<unknown>;
@@ -4730,256 +4701,129 @@ export function main(): undefined {
 	hashers();
 	return;
 }
-export function impl0(supertrait0: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}, supertrait1: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}, supertrait2: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}, supertrait3: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}): {
-	readonly LowerHex: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly UpperHex: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly Octal: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly Binary: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-} {
-	const record = {
-		LowerHex: supertrait0,
-		UpperHex: supertrait1,
-		Octal: supertrait2,
-		Binary: supertrait3
-	};
-	return record;
-}
-export function impl1(supertrait0: {
-	readonly LowerHex: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly UpperHex: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly Octal: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly Binary: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-}): {
-	readonly hexed: {
-		readonly LowerHex: {
-			"fmt"(value: number, formatter: FormatterType): unknown;
-		};
-		readonly UpperHex: {
-			"fmt"(value: number, formatter: FormatterType): unknown;
-		};
-		readonly Octal: {
-			"fmt"(value: number, formatter: FormatterType): unknown;
-		};
-		readonly Binary: {
-			"fmt"(value: number, formatter: FormatterType): unknown;
-		};
-	};
-} {
-	const record2 = { hexed: supertrait0 };
-	return record2;
-}
-export function impl2(supertrait0: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}, supertrait1: {
-	"fmt"(value: number, formatter: FormatterType): unknown;
-}): {
-	readonly LowerExp: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-	readonly UpperExp: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	};
-} {
-	const record3 = {
-		LowerExp: supertrait0,
-		UpperExp: supertrait1
-	};
-	return record3;
-}
+export const impl0 = {
+	LowerHex: U16.LowerHex,
+	UpperHex: U16.UpperHex,
+	Octal: U16.Octal,
+	Binary: U16.Binary
+};
+export const impl1 = { hexed: impl0 };
+export const impl2 = {
+	LowerExp: F64.LowerExp,
+	UpperExp: F64.UpperExp
+};
 export const impl3 = { fmt: (arg0: Spot, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export function impl4(supertrait0: {
-	"fmt"(value: Spot, formatter: FormatterType): unknown;
-}): {
-	readonly Pointer: {
-		"fmt"(value: Spot, formatter: FormatterType): unknown;
-	};
-} {
-	const record4 = { Pointer: supertrait0 };
-	return record4;
-}
+export const impl4 = { Pointer: impl3 };
 export function impl5<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
 	"fmt"(value: Shown<T>, formatter: FormatterType): unknown;
 } {
-	const record5 = { fmt: (arg0: Shown<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record = { fmt: (arg0: Shown<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record5;
+	return record;
 }
-export function impl6(supertrait0: {
-	readonly eq: (left: number, right: number, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: number): undefined;
-}): {
-	"base"(arg0: number): number;
-	readonly PartialEq: {
+export const impl6 = {
+	base: (arg0: number): number => {
+		return base(arg0);
+	},
+	PartialEq: ({
+		...U8.PartialEq,
+		isEq: true
+	} satisfies {
 		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: number): undefined;
-	};
-} {
-	const record6 = {
-		base: (arg0: number): number => {
-			return base(arg0);
-		},
-		PartialEq: supertrait0
-	};
-	return record6;
-}
-export function impl7(supertrait0: {
-	"fmt"(value: string, formatter: FormatterType): unknown;
-}): {
-	readonly Display: {
-		"fmt"(value: string, formatter: FormatterType): unknown;
-	};
-} {
-	const record7 = { Display: supertrait0 };
-	return record7;
-}
-export function impl8(supertrait0: {
+	}) as {
+		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: number): undefined;
+	}
+};
+export const impl7 = { Display: Char.Display };
+export const impl8 = { ToString: ({ toString: (value: number) => {
+	return RustString.toString(value, I32.Display);
+} } satisfies {
 	readonly toString: (value: number) => RustStringType;
-}): {
-	readonly ToString: {
-		readonly toString: (value: number) => RustStringType;
-	};
-} {
-	const record8 = { ToString: supertrait0 };
-	return record8;
-}
-export function impl9(supertrait0: {
+}) as {
+	readonly toString: (value: number) => RustStringType;
+} };
+export const impl9 = { AsRef: ({ asRef: (value: RustStringType) => {
+	return value.text;
+} } satisfies {
 	"asRef"(value: RustStringType): string;
-}): {
-	readonly AsRef: {
-		"asRef"(value: RustStringType): string;
-	};
-} {
-	const record9 = { AsRef: supertrait0 };
-	return record9;
-}
-export function impl10(supertrait0: {
+}) as {
+	"asRef"(value: RustStringType): string;
+} };
+export const impl10 = { Borrow: ({ borrow: (value: number) => {
+	return value;
+} } satisfies {
 	"borrow"(value: number): number;
-}): {
-	readonly Borrow: {
-		"borrow"(value: number): number;
-	};
-} {
-	const record10 = { Borrow: supertrait0 };
-	return record10;
-}
-export function impl11(supertrait0: {
+}) as {
+	"borrow"(value: number): number;
+} };
+export const impl11 = { AsMut: ({ asMut: (value: number[]) => {
+	return deref(value);
+} } satisfies {
 	"asMut"(value: number[]): number[] | SliceMut<number>;
-}): {
-	readonly AsMut: {
-		"asMut"(value: number[]): number[] | SliceMut<number>;
-	};
-} {
-	const record11 = { AsMut: supertrait0 };
-	return record11;
-}
-export function impl12(supertrait0: {
+}) as {
+	"asMut"(value: number[]): number[] | SliceMut<number>;
+} };
+export const impl12 = { BorrowMut: ({ borrowMut: (value: Ref<number>) => {
+	return value;
+} } satisfies {
 	"borrowMut"(value: Ref<number>): Ref<number>;
-}): {
-	readonly BorrowMut: {
-		"borrowMut"(value: Ref<number>): Ref<number>;
-	};
-} {
-	const record12 = { BorrowMut: supertrait0 };
-	return record12;
-}
-export function impl13(supertrait0: {
+}) as {
+	"borrowMut"(value: Ref<number>): Ref<number>;
+} };
+export const impl13 = { Deref: ({ deref: (value: number) => {
+	return value;
+} } satisfies {
 	"deref"(value: number): number;
 } & {
 	readonly Target_drop?: ((value: number) => void) | undefined;
-}): {
-	readonly Deref: {
-		"deref"(value: number): number;
-	} & {
-		readonly Target_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record13 = { Deref: supertrait0 };
-	return record13;
-}
-export function impl14(supertrait0: {
+}) as {
+	"deref"(value: number): number;
+} & {
+	readonly Target_drop?: ((value: number) => void) | undefined;
+} };
+export const impl14 = { DerefMut: ({ derefMut: (value: Ref<number>) => {
+	return value;
+} } satisfies {
 	"derefMut"(value: Ref<number>): Ref<number>;
-}): {
-	readonly DerefMut: {
-		"derefMut"(value: Ref<number>): Ref<number>;
-	};
-} {
-	const record14 = { DerefMut: supertrait0 };
-	return record14;
-}
-export function impl15(supertrait0: WriteRecord<Ref<RustStringType>>): {
-	"count"(arg0: RustStringType): number | bigint;
-	readonly FmtWrite: WriteRecord<Ref<RustStringType>>;
-} {
-	const record15 = {
-		count: (arg0: RustStringType): number | bigint => {
-			return count(arg0);
-		},
-		FmtWrite: supertrait0
-	};
-	return record15;
-}
-export function impl16(supertrait0: IoWriteRecord<number[], number | bigint>): {
-	readonly IoWrite: IoWriteRecord<number[], number | bigint>;
-} {
-	const record16 = { IoWrite: supertrait0 };
-	return record16;
-}
-export function impl17(supertrait0: BufReadRecord<CursorType<number[]>, number | bigint> & {
+}) as {
+	"derefMut"(value: Ref<number>): Ref<number>;
+} };
+export const impl15 = {
+	count: (arg0: RustStringType): number | bigint => {
+		return count(arg0);
+	},
+	FmtWrite: RustString.FmtWrite
+};
+export const impl16 = { IoWrite: Io.VecWrite };
+export const impl17 = { BufRead: ({
+	...Io.cursorBufRead({ asRef: (value: number[]) => {
+		return value;
+	} }),
+	IoRead: Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} })
+} satisfies BufReadRecord<CursorType<number[]>, number | bigint> & {
 	readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
-}): {
-	readonly BufRead: BufReadRecord<CursorType<number[]>, number | bigint> & {
-		readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
-	};
-} {
-	const record17 = { BufRead: supertrait0 };
-	return record17;
-}
-export function impl18(supertrait0: SeekRecord<CursorType<number[]>, bigint>, supertrait1: IoReadRecord<CursorType<number[]>, number | bigint>): {
-	readonly Seek: SeekRecord<CursorType<number[]>, bigint>;
+}) as BufReadRecord<CursorType<number[]>, number | bigint> & {
 	readonly IoRead: IoReadRecord<CursorType<number[]>, number | bigint>;
-} {
-	const record18 = {
-		Seek: supertrait0,
-		IoRead: supertrait1
-	};
-	return record18;
-}
-export function impl19(supertrait0: HasherRecord<DefaultHasherType>): {
-	readonly Hasher: HasherRecord<DefaultHasherType>;
-} {
-	const record19 = { Hasher: supertrait0 };
-	return record19;
-}
+} };
+export const impl18 = {
+	Seek: (Io.cursorSeek({ asRef: (value: number[]) => {
+		return value;
+	} }) satisfies SeekRecord<CursorType<number[]>, bigint>) as SeekRecord<CursorType<number[]>, bigint>,
+	IoRead: (Io.cursorRead({ asRef: (value: number[]) => {
+		return value;
+	} }) satisfies IoReadRecord<CursorType<number[]>, number | bigint>) as IoReadRecord<CursorType<number[]>, number | bigint>
+};
+export const impl19 = { Hasher: Hasher.record };

@@ -1280,9 +1280,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.maxDropping(operand!, right, DropT.self)
+                    let result: T = try Witness1.maxDropping(operand, right, DropT.self)
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)
@@ -1394,8 +1394,8 @@ extension crate {
                 var temporary: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_14: RydshiftMirror.Arguments
-                    let operand: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((7 as Swift.UInt32)))
-                    let value_15 = operand!
+                    let operand: crate.comparisons.Noisy = crate.comparisons.Noisy((7 as Swift.UInt32))
+                    let value_15 = operand
                     let value_16 = crate.comparisons.Noisy((7 as Swift.UInt32))
                     let less: Swift.Bool
                     do throws(RydshiftMirror.Panic) {
@@ -1452,8 +1452,8 @@ extension crate {
                 var temporary_1: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_18: RydshiftMirror.Arguments
-                    let operand_2: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((7 as Swift.UInt32)))
-                    let value_19 = operand_2!
+                    let operand_2: crate.comparisons.Noisy = crate.comparisons.Noisy((7 as Swift.UInt32))
+                    let value_19 = operand_2
                     let value_20 = crate.comparisons.Noisy((8 as Swift.UInt32))
                     let less_1: Swift.Bool
                     do throws(RydshiftMirror.Panic) {
@@ -1510,8 +1510,8 @@ extension crate {
                 var temporary_2: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_22: RydshiftMirror.Arguments
-                    let operand_4: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((6 as Swift.UInt32)))
-                    let value_23 = operand_4!
+                    let operand_4: crate.comparisons.Noisy = crate.comparisons.Noisy((6 as Swift.UInt32))
+                    let value_23 = operand_4
                     let value_24 = crate.comparisons.Noisy((9 as Swift.UInt32))
                     let less_2: Swift.Bool
                     do throws(RydshiftMirror.Panic) {
@@ -1568,8 +1568,8 @@ extension crate {
                 var temporary_3: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_26: RydshiftMirror.Arguments
-                    let operand_6: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((6 as Swift.UInt32)))
-                    let value_27 = operand_6!
+                    let operand_6: crate.comparisons.Noisy = crate.comparisons.Noisy((6 as Swift.UInt32))
+                    let value_27 = operand_6
                     let value_28 = crate.comparisons.Noisy((9 as Swift.UInt32))
                     let less_3: Swift.Bool
                     do throws(RydshiftMirror.Panic) {
@@ -1626,9 +1626,9 @@ extension crate {
                 var temporary_4: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_30: RydshiftMirror.Arguments
-                    let operand_8: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((9 as Swift.UInt32)))
-                    let operand_9: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((1 as Swift.UInt32)))
-                    temporary_4 = .`some`(try crate.comparisons.impl31.clampDropping(operand_8!, operand_9!, crate.comparisons.Noisy((4 as Swift.UInt32)), crate.comparisons.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/comparisons.rs", line: (310 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                    let operand_8: crate.comparisons.Noisy = crate.comparisons.Noisy((9 as Swift.UInt32))
+                    let operand_9: crate.comparisons.Noisy = crate.comparisons.Noisy((1 as Swift.UInt32))
+                    temporary_4 = .`some`(try crate.comparisons.impl31.clampDropping(operand_8, operand_9, crate.comparisons.Noisy((4 as Swift.UInt32)), crate.comparisons.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/comparisons.rs", line: (310 as Swift.UInt32), column: (31 as Swift.UInt32))))
                     let args_22: RydshiftMirror.Tuple1<crate.comparisons.Noisy> = RydshiftMirror.Tuple1(temporary_4!)
                     let value_31: crate.comparisons.Noisy = args_22._0
                     let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1656,15 +1656,15 @@ extension crate {
                 var temporary_5: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_32: RydshiftMirror.Arguments
-                    let operand_11: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((2 as Swift.UInt32)))
-                    let operand_12: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((8 as Swift.UInt32)))
+                    let operand_11: crate.comparisons.Noisy = crate.comparisons.Noisy((2 as Swift.UInt32))
+                    let operand_12: crate.comparisons.Noisy = crate.comparisons.Noisy((8 as Swift.UInt32))
                     let called_closure_21: (crate.comparisons.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Reverse<Swift.UInt32> = { (noisy: crate.comparisons.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Reverse<Swift.UInt32> in
                         return RydshiftMirror.Reverse<Swift.UInt32>(noisy._0)
                     }
                     let called_closure_22: (crate.comparisons.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.comparisons.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.comparisons.Noisy._drop(dropped)
                     }
-                    temporary_5 = .`some`(try RydshiftMirror.Cmp.maxByKey(operand_11!, operand_12!, called_closure_21, RydshiftMirror.Reverse<Swift.UInt32>.PartialOrd<RydshiftMirror.Integer<Swift.UInt32>.PartialOrd>.self, nil, called_closure_22))
+                    temporary_5 = .`some`(try RydshiftMirror.Cmp.maxByKey(operand_11, operand_12, called_closure_21, RydshiftMirror.Reverse<Swift.UInt32>.PartialOrd<RydshiftMirror.Integer<Swift.UInt32>.PartialOrd>.self, nil, called_closure_22))
                     let args_24: RydshiftMirror.Tuple1<crate.comparisons.Noisy> = RydshiftMirror.Tuple1(temporary_5!)
                     let value_33: crate.comparisons.Noisy = args_24._0
                     let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1804,11 +1804,11 @@ extension crate {
             }
             do {
                 var value_54: RydshiftMirror.Arguments
-                let operand_13: Swift.Optional<RydshiftMirror.Elements<crate.comparisons.Loud>> = .`some`(RydshiftMirror.Elements([crate.comparisons.Loud((1 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparisons.Loud((3 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparisons.Loud((2 as Swift.UInt32), ("c" as Swift.Unicode.Scalar))], .sequential))
+                let operand_13: RydshiftMirror.Elements<crate.comparisons.Loud> = RydshiftMirror.Elements([crate.comparisons.Loud((1 as Swift.UInt32), ("a" as Swift.Unicode.Scalar)), crate.comparisons.Loud((3 as Swift.UInt32), ("b" as Swift.Unicode.Scalar)), crate.comparisons.Loud((2 as Swift.UInt32), ("c" as Swift.Unicode.Scalar))], .sequential)
                 let called_closure_36: (crate.comparisons.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Reverse<crate.comparisons.Loud> = { (value_55: crate.comparisons.Loud) throws(RydshiftMirror.Panic) -> RydshiftMirror.Reverse<crate.comparisons.Loud> in
                     return RydshiftMirror.Reverse<crate.comparisons.Loud>(value_55)
                 }
-                let value_56 = operand_13!.map(called_closure_36)
+                let value_56 = operand_13.map(called_closure_36)
                 let called_closure_37: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Reverse<crate.comparisons.Loud>> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Reverse<crate.comparisons.Loud>> in
                     return try value_56.max(RydshiftMirror.Reverse<crate.comparisons.Loud>.Ord<crate.comparisons.impl25>.self)
                 }
@@ -2149,9 +2149,9 @@ extension crate {
                 var temporary: Swift.Optional<crate.comparisons.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.Arguments
-                    let operand: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((2 as Swift.UInt32)))
-                    let operand_1: Swift.Optional<crate.comparisons.Noisy> = .`some`(crate.comparisons.Noisy((5 as Swift.UInt32)))
-                    temporary = .`some`(try crate.comparisons.impl31.clampDropping(operand!, operand_1!, crate.comparisons.Noisy((3 as Swift.UInt32)), crate.comparisons.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/comparisons.rs", line: (367 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                    let operand: crate.comparisons.Noisy = crate.comparisons.Noisy((2 as Swift.UInt32))
+                    let operand_1: crate.comparisons.Noisy = crate.comparisons.Noisy((5 as Swift.UInt32))
+                    temporary = .`some`(try crate.comparisons.impl31.clampDropping(operand, operand_1, crate.comparisons.Noisy((3 as Swift.UInt32)), crate.comparisons.drop_glue_0.self, at: RydshiftMirror.Location(file: "tooling/testground/src/comparisons.rs", line: (367 as Swift.UInt32), column: (31 as Swift.UInt32))))
                     let args: RydshiftMirror.Tuple1<crate.comparisons.Noisy> = RydshiftMirror.Tuple1(temporary!)
                     let value_1: crate.comparisons.Noisy = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -2960,7 +2960,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
+                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
             }
         }
 
@@ -3012,7 +3012,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6187956839009399481, high: 15382175683561536963)
+                return RydshiftMirror.TypeId(low: 3270260904164608182, high: 17674899315278541202)
             }
         }
 
@@ -3064,7 +3064,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11508420703952635647, high: 13193137761825925534)
+                return RydshiftMirror.TypeId(low: 10483187708624068311, high: 17323929601420030354)
             }
         }
 
@@ -3090,7 +3090,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5059777835211548041, high: 12442406992887184146)
+                return RydshiftMirror.TypeId(low: 10760710615835164841, high: 1845325867484507291)
             }
         }
 
@@ -3324,7 +3324,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1240891007126046411, high: 4925409178819100475)
+                return RydshiftMirror.TypeId(low: 13872501632936551001, high: 12280630226411013755)
             }
         }
 
@@ -3350,7 +3350,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5818167513339920699, high: 7895789122013064907)
+                return RydshiftMirror.TypeId(low: 14581301018448440072, high: 16913729546427635284)
             }
         }
 

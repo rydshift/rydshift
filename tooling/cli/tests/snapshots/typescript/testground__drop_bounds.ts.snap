@@ -324,9 +324,13 @@ export function temporaryForms(flag: boolean): undefined {
 					const c: boolean = flag;
 					let v4!: Loud;
 					if (c) {
-						v4 = made("if temporary");
+						let v2!: Loud;
+						v2 = made("if temporary");
+						v4 = v2;
 					} else {
-						v4 = made("else temporary");
+						let v3!: Loud;
+						v3 = made("else temporary");
+						v4 = v3;
 					}
 					const t2: Loud = v4;
 					tmp2 = t2;
@@ -408,9 +412,13 @@ export function temporaryForms(flag: boolean): undefined {
 													const c2: boolean = flag;
 													let v10!: Loud;
 													if (c2) {
-														v10 = made("field if");
+														let v8!: Loud;
+														v8 = made("field if");
+														v10 = v8;
 													} else {
-														v10 = made("field else");
+														let v9!: Loud;
+														v9 = made("field else");
+														v10 = v9;
 													}
 													const t6: Loud = v10;
 													tmp6 = t6;
@@ -748,12 +756,12 @@ export function child(self: Loud): string {
 export function stores(): undefined {
 	const cell2: CellType<Loud> = Cell.new(made("cell old"));
 	{
-		let unwound12 = false;
+		let unwound11 = false;
 		try {
 			Cell.set(cell2, made("cell new"), dropGlue2);
 			let target: Loud = made("clone target");
 			{
-				let unwound11 = false;
+				let unwound10 = false;
 				try {
 					let tmp!: Loud | undefined;
 					{
@@ -784,7 +792,7 @@ export function stores(): undefined {
 					}
 					let option: OptionType<Loud> = some(made("option old"));
 					{
-						let unwound10 = false;
+						let unwound9 = false;
 						try {
 							Option.getOrInsert(ref(() => {
 								return option;
@@ -886,7 +894,7 @@ export function stores(): undefined {
 								value: dropGlue2
 							});
 							{
-								let unwound9 = false;
+								let unwound8 = false;
 								try {
 									let v!: Arguments;
 									const args: [string, number | bigint] = [target[0], IntegerCrossing.wideHybrid(HashMap.len(map))] satisfies [string, number | bigint];
@@ -920,53 +928,27 @@ export function stores(): undefined {
 									let repeated: RepeatIter<Loud> = Iter.repeat(made("repeat"), impl0_2, dropGlue2);
 									let live4 = true;
 									{
-										let unwound8 = false;
+										let unwound7 = false;
 										try {
 											let v2!: Arguments;
-											const held4: OptionType<Loud> = Iter.next(repeated);
-											let s5!: {
-												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
-											}["call"];
-											let live5 = true;
-											{
-												let unwound6 = false;
-												try {
-													s5 = (value2: Loud): string => {
-														{
-															let unwound5 = false;
-															try {
-																return value2[0];
-															} catch (thrown5) {
-																unwound5 = true;
-																unwinding(thrown5, () => {
-																	dropGlue2(value2);
-																});
-																throw thrown5;
-															} finally {
-																if (!unwound5) {
-																	dropGlue2(value2);
-																}
-															}
-														}
-													};
-													live5 = false;
-												} catch (thrown6) {
-													unwound6 = true;
-													unwinding(thrown6, () => {
-														if (live5) {
-															dropGlue1(held4);
-														}
-													});
-													throw thrown6;
-												} finally {
-													if (!unwound6) {
-														if (live5) {
-															dropGlue1(held4);
+											const args3: [OptionType<string>] = [Option.map(Iter.next(repeated), (value2: Loud): string => {
+												{
+													let unwound5 = false;
+													try {
+														return value2[0];
+													} catch (thrown5) {
+														unwound5 = true;
+														unwinding(thrown5, () => {
+															dropGlue2(value2);
+														});
+														throw thrown5;
+													} finally {
+														if (!unwound5) {
+															dropGlue2(value2);
 														}
 													}
 												}
-											}
-											const args3: [OptionType<string>] = [Option.map(held4, s5)] satisfies [OptionType<string>];
+											})] satisfies [OptionType<string>];
 											const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 											v2 = Fmt.compose(["repeated ", "\n"], args4, [{
 												arg: 0,
@@ -985,11 +967,11 @@ export function stores(): undefined {
 											LocalKey.setCell(LOCAL(), some(made("thread local")), dropGlue1);
 											let generic: Loud = made("generic old");
 											{
-												let unwound7 = false;
+												let unwound6 = false;
 												try {
 													replaceGeneric<Loud>(generic, made("generic new"), dropGlue2);
 													let v3!: Arguments;
-													const args5: [string, string] = [generic[0], choose<Loud>({} satisfies Chooser, made("chosen"), impl6(impl5), impl5, dropGlue2)] satisfies [string, string];
+													const args5: [string, string] = [generic[0], choose<Loud>({} satisfies Chooser, made("chosen"), impl6, impl5, dropGlue2)] satisfies [string, string];
 													const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt), Fmt.arg(args5[1], Str.Display.fmt)] satisfies Argument[];
 													v3 = Fmt.compose([
 														"generic ",
@@ -1018,78 +1000,78 @@ export function stores(): undefined {
 													}]);
 													print(v3);
 													return;
-												} catch (thrown7) {
-													unwound7 = true;
-													unwinding(thrown7, () => {
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
 														dropGlue2(generic);
 													});
-													throw thrown7;
+													throw thrown6;
 												} finally {
-													if (!unwound7) {
+													if (!unwound6) {
 														dropGlue2(generic);
 													}
 												}
 											}
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
+										} catch (thrown7) {
+											unwound7 = true;
+											unwinding(thrown7, () => {
 												if (live4) {
 													Iter.drop(repeated);
 												}
 											});
-											throw thrown8;
+											throw thrown7;
 										} finally {
-											if (!unwound8) {
+											if (!unwound7) {
 												if (live4) {
 													Iter.drop(repeated);
 												}
 											}
 										}
 									}
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
 										dropGlue6(map);
 									});
-									throw thrown9;
+									throw thrown8;
 								} finally {
-									if (!unwound9) {
+									if (!unwound8) {
 										dropGlue6(map);
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
 								dropGlue1(option);
 							});
-							throw thrown10;
+							throw thrown9;
 						} finally {
-							if (!unwound10) {
+							if (!unwound9) {
 								dropGlue1(option);
 							}
 						}
 					}
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
 						dropGlue2(target);
 					});
-					throw thrown11;
+					throw thrown10;
 				} finally {
-					if (!unwound11) {
+					if (!unwound10) {
 						dropGlue2(target);
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
 				dropGlue7(cell2);
 			});
-			throw thrown12;
+			throw thrown11;
 		} finally {
-			if (!unwound12) {
+			if (!unwound11) {
 				dropGlue7(cell2);
 			}
 		}
@@ -1416,39 +1398,28 @@ export function bounded(): undefined {
 		[Destructor.RECORDS]: [Str.Display]
 	} satisfies Guard<string>;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			const _second: Guard<number> = {
 				0: 2.5,
 				[Destructor.RECORDS]: [F64.Display]
 			} satisfies Guard<number>;
 			{
-				let unwound = false;
-				try {} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						dropGlue12(_second);
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						dropGlue12(_second);
-					}
-				}
+				dropGlue12(_second);
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				dropGlue13(_first);
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				dropGlue13(_first);
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_92037), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_93128), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1460,7 +1431,7 @@ export function bounded(): undefined {
 	});
 	let live = true;
 	{
-		let unwound12 = false;
+		let unwound9 = false;
 		try {
 			live = false;
 			dropGlue15(guards);
@@ -1475,7 +1446,7 @@ export function bounded(): undefined {
 				]
 			} satisfies Pair<string, number>;
 			{
-				let unwound11 = false;
+				let unwound8 = false;
 				try {
 					const _full: Slot<number[]> = ({
 						tag: "Full",
@@ -1492,34 +1463,23 @@ export function bounded(): undefined {
 						[Destructor.RECORDS]: [Vec.Debug(I32.Debug)]
 					} satisfies Slot<number[]>) as Slot<number[]>;
 					{
-						let unwound4 = false;
+						let unwound2 = false;
 						try {
 							const _empty: Slot<number> = ({
 								tag: "Empty",
 								[Destructor.RECORDS]: [U8.Debug]
 							} satisfies Slot<number>) as Slot<number>;
 							{
-								let unwound3 = false;
-								try {} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										dropGlue18(_empty);
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										dropGlue18(_empty);
-									}
-								}
+								dropGlue18(_empty);
 							}
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								dropGlue19(_full);
 							});
-							throw thrown4;
+							throw thrown2;
 						} finally {
-							if (!unwound4) {
+							if (!unwound2) {
 								dropGlue19(_full);
 							}
 						}
@@ -1529,24 +1489,24 @@ export function bounded(): undefined {
 					let live2 = false;
 					let moved = false;
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							temporary = Reverse.new({ 0: 1 } satisfies Tick);
 							live2 = true;
 							moved = true;
 							v = temporary[0];
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								if (live2) {
 									if (!moved) {
 										dropGlue20(temporary[0]);
 									}
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								if (live2) {
 									if (!moved) {
 										dropGlue20(temporary[0]);
@@ -1558,63 +1518,39 @@ export function bounded(): undefined {
 					moved = true;
 					const inner: Tick = v;
 					{
-						let unwound10 = false;
+						let unwound7 = false;
 						try {
 							let destructured!: Tick;
 							const patternValue = Reverse.new({ 0: 2 } satisfies Tick);
 							true && true && (destructured = patternValue[0], true);
 							{
-								let unwound9 = false;
+								let unwound6 = false;
 								try {
 									let v2!: Tick;
 									let temporary2!: RangeType<Tick>;
-									let live4 = false;
+									let live3 = false;
 									let moved2 = false;
 									{
-										let unwound7 = false;
+										let unwound4 = false;
 										try {
-											const held: Tick = { 0: 3 } satisfies Tick;
-											let s!: Tick;
-											let live3 = true;
-											{
-												let unwound6 = false;
-												try {
-													s = { 0: 4 } satisfies Tick;
-													live3 = false;
-												} catch (thrown6) {
-													unwound6 = true;
-													unwinding(thrown6, () => {
-														if (live3) {
-															dropGlue20(held);
-														}
-													});
-													throw thrown6;
-												} finally {
-													if (!unwound6) {
-														if (live3) {
-															dropGlue20(held);
-														}
-													}
-												}
-											}
-											temporary2 = Range.bounds<Tick>(held, s);
-											live4 = true;
+											temporary2 = Range.bounds<Tick>({ 0: 3 } satisfies Tick, { 0: 4 } satisfies Tick);
+											live3 = true;
 											moved2 = true;
 											v2 = temporary2.start;
-										} catch (thrown7) {
-											unwound7 = true;
-											unwinding(thrown7, () => {
-												if (live4) {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												if (live3) {
 													if (!moved2) {
 														dropGlue20(temporary2.start);
 													}
 													dropGlue20(temporary2.end);
 												}
 											});
-											throw thrown7;
+											throw thrown4;
 										} finally {
-											if (!unwound7) {
-												if (live4) {
+											if (!unwound4) {
+												if (live3) {
 													if (!moved2) {
 														dropGlue20(temporary2.start);
 													}
@@ -1626,7 +1562,7 @@ export function bounded(): undefined {
 									moved2 = true;
 									const start: Tick = v2;
 									{
-										let unwound8 = false;
+										let unwound5 = false;
 										try {
 											let v3!: Arguments;
 											const args: [number, number, number] = [
@@ -1681,64 +1617,64 @@ export function bounded(): undefined {
 											]);
 											print(v3);
 											return;
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
 												dropGlue20(start);
 											});
-											throw thrown8;
+											throw thrown5;
 										} finally {
-											if (!unwound8) {
+											if (!unwound5) {
 												dropGlue20(start);
 											}
 										}
 									}
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
 										dropGlue20(destructured);
 									});
-									throw thrown9;
+									throw thrown6;
 								} finally {
-									if (!unwound9) {
+									if (!unwound6) {
 										dropGlue20(destructured);
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
 								dropGlue20(inner);
 							});
-							throw thrown10;
+							throw thrown7;
 						} finally {
-							if (!unwound10) {
+							if (!unwound7) {
 								dropGlue20(inner);
 							}
 						}
 					}
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
 						dropGlue22(_pair);
 					});
-					throw thrown11;
+					throw thrown8;
 				} finally {
-					if (!unwound11) {
+					if (!unwound8) {
 						dropGlue22(_pair);
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
 				if (live) {
 					dropGlue15(guards);
 				}
 			});
-			throw thrown12;
+			throw thrown9;
 		} finally {
-			if (!unwound12) {
+			if (!unwound9) {
 				if (live) {
 					dropGlue15(guards);
 				}
@@ -2158,7 +2094,7 @@ export function panicCaseGenericStore(): undefined {
 }
 export function panicCaseImpliedBounds(): undefined {
 	let v!: Arguments;
-	const args: [string] = [choose<Loud>({} satisfies Chooser, made("bound value"), impl6(impl5), impl5, dropGlue2)] satisfies [string];
+	const args: [string] = [choose<Loud>({} satisfies Chooser, made("bound value"), impl6, impl5, dropGlue2)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["bound chose ", "\n"], args2, [{
 		arg: 0,
@@ -2186,27 +2122,17 @@ export const impl4 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: ChildBou
 export const impl5 = { parent: (arg0: Loud): string => {
 	return parent(arg0);
 } };
-export function impl6(supertrait0: {
-	"parent"(arg0: Loud): string;
-}): {
-	"child"(arg0: Loud): string;
-	readonly parentBound: {
-		"parent"(arg0: Loud): string;
-	};
-} {
-	const record = {
-		child: (arg0: Loud): string => {
-			return child(arg0);
-		},
-		parentBound: supertrait0
-	};
-	return record;
-}
+export const impl6 = {
+	child: (arg0: Loud): string => {
+		return child(arg0);
+	},
+	parentBound: impl5
+};
 export const impl8 = { describe: (arg0: number): RustStringType => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:2981", LOCAL());
-const pointed$[crate]_92037: {
+Island.registerValue("[crate]:3229", LOCAL());
+const pointed$[crate]_93128: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2214,4 +2140,4 @@ const pointed$[crate]_92037: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:92037", pointed$[crate]_92037);
+Island.registerValue("[crate]:93128", pointed$[crate]_93128);

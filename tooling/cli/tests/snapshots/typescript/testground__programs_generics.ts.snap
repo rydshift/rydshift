@@ -325,7 +325,7 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	let v!: T | Ref<T>;
-	v = Vec.indexMut(Vec.indexMut(self[0], IntegerCrossing.narrowHybrid(row), caller0).v, IntegerCrossing.narrowHybrid(column), caller0);
+	v = Vec.indexMut(Vec.index(self[0], IntegerCrossing.narrowHybrid(row), caller0), IntegerCrossing.narrowHybrid(column), caller0);
 	return v;
 }
 export type SmartBox<T> = {
@@ -772,6 +772,9 @@ export function fmt2<T>(self: Expr<T>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	Associated0
@@ -833,6 +836,9 @@ export function describeContainer<
 	}]);
 	v = RustString.format(v2);
 	return v;
+}
+export interface ToOutputTypes {
+	readonly A0: unknown;
 }
 export type ToOutputRecord<
 	Self,
@@ -974,10 +980,10 @@ export function longest(first: string, second: string): string {
 	}
 }
 export function evenStrings(values: RustStringType[]): FilterIter<RustStringType> {
-	return Iter.filter(Vec.intoIter<RustStringType>(values), closureOf$[crate]_234409());
+	return Iter.filter(Vec.intoIter<RustStringType>(values), closureOf$[crate]_238475());
 }
 export function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_234429());
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_238495());
 }
 export type Tracker = {
 	label: string;
@@ -2206,41 +2212,30 @@ export function generics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustStringType[]));
 	{
-		let unwound8 = false;
+		let unwound7 = false;
 		try {
 			const _first: Tracker = {
 				label: "inner-1",
 				log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 			} satisfies Tracker;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					const _second: Tracker = {
 						label: "inner-2",
 						log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 					} satisfies Tracker;
 					{
-						let unwound2 = false;
-						try {} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								dropGlue6(_second);
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								dropGlue6(_second);
-							}
-						}
+						dropGlue6(_second);
 					}
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue6(_first);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue6(_first);
 					}
 				}
@@ -2252,24 +2247,24 @@ export function generics(): undefined {
 			critical();
 			let tmp3!: MutexGuardType<number> | undefined;
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(LOCK());
 					let v27!: MutexGuardType<number>;
 					{
-						let unwound4 = false;
+						let unwound3 = false;
 						try {
 							v27 = Result.unwrap(operand, PoisonError.Debug, panicSite18);
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								if (!operand.ok) {
 									dropGlue4(operand.error);
 								}
 							});
-							throw thrown4;
+							throw thrown3;
 						} finally {
-							if (!unwound4) {
+							if (!unwound3) {
 								if (!operand.ok) {
 									dropGlue4(operand.error);
 								}
@@ -2279,16 +2274,16 @@ export function generics(): undefined {
 					const t3: MutexGuardType<number> = v27;
 					tmp3 = t3;
 					t3.v = I32.add(t3.v, 1, panicSite19);
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (tmp3 !== void 0) {
 							MutexGuard.drop(tmp3);
 						}
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						if (tmp3 !== void 0) {
 							MutexGuard.drop(tmp3);
 						}
@@ -2298,7 +2293,7 @@ export function generics(): undefined {
 			let tmp4!: BorrowRefType<RustStringType[]> | undefined;
 			let tmp5!: MutexGuardType<number> | undefined;
 			{
-				let unwound7 = false;
+				let unwound6 = false;
 				try {
 					let v28!: Arguments;
 					const t4: BorrowRefType<RustStringType[]> = RefCell.borrow(log.value, panicSite20);
@@ -2307,19 +2302,19 @@ export function generics(): undefined {
 					const operand2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(LOCK());
 					let v29!: MutexGuardType<number>;
 					{
-						let unwound6 = false;
+						let unwound5 = false;
 						try {
 							v29 = Result.unwrap(operand2, PoisonError.Debug, panicSite21);
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
 								if (!operand2.ok) {
 									dropGlue4(operand2.error);
 								}
 							});
-							throw thrown6;
+							throw thrown5;
 						} finally {
-							if (!unwound6) {
+							if (!unwound5) {
 								if (!operand2.ok) {
 									dropGlue4(operand2.error);
 								}
@@ -2411,9 +2406,9 @@ export function generics(): undefined {
 						}
 					]);
 					print(v28);
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						let failure3!: unknown;
 						try {
 							if (tmp5 !== void 0) {
@@ -2433,9 +2428,9 @@ export function generics(): undefined {
 							throw continueUnwinding(failure3);
 						}
 					});
-					throw thrown7;
+					throw thrown6;
 				} finally {
-					if (!unwound7) {
+					if (!unwound6) {
 						let failure3!: unknown;
 						try {
 							if (tmp5 !== void 0) {
@@ -2458,14 +2453,14 @@ export function generics(): undefined {
 				}
 			}
 			return;
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				dropGlue7(log);
 			});
-			throw thrown8;
+			throw thrown7;
 		} finally {
-			if (!unwound8) {
+			if (!unwound7) {
 				dropGlue7(log);
 			}
 		}
@@ -2676,29 +2671,29 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
-const closureOf$[crate]_234409 = (): {
+const closureOf$[crate]_238475 = (): {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:234409", [], (value: RustStringType): boolean => {
+	return Island.closureMade("[crate]:238475", [], (value: RustStringType): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
-Island.registerClosure("[crate]:234409", Island.of<[]>({
+Island.registerClosure("[crate]:238475", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_234409);
-const closureOf$[crate]_234429 = (): {
+}), closureOf$[crate]_238475);
+const closureOf$[crate]_238495 = (): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:234429", [], (value: number): boolean => {
+	return Island.closureMade("[crate]:238495", [], (value: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;
 	});
 };
-Island.registerClosure("[crate]:234429", Island.of<[]>({
+Island.registerClosure("[crate]:238495", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_234429);
+}), closureOf$[crate]_238495);

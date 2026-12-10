@@ -235,7 +235,7 @@ export function values(): number[] {
 	});
 }
 export function shl(value: number, amount: number): number {
-	return I32.wrappingShl(value, amount);
+	return value << amount;
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -427,7 +427,7 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let counter: number = 255;
-	counter = U8.wrappingAdd(counter, 2);
+	counter = counter + 2 & 255;
 	let v3!: Arguments;
 	const args5: [number, number] = [shl(1, 33), counter] satisfies [number, number];
 	const args6: Argument[] = [Fmt.arg(args5[1], U8.Display.fmt), Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];

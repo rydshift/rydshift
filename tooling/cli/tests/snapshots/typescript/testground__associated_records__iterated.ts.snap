@@ -830,129 +830,71 @@ export function sum<
 }, drop0?: (value: V) => void, drop1?: (value: I) => void): Tally<V> {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held2: I = items;
-			let s3!: Tally<V>;
-			let s4!: {
-				"call"(arg0: Tally<V>, arg1: V, caller0?: LocationType, traitCaller?: LocationType): Tally<V>;
-			}["call"];
-			let live4 = true;
-			{
-				let unwound4 = false;
-				try {
-					const held: Tally<V> = {
-						0: 0,
-						1: null
-					} satisfies Tally<V>;
-					let s2!: {
-						"call"(arg0: Tally<V>, arg1: V, caller0?: LocationType, traitCaller?: LocationType): Tally<V>;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound3 = false;
-						try {
-							s2 = (tally: Tally<V>, item: V): Tally<V> => {
-								let live2 = true;
-								{
-									let unwound2 = false;
-									try {
-										{
-											let unwound = false;
-											try {
-												const s: number | bigint = Usize.wrappingAdd(tally[0], 1);
-												live2 = false;
-												return {
-													0: s,
-													1: some(item)
-												} satisfies Tally<V>;
-											} catch (thrown) {
-												unwound = true;
-												unwinding(thrown, () => {
-													if (live2) {
-														if (drop0 !== void 0) {
-															drop0(item);
-														}
-													}
-												});
-												throw thrown;
-											} finally {
-												if (!unwound) {
-													if (live2) {
-														if (drop0 !== void 0) {
-															drop0(item);
-														}
-													}
-												}
-											}
+			return Iter.fold(Iter.fromRecordHybrid(items, dictionary2, drop1), {
+				0: 0,
+				1: null
+			} satisfies Tally<V>, (tally: Tally<V>, item: V): Tally<V> => {
+				let live2 = true;
+				{
+					let unwound2 = false;
+					try {
+						{
+							let unwound = false;
+							try {
+								const s: number | bigint = Usize.wrappingAdd(tally[0], 1);
+								live2 = false;
+								return {
+									0: s,
+									1: some(item)
+								} satisfies Tally<V>;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live2) {
+										if (drop0 !== void 0) {
+											drop0(item);
 										}
-									} catch (thrown2) {
-										unwound2 = true;
-										unwinding(thrown2, () => {
-											dropGlue4(tally, drop0);
-										});
-										throw thrown2;
-									} finally {
-										if (!unwound2) {
-											dropGlue4(tally, drop0);
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live2) {
+										if (drop0 !== void 0) {
+											drop0(item);
 										}
 									}
 								}
-							};
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue4(held, drop0);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue4(held, drop0);
-								}
 							}
 						}
-					}
-					s3 = held;
-					s4 = s2;
-					live4 = false;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live4) {
-							if (drop1 !== void 0) {
-								drop1(held2);
-							}
-						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
-						if (live4) {
-							if (drop1 !== void 0) {
-								drop1(held2);
-							}
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue4(tally, drop0);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue4(tally, drop0);
 						}
 					}
 				}
-			}
-			return Iter.fold(Iter.fromRecordHybrid(held2, dictionary2, drop1), s3, s4);
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+			});
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(items);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				if (live) {
 					if (drop1 !== void 0) {
 						drop1(items);
@@ -1112,7 +1054,7 @@ export function walked<
 	});
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(steps3, {
 				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
@@ -1205,35 +1147,9 @@ export function walked<
 					})
 				}, dictionary1.Steps_drop?.(void 0)));
 			}
-			const held: RevIter<number> = provided;
-			let s!: {
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (value: number): number => {
-						return U8.wrappingMul(value, 2);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							Iter.drop(held);
-						}
-					}
-				}
-			}
-			const rest: number[] = Iter.collectVec(Iter.map(held, s), void 0, {
+			const rest: number[] = Iter.collectVec(Iter.map(provided, (value: number): number => {
+				return U8.wrappingMul(value, 2);
+			}), void 0, {
 				size: 1,
 				align: 1,
 				copy: true,
@@ -1381,7 +1297,7 @@ export function walked<
 			let v!: OptionType<number | bigint>;
 			let tmp!: Applied<Associated1, [number]> | undefined;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					const t: Applied<Associated1, [number]> = dictionary1.steps(source, Vec.made([
 						5,
@@ -1419,9 +1335,9 @@ export function walked<
 					}), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					});
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							{
 								const glue = dictionary1.Steps_drop?.(void 0);
@@ -1431,9 +1347,9 @@ export function walked<
 							}
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							{
 								const glue = dictionary1.Steps_drop?.(void 0);
@@ -1584,9 +1500,9 @@ export function walked<
 			]);
 			v2 = RustString.format(v3);
 			return v2;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					{
 						const glue2 = dictionary1.Steps_drop?.(void 0);
@@ -1596,9 +1512,9 @@ export function walked<
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					{
 						const glue2 = dictionary1.Steps_drop?.(void 0);
@@ -2676,34 +2592,8 @@ export const impl11 = {
 		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}): {
 		"nextBack"(iterator: Countdown<V>): OptionType<V>;
-	} & {
-		readonly Iterator: {
-			readonly next: (iterator: Countdown<V>, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Countdown<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Countdown<V>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Countdown<V>, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Countdown<V>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Countdown<V>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Countdown<V>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		};
 	} => {
-		return {
-			...impl1<V>(dictionary1, dictionary2),
-			Iterator: impl0<V>(dictionary1, dictionary2)
-		};
+		return impl1<V>(dictionary1, dictionary2);
 	},
 	steps_1: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
@@ -2763,34 +2653,8 @@ export const impl11 = {
 		readonly len?: {
 			"len"(iterator: Countdown<V>): number | bigint;
 		}["len"] | undefined;
-	} & {
-		readonly Iterator: {
-			readonly next: (iterator: Countdown<V>, caller0?: LocationType) => OptionType<V>;
-			readonly sizeHint?: ((iterator: Countdown<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Countdown<V>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Countdown<V>, caller0?: LocationType) => OptionType<V>) | undefined;
-			readonly nth?: ((iterator: Countdown<V>, index: number | bigint, caller0?: LocationType) => OptionType<V>) | undefined;
-			"fold"?<Folded>(iterator: Countdown<V>, initial: Folded, folder: (accumulated: Folded, value: V) => Folded): Folded;
-			"any"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"rfind"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"position"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"maxBy"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"minBy"?(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<V>;
-			"nthBack"?(iterator: Countdown<V>, index: number | bigint, caller0?: LocationType): OptionType<V>;
-			"findMap"?<Mapped>(iterator: Countdown<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: V) => void) | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2),
-			Iterator: impl0<V>(dictionary1, dictionary2)
-		};
+		return impl2<V>(dictionary1, dictionary2);
 	},
 	Bag_drop: <V>(drop_2?: (value: V) => void): ((value: Bag<V>) => void) | undefined => {
 		return (value: Bag<V>): void => {

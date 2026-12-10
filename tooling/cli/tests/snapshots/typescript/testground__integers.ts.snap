@@ -13849,7 +13849,7 @@ export function values(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_153182)] satisfies [[boolean, boolean, boolean]];
+	const args3: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_154371)] satisfies [[boolean, boolean, boolean]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[boolean, boolean, boolean]>([
 		Bool.Debug,
 		Bool.Debug,
@@ -13869,10 +13869,10 @@ export function values(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number, number, number, number] = [
-		U8.bitAnd(12, 10),
-		U8.bitOr(12, 3),
-		U8.bitXor(12, 10),
-		U8.not(240)
+		12 & 10,
+		12 | 3,
+		12 ^ 10,
+		~240 & 255
 	] satisfies [number, number, number, number];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], U8.Display.fmt),
@@ -14834,10 +14834,10 @@ export function panicCaseU8Sum(): undefined {
 	print(v);
 	return;
 }
-Island.registerValue("[crate]:4504", pointedValue);
-const pointed$[crate]_153182: {
+Island.registerValue("[crate]:4767", pointedValue);
+const pointed$[crate]_154371: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: number): number => {
 	return kept<number>(argument0);
 };
-Island.registerValue("[crate]:153182", pointed$[crate]_153182);
+Island.registerValue("[crate]:154371", pointed$[crate]_154371);

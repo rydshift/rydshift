@@ -987,13 +987,15 @@ export function records(): undefined {
 		}
 	]);
 	print(v3);
-	loop: for (const item of [
+	const items: Tier[] = [
 		("Free" satisfies Tier) as Tier,
 		("Premium" satisfies Tier) as Tier,
 		("Business" satisfies Tier) as Tier,
 		("Admin" satisfies Tier) as Tier
-	] satisfies Tier[]) {
-		const tier: Tier = item;
+	] satisfies Tier[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const tier: Tier = items[i] as Tier;
 		account.tier = tier;
 		let v4!: Arguments;
 		const args7: [number] = [Account.points(account, 100)] satisfies [number];

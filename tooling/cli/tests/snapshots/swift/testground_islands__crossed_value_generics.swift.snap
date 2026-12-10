@@ -629,8 +629,8 @@ extension crate {
                                 var `inout` = RydshiftMirror.MutSlice(vector: values)
                                 try Witness4.raise(&`inout`, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (124 as Swift.UInt32), column: (9 as Swift.UInt32)))
                             }
-                            let operand_3: Swift.Optional<RydshiftMirror.ZipIter<Key, Value_1>> = .`some`(try RydshiftMirror.Elements(keys.elements[...], .coercible).zip(RydshiftMirror.Elements(values.elements, .coercible)))
-                            let written_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand_3!.map({ (parameter: (Key, Value_1)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                            let operand_3: RydshiftMirror.ZipIter<Key, Value_1> = try RydshiftMirror.Elements(keys.elements[...], .coercible).zip(RydshiftMirror.Elements(values.elements, .coercible))
+                            let written_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = try operand_3.map({ (parameter: (Key, Value_1)) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                                 let key_1: Key = parameter.0
                                 let value_11: Value_1 = parameter.1
                                 var value_12: RydshiftMirror.RustString
@@ -817,10 +817,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyMutable(held, &writer, collector)
-            let called_closure_1: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1584()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            })
             let value_1: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
             return value_1
@@ -943,23 +942,19 @@ extension crate {
                 var gathered: Gathered = try Witness1.`default`()
                 var live_gathered: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let called_closure_0: () -> Gathered = { () -> Gathered in
-                        return gathered
-                    }
-                    let called_closure_1: (Gathered) -> () = { (written: Gathered) -> () in
-                        gathered = written
-                    }
-                    let called_closure_2: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (argument0: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    let called_closure_0: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (argument0: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                         return argument0.str
                     }
-                    try Witness2.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.Elements(this._0.elements[...], .coercible).map(called_closure_2), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.MapIter<RydshiftMirror.RustString, RydshiftMirror.Str>>>.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (166 as Swift.UInt32), column: (18 as Swift.UInt32)))
-                    let called_closure_3: () -> Gathered = { () -> Gathered in
+                    try Witness2.extend(RydshiftMirror.MutRef(get: { () -> Gathered in
                         return gathered
-                    }
-                    let called_closure_4: (Gathered) -> () = { (written_1: Gathered) -> () in
+                    }, set: { (written: Gathered) -> () in
+                        gathered = written
+                    }), RydshiftMirror.Elements(this._0.elements[...], .coercible).map(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<RydshiftMirror.Str, RydshiftMirror.MapIter<RydshiftMirror.RustString, RydshiftMirror.Str>>>.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (166 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                    try Witness2.extend(RydshiftMirror.MutRef(get: { () -> Gathered in
+                        return gathered
+                    }, set: { (written_1: Gathered) -> () in
                         gathered = written_1
-                    }
-                    try Witness2.extend(RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4), [RydshiftMirror.Str("last")], RydshiftMirror.Arrays<RydshiftMirror.Str>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (167 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                    }), [RydshiftMirror.Str("last")], RydshiftMirror.Arrays<RydshiftMirror.Str>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (167 as Swift.UInt32), column: (18 as Swift.UInt32)))
                     live_gathered = false
                     let result: Gathered = gathered
                     if RydshiftMirror.Live.holds(live_gathered) {
@@ -968,12 +963,12 @@ extension crate {
                     }
                     return result
                 } catch let panic {
-                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_gathered) {
                             try DropGathered.drop(gathered)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_5)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_1)
                     throw panic
                 }
             }
@@ -1000,10 +995,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, gatherer)
-            let called_closure_1: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1590()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
             return value
@@ -1118,16 +1112,14 @@ extension crate {
                 var gathered: Gathered = try Witness1.`default`()
                 var live_gathered: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let called_closure_0: () -> Gathered = { () -> Gathered in
-                        return gathered
-                    }
-                    let called_closure_1: (Gathered) -> () = { (written: Gathered) -> () in
-                        gathered = written
-                    }
-                    let called_closure_2: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_value_generics.hidden.Setting = { (name: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_value_generics.hidden.Setting in
+                    let called_closure_0: (RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_value_generics.hidden.Setting = { (name: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.crossed_value_generics.hidden.Setting in
                         return crate.crossed_value_generics.hidden.Setting(level: RydshiftMirror.Integer<Swift.UInt8>.tryFrom(name.len).unwrapOr((255 as Swift.UInt8)))
                     }
-                    try Witness2.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.Elements(this._0.elements[...], .coercible).map(called_closure_2), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.crossed_value_generics.hidden.Setting, RydshiftMirror.MapIter<RydshiftMirror.RustString, crate.crossed_value_generics.hidden.Setting>>>.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (198 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                    try Witness2.extend(RydshiftMirror.MutRef(get: { () -> Gathered in
+                        return gathered
+                    }, set: { (written: Gathered) -> () in
+                        gathered = written
+                    }), RydshiftMirror.Elements(this._0.elements[...], .coercible).map(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<crate.crossed_value_generics.hidden.Setting, RydshiftMirror.MapIter<RydshiftMirror.RustString, crate.crossed_value_generics.hidden.Setting>>>.self, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_value_generics.rs", line: (198 as Swift.UInt32), column: (18 as Swift.UInt32)))
                     live_gathered = false
                     let result: Gathered = gathered
                     if RydshiftMirror.Live.holds(live_gathered) {
@@ -1136,12 +1128,12 @@ extension crate {
                     }
                     return result
                 } catch let panic {
-                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_gathered) {
                             try DropGathered.drop(gathered)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_1)
                     throw panic
                 }
             }
@@ -1168,10 +1160,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, settings)
-            let called_closure_1: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1595()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
             return value
@@ -1237,13 +1228,11 @@ extension crate {
                 }
                 var value_3: RydshiftMirror.MutRef<crate.crossed_value_generics.Relay>
                 let value_4 = this
-                let called_closure_1: () -> Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>> = { () -> Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>> in
+                let value_5: RydshiftMirror.MutRef<Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>> in
                     return value_4.value.inner
-                }
-                let called_closure_2: (Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>>) -> () = { (written: Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>>) -> () in
+                }, set: { (written: Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>>) -> () in
                     value_4.value.inner = written
-                }
-                let value_5: RydshiftMirror.MutRef<Swift.Optional<RydshiftMirror.Box<crate.crossed_value_generics.Relay>>> = RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2)
+                })
                 block: do {
                     block_1: do {
                         if !(value_5.value != nil) {
@@ -1251,13 +1240,11 @@ extension crate {
                         }
                         let inner: RydshiftMirror.Box<crate.crossed_value_generics.Relay> = value_5.value!
                         let value_6 = inner
-                        let called_closure_3: () -> crate.crossed_value_generics.Relay = { () -> crate.crossed_value_generics.Relay in
+                        value_3 = RydshiftMirror.MutRef(get: { () -> crate.crossed_value_generics.Relay in
                             return value_6.value
-                        }
-                        let called_closure_4: (crate.crossed_value_generics.Relay) -> () = { (written_1: crate.crossed_value_generics.Relay) -> () in
+                        }, set: { (written_1: crate.crossed_value_generics.Relay) -> () in
                             value_6.value = written_1
-                        }
-                        value_3 = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
+                        })
                         break block
                     }
                     block_2: do {
@@ -1308,7 +1295,7 @@ extension crate {
                     do throws(RydshiftMirror.Panic) {
                         live_argument1 = false
                         live_argument0_4 = false
-                        let operand: Swift.Optional<Walking> = .`some`(argument0_4)
+                        let operand: Walking = argument0_4
                         live_argument1 = false
                         var callable: crate.__rydshift_island_values.__RydshiftIslandValue78b86fe93e7efe21 = argument1
                         var owned_callable: Swift.Bool = true
@@ -1316,7 +1303,7 @@ extension crate {
                             try crate.__rydshift_island_values.impl92.callMut(&callable, RydshiftMirror.Tuple1(argument0_5))
                             return
                         }
-                        let value_1 = operand!
+                        let value_1 = operand
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_callable) {
                                 owned_callable = false
@@ -1438,9 +1425,9 @@ extension crate {
                         let provided_2: (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5)
                         if Witness1.owns(.partition) {
                             live_argument0_11 = false
-                            let operand_6: Swift.Optional<Walking> = .`some`(argument0_11)
+                            let operand_6: Walking = argument0_11
                             live_argument1_2 = false
-                            let called_closure_0: (crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool> = { (value: crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool> in
+                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool> in
                                 let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                     return try crate.__rydshift_island_values.impl39.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
@@ -1448,37 +1435,36 @@ extension crate {
                                     try crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6._drop(dropped)
                                 }
                                 return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                            }
-                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_0)
-                            let called_closure_1: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            })
+                            let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                 return try crate.__rydshift_island_values.impl39.callMut(place, RydshiftMirror.Tuple1(argument0))
                             }
-                            let called_closure_2: (crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_1: (crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6) throws(RydshiftMirror.Panic) -> () in
                                 try crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6._drop(dropped)
                             }
-                            provided_2 = try Witness1.partition(operand_6!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>.program(holding: argument1_2, consumes: false, called_closure_1, drop: called_closure_2, clone: nil), crate.__rydshift_island_values.impl87.self, crate.__rydshift_island_values.impl86.self, crate.crossed_value_generics.drop_glue_8.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (2281 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                            provided_2 = try Witness1.partition(operand_6, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Bool>.program(holding: argument1_2, consumes: false, called_closure_0, drop: called_closure_1, clone: nil), crate.__rydshift_island_values.impl87.self, crate.__rydshift_island_values.impl86.self, crate.crossed_value_generics.drop_glue_8.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (2281 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         } else {
                             live_argument0_11 = false
-                            let operand_4: Swift.Optional<Walking> = .`some`(argument0_11)
+                            let operand_4: Walking = argument0_11
                             live_argument1_2 = false
                             var callable_1: crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6 = argument1_2
                             var owned_callable_1: Swift.Bool = true
                             let value_4 = { (argument0_12: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                 return try crate.__rydshift_island_values.impl39.callMut(&callable_1, RydshiftMirror.Tuple1(argument0_12))
                             }
-                            let value_5 = operand_4!
-                            let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let value_5 = operand_4
+                            let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(owned_callable_1) {
                                     owned_callable_1 = false
                                     try crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6._drop(callable_1)
                                 }
                             }
-                            let value_6 = RydshiftMirror.Owning(value_4, drop: called_closure_3)
-                            let called_closure_4: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
+                            let value_6 = RydshiftMirror.Owning(value_4, drop: called_closure_2)
+                            let called_closure_3: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
                                 try DropWalking.drop(dropped)
                             }
-                            let value_7 = RydshiftMirror.SteppedOwning<Witness1>(value_5, called_closure_4)
-                            let called_closure_5: () throws(RydshiftMirror.Panic) -> (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5) = { () throws(RydshiftMirror.Panic) -> (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5) in
+                            let value_7 = RydshiftMirror.SteppedOwning<Witness1>(value_5, called_closure_3)
+                            let called_closure_4: () throws(RydshiftMirror.Panic) -> (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5) = { () throws(RydshiftMirror.Panic) -> (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5) in
                                 let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (argument_1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                                     return try value_6.call(argument_1)
                                 }
@@ -1487,7 +1473,7 @@ extension crate {
                                 }
                                 return try value_7.partitionInto(called_closure_0, crate.__rydshift_island_values.impl87.self, crate.__rydshift_island_values.impl86.self, called_closure_1)
                             }
-                            let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 do throws(RydshiftMirror.Panic) {
                                     try value_6.drop()
                                 } catch let dropping {
@@ -1499,7 +1485,7 @@ extension crate {
                                 }
                                 try value_7.drop()
                             }
-                            provided_2 = try RydshiftMirror.Panics.withCleanup(called_closure_5, called_closure_6)
+                            provided_2 = try RydshiftMirror.Panics.withCleanup(called_closure_4, called_closure_5)
                         }
                         let result_1: (crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5, crate.__rydshift_island_values.__RydshiftIslandValue6db92bb45bd36ae5) = provided_2
                         if RydshiftMirror.Live.holds(live_argument1_2) {
@@ -1512,21 +1498,21 @@ extension crate {
                         }
                         return result_1
                     } catch let panic_3 {
-                        let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_argument1_2) {
                                 try crate.__rydshift_island_values.__RydshiftIslandValue4206f485f94844b6._drop(argument1_2)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_7)
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_6)
                         throw panic_3
                     }
                 } catch let panic_4 {
-                    let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_argument0_11) {
                             try DropWalking.drop(argument0_11)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_8)
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_7)
                     throw panic_4
                 }
             }
@@ -1742,9 +1728,9 @@ extension crate {
                         let provided_3: Swift.Optional<Swift.UInt32>
                         if Witness1.owns(.maxByKey) {
                             live_argument0_26 = false
-                            let operand_16: Swift.Optional<Walking> = .`some`(argument0_26)
+                            let operand_16: Walking = argument0_26
                             live_argument1_12 = false
-                            let called_closure_0: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> = { (value: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> in
+                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> in
                                 let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                     return try crate.__rydshift_island_values.impl149.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
@@ -1752,21 +1738,20 @@ extension crate {
                                     try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(dropped)
                                 }
                                 return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                            }
-                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_0)
-                            let called_closure_1: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
+                            })
+                            let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                 return try crate.__rydshift_island_values.impl149.callMut(place, RydshiftMirror.Tuple1(argument0))
                             }
-                            let called_closure_2: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_1: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () in
                                 try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(dropped)
                             }
-                            provided_3 = try Witness1.maxByKey(operand_16!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: argument1_12, consumes: false, called_closure_1, drop: called_closure_2, clone: nil), crate.__rydshift_island_values.impl45.self, crate.__rydshift_island_values.impl46.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl47>.self, crate.crossed_value_generics.drop_glue_10.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3320 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                            provided_3 = try Witness1.maxByKey(operand_16, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: argument1_12, consumes: false, called_closure_0, drop: called_closure_1, clone: nil), crate.__rydshift_island_values.impl45.self, crate.__rydshift_island_values.impl46.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl47>.self, crate.crossed_value_generics.drop_glue_10.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3320 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         } else {
                             if Witness1.owns(.map) {
                                 live_argument0_26 = false
-                                let operand_14: Swift.Optional<Walking> = .`some`(argument0_26)
+                                let operand_14: Walking = argument0_26
                                 live_argument1_12 = false
-                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> = { (value: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> in
+                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720> in
                                     let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                         return try crate.__rydshift_island_values.impl149.callMut(place, RydshiftMirror.Tuple1(argument0))
                                     }
@@ -1774,37 +1759,36 @@ extension crate {
                                         try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(dropped)
                                     }
                                     return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                                }
-                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_3)
-                                let called_closure_4: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
+                                })
+                                let called_closure_2: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                     return try crate.__rydshift_island_values.impl149.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
-                                let called_closure_5: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d) throws(RydshiftMirror.Panic) -> () in
                                     try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(dropped)
                                 }
-                                try Witness1.mapKeyed(operand_14!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: argument1_12, consumes: false, called_closure_4, drop: called_closure_5, clone: nil), crate.__rydshift_island_values.impl45.self, crate.__rydshift_island_values.impl46.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl47>.self, crate.crossed_value_generics.drop_glue_10.self, crate.crossed_value_generics.drop_glue_9<Witness1.Item, RydshiftMirror.NoGlue<Witness1.Item>>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMaxByKeyMap)
+                                try Witness1.mapKeyed(operand_14, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720>.program(holding: argument1_12, consumes: false, called_closure_2, drop: called_closure_3, clone: nil), crate.__rydshift_island_values.impl45.self, crate.__rydshift_island_values.impl46.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl47>.self, crate.crossed_value_generics.drop_glue_10.self, crate.crossed_value_generics.drop_glue_9<Witness1.Item, RydshiftMirror.NoGlue<Witness1.Item>>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMaxByKeyMap)
                             } else {
                                 live_argument0_26 = false
-                                let operand_12: Swift.Optional<Walking> = .`some`(argument0_26)
+                                let operand_12: Walking = argument0_26
                                 live_argument1_12 = false
                                 var callable_6: crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d = argument1_12
                                 var owned_callable_6: Swift.Bool = true
                                 let value_20 = { (argument0_27: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                     return try crate.__rydshift_island_values.impl149.callMut(&callable_6, RydshiftMirror.Tuple1(argument0_27))
                                 }
-                                let value_21 = operand_12!
-                                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let value_21 = operand_12
+                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_callable_6) {
                                         owned_callable_6 = false
                                         try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(callable_6)
                                     }
                                 }
-                                let value_22 = RydshiftMirror.Owning(value_20, drop: called_closure_6)
-                                let called_closure_7: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
+                                let value_22 = RydshiftMirror.Owning(value_20, drop: called_closure_4)
+                                let called_closure_5: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
                                     try DropWalking.drop(dropped)
                                 }
-                                let value_23 = RydshiftMirror.SteppedOwning<Witness1>(value_21, called_closure_7)
-                                let called_closure_8: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                                let value_23 = RydshiftMirror.SteppedOwning<Witness1>(value_21, called_closure_5)
+                                let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
                                     let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 = { (argument_6: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue46c26336b0cfc720 in
                                         return try value_22.call(argument_6)
                                     }
@@ -1816,10 +1800,10 @@ extension crate {
                                     }
                                     return try value_23.maxByKey(called_closure_0, crate.__rydshift_island_values.impl45.self, called_closure_1, called_closure_2)
                                 }
-                                let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     try value_23.drop()
                                 }
-                                provided_3 = try RydshiftMirror.Panics.withCleanup(called_closure_8, called_closure_9)
+                                provided_3 = try RydshiftMirror.Panics.withCleanup(called_closure_6, called_closure_7)
                             }
                         }
                         let result_6: Swift.Optional<Swift.UInt32> = provided_3
@@ -1833,21 +1817,21 @@ extension crate {
                         }
                         return result_6
                     } catch let panic_9 {
-                        let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_argument1_12) {
                                 try crate.__rydshift_island_values.__RydshiftIslandValuec3f250df26e9933d._drop(argument1_12)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_9, called_closure_10)
+                        RydshiftMirror.Panics.unwinding(panic_9, called_closure_8)
                         throw panic_9
                     }
                 } catch let panic_10 {
-                    let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_argument0_26) {
                             try DropWalking.drop(argument0_26)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_10, called_closure_11)
+                    RydshiftMirror.Panics.unwinding(panic_10, called_closure_9)
                     throw panic_10
                 }
             }
@@ -1867,9 +1851,9 @@ extension crate {
                         let provided_4: Swift.Optional<Swift.UInt32>
                         if Witness1.owns(.minByKey) {
                             live_argument0_29 = false
-                            let operand_22: Swift.Optional<Walking> = .`some`(argument0_29)
+                            let operand_22: Walking = argument0_29
                             live_argument1_14 = false
-                            let called_closure_0: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> = { (value: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> in
+                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> in
                                 let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                     return try crate.__rydshift_island_values.impl76.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
@@ -1877,21 +1861,20 @@ extension crate {
                                     try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(dropped)
                                 }
                                 return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                            }
-                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_0)
-                            let called_closure_1: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
+                            })
+                            let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                 return try crate.__rydshift_island_values.impl76.callMut(place, RydshiftMirror.Tuple1(argument0))
                             }
-                            let called_closure_2: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_1: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () in
                                 try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(dropped)
                             }
-                            provided_4 = try Witness1.minByKey(operand_22!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: argument1_14, consumes: false, called_closure_1, drop: called_closure_2, clone: nil), crate.__rydshift_island_values.impl56.self, crate.__rydshift_island_values.impl57.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl58>.self, crate.crossed_value_generics.drop_glue_12.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3387 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                            provided_4 = try Witness1.minByKey(operand_22, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: argument1_14, consumes: false, called_closure_0, drop: called_closure_1, clone: nil), crate.__rydshift_island_values.impl56.self, crate.__rydshift_island_values.impl57.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl58>.self, crate.crossed_value_generics.drop_glue_12.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3387 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         } else {
                             if Witness1.owns(.map) {
                                 live_argument0_29 = false
-                                let operand_20: Swift.Optional<Walking> = .`some`(argument0_29)
+                                let operand_20: Walking = argument0_29
                                 live_argument1_14 = false
-                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> = { (value: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> in
+                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32> in
                                     let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                         return try crate.__rydshift_island_values.impl76.callMut(place, RydshiftMirror.Tuple1(argument0))
                                     }
@@ -1899,37 +1882,36 @@ extension crate {
                                         try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(dropped)
                                     }
                                     return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                                }
-                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_3)
-                                let called_closure_4: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
+                                })
+                                let called_closure_2: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                     return try crate.__rydshift_island_values.impl76.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
-                                let called_closure_5: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c) throws(RydshiftMirror.Panic) -> () in
                                     try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(dropped)
                                 }
-                                try Witness1.mapKeyed(operand_20!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: argument1_14, consumes: false, called_closure_4, drop: called_closure_5, clone: nil), crate.__rydshift_island_values.impl56.self, crate.__rydshift_island_values.impl57.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl58>.self, crate.crossed_value_generics.drop_glue_12.self, crate.crossed_value_generics.drop_glue_11<Witness1.Item, RydshiftMirror.NoGlue<Witness1.Item>>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMinByKeyMap)
+                                try Witness1.mapKeyed(operand_20, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32>.program(holding: argument1_14, consumes: false, called_closure_2, drop: called_closure_3, clone: nil), crate.__rydshift_island_values.impl56.self, crate.__rydshift_island_values.impl57.self, RydshiftMirror.EqPartialEq<crate.__rydshift_island_values.impl58>.self, crate.crossed_value_generics.drop_glue_12.self, crate.crossed_value_generics.drop_glue_11<Witness1.Item, RydshiftMirror.NoGlue<Witness1.Item>>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMinByKeyMap)
                             } else {
                                 live_argument0_29 = false
-                                let operand_18: Swift.Optional<Walking> = .`some`(argument0_29)
+                                let operand_18: Walking = argument0_29
                                 live_argument1_14 = false
                                 var callable_7: crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c = argument1_14
                                 var owned_callable_7: Swift.Bool = true
                                 let value_24 = { (argument0_30: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                     return try crate.__rydshift_island_values.impl76.callMut(&callable_7, RydshiftMirror.Tuple1(argument0_30))
                                 }
-                                let value_25 = operand_18!
-                                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let value_25 = operand_18
+                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_callable_7) {
                                         owned_callable_7 = false
                                         try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(callable_7)
                                     }
                                 }
-                                let value_26 = RydshiftMirror.Owning(value_24, drop: called_closure_6)
-                                let called_closure_7: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
+                                let value_26 = RydshiftMirror.Owning(value_24, drop: called_closure_4)
+                                let called_closure_5: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
                                     try DropWalking.drop(dropped)
                                 }
-                                let value_27 = RydshiftMirror.SteppedOwning<Witness1>(value_25, called_closure_7)
-                                let called_closure_8: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
+                                let value_27 = RydshiftMirror.SteppedOwning<Witness1>(value_25, called_closure_5)
+                                let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> in
                                     let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 = { (argument_7: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue586c36ca7d07ad32 in
                                         return try value_26.call(argument_7)
                                     }
@@ -1941,10 +1923,10 @@ extension crate {
                                     }
                                     return try value_27.minByKey(called_closure_0, crate.__rydshift_island_values.impl56.self, called_closure_1, called_closure_2)
                                 }
-                                let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     try value_27.drop()
                                 }
-                                provided_4 = try RydshiftMirror.Panics.withCleanup(called_closure_8, called_closure_9)
+                                provided_4 = try RydshiftMirror.Panics.withCleanup(called_closure_6, called_closure_7)
                             }
                         }
                         let result_7: Swift.Optional<Swift.UInt32> = provided_4
@@ -1958,21 +1940,21 @@ extension crate {
                         }
                         return result_7
                     } catch let panic_11 {
-                        let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_argument1_14) {
                                 try crate.__rydshift_island_values.__RydshiftIslandValue60b4c3f9d93d1d2c._drop(argument1_14)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_11, called_closure_10)
+                        RydshiftMirror.Panics.unwinding(panic_11, called_closure_8)
                         throw panic_11
                     }
                 } catch let panic_12 {
-                    let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_argument0_29) {
                             try DropWalking.drop(argument0_29)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_12, called_closure_11)
+                    RydshiftMirror.Panics.unwinding(panic_12, called_closure_9)
                     throw panic_12
                 }
             }
@@ -2058,15 +2040,15 @@ extension crate {
                         let provided_7: RydshiftMirror.Ordering
                         if Witness1.owns(.cmp) {
                             live_argument0_36 = false
-                            let operand_32: Swift.Optional<Walking> = .`some`(argument0_36)
+                            let operand_32: Walking = argument0_36
                             live_argument1_16 = false
-                            provided_7 = try Witness1.cmp(operand_32!, argument1_16, crate.__rydshift_island_values.impl114.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, crate.crossed_value_generics.drop_glue_15.self, crate.crossed_value_generics.drop_glue_16.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3743 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                            provided_7 = try Witness1.cmp(operand_32, argument1_16, crate.__rydshift_island_values.impl114.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, crate.crossed_value_generics.drop_glue_15.self, crate.crossed_value_generics.drop_glue_16.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (3743 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         } else {
                             if Witness1.owns(.cmpBy) {
                                 live_argument0_36 = false
-                                let operand_30: Swift.Optional<Walking> = .`some`(argument0_36)
+                                let operand_30: Walking = argument0_36
                                 live_argument1_16 = false
-                                provided_7 = try Witness1.cmpByCmp(operand_30!, argument1_16, crate.__rydshift_island_values.impl114.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, crate.crossed_value_generics.drop_glue_15.self, crate.crossed_value_generics.drop_glue_16.self, RydshiftMirror.NoGlue<Witness1.Item>.self, RydshiftMirror.StdLocations.current.iterators.iteratorCmpCmpBy)
+                                provided_7 = try Witness1.cmpByCmp(operand_30, argument1_16, crate.__rydshift_island_values.impl114.self, RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.Integer<Swift.UInt32>.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, crate.crossed_value_generics.drop_glue_15.self, crate.crossed_value_generics.drop_glue_16.self, RydshiftMirror.NoGlue<Witness1.Item>.self, RydshiftMirror.StdLocations.current.iterators.iteratorCmpCmpBy)
                             } else {
                                 live_argument0_36 = false
                                 var operand_28: Swift.Optional<Walking> = .`some`(argument0_36)
@@ -2155,9 +2137,9 @@ extension crate {
                         let provided_8: Swift.Bool
                         if Witness1.owns(.isSortedByKey) {
                             live_argument0_38 = false
-                            let operand_38: Swift.Optional<Walking> = .`some`(argument0_38)
+                            let operand_38: Walking = argument0_38
                             live_argument1_18 = false
-                            let called_closure_0: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> = { (value: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> in
+                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> in
                                 let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                     return try crate.__rydshift_island_values.impl101.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
@@ -2165,21 +2147,20 @@ extension crate {
                                     try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(dropped)
                                 }
                                 return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                            }
-                            RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_0)
-                            let called_closure_1: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
+                            })
+                            let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                 return try crate.__rydshift_island_values.impl101.callMut(place, RydshiftMirror.Tuple1(argument0))
                             }
-                            let called_closure_2: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_1: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () in
                                 try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(dropped)
                             }
-                            provided_8 = try Witness1.isSortedByKey(operand_38!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: argument1_18, consumes: false, called_closure_1, drop: called_closure_2, clone: nil), crate.__rydshift_island_values.impl21.self, crate.__rydshift_island_values.impl22.self, crate.crossed_value_generics.drop_glue_17.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (4146 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                            provided_8 = try Witness1.isSortedByKey(operand_38, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: argument1_18, consumes: false, called_closure_0, drop: called_closure_1, clone: nil), crate.__rydshift_island_values.impl21.self, crate.__rydshift_island_values.impl22.self, crate.crossed_value_generics.drop_glue_17.self, RydshiftMirror.Location(file: "[rust-src]/library/core/src/iter/traits/iterator.rs", line: (4146 as Swift.UInt32), column: (5 as Swift.UInt32)))
                         } else {
                             if Witness1.owns(.map) {
                                 live_argument0_38 = false
-                                let operand_36: Swift.Optional<Walking> = .`some`(argument0_38)
+                                let operand_36: Walking = argument0_38
                                 live_argument1_18 = false
-                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> = { (value: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> in
+                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.self, RydshiftMirror.ProgramCalledByFnMut.self, { (value: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) -> RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2> in
                                     let called_closure_0: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                         return try crate.__rydshift_island_values.impl101.callMut(place, RydshiftMirror.Tuple1(argument0))
                                     }
@@ -2187,37 +2168,36 @@ extension crate {
                                         try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(dropped)
                                     }
                                     return RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: value, consumes: false, called_closure_0, drop: called_closure_1, clone: nil)
-                                }
-                                RydshiftMirror.ProgramMakers.register(crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d.self, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.self, RydshiftMirror.ProgramCalledByFnMut.self, called_closure_3)
-                                let called_closure_4: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
+                                })
+                                let called_closure_2: (RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (place: RydshiftMirror.MutRef<crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d>, argument0: Witness1.Item, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                     return try crate.__rydshift_island_values.impl101.callMut(place, RydshiftMirror.Tuple1(argument0))
                                 }
-                                let called_closure_5: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_3: (crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d) throws(RydshiftMirror.Panic) -> () in
                                     try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(dropped)
                                 }
-                                try Witness1.mapItself(operand_36!, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: argument1_18, consumes: false, called_closure_4, drop: called_closure_5, clone: nil), crate.__rydshift_island_values.impl21.self, crate.__rydshift_island_values.impl22.self, crate.crossed_value_generics.drop_glue_17.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedByKeyMap)
+                                try Witness1.mapItself(operand_36, RydshiftMirror.Owning<Witness1.Item, RydshiftMirror.Location, RydshiftMirror.Location, crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2>.program(holding: argument1_18, consumes: false, called_closure_2, drop: called_closure_3, clone: nil), crate.__rydshift_island_values.impl21.self, crate.__rydshift_island_values.impl22.self, crate.crossed_value_generics.drop_glue_17.self, RydshiftMirror.StdLocations.current.iterators.iteratorIsSortedByKeyMap)
                             } else {
                                 live_argument0_38 = false
-                                let operand_34: Swift.Optional<Walking> = .`some`(argument0_38)
+                                let operand_34: Walking = argument0_38
                                 live_argument1_18 = false
                                 var callable_8: crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d = argument1_18
                                 var owned_callable_8: Swift.Bool = true
                                 let value_31 = { (argument0_39: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                     return try crate.__rydshift_island_values.impl101.callMut(&callable_8, RydshiftMirror.Tuple1(argument0_39))
                                 }
-                                let value_32 = operand_34!
-                                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let value_32 = operand_34
+                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_callable_8) {
                                         owned_callable_8 = false
                                         try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(callable_8)
                                     }
                                 }
-                                let value_33 = RydshiftMirror.Owning(value_31, drop: called_closure_6)
-                                let called_closure_7: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
+                                let value_33 = RydshiftMirror.Owning(value_31, drop: called_closure_4)
+                                let called_closure_5: (Walking) throws(RydshiftMirror.Panic) -> () = { (dropped: Walking) throws(RydshiftMirror.Panic) -> () in
                                     try DropWalking.drop(dropped)
                                 }
-                                let value_34 = RydshiftMirror.SteppedOwning<Witness1>(value_32, called_closure_7)
-                                let called_closure_8: () throws(RydshiftMirror.Panic) -> Swift.Bool = { () throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                let value_34 = RydshiftMirror.SteppedOwning<Witness1>(value_32, called_closure_5)
+                                let called_closure_6: () throws(RydshiftMirror.Panic) -> Swift.Bool = { () throws(RydshiftMirror.Panic) -> Swift.Bool in
                                     let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 = { (argument_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.__rydshift_island_values.__RydshiftIslandValue1d86023237eab6c2 in
                                         return try value_33.call(argument_8)
                                     }
@@ -2226,7 +2206,7 @@ extension crate {
                                     }
                                     return try value_34.isSortedByKey(called_closure_0, crate.__rydshift_island_values.impl21.self, called_closure_1)
                                 }
-                                let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try value_33.drop()
                                     } catch let dropping {
@@ -2238,7 +2218,7 @@ extension crate {
                                     }
                                     try value_34.drop()
                                 }
-                                provided_8 = try RydshiftMirror.Panics.withCleanup(called_closure_8, called_closure_9)
+                                provided_8 = try RydshiftMirror.Panics.withCleanup(called_closure_6, called_closure_7)
                             }
                         }
                         let result_11: Swift.Bool = provided_8
@@ -2252,21 +2232,21 @@ extension crate {
                         }
                         return result_11
                     } catch let panic_18 {
-                        let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_argument1_18) {
                                 try crate.__rydshift_island_values.__RydshiftIslandValue88c19a767f84148d._drop(argument1_18)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_18, called_closure_10)
+                        RydshiftMirror.Panics.unwinding(panic_18, called_closure_8)
                         throw panic_18
                     }
                 } catch let panic_19 {
-                    let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_argument0_38) {
                             try DropWalking.drop(argument0_38)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_19, called_closure_11)
+                    RydshiftMirror.Panics.unwinding(panic_19, called_closure_9)
                     throw panic_19
                 }
             }
@@ -2283,10 +2263,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyOwned(held, &writer, walking)
-            let called_closure_1: () -> () = { () -> () in
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
                 rydshift_lib_testground_islands_island_1601()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            })
             let value_35: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32), RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32)).decode(&reader)
             try reader.finish()
             return value_35
@@ -2296,24 +2275,22 @@ extension crate {
             var listing: crate.crossed_value_generics.Listing = crate.crossed_value_generics.Listing(collected: (0 as Swift.UInt))
             do {
                 var value: RydshiftMirror.Arguments
-                let called_closure_0: () -> crate.crossed_value_generics.Listing = { () -> crate.crossed_value_generics.Listing in
+                let temporary: RydshiftMirror.RustString = try crate.crossed_value_generics.collected(RydshiftMirror.MutRef(get: { () -> crate.crossed_value_generics.Listing in
                     return listing
-                }
-                let called_closure_1: (crate.crossed_value_generics.Listing) -> () = { (written: crate.crossed_value_generics.Listing) -> () in
+                }, set: { (written: crate.crossed_value_generics.Listing) -> () in
                     listing = written
-                }
-                let temporary: RydshiftMirror.RustString = try crate.crossed_value_generics.collected(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), crate.crossed_value_generics.impl4.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Listing>.self)
+                }), crate.crossed_value_generics.impl4.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Listing>.self)
                 let args: (RydshiftMirror.RustString, Swift.UInt) = (temporary, listing.collected)
                 let value_1: RydshiftMirror.RustString = args.0
-                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_1, formatter)
                 }
-                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                 let value_2: Swift.UInt = args.1
-                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_2, formatter_1)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_3)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("collected "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" in "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" pairs\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
@@ -2323,10 +2300,10 @@ extension crate {
                 let temporary_2: RydshiftMirror.RustString = try crate.crossed_value_generics.gathered(temporary_1, crate.crossed_value_generics.impl5.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Roster>.self)
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
                 let value_5: RydshiftMirror.RustString = args_2._0
-                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_2)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("gathered "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_4)
             }
@@ -2336,10 +2313,10 @@ extension crate {
                 let temporary_4: RydshiftMirror.RustString = try crate.crossed_value_generics.settled(temporary_3, crate.crossed_value_generics.impl6.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Roster>.self)
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
                 let value_7: RydshiftMirror.RustString = args_4._0
-                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_7, formatter_3)
                 }
-                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("settled "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_6)
             }
@@ -2349,10 +2326,10 @@ extension crate {
                 let temporary_5: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try crate.crossed_value_generics.split_walk(alone, crate.crossed_value_generics.impl7.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Relay>.self)
                 let args_6: RydshiftMirror.Tuple1<(RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>)> = RydshiftMirror.Tuple1(temporary_5)
                 let value_9: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = args_6._0
-                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_9, formatter_4)
                 }
-                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("split "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_8)
             }
@@ -2362,10 +2339,10 @@ extension crate {
                 let temporary_6: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try crate.crossed_value_generics.split_walk(nested, crate.crossed_value_generics.impl7.self, RydshiftMirror.NoGlue<crate.crossed_value_generics.Relay>.self)
                 let args_8: RydshiftMirror.Tuple1<(RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>)> = RydshiftMirror.Tuple1(temporary_6)
                 let value_11: (RydshiftMirror.Vec<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = args_8._0
-                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_11, formatter_5)
                 }
-                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_7)]
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
                 value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("split "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_10)
             }
@@ -2582,7 +2559,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12213479697366254525, high: 6804882275540725242)
+                return RydshiftMirror.TypeId(low: 7612647994212735502, high: 11316492976621141204)
             }
         }
 
@@ -2608,7 +2585,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4943151499272611270, high: 6872483538447997832)
+                return RydshiftMirror.TypeId(low: 14606506578541292722, high: 2323203478751610823)
             }
         }
 
@@ -2634,7 +2611,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3503182856795770817, high: 5300587647151398222)
+                return RydshiftMirror.TypeId(low: 9205406765337166775, high: 13958026923228559734)
             }
         }
 
@@ -2660,7 +2637,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13021273530281871137, high: 16340816428729166181)
+                return RydshiftMirror.TypeId(low: 15449433685529241853, high: 9790774165248037106)
             }
         }
 
@@ -2686,7 +2663,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 3839765458034082760, high: 17152099686887827114)
+                return RydshiftMirror.TypeId(low: 570463789100192482, high: 12384668059545344590)
             }
         }
 
@@ -2712,7 +2689,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17130086391656933218, high: 3172404480238290812)
+                return RydshiftMirror.TypeId(low: 18111833818572008371, high: 13316752688052692604)
             }
         }
     }

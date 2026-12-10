@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Island, Vec, Mem, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, LocalKey, Island, Vec, Mem, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, fieldRef, deref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, AccessError, Ordering, Discriminant, UnsafeCell, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, LocalKeyType, PoisonErrorType, AccessErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { SHARED, bump as bump2 } from "./cells/other.ts";
 import { drop } from "./kit.ts";
@@ -48,10 +48,10 @@ const panicSite37 = Location.at("tooling/testground/src/cells.rs", 172, 5);
 const panicSite38 = Location.at("tooling/testground/src/cells.rs", 174, 23);
 const panicSite39 = Location.at("tooling/testground/src/cells.rs", 175, 38);
 const panicSite40 = Location.at("tooling/testground/src/cells.rs", 175, 63);
-const panicSite41 = Location.at("tooling/testground/src/cells.rs", 177, 5);
-const panicSite42 = Location.at("tooling/testground/src/cells.rs", 177, 24);
-const panicSite43 = Location.at("tooling/testground/src/cells.rs", 179, 5);
-const panicSite44 = Location.at("tooling/testground/src/cells.rs", 179, 26);
+const panicSite41 = Location.at("tooling/testground/src/cells.rs", 177, 24);
+const panicSite42 = Location.at("tooling/testground/src/cells.rs", 177, 5);
+const panicSite43 = Location.at("tooling/testground/src/cells.rs", 179, 26);
+const panicSite44 = Location.at("tooling/testground/src/cells.rs", 179, 5);
 const panicSite45 = Location.at("tooling/testground/src/cells.rs", 182, 30);
 const panicSite46 = Location.at("tooling/testground/src/cells.rs", 183, 31);
 const panicSite47 = Location.at("tooling/testground/src/cells.rs", 186, 24);
@@ -1021,107 +1021,45 @@ export function guards(): undefined {
 		name: RustString.from("cell"),
 		level: 3
 	} satisfies Config);
-	const held: BorrowRefMutType<Config> = RefCell.borrowMut(config, panicSite30);
-	let s11!: {
-		"call"(arg0: Config, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
-	}["call"];
-	let live2 = true;
+	let level: BorrowRefMutType<number> = BorrowRefMut.mapObjectToRef(RefCell.borrowMut(config, panicSite30), (config2: Config): Ref<number> => {
+		return fieldRef(config2, "level");
+	});
 	{
 		let unwound11 = false;
 		try {
-			s11 = (config2: Config): Ref<number> => {
-				const place: Config = config2;
-				return ref(() => {
-					return place.level;
-				}, (value3: number) => {
-					place.level = value3;
-				});
-			};
-			live2 = false;
+			level.v = U32.add(level.v, 1, panicSite31);
 		} catch (thrown11) {
 			unwound11 = true;
 			unwinding(thrown11, () => {
-				if (live2) {
-					BorrowRefMut.drop(held);
-				}
+				BorrowRefMut.drop(level);
 			});
 			throw thrown11;
 		} finally {
 			if (!unwound11) {
-				if (live2) {
-					BorrowRefMut.drop(held);
-				}
-			}
-		}
-	}
-	let level: BorrowRefMutType<number> = BorrowRefMut.mapObjectToRef(held, s11);
-	{
-		let unwound12 = false;
-		try {
-			level.v = U32.add(level.v, 1, panicSite31);
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
-				BorrowRefMut.drop(level);
-			});
-			throw thrown12;
-		} finally {
-			if (!unwound12) {
 				BorrowRefMut.drop(level);
 			}
 		}
 	}
 	let tmp10!: BorrowRefMutType<RustStringType> | undefined;
 	{
-		let unwound14 = false;
+		let unwound12 = false;
 		try {
-			const held2: BorrowRefMutType<Config> = RefCell.borrowMut(config, panicSite32);
-			let s12!: {
-				"call"(arg0: Config, caller0?: LocationType, traitCaller?: LocationType): Ref<RustStringType>;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound13 = false;
-				try {
-					s12 = (config3: Config): Ref<RustStringType> => {
-						const place2: Config = config3;
-						return ref(() => {
-							return place2.name;
-						}, (value4: RustStringType) => {
-							place2.name = value4;
-						});
-					};
-					live3 = false;
-				} catch (thrown13) {
-					unwound13 = true;
-					unwinding(thrown13, () => {
-						if (live3) {
-							BorrowRefMut.drop(held2);
-						}
-					});
-					throw thrown13;
-				} finally {
-					if (!unwound13) {
-						if (live3) {
-							BorrowRefMut.drop(held2);
-						}
-					}
-				}
-			}
-			const t10: BorrowRefMutType<RustStringType> = BorrowRefMut.mapObjectToRef(held2, s12);
+			const t10: BorrowRefMutType<RustStringType> = BorrowRefMut.mapObjectToRef(RefCell.borrowMut(config, panicSite32), (config3: Config): Ref<RustStringType> => {
+				return fieldRef(config3, "name");
+			});
 			tmp10 = t10;
 			const string_: Ref<RustStringType> = t10;
 			string_.v = RustString.pushStr(string_.v, "-mapped");
-		} catch (thrown14) {
-			unwound14 = true;
-			unwinding(thrown14, () => {
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
 				if (tmp10 !== void 0) {
 					BorrowRefMut.drop(tmp10);
 				}
 			});
-			throw thrown14;
+			throw thrown12;
 		} finally {
-			if (!unwound14) {
+			if (!unwound12) {
 				if (tmp10 !== void 0) {
 					BorrowRefMut.drop(tmp10);
 				}
@@ -1130,7 +1068,7 @@ export function guards(): undefined {
 	}
 	let tmp11!: BorrowRefType<Config> | undefined;
 	{
-		let unwound15 = false;
+		let unwound13 = false;
 		try {
 			let v9!: Arguments;
 			const t11: BorrowRefType<Config> = RefCell.borrow(config, panicSite33);
@@ -1186,16 +1124,16 @@ export function guards(): undefined {
 				}
 			]);
 			print(v9);
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
+		} catch (thrown13) {
+			unwound13 = true;
+			unwinding(thrown13, () => {
 				if (tmp11 !== void 0) {
 					BorrowRef.drop(tmp11);
 				}
 			});
-			throw thrown15;
+			throw thrown13;
 		} finally {
-			if (!unwound15) {
+			if (!unwound13) {
 				if (tmp11 !== void 0) {
 					BorrowRef.drop(tmp11);
 				}
@@ -1424,12 +1362,7 @@ export function counted(): undefined {
 									let unique!: Config;
 									let patternValue2: OptionType<Config> = Rc.getMut(config);
 									if (true && patternValue2 !== null && (unique = patternValue2, true)) {
-										const place2: Config = unique;
-										const string_: Ref<RustStringType> = ref(() => {
-											return place2.name;
-										}, (value2: RustStringType) => {
-											place2.name = value2;
-										});
+										const string_: Ref<RustStringType> = fieldRef(unique, "name");
 										string_.v = RustString.push(string_.v, "!");
 									}
 									let v3!: Arguments;
@@ -1616,12 +1549,7 @@ export function locks(): undefined {
 	const place: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug, panicSite36);
 	place.v = I32.add(place.v, 1, panicSite37);
 	let guarded: MutexType<Config> = Mutex.new(impl2.default());
-	const place2: Config = Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug, panicSite38);
-	const string_: Ref<RustStringType> = ref(() => {
-		return place2.name;
-	}, (value: RustStringType) => {
-		place2.name = value;
-	});
+	const string_: Ref<RustStringType> = fieldRef(Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug, panicSite38), "name");
 	string_.v = RustString.pushStr(string_.v, "locked");
 	let tmp!: MutexGuardType<number> | undefined;
 	let tmp2!: MutexGuardType<Config> | undefined;
@@ -1766,7 +1694,7 @@ export function locks(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					v4 = Result.unwrap(operand3, PoisonError.Debug, panicSite42);
+					v4 = Result.unwrap(operand3, PoisonError.Debug, panicSite41);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -1785,7 +1713,7 @@ export function locks(): undefined {
 			}
 			const t3: MutexGuardType<number[]> = v4;
 			tmp3 = t3;
-			Vec.indexMut(t3.v, IntegerCrossing.narrowHybrid(1), panicSite41).v = 8;
+			Vec.setIndex(t3.v, IntegerCrossing.narrowHybrid(1), 8, panicSite42);
 		} catch (thrown5) {
 			unwound5 = true;
 			unwinding(thrown5, () => {
@@ -1812,7 +1740,7 @@ export function locks(): undefined {
 			{
 				let unwound6 = false;
 				try {
-					v5 = Result.unwrap(operand4, PoisonError.Debug, panicSite44);
+					v5 = Result.unwrap(operand4, PoisonError.Debug, panicSite43);
 				} catch (thrown6) {
 					unwound6 = true;
 					unwinding(thrown6, () => {
@@ -1831,7 +1759,7 @@ export function locks(): undefined {
 			}
 			const t4: RwLockWriteGuardType<number[]> = v5;
 			tmp4 = t4;
-			Vec.indexMut(t4.v, IntegerCrossing.narrowHybrid(0), panicSite43).v = 9;
+			Vec.setIndex(t4.v, IntegerCrossing.narrowHybrid(0), 9, panicSite44);
 		} catch (thrown7) {
 			unwound7 = true;
 			unwinding(thrown7, () => {
@@ -1978,14 +1906,14 @@ export function locks(): undefined {
 		}
 	}
 	let locks2: MutexType<number>[] = [Mutex.new(1), Mutex.new(2)] satisfies MutexType<number>[];
-	const value2: MutexType<number> = Mutex.new(3);
+	const value: MutexType<number> = Mutex.new(3);
 	const slice: MutexType<number>[] = locks2;
-	Mem.replaceObject(Option.unwrap(Vec.first(Vec.sliceMut(slice, 0, Vec.len(slice))), panicSite47), value2);
-	const value3: MutexType<number> = Mutex.new(4);
+	Mem.replaceObject(Option.unwrap(Vec.first(Vec.sliceMut(slice, 0, Vec.len(slice))), panicSite47), value);
+	const value2: MutexType<number> = Mutex.new(4);
 	const slice2: MutexType<number>[] = locks2;
-	Mem.replaceObject(Option.unwrap(Vec.get(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(1)), panicSite48), value3);
-	const value4: MutexType<number> = Mutex.new(5);
-	Vec.indexMut(locks2, IntegerCrossing.narrowHybrid(0), panicSite49).v = value4;
+	Mem.replaceObject(Option.unwrap(Vec.get(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(1)), panicSite48), value2);
+	const value3: MutexType<number> = Mutex.new(5);
+	Vec.setIndex(locks2, IntegerCrossing.narrowHybrid(0), value3, panicSite49);
 	loop: for (const item of locks2) {
 		const lock: MutexType<number> = item;
 		let v10!: number;
@@ -2034,9 +1962,9 @@ export function locks(): undefined {
 				}
 			}
 		}
-		const value5: number = v10;
-		const value6: MutexType<number> = Mutex.new(I32.add(value5, 10, panicSite51));
-		Mem.replaceObject(lock, value6);
+		const value4: number = v10;
+		const value5: MutexType<number> = Mutex.new(I32.add(value4, 10, panicSite51));
+		Mem.replaceObject(lock, value5);
 	}
 	let tmp8!: MutexGuardType<number> | undefined;
 	let tmp9!: MutexGuardType<number> | undefined;
@@ -2168,22 +2096,22 @@ export function locks(): undefined {
 		}
 	}
 	let optional: OptionType<MutexType<number>> = some(Mutex.new(6));
-	const value7: MutexType<number> = Mutex.new(7);
+	const value6: MutexType<number> = Mutex.new(7);
 	Mem.replaceObject(Option.unwrap(Option.asMut(ref(() => {
 		return optional;
-	}, (value8: OptionType<MutexType<number>>) => {
-		optional = value8;
-	}), false), panicSite56), value7);
+	}, (value7: OptionType<MutexType<number>>) => {
+		optional = value7;
+	}), false), panicSite56), value6);
 	let resulted: ResultType<MutexType<number>, MutexType<number>> = err(Mutex.new(8));
 	let lock2!: MutexType<number>;
 	let patternValue: ResultType<MutexType<number>, MutexType<number>> = Result.asMut(ref(() => {
 		return resulted;
-	}, (value9: ResultType<MutexType<number>, MutexType<number>>) => {
-		resulted = value9;
+	}, (value8: ResultType<MutexType<number>, MutexType<number>>) => {
+		resulted = value8;
 	}), false, false);
 	if (true && !patternValue.ok && (lock2 = patternValue.error, true)) {
-		const value10: MutexType<number> = Mutex.new(9);
-		Mem.replaceObject(lock2, value10);
+		const value9: MutexType<number> = Mutex.new(9);
+		Mem.replaceObject(lock2, value9);
 	}
 	let tmp10!: MutexGuardType<number> | undefined;
 	let tmp11!: MutexGuardType<number> | undefined;
@@ -2345,10 +2273,7 @@ export function TOTALS(): {
 	v: bigint[];
 } {
 	if (TOTALSCell === void 0) {
-		const repeat: bigint = 0n;
-		TOTALSCell = { v: Array.from({ length: 3 }, () => {
-			return repeat;
-		}) };
+		TOTALSCell = { v: Array<bigint>(3).fill(0n) };
 	}
 	return TOTALSCell;
 }
@@ -2413,9 +2338,10 @@ export function statics(): undefined {
 	let totals!: bigint[];
 	let v2!: [string, bigint[]];
 	LABEL().v = "changed";
-	Vec.indexMut(TOTALS().v, IntegerCrossing.narrowHybrid(1), panicSite62).v = 7n;
-	const index = Vec.indexMut(TOTALS().v, IntegerCrossing.narrowHybrid(2), panicSite63);
-	index.v = U64.add(index.v, 5n, panicSite63);
+	Vec.setIndex(TOTALS().v, IntegerCrossing.narrowHybrid(1), 7n, panicSite62);
+	const place: bigint[] = TOTALS().v;
+	const idx = IntegerCrossing.narrowHybrid(2);
+	place[idx] = U64.add(Vec.index(place, idx, panicSite63), 5n, panicSite63);
 	v2 = [LABEL().v, TOTALS().v.slice()] satisfies [string, bigint[]];
 	let patternValue: [string, bigint[]] = v2;
 	true && (label = patternValue[0], true) && (totals = patternValue[1].slice(), true);
@@ -3334,9 +3260,9 @@ export const impl2 = { default: (): Config => {
 export const impl3 = { name: (arg0: Loud): RustStringType => {
 	return name(arg0);
 } };
-Island.registerValue("[crate]:1761", TALLY());
-Island.registerValue("[crate]:1762", PRESET());
-Island.registerValue("[crate]:1763", DEPTH());
-Island.registerValue("[crate]:1764", NAMES());
-Island.registerValue("[crate]:1765", TOTAL());
-Island.registerValue("[crate]:1766", GUARDED());
+Island.registerValue("[crate]:1887", TALLY());
+Island.registerValue("[crate]:1888", PRESET());
+Island.registerValue("[crate]:1889", DEPTH());
+Island.registerValue("[crate]:1890", NAMES());
+Island.registerValue("[crate]:1891", TOTAL());
+Island.registerValue("[crate]:1892", GUARDED());

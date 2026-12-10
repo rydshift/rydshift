@@ -956,6 +956,9 @@ export type GaugeRecord<Self> = {
 export type GaugeObjectRecord<Self> = {
 	"level"(arg0: Self, caller0?: LocationType): number;
 };
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -1754,10 +1757,7 @@ export function main(): undefined {
 						let unwound13 = false;
 						try {
 							live = false;
-							const half: Coins = combined<Coins>(first, second, third, impl6({
-								...impl2,
-								isEq: false
-							}), dropGlue0);
+							const half: Coins = combined<Coins>(first, second, third, impl6, dropGlue0);
 							{
 								let unwound12 = false;
 								try {
@@ -1823,10 +1823,7 @@ export function main(): undefined {
 										name: "u8",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}) } satisfies Marks, marks, other, impl9({
-										...impl8,
-										isEq: false
-									}));
+									}) } satisfies Marks, marks, other, impl9);
 									let v2!: Arguments;
 									const args3: [Marks, Marks] = [given, marks] satisfies [Marks, Marks];
 									const args4: Argument[] = [Fmt.arg(args3[0], impl7.fmt), Fmt.arg(args3[1], impl7.fmt)] satisfies Argument[];
@@ -1857,13 +1854,7 @@ export function main(): undefined {
 									}]);
 									print(v2);
 									let v3!: Arguments;
-									const args5: [string] = [paired<Coins, Marks>(second, marks, impl6({
-										...impl2,
-										isEq: false
-									}), impl9({
-										...impl8,
-										isEq: false
-									}), dropGlue0)] satisfies [string];
+									const args5: [string] = [paired<Coins, Marks>(second, marks, impl6, impl9, dropGlue0)] satisfies [string];
 									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
 									v3 = Fmt.compose(["", "\n"], args6, [{
 										arg: 0,
@@ -1878,10 +1869,7 @@ export function main(): undefined {
 									}]);
 									print(v3);
 									let v4!: Arguments;
-									const args7: [number] = [checked<Marks>(marks, 300, impl9({
-										...impl8,
-										isEq: false
-									}))] satisfies [number];
+									const args7: [number] = [checked<Marks>(marks, 300, impl9)] satisfies [number];
 									const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
 									v4 = Fmt.compose(["checked: ", "\n"], args8, [{
 										arg: 0,
@@ -1978,10 +1966,7 @@ export function main(): undefined {
 																	live2 = false;
 																	let moved!: OptionType<Coins>;
 																	let made!: ResultType<Noted<Coins>, string>;
-																	const patternValue = regrouped<Coins>(taken, lent, kept, impl6({
-																		...impl2,
-																		isEq: false
-																	}), dropGlue0);
+																	const patternValue = regrouped<Coins>(taken, lent, kept, impl6, dropGlue0);
 																	true && (moved = patternValue[0], true) && (made = patternValue[1], true);
 																	{
 																		let unwound7 = false;
@@ -1992,10 +1977,13 @@ export function main(): undefined {
 																				made,
 																				kept
 																			] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
+																			const s: Argument = Fmt.arg(args15[0], Option.Debug(impl0).fmt);
+																			const s2: Argument = Fmt.arg(args15[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt);
+																			const record = impl15<Coins>(impl0, dropGlue0);
 																			const args16: Argument[] = [
-																				Fmt.arg(args15[0], Option.Debug(impl0).fmt),
-																				Fmt.arg(args15[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt),
-																				Fmt.arg(args15[2], impl15<Coins>(impl0, dropGlue0).fmt)
+																				s,
+																				s2,
+																				Fmt.arg(args15[2], record.fmt)
 																			] satisfies Argument[];
 																			v8 = Fmt.compose([
 																				"moved ",
@@ -2049,10 +2037,7 @@ export function main(): undefined {
 																					live3 = false;
 																					let none!: OptionType<Coins>;
 																					let refused!: ResultType<Noted<Coins>, string>;
-																					const patternValue2 = regrouped<Coins>(empty, lent, kept, impl6({
-																						...impl2,
-																						isEq: false
-																					}), dropGlue0);
+																					const patternValue2 = regrouped<Coins>(empty, lent, kept, impl6, dropGlue0);
 																					true && (none = patternValue2[0], true) && (refused = patternValue2[1], true);
 																					{
 																						let unwound5 = false;
@@ -2063,10 +2048,13 @@ export function main(): undefined {
 																								refused,
 																								kept
 																							] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
+																							const s3: Argument = Fmt.arg(args17[0], Option.Debug(impl0).fmt);
+																							const s4: Argument = Fmt.arg(args17[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt);
+																							const record2 = impl15<Coins>(impl0, dropGlue0);
 																							const args18: Argument[] = [
-																								Fmt.arg(args17[0], Option.Debug(impl0).fmt),
-																								Fmt.arg(args17[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt),
-																								Fmt.arg(args17[2], impl15<Coins>(impl0, dropGlue0).fmt)
+																								s3,
+																								s4,
+																								Fmt.arg(args17[2], record2.fmt)
 																							] satisfies Argument[];
 																							v9 = Fmt.compose([
 																								"none ",
@@ -2116,10 +2104,7 @@ export function main(): undefined {
 																									let v10!: Arguments;
 																									const t: Coins = coins(5, "five");
 																									tmp = t;
-																									const args19: [string] = [compared<Coins>(3, t, impl6({
-																										...impl2,
-																										isEq: false
-																									}), impl5, {
+																									const args19: [string] = [compared<Coins>(3, t, impl6, impl5, {
 																										...impl4,
 																										isEq: true
 																									}, dropGlue0)] satisfies [string];
@@ -2159,10 +2144,7 @@ export function main(): undefined {
 																									let v11!: Arguments;
 																									const t2: Coins = coins(5, "same");
 																									tmp2 = t2;
-																									const args21: [string] = [compared<Coins>(5, t2, impl6({
-																										...impl2,
-																										isEq: false
-																									}), impl5, {
+																									const args21: [string] = [compared<Coins>(5, t2, impl6, impl5, {
 																										...impl4,
 																										isEq: true
 																									}, dropGlue0)] satisfies [string];
@@ -2493,10 +2475,7 @@ export function panicCaseProgramPanicsInAProxiedMethod(): undefined {
 	{
 		let unwound = false;
 		try {
-			checked<Coins>(coins, 1, impl6({
-				...impl2,
-				isEq: false
-			}), dropGlue0);
+			checked<Coins>(coins, 1, impl6, dropGlue0);
 			const tag: Tag = { 0: "alpha" } satisfies Tag;
 			let v!: Arguments;
 			const args: [boolean, boolean, boolean] = [
@@ -2623,48 +2602,30 @@ export const impl4 = { eq: (arg0: number, arg1: Coins, _at?: LocationType): bool
 export const impl5 = { partialCmp: (arg0: number, arg1: Coins, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export function impl6(supertrait0: {
-	readonly eq: (left: Coins, right: Coins, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Coins): undefined;
-}): {
-	"total"(arg0: Coins, caller0?: LocationType): number;
-	"add"(arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined;
-	"named"(arg0: Coins, arg1: string, caller0?: LocationType): string;
-	"intoTotal"(arg0: Coins, caller0?: LocationType): bigint;
-	"zero"(caller0?: LocationType): Coins;
-	"split"(arg0: Coins, caller0?: LocationType): Coins;
-	readonly PartialEq: {
-		readonly eq: (left: Coins, right: Coins, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Coins): undefined;
-	};
-} {
-	const record = {
-		total: (arg0: Coins, caller0?: LocationType): number => {
-			return total(arg0);
-		},
-		add: (arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined => {
-			return add(deref(arg0), arg1);
-		},
-		named: (arg0: Coins, arg1: string, caller0?: LocationType): string => {
-			return named(arg0, arg1);
-		},
-		intoTotal: (arg0: Coins, caller0?: LocationType): bigint => {
-			return intoTotal(arg0);
-		},
-		zero: (caller0?: LocationType): Coins => {
-			return zero();
-		},
-		split: (arg0: Coins, caller0?: LocationType): Coins => {
-			return split(arg0);
-		},
-		PartialEq: supertrait0
-	};
-	return record;
-}
+export const impl6 = {
+	total: (arg0: Coins, caller0?: LocationType): number => {
+		return total(arg0);
+	},
+	add: (arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined => {
+		return add(deref(arg0), arg1);
+	},
+	named: (arg0: Coins, arg1: string, caller0?: LocationType): string => {
+		return named(arg0, arg1);
+	},
+	intoTotal: (arg0: Coins, caller0?: LocationType): bigint => {
+		return intoTotal(arg0);
+	},
+	zero: (caller0?: LocationType): Coins => {
+		return zero();
+	},
+	split: (arg0: Coins, caller0?: LocationType): Coins => {
+		return split(arg0);
+	},
+	PartialEq: {
+		...impl2,
+		isEq: false
+	}
+};
 export const impl7 = { fmt: (arg0: Marks, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
@@ -2676,48 +2637,30 @@ export const impl8 = {
 		return ne(arg0, arg1);
 	}
 };
-export function impl9(supertrait0: {
-	readonly eq: (left: Marks, right: Marks, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Marks): undefined;
-}): {
-	"total"(arg0: Marks, caller0?: LocationType): number;
-	"add"(arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined;
-	"named"(arg0: Marks, arg1: string, caller0?: LocationType): string;
-	"intoTotal"(arg0: Marks, caller0?: LocationType): bigint;
-	"zero"(caller0?: LocationType): Marks;
-	"split"(arg0: Marks, caller0?: LocationType): Marks;
-	readonly PartialEq: {
-		readonly eq: (left: Marks, right: Marks, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Marks): undefined;
-	};
-} {
-	const record2 = {
-		total: (arg0: Marks, caller0?: LocationType): number => {
-			return total2(arg0);
-		},
-		add: (arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined => {
-			return add2(deref(arg0), arg1);
-		},
-		named: (arg0: Marks, arg1: string, caller0?: LocationType): string => {
-			return named2(arg0, arg1);
-		},
-		intoTotal: (arg0: Marks, caller0?: LocationType): bigint => {
-			return intoTotal2(arg0);
-		},
-		zero: (caller0?: LocationType): Marks => {
-			return zero2();
-		},
-		split: (arg0: Marks, caller0?: LocationType): Marks => {
-			return split2(arg0);
-		},
-		PartialEq: supertrait0
-	};
-	return record2;
-}
+export const impl9 = {
+	total: (arg0: Marks, caller0?: LocationType): number => {
+		return total2(arg0);
+	},
+	add: (arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined => {
+		return add2(deref(arg0), arg1);
+	},
+	named: (arg0: Marks, arg1: string, caller0?: LocationType): string => {
+		return named2(arg0, arg1);
+	},
+	intoTotal: (arg0: Marks, caller0?: LocationType): bigint => {
+		return intoTotal2(arg0);
+	},
+	zero: (caller0?: LocationType): Marks => {
+		return zero2();
+	},
+	split: (arg0: Marks, caller0?: LocationType): Marks => {
+		return split2(arg0);
+	},
+	PartialEq: {
+		...impl8,
+		isEq: false
+	}
+};
 export const impl10 = { fmt: (arg0: Dial, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
@@ -2743,10 +2686,10 @@ export function impl15<Held>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record3 = { fmt: (arg0: Noted<Held>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record = { fmt: (arg0: Noted<Held>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt4<Held>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record3;
+	return record;
 }
 export const impl16 = { mark: (arg0: Coins, caller0?: LocationType): number => {
 	return mark(arg0);
@@ -2759,10 +2702,10 @@ export function impl17<T>(dictionary1: {
 	readonly isEq?: boolean | undefined;
 	"assertReceiverIsTotalEq"?(value: Tag): undefined;
 } {
-	const record4 = { eq: (arg0: Tag, arg1: T, _at?: LocationType): boolean => {
+	const record2 = { eq: (arg0: Tag, arg1: T, _at?: LocationType): boolean => {
 		return eq4<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record4;
+	return record2;
 }
 export const impl18 = { asRef: (arg0: Spelled): string => {
 	return asRef(arg0);

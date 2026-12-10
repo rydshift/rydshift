@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Process, Island, Vec, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Process, Island, Vec, panicLiteral, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/flow.rs", 20, 12);
 const panicSite1 = Location.at("tooling/testground/src/flow.rs", 23, 9);
@@ -133,8 +133,9 @@ export function loops(limit: number): [number[], number[], number[], number] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	loop2: for (const item of Range.new<number>(0, limit)) {
-		const current2: number = item;
+	const end: number = limit;
+	loop2: for (let i = 0; i < end; i = i + 1) {
+		const current2: number = i;
 		if (current2 < 2) {
 			continue loop2;
 		}
@@ -186,10 +187,10 @@ export function labeled(stop2: number): [[number, number][], [number, number][],
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop: for (const item of Range.new<number>(0, 4)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new<number>(0, 4)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 4; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 4; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column === 1) {
 				continue loop2;
 			}
@@ -267,10 +268,11 @@ export function labeled(stop2: number): [[number, number][], [number, number][],
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop7: for (const item3 of Range.new<number>(0, stop2)) {
-		const row4: number = item3;
-		loop8: for (const item4 of Range.new<number>(0, 3)) {
-			const column4: number = item4;
+	const end: number = stop2;
+	loop7: for (let i3 = 0; i3 < end; i3 = i3 + 1) {
+		const row4: number = i3;
+		loop8: for (let i4 = 0; i4 < 3; i4 = i4 + 1) {
+			const column4: number = i4;
 			if (column4 === 1) {
 				continue loop7;
 			}
@@ -286,8 +288,8 @@ export function labeled(stop2: number): [[number, number][], [number, number][],
 }
 export function labeledValue(limit: number): number {
 	loop: while (true) {
-		loop2: for (const item of Range.new<number>(0, 10)) {
-			const value: number = item;
+		loop2: for (let i = 0; i < 10; i = i + 1) {
+			const value: number = i;
 			if (value >= limit) {
 				return I32.mul(value, 2, panicSite14);
 				break loop;
@@ -302,9 +304,13 @@ export function expressions(condition: boolean, value: number): [number, number,
 	const c: boolean = condition;
 	let v3!: number;
 	if (c) {
-		v3 = 1;
+		let v!: number;
+		v = 1;
+		v3 = v;
 	} else {
-		v3 = 2;
+		let v2!: number;
+		v2 = 2;
+		v3 = v2;
 	}
 	const conditional: number = I32.add(v3, 1, panicSite16);
 	let v4!: number;
@@ -507,12 +513,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of [
+	const items: number[] = [
 		1,
 		5,
 		12
-	] satisfies number[]) {
-		const limit: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const limit: number = items[i] as number;
 		let v3!: Arguments;
 		const args5: [[number[], number[], number[], number]] = [loops(limit)] satisfies [[number[], number[], number[], number]];
 		const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number[], number[], number[], number]>([
@@ -534,12 +542,14 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		1,
 		3,
 		7
-	] satisfies number[]) {
-		const stop2: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const stop2: number = items2[i2] as number;
 		let v4!: Arguments;
 		const args7: [[[number, number][], [number, number][], [number, number][], [number, number][]], number] = [labeled(stop2), labeledValue(stop2)] satisfies [[[number, number][], [number, number][], [number, number][], [number, number][]], number];
 		const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[[number, number][], [number, number][], [number, number][], [number, number][]]>([
@@ -696,9 +706,13 @@ export function main(): undefined {
 	const c: boolean = true;
 	let v13!: number;
 	if (c) {
-		v13 = 4;
+		let v11!: number;
+		v11 = 4;
+		v13 = v11;
 	} else {
-		v13 = 5;
+		let v12!: number;
+		v12 = 5;
+		v13 = v12;
 	}
 	const args15: [number, number, number] = [
 		s2,
@@ -754,7 +768,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = pointed$[crate]_110892;
+	}["call"] = pointed$[crate]_111975;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -810,9 +824,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
-const pointed$[crate]_110892: {
+const pointed$[crate]_111975: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:110892", pointed$[crate]_110892);
+Island.registerValue("[crate]:111975", pointed$[crate]_111975);

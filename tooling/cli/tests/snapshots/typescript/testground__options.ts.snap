@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, fieldRef, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, OrderingType, SliceMut, RustStringType, HasherType, DefaultHasherType, CowType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/options.rs", 38, 9);
 const panicSite1 = Location.at("tooling/testground/src/options.rs", 153, 26);
@@ -36,12 +36,7 @@ export function deref(self: Wrapped): number {
 }
 export function derefMut(self: Wrapped): Ref<number> {
 	let v!: Ref<number>;
-	const place: Wrapped = self;
-	v = ref(() => {
-		return place[0];
-	}, (value: number) => {
-		place[0] = value;
-	});
+	v = fieldRef(self, 0);
 	return v;
 }
 export function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
@@ -365,8 +360,9 @@ export function takeLike(held: Ref<OptionType<number>>): OptionType<number> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function allPositive(values: number[]): ResultType<number, RustStringType> {
-	loop: for (const item of values) {
-		const value: number = item;
+	const len = values.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = values[i] as number;
 		if (value < 0) {
 			let v!: RustStringType;
 			let v2!: Arguments;
@@ -456,14 +452,16 @@ export function matched(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of [
+	const items: ResultType<ResultType<number, RustStringType>, RustStringType>[] = [
 		ok(ok(150)),
 		ok(ok(5)),
 		ok(err(RustString.from("inner"))),
 		err(RustString.from("critical stop")),
 		err(RustString.from("bad"))
-	] satisfies ResultType<ResultType<number, RustStringType>, RustStringType>[]) {
-		const result: ResultType<ResultType<number, RustStringType>, RustStringType> = item;
+	] satisfies ResultType<ResultType<number, RustStringType>, RustStringType>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const result: ResultType<ResultType<number, RustStringType>, RustStringType> = items[i] as ResultType<ResultType<number, RustStringType>, RustStringType>;
 		let v2!: Arguments;
 		const args3: [RustStringType] = [graded(result)] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1324,15 +1322,17 @@ export function numbers(): undefined {
 	return;
 }
 export function owned(): undefined {
-	loop: for (const item of [some(RustString.from("rust")), null] satisfies OptionType<RustStringType>[]) {
-		const value: OptionType<RustStringType> = item;
+	const items: OptionType<RustStringType>[] = [some(RustString.from("rust")), null] satisfies OptionType<RustStringType>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: OptionType<RustStringType> = items[i] as OptionType<RustStringType>;
 		let v!: Arguments;
 		const args: [OptionType<RustStringType>, OptionType<RustStringType>, OptionType<RustStringType>, RustStringType, ResultType<RustStringType, RustStringType>] = [
 			Option.map(Option.Clone(RustString.Clone).clone(value), (text: RustStringType): RustStringType => {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustStringType): OptionType<RustStringType> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_205469);
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_209412);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustStringType): boolean => {
 				return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
@@ -1417,7 +1417,7 @@ export function owned(): undefined {
 		]);
 		print(v);
 	}
-	loop2: for (const item2 of [some(Vec.made([1, 2] satisfies number[], {
+	const items2: OptionType<number[]>[] = [some(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1426,15 +1426,17 @@ export function owned(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), null] satisfies OptionType<number[]>[]) {
-		const value2: OptionType<number[]> = item2;
+	})), null] satisfies OptionType<number[]>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: OptionType<number[]> = items2[i2] as OptionType<number[]>;
 		let v2!: Arguments;
 		const args3: [OptionType<number | bigint>, OptionType<number>, OptionType<number[]>, number[]] = [
-			Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items: number[]): number | bigint => {
-				return IntegerCrossing.wideHybrid(Vec.len(items));
+			Option.map(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items3: number[]): number | bigint => {
+				return IntegerCrossing.wideHybrid(Vec.len(items3));
 			}),
-			Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items2: number[]): OptionType<number> => {
-				return Option.copied(Vec.first(items2));
+			Option.andThen(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), (items4: number[]): OptionType<number> => {
+				return Option.copied(Vec.first(items4));
 			}),
 			Option.asRef(value2),
 			Option.unwrapOr(Option.Clone(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))).clone(value2), [])
@@ -1580,12 +1582,12 @@ export function owned(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false), 2);
-	loop3: for (const item3 of Option.iterMut(ref(() => {
+	loop3: for (const item of Option.iterMut(ref(() => {
 		return vectors;
 	}, (value5: OptionType<number[]>) => {
 		vectors = value5;
 	}), false)) {
-		const vector: number[] = item3;
+		const vector: number[] = item;
 		Vec.push(vector, 3);
 	}
 	let v4!: Arguments;
@@ -1897,12 +1899,14 @@ export function results(): undefined {
 		}
 	]);
 	print(v3);
-	loop: for (const item of [
+	const items: ResultType<number, string>[] = [
 		ok(2),
 		ok(-2),
 		err("bad")
-	] satisfies ResultType<number, string>[]) {
-		const value2: ResultType<number, string> = item;
+	] satisfies ResultType<number, string>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value2: ResultType<number, string> = items[i] as ResultType<number, string>;
 		const piped: ResultType<number, RustStringType> = Result.andThen(Result.mapErr(Result.map(value2, (number_: number): number => {
 			return I32.add(number_, 1, panicSite13);
 		}), (error: string): RustStringType => {
@@ -2196,12 +2200,12 @@ export function results(): undefined {
 	if (true && patternValue.ok && (vector = patternValue.value, true)) {
 		Vec.push(vector, 2);
 	}
-	loop2: for (const item2 of Result.iterMut(ref(() => {
+	loop2: for (const item of Result.iterMut(ref(() => {
 		return result;
 	}, (value4: ResultType<number[], number[]>) => {
 		result = value4;
 	}), false)) {
-		const vector2: number[] = item2;
+		const vector2: number[] = item;
 		Vec.push(vector2, 3);
 	}
 	let errObject: ResultType<number, number[]> = err(Vec.made([6] satisfies number[], {
@@ -2315,9 +2319,9 @@ export const impl0 = { deref: (arg0: Wrapped): number => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>): Ref<number> => {
 	return derefMut(mirrorDeref(arg0));
 } };
-const pointed$[crate]_205469: {
+const pointed$[crate]_209412: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:205469", pointed$[crate]_205469);
+Island.registerValue("[crate]:209412", pointed$[crate]_209412);
