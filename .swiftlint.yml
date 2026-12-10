@@ -1,0 +1,105 @@
+# The code-quality rules SwiftLint can check. Its style rules are not enabled.
+# Generated output is excluded below.
+
+strict: true
+
+only_rules:
+  - custom_rules
+  - force_cast
+  - force_try
+  - force_unwrapping
+  - generic_type_name
+  - identifier_name
+  - implicitly_unwrapped_optional
+  - type_name
+
+# A name of one character is an error. A two-letter word is allowed, and a long
+# name is allowed: the rule is that the name says what it holds.
+identifier_name:
+  min_length:
+    warning: 2
+    error: 2
+  max_length:
+    warning: 1000
+    error: 1000
+  allowed_symbols:
+    - "_"
+  # The case check is SwiftLint's own. These sources follow Rust's names:
+  # `_dropValue`, `Ordering.Less`.
+  validates_start_with_lowercase: off
+  excluded:
+    - "^id$"
+
+generic_type_name:
+  min_length:
+    warning: 2
+    error: 2
+  max_length:
+    warning: 1000
+    error: 1000
+
+type_name:
+  min_length:
+    warning: 2
+    error: 2
+  max_length:
+    warning: 1000
+    error: 1000
+
+# `as!`, `try!`, postfix `!`, and `Type!`. `as?` is a runtime narrow and stays allowed.
+force_cast:
+  severity: error
+force_try:
+  severity: error
+force_unwrapping:
+  severity: error
+  ignored_literal_argument_functions: []
+implicitly_unwrapped_optional:
+  severity: error
+
+custom_rules:
+  no_lint_suppression:
+    name: "Lint suppression"
+    regex: 'swiftlint:\s*disable'
+    match_kinds:
+      - comment
+      - comment.mark
+      - comment.url
+      - doccomment
+    message: "Lint suppressions are forbidden. Fix the code."
+    severity: error
+  no_shorthand_argument:
+    name: "Shorthand closure argument"
+    regex: '\$\d+'
+    match_kinds:
+      - identifier
+    message: "Name the closure parameter. A single character is not a name."
+    severity: error
+  no_optional_try:
+    name: "Optional try"
+    regex: 'try\?'
+    message: "try? turns a failure into nil. Handle the error."
+    severity: error
+  no_empty_catch:
+    name: "Empty catch"
+    regex: '\bcatch\b(?:\s+let\s+[A-Za-z_][A-Za-z0-9_]*)?\s*\{(?:\s|//[^\n]*|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)*\}'
+    message: "An empty catch swallows the failure."
+    severity: error
+
+excluded:
+  - target
+  - mirror/swift-aborting
+  - mirror/swift/Sources/RydshiftMirror/char/UnicodeTables.swift
+  - mirror/swift/Sources/RydshiftMirror/lang/erased/ErasedIterators.swift
+  - mirror/swift/Sources/RydshiftMirror/lang/erased/RecastItems.swift
+  - mirror/swift/Sources/RydshiftMirror/lang/erased/RecastingIterators.swift
+  - mirror/swift/Sources/RydshiftMirror/lang/erased/RecastingWitnesses.swift
+  - mirror/swift/Sources/RydshiftMirror/lang/std-locations
+  - mirror/swift/Sources/RydshiftMirror/num/libm/Exp2Table.swift
+  - mirror/swift/Oracles/Support/OracleStdLocations.swift
+  - mirror/swift/Tests/RydshiftMirrorTests/TestStdLocations.swift
+  - tooling/testground/apple/appkit/generated
+  - tooling/testground/apple/swiftui/generated
+  - tooling/testground/apple/uikit/generated
+  - "**/.build"
+  - "**/.swiftpm"

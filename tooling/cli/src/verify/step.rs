@@ -117,7 +117,7 @@ impl Step {
             Step::MirrorSwiftAborting => "the aborting Swift runtime's tests",
             Step::Parity => "the parity suite and the projects, every back end",
             Step::Snapshots => "the generated code's snapshots",
-            Step::Clippy => "clippy, every target and feature",
+            Step::Clippy => "clippy, biome and swiftlint",
             Step::Unit => "unit tests and the gates on the tree",
         }
     }
@@ -158,18 +158,21 @@ impl Step {
                 }
                 passes(snapshots)
             }
-            Step::Clippy => passes(command(
-                "cargo",
-                &[
-                    "clippy",
-                    "--workspace",
-                    "--all-targets",
-                    "--all-features",
-                    "--",
-                    "-D",
-                    "warnings",
-                ],
-            )),
+            Step::Clippy => {
+                passes(command(
+                    "cargo",
+                    &[
+                        "clippy",
+                        "--workspace",
+                        "--all-targets",
+                        "--all-features",
+                        "--",
+                        "-D",
+                        "warnings",
+                    ],
+                )) && passes(pixi("lint:ts"))
+                    && passes(pixi("lint:swift"))
+            }
             Step::Unit => passes(built("test:unit")),
         }
     }

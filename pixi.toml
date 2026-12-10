@@ -34,6 +34,8 @@ publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publis
 "publish:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT --push"
 "publish:crates" = "cargo publish"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
+"lint:ts" = "biome lint"
+"lint:swift" = "swiftlint lint"
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"
 "test:mirror-swift-aborting" = "swift test --package-path mirror/swift-aborting --scratch-path target/swift/mirror-aborting"
