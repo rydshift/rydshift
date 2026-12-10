@@ -41,6 +41,16 @@ impl serde::de::Error for WireError {
     }
 }
 
+/// The stack left below which the codec grows the stack before it enters a nested value, and by
+/// how much: a body of code a macro writes nests far deeper than the compiler thread's stack holds.
+const RED_ZONE: usize = 100 * 1024;
+const GROWN_BY: usize = 1024 * 1024;
+
+/// Runs `enter`, which encodes or decodes a nested value, on a stack grown where it runs low.
+fn nested<R>(enter: impl FnOnce() -> R) -> R {
+    stacker::maybe_grow(RED_ZONE, GROWN_BY, enter)
+}
+
 /// Encodes `value` into a newly allocated byte buffer.
 pub fn to_vec<T: Serialize + ?Sized>(value: &T) -> Result<Vec<u8>, WireError> {
     let mut out = Vec::new();
@@ -78,6 +88,51 @@ mod tests {
             items: Vec<i16>,
             opt: Option<u32>,
         },
+    }
+
+    /// A chain of boxes, as a body's nested expressions are, dropped a link at a time so that
+    /// dropping it does not recurse as deep as it nests.
+    #[derive(serde::Serialize, serde::Deserialize, PartialEq, Debug)]
+    struct Chain {
+        depth: u32,
+        inner: Option<Box<Chain>>,
+    }
+
+    impl Drop for Chain {
+        fn drop(&mut self) {
+            let mut next = self.inner.take();
+            while let Some(mut link) = next {
+                next = link.inner.take();
+            }
+        }
+    }
+
+    #[test]
+    fn round_trips_values_nested_deeper_than_the_stack() {
+        const DEPTH: u32 = 100_000;
+        let run = std::thread::Builder::new()
+            .stack_size(256 * 1024)
+            .spawn(|| {
+                let mut chain = Chain {
+                    depth: 0,
+                    inner: None,
+                };
+                for depth in 1..=DEPTH {
+                    chain = Chain {
+                        depth,
+                        inner: Some(Box::new(chain)),
+                    };
+                }
+                let encoded = to_vec(&chain).ok();
+                let decoded = encoded
+                    .as_deref()
+                    .and_then(|bytes| from_slice::<Chain>(bytes).ok());
+                decoded.map(|decoded| decoded.depth)
+            })
+            .ok()
+            .and_then(|thread| thread.join().ok())
+            .flatten();
+        assert_eq!(run, Some(DEPTH));
     }
 
     #[test]

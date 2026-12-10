@@ -201,7 +201,7 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
     fn deserialize_option<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         match self.read_byte()? {
             0 => visitor.visit_none(),
-            1 => visitor.visit_some(self),
+            1 => super::nested(|| visitor.visit_some(self)),
             _ => Err(WireError::new("invalid Option tag")),
         }
     }
@@ -223,7 +223,7 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
         _name: &'static str,
         visitor: V,
     ) -> Result<V::Value, WireError> {
-        visitor.visit_newtype_struct(self)
+        super::nested(|| visitor.visit_newtype_struct(self))
     }
 
     fn deserialize_seq<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
@@ -313,7 +313,7 @@ impl<'de> SeqAccess<'de> for FixedSeq<'_, 'de> {
             return Ok(None);
         }
         self.remaining = self.remaining.saturating_sub(1);
-        seed.deserialize(&mut *self.de).map(Some)
+        super::nested(|| seed.deserialize(&mut *self.de)).map(Some)
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -337,11 +337,11 @@ impl<'de> MapAccess<'de> for FixedMap<'_, 'de> {
             return Ok(None);
         }
         self.remaining = self.remaining.saturating_sub(1);
-        seed.deserialize(&mut *self.de).map(Some)
+        super::nested(|| seed.deserialize(&mut *self.de)).map(Some)
     }
 
     fn next_value_seed<V: DeserializeSeed<'de>>(&mut self, seed: V) -> Result<V::Value, WireError> {
-        seed.deserialize(&mut *self.de)
+        super::nested(|| seed.deserialize(&mut *self.de))
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -377,7 +377,7 @@ impl<'de> VariantAccess<'de> for WireEnum<'_, 'de> {
     }
 
     fn newtype_variant_seed<T: DeserializeSeed<'de>>(self, seed: T) -> Result<T::Value, WireError> {
-        seed.deserialize(&mut *self.de)
+        super::nested(|| seed.deserialize(&mut *self.de))
     }
 
     fn tuple_variant<V: Visitor<'de>>(self, len: usize, visitor: V) -> Result<V::Value, WireError> {

@@ -156,7 +156,7 @@ impl Serializer for &mut WireSerializer<'_> {
 
     fn serialize_some<T: Serialize + ?Sized>(self, value: &T) -> Result<(), WireError> {
         self.out.push(1);
-        value.serialize(self)
+        super::nested(|| value.serialize(self))
     }
 
     fn serialize_unit(self) -> Result<(), WireError> {
@@ -182,7 +182,7 @@ impl Serializer for &mut WireSerializer<'_> {
         _name: &'static str,
         value: &T,
     ) -> Result<(), WireError> {
-        value.serialize(self)
+        super::nested(|| value.serialize(self))
     }
 
     fn serialize_newtype_variant<T: Serialize + ?Sized>(
@@ -193,7 +193,7 @@ impl Serializer for &mut WireSerializer<'_> {
         value: &T,
     ) -> Result<(), WireError> {
         self.write_varint_u64(u64::from(variant_index));
-        value.serialize(self)
+        super::nested(|| value.serialize(self))
     }
 
     fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq, WireError> {
@@ -256,7 +256,7 @@ impl ser::SerializeSeq for &mut WireSerializer<'_> {
     type Error = WireError;
 
     fn serialize_element<T: Serialize + ?Sized>(&mut self, value: &T) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -269,7 +269,7 @@ impl ser::SerializeTuple for &mut WireSerializer<'_> {
     type Error = WireError;
 
     fn serialize_element<T: Serialize + ?Sized>(&mut self, value: &T) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -282,7 +282,7 @@ impl ser::SerializeTupleStruct for &mut WireSerializer<'_> {
     type Error = WireError;
 
     fn serialize_field<T: Serialize + ?Sized>(&mut self, value: &T) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -295,7 +295,7 @@ impl ser::SerializeTupleVariant for &mut WireSerializer<'_> {
     type Error = WireError;
 
     fn serialize_field<T: Serialize + ?Sized>(&mut self, value: &T) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -308,11 +308,11 @@ impl ser::SerializeMap for &mut WireSerializer<'_> {
     type Error = WireError;
 
     fn serialize_key<T: Serialize + ?Sized>(&mut self, key: &T) -> Result<(), WireError> {
-        key.serialize(&mut **self)
+        super::nested(|| key.serialize(&mut **self))
     }
 
     fn serialize_value<T: Serialize + ?Sized>(&mut self, value: &T) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -329,7 +329,7 @@ impl ser::SerializeStruct for &mut WireSerializer<'_> {
         _key: &'static str,
         value: &T,
     ) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
@@ -346,7 +346,7 @@ impl ser::SerializeStructVariant for &mut WireSerializer<'_> {
         _key: &'static str,
         value: &T,
     ) -> Result<(), WireError> {
-        value.serialize(&mut **self)
+        super::nested(|| value.serialize(&mut **self))
     }
 
     fn end(self) -> Result<(), WireError> {
