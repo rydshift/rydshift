@@ -1,7 +1,10 @@
 // `Aborting <root> runtime`: writes `mirror/swift-aborting`'s modules from `mirror/swift`'s, the
-// runtime of a program that aborts on a panic, and `Aborting <root> tests` its tests. Each source has `throws(Panic)` taken out where no
-// cancellation passes (`Effects.swift`), then the module is type-checked for each of its
-// platforms and settled by what the compiler says, until it says nothing (`Settle.swift`).
+// runtime of a program that aborts on a panic, and `Aborting <root> tests` its tests. Each source
+// has `throws(Panic)` taken out where no cancellation passes (`Effects.swift`), then the module is
+// type-checked for each of its platforms and settled by what the compiler says, until it says
+// nothing (`Settle.swift`). With `--scoped` (and zero or more `--file <path>` arguments), files
+// outside the scope are seeded from existing settled outputs in `mirror/swift-aborting` and the
+// full module is type-checked to settle only the changed files and any cross-file ripples.
 
 import Foundation
 import SwiftParser
@@ -21,32 +24,140 @@ enum Part: String {
     case tests
 }
 
-do {
-    let arguments = Array(CommandLine.arguments.dropFirst())
-    guard arguments.count == 2, let part = Part(rawValue: arguments[1]) else {
-        throw Failure("usage: Aborting <repository root> runtime|tests")
+struct Options {
+    let root: URL
+    let part: Part
+    let scoped: Bool
+    let files: Set<String>
+    let modules: Set<String>
+}
+
+func parseOptions(_ arguments: [String]) throws -> Options {
+    guard arguments.count >= 2, let part = Part(rawValue: arguments[1]) else {
+        throw Failure(
+            "usage: Aborting <repository root> runtime|tests [--scoped] [--file <path>]... [--module <name>]..."
+        )
     }
-    let root = URL(fileURLWithPath: arguments[0])
-    switch part {
+    var scoped = false
+    var files: Set<String> = []
+    var modules: Set<String> = []
+    var index = 2
+    while index < arguments.count {
+        switch arguments[index] {
+        case "--scoped":
+            scoped = true
+            index += 1
+        case "--file":
+            guard index + 1 < arguments.count else {
+                throw Failure("--file requires a path")
+            }
+            scoped = true
+            files.insert(arguments[index + 1])
+            index += 2
+        case "--module":
+            guard index + 1 < arguments.count else {
+                throw Failure("--module requires a module name")
+            }
+            modules.insert(arguments[index + 1])
+            index += 2
+        default:
+            throw Failure("unknown argument: \(arguments[index])")
+        }
+    }
+    return Options(
+        root: URL(fileURLWithPath: arguments[0]),
+        part: part,
+        scoped: scoped,
+        files: files,
+        modules: modules)
+}
+
+do {
+    let options = try parseOptions(Array(CommandLine.arguments.dropFirst()))
+    let sdks = SdkCache()
+    switch options.part {
     case .runtime:
-        let work = root.appending(path: "target/swift/aborting-work")
+        let work = options.root.appending(path: "target/swift/aborting-work")
         if FileManager.default.fileExists(atPath: work.path) {
             try FileManager.default.removeItem(at: work)
         }
         for module in Module.all {
-            try write(module, root: root, work: work)
+            let selected = options.modules.isEmpty || options.modules.contains(module.name)
+            if selected {
+                let moduleScope: Set<String>? =
+                    options.scoped ? scopedFilesFor(module: module.name, from: options.files) : nil
+                try write(module, root: options.root, work: work, sdks: sdks, scopedFiles: moduleScope)
+            } else {
+                try emitExistingModule(module, root: options.root, work: work, sdks: sdks)
+            }
         }
     case .tests:
-        try writeTests(root: root)
+        let testScope: Set<String>? = options.scoped ? options.files : nil
+        try writeTests(root: options.root, scopedFiles: testScope)
     }
 } catch {
     FileHandle.standardError.write(Data("aborting: \(error)\n".utf8))
     exit(1)
 }
 
+/// Extracts the relative file paths belonging to `module` from `files` (which may be prefixed with
+/// `<module>/` or given relative to the module directly).
+func scopedFilesFor(module: String, from files: Set<String>) -> Set<String> {
+    let prefix = "\(module)/"
+    var matched: Set<String> = []
+    for file in files {
+        if file.hasPrefix(prefix) {
+            matched.insert(String(file.dropFirst(prefix.count)))
+        } else if !Module.all.contains(where: { file.hasPrefix("\($0.name)/") }) {
+            matched.insert(file)
+        }
+    }
+    return matched
+}
+
+/// Emits `.swiftmodule` for an unselected upstream `module` directly from `mirror/swift-aborting`
+/// so downstream modules can type-check against it without rewriting it.
+func emitExistingModule(_ module: Module, root: URL, work: URL, sdks: SdkCache) throws {
+    if module.platforms.isEmpty {
+        return
+    }
+    let existing = root.appending(path: "mirror/swift-aborting/Sources/\(module.name)")
+    guard FileManager.default.fileExists(atPath: existing.path) else {
+        throw Failure("cannot skip \(module.name): \(existing.path) does not exist")
+    }
+    let files = try swiftFiles(in: existing)
+    let paths = files.map { file in existing.appending(path: file).path }
+    for platform in module.platforms {
+        let modules = work.appending(path: "modules-\(platform.name)")
+        try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
+        let emitted = try typeChecked(
+            ["-emit-module", "-emit-module-path", modules.appending(path: "\(module.name).swiftmodule").path]
+                + (try platform.arguments(module.name, modules: modules, root: root, sdks: sdks))
+                + paths)
+        if !emitted.isEmpty {
+            throw Failure(
+                "existing \(module.name) does not build for \(platform.name):\n"
+                    + emitted.map(\.described).joined(separator: "\n"))
+        }
+    }
+}
+
+/// Strips the single-line generator header from `text` if present.
+func stripHeader(_ text: String) -> String? {
+    guard text.hasPrefix(header) else {
+        return nil
+    }
+    guard let newline = text.firstIndex(of: "\n") else {
+        return ""
+    }
+    return String(text[text.index(after: newline)...])
+}
+
 /// Writes the aborting form of `module`, against the modules written before it, which `work`
 /// holds built for each platform.
-func write(_ module: Module, root: URL, work: URL) throws {
+func write(
+    _ module: Module, root: URL, work: URL, sdks: SdkCache, scopedFiles: Set<String>?
+) throws {
     if module.platforms.isEmpty {
         print("aborting: kept \(module.name), which no platform here type-checks")
         return
@@ -56,11 +167,29 @@ func write(_ module: Module, root: URL, work: URL) throws {
     let sources = work.appending(path: module.name)
     let files = try swiftFiles(in: source)
     var refused: [String] = []
+    var rewrittenPaths: Set<String> = []
+    var seededCount = 0
     for file in files {
+        let existingPath = target.appending(path: file)
+        if let scopedFiles, !scopedFiles.contains(file),
+            FileManager.default.fileExists(atPath: existingPath.path),
+            let existing = try? String(contentsOf: existingPath, encoding: .utf8),
+            let stripped = stripHeader(existing)
+        {
+            try store(stripped, sources, file)
+            seededCount += 1
+            continue
+        }
         let text = try String(contentsOf: source.appending(path: file), encoding: .utf8)
         let tree = Parser.parse(source: text)
         refused += conditionalThrows(tree, file: file, checked: module.checkedConditions)
         try store(EffectRemover(viewMode: .sourceAccurate).rewrite(tree).description, sources, file)
+        rewrittenPaths.insert(sources.appending(path: file).path)
+    }
+    if scopedFiles != nil {
+        print(
+            "aborting: \(module.name) scoped (\(rewrittenPaths.count) rewritten, \(seededCount) seeded)"
+        )
     }
     if !refused.isEmpty {
         throw Failure(
@@ -68,68 +197,183 @@ func write(_ module: Module, root: URL, work: URL) throws {
                 + " settles:\n" + refused.joined(separator: "\n"))
     }
     let paths = files.map { file in sources.appending(path: file).path }
-    try settle(module.name, paths: paths) {
-        var reported = Set<Diagnostic>()
-        for platform in module.platforms {
-            let modules = work.appending(path: "modules-\(platform.name)")
-            try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
-            reported.formUnion(
-                try typeChecked(
-                    ["-typecheck"] + platform.arguments(module.name, modules: modules, root: root) + paths))
-        }
-        return reported
-    }
+    try settleModule(
+        module, paths: paths, initialDirty: rewrittenPaths, root: root, work: work, sdks: sdks)
     for platform in module.platforms {
         let modules = work.appending(path: "modules-\(platform.name)")
+        try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
         let emitted = try typeChecked(
             ["-emit-module", "-emit-module-path", modules.appending(path: "\(module.name).swiftmodule").path]
-                + platform.arguments(module.name, modules: modules, root: root) + paths)
+                + (try platform.arguments(module.name, modules: modules, root: root, sdks: sdks))
+                + paths)
         if !emitted.isEmpty {
             throw Failure(
                 "\(module.name) does not build for \(platform.name):\n"
                     + emitted.map(\.described).joined(separator: "\n"))
         }
     }
-    try replace(target, with: sources, files: files)
-    print("aborting: wrote \(files.count) files of \(module.name)")
+    let updated = try sync(target, with: sources, files: files)
+    print("aborting: synced \(module.name) (\(updated) of \(files.count) files updated)")
+}
+
+/// Settles `module` across all its platforms. Uses `-frontend -typecheck -primary-file` on
+/// intermediate rounds to type-check only the dirty file subset (~20x faster per round), then
+/// performs a full-module pass per platform to catch any cross-file ripples.
+func settleModule(
+    _ module: Module, paths: [String], initialDirty: Set<String>, root: URL, work: URL,
+    sdks: SdkCache
+) throws {
+    let checkFull: (Platform) throws -> Set<Diagnostic> = { platform in
+        let modules = work.appending(path: "modules-\(platform.name)")
+        try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
+        return Set(
+            try typeChecked(
+                ["-typecheck"]
+                    + (try platform.arguments(module.name, modules: modules, root: root, sdks: sdks))
+                    + paths))
+    }
+    let checkPrimary: (Platform, Set<String>) throws -> Set<Diagnostic> = { platform, primaries in
+        // When many files are dirty (e.g. round 1 of a full regen), parallel driver type-checking
+        // uses all CPU cores faster than a single frontend invocation.
+        if primaries.count * 4 >= paths.count {
+            return try checkFull(platform)
+        }
+        let modules = work.appending(path: "modules-\(platform.name)")
+        try FileManager.default.createDirectory(at: modules, withIntermediateDirectories: true)
+        var args = try platform.frontendArguments(
+            module.name, modules: modules, root: root, sdks: sdks)
+        for path in paths {
+            if primaries.contains(path) {
+                args.append("-primary-file")
+            }
+            args.append(path)
+        }
+        return Set(try typeChecked(args))
+    }
+    guard let primary = module.platforms.first else {
+        return
+    }
+    let secondary = Array(module.platforms.dropFirst())
+    var dirty = initialDirty
+    var primaryVerified = false
+    try settle(module.name, paths: paths) {
+        if !dirty.isEmpty {
+            let found = try checkPrimary(primary, dirty)
+            if !found.isEmpty {
+                primaryVerified = false
+                dirty = Set(found.map(\.file))
+                return found
+            }
+            if dirty.count * 4 >= paths.count {
+                primaryVerified = true
+            }
+            dirty.removeAll()
+        }
+        if !primaryVerified {
+            let full = try checkFull(primary)
+            if !full.isEmpty {
+                dirty = Set(full.map(\.file))
+                return full
+            }
+            primaryVerified = true
+        }
+        var rest = Set<Diagnostic>()
+        for platform in secondary {
+            rest.formUnion(try checkFull(platform))
+        }
+        if !rest.isEmpty {
+            primaryVerified = false
+            dirty = Set(rest.map(\.file))
+        }
+        return rest
+    }
 }
 
 /// Writes the runtime's tests that observe no panic into the aborting package, settled as the
 /// package builds them.
-func writeTests(root: URL) throws {
+func writeTests(root: URL, scopedFiles: Set<String>?) throws {
     let source = root.appending(path: "mirror/swift/Tests/RydshiftMirrorTests")
     let package = root.appending(path: "mirror/swift-aborting")
     let target = package.appending(path: "Tests/RydshiftMirrorTests")
     let files = try swiftFiles(in: source)
+    let fileSet = Set(files)
     var trees: [String: SourceFileSyntax] = [:]
     for file in files {
         trees[file] = Parser.parse(
             source: try String(contentsOf: source.appending(path: file), encoding: .utf8))
     }
     let observing = panicObserving(Array(trees.values))
-    try clear(target)
-    // Each is stamped as it is written, so that one a failed run leaves is still this tool's.
-    for (file, tree) in trees {
-        let kept = ObservingRemover(observing).rewrite(tree)
-        let text = EffectRemover(viewMode: .sourceAccurate).rewrite(kept).description
-        try store("\(header)`\(file)`.\n" + text, target, file)
-    }
-    print("aborting: the tests leave out \(observing.count) functions that observe a panic")
-    let paths = files.map { file in target.appending(path: file).path }
-    try settle("the tests", paths: paths) {
-        // Every file is compiled again, so that each says all it has to.
-        for path in paths {
-            try FileManager.default.setAttributes(
-                [.modificationDate: Date()], ofItemAtPath: path)
+    var rewritten: [String] = []
+    if let scopedFiles, FileManager.default.fileExists(atPath: target.path) {
+        // Remove any deleted test files, refusing if a file wasn't written by this tool.
+        for existing in try swiftFiles(in: target) where !fileSet.contains(existing) {
+            let existingURL = target.appending(path: existing)
+            let text = try String(contentsOf: existingURL, encoding: .utf8)
+            guard text.hasPrefix(header) else {
+                throw Failure("\(existingURL.path) is no file this tool wrote; nothing removed")
+            }
+            try FileManager.default.removeItem(at: existingURL)
         }
-        return try built(package, scratch: root.appending(path: "target/swift/mirror-aborting"))
+        for file in files {
+            let existingURL = target.appending(path: file)
+            if !scopedFiles.contains(file),
+                FileManager.default.fileExists(atPath: existingURL.path),
+                let existing = try? String(contentsOf: existingURL, encoding: .utf8),
+                existing.hasPrefix(header)
+            {
+                continue
+            }
+            if let tree = trees[file] {
+                let kept = ObservingRemover(observing).rewrite(tree)
+                let text = EffectRemover(viewMode: .sourceAccurate).rewrite(kept).description
+                try store("\(header)`\(file)`.\n" + text, target, file)
+                rewritten.append(file)
+            }
+        }
+        print(
+            "aborting: tests scoped (\(rewritten.count) rewritten, \(files.count - rewritten.count) seeded; \(observing.count) panic-observing omitted)"
+        )
+    } else {
+        try clear(target)
+        // Each is stamped as it is written, so that one a failed run leaves is still this tool's.
+        for file in files {
+            if let tree = trees[file] {
+                let kept = ObservingRemover(observing).rewrite(tree)
+                let text = EffectRemover(viewMode: .sourceAccurate).rewrite(kept).description
+                try store("\(header)`\(file)`.\n" + text, target, file)
+                rewritten.append(file)
+            }
+        }
+        print("aborting: the tests leave out \(observing.count) functions that observe a panic")
     }
-    try trimEnds(target, files: files)
+    let paths = files.map { file in target.appending(path: file).path }
+    var firstRound = true
+    var touched = Set(rewritten)
+    try settle("the tests", paths: paths) {
+        if firstRound && scopedFiles == nil {
+            // Full run: ensure every test file compiles so all warnings are reported.
+            for path in paths {
+                try FileManager.default.setAttributes(
+                    [.modificationDate: Date()], ofItemAtPath: path)
+            }
+        }
+        firstRound = false
+        let diagnostics = try built(
+            package, scratch: root.appending(path: "target/swift/mirror-aborting"))
+        for diagnostic in diagnostics {
+            if let range = diagnostic.file.range(of: target.path + "/") {
+                touched.insert(String(diagnostic.file[range.upperBound...]))
+            }
+        }
+        return diagnostics
+    }
+    try trimEnds(target, files: Array(touched).sorted())
 }
 
 /// Settles `paths`, which `checked` compiles, until what it says of them is nothing: `label`
 /// names them in what is printed.
 func settle(_ label: String, paths: [String], checked: () throws -> Set<Diagnostic>) throws {
+    let pathSet = Set(paths)
     for round in 1...rounds {
         let reported = try checked()
         let diagnostics = reported.sorted { $0.described < $1.described }
@@ -137,7 +381,7 @@ func settle(_ label: String, paths: [String], checked: () throws -> Set<Diagnost
             print("aborting: \(label) settled in \(round) rounds")
             return
         }
-        let elsewhere = diagnostics.filter { diagnostic in !paths.contains(diagnostic.file) }
+        let elsewhere = diagnostics.filter { diagnostic in !pathSet.contains(diagnostic.file) }
         if !elsewhere.isEmpty {
             throw Failure(
                 "what the compiler says of other files than \(label)'s:\n"
@@ -178,66 +422,4 @@ func settle(_ label: String, paths: [String], checked: () throws -> Set<Diagnost
         }
     }
     throw Failure("\(label) did not settle in \(rounds) rounds")
-}
-
-/// The Swift files under `directory`, relative to it, in order.
-func swiftFiles(in directory: URL) throws -> [String] {
-    guard let walked = FileManager.default.enumerator(atPath: directory.path) else {
-        throw Failure("cannot list \(directory.path)")
-    }
-    return walked.compactMap { entry in entry as? String }
-        .filter { path in path.hasSuffix(".swift") }
-        .sorted()
-}
-
-/// Writes `text` as `file` under `directory`.
-func store(_ text: String, _ directory: URL, _ file: String) throws {
-    let path = directory.appending(path: file)
-    try FileManager.default.createDirectory(
-        at: path.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try text.write(to: path, atomically: true, encoding: .utf8)
-}
-
-/// Puts the settled `files` in `work` at `target`, each stamped.
-func replace(_ target: URL, with work: URL, files: [String]) throws {
-    try stamp(work, files: files)
-    try clear(target)
-    try FileManager.default.createDirectory(
-        at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try FileManager.default.moveItem(at: work, to: target)
-}
-
-/// Gives each of `files` in `directory` the header, and takes off the spaces a removed effect
-/// leaves at the end of a line.
-func stamp(_ directory: URL, files: [String]) throws {
-    for file in files {
-        let text = try String(contentsOf: directory.appending(path: file), encoding: .utf8)
-        try store("\(header)`\(file)`.\n" + text, directory, file)
-    }
-    try trimEnds(directory, files: files)
-}
-
-/// Takes off the spaces a removed effect leaves at the end of a line of each of `files`.
-func trimEnds(_ directory: URL, files: [String]) throws {
-    for file in files {
-        let text = try String(contentsOf: directory.appending(path: file), encoding: .utf8)
-        let lines = text.split(separator: "\n", omittingEmptySubsequences: false).map { line in
-            line.replacing(#/[ \t]+$/#, with: "")
-        }
-        try store(lines.joined(separator: "\n"), directory, file)
-    }
-}
-
-/// Removes `directory`, where each of its files is one this tool wrote, and nothing otherwise.
-func clear(_ directory: URL) throws {
-    guard FileManager.default.fileExists(atPath: directory.path) else {
-        return
-    }
-    for file in try swiftFiles(in: directory) {
-        let text = try String(contentsOf: directory.appending(path: file), encoding: .utf8)
-        guard text.hasPrefix(header) else {
-            throw Failure("\(directory.path)/\(file) is no file this tool wrote; nothing replaced")
-        }
-    }
-    try FileManager.default.removeItem(at: directory)
 }

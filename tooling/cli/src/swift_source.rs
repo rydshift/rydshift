@@ -3,6 +3,7 @@
 //! edit changes nothing generated code does, so it never makes it stale. The generator's side
 //! records the hash and the gate checks it, both through this module.
 
+use std::collections::BTreeMap;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
@@ -89,6 +90,74 @@ impl Part {
         hash_directories(&mut hash, root, self.outputs())?;
         Ok(format!("{:016x}\n", hash.0))
     }
+
+    /// Hash of the rewriter's own sources (`tooling/aborting/Sources`).
+    pub fn rewriter_hash(root: &Path) -> Result<String, String> {
+        let mut hash = Fnv::new();
+        hash_directories(&mut hash, root, &["tooling/aborting/Sources"])?;
+        Ok(format!("{:016x}", hash.0))
+    }
+
+    /// Per-file normalized hashes of the Swift files in `self`'s source input directories, keyed
+    /// by `<module>/<relative>` for `Runtime` and `<relative>` for `Tests`.
+    pub fn input_file_hashes(self, root: &Path) -> Result<BTreeMap<String, String>, String> {
+        let dirs: &[(&str, &str)] = match self {
+            Part::Runtime => &[
+                ("RydshiftMirror", "mirror/swift/Sources/RydshiftMirror"),
+                ("RydshiftApple", "mirror/swift/Sources/RydshiftApple"),
+            ],
+            Part::Tests => &[("", "mirror/swift/Tests/RydshiftMirrorTests")],
+        };
+        collect_file_hashes(root, dirs)
+    }
+
+    /// Per-file normalized hashes of the Swift files in `self`'s output directories, keyed
+    /// identically to `input_file_hashes`.
+    pub fn output_file_hashes(self, root: &Path) -> Result<BTreeMap<String, String>, String> {
+        let dirs: &[(&str, &str)] = match self {
+            Part::Runtime => &[
+                (
+                    "RydshiftMirror",
+                    "mirror/swift-aborting/Sources/RydshiftMirror",
+                ),
+                (
+                    "RydshiftApple",
+                    "mirror/swift-aborting/Sources/RydshiftApple",
+                ),
+            ],
+            Part::Tests => &[("", "mirror/swift-aborting/Tests/RydshiftMirrorTests")],
+        };
+        collect_file_hashes(root, dirs)
+    }
+}
+
+fn collect_file_hashes(
+    root: &Path,
+    dirs: &[(&str, &str)],
+) -> Result<BTreeMap<String, String>, String> {
+    let mut map = BTreeMap::new();
+    for (prefix, dir_name) in dirs {
+        let directory = root.join(dir_name);
+        if !directory.exists() {
+            continue;
+        }
+        let mut files = Vec::new();
+        swift_files(&directory, &directory, &mut files)?;
+        files.sort();
+        for file in files {
+            let text = std::fs::read_to_string(directory.join(&file))
+                .map_err(|error| format!("cannot read {dir_name}/{file}: {error}"))?;
+            let mut hash = Fnv::new();
+            hash.write(normalized(&text).as_bytes());
+            let key = if prefix.is_empty() {
+                file
+            } else {
+                format!("{prefix}/{file}")
+            };
+            map.insert(key, format!("{:016x}", hash.0));
+        }
+    }
+    Ok(map)
 }
 
 /// The hash of what a part is written from.

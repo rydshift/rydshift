@@ -1,5 +1,31 @@
 import Foundation
 
+/// Caches `xcrun --show-sdk-path` lookups across type-check rounds.
+final class SdkCache {
+    private var paths: [String: String] = [:]
+
+    func path(for sdk: String) throws -> String {
+        if let cached = paths[sdk] {
+            return cached
+        }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+        process.arguments = ["--sdk", sdk, "--show-sdk-path"]
+        let output = Pipe()
+        process.standardOutput = output
+        try process.run()
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else {
+            throw Failure("xcrun did not give the \(sdk) SDK")
+        }
+        let resolved = String(decoding: data, as: UTF8.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        paths[sdk] = resolved
+        return resolved
+    }
+}
+
 /// What a module is type-checked for: one of the platforms the runtime builds for, an Apple one
 /// by its SDK, or the host where it has none.
 struct Platform: Hashable {
@@ -22,9 +48,9 @@ struct Platform: Hashable {
     /// What a compile of a module of the runtime for it takes, as the runtime's build does:
     /// Swift 6 of a library, against the modules in `modules` and the C target `root` holds,
     /// which the mirror imports where Glibc lacks what it calls.
-    func arguments(_ module: String, modules: URL, root: URL) throws -> [String] {
+    func arguments(_ module: String, modules: URL, root: URL, sdks: SdkCache) throws -> [String] {
         let system = root.appending(path: "mirror/swift/Sources/RydshiftSystem/include")
-        let sdk = try sdk.map { sdk in ["-sdk", try sdkPath(sdk)] } ?? []
+        let sdk = try sdk.map { sdk in ["-sdk", try sdks.path(for: sdk)] } ?? []
         return [
             "-swift-version", "6", "-parse-as-library", "-module-name", module,
             "-Xfrontend", "-debug-diagnostic-names",
@@ -34,21 +60,19 @@ struct Platform: Hashable {
         ] + sdk
     }
 
-    /// The path of the SDK `sdk`, as `xcrun` gives it.
-    private func sdkPath(_ sdk: String) throws -> String {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-        process.arguments = ["--sdk", sdk, "--show-sdk-path"]
-        let output = Pipe()
-        process.standardOutput = output
-        try process.run()
-        let data = output.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            throw Failure("xcrun did not give the \(sdk) SDK")
-        }
-        return String(decoding: data, as: UTF8.self)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Arguments for `swiftc -frontend -typecheck` with `-primary-file` scoping.
+    func frontendArguments(
+        _ module: String, modules: URL, root: URL, sdks: SdkCache
+    ) throws -> [String] {
+        let system = root.appending(path: "mirror/swift/Sources/RydshiftSystem/include")
+        let sdk = try sdk.map { sdk in ["-sdk", try sdks.path(for: sdk)] } ?? []
+        return [
+            "-frontend", "-typecheck",
+            "-swift-version", "6", "-parse-as-library", "-module-name", module,
+            "-debug-diagnostic-names",
+            "-target", triple, "-I", modules.path, "-I", system.path,
+            "-Xcc", "-fmodule-map-file=\(system.appending(path: "module.modulemap").path)",
+        ] + sdk
     }
 }
 

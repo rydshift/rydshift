@@ -110,3 +110,39 @@ fn a_block_comment_nests_and_a_multiline_string_is_kept() {
         "let x = \"\"\"\n  // kept\n  \"\"\""
     );
 }
+
+#[test]
+fn per_file_hashes_detect_single_file_edits() {
+    let scratch = Path::new(env!("CARGO_TARGET_TMPDIR")).join("aborting-per-file");
+    let source = scratch.join("mirror/swift/Sources/RydshiftMirror");
+    let written = scratch.join("mirror/swift-aborting/Sources/RydshiftMirror");
+    let rewriter = scratch.join("tooling/aborting/Sources");
+    for directory in [&source, &written, &rewriter] {
+        std::fs::create_dir_all(directory).expect("a directory is made");
+    }
+    std::fs::write(source.join("A.swift"), "let a = 1\n").expect("A is written");
+    std::fs::write(source.join("B.swift"), "let b = 1\n").expect("B is written");
+    std::fs::write(written.join("A.swift"), "let a = 1\n").expect("written A is written");
+    std::fs::write(rewriter.join("Main.swift"), "let r = 1\n").expect("rewriter is written");
+    let before_in = Part::Runtime
+        .input_file_hashes(&scratch)
+        .expect("input hashes are read");
+    let before_out = Part::Runtime
+        .output_file_hashes(&scratch)
+        .expect("output hashes are read");
+    let before_rw = Part::rewriter_hash(&scratch).expect("rewriter hash is read");
+    std::fs::write(source.join("A.swift"), "let a = 2\n").expect("A is edited");
+    let after_in = Part::Runtime
+        .input_file_hashes(&scratch)
+        .expect("input hashes are read");
+    assert_ne!(
+        before_in.get("RydshiftMirror/A.swift"),
+        after_in.get("RydshiftMirror/A.swift")
+    );
+    assert_eq!(
+        before_in.get("RydshiftMirror/B.swift"),
+        after_in.get("RydshiftMirror/B.swift")
+    );
+    assert_eq!(before_out.len(), 1);
+    assert!(!before_rw.is_empty());
+}
