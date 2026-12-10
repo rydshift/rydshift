@@ -50,6 +50,17 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 self.compile_type(item)
             }
+            // A future of the runtime's yields its first type argument.
+            None if let Type::Projection {
+                trait_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::Output),
+            } = ty
+                && trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                && let Type::Std(StdType::Future, output) = trait_ref.self_ty.peel_references()
+                && let Some(output) = output.first() =>
+            {
+                self.compile_type(output)
+            }
             // A range of integers or characters yields what it ranges over.
             None if let Type::Projection {
                 trait_ref,

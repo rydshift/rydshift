@@ -118,17 +118,32 @@ impl<'a> TsCodegen<'_, 'a> {
         declaration: &AssociatedTypeDeclaration,
         first: usize,
         at: &dyn Fn(&TraitRef) -> TraitRef,
+        at_type: &dyn Fn(&Type) -> Type,
     ) -> Vec<(usize, JsParam<'a>)> {
-        declaration
+        let before = (!declaration.own_projections.is_empty()).then(|| {
+            let snapshot = self.projections.snapshot();
+            self.projections.extend(
+                declaration
+                    .own_projections
+                    .iter()
+                    .map(|equality| (at_type(&equality.projection), at_type(&equality.value))),
+            );
+            snapshot
+        });
+        let params = declaration
             .own_bounds
             .iter()
             .enumerate()
-            .filter(|(_, bound)| self.bound_dictionary(0, bound).is_some())
+            .filter(|(_, bound)| Self::has_bound_dictionary(bound))
             .filter_map(|(place, bound)| {
                 let parameter = self.dictionary_parameter(first.checked_add(place)?, &at(bound))?;
                 Some((place, parameter))
             })
-            .collect()
+            .collect();
+        if let Some(snapshot) = before {
+            self.projections.replace(snapshot);
+        }
+        params
     }
 
     /// The parameters a record's member of a bound of `declaration`, a type generic over
@@ -153,7 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// and codecs the impl's proofs need of them.
     pub(crate) fn associated_member_handed(&self, declaration: &AssociatedTypeDeclaration) -> bool {
         !self
-            .associated_own_dictionaries(declaration, 0, &Clone::clone)
+            .associated_own_dictionaries(declaration, 0, &Clone::clone, &Clone::clone)
             .is_empty()
             || !self
                 .associated_required_parameters(declaration, &Clone::clone)

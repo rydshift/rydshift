@@ -40,8 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .generics
             .bounds
             .iter()
-            .enumerate()
-            .filter(|(index, bound)| self.bound_dictionary(*index, bound).is_some())
+            .filter(|bound| Self::has_bound_dictionary(bound))
             .count();
         let layouts = self.needed_layouts(function.symbol).len();
         let mut handed: Vec<JsExpression<'a>> = (0..bounds.saturating_add(layouts))

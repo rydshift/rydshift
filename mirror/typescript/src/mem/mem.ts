@@ -42,11 +42,29 @@ function replaceDescriptors(
   target: object,
   values: Map<PropertyKey, PropertyDescriptor>,
 ): undefined {
+  const targetRecord = target as Record<PropertyKey, unknown>;
   for (const key of Reflect.ownKeys(target)) {
-    const descriptor = Object.getOwnPropertyDescriptor(target, key);
-    if (descriptor?.configurable) Reflect.deleteProperty(target, key);
+    if (!values.has(key)) {
+      const descriptor = Object.getOwnPropertyDescriptor(target, key);
+      if (descriptor?.configurable) Reflect.deleteProperty(target, key);
+    }
   }
   for (const [key, descriptor] of values) {
+    if (
+      "value" in descriptor &&
+      descriptor.writable &&
+      descriptor.enumerable &&
+      descriptor.configurable
+    ) {
+      const existing = Object.getOwnPropertyDescriptor(target, key);
+      if (
+        existing === undefined ||
+        ("value" in existing && existing.writable && existing.enumerable && existing.configurable)
+      ) {
+        targetRecord[key] = descriptor.value;
+        continue;
+      }
+    }
     Object.defineProperty(target, key, descriptor);
   }
 }
@@ -125,8 +143,12 @@ export function replaceObject<T extends object>(place: T, value: T): T {
   }
 
 export function replaceArray<T>(place: T[], value: T[]): T[] {
-    const previous = place.splice(0, place.length);
-    place.push(...value);
+    const previous = place.slice();
+    const len = value.length;
+    place.length = len;
+    for (let i = 0; i < len; i += 1) {
+      place[i] = value[i]!;
+    }
     return previous;
   }
 

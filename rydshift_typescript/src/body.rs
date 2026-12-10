@@ -245,36 +245,43 @@ impl<'a> TsCodegen<'_, 'a> {
 
     fn block_rest(
         &self,
-        statements: &[IrStatement],
+        mut statements: &[IrStatement],
         tail: Option<&Expression>,
         dest: &Dest,
         ty: &Type,
     ) {
-        let Some((statement, rest)) = statements.split_first() else {
-            match tail {
-                Some(tail) => self.expression_into(tail, dest),
-                None if matches!(ty, Type::Never) => {}
-                None => self.deliver(dest, self.js.undefined(), &Type::Unit),
+        while let Some((statement, rest)) = statements.split_first() {
+            // A local that outlives this block is dropped by the scope it was handed to.
+            let drop_locals: Vec<LocalId> = self
+                .statement_drop_locals(statement)
+                .into_iter()
+                .filter(|local| {
+                    self.body
+                        .get()
+                        .and_then(|body| body.local(*local))
+                        .is_none_or(|declared| declared.extended.is_none())
+                })
+                .collect();
+            let mut own = Vec::new();
+            let extended = self.extended_temporaries(|| own = self.compile_statement(statement));
+            if drop_locals.is_empty() && extended.is_empty() {
+                for stmt in own {
+                    self.push(stmt);
+                }
+                statements = rest;
+                continue;
             }
+            let remaining = self.collect(|| self.block_rest(rest, tail, dest, ty));
+            // The statement stays beside what follows it, which sees its declarations.
+            own.extend(self.wrap_local_drops(&drop_locals, remaining));
+            self.push_dropping(extended, own);
             return;
-        };
-        // A local that outlives this block is dropped by the scope it was handed to.
-        let drop_locals: Vec<LocalId> = self
-            .statement_drop_locals(statement)
-            .into_iter()
-            .filter(|local| {
-                self.body
-                    .get()
-                    .and_then(|body| body.local(*local))
-                    .is_none_or(|declared| declared.extended.is_none())
-            })
-            .collect();
-        let mut own = Vec::new();
-        let extended = self.extended_temporaries(|| own = self.compile_statement(statement));
-        let remaining = self.collect(|| self.block_rest(rest, tail, dest, ty));
-        // The statement stays beside what follows it, which sees its declarations.
-        own.extend(self.wrap_local_drops(&drop_locals, remaining));
-        self.push_dropping(extended, own);
+        }
+        match tail {
+            Some(tail) => self.expression_into(tail, dest),
+            None if matches!(ty, Type::Never) => {}
+            None => self.deliver(dest, self.js.undefined(), &Type::Unit),
+        }
     }
 
     pub(super) fn emit_ir_statement(&self, statement: &IrStatement) {

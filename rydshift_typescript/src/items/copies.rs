@@ -7,9 +7,11 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::index_number;
 use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{AdtField, ResultField};
+use crate::place::may_be_nullish;
 
 /// The proof that `ty` is `Copy` through a bound in scope.
 pub(super) fn bound_part<'proof>(parts: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
@@ -183,22 +185,49 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let mut copied = None;
         let statements = self.collect(|| {
-            let payload_value = JsExpression::new_ts_as_expression(
-                SPAN,
+            let unwrapped = if may_be_nullish(payload_ty) {
                 self.js.call(
                     self.runtime(RuntimeValue::UnwrapSome),
                     [self.js.ident(name)],
-                ),
+                )
+            } else {
+                self.js.ident(name)
+            };
+            let payload_value = JsExpression::new_ts_as_expression(
+                SPAN,
+                unwrapped,
                 self.compile_type(payload_ty),
                 &self.js,
             );
             let payload = self.copy_value(payload_value, payload_ty, bound_parts, span);
-            copied = Some(self.js.call(self.runtime(RuntimeValue::Some), [payload]));
+            copied = Some(if may_be_nullish(payload_ty) {
+                self.js.call(self.runtime(RuntimeValue::Some), [payload])
+            } else {
+                payload
+            });
         });
         let Some(copied) = copied else {
             return self.rejected(span, "rydshift: copied Option payload is missing");
         };
         self.wrap_copy_branch(copied, statements, option_ty)
+    }
+
+    /// Copies a small tuple of immutable JS elements inline as `[v[0], v[1], ...]`.
+    pub(super) fn copy_small_tuple(
+        &self,
+        value: JsExpression<'a>,
+        len: usize,
+        ty: &Type,
+    ) -> JsExpression<'a> {
+        let name = match &value {
+            JsExpression::Identifier(identifier) => identifier.name.to_string(),
+            _ => self.spill("copy", value, ty),
+        };
+        let copied = self.js.array((0..len).map(|index| {
+            self.js
+                .index(self.js.ident(&name), self.js.number(index_number(index)))
+        }));
+        JsExpression::new_ts_as_expression(SPAN, copied, self.compile_type(ty), &self.js)
     }
 
     pub(crate) fn wrap_copy_branch(

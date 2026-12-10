@@ -31,7 +31,7 @@ use crate::items::substitutions::{
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
 /// type parameter.
-fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) -> bool {
+pub(super) fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) -> bool {
     matches!(
         unpinned(declared),
         Type::Reference { mutable: true, pointee }
@@ -62,6 +62,7 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
     )
 }
 
+mod associated;
 mod caller;
 mod copied;
 mod extras;
@@ -297,7 +298,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|(index, _)| self.js.ident(&Positional::Dictionary.name(index))),
             );
             for bound in &function.generics.bounds {
-                if self.bound_dictionary(0, bound).is_none() {
+                if !Self::has_bound_dictionary(bound) {
                     continue;
                 }
                 // What the standard library's impls of `Try` give is written as its type.

@@ -43,6 +43,7 @@ export {
 	indexMutRange,
 	indexRangeInclusive,
 	indexMutRangeInclusive,
+	set,
 	setIndex,
 	get,
 	getRange,

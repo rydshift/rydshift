@@ -422,4 +422,8 @@ impl<'a> Js<'a> {
     ) -> Expression<'a> {
         Expression::new_sequence_expression(SPAN, self.vec(expressions), self)
     }
+
+    pub fn as_type(&self, expression: Expression<'a>, ty: TSType<'a>) -> Expression<'a> {
+        Expression::new_ts_as_expression(SPAN, expression, ty, self)
+    }
 }

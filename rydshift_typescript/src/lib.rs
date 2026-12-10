@@ -76,7 +76,9 @@ pub struct TypeScript {
 /// An index or count as the number literal that holds it. Exact below 2^53, which every index
 /// into generated code is.
 pub fn index_number(index: usize) -> f64 {
-    index.to_string().parse().unwrap_or_default()
+    u32::try_from(index)
+        .map(f64::from)
+        .unwrap_or_else(|_| index.to_string().parse().unwrap_or_default())
 }
 
 impl Codegen for TypeScript {
@@ -402,7 +404,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .naming
                     .scopes
                     .get(&module.id)
-                    .cloned()
+                    .map(|parent| names::NameScope::child(std::rc::Rc::clone(parent)))
                     .unwrap_or_default(),
             ),
             locals: RefCell::default(),

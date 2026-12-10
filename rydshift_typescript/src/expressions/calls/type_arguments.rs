@@ -4,10 +4,11 @@
 use std::collections::HashMap;
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
-use rydshift_ir::call::{Call, ConstArgument, Proof};
+use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamKind};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::items::projections::collect_projections;
@@ -187,6 +188,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_ref: Box::new(trait_ref.map_types(|held: &Type| self.proved(held, proofs))),
                 associated: associated.clone(),
             };
+            if let Type::Projection {
+                trait_ref: inner_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::Output),
+            } = &inner
+                && inner_ref.trait_id == TraitId::Std(StdTrait::Future)
+                && let Type::Std(StdType::Future, output) = inner_ref.self_ty.peel_references()
+                && let Some(output) = output.first()
+            {
+                return Some(output.clone());
+            }
             let value =
                 proof_of(self, &inner, proofs).and_then(|proof| self.proved_value(proof, &inner));
             Some(value.unwrap_or(inner))

@@ -16,6 +16,7 @@ use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::{TsCodegen, index_number};
+use crate::place::may_be_nullish;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn clone_value(
@@ -70,6 +71,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     &self.js,
                 ))
             }
+            Type::Array { element, .. } if self.is_js_immutable(element) => Some(
+                self.js
+                    .call(self.js.member(value, ArrayMember::Slice.as_str()), []),
+            ),
             Type::Array { element, .. } => {
                 let parameter = self.temp("element");
                 let mut cloned = None;
@@ -110,18 +115,29 @@ impl<'a> TsCodegen<'_, 'a> {
                 let name = self.spill("option", value, ty);
                 let mut cloned = None;
                 let statements = self.collect(|| {
-                    let payload_value = JsExpression::new_ts_as_expression(
-                        SPAN,
+                    let unwrapped = if may_be_nullish(payload) {
                         self.js.call(
                             self.runtime(RuntimeValue::UnwrapSome),
                             [self.js.ident(&name)],
-                        ),
+                        )
+                    } else {
+                        self.js.ident(&name)
+                    };
+                    let payload_value = JsExpression::new_ts_as_expression(
+                        SPAN,
+                        unwrapped,
                         self.compile_type(payload),
                         &self.js,
                     );
                     cloned = self
                         .clone_value(payload_value, payload, clone_part(proof, 0), span)
-                        .map(|payload| self.js.call(self.runtime(RuntimeValue::Some), [payload]));
+                        .map(|inner| {
+                            if may_be_nullish(payload) {
+                                self.js.call(self.runtime(RuntimeValue::Some), [inner])
+                            } else {
+                                inner
+                            }
+                        });
                 });
                 let cloned = cloned?;
                 let absent = self.js.binary(
@@ -224,6 +240,72 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
             }
             Type::Array { .. }
+            | Type::Slice(_)
+            | Type::TraitObject(_)
+            | Type::Host(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Std(_, _) => false,
+        }
+    }
+
+    /// Whether a value of `ty` is an immutable JS value that can be freely shared by reference
+    /// across array elements (e.g. `Array.fill` / `Array.slice`) without aliasing mutable JS
+    /// objects or arrays (`Tuple` and `Result` are excluded).
+    pub(crate) fn is_js_immutable(&self, ty: &Type) -> bool {
+        if matches!(ty, Type::Reference { .. } | Type::Function { .. }) {
+            return true;
+        }
+        match ty.peel_references() {
+            Type::Std(StdType::String, _) => !self.holds_string_objects(),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Function { .. }
+            | Type::Std(
+                StdType::Ordering
+                | StdType::Alignment
+                | StdType::FmtArgument
+                | StdType::ExitCode
+                | StdType::Utf8Error
+                | StdType::TryFromIntError
+                | StdType::TryFromCharError
+                | StdType::CharTryFromError
+                | StdType::TryFromSliceError
+                | StdType::Ipv4Addr
+                | StdType::Ipv6Addr
+                | StdType::SocketAddrV4
+                | StdType::SocketAddrV6
+                | StdType::AddrParseError
+                | StdType::TryReserveError
+                | StdType::FmtError
+                | StdType::CStr(CStrType::FromBytesUntilNulError)
+                | StdType::FpCategory
+                | StdType::IoErrorKind
+                | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
+                _,
+            ) => true,
+            Type::Std(StdType::Option, arguments) => arguments
+                .iter()
+                .all(|argument| self.is_js_immutable(argument)),
+            Type::Adt(symbol, _, _) => {
+                self.index
+                    .adt(*symbol)
+                    .and_then(Adt::fields)
+                    .is_some_and(|fields| {
+                        fields
+                            .variants
+                            .iter()
+                            .all(|variant| variant.fields.is_empty())
+                    })
+            }
+            Type::Tuple(_)
+            | Type::Array { .. }
             | Type::Slice(_)
             | Type::TraitObject(_)
             | Type::Host(_)

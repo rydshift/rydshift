@@ -35,6 +35,16 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// Whether `bound` takes a runtime dictionary parameter, without constructing its TypeScript
+    /// type.
+    pub(crate) fn has_bound_dictionary(bound: &TraitRef) -> bool {
+        bound.mentions_parameters()
+            && match bound.trait_id {
+                TraitId::Std(StdTrait::Copy) | TraitId::User(_) => true,
+                TraitId::Std(_) => runtime_dictionary(bound.trait_id),
+            }
+    }
+
     /// The parameter that takes the dictionary of `bound`, the bound with this index among
     /// its item's. None for a bound that has no dictionary.
     pub(crate) fn bound_dictionary(&self, index: usize, bound: &TraitRef) -> Option<JsParam<'a>> {

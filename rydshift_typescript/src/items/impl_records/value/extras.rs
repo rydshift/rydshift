@@ -4,24 +4,24 @@
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use oxc_span::SPAN;
-use rydshift_ir::call::{ConstArgument, Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
-use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
+use rydshift_ir::call::{ProofSource, TraitId};
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::Type;
 
 use crate::calls::records::knots::refers_back;
 use crate::calls::records::members::runtime_bound;
 use crate::calls::records::supertraits::is_own_record;
 use crate::drops::carries_associated_glue;
 use crate::items::impl_records::holds_supertraits;
-use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
-use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::trait_records::TraitMethod;
 use crate::types::held_as_runtime_hasher;
 use crate::{BoundDictionary, TsCodegen};
+
+use super::associated::own_arguments;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Adds to `properties` what the record of `implementation` holds beside its methods.
@@ -95,7 +95,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             // The records of the bounds a type generic over parameters of its own declares of them
             // are handed past the impl's, to each member of a bound of the type.
             let first = implementation.generics.bounds.len();
-            let own = self.associated_own_parameters(trait_ref, &associated.id, first, span)?;
+            let own = self.associated_own_parameters(trait_ref, associated, first, span)?;
             // So are the layouts and codecs the impl's proofs of its bounds need of them, which
             // each use of a bound hands (`Layouts::requirements`, `Layouts::codecs`).
             let written = |ty: &Type| self.associated_value_type(trait_ref, associated, ty);
@@ -108,9 +108,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         .insert(ty.clone(), name.clone())
                 })
                 .collect();
-            let own_bounds = self
-                .associated_declaration_of(trait_ref, &associated.id)
-                .map_or(&[][..], |declaration| &declaration.own_bounds);
+            let declaration = self.associated_declaration_of(trait_ref, &associated.id);
+            let own_projections_before = declaration
+                .filter(|declared| !declared.own_projections.is_empty())
+                .map(|declared| {
+                    let snapshot = self.projections.snapshot();
+                    self.projections.extend(
+                        declared.own_projections.iter().map(|equality| {
+                            (written(&equality.projection), written(&equality.value))
+                        }),
+                    );
+                    snapshot
+                });
+            let own_bounds = declaration.map_or(&[][..], |declared| &declared.own_bounds);
             for (place, parameter) in &own {
                 let Some(bound) = own_bounds.get(*place) else {
                     continue;
@@ -194,43 +204,62 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     };
                 }
                 let mut params: Vec<_> = self
-                    .associated_own_parameters(trait_ref, &associated.id, first, span)?
+                    .associated_own_parameters(trait_ref, associated, first, span)?
                     .into_iter()
                     .map(|(_, parameter)| parameter)
                     .collect();
                 // Generic over the type's own parameters, which its records are of.
-                let mut own = Vec::new();
-                if let Some(declaration) = self.associated_declaration_of(trait_ref, &associated.id)
-                {
-                    params.extend(self.associated_required_parameters(declaration, &written));
-                    own.extend(
-                        declaration
+                let mut own_type_params = Vec::new();
+                if let Some(declared) = declaration {
+                    params.extend(self.associated_required_parameters(declared, &written));
+                    own_type_params.extend(
+                        associated
                             .own_params
                             .iter()
                             .filter(|param| matches!(param.kind, GenericParamKind::Type))
                             .map(|param| self.generic_parameter(&param.id)),
                     );
                 }
-                // JSR takes nothing exported by inference, which reads a name alone.
-                if !params.is_empty() {
-                    record = self.js.typed_arrow_expr(&own, params, Some(ty), record);
-                } else if !matches!(
-                    record,
-                    JsExpression::Identifier(_) | JsExpression::StaticMemberExpression(_)
-                ) {
-                    record = self.checked_as(record, ty);
-                }
+                let self_recursive = params.is_empty()
+                    && matches!(proof.source, ProofSource::Local(symbol) if symbol == implementation.symbol);
                 let member = self.associated_bound_member_name(&associated.id, bound_index)?;
                 // `Try`'s residual is a `Residual` whose family's `Try` is the impl's again: each
-                // record reads the other once it is read, typed as its bound says.
+                // record reads the other once it is read, typed as its bound says. A bound that
+                // calls this impl's own factory at other arguments is lazy for the same reason.
                 if matches!(
                     trait_ref.trait_id,
                     TraitId::Std(StdTrait::Try | StdTrait::Residual)
                 ) {
+                    if !params.is_empty() {
+                        record =
+                            self.js
+                                .typed_arrow_expr(&own_type_params, params, Some(ty), record);
+                    } else if !matches!(
+                        record,
+                        JsExpression::Identifier(_) | JsExpression::StaticMemberExpression(_)
+                    ) {
+                        record = self.checked_as(record, ty);
+                    }
                     getters.push((member, self.std_dictionary_type(&proof.trait_ref), record));
+                } else if self_recursive {
+                    getters.push((member, ty, record));
                 } else {
+                    // JSR takes nothing exported by inference, which reads a name alone.
+                    if !params.is_empty() {
+                        record =
+                            self.js
+                                .typed_arrow_expr(&own_type_params, params, Some(ty), record);
+                    } else if !matches!(
+                        record,
+                        JsExpression::Identifier(_) | JsExpression::StaticMemberExpression(_)
+                    ) {
+                        record = self.checked_as(record, ty);
+                    }
                     properties.push((member, record));
                 }
+            }
+            if let Some(snapshot) = own_projections_before {
+                self.projections.replace(snapshot);
             }
             for (place, _) in &own {
                 self.proof_dictionaries
@@ -259,32 +288,40 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .is_some_and(|supertrait| runtime_bound(supertrait.trait_id))
             });
         for (place, (declaration, index)) in declared.enumerate() {
-            let record = if holds_supertraits(implementation) {
-                // The proof of the bound the supertrait is, among those the trait declares.
-                let proof = declaration
-                    .supertraits
-                    .get(index)
-                    .and_then(|supertrait| {
-                        declaration
-                            .generics
-                            .bounds
-                            .iter()
-                            .position(|bound| bound == supertrait)
-                    })
-                    .and_then(|position| implementation.trait_bounds.get(position))
-                    .and_then(Option::as_ref);
-                let Some(proof) = proof else {
-                    self.error(
-                        span,
-                        "rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift",
-                    );
-                    return None;
-                };
-                self.trait_record(proof, span)?
-            } else {
-                self.js.ident(&Positional::Supertrait.name(place))
+            let member = self.supertrait_member_at(declaration, index, span)?;
+            if !holds_supertraits(implementation) {
+                properties.push((member, self.js.ident(&Positional::Supertrait.name(place))));
+                continue;
+            }
+            let Some(proof) = declaration
+                .supertraits
+                .get(index)
+                .and_then(|s| declaration.generics.bounds.iter().position(|b| b == s))
+                .and_then(|pos| implementation.trait_bounds.get(pos))
+                .and_then(Option::as_ref)
+            else {
+                self.error(
+                    span,
+                    "rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift",
+                );
+                return None;
             };
-            properties.push((self.supertrait_member_at(declaration, index, span)?, record));
+            let mut record = self.trait_record(proof, span)?;
+            if matches!(proof.source, ProofSource::Standard)
+                && !matches!(
+                    record,
+                    JsExpression::Identifier(_) | JsExpression::StaticMemberExpression(_)
+                )
+            {
+                record = self.checked_as(record, self.record_type(&proof.trait_ref));
+            }
+            if matches!(proof.source, ProofSource::Local(sym)
+                if self.krate.symbols.get(sym).is_some_and(|s| s.module != self.module.id))
+            {
+                getters.push((member, self.record_type(&proof.trait_ref), record));
+            } else {
+                properties.push((member, record));
+            }
         }
         if trait_ref.trait_id == TraitId::Std(StdTrait::Copy) {
             properties.push((
@@ -327,165 +364,4 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         JsExpression::new_ts_as_expression(SPAN, checked, ty, &self.js)
     }
-
-    /// The dictionary parameters each record's member of a bound of the associated type `id` of
-    /// `trait_ref`'s trait takes of the bounds the type declares of its own parameters, at the
-    /// impl, the first `first` past the impl's: none for a standard trait's, which declares no
-    /// type generic over parameters of its own.
-    fn associated_own_parameters(
-        &self,
-        trait_ref: &TraitRef,
-        id: &AssociatedTypeId,
-        first: usize,
-        span: SpanId,
-    ) -> Option<Vec<(usize, JsParam<'a>)>> {
-        if let TraitId::Std(_) = trait_ref.trait_id {
-            return Some(Vec::new());
-        }
-        let Some(trait_item) = self.index.user_trait(trait_ref.trait_id) else {
-            self.error(span, "rydshift: an impl of a trait the crate does not have");
-            return None;
-        };
-        let Some(declaration) = trait_item
-            .associated_types
-            .iter()
-            .find(|declared| declared.id == *id)
-        else {
-            self.error(
-                span,
-                "rydshift: an impl's associated type its trait does not declare",
-            );
-            return None;
-        };
-        Some(
-            self.associated_own_dictionaries(declaration, first, &|bound| {
-                substitute_trait_ref(bound, trait_item, trait_ref)
-            }),
-        )
-    }
-
-    /// The declaration of the associated type `id` of `trait_ref`'s trait, where it is a trait of
-    /// the crate's.
-    fn associated_declaration_of(
-        &self,
-        trait_ref: &TraitRef,
-        id: &AssociatedTypeId,
-    ) -> Option<&'ir AssociatedTypeDeclaration> {
-        self.index
-            .user_trait(trait_ref.trait_id)?
-            .associated_types
-            .iter()
-            .find(|declared| declared.id == *id)
-    }
-
-    /// `ty`, of the generics of the declaration of `value`'s associated type, as the record of
-    /// the impl of `trait_ref` writes it where it gives the type its value: the trait's parameters
-    /// as the impl gives them, the type's own as the impl's value names them.
-    fn associated_value_type(
-        &self,
-        trait_ref: &TraitRef,
-        value: &AssociatedTypeValue,
-        ty: &Type,
-    ) -> Type {
-        let Some(trait_item) = self.index.user_trait(trait_ref.trait_id) else {
-            return ty.clone();
-        };
-        let Some(declaration) = self.associated_declaration_of(trait_ref, &value.id) else {
-            return ty.clone();
-        };
-        let own = ty.with_arguments(&|parameter| {
-            let position = declaration
-                .own_params
-                .iter()
-                .position(|declared| declared.id == *parameter)?;
-            value.own_params.get(position).map(GenericParam::argument)
-        });
-        substitute_trait_type(&own, trait_item, trait_ref)
-    }
-
-    /// The codec each use of a bound of the associated type `id` hands the record's member of it,
-    /// with the type it is of as `written` writes it and the parameter it is handed as.
-    fn associated_value_codecs(
-        &self,
-        id: &AssociatedTypeId,
-        written: &dyn Fn(&Type) -> Type,
-    ) -> Vec<(Type, String)> {
-        let AssociatedTypeId::User(symbol) = id else {
-            return Vec::new();
-        };
-        self.krate
-            .layouts_of(symbol.krate)
-            .map(|layouts| layouts.codecs(*symbol).to_vec())
-            .unwrap_or_default()
-            .iter()
-            .enumerate()
-            .map(|(index, ty)| (written(ty), Positional::RequiredCodec.name(index)))
-            .collect()
-    }
-
-    /// What makes the glue of `associated`, the type an impl gives an associated type generic
-    /// over parameters of its own, of the glue of each type it is given: undefined where the type
-    /// it is at them needs none.
-    fn family_glue_maker(&self, associated: &AssociatedTypeValue) -> JsExpression<'a> {
-        let own: Vec<&GenericParam> = associated
-            .own_params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .collect();
-        let names: Vec<String> = own
-            .iter()
-            .map(|_| self.names.borrow_mut().fresh("drop"))
-            .collect();
-        let before = self.parameter_glue.borrow().clone();
-        self.parameter_glue.borrow_mut().extend(
-            own.iter()
-                .zip(&names)
-                .map(|(param, name)| (Type::Parameter(param.id.clone()), name.clone())),
-        );
-        let glue = self.drop_function(&associated.ty);
-        *self.parameter_glue.borrow_mut() = before;
-        let params = own
-            .iter()
-            .zip(names)
-            .map(|(param, name)| JsParam {
-                name,
-                ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
-                optional: true,
-            })
-            .collect();
-        let type_params: Vec<String> = own
-            .iter()
-            .map(|param| self.generic_parameter(&param.id))
-            .collect();
-        let made = self.js.ty_union(vec![
-            self.value_glue_type(&associated.ty),
-            self.js.ty_undefined(),
-        ]);
-        self.js.typed_arrow_expr(
-            &type_params,
-            params,
-            Some(made),
-            glue.unwrap_or_else(|| self.js.undefined()),
-        )
-    }
-}
-
-/// Whether `proof`, of an impl, is at that impl's own parameters, its types and its constants:
-/// the impl itself as rustc selects it at its own generics.
-fn own_arguments(implementation: &Impl, proof: &Proof) -> bool {
-    let params = &implementation.generics.params;
-    let types = params
-        .iter()
-        .filter(|param| matches!(param.kind, GenericParamKind::Type));
-    let constants = params
-        .iter()
-        .filter(|param| matches!(param.kind, GenericParamKind::Const(_)));
-    types.clone().count() == proof.type_arguments.len()
-        && constants.clone().count() == proof.const_arguments.len()
-        && types.zip(&proof.type_arguments).all(
-            |(param, argument)| matches!(argument, Type::Parameter(held) if *held == param.id),
-        )
-        && constants.zip(&proof.const_arguments).all(|(param, argument)| {
-            matches!(argument, ConstArgument::Parameter(held) if *held == param.id)
-        })
 }

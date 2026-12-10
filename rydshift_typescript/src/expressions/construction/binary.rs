@@ -13,7 +13,7 @@ use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::javascript::{JavaScriptGlobal, MathMethod};
 use super::super::super::runtime::ordering::CmpRelation;
 use super::super::super::runtime::trait_records::TraitMethod;
-use super::unchecked::is_inline;
+use super::unchecked::{is_inline, is_inline_bitwise, is_inline_wrapping};
 use crate::decisions::Single;
 
 /// How an operator is dispatched: the proof of the trait that overloads it, where one does, and
@@ -22,6 +22,7 @@ use crate::decisions::Single;
 pub(crate) struct OperatorDispatch<'p> {
     pub proof: Option<&'p Proof>,
     pub caller: Option<CallerLocation>,
+    pub rhs_ty: Option<&'p Type>,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -34,7 +35,11 @@ impl<'a> TsCodegen<'_, 'a> {
         dispatch: OperatorDispatch<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let OperatorDispatch { proof, caller } = dispatch;
+        let OperatorDispatch {
+            proof,
+            caller,
+            rhs_ty,
+        } = dispatch;
         let js = &self.js;
         // A `NonZero` is the integer it holds, whose operators its own are.
         let operand_ty = match operand_ty {
@@ -199,6 +204,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                     FloatType::F64 => result,
                 }
+            }
+            (None, Type::Int(int)) if is_inline_bitwise(op, *int) => {
+                self.bitwise_binary(op, *int, left, right, span)
+            }
+            (None, Type::Int(int))
+                if self.decided().overflow == Overflow::Wrapping
+                    && is_inline_wrapping(op, *int, rhs_ty, self.program.integers) =>
+            {
+                self.wrapping_binary(op, *int, left, right, span)
             }
             (None, Type::Int(int))
                 if self.decided().overflow == Overflow::Unchecked

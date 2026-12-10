@@ -20,14 +20,10 @@ use rydshift_ir::{Crate, Module};
 
 use crate::decisions::IntegerHolding;
 
-/// Lowers every module of `krate`, its own and those it links, for a program that holds its
-/// integers as `holding`.
+/// Lowers every module of `krate` being generated for a program that holds its integers as
+/// `holding`. Linked crates are imported rather than emitted here, so their modules do not need
+/// expression lowering.
 pub(crate) fn lower(krate: &mut Crate, holding: IntegerHolding) -> Result<(), String> {
-    for linked in &mut krate.linked {
-        for module in linked.items.load_mut()? {
-            lower_module(module, holding);
-        }
-    }
     for module in &mut krate.modules {
         lower_module(module, holding);
     }

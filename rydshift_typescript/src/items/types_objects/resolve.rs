@@ -21,7 +21,26 @@ impl TsCodegen<'_, '_> {
 
     fn types_object_within(&self, bound: &TraitRef, depth: usize) -> Option<TypesObject> {
         let deeper = depth.checked_sub(1)?;
-        let bound = bound.map_types(|ty| self.concrete_projections(&self.known_projections(ty)));
+        let resolved = bound.map_types(|ty| self.concrete_projections(&self.known_projections(ty)));
+        if let Some(object) = self.types_object_resolved(&resolved, deeper) {
+            return Some(object);
+        }
+        // A projection whose known value expands to a generic type not in scope still names a
+        // nested pair of its inner bound before expansion.
+        if resolved != *bound
+            && let Some(declared) = self.declared_nesting(bound)
+            && let Type::Projection {
+                trait_ref: inner,
+                associated,
+            } = &bound.self_ty
+        {
+            let object = self.pair_object(inner, associated, &declared, deeper)?;
+            return self.navigated(&object, &declared, bound, deeper);
+        }
+        None
+    }
+
+    fn types_object_resolved(&self, bound: &TraitRef, deeper: usize) -> Option<TypesObject> {
         let key = self.projection_key(&bound.self_ty);
         let entry = self
             .types
@@ -31,22 +50,22 @@ impl TsCodegen<'_, '_> {
             .rev()
             .find(|entry| {
                 self.projection_key(&entry.self_ty) == key
-                    && self.within_closure(&entry.bound, &bound)
+                    && self.within_closure(&entry.bound, bound)
             })
             .cloned();
         if let Some(entry) = entry {
-            return self.navigated(&entry.object, &entry.bound, &bound, deeper);
+            return self.navigated(&entry.object, &entry.bound, bound, deeper);
         }
-        if let Some(declared) = self.declared_nesting(&bound)
+        if let Some(declared) = self.declared_nesting(bound)
             && let Type::Projection {
                 trait_ref: inner,
                 associated,
             } = &bound.self_ty
         {
             let object = self.pair_object(inner, associated, &declared, deeper)?;
-            return self.navigated(&object, &declared, &bound, deeper);
+            return self.navigated(&object, &declared, bound, deeper);
         }
-        self.concrete_types_object(&bound)
+        self.concrete_types_object(bound)
     }
 
     /// The object of the types of `declared`, a bound the trait of `inner` declares of its

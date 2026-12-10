@@ -2,7 +2,7 @@ import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
-import { indexRef } from "../lang/ref.ts";
+import { indexRef, indexRefUnchecked } from "../lang/ref.ts";
 import { hasElement } from "./element.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
@@ -86,7 +86,7 @@ export function indexMutUnchecked<T>(
   index: Integer,
 ): Ref<T> {
   const numeric = Number(index);
-  return values instanceof SliceMut ? indexRef(values.array, values.start + numeric) : indexRef(values, numeric);
+  return values instanceof SliceMut ? indexRefUnchecked(values.array, values.start + numeric) : indexRefUnchecked(values, numeric);
 }
 
 export function indexMut<T>(
@@ -96,7 +96,7 @@ export function indexMut<T>(
 ): Ref<T> {
   checked(values, index, at);
   const numeric = Number(index);
-  return values instanceof SliceMut ? indexRef(values.array, values.start + numeric) : indexRef(values, numeric);
+  return values instanceof SliceMut ? indexRefUnchecked(values.array, values.start + numeric) : indexRefUnchecked(values, numeric);
 }
 
 export function indexRange<T>(

@@ -172,9 +172,13 @@ fn ordered_implementations(module: &rydshift_ir::Module) -> (Vec<&Impl>, HashSet
             | Item::Trait(_) => None,
         })
         .collect();
+    let by_symbol: rustc_hash::FxHashMap<SymbolId, &Impl> = implementations
+        .iter()
+        .map(|implementation| (implementation.symbol, *implementation))
+        .collect();
     let mut walk = Walk::default();
     for implementation in &implementations {
-        visit_implementation(implementation, &implementations, &mut walk);
+        visit_implementation(implementation, &by_symbol, &mut walk);
     }
     (walk.ordered, walk.early)
 }
@@ -191,7 +195,7 @@ struct Walk<'ir> {
 
 fn visit_implementation<'ir>(
     implementation: &'ir Impl,
-    implementations: &[&'ir Impl],
+    by_symbol: &rustc_hash::FxHashMap<SymbolId, &'ir Impl>,
     walk: &mut Walk<'ir>,
 ) {
     if walk.complete.contains(&implementation.symbol) {
@@ -216,11 +220,8 @@ fn visit_implementation<'ir>(
         proof_dependencies(proof, &mut dependencies);
     }
     for dependency in dependencies {
-        if let Some(required) = implementations
-            .iter()
-            .find(|candidate| candidate.symbol == dependency)
-        {
-            visit_implementation(required, implementations, walk);
+        if let Some(required) = by_symbol.get(&dependency) {
+            visit_implementation(required, by_symbol, walk);
         }
     }
     walk.visiting.remove(&implementation.symbol);
@@ -230,12 +231,16 @@ fn visit_implementation<'ir>(
 }
 
 fn proof_dependencies(proof: &Proof, dependencies: &mut Vec<SymbolId>) {
-    proof_impls(proof, dependencies, &mut HashSet::new());
+    proof_impls(proof, dependencies, &mut rustc_hash::FxHashSet::default());
 }
 
 /// The impls `proof` selects past the proofs `met` holds the places of: a proof met again inside
 /// the proofs of other bounds is the same proof, whose impls are already there.
-fn proof_impls(proof: &Proof, dependencies: &mut Vec<SymbolId>, met: &mut HashSet<usize>) {
+fn proof_impls(
+    proof: &Proof,
+    dependencies: &mut Vec<SymbolId>,
+    met: &mut rustc_hash::FxHashSet<usize>,
+) {
     if !met.insert(proof.place()) {
         return;
     }

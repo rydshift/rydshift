@@ -23,11 +23,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
 
     /// Starts a function's names from the module's, with no locals bound.
     pub(super) fn start_function_names(&self) {
-        *self.names.borrow_mut() = self
+        let mut scope = self
             .naming
             .scopes
             .get(&self.module.id)
-            .cloned()
+            .map(|parent| crate::names::NameScope::child(std::rc::Rc::clone(parent)))
             .unwrap_or_default();
         // What the module imports is bound for the whole module from the first function that
         // names it, so no later function may bind its name to something else.
@@ -41,8 +41,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .chain(self.island_local.borrow().as_ref())
             .chain(self.linked_islands.borrow().values())
         {
-            self.names.borrow_mut().reserve(local);
+            scope.reserve(local);
         }
+        *self.names.borrow_mut() = scope;
     }
 
     /// Generates `body` as the code of `item`, whose translation decides what it does.

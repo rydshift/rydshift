@@ -1,7 +1,8 @@
 //! Properties of generated JavaScript expressions.
 
 use oxc_ast::ast::{
-    AssignmentTarget, Expression as JsExpression, LogicalOperator, Statement, UnaryOperator,
+    ArrayExpressionElement, AssignmentTarget, BinaryOperator, Expression as JsExpression,
+    LogicalOperator, ObjectPropertyKind, Statement, UnaryOperator,
 };
 use rydshift_ir::expression::Expression;
 use rydshift_ir::operator::LogicalOp;
@@ -102,7 +103,66 @@ pub(crate) fn is_inert(expression: &JsExpression<'_>) -> bool {
 /// function it is in.
 pub(crate) fn is_total(expression: &JsExpression<'_>) -> bool {
     match expression {
+        JsExpression::ArrowFunctionExpression(_) | JsExpression::FunctionExpression(_) => true,
         JsExpression::StaticMemberExpression(member) => is_total(&member.object),
+        JsExpression::ParenthesizedExpression(inner) => is_total(&inner.expression),
+        JsExpression::TSAsExpression(inner) => is_total(&inner.expression),
+        JsExpression::TSSatisfiesExpression(inner) => is_total(&inner.expression),
+        JsExpression::TSNonNullExpression(inner) => is_total(&inner.expression),
+        JsExpression::UnaryExpression(unary) => {
+            matches!(
+                unary.operator,
+                UnaryOperator::LogicalNot
+                    | UnaryOperator::BitwiseNot
+                    | UnaryOperator::UnaryPlus
+                    | UnaryOperator::UnaryNegation
+                    | UnaryOperator::Void
+                    | UnaryOperator::Typeof
+            ) && is_total(&unary.argument)
+        }
+        JsExpression::BinaryExpression(binary) => {
+            matches!(
+                binary.operator,
+                BinaryOperator::StrictEquality
+                    | BinaryOperator::StrictInequality
+                    | BinaryOperator::LessThan
+                    | BinaryOperator::LessEqualThan
+                    | BinaryOperator::GreaterThan
+                    | BinaryOperator::GreaterEqualThan
+                    | BinaryOperator::BitwiseAnd
+                    | BinaryOperator::BitwiseOR
+                    | BinaryOperator::BitwiseXOR
+                    | BinaryOperator::ShiftLeft
+                    | BinaryOperator::ShiftRight
+                    | BinaryOperator::ShiftRightZeroFill
+                    | BinaryOperator::Addition
+                    | BinaryOperator::Subtraction
+                    | BinaryOperator::Multiplication
+            ) && is_total(&binary.left)
+                && is_total(&binary.right)
+        }
+        JsExpression::LogicalExpression(logical) => {
+            is_total(&logical.left) && is_total(&logical.right)
+        }
+        JsExpression::ConditionalExpression(conditional) => {
+            is_total(&conditional.test)
+                && is_total(&conditional.consequent)
+                && is_total(&conditional.alternate)
+        }
+        JsExpression::ArrayExpression(array) => {
+            array.elements.iter().all(|element| match element {
+                ArrayExpressionElement::SpreadElement(_) | ArrayExpressionElement::Elision(_) => {
+                    false
+                }
+                other => other.as_expression().is_some_and(is_total),
+            })
+        }
+        JsExpression::ObjectExpression(object) => {
+            object.properties.iter().all(|property| match property {
+                ObjectPropertyKind::ObjectProperty(prop) => !prop.computed && is_total(&prop.value),
+                ObjectPropertyKind::SpreadProperty(_) => false,
+            })
+        }
         other => is_inert(other),
     }
 }
@@ -110,19 +170,28 @@ pub(crate) fn is_total(expression: &JsExpression<'_>) -> bool {
 /// Whether running a statement always completes, in the sense of `is_total`.
 pub(crate) fn is_total_statement(statement: &Statement<'_>) -> bool {
     match statement {
+        Statement::EmptyStatement(_) => true,
+        Statement::BlockStatement(block) => block.body.iter().all(is_total_statement),
         Statement::VariableDeclaration(declaration) => declaration
             .declarations
             .iter()
             .all(|declarator| declarator.init.as_ref().is_none_or(is_total)),
         Statement::ExpressionStatement(statement) => match &statement.expression {
             JsExpression::AssignmentExpression(assignment) => {
-                matches!(
-                    assignment.left,
-                    AssignmentTarget::AssignmentTargetIdentifier(_)
-                ) && is_total(&assignment.right)
+                let target_ok = match &assignment.left {
+                    AssignmentTarget::AssignmentTargetIdentifier(_) => true,
+                    AssignmentTarget::StaticMemberExpression(member) => is_total(&member.object),
+                    _ => false,
+                };
+                target_ok && is_total(&assignment.right)
             }
-            _ => false,
+            other => is_total(other),
         },
+        Statement::IfStatement(if_stmt) => {
+            is_total(&if_stmt.test)
+                && is_total_statement(&if_stmt.consequent)
+                && if_stmt.alternate.as_ref().is_none_or(is_total_statement)
+        }
         _ => false,
     }
 }

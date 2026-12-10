@@ -219,9 +219,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .filter_map(|param| {
                 let parameter = Type::Parameter(param.id.clone());
-                let recorded = own.bounds.iter().any(|bound| {
-                    bound.self_ty == parameter && self.bound_dictionary(0, bound).is_some()
-                });
+                let recorded = own
+                    .bounds
+                    .iter()
+                    .any(|bound| bound.self_ty == parameter && Self::has_bound_dictionary(bound));
                 if recorded {
                     return None;
                 }

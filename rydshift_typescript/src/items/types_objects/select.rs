@@ -1,8 +1,7 @@
 //! The impl a bound at types that name no parameter selects, as a record written out at a type
 //! names the types of its bounds.
 
-use std::collections::HashMap;
-
+use rustc_hash::FxHashMap;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Impl;
@@ -70,7 +69,7 @@ impl<'ir> TsCodegen<'ir, '_> {
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .map(|param| &param.id)
             .collect();
-        let mut fitted = HashMap::new();
+        let mut fitted = FxHashMap::default();
         fit(&implemented.self_ty, &bound.self_ty, &params, &mut fitted);
         for (pattern, given) in implemented.types().zip(bound.types()) {
             fit(pattern, given, &params, &mut fitted);
@@ -105,6 +104,9 @@ impl<'ir> TsCodegen<'ir, '_> {
     /// `ty` with each projection whose trait reference selects an impl replaced by what the impl
     /// gives it.
     fn selected_projections(&self, ty: &Type, depth: usize) -> Type {
+        if !ty.flags().has_projection() {
+            return ty.clone();
+        }
         ty.replaced(&|part| {
             let Type::Projection {
                 trait_ref,
@@ -113,7 +115,7 @@ impl<'ir> TsCodegen<'ir, '_> {
             else {
                 return None;
             };
-            if names_parameters(part) {
+            if names_parameters(part) || self.is_family(part) {
                 return None;
             }
             let deeper = depth.checked_sub(1)?;
@@ -131,9 +133,7 @@ impl<'ir> TsCodegen<'ir, '_> {
 }
 
 fn names_parameters(ty: &Type) -> bool {
-    let mut found = Vec::new();
-    ty.collect_parameters(&mut found);
-    !found.is_empty()
+    ty.mentions_parameters()
 }
 
 /// Binds each of `params` `pattern` holds to the type `given` holds in its place.
@@ -141,7 +141,7 @@ fn fit(
     pattern: &Type,
     given: &Type,
     params: &[&GenericParamId],
-    fitted: &mut HashMap<GenericParamId, Type>,
+    fitted: &mut FxHashMap<GenericParamId, Type>,
 ) {
     match (pattern, given) {
         (Type::Parameter(parameter), _) if params.contains(&parameter) => {
@@ -209,7 +209,7 @@ fn fit_all(
     patterns: &[Type],
     given: &[Type],
     params: &[&GenericParamId],
-    fitted: &mut HashMap<GenericParamId, Type>,
+    fitted: &mut FxHashMap<GenericParamId, Type>,
 ) {
     for (pattern, held) in patterns.iter().zip(given) {
         fit(pattern, held, params, fitted);

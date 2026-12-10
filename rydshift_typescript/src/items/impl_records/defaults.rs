@@ -2,6 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::generics::{
     GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
@@ -15,6 +16,7 @@ use crate::calls::records::members::runtime_bound;
 use crate::items::substitutions::{mentions_self, substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
+use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Each default method of the trait the impl does not write, as a member of its record that
@@ -182,10 +184,22 @@ impl<'a> TsCodegen<'_, 'a> {
             .params
             .iter()
             .enumerate()
-            .map(|(index, ty)| JsParam {
-                name: format!("arg{index}"),
-                ty: Some(self.compile_type(&at_impl(ty))),
-                optional: false,
+            .map(|(index, ty)| {
+                let concrete = at_impl(ty);
+                let compiled = self.compile_type(&concrete);
+                let param_ty = if super::value::object_reference(ty, &concrete, self.index) {
+                    self.js.ty_union(vec![
+                        compiled.clone_in(self.js.allocator()),
+                        self.runtime_type_with_arguments(RuntimeType::Ref, vec![compiled]),
+                    ])
+                } else {
+                    compiled
+                };
+                JsParam {
+                    name: format!("arg{index}"),
+                    ty: Some(param_ty),
+                    optional: false,
+                }
             })
             .collect();
         let mut arguments: Vec<_> = params

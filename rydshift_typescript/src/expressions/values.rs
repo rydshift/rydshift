@@ -157,6 +157,24 @@ impl<'a> TsCodegen<'_, 'a> {
         each: RepeatedValue,
         expression: &Expression,
     ) -> JsExpression<'a> {
+        if each == RepeatedValue::Copied
+            && bound_parts.is_empty()
+            && self.is_js_immutable(&value.ty)
+        {
+            let compiled = self.compile_expr(value);
+            let length = self
+                .array_length(length, expression.span)
+                .unwrap_or_else(|| self.js.number(0.0));
+            let array = self.js.call_typed(
+                self.js.ident(JavaScriptGlobal::Array.as_str()),
+                vec![self.compile_type(&value.ty)],
+                [length],
+            );
+            return self.js.call(
+                self.js.member(array, ArrayMember::Fill.as_str()),
+                [compiled],
+            );
+        }
         // What makes one element, with the statements it takes, which run for each.
         let (statements, element) = match each {
             RepeatedValue::Evaluated => {
@@ -235,8 +253,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let fields: Vec<&Expression> = fields.iter().collect();
-        let values = self.operands(&fields);
+        let field_refs: Vec<&Expression> = fields.iter().collect();
+        let values = self.operands(&field_refs);
         match constructor {
             StdConstructor::OptionNone => js.null(),
             StdConstructor::OptionSome => js.call(self.runtime(RuntimeValue::Some), values),

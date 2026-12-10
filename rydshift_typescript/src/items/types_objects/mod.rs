@@ -130,7 +130,11 @@ impl TsCodegen<'_, '_> {
             if !seen.insert(current.symbol) {
                 continue;
             }
-            if !current.associated_types.is_empty() {
+            if current
+                .associated_types
+                .iter()
+                .any(|associated| !associated.has_own_generics)
+            {
                 return true;
             }
             for supertrait in &current.supertraits {
@@ -246,8 +250,9 @@ impl TsCodegen<'_, '_> {
     /// Whether `projection` is one the object of the types of another holds, rather than one a
     /// parameter of its own stands for (`declared_nesting`).
     pub(crate) fn nested_projection(&self, projection: &Type) -> bool {
-        matches!(projection, Type::Projection { trait_ref, .. }
-            if self.declared_nesting(trait_ref).is_some())
+        !self.is_family(projection)
+            && matches!(projection, Type::Projection { trait_ref, .. }
+                if self.declared_nesting(trait_ref).is_some())
     }
 
     /// The nested pairs of `trait_item`: each associated type of it or of a supertrait of the

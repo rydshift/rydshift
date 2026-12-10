@@ -42,7 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .own_bounds
             .iter()
             .enumerate()
-            .filter(|(_, bound)| self.bound_dictionary(0, bound).is_some())
+            .filter(|(_, bound)| Self::has_bound_dictionary(bound))
             .map(|(place, _)| match own.get(place) {
                 Some(Some(proof)) => self.trait_record(proof, span),
                 Some(None) | None => {

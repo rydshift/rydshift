@@ -3,8 +3,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynField, DynMade};
@@ -38,6 +39,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut values = self.operands(&[base, index]);
         if let Some(position) = values.pop() {
             values.push(self.runtime_index(position, &index.ty));
+        }
+        if self.unchecked()
+            && matches!(index.ty.peel_references(), Type::Int(IntType::Usize))
+            && matches!(
+                base.ty.peel_references(),
+                Type::Array { .. } | Type::Std(StdType::Vec, _)
+            )
+            && values.len() == 2
+            && let (Some(position), Some(array)) = (values.pop(), values.pop())
+        {
+            return self.js.as_type(
+                self.js.index(array, position),
+                self.compile_type(&expression.ty),
+            );
         }
         // An index out of bounds panics where the index is.
         let method = if self.unchecked() {

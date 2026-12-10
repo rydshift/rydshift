@@ -8,6 +8,7 @@ use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::TsCodegen;
 use super::super::calls::instantiate::instantiate_type;
+use super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What `projection` is where `proof`, of its bound, is of an impl of the crate's: the value the
@@ -70,15 +71,23 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect::<Vec<_>>()
             .join("_");
         let name = self.lambda_reference(symbol, name);
-        let arguments = proof
+        let mut arguments: Vec<TSType<'a>> = proof
             .type_arguments
             .iter()
-            .cloned()
-            .chain(self.lambda_projections(value).iter().map(|projection| {
-                instantiate_type(projection, &implementation.generics, &proof.type_arguments)
-            }))
-            .map(|ty| self.compile_type(&ty))
+            .map(|ty| self.compile_type(ty))
             .collect();
+        for projection in self.lambda_projections(value) {
+            let instantiated =
+                instantiate_type(&projection, &implementation.generics, &proof.type_arguments);
+            let argument = if self.is_family(&projection) {
+                let key = self.projection_key(&instantiated);
+                self.family_argument(&key, &proof.nested)
+                    .unwrap_or_else(|| self.runtime_type(RuntimeType::TypeLambda))
+            } else {
+                self.compile_type(&instantiated)
+            };
+            arguments.push(argument);
+        }
         Some(self.js.ty_ref(&name, arguments))
     }
 }

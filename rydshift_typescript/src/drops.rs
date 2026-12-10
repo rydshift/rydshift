@@ -1,6 +1,7 @@
 //! Scoped drops and live flags.
 
 mod binders;
+mod fast_loops;
 mod glue;
 mod loops;
 mod names;
@@ -12,9 +13,8 @@ mod shapes;
 pub(super) mod temporaries;
 mod unwinding;
 
-use std::collections::HashSet;
-
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
+use rustc_hash::FxHashSet;
 use rydshift_ir::adt::Representation;
 use rydshift_ir::body::{LocalInitialization, Statement as IrStatement, UnsupportedMoveKind};
 use rydshift_ir::constructor::TaggedVariant;
@@ -41,7 +41,20 @@ pub(super) enum DropFlagState {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    fn drop_support(&self, ty: &Type, visiting: &mut HashSet<Type>) -> DropSupport {
+    fn drop_support(&self, ty: &Type, visiting: &mut FxHashSet<Type>) -> DropSupport {
+        match ty {
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Host(_) => return DropSupport::None,
+            Type::TraitObject(_) => return DropSupport::Plain,
+            _ => {}
+        }
         if !visiting.insert(ty.clone()) {
             return DropSupport::None;
         }
@@ -52,8 +65,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 let fields = match &adt.representation {
                     Representation::Fields(fields) => fields,
-                    // The island drops what it keeps, when generated code may hold any of it.
-                    // A value of a `Copy` type is let go of when nothing reaches it.
                     Representation::Opaque(opaque) => {
                         return match (&opaque.drop, &opaque.copy) {
                             (Some(_), None) => DropSupport::Plain,
@@ -61,21 +72,18 @@ impl<'a> TsCodegen<'_, 'a> {
                         };
                     }
                 };
-                fields
-                    .variants
-                    .iter()
-                    .flat_map(|variant| &variant.fields)
-                    .fold(
-                        if adt.destructor.is_some() {
-                            DropSupport::Plain
-                        } else {
-                            DropSupport::None
-                        },
-                        |support, field| {
-                            let field_ty = adt.field_type(&field.ty, arguments, constants);
-                            merge_support(support, self.drop_support(&field_ty, visiting))
-                        },
-                    )
+                if adt.destructor.is_some() {
+                    return DropSupport::Plain;
+                }
+                for variant in &fields.variants {
+                    for field in &variant.fields {
+                        let field_ty = adt.field_type(&field.ty, arguments, constants);
+                        if self.drop_support(&field_ty, visiting) == DropSupport::Plain {
+                            return DropSupport::Plain;
+                        }
+                    }
+                }
+                DropSupport::None
             }
             Type::Tuple(fields) => self.parts_support(fields, visiting),
             Type::Array { element, .. } | Type::Slice(element) => {
@@ -83,16 +91,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(std_type, arguments) => match std_drop(*std_type) {
                 StdDrop::Nothing => DropSupport::None,
-                StdDrop::Releases | StdDrop::Splices | StdDrop::Closes | StdDrop::Erased => {
-                    DropSupport::Plain
-                }
-                // What an iterator or a future owns is listed after the type it yields.
+                StdDrop::Releases
+                | StdDrop::Splices
+                | StdDrop::Closes
+                | StdDrop::Erased
+                | StdDrop::Shared
+                | StdDrop::Flushes(_) => DropSupport::Plain,
                 StdDrop::Iterator => {
                     self.parts_support(Type::owned_by_iterator(*std_type, arguments), visiting)
-                }
-                // A shared pointer counts down, and a buffered writer flushes, whatever it holds.
-                StdDrop::Shared | StdDrop::Flushes(_) => {
-                    merge_support(DropSupport::Plain, self.parts_support(arguments, visiting))
                 }
                 StdDrop::Boxed
                 | StdDrop::Field
@@ -115,18 +121,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.parts_support(arguments.get(..1).unwrap_or_default(), visiting)
                 }
             },
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            // The platform owns a host value: nothing here drops it.
-            | Type::Host(_) => DropSupport::None,
-            // Its glue is whatever this item was handed for it: as a parameter, or in the
-            // record of the bound that defines an associated type.
             Type::Parameter(_) | Type::Projection { .. } => {
                 let known = self.fixed_projection(ty);
                 match known {
@@ -135,28 +129,39 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => DropSupport::None,
                 }
             }
-            // A closure drops what it captured by move. What a `dyn Fn` owns is known only
-            // to the closure behind it, which the runtime keeps a drop for.
             Type::Function { captures, .. } => match captures {
                 Captures::None | Captures::Pointer => DropSupport::None,
                 Captures::Owned(owned) => self.parts_support(owned, visiting),
                 Captures::Unknown => DropSupport::Plain,
             },
-            // The concrete type is not known here: its glue, if any, is in the vtable.
-            Type::TraitObject(_) => DropSupport::Plain,
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Host(_)
+            | Type::TraitObject(_) => DropSupport::None,
         }
     }
 
     /// The support of a value that drops each of `parts`.
-    fn parts_support(&self, parts: &[Type], visiting: &mut HashSet<Type>) -> DropSupport {
-        parts.iter().fold(DropSupport::None, |support, part| {
-            merge_support(support, self.drop_support(part, visiting))
-        })
+    fn parts_support(&self, parts: &[Type], visiting: &mut FxHashSet<Type>) -> DropSupport {
+        if parts
+            .iter()
+            .any(|part| self.drop_support(part, visiting) == DropSupport::Plain)
+        {
+            DropSupport::Plain
+        } else {
+            DropSupport::None
+        }
     }
 
     pub(super) fn local_drop(&self, local: LocalId) -> Option<Statement<'a>> {
         let declared = self.body.get()?.local(local)?;
-        let support = self.drop_support(&declared.ty, &mut HashSet::new());
+        let support = self.drop_support(&declared.ty, &mut FxHashSet::default());
         if support == DropSupport::None {
             return None;
         }
@@ -184,7 +189,7 @@ impl<'a> TsCodegen<'_, 'a> {
         state: DropFlagState,
     ) -> Option<Statement<'a>> {
         let declared = self.body.get()?.local(local)?;
-        if self.drop_support(&declared.ty, &mut HashSet::new()) != DropSupport::Plain {
+        if self.drop_support(&declared.ty, &mut FxHashSet::default()) != DropSupport::Plain {
             return None;
         }
         let needs_flag = !declared.usage.moves.is_empty()
@@ -225,7 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(kind) = unsupported else {
             return false;
         };
-        if self.drop_support(&expression.ty, &mut HashSet::new()) == DropSupport::None {
+        if self.drop_support(&expression.ty, &mut FxHashSet::default()) == DropSupport::None {
             return false;
         }
         let detail = match kind {
@@ -332,13 +337,6 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             vec![self.cleanup(body, finalizer)]
         }
-    }
-}
-
-fn merge_support(left: DropSupport, right: DropSupport) -> DropSupport {
-    match (left, right) {
-        (DropSupport::Plain, _) | (_, DropSupport::Plain) => DropSupport::Plain,
-        (DropSupport::None, DropSupport::None) => DropSupport::None,
     }
 }
 

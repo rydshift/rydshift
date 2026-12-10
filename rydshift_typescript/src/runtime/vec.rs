@@ -23,6 +23,7 @@ pub enum VecMethod {
     IndexUnchecked,
     /// A reference to an element, on the author's word that it is there.
     IndexMutUnchecked,
+    Set,
     SetIndex,
     Iter,
     Pop,
@@ -146,6 +147,7 @@ impl VecMethod {
             Self::IndexMut => "indexMut",
             Self::IndexUnchecked => "indexUnchecked",
             Self::IndexMutUnchecked => "indexMutUnchecked",
+            Self::Set => "set",
             Self::SetIndex => "setIndex",
             Self::Iter => "iter",
             Self::Pop => "pop",

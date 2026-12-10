@@ -6,6 +6,8 @@
 //! every clone of the pointer shares. A struct of the crate whose last field is the trait object
 //! is such a wrapper: the struct is the value of the pair, its last field the trait object's.
 
+use std::borrow::Cow;
+
 use rydshift_ir::adt::{AdtKind, Representation};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
@@ -24,14 +26,14 @@ pub enum Wrapping {
 
 impl TsCodegen<'_, '_> {
     /// The type a pointer or wrapper holds, if `ty` is one.
-    fn wrapper_inner(&self, ty: &Type) -> Option<(Type, Wrapping)> {
+    fn wrapper_inner<'t>(&self, ty: &'t Type) -> Option<(Cow<'t, Type>, Wrapping)> {
         if let Type::Reference { pointee, .. } = ty {
-            return Some((pointee.as_ref().clone(), Wrapping::Transparent));
+            return Some((Cow::Borrowed(pointee.as_ref()), Wrapping::Transparent));
         }
         if let Type::Adt(..) = ty {
             return self
                 .unsized_field(ty)
-                .map(|field| (field, Wrapping::Runtime));
+                .map(|field| (Cow::Owned(field), Wrapping::Runtime));
         }
         let Type::Std(std_type, arguments) = ty else {
             return None;
@@ -59,7 +61,7 @@ impl TsCodegen<'_, '_> {
         } else {
             return None;
         };
-        Some((arguments.first()?.clone(), wrapping))
+        Some((Cow::Borrowed(arguments.first()?), wrapping))
     }
 
     /// The type of the last field of `ty`, a struct of the crate, where that is unsized: a trait
@@ -111,13 +113,19 @@ impl TsCodegen<'_, '_> {
     /// The trait object at the end of the pointers and wrappers of `ty`, if any, and whether a
     /// runtime wrapper is among them.
     pub fn dyn_tail(&self, ty: &Type) -> Option<(Type, Wrapping)> {
-        let mut current = ty.clone();
+        let mut current = Cow::Borrowed(ty);
         let mut wrapping = Wrapping::Transparent;
         loop {
-            if matches!(current, Type::TraitObject(_)) {
-                return Some((current, wrapping));
+            if matches!(*current, Type::TraitObject(_)) {
+                return Some((current.into_owned(), wrapping));
             }
-            let (inner, level) = self.wrapper_inner(&current)?;
+            let (inner, level) = match current {
+                Cow::Borrowed(borrowed) => self.wrapper_inner(borrowed)?,
+                Cow::Owned(owned) => {
+                    let (inner, level) = self.wrapper_inner(&owned)?;
+                    (Cow::Owned(inner.into_owned()), level)
+                }
+            };
             if level == Wrapping::Runtime {
                 wrapping = Wrapping::Runtime;
             }

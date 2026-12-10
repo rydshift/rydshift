@@ -130,6 +130,13 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return result;
         }
+        if let StdItem::Iter(function) = item
+            && !drops_glue
+            && call.caller.is_none()
+            && let Some(fused) = self.try_fused_iter_call(function, arguments, output)
+        {
+            return fused;
+        }
         let mut values = self.operands(arguments);
         let released = self.released_closures(item, arguments, output, &mut values);
         let receiver_ty = arguments

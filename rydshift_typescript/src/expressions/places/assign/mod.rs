@@ -3,17 +3,20 @@
 mod dropping;
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
+use rydshift_ir::adt::AdtKind;
+use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::{ReferenceField, std_field_member};
+use super::super::super::runtime::vec::VecMethod;
 use super::super::super::{TsCodegen, index_number};
-use super::super::properties::is_total;
+use super::super::properties::{is_constant, is_total};
 use crate::expressions::construction::binary::OperatorDispatch;
 use dropping::replaced_in_place;
 
@@ -102,6 +105,20 @@ impl<'a> TsCodegen<'_, 'a> {
             else {
                 return self.struct_field(self.compile_place(base), &base.ty, key, &place.ty);
             };
+            let is_struct = self
+                .index
+                .adt(*symbol)
+                .and_then(|adt| adt.fields())
+                .is_some_and(|fields| fields.kind == AdtKind::Struct);
+            if is_struct {
+                let key_expr = key.parse::<u32>().map_or_else(
+                    |_| self.js.string(key),
+                    |position| self.js.number(f64::from(position)),
+                );
+                return self
+                    .js
+                    .call(self.runtime(RuntimeValue::FieldRef), [holder, key_expr]);
+            }
             let base_name = self.spill_holder(holder, &base.ty);
             let replacement = self.temp("value");
             let getter = self
@@ -124,31 +141,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 .call(self.runtime(RuntimeValue::Ref), [getter, setter]);
         }
         if let ExpressionKind::TupleField { base, index } = &place.kind {
-            let base_name = self.spill("place", self.compile_place(base), &base.ty);
-            let replacement = self.temp("value");
-            let getter_index = self.js.number(index_number(*index));
-            let getter = self.js.arrow_expr(
-                Vec::new(),
-                self.js.index(self.js.ident(&base_name), getter_index),
+            return self.js.call(
+                self.runtime(RuntimeValue::FieldRef),
+                [
+                    self.compile_place(base),
+                    self.js.number(index_number(*index)),
+                ],
             );
-            let setter = self.js.arrow(
-                vec![JsParam {
-                    name: replacement.clone(),
-                    ty: Some(self.compile_type(&place.ty)),
-                    optional: false,
-                }],
-                None,
-                vec![self.js.expr_stmt(self.js.assign(
-                    self.js.target_index(
-                        self.js.ident(&base_name),
-                        self.js.number(index_number(*index)),
-                    ),
-                    self.js.ident(&replacement),
-                ))],
-            );
-            return self
-                .js
-                .call(self.runtime(RuntimeValue::Ref), [getter, setter]);
         }
         let name = if let ExpressionKind::Local(local) = place.kind {
             let Some(name) = self.local_name(local) else {
@@ -204,13 +203,14 @@ impl<'a> TsCodegen<'_, 'a> {
 
     pub(crate) fn assign(&self, target: &Expression, value: &Expression, span: SpanId) {
         let js = &self.js;
+        let value_ty = value.ty.clone();
         let compiled = self.compile_expr(value);
         let target = if let ExpressionKind::Copy { operand: inner, .. } = &target.kind {
             inner.as_ref()
         } else {
             target
         };
-        let value = self.evaluated_first(compiled, target, &value.ty);
+        let value = self.evaluated_first(compiled, target, &value_ty);
         if self.needs_drop(&target.ty) {
             self.assign_dropping(target, value, span);
             return;
@@ -226,11 +226,64 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         }
         if let Some(replaced) = replaced_in_place(target, self.index) {
+            let value = match self.try_assign_struct_fields(replaced.reference, &target.ty, value) {
+                Ok(()) => return,
+                Err(value) => value,
+            };
             let call = js.call(
                 self.runtime_member(RuntimeValue::Mem, replaced.method.as_str()),
                 [self.compile_expr(replaced.reference), value],
             );
             self.push(js.expr_stmt(call));
+            return;
+        }
+        if let ExpressionKind::Index {
+            base,
+            index,
+            proof: _,
+            mutable,
+            caller,
+        } = &target.kind
+            && !mutable.as_deref().is_some_and(|proof| {
+                matches!(
+                    proof.source,
+                    ProofSource::Local(_)
+                        | ProofSource::EnclosingBound { .. }
+                        | ProofSource::AssociatedTypeBound { .. }
+                )
+            })
+            && matches!(index.ty.peel_references(), Type::Int(IntType::Usize))
+            && matches!(
+                base.ty.peel_references(),
+                Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
+            )
+        {
+            let array = self.compile_place(base);
+            let position = self.runtime_index(self.compile_expr(index), &index.ty);
+            if self.unchecked() {
+                if matches!(
+                    base.ty.peel_references(),
+                    Type::Array { .. } | Type::Std(StdType::Vec, _)
+                ) {
+                    self.push(js.expr_stmt(js.assign(js.target_index(array, position), value)));
+                } else {
+                    self.push(js.expr_stmt(js.call(
+                        self.runtime_member(RuntimeValue::Vec, VecMethod::Set.as_str()),
+                        [array, position, value],
+                    )));
+                }
+            } else {
+                self.push(
+                    js.expr_stmt(
+                        js.call(
+                            self.runtime_member(RuntimeValue::Vec, VecMethod::SetIndex.as_str()),
+                            [array, position, value]
+                                .into_iter()
+                                .chain(self.handed_caller(*caller, span)),
+                        ),
+                    ),
+                );
+            }
             return;
         }
         if let Some(target) = self.assignment_target(target, span) {
@@ -247,13 +300,14 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) {
         let js = &self.js;
+        let value_ty = value.ty.clone();
         let compiled = self.compile_expr(value);
         let target = if let ExpressionKind::Copy { operand: inner, .. } = &target.kind {
             inner.as_ref()
         } else {
             target
         };
-        let value = self.evaluated_first(compiled, target, &value.ty);
+        let value = self.evaluated_first(compiled, target, &value_ty);
         if let Some((read, place)) = self.read_and_write(target, span) {
             let result = self.binary(
                 op,
@@ -263,6 +317,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 OperatorDispatch {
                     proof: None,
                     caller,
+                    rhs_ty: Some(&value_ty),
                 },
                 span,
             );
@@ -307,6 +362,51 @@ impl<'a> TsCodegen<'_, 'a> {
             caller,
         } = &target.kind
         {
+            if (self.unchecked() || !self.needs_drop(&target.ty))
+                && !mutable.as_deref().is_some_and(|proof| {
+                    matches!(
+                        proof.source,
+                        ProofSource::Local(_)
+                            | ProofSource::EnclosingBound { .. }
+                            | ProofSource::AssociatedTypeBound { .. }
+                    )
+                })
+                && matches!(index.ty.peel_references(), Type::Int(IntType::Usize))
+                && matches!(
+                    base.ty.peel_references(),
+                    Type::Array { .. } | Type::Std(StdType::Vec, _)
+                )
+            {
+                let held_array = self.held_base(self.compile_place(base), &base.ty);
+                let idx_expr = self.runtime_index(self.compile_expr(index), &index.ty);
+                let held_idx =
+                    if is_constant(&idx_expr) || matches!(&idx_expr, JsExpression::Identifier(_)) {
+                        None
+                    } else {
+                        let name = self.temp("idx");
+                        self.push(js.let_decl(&name, None, Some(idx_expr), true));
+                        Some(name)
+                    };
+                let idx_read = || match &held_idx {
+                    Some(name) => js.ident(name),
+                    None => self.runtime_index(self.compile_expr(index), &index.ty),
+                };
+                let read = if self.unchecked() {
+                    js.as_type(
+                        js.index(js.ident(&held_array), idx_read()),
+                        self.compile_type(&target.ty),
+                    )
+                } else {
+                    js.call(
+                        self.runtime_member(RuntimeValue::Vec, VecMethod::Index.as_str()),
+                        [js.ident(&held_array), idx_read()]
+                            .into_iter()
+                            .chain(self.handed_caller(*caller, target.span)),
+                    )
+                };
+                let write = js.target_index(js.ident(&held_array), idx_read());
+                return Some((read, write));
+            }
             let reference =
                 self.mutable_index_reference(mutable.as_deref(), base, index, *caller, target.span);
             let held = self.temp("index");

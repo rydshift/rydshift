@@ -67,6 +67,7 @@ impl JavaScriptGlobal {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum MathMethod {
     Fround,
+    Imul,
     Trunc,
 }
 
@@ -124,6 +125,7 @@ impl AdtField {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ArrayMember {
+    Fill,
     From,
     Length,
     Map,
@@ -133,6 +135,7 @@ pub enum ArrayMember {
 impl ArrayMember {
     pub const fn as_str(self) -> &'static str {
         match self {
+            Self::Fill => "fill",
             Self::From => "from",
             Self::Length => "length",
             Self::Map => "map",
@@ -179,6 +182,7 @@ impl MathMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Fround => "fround",
+            Self::Imul => "imul",
             Self::Trunc => "trunc",
         }
     }

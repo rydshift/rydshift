@@ -5,6 +5,7 @@
 use oxc_ast::ast::{BinaryOperator, Statement};
 
 use super::TsCodegen;
+use crate::expressions::properties::is_total_statement;
 use crate::runtime::RuntimeValue;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -17,6 +18,11 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Statement<'a> {
         let js = &self.js;
         let finalizer = self.continuing(finalizer);
+        if body.iter().all(is_total_statement) {
+            let mut combined = body;
+            combined.extend(finalizer);
+            return js.block(combined);
+        }
         let thrown = self.temp("thrown");
         let unwound = self.temp("unwound");
         let unwinding = js.call(

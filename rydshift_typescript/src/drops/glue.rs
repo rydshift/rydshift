@@ -5,7 +5,7 @@ mod constraints;
 mod mentions;
 mod standard;
 
-use std::collections::HashSet;
+use rustc_hash::FxHashSet;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::ConstArgument;
@@ -162,7 +162,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let glue = opaque_types(ty)
             .iter()
             .map(
-                |opaque| match self.drop_support(opaque, &mut HashSet::new()) {
+                |opaque| match self.drop_support(opaque, &mut FxHashSet::default()) {
                     DropSupport::Plain => self.glue_function(opaque),
                     DropSupport::None => None,
                 },
@@ -174,7 +174,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// A function that drops a value of `ty`, to be called by code that does not know the
     /// type. `None` when the type has no drop glue.
     pub(crate) fn drop_function(&self, ty: &Type) -> Option<JsExpression<'a>> {
-        match self.drop_support(ty, &mut HashSet::new()) {
+        match self.drop_support(ty, &mut FxHashSet::default()) {
             DropSupport::None => None,
             DropSupport::Plain => self.glue_function(ty),
         }
@@ -212,7 +212,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(name) = self.drop_glue_names.borrow().get(ty) {
             return Some(name.clone());
         }
-        if self.drop_support(ty, &mut HashSet::new()) != DropSupport::Plain {
+        if self.drop_support(ty, &mut FxHashSet::default()) != DropSupport::Plain {
             return None;
         }
         let index = self.next_drop_glue.get();

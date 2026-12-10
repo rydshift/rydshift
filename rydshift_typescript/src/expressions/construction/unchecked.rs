@@ -4,7 +4,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::IntType;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
@@ -131,6 +131,48 @@ pub(super) fn is_inline(op: BinaryOp, int: IntType, holding: IntegerHolding) -> 
     inline(op, int, holding).is_some()
 }
 
+/// Whether `op` is a non-panicking bitwise operation (`&`, `|`, `^`) on a 8/16/32-bit JS number.
+pub(super) const fn is_inline_bitwise(op: BinaryOp, int: IntType) -> bool {
+    matches!(op, BinaryOp::BitAnd | BinaryOp::BitOr | BinaryOp::BitXor)
+        && matches!(
+            int,
+            IntType::I8 | IntType::I16 | IntType::I32 | IntType::U8 | IntType::U16 | IntType::U32
+        )
+}
+
+/// Whether `rhs_ty` is guaranteed to be held as a JS `number` (never `bigint` or hybrid).
+const fn rhs_is_js_number(rhs_ty: Option<&Type>, holding: IntegerHolding) -> bool {
+    let Some(Type::Int(rhs_int)) = rhs_ty else {
+        return false;
+    };
+    if matches!(holding, IntegerHolding::Exact)
+        && matches!(rhs_int, IntType::Isize | IntType::Usize)
+    {
+        return false;
+    }
+    !held_as_bigint(*rhs_int, holding)
+}
+
+/// Whether `op` of `int` can be written inline with exact wrapping semantics on JS `number`s.
+pub(super) const fn is_inline_wrapping(
+    op: BinaryOp,
+    int: IntType,
+    rhs_ty: Option<&Type>,
+    holding: IntegerHolding,
+) -> bool {
+    if !matches!(
+        int,
+        IntType::I8 | IntType::I16 | IntType::I32 | IntType::U8 | IntType::U16 | IntType::U32
+    ) {
+        return false;
+    }
+    match op {
+        BinaryOp::Add | BinaryOp::Sub | BinaryOp::Mul => true,
+        BinaryOp::Shl | BinaryOp::Shr => rhs_is_js_number(rhs_ty, holding),
+        _ => false,
+    }
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// `method` of `int` under `unchecked`, where `int` is 64 or 128 bits the program holds as a
     /// number: computed by the runtime on the bigints it holds them as, its first `widened`
@@ -201,6 +243,145 @@ impl<'a> TsCodegen<'_, 'a> {
                 BinaryOperator::ShiftRightZeroFill,
                 js.number(0.0),
             ),
+        }
+    }
+
+    /// Non-panicking bitwise `&`, `|`, `^` on 8/16/32-bit integers under any overflow mode.
+    pub(super) fn bitwise_binary(
+        &self,
+        op: BinaryOp,
+        int: IntType,
+        left: JsExpression<'a>,
+        right: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let operator = match op {
+            BinaryOp::BitAnd => BinaryOperator::BitwiseAnd,
+            BinaryOp::BitOr => BinaryOperator::BitwiseOR,
+            BinaryOp::BitXor => BinaryOperator::BitwiseXOR,
+            _ => {
+                return self.rejected(
+                    span,
+                    "rydshift: an integer operator written inline that is not",
+                );
+            }
+        };
+        let raw = js.binary(left, operator, right);
+        if int == IntType::U32 {
+            js.binary(raw, BinaryOperator::ShiftRightZeroFill, js.number(0.0))
+        } else {
+            raw
+        }
+    }
+
+    /// Wrapping `+`, `-`, `*`, `<<`, `>>` on 8/16/32-bit integers with exact Rust wraparound.
+    pub(super) fn wrapping_binary(
+        &self,
+        op: BinaryOp,
+        int: IntType,
+        left: JsExpression<'a>,
+        right: JsExpression<'a>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        match op {
+            BinaryOp::Add => {
+                self.wrap_narrow(int, js.binary(left, BinaryOperator::Addition, right))
+            }
+            BinaryOp::Sub => {
+                self.wrap_narrow(int, js.binary(left, BinaryOperator::Subtraction, right))
+            }
+            BinaryOp::Mul => match int {
+                IntType::I32 => js.call(
+                    js.member(
+                        js.ident(JavaScriptGlobal::Math.as_str()),
+                        MathMethod::Imul.as_str(),
+                    ),
+                    [left, right],
+                ),
+                IntType::U32 => {
+                    let product = js.call(
+                        js.member(
+                            js.ident(JavaScriptGlobal::Math.as_str()),
+                            MathMethod::Imul.as_str(),
+                        ),
+                        [left, right],
+                    );
+                    js.binary(product, BinaryOperator::ShiftRightZeroFill, js.number(0.0))
+                }
+                _ => self.wrap_narrow(int, js.binary(left, BinaryOperator::Multiplication, right)),
+            },
+            BinaryOp::Shl => match int {
+                IntType::I32 => js.binary(left, BinaryOperator::ShiftLeft, right),
+                IntType::U32 => js.binary(
+                    js.binary(left, BinaryOperator::ShiftLeft, right),
+                    BinaryOperator::ShiftRightZeroFill,
+                    js.number(0.0),
+                ),
+                IntType::I8 | IntType::U8 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(7.0));
+                    self.wrap_narrow(int, js.binary(left, BinaryOperator::ShiftLeft, shift))
+                }
+                IntType::I16 | IntType::U16 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(15.0));
+                    self.wrap_narrow(int, js.binary(left, BinaryOperator::ShiftLeft, shift))
+                }
+                _ => self.rejected(
+                    span,
+                    "rydshift: an integer operator written inline that is not",
+                ),
+            },
+            BinaryOp::Shr => match int {
+                IntType::I32 => js.binary(left, BinaryOperator::ShiftRight, right),
+                IntType::U32 => js.binary(left, BinaryOperator::ShiftRightZeroFill, right),
+                IntType::I8 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(7.0));
+                    js.binary(left, BinaryOperator::ShiftRight, shift)
+                }
+                IntType::U8 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(7.0));
+                    js.binary(left, BinaryOperator::ShiftRightZeroFill, shift)
+                }
+                IntType::I16 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(15.0));
+                    js.binary(left, BinaryOperator::ShiftRight, shift)
+                }
+                IntType::U16 => {
+                    let shift = js.binary(right, BinaryOperator::BitwiseAnd, js.number(15.0));
+                    js.binary(left, BinaryOperator::ShiftRightZeroFill, shift)
+                }
+                _ => self.rejected(
+                    span,
+                    "rydshift: an integer operator written inline that is not",
+                ),
+            },
+            _ => self.rejected(
+                span,
+                "rydshift: an integer operator written inline that is not",
+            ),
+        }
+    }
+
+    /// Truncates/sign-extends an exact integer value to `int`'s wrapping range.
+    pub(super) fn wrap_narrow(&self, int: IntType, value: JsExpression<'a>) -> JsExpression<'a> {
+        let js = &self.js;
+        match int {
+            IntType::I32 => js.binary(value, BinaryOperator::BitwiseOR, js.number(0.0)),
+            IntType::U32 => js.binary(value, BinaryOperator::ShiftRightZeroFill, js.number(0.0)),
+            IntType::I8 => js.binary(
+                js.binary(value, BinaryOperator::ShiftLeft, js.number(24.0)),
+                BinaryOperator::ShiftRight,
+                js.number(24.0),
+            ),
+            IntType::U8 => js.binary(value, BinaryOperator::BitwiseAnd, js.number(255.0)),
+            IntType::I16 => js.binary(
+                js.binary(value, BinaryOperator::ShiftLeft, js.number(16.0)),
+                BinaryOperator::ShiftRight,
+                js.number(16.0),
+            ),
+            IntType::U16 => js.binary(value, BinaryOperator::BitwiseAnd, js.number(65535.0)),
+            _ => value,
         }
     }
 }

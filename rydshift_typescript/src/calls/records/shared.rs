@@ -123,7 +123,5 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 fn names_no_parameter(ty: &Type) -> bool {
-    let mut named = Vec::new();
-    ty.collect_parameters(&mut named);
-    named.is_empty()
+    !ty.mentions_parameters()
 }

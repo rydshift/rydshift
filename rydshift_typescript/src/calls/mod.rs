@@ -12,6 +12,7 @@ pub(crate) mod crossing;
 mod deque_members;
 mod errors;
 mod flatten;
+mod fusion;
 pub(crate) mod handed_glue;
 mod hashers;
 pub(crate) mod instantiate;

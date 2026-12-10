@@ -75,6 +75,40 @@ impl<'a> Js<'a> {
         Statement::new_for_of_statement(SPAN, false, left, iterable, self.block(body), self)
     }
 
+    /// `for (let name = init; test; update) body`.
+    pub fn for_stmt(
+        &self,
+        name: &str,
+        init: Expression<'a>,
+        test: Expression<'a>,
+        update: Expression<'a>,
+        body: Vec<Statement<'a>>,
+    ) -> Statement<'a> {
+        let declarator = VariableDeclarator::new(
+            SPAN,
+            BindingPattern::new_binding_identifier(SPAN, self.ident_str(name), self),
+            None,
+            Some(init),
+            false,
+            self,
+        );
+        let init = oxc_ast::ast::ForStatementInit::new_variable_declaration(
+            SPAN,
+            VariableDeclarationKind::Let,
+            self.vec([declarator]),
+            false,
+            self,
+        );
+        Statement::new_for_statement(
+            SPAN,
+            Some(init),
+            Some(test),
+            Some(update),
+            self.block(body),
+            self,
+        )
+    }
+
     /// `try { body } catch (param) { handler }`.
     pub fn try_catch(
         &self,

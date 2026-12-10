@@ -136,6 +136,69 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
+    pub(super) fn compile_inline_if(
+        &self,
+        condition: &Expression,
+        then: &Expression,
+        otherwise: &Expression,
+        ty: &Type,
+    ) -> JsExpression<'a> {
+        let test = self.compile_expr(condition);
+        let mut then_value = None;
+        let then_statements = self.collect(|| then_value = Some(self.compile_expr(then)));
+        let mut else_value = None;
+        let else_statements = self.collect(|| else_value = Some(self.compile_expr(otherwise)));
+        match (then_value, else_value) {
+            (Some(then_value), Some(else_value))
+                if then_statements.is_empty() && else_statements.is_empty() =>
+            {
+                self.js.conditional(test, then_value, else_value)
+            }
+            (Some(then_value), Some(else_value)) => {
+                let condition = self.spill("c", test, &Type::Bool);
+                self.if_compiled_through_temporary(
+                    &condition,
+                    (then_statements, then_value, &then.ty),
+                    (else_statements, else_value, &otherwise.ty),
+                    ty,
+                )
+            }
+            _ => {
+                let condition = self.spill("c", test, &Type::Bool);
+                self.if_through_temporary(&condition, then, otherwise, ty)
+            }
+        }
+    }
+
+    pub(super) fn if_compiled_through_temporary(
+        &self,
+        condition: &str,
+        (mut then_body, then_value, then_ty): (
+            Vec<oxc_ast::ast::Statement<'a>>,
+            JsExpression<'a>,
+            &Type,
+        ),
+        (mut else_body, else_value, else_ty): (
+            Vec<oxc_ast::ast::Statement<'a>>,
+            JsExpression<'a>,
+            &Type,
+        ),
+        ty: &Type,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let name = self.temp("v");
+        self.push(js.let_decl(&name, Some(self.compile_type(ty)), None, false));
+        let dest = Dest::Assign(name.clone());
+        if *then_ty != Type::Never {
+            then_body.extend(self.collect(|| self.deliver(&dest, then_value, then_ty)));
+        }
+        if *else_ty != Type::Never {
+            else_body.extend(self.collect(|| self.deliver(&dest, else_value, else_ty)));
+        }
+        self.push(js.if_stmt(js.ident(condition), then_body, Some(else_body)));
+        js.ident(&name)
+    }
+
     pub(super) fn if_through_temporary(
         &self,
         condition: &str,
@@ -164,6 +227,24 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         match (op, ty) {
             (UnaryOp::Not, Type::Bool) => js.not(operand),
+            (UnaryOp::Not, Type::Int(int))
+                if matches!(
+                    int,
+                    IntType::I8
+                        | IntType::I16
+                        | IntType::I32
+                        | IntType::U8
+                        | IntType::U16
+                        | IntType::U32
+                ) =>
+            {
+                let inverted = js.unary(UnaryOperator::BitwiseNot, operand);
+                match int {
+                    IntType::I8 | IntType::I16 | IntType::I32 => inverted,
+                    IntType::U8 | IntType::U16 | IntType::U32 => self.wrap_narrow(*int, inverted),
+                    _ => inverted,
+                }
+            }
             (UnaryOp::Not, Type::Int(int)) if self.decided().overflow == Overflow::Unchecked => {
                 match self.rounded_wide(*int, IntMethod::Not, vec![operand], 1) {
                     Ok(rounded) => rounded,
@@ -177,6 +258,20 @@ impl<'a> TsCodegen<'_, 'a> {
             (UnaryOp::Neg, Type::Int(int)) => {
                 let method = match self.decided().overflow {
                     Overflow::Checked => IntMethod::Neg,
+                    Overflow::Wrapping
+                        if matches!(
+                            int,
+                            IntType::I8
+                                | IntType::I16
+                                | IntType::I32
+                                | IntType::U8
+                                | IntType::U16
+                                | IntType::U32
+                        ) =>
+                    {
+                        return self
+                            .wrap_narrow(*int, js.unary(UnaryOperator::UnaryNegation, operand));
+                    }
                     Overflow::Wrapping => IntMethod::WrappingNeg,
                     Overflow::Unchecked => return js.unary(UnaryOperator::UnaryNegation, operand),
                 };

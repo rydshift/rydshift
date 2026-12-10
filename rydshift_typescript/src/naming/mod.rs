@@ -1,6 +1,7 @@
 //! Output names allocated for crate items, members, and fields.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::rc::Rc;
 
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::expression::Expression;
@@ -142,7 +143,7 @@ impl InherentMemberName {
 pub(super) struct Naming {
     pub(super) symbols: HashMap<SymbolId, ItemName>,
     pub(super) fields: HashMap<(SymbolId, usize, usize), String>,
-    pub(super) scopes: HashMap<ModuleId, NameScope>,
+    pub(super) scopes: HashMap<ModuleId, Rc<NameScope>>,
     pub(super) exports: BTreeSet<SymbolId>,
     /// The runtime exports a module binds under another name, because an item of its own has
     /// the export's name.
@@ -178,7 +179,8 @@ impl Naming {
         };
         let runtime = runtime_names();
         for module in modules.iter().copied() {
-            let scope = naming.scopes.entry(module.id).or_default();
+            let mut scope = NameScope::default();
+            let scope = &mut scope;
             for item in &module.items {
                 // A type, a trait and a constant, a generic one too, keep the name Rust gives
                 // them; a function takes the case of a value.
@@ -330,6 +332,9 @@ impl Naming {
                     naming.impl_types.insert(implementation.symbol, types);
                 }
             }
+            naming
+                .scopes
+                .insert(module.id, Rc::new(std::mem::take(scope)));
         }
         naming.name_members(krate, modules);
         naming.name_cross_module_exports(krate, modules);
@@ -467,11 +472,11 @@ impl TsCodegen<'_, '_> {
         if let Some(name) = self.renamed_parameters.borrow().get(id) {
             return name.clone();
         }
-        generic_parameter(id, self.naming.scopes.get(&self.module.id))
+        generic_parameter(id, self.naming.scopes.get(&self.module.id).map(Rc::as_ref))
     }
 
     /// The name of the const parameter `id` in the module being written.
     pub(crate) fn const_parameter(&self, id: &GenericParamId) -> String {
-        const_parameter(id, self.naming.scopes.get(&self.module.id))
+        const_parameter(id, self.naming.scopes.get(&self.module.id).map(Rc::as_ref))
     }
 }

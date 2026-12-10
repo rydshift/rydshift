@@ -86,17 +86,45 @@ export function indexRef<T>(array: T[], index: number): Ref<T> {
 	return new IndexRef(array, index);
 }
 
+export function indexRefUnchecked<T>(array: T[], index: number): Ref<T> {
+	return new IndexRef(array, index);
+}
+
 export function cell<T>(value: T): Ref<T> {
 	return new CellRef(value);
 }
 
 export function assignInPlace<T extends object>(target: T, source: T): undefined {
 	if (target === source) return;
+	const targetRecord = target as Record<PropertyKey, unknown>;
+	const sourceRecord = source as Record<PropertyKey, unknown>;
 	for (const key of Reflect.ownKeys(target)) {
-		if (!Reflect.deleteProperty(target, key) && key !== "length") throw new Error(`cannot delete property ${String(key)} during in-place assignment`);
+		if (!Object.prototype.hasOwnProperty.call(source, key)) {
+			if (!Reflect.deleteProperty(target, key) && key !== "length") {
+				throw new Error(`cannot delete property ${String(key)} during in-place assignment`);
+			}
+		}
 	}
 	for (const key of Reflect.ownKeys(source)) {
 		const descriptor = Reflect.getOwnPropertyDescriptor(source, key);
-		if (descriptor !== undefined && !Reflect.defineProperty(target, key, descriptor)) throw new Error(`cannot define property ${String(key)} during in-place assignment`);
+		if (descriptor === undefined) continue;
+		if (
+			"value" in descriptor &&
+			descriptor.writable &&
+			descriptor.enumerable &&
+			descriptor.configurable
+		) {
+			const existing = Reflect.getOwnPropertyDescriptor(target, key);
+			if (
+				existing === undefined ||
+				("value" in existing && existing.writable && existing.enumerable && existing.configurable)
+			) {
+				targetRecord[key] = sourceRecord[key];
+				continue;
+			}
+		}
+		if (!Reflect.defineProperty(target, key, descriptor)) {
+			throw new Error(`cannot define property ${String(key)} during in-place assignment`);
+		}
 	}
 }

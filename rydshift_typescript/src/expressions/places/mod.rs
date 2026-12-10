@@ -75,26 +75,32 @@ impl<'a> TsCodegen<'_, 'a> {
                         Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
                     )
                 {
-                    let operands = [
-                        self.compile_place(base),
-                        self.runtime_index(self.compile_expr(index), &index.ty),
-                    ];
+                    let array = self.compile_place(base);
+                    let position = self.runtime_index(self.compile_expr(index), &index.ty);
                     if self.unchecked() {
+                        if matches!(
+                            base.ty.peel_references(),
+                            Type::Array { .. } | Type::Std(StdType::Vec, _)
+                        ) {
+                            return self.js.as_type(
+                                self.js.index(array, position),
+                                self.compile_type(&place.ty),
+                            );
+                        }
                         return self.js.call(
                             self.runtime_member(
                                 RuntimeValue::Vec,
                                 VecMethod::IndexUnchecked.as_str(),
                             ),
-                            operands,
+                            [array, position],
                         );
                     }
-                    let reference = self.js.call(
-                        self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMut.as_str()),
-                        operands
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Vec, VecMethod::Index.as_str()),
+                        [array, position]
                             .into_iter()
                             .chain(self.handed_caller(*caller, place.span)),
-                    );
-                    self.js.member(reference, ReferenceField::Value.as_str())
+                    )
                 } else {
                     self.js.index(
                         self.compile_place(base),

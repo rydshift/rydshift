@@ -134,9 +134,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => self.rejected(span, "rydshift: copied enum is incomplete"),
                 }
             }
-            Type::Array { element, length: _ } if self.identity_clone(element) => self
-                .js
-                .call(self.js.member(value, ArrayMember::Slice.as_str()), []),
+            Type::Array { element, .. }
+                if bound_parts.is_empty() && self.is_js_immutable(element) =>
+            {
+                self.js
+                    .call(self.js.member(value, ArrayMember::Slice.as_str()), [])
+            }
             Type::Array { element, .. } => {
                 let parameter = self.temp("element");
                 let mut copied = None;
@@ -161,6 +164,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         statements,
                     )],
                 )
+            }
+            Type::Tuple(fields)
+                if fields.len() <= 4 && fields.iter().all(|field| self.is_js_immutable(field)) =>
+            {
+                self.copy_small_tuple(value, fields.len(), ty)
             }
             Type::Tuple(fields) if fields.iter().all(|field| self.identity_clone(field)) => {
                 self.js.call(

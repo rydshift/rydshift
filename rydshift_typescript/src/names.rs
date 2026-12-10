@@ -4,97 +4,97 @@
 //! compiler makes up by position (`dictionary0`, `argument1`) needs no scope: a scope hands
 //! that shape to nothing else.
 
-use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 use convert_case::{Case, Casing};
+use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Words that cannot be bound as identifiers in a TS module, the globals generated code relies
 /// on, which a binding must not shadow, and `then`, which a module must not export: a namespace
 /// that has it is a thenable, which `await import(..)` calls and never sees settle.
-const RESERVED: &[&str] = &[
-    "then",
-    "arguments",
-    "await",
-    "break",
-    "case",
-    "catch",
-    "class",
-    "const",
-    "continue",
-    "debugger",
-    "default",
-    "delete",
-    "do",
-    "else",
-    "enum",
-    "eval",
-    "export",
-    "extends",
-    "false",
-    "finally",
-    "for",
-    "function",
-    "if",
-    "implements",
-    "import",
-    "in",
-    "instanceof",
-    "interface",
-    "let",
-    "new",
-    "null",
-    "package",
-    "private",
-    "protected",
-    "public",
-    "return",
-    "static",
-    "super",
-    "switch",
-    "this",
-    "throw",
-    "true",
-    "try",
-    "typeof",
-    "var",
-    "void",
-    "while",
-    "with",
-    "yield",
-    "undefined",
-    "NaN",
-    "Infinity",
-    "globalThis",
-    "Object",
-    "Array",
-    "Number",
-    "BigInt",
-    "String",
-    "Boolean",
-    "Symbol",
-    "Math",
-    "Error",
-    "Map",
-    "Set",
-    "JSON",
-    "Promise",
-    "Reflect",
-    "Iterator",
-    "URL",
-    "Worker",
-    "any",
-    "unknown",
-    "never",
-    "object",
-    "number",
-    "string",
-    "boolean",
-    "bigint",
-    "symbol",
-];
-
 pub fn is_reserved(name: &str) -> bool {
-    RESERVED.contains(&name)
+    matches!(
+        name,
+        "then"
+            | "arguments"
+            | "await"
+            | "break"
+            | "case"
+            | "catch"
+            | "class"
+            | "const"
+            | "continue"
+            | "debugger"
+            | "default"
+            | "delete"
+            | "do"
+            | "else"
+            | "enum"
+            | "eval"
+            | "export"
+            | "extends"
+            | "false"
+            | "finally"
+            | "for"
+            | "function"
+            | "if"
+            | "implements"
+            | "import"
+            | "in"
+            | "instanceof"
+            | "interface"
+            | "let"
+            | "new"
+            | "null"
+            | "package"
+            | "private"
+            | "protected"
+            | "public"
+            | "return"
+            | "static"
+            | "super"
+            | "switch"
+            | "this"
+            | "throw"
+            | "true"
+            | "try"
+            | "typeof"
+            | "var"
+            | "void"
+            | "while"
+            | "with"
+            | "yield"
+            | "undefined"
+            | "NaN"
+            | "Infinity"
+            | "globalThis"
+            | "Object"
+            | "Array"
+            | "Number"
+            | "BigInt"
+            | "String"
+            | "Boolean"
+            | "Symbol"
+            | "Math"
+            | "Error"
+            | "Map"
+            | "Set"
+            | "JSON"
+            | "Promise"
+            | "Reflect"
+            | "Iterator"
+            | "URL"
+            | "Worker"
+            | "any"
+            | "unknown"
+            | "never"
+            | "object"
+            | "number"
+            | "string"
+            | "boolean"
+            | "bigint"
+            | "symbol"
+    )
 }
 
 /// What the compiler names by position: the kind of thing and its index among its kind.
@@ -185,10 +185,22 @@ impl Positional {
 
 /// Whether `name` has the shape of a positional name: one of the prefixes and then digits.
 pub fn is_positional(name: &str) -> bool {
+    if !name.as_bytes().last().is_some_and(u8::is_ascii_digit) {
+        return false;
+    }
     Positional::ALL.iter().any(|kind| {
         name.strip_prefix(kind.prefix()).is_some_and(|digits| {
             !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
         })
+    })
+}
+
+/// Whether appending digits to `base` would produce a positional name (zero-allocation equivalent
+/// of `is_positional(&format!("{base}0"))`).
+fn is_positional_prefix(base: &str) -> bool {
+    Positional::ALL.iter().any(|kind| {
+        base.strip_prefix(kind.prefix())
+            .is_some_and(|rest| rest.bytes().all(|byte| byte.is_ascii_digit()))
     })
 }
 
@@ -208,16 +220,35 @@ pub fn value_case(rust_name: &str) -> String {
     format!("{prefix}{}", trimmed.to_case(Case::Camel))
 }
 
-/// A set of names already bound in one scope, handing out fresh names on request.
+/// A set of names already bound in one scope, handing out fresh names on request. Supports an
+/// immutable `parent` layer so function scopes share the module/runtime names without cloning them.
 #[derive(Default, Clone)]
 pub struct NameScope {
-    used: HashSet<String>,
+    parent: Option<Rc<NameScope>>,
+    used: FxHashSet<String>,
     /// For each name numbered, the number its next holder tries first: every number below it is
     /// taken, as no name is ever freed, so a run of temporaries does not search from two again.
-    next: HashMap<String, usize>,
+    next: FxHashMap<String, usize>,
 }
 
 impl NameScope {
+    /// Creates an empty child scope layered over `parent` in O(1).
+    pub fn child(parent: Rc<NameScope>) -> Self {
+        Self {
+            parent: Some(parent),
+            used: FxHashSet::default(),
+            next: FxHashMap::default(),
+        }
+    }
+
+    fn next_counter(&self, base: &str) -> Option<usize> {
+        self.next.get(base).copied().or_else(|| {
+            self.parent
+                .as_ref()
+                .and_then(|parent| parent.next_counter(base))
+        })
+    }
+
     /// Binds `wanted` or the first free `wantedN`, and returns the bound name. A word the
     /// language keeps, and a name of the shape the compiler keeps, take an underscore first.
     pub fn fresh(&mut self, wanted: &str) -> String {
@@ -226,24 +257,25 @@ impl NameScope {
         } else {
             wanted.to_string()
         };
-        if self.used.insert(base.clone()) {
+        if !self.contains(&base) {
+            self.used.insert(base.clone());
             return base;
         }
         // A number is set off from a name that ends in one, and from a name that would take
         // the compiler's shape with any number after it.
-        let separator = if base.ends_with(|last: char| last.is_ascii_digit())
-            || is_positional(&format!("{base}0"))
-        {
-            "_"
-        } else {
-            ""
-        };
-        let mut counter = self.next.get(&base).copied().unwrap_or(2);
+        let separator =
+            if base.ends_with(|last: char| last.is_ascii_digit()) || is_positional_prefix(&base) {
+                "_"
+            } else {
+                ""
+            };
+        let mut counter = self.next_counter(&base).unwrap_or(2);
         loop {
             let candidate = format!("{base}{separator}{counter}");
             // The names taken are finitely many, so going round finds a free one.
             let following = counter.wrapping_add(1);
-            if self.used.insert(candidate.clone()) {
+            if !self.contains(&candidate) {
+                self.used.insert(candidate.clone());
                 self.next.insert(base, following);
                 return candidate;
             }
@@ -253,11 +285,18 @@ impl NameScope {
 
     /// Takes `name` for something that is not renamed, and says whether it was free.
     pub fn reserve(&mut self, name: &str) -> bool {
+        if self.contains(name) {
+            return false;
+        }
         self.used.insert(name.to_string())
     }
 
     pub fn contains(&self, name: &str) -> bool {
         self.used.contains(name)
+            || self
+                .parent
+                .as_ref()
+                .is_some_and(|parent| parent.contains(name))
     }
 }
 

@@ -27,6 +27,9 @@ impl<'a> TsCodegen<'_, 'a> {
         body: &Expression,
         iterator: Option<&Proof>,
     ) {
+        if self.try_fast_for_loop(id, item, iterable, body) {
+            return;
+        }
         let js = &self.js;
         let owned = owned_items(&iterable.ty).filter(|owned| self.needs_drop(&owned.element));
         let table = hasher_state(&iterable.ty);

@@ -1,7 +1,7 @@
 //! Drops of values no scope owns: an operand waiting for its consumer, and the value an
 //! assignment replaces.
 
-use std::collections::HashSet;
+use rustc_hash::FxHashSet;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
@@ -13,7 +13,7 @@ use super::{DropSupport, TsCodegen};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn needs_drop(&self, ty: &Type) -> bool {
-        self.drop_support(ty, &mut HashSet::new()) != DropSupport::None
+        self.drop_support(ty, &mut FxHashSet::default()) != DropSupport::None
     }
 
     /// Whether a value of `ty`, or the value a reference of type `ty` leads to, has drop glue.
@@ -53,7 +53,7 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         value: JsExpression<'a>,
     ) -> Option<Statement<'a>> {
-        match self.drop_support(ty, &mut HashSet::new()) {
+        match self.drop_support(ty, &mut FxHashSet::default()) {
             DropSupport::None => None,
             DropSupport::Plain => self.drop_call(ty, value),
         }

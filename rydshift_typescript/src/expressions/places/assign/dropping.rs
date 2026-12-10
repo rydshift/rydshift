@@ -1,6 +1,7 @@
 //! Stores into a place whose old value has drop glue.
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
+use rydshift_ir::adt::AdtKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -130,6 +131,54 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
+    }
+
+    /// Assigns fields directly for `*r = new_struct` on a concrete struct without an unsized tail
+    /// or destructor, avoiding `Reflect.deleteProperty` in `Mem.replaceObject`.
+    pub(super) fn try_assign_struct_fields(
+        &self,
+        reference: &Expression,
+        target_ty: &Type,
+        value: JsExpression<'a>,
+    ) -> Result<(), JsExpression<'a>> {
+        let Type::Adt(symbol, _, _) = target_ty.peel_references() else {
+            return Err(value);
+        };
+        let Some(adt) = self.index.adt(*symbol) else {
+            return Err(value);
+        };
+        if adt.destructor.is_some() || self.unsized_field(target_ty.peel_references()).is_some() {
+            return Err(value);
+        }
+        let Some(definition) = self.built_fields(adt) else {
+            return Err(value);
+        };
+        if definition.kind != AdtKind::Struct {
+            return Err(value);
+        }
+        let Some(variant) = definition.variants.first() else {
+            return Err(value);
+        };
+        let mut keys = Vec::with_capacity(variant.fields.len());
+        for field_index in 0..variant.fields.len() {
+            let Some(key) = self.naming.fields.get(&(*symbol, 0, field_index)) else {
+                return Err(value);
+            };
+            keys.push(key.as_str());
+        }
+        let js = &self.js;
+        let dst = self.held_base(self.compile_expr(reference), &reference.ty);
+        let src = match &value {
+            JsExpression::Identifier(identifier) => identifier.name.to_string(),
+            _ => self.spill("src", value, target_ty),
+        };
+        for key in keys {
+            self.push(js.expr_stmt(js.assign(
+                js.target_member(js.ident(&dst), key),
+                js.member(js.ident(&src), key),
+            )));
+        }
+        Ok(())
     }
 }
 

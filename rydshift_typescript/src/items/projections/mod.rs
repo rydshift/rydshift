@@ -123,7 +123,8 @@ impl TsCodegen<'_, '_> {
             .iter()
             .map(|equality| &equality.projection)
             .collect();
-        unresolved.retain(|projection| {
+        let mut unresolved_keys: Vec<Type> = Vec::new();
+        for projection in &unresolved {
             // What TypeScript tells the projection apart by, which a type generic over types of
             // its own is not of the arguments it gives them.
             let key = self.projection_key(projection);
@@ -134,21 +135,18 @@ impl TsCodegen<'_, '_> {
             } else {
                 self.projections.contains(projection)
             };
-            !fixed
+            if !fixed
                 && !held_as_runtime_hasher(projection)
                 && !self.nested_projection(projection)
                 && (mentioned
                     .iter()
                     .any(|parameter| own.params.iter().any(|param| param.id == *parameter))
-                    || !self
-                        .projection_names
-                        .borrow()
-                        .contains_key(&self.projection_key(projection)))
-        });
-        let mut unresolved: Vec<Type> = unresolved
-            .iter()
-            .map(|projection| self.projection_key(projection))
-            .collect();
+                    || !self.projection_names.borrow().contains_key(&key))
+            {
+                unresolved_keys.push(key);
+            }
+        }
+        let mut unresolved = unresolved_keys;
         unresolved.sort_by_key(|projection| format!("{projection:?}"));
         unresolved.dedup();
         // The first names no projection bound around the method has, which an entry the scope
@@ -227,13 +225,12 @@ impl TsCodegen<'_, '_> {
         // Each bound, and each supertrait of the crate's of one, once: what a trait's own
         // equalities fix of its supertraits is fixed of the bound's type too.
         let mut pending: Vec<TraitRef> = bounds.into_iter().cloned().collect();
-        let mut seen: Vec<TraitRef> = Vec::new();
+        let mut seen: rustc_hash::FxHashSet<TraitRef> = rustc_hash::FxHashSet::default();
         while let Some(bound) = pending.pop() {
-            if seen.contains(&bound) {
+            if !seen.insert(bound.clone()) {
                 continue;
             }
             let Some(declaration) = self.index.user_trait(bound.trait_id) else {
-                seen.push(bound);
                 continue;
             };
             let equalities = declaration
@@ -254,7 +251,6 @@ impl TsCodegen<'_, '_> {
                     .filter(|supertrait| matches!(supertrait.trait_id, TraitId::User(_)))
                     .map(|supertrait| substitute_trait_ref(supertrait, declaration, &bound)),
             );
-            seen.push(bound);
         }
         fixed
     }

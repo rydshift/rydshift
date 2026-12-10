@@ -10,6 +10,7 @@ use oxc_ast::ast::{Statement, TSType};
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::generics::{GenericArgument, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeValue, Impl};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
@@ -403,6 +404,22 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         for (path, ty) in reached {
+            if !held.iter().any(|(named, _)| *named == path) {
+                held.push((path, ty));
+            }
+        }
+        let outputs: Vec<(Vec<String>, Type)> = held
+            .iter()
+            .filter_map(|(path, ty)| {
+                let Type::Std(StdType::Future, output) = ty.peel_references() else {
+                    return None;
+                };
+                let mut output_path = path.clone();
+                output_path.push(StdAssociatedType::Output.as_str().to_owned());
+                Some((output_path, output.first()?.clone()))
+            })
+            .collect();
+        for (path, ty) in outputs {
             if !held.iter().any(|(named, _)| *named == path) {
                 held.push((path, ty));
             }

@@ -234,6 +234,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         OperatorDispatch {
                             proof: proof.as_deref(),
                             caller: *caller,
+                            rhs_ty: Some(&rhs.ty),
                         },
                         expression.span,
                     ),
@@ -245,6 +246,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         OperatorDispatch {
                             proof: proof.as_deref(),
                             caller: *caller,
+                            rhs_ty: Some(&rhs.ty),
                         },
                         expression.span,
                     ),
@@ -319,26 +321,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 condition,
                 then,
                 otherwise: Some(otherwise),
-            } => {
-                let test = self.compile_expr(condition);
-                let mut then_value = None;
-                let then_statements = self.collect(|| then_value = Some(self.compile_expr(then)));
-                let mut else_value = None;
-                let else_statements =
-                    self.collect(|| else_value = Some(self.compile_expr(otherwise)));
-                match (then_value, else_value) {
-                    (Some(then_value), Some(else_value))
-                        if then_statements.is_empty() && else_statements.is_empty() =>
-                    {
-                        js.conditional(test, then_value, else_value)
-                    }
-                    // A branch needs statements: evaluate through a temporary instead.
-                    _ => {
-                        let condition = self.spill("c", test, &Type::Bool);
-                        self.if_through_temporary(&condition, then, otherwise, &expression.ty)
-                    }
-                }
-            }
+            } => self.compile_inline_if(condition, then, otherwise, &expression.ty),
             ExpressionKind::If { .. }
             | ExpressionKind::Match { .. }
             | ExpressionKind::For { .. }

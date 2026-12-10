@@ -393,12 +393,29 @@ impl PatternIndex {
     }
 }
 
-pub(super) fn may_be_nullish(ty: &Type) -> bool {
+pub(crate) fn may_be_nullish(ty: &Type) -> bool {
     match ty {
-        Type::Unit | Type::Never | Type::Parameter(_) | Type::Projection { .. } => true,
+        Type::Unit | Type::Never | Type::Parameter(_) | Type::Projection { .. } | Type::Host(_) => {
+            true
+        }
         Type::Reference { pointee, .. } => may_be_nullish(pointee),
         Type::Tuple(fields) => fields.is_empty(),
-        Type::Std(StdType::Option, _) => true,
+        Type::Std(
+            StdType::Option
+            | StdType::MaybeUninit
+            | StdType::PhantomData
+            | StdType::Stdout
+            | StdType::StdoutLock
+            | StdType::Stderr
+            | StdType::StderrLock
+            | StdType::Stdin
+            | StdType::StdinLock,
+            _,
+        ) => true,
+        Type::Std(
+            StdType::Box | StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell,
+            arguments,
+        ) => arguments.first().is_none_or(may_be_nullish),
         Type::Bool
         | Type::Char
         | Type::Str
@@ -408,7 +425,6 @@ pub(super) fn may_be_nullish(ty: &Type) -> bool {
         | Type::Slice(_)
         | Type::Function { .. }
         | Type::TraitObject(_)
-        | Type::Host(_)
         | Type::Adt(..)
         | Type::Std(_, _) => false,
     }

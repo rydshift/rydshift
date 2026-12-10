@@ -185,6 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         OperatorDispatch {
                             proof: None,
                             caller,
+                            rhs_ty: arguments.get(1).map(|argument| &argument.ty),
                         },
                         span,
                     );
